@@ -4761,3 +4761,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.native_normalized_quotient
 #check @Center.Native.PeriodConvention.native_carrier_duality
 #print axioms Center.Native.PeriodConvention.native_carrier_duality
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N45) -/
+#check @Center.Native.PeriodConvention.nativeComplexStructureMatrix
+#print axioms Center.Native.PeriodConvention.nativeComplexStructureMatrix
+#check @Center.Native.PeriodConvention.native_signatures
+#print axioms Center.Native.PeriodConvention.native_signatures
+#check @Center.Native.PeriodConvention.nativeComplexStructure_coordinates
+#print axioms Center.Native.PeriodConvention.nativeComplexStructure_coordinates

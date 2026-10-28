@@ -2889,5 +2889,166 @@ theorem native_carrier_duality (g : Γ) :
       _ = (↑((homologyRep g)⁻¹) : M4).transpose := by
             rw [Matrix.transpose_mul, Matrix.mul_assoc, h, Matrix.mul_one]
   · rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
+
+/-- The real complex structure of the native period plane in the basis `(γ, u, w, δ)`. -/
+def nativeComplexStructureMatrix (c : ℂ) (z : UpperHalfPlane) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.reindex finSumFinEquiv finSumFinEquiv
+    (HolomorphicGraph.graphComplexStructure (graphMatrix (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)))
+
+private theorem realPositiveIndex_reindex {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+    [DecidableEq J] (e : I ≃ J) (G : Matrix I I ℝ) :
+    HolomorphicGraph.realPositiveIndex (Matrix.reindex e e G) = HolomorphicGraph.realPositiveIndex G := by
+  let φ : (I → ℝ) ≃ₗ[ℝ] (J → ℝ) := LinearEquiv.funCongrLeft ℝ ℝ e.symm
+  have hφ : ∀ v, φ v = v ∘ e.symm := fun _ => rfl
+  have hform : ∀ v : I → ℝ, dotProduct (φ v) ((Matrix.reindex e e G).mulVec (φ v)) =
+      dotProduct v (G.mulVec v) := by
+    intro v
+    rw [hφ, Matrix.reindex_apply, Matrix.submatrix_mulVec_equiv, Equiv.symm_symm,
+      Function.comp_assoc, Equiv.symm_comp_self, Function.comp_id, comp_equiv_symm_dotProduct,
+      Function.comp_assoc, Equiv.symm_comp_self, Function.comp_id]
+  unfold HolomorphicGraph.realPositiveIndex
+  congr 1
+  ext d
+  constructor
+  · rintro ⟨P, hP, hpos⟩
+    refine ⟨P.map φ.symm.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hP], fun v hv hv0 => ?_⟩
+    obtain ⟨w, hw, rfl⟩ := hv
+    have hw0 : w ≠ 0 := fun h => hv0 (by rw [h, map_zero])
+    have := hpos w hw hw0
+    rw [← hform]
+    simpa using this
+  · rintro ⟨P, hP, hpos⟩
+    refine ⟨P.map φ.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hP], fun v hv hv0 => ?_⟩
+    obtain ⟨w, hw, rfl⟩ := hv
+    have hw0 : w ≠ 0 := fun h => hv0 (by rw [h, map_zero])
+    change 0 < dotProduct (φ w) ((Matrix.reindex e e G).mulVec (φ w))
+    rw [hform]
+    exact hpos w hw hw0
+
+private theorem realInertia_reindex {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+    [DecidableEq J] (e : I ≃ J) (G : Matrix I I ℝ) :
+    HolomorphicGraph.realInertia (Matrix.reindex e e G) = HolomorphicGraph.realInertia G := by
+  unfold HolomorphicGraph.realInertia
+  rw [realPositiveIndex_reindex, show -(Matrix.reindex e e G) = Matrix.reindex e e (-G) by
+    ext i j; simp, realPositiveIndex_reindex]
+
+private theorem graph_im_det_ne (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    ((graphMatrix (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)).map Complex.im).det ≠ 0 :=
+  (graph_nondegenerate _ _ _ (scalarLift_spec.2.1 z) ((admissibleConstant_iff c).1 hc z)).ne_zero
+
+/-- Native transversality and signatures: the kernel plane is transverse with Hermitian
+signature `(1, 1)`, the row plane is transverse with signature `(1, 1)`, and `Q_Λ(·, J ·)` has real
+signature `(2, 2)`. -/
+theorem native_signatures (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    IsCompl ((constructedPeriodInput c hc).periods.plane z) (conjugate realForm ((constructedPeriodInput c hc).periods.plane z)) ∧
+    (∀ x ∈ rowPlane (nativeTriple c z), star x ∈ rowPlane (nativeTriple c z) → x=0) ∧
+    HasHermitianInertia (fun x y : (constructedPeriodInput c hc).periods.plane z =>
+      Complex.I*nativeForm x.val (star y.val)) 1 1 ∧
+    HasHermitianInertia (fun x y : rowPlane (nativeTriple c z) => Complex.I*dotProduct x.val
+      ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec (star y.val))) 1 1 ∧
+    HolomorphicGraph.realInertia ((Center.Native.Algebra.nativeQLambda.map (Int.cast : ℤ → ℝ))*nativeComplexStructureMatrix c z) = (2,2) := by
+  have hlow := nativeTriple_mem_lower c hc z
+  refine ⟨(constructedPeriodInput c hc).periods.transverse z,
+    (native_and_converted_transverse _ (Or.inl hlow)).2.2,
+    (constructedPeriodInput_indefinite c hc z).2, (row_form_signature _ (Or.inl hlow)).2.2.2.2, ?_⟩
+  set t := scalarLift z
+  set u := firstAffineFunction z
+  set v := shiftedSecond c z
+  have ht : t.im < 0 := scalarLift_spec.2.1 z
+  have hd : 0 < discriminant t u v := (admissibleConstant_iff c).1 hc z
+  have hZ : graphMatrix t u v = HolomorphicGraph.weightedGraph 6 t u v := by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  have hK : (HolomorphicGraph.weightedForm 6).transpose = -HolomorphicGraph.weightedForm 6 := by
+    rw [HolomorphicGraph.weightedForm, Matrix.fromBlocks_transpose, Matrix.fromBlocks_neg]
+    simp
+  have hQ : Center.Native.Algebra.nativeQLambda.map (Int.cast : ℤ → ℝ) =
+      Matrix.reindex finSumFinEquiv finSumFinEquiv (HolomorphicGraph.weightedForm 6) := by
+    have h0 : (finSumFinEquiv (m := 2) (n := 2)).symm (0 : Fin 4) = Sum.inl (0 : Fin 2) := by decide
+    have h1 : (finSumFinEquiv (m := 2) (n := 2)).symm (1 : Fin 4) = Sum.inl (1 : Fin 2) := by decide
+    have h2 : (finSumFinEquiv (m := 2) (n := 2)).symm (2 : Fin 4) = Sum.inr (0 : Fin 2) := by decide
+    have h3 : (finSumFinEquiv (m := 2) (n := 2)).symm (3 : Fin 4) = Sum.inr (1 : Fin 2) := by decide
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Center.Native.Algebra.nativeQLambda, HolomorphicGraph.weightedForm,
+        HolomorphicGraph.weightedCross, h0, h1, h2, h3]
+  have hKn : (HolomorphicGraph.weightedForm 6).det ≠ 0 := by
+    rw [← Matrix.det_reindex_self finSumFinEquiv, ← hQ,
+      show Center.Native.Algebra.nativeQLambda.map (Int.cast : ℤ → ℝ) =
+        (Int.castRingHom ℝ).mapMatrix Center.Native.Algebra.nativeQLambda from rfl,
+      ← RingHom.map_det]
+    have : Center.Native.Algebra.nativeQLambda.det ≠ 0 := by
+      simp [Center.Native.Algebra.nativeQLambda, Matrix.det_succ_row_zero, Fin.sum_univ_succ,
+        Fin.succAbove]
+    rw [eq_intCast]
+    exact_mod_cast this
+  have hYZ : ((HolomorphicGraph.weightedGraph 6 t u v).map Complex.im).det ≠ 0 := by
+    rw [← hZ]; exact graph_im_det_ne c hc z
+  have hiso : (HolomorphicGraph.graphMatrix (HolomorphicGraph.weightedGraph 6 t u v)).transpose *
+      (HolomorphicGraph.weightedForm 6).map Complex.ofReal * HolomorphicGraph.graphMatrix (HolomorphicGraph.weightedGraph 6 t u v) = 0 :=
+    (HolomorphicGraph.weighted_locus 6 (by norm_num) _).1.2 (by simp [HolomorphicGraph.weightedGraph])
+  have hm := HolomorphicGraph.graph_metric (HolomorphicGraph.weightedForm 6) hK hKn _ hYZ hiso
+  have hin : HolomorphicGraph.inertia (HolomorphicGraph.kernelHermitian (HolomorphicGraph.weightedForm 6) (HolomorphicGraph.weightedGraph 6 t u v)) =
+      (1,1) := by
+    rw [← (HolomorphicGraph.weighted_coordinates 6 (by norm_num) t u v).2.2]
+    exact (HolomorphicGraph.weighted_sign_dictionary 6 (by norm_num) t u v ht.ne).2.1 ht hd
+  rw [nativeComplexStructureMatrix, hQ, hZ, Matrix.reindex_apply, Matrix.reindex_apply,
+    Matrix.submatrix_mul_equiv, ← Matrix.reindex_apply, realInertia_reindex, hm.2.2.2, hin]
+  rfl
+
+
+/-- The native real complex structure squares to `-1` and is multiplication by `i` in the native
+period coordinates. -/
+theorem nativeComplexStructure_coordinates (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) (x : E 4) :
+    (nativeComplexStructureMatrix c z)^2 = -1 ∧
+    nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)
+      (realForm.embed ((nativeComplexStructureMatrix c z).mulVec x)) =
+      Complex.I • nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (realForm.embed x) := by
+  set Z := graphMatrix (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) with hZdef
+  set J := HolomorphicGraph.graphComplexStructure Z with hJdef
+  set e := (finSumFinEquiv : Fin 2 ⊕ Fin 2 ≃ Fin 4)
+  have hdet : (Z.map Complex.im).det ≠ 0 := graph_im_det_ne c hc z
+  have hJJ : J * J = -1 := HolomorphicGraph.graphComplexStructure_square Z hdet
+  refine ⟨?_, ?_⟩
+  · rw [nativeComplexStructureMatrix, sq, Matrix.reindex_apply, Matrix.submatrix_mul_equiv, ← hJdef,
+      hJJ]
+    ext i j
+    simp [Matrix.neg_apply, Matrix.one_apply]
+  · set y := realForm.embed x
+    set Jc := J.map Complex.ofReal
+    have hJc : Jc * Jc = -1 := by
+      rw [show Jc * Jc = (J * J).map Complex.ofReal from (Matrix.map_mul (f := Complex.ofRealHom)).symm,
+        hJJ]
+      ext i j; by_cases h : i = j <;> simp [h]
+    have hemb : realForm.embed ((nativeComplexStructureMatrix c z).mulVec x) =
+        (Jc.submatrix e.symm e.symm).mulVec y := by
+      funext i
+      simp [y, Jc, realForm, piOfRealCLM, nativeComplexStructureMatrix, Matrix.mulVec, dotProduct, J]
+      rfl
+    have hP : periodMatrix (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) =
+        (HolomorphicGraph.quotientMatrix Z).submatrix id e.symm := by
+      have h0 : e.symm (0 : Fin 4) = Sum.inl (0 : Fin 2) := by decide
+      have h1 : e.symm (1 : Fin 4) = Sum.inl (1 : Fin 2) := by decide
+      have h2 : e.symm (2 : Fin 4) = Sum.inr (0 : Fin 2) := by decide
+      have h3 : e.symm (3 : Fin 4) = Sum.inr (1 : Fin 2) := by decide
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [periodMatrix, HolomorphicGraph.quotientMatrix, hZdef, graphMatrix, h0, h1, h2, h3]
+    have hPi : ∀ w : Fin 4 → ℂ, nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) w =
+        (HolomorphicGraph.quotientMatrix Z).mulVec (w ∘ e) := by
+      intro w
+      rw [nativePeriodMap_apply, hP, Matrix.submatrix_mulVec_equiv, Equiv.symm_symm]
+      rfl
+    rw [hemb, hPi, hPi, Matrix.submatrix_mulVec_equiv, Equiv.symm_symm, Function.comp_assoc,
+      Equiv.symm_comp_self, Function.comp_id]
+    set y' := y ∘ e
+    set w := Jc.mulVec y' - Complex.I • y'
+    have hw : Jc.mulVec w = -Complex.I • w := by
+      simp only [w, Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_mulVec, hJc,
+        Matrix.neg_mulVec, Matrix.one_mulVec, smul_sub, smul_smul]
+      rw [show -Complex.I * Complex.I = 1 by rw [neg_mul, Complex.I_mul_I, neg_neg], one_smul]
+      module
+    have hQw := ((HolomorphicGraph.graphComplexStructure_eigen Z hdet).1 w).1 hw
+    simp only [w, Matrix.mulVec_sub, Matrix.mulVec_smul] at hQw
+    exact sub_eq_zero.1 hQw
 end Center.Native.PeriodConvention
 end
