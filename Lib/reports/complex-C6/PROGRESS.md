@@ -50,3 +50,7 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
 - C6-N21: `NativeFilledComparison`, `.attachment`, `NativeAttachment.filling`, `.radius`,
   `nativeEndOpen`; and C6-N11, N15, N16, N17, N18.
 (all names in namespace `Center.Native.Complex.CuspFilling`.)
+
+## Review fixes 2026-10-29 (fix seat, Claude Opus 5.5; review `stage6-complex-C6-FABLE-REVIEW.md`)
+
+- F1 done: the six C5 imports of `Center.lean` moved out of the module docstring into the import block.
