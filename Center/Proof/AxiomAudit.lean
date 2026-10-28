@@ -4599,3 +4599,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.rebased_upper_triple
 #check @Center.Native.PeriodConvention.rebased_algebra
 #print axioms Center.Native.PeriodConvention.rebased_algebra
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N37) -/
+#check @Center.Native.PeriodConvention.rebasedRemainder
+#print axioms Center.Native.PeriodConvention.rebasedRemainder
+#check @Center.Native.PeriodConvention.rebased_cusp_germ
+#print axioms Center.Native.PeriodConvention.rebased_cusp_germ

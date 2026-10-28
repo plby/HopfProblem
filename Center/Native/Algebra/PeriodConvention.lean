@@ -2121,5 +2121,38 @@ theorem rebased_upper_triple (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHal
   simp only [upperTriple]
   rw [← h1]
   exact rebased_algebra _ _ _ hne
+
+/-- The holomorphic remainder `C_b(q)` of the rebased graph matrix. -/
+def rebasedRemainder (h m b : ℂ → ℂ) (c q : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![6*(1-m q),1-h q;h q-b q-c-4,1-m q]
+
+/-- The converted graph matrix near the rebased cusp is `ζ_b B₀ + C_b(q_b)` with `C_b` holomorphic. -/
+theorem rebased_cusp_germ (c : ℂ) (hc : AdmissibleConstant c) :
+    ∃ ε Y : ℝ, 0 < ε ∧ ∃ h m b : ℂ → ℂ,
+      AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧ AnalyticOnNhd ℂ m (Metric.ball 0 ε) ∧
+      AnalyticOnNhd ℂ b (Metric.ball 0 ε) ∧ b 0=0 ∧
+      (∀ i j, AnalyticOnNhd ℂ (fun q => rebasedRemainder h m b c q i j) (Metric.ball 0 ε)) ∧
+      (∀ z, Y < (cuspParameter z).im → ‖cuspExponential z‖ < ε ∧
+        nativeTriple c z = (-cuspParameter z+h (cuspExponential z),m (cuspExponential z),
+          cuspParameter z-h (cuspExponential z)+b (cuspExponential z)+c)) ∧
+      ∀ z, Y < (rebasedLog z).im → ‖rebasedParameter z‖ < ε ∧
+        graphMatrix (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 =
+          rebasedLog z • B₀.map (Int.cast : ℤ → ℂ)+rebasedRemainder h m b c (rebasedParameter z) := by
+  obtain ⟨ε, Y, hε, h, m, b, hh, hm, hb, hb0, hg⟩ := native_cusp_germs c
+  refine ⟨ε, Y, hε, h, m, b, hh, hm, hb, hb0, fun i j => ?_, hg, fun z hz => ?_⟩
+  · fin_cases i <;> fin_cases j
+    · exact analyticOnNhd_const.mul (analyticOnNhd_const.sub hm)
+    · exact analyticOnNhd_const.sub hh
+    · exact ((hh.sub hb).sub analyticOnNhd_const).sub analyticOnNhd_const
+    · exact analyticOnNhd_const.sub hm
+  · obtain ⟨hq, hp⟩ := hg (a₁ • z) hz
+    simp only [nativeTriple, Prod.mk.injEq] at hp
+    have hP : rebasedParameter z = cuspExponential (a₁ • z) := rfl
+    refine ⟨hP ▸ hq, ?_⟩
+    rw [rebased_upper_triple c hc, hp.1, hp.2.1, hp.2.2, hP]
+    change graphMatrix _ _ _ = cuspParameter (a₁ • z) • _ + _
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [graphMatrix, rebasedRemainder, B₀] <;> ring
 end Center.Native.PeriodConvention
 end

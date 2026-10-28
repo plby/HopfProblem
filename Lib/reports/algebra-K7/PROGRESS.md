@@ -42,7 +42,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B33 | fe9465e8 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B34 | ebd28292 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B35 | 3ddae34c | `Center/Native/Algebra/PeriodConvention.lean` |
-| B36 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B36 | 8b70e06d | `Center/Native/Algebra/PeriodConvention.lean` |
+| B37 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -50,7 +51,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B37 (holomorphic rebased cusp remainder), then B38 … B47.
+B38 (logarithms, small parameter and peripheral signs), then B39 … B47.
 
 ## Blocked / waiting
 
