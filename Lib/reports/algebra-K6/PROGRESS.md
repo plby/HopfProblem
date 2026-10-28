@@ -47,7 +47,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B41 | 0f7243af | Lib.Geometry.Complex.Surface.Covering |
 | B42 | e9737336 | Lib.Geometry.Complex.Surface.Covering |
 | B43 | 99b2c3f5 | Lib.Geometry.Complex.Surface.Covering |
-| B44 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B44 | b971d8ef | Lib.Geometry.Complex.Surface.Covering |
+| B47 | (the commit adding this line) | Center.Native.Complex.GraphNormalization |
 
 ## In progress
 
@@ -55,7 +56,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B47 (N47: native tensor coordinates)
+- N54–N56 reuse checks, then the remaining nodes N36, N38, N39, N45, N46
 
 ## Blocked / returns
 
