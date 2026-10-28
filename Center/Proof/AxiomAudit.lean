@@ -4523,3 +4523,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.winding_coordinates
 #check @Center.Native.PeriodConvention.boundary_section_transport
 #print axioms Center.Native.PeriodConvention.boundary_section_transport
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N33) -/
+#check @Center.Native.PeriodConvention.convertedMatrixInput
+#print axioms Center.Native.PeriodConvention.convertedMatrixInput
+#check @Center.Native.PeriodConvention.convertedPeriods
+#print axioms Center.Native.PeriodConvention.convertedPeriods
+#check @Center.Native.PeriodConvention.convertedQuotientFrame
+#print axioms Center.Native.PeriodConvention.convertedQuotientFrame
+#check @Center.Native.PeriodConvention.standardFibreAtlas
+#print axioms Center.Native.PeriodConvention.standardFibreAtlas
+#check @Center.Native.PeriodConvention.nativePeriodChart
+#print axioms Center.Native.PeriodConvention.nativePeriodChart
+#check @Center.Native.PeriodConvention.convertedPeriodChart
+#print axioms Center.Native.PeriodConvention.convertedPeriodChart
+#check @Center.Native.PeriodConvention.period_charts_apply
+#print axioms Center.Native.PeriodConvention.period_charts_apply
+#check @Center.Native.PeriodConvention.period_charts_biholomorphic
+#print axioms Center.Native.PeriodConvention.period_charts_biholomorphic
+#check @Center.Native.PeriodConvention.native_affine_coordinates
+#print axioms Center.Native.PeriodConvention.native_affine_coordinates

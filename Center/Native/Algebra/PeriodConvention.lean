@@ -1329,5 +1329,273 @@ theorem boundary_section_transport (E₀ : ℝ → E 4) (lam : Λ)
   rw [Matrix.mulVec_mulVec, ← realMat_mul, realMat_mulVec_realVec]
   funext i
   simp [realVec]
+
+private theorem period_real_bijective (p : ℂ × ℂ × ℂ) (hp : p ∈ lowerRegion ∪ upperRegion) :
+    Function.Bijective (fun x : E 4 => nativePeriodMap p.1 p.2.1 p.2.2 (realForm.embed x)) := by
+  have hcompl := (native_and_converted_transverse p hp).2.1
+  have hconj : ∀ x : Fin 4 → ℂ, realForm.conjMap x = star x := by
+    intro x; funext i
+    apply Complex.ext <;> simp [RealForm.conjMap_apply, realForm, piOfRealCLM, piReCLM, piImCLM]
+  have hsurj : Function.Surjective (periodMatrix p.1 p.2.1 p.2.2).mulVec := by
+    intro y
+    refine ⟨![0, 0, y 0, y 1], ?_⟩
+    funext i
+    fin_cases i <;> simp [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  have hA : ∀ x : Fin (2*2) → ℂ, (periodMatrix p.1 p.2.1 p.2.2).mulVec x = 0 →
+      (periodMatrix p.1 p.2.1 p.2.2).mulVec (star x) = 0 → x = 0 := by
+    intro x hx hsx
+    have h2 : x ∈ conjugate realForm (nativeGraphPlane p.1 p.2.1 p.2.2) := by
+      change realForm.conjMap x ∈ nativeGraphPlane p.1 p.2.1 p.2.2
+      rw [hconj]; exact hsx
+    have := hcompl.disjoint.le_bot ⟨(hx : x ∈ nativeGraphPlane p.1 p.2.1 p.2.2), h2⟩
+    simpa using this
+  exact (PeriodLinearAlgebra.real_kernel_row_transversality (r := 2) _ hsurj).1.2 hA
+
+private theorem nativeTriple_mem_lower (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    nativeTriple c z ∈ lowerRegion :=
+  ⟨scalarLift_spec.2.1 z, (admissibleConstant_iff c).1 hc z⟩
+
+private theorem upperTriple_mem (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    upperTriple c z ∈ upperRegion :=
+  conversion_mem_upper (nativeTriple_mem_lower c hc z)
+
+private theorem hol_periodMap {t u v : UpperHalfPlane → ℂ}
+    (ht : Hol baseAtlas.charts complexCharts t) (hu : Hol baseAtlas.charts complexCharts u)
+    (hv : Hol baseAtlas.charts complexCharts v) :
+    Hol baseAtlas.charts (inferInstance : ChartedSpace
+      ((Fin 4 → ℂ) →L[ℂ] (Fin 2 → ℂ)) ((Fin 4 → ℂ) →L[ℂ] (Fin 2 → ℂ)))
+      (fun z => nativePeriodMap (t z) (u z) (v z)) := by
+  let T : (Fin 2 → Fin 4 → ℂ) →L[ℂ] ((Fin 4 → ℂ) →L[ℂ] (Fin 2 → ℂ)) :=
+    (Matrix.toLin'.trans LinearMap.toContinuousLinearMap).toContinuousLinearEquiv.toContinuousLinearMap
+  have hm : ContMDiff 𝓘(ℂ) 𝓘(ℂ,Fin 2 → Fin 4 → ℂ) 1
+      (fun z i j => periodMatrix (t z) (u z) (v z) i j) := by
+    apply contMDiff_pi_space.mpr
+    intro i
+    apply contMDiff_pi_space.mpr
+    intro j
+    fin_cases i <;> fin_cases j
+    · exact contMDiff_const.mul hu
+    · exact ht
+    · exact contMDiff_const
+    · exact contMDiff_const
+    · exact hv
+    · exact hu
+    · exact contMDiff_const
+    · exact contMDiff_const
+  exact T.contDiff.contMDiff.comp hm
+
+private theorem upperTriple_hol (c : ℂ) (hc : AdmissibleConstant c) :
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).1) ∧
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.1) ∧
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.2) := by
+  obtain ⟨ht, hu, hv, -⟩ := nativeTriple_spec c hc
+  have h0 : ∀ z, scalarLift z ≠ 0 := fun z h =>
+    upperTriple_im_ne c z (by simp only [nativeTriple]; rw [h, Complex.zero_im])
+  have hinv : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => (scalarLift z)⁻¹) := ContMDiff.inv₀ ht h0
+  refine ⟨?_, ?_, ?_⟩
+  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => 1 / scalarLift z)
+    simpa [one_div] using hinv
+  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => 1 + (firstAffineFunction z - 1) / scalarLift z)
+    have h : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => 1 + (firstAffineFunction z - 1) * (scalarLift z)⁻¹) :=
+      contMDiff_const.add ((hu.sub contMDiff_const).mul hinv)
+    simpa [div_eq_mul_inv] using h
+  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => -shiftedSecond c z - 6 +
+      6 * (1 - firstAffineFunction z)^2 / scalarLift z)
+    have h : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => -shiftedSecond c z - 6 +
+        6 * (1 - firstAffineFunction z)^2 * (scalarLift z)⁻¹) :=
+      (hv.neg.sub contMDiff_const).add ((contMDiff_const.mul ((contMDiff_const.sub hu).pow 2)).mul hinv)
+    simpa [div_eq_mul_inv] using h
+
+/-- The converted period matrices on the base. -/
+def convertedMatrixInput (c : ℂ) (hc : AdmissibleConstant c) :
+    QuotientMatrixInput.{0,0,0,0,0,0} (F := Fin 2 → ℂ) baseAtlas realForm where
+  Index := PUnit
+  domain := fun _ => ⊤
+  cover := fun _ => ⟨PUnit.unit, Set.mem_univ _⟩
+  matrix := fun _ z => nativePeriodMap (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2
+  holomorphic := fun _ => (hol_periodMap (upperTriple_hol c hc).1 (upperTriple_hol c hc).2.1
+    (upperTriple_hol c hc).2.2).contMDiffOn
+  real_bijective := fun _ z _ => period_real_bijective _ (Or.inr (upperTriple_mem c hc z))
+  same_kernel := fun _ _ _ _ _ => rfl
+/-- The converted holomorphic period family. -/
+def convertedPeriods (c : ℂ) (hc : AdmissibleConstant c) :
+    HolomorphicPeriodFamily (Fin 2 → ℂ) baseAtlas realForm :=
+  ofQuotientMatrices baseAtlas realForm (convertedMatrixInput c hc)
+/-- The global quotient frame of the converted period family. -/
+def convertedQuotientFrame (c : ℂ) (hc : AdmissibleConstant c) : QuotientFrame (convertedPeriods c hc) where
+  domain := ⊤
+  matrix := fun z => nativePeriodMap (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2
+  holomorphic := (hol_periodMap (upperTriple_hol c hc).1 (upperTriple_hol c hc).2.1
+    (upperTriple_hol c hc).2.2).contMDiffOn
+  surjective := fun z _ => (period_real_bijective _ (Or.inr (upperTriple_mem c hc z))).2.of_comp
+  kernel := fun _ _ => rfl
+/-- The product complex structure on `ℍ × ℂ²`. -/
+def standardFibreAtlas : Atlas (ℂ × (Fin 2 → ℂ)) (UpperHalfPlane × (Fin 2 → ℂ)) :=
+  ⟨originalGraphProductCharts baseAtlas 2,by
+    let _i := baseAtlas.charts
+    have _j : IsManifold 𝓘(ℂ, ℂ) 1 UpperHalfPlane := baseAtlas.manifold
+    have h : IsManifold (𝓘(ℂ, ℂ).prod 𝓘(ℂ, Fin 2 → ℂ)) 1 (UpperHalfPlane × (Fin 2 → ℂ)) :=
+      inferInstance
+    rw [← modelWithCornersSelf_prod] at h
+    exact h⟩
+
+/-- The global period coordinates `(z, x) ↦ (z, Q_z x)` of a global quotient frame. -/
+private def globalPeriodHomeo (P : HolomorphicPeriodFamily (Fin 2 → ℂ) baseAtlas realForm)
+    (Q : QuotientFrame P) (hQ : ∀ b, b ∈ Q.domain) : Total 4 ≃ₜ (UpperHalfPlane × (Fin 2 → ℂ)) where
+  toFun p := (p.1, Q.matrix p.1 (realForm.embed p.2))
+  invFun q := (q.1, (frameRealMap P Q q.1).inverse q.2)
+  left_inv p := by
+    refine Prod.ext rfl ?_
+    change (frameRealMap P Q p.1).inverse (Q.matrix p.1 (realForm.embed p.2)) = p.2
+    rw [inverse_frameRealMap P Q _ (hQ p.1), ContinuousLinearEquiv.coe_coe,
+      ← frameRealEquiv_apply P Q _ (hQ p.1), ContinuousLinearEquiv.symm_apply_apply]
+  right_inv q := by
+    refine Prod.ext rfl ?_
+    change Q.matrix q.1 (realForm.embed ((frameRealMap P Q q.1).inverse q.2)) = q.2
+    rw [inverse_frameRealMap P Q _ (hQ q.1), ContinuousLinearEquiv.coe_coe,
+      ← frameRealEquiv_apply P Q _ (hQ q.1), ContinuousLinearEquiv.apply_symm_apply]
+  continuous_toFun := by
+    let _i := baseAtlas.charts
+    have hQc : Continuous Q.matrix := by
+      rw [← continuousOn_univ]
+      have := (Q.holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, (Fin 4 → ℂ) →L[ℂ] (Fin 2 → ℂ)) 1
+        Q.matrix Q.domain).continuousOn
+      exact this.mono fun b _ => hQ b
+    exact continuous_fst.prodMk ((hQc.comp continuous_fst).clm_apply
+      (realForm.embed.continuous.comp continuous_snd))
+  continuous_invFun := by
+    let _i := baseAtlas.charts
+    have hQc : Continuous Q.matrix := by
+      rw [← continuousOn_univ]
+      have := (Q.holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, (Fin 4 → ℂ) →L[ℂ] (Fin 2 → ℂ)) 1
+        Q.matrix Q.domain).continuousOn
+      exact this.mono fun b _ => hQ b
+    have hT : Continuous (fun q : UpperHalfPlane × (Fin 2 → ℂ) => frameRealMap P Q q.1) :=
+      (restrictEmbed (F := Fin 2 → ℂ) realForm).continuous.comp (hQc.comp continuous_fst)
+    refine continuous_fst.prodMk (Continuous.clm_apply ?_ continuous_snd)
+    rw [continuous_iff_continuousAt]
+    intro q
+    have h := (contDiffAt_map_inverse (𝕜 := ℝ) (n := 1) (frameRealEquiv P Q _ (hQ q.1))).continuousAt
+    rw [coe_frameRealEquiv] at h
+    exact ContinuousAt.comp (g := ContinuousLinearMap.inverse)
+      (f := fun q : UpperHalfPlane × (Fin 2 → ℂ) => frameRealMap P Q q.1) h hT.continuousAt
+
+private theorem globalPeriodHomeo_bihol (P : HolomorphicPeriodFamily (Fin 2 → ℂ) baseAtlas realForm)
+    (Q : QuotientFrame P) (hQ : ∀ b, b ∈ Q.domain) :
+    Bihol (vectorAtlas P).charts standardFibreAtlas.charts (globalPeriodHomeo P Q hQ) := by
+  let _i := baseAtlas.charts
+  have _j : IsManifold 𝓘(ℂ, ℂ) 1 UpperHalfPlane := baseAtlas.manifold
+  let _i := (vectorAtlas P).charts
+  have _j := (vectorAtlas P).manifold
+  let _i := originalGraphProductCharts baseAtlas 2
+  have hsub : ∀ e : OpenPartialHomeomorph UpperHalfPlane ℂ, e.source ⊆ Q.domain :=
+    fun _ b _ => hQ b
+  constructor
+  · intro p
+    let e := chartAt ℂ p.1
+    have he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) 1 UpperHalfPlane :=
+      StructureGroupoid.chart_mem_maximalAtlas _ p.1
+    have hp : p.1 ∈ e.source := mem_chart_source ℂ p.1
+    let c := periodChart P Q e (hsub e)
+    have hc := periodChart_mem_maximalAtlas P Q e (hsub e) he
+    have hcp : p ∈ c.source := ⟨hp, trivial⟩
+    have hi : ContMDiffAt 𝓘(ℂ, ℂ × (Fin 2 → ℂ))
+        𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 1 (fun w : ℂ × (Fin 2 → ℂ) => (e.symm w.1, w.2)) (c p) := by
+      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+      exact ((contMDiffAt_symm_of_mem_maximalAtlas he (e.map_source hp)).comp (c p)
+        contMDiffAt_fst).prodMk contMDiffAt_snd
+    have h := hi.comp p (contMDiffAt_of_mem_maximalAtlas hc hcp)
+    apply h.congr_of_eventuallyEq
+    filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hp)] with q hq
+    change (q.1, Q.matrix q.1 (realForm.embed q.2)) =
+      (e.symm (e q.1), Q.matrix q.1 (realForm.embed q.2))
+    rw [e.left_inv hq]
+  · intro p
+    let e := chartAt ℂ p.1
+    have he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) 1 UpperHalfPlane :=
+      StructureGroupoid.chart_mem_maximalAtlas _ p.1
+    have hp : p.1 ∈ e.source := mem_chart_source ℂ p.1
+    let c := periodChart P Q e (hsub e)
+    have hc := periodChart_mem_maximalAtlas P Q e (hsub e) he
+    have hi : ContMDiffAt 𝓘(ℂ, ℂ × (Fin 2 → ℂ))
+        𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 1 (fun q : UpperHalfPlane × (Fin 2 → ℂ) => (e q.1, q.2)) p :=
+      ((contMDiffAt_of_mem_maximalAtlas he hp).comp p contMDiffAt_fst).prodMk_space contMDiffAt_snd
+    have h := (contMDiffAt_symm_of_mem_maximalAtlas hc
+      (show (e p.1, p.2) ∈ c.target from ⟨e.map_source hp, trivial⟩)).comp p hi
+    apply h.congr_of_eventuallyEq
+    filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hp)] with q hq
+    change (q.1, (frameRealMap P Q q.1).inverse q.2) =
+      (e.symm (e q.1), (frameRealMap P Q (e.symm (e q.1))).inverse q.2)
+    rw [e.left_inv hq]
+
+/-- The native period chart `Φ_p(z, x) = (z, Π(p(z)) x)`. -/
+def nativePeriodChart (c : ℂ) (hc : AdmissibleConstant c) : Total 4 ≃ₜ (UpperHalfPlane × (Fin 2 → ℂ)) :=
+  globalPeriodHomeo (constructedPeriodInput c hc).periods (constructedQuotientFrame c hc)
+    fun _ => Set.mem_univ _
+/-- The converted period chart `Φ₊(z, x) = (z, Π(C(p(z))) x)`. -/
+def convertedPeriodChart (c : ℂ) (hc : AdmissibleConstant c) : Total 4 ≃ₜ (UpperHalfPlane × (Fin 2 → ℂ)) :=
+  globalPeriodHomeo (convertedPeriods c hc) (convertedQuotientFrame c hc) fun _ => Set.mem_univ _
+
+theorem period_charts_apply (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) (x : E 4) :
+    nativePeriodChart c hc (z,x) = (z,nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (realForm.embed x)) ∧
+    convertedPeriodChart c hc (z,x) = (z,nativePeriodMap (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 (realForm.embed x)) :=
+  ⟨rfl, rfl⟩
+
+/-- Both period charts are biholomorphic onto `ℍ × ℂ²`. -/
+theorem period_charts_biholomorphic (c : ℂ) (hc : AdmissibleConstant c) :
+    Bihol (vectorAtlas (constructedPeriodInput c hc).periods).charts standardFibreAtlas.charts (nativePeriodChart c hc) ∧
+    Bihol (vectorAtlas (convertedPeriods c hc)).charts standardFibreAtlas.charts (convertedPeriodChart c hc) :=
+  ⟨globalPeriodHomeo_bihol _ _ _, globalPeriodHomeo_bihol _ _ _⟩
+
+private theorem embed_realMat (A : M4) (x : E 4) :
+    realForm.embed ((realMat A).mulVec x) = (A.map (Int.cast : ℤ → ℂ)).mulVec (realForm.embed x) := by
+  funext i
+  simp [realForm, piOfRealCLM, realMat, Matrix.mulVec, dotProduct]
+
+/-- In the native period chart the finite lifts act by `(a_i z, R_i(p(z)) w + Π(p(a_i z)) c_i)` and
+the lattice translations by `w + Π(p(z)) λ`. -/
+theorem native_affine_coordinates (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) (w : Fin 2 → ℂ) :
+    nativePeriodChart c hc (liftHomeo₁ ((nativePeriodChart c hc).symm (z,w))) =
+      (a₁ • z,(!![-1/scalarLift z,0;(1-firstAffineFunction z)/scalarLift z,1]).mulVec w+
+        nativePeriodMap (scalarLift (a₁ • z)) (firstAffineFunction (a₁ • z)) (shiftedSecond c (a₁ • z)) (realForm.embed paperData.shift₁)) ∧
+    nativePeriodChart c hc (liftHomeo₂ ((nativePeriodChart c hc).symm (z,w))) =
+      (a₂ • z,(!![1/scalarLift z,0;-firstAffineFunction z/scalarLift z,1]).mulVec w+
+        nativePeriodMap (scalarLift (a₂ • z)) (firstAffineFunction (a₂ • z)) (shiftedSecond c (a₂ • z)) (realForm.embed paperData.shift₂)) ∧
+    (∀ lam : Λ, nativePeriodChart c hc (translationHomeo lam ((nativePeriodChart c hc).symm (z,w))) =
+      (z,w+nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (fun i => (lam i : ℂ)))) := by
+  set x := ((nativePeriodChart c hc).symm (z,w)).2 with hx
+  have hzx : (nativePeriodChart c hc).symm (z,w) = (z, x) := Prod.ext rfl rfl
+  have hw : nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)
+      (realForm.embed x) = w := by
+    have := (nativePeriodChart c hc).apply_symm_apply (z,w)
+    rw [hzx, (period_charts_apply c hc _ _).1] at this
+    exact congrArg Prod.snd this
+  have ht : scalarLift z ≠ 0 := fun h =>
+    upperTriple_im_ne c z (by simp only [nativeTriple]; rw [h, Complex.zero_im])
+  have h1 := nativeTriple_first c z
+  have h2 := nativeTriple_second c z
+  simp only [nativeTriple, firstTransform, secondTransform, Prod.mk.injEq] at h1 h2
+  refine ⟨?_, ?_, fun lam => ?_⟩
+  · rw [hzx, LatticeData.liftHomeo₁_apply, (period_charts_apply c hc _ _).1]
+    refine Prod.ext rfl ?_
+    change nativePeriodMap (scalarLift (a₁ • z)) (firstAffineFunction (a₁ • z)) (shiftedSecond c (a₁ • z))
+      (realForm.embed ((realMat A₁).mulVec x + paperData.shift₁)) = _
+    rw [map_add, map_add]
+    congr 1
+    rw [nativePeriodMap_apply, embed_realMat, Matrix.mulVec_mulVec, h1.1, h1.2.1, h1.2.2,
+      first_covariance _ _ _ ht, ← Matrix.mulVec_mulVec, ← nativePeriodMap_apply, hw]
+  · rw [hzx, LatticeData.liftHomeo₂_apply, (period_charts_apply c hc _ _).1]
+    refine Prod.ext rfl ?_
+    change nativePeriodMap (scalarLift (a₂ • z)) (firstAffineFunction (a₂ • z)) (shiftedSecond c (a₂ • z))
+      (realForm.embed ((realMat A₂).mulVec x + paperData.shift₂)) = _
+    rw [map_add, map_add]
+    congr 1
+    rw [nativePeriodMap_apply, embed_realMat, Matrix.mulVec_mulVec, h2.1, h2.2.1, h2.2.2,
+      second_covariance _ _ _ ht, ← Matrix.mulVec_mulVec, ← nativePeriodMap_apply, hw]
+  · rw [hzx, translationHomeo_apply, (period_charts_apply c hc _ _).1]
+    refine Prod.ext rfl ?_
+    change nativePeriodMap _ _ _ (realForm.embed (x + realVec lam)) = _
+    rw [map_add, map_add, hw]
+    rfl
 end Center.Native.PeriodConvention
 end
