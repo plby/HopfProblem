@@ -23,23 +23,37 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
   Destination/importer build, Lib audit and 35 separate probes pass.
 
 - Item 5: all 18 access outputs match textually and pass the importing G1 probe.
-  Current commit `Native coefficient and cusp access identities`; no source edits.
+  Commit `90a58d4b`, `Native coefficient and cusp access identities`; no source edits.
+
+- Comprehensive gate at source HEAD `90a58d4b`: full build 10113 jobs, chain
+  9712, audits 9956, G1 producers 9107; G1 consumer exit 0, 1,039 outputs and
+  42 typed examples. All 17 gate commands pass; all 19,358 printed axiom sets
+  are permitted. Census 38 <= 1648; isolation 0/0/0; textual signatures pass;
+  `git diff --check 729e943e HEAD` passes.
+- Closures (total / Shared.Proof.LCP / Hopf): main 103200/0/0,
+  period 78204/0/0, annular 81180/0/0, boundary 79430/0/0,
+  marked cusp 79906/0/0, relative filling 80039/0/0. Each C3 total drops by four:
+  the two archived nonconstancy proofs, the retained auxiliary-holomorphy theorem
+  and its otherwise-unneeded `Nat.ofNat_nonneg'._simp_1` dependency. The narrow
+  closure diagnostic confirms the latter two for all five outputs.
+- Final verification: this commit, `Native period plane axiom and dependency
+  closures`, updates only the receipt and this progress file. Completion logs,
+  structured results and checksums are in
+  `/home/goblin/seats/stage6-complex-C3-amend/scratch/completion/`.
 
 ## In progress
-- Comprehensive gate started at source HEAD `3d05d154`; standard build paused
-  by exact global PIDs 492098 (Lake) and 492914 (Lean) after another seat began
-  using cores 16–19. Await coordinator reservation or shared-lock mechanism.
-  Driver: `scratch/final_gate.py`; live log: `scratch/final-gate.log`, in this seat.
+
+None. All five authorized items and the comprehensive gate are complete.
 
 ## Next
-- Complete the standard/chain/audit and aggregate G1 gates; six closure checks.
-- Complete the final receipt in the item-5 commit and hand off for independent GO.
+
+- Independent final-GO review of candidate `06cf0d2f…`, then coordinator integration.
+- If final GO changes a record, a follow-up seat applies that change.
 
 ## Blocked
 
-Shared-core coordination for the remaining comprehensive gate. An asynchronous
-question is pending with the coordinator. No mathematical or Stage-5 return,
-no new hypothesis. Independent final GO remains with its owner.
+None. The resource question is resolved: no shared lock or reservation is needed.
+No mathematical or Stage-5 return, no new hypothesis.
 
 ---
 

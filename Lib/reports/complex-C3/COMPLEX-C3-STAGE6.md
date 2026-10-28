@@ -9961,7 +9961,7 @@ consumer call change or Stage-5 return. Full evidence: `item4.log`, `imports.jso
 
 ### Item 5 — public access outputs and orbit saturation
 
-Commit: this boundary, `Native coefficient and cusp access identities`.
+Commit: `90a58d4b`, `Native coefficient and cusp access identities`.
 No Lean source change. The ledger's exact census is **18 access outputs**:
 15 from N18 and 3 from N33. That total includes `nativeOrbitSaturation`, which
 is a definition: there are 17 lemmas and that definition, rather than nineteen
@@ -10102,7 +10102,130 @@ planar-ball constancy supplier. All 1,039 candidate outputs are checked by fully
 qualified name and have their axiom sets printed. No archive or additional
 production call change is needed for this item.
 
-Final comprehensive gate is in progress at source HEAD `3d05d154`.
-The standard build was paused by exact PID (Lake 492098, Lean 492914) when
-another seat began using cores 16–19. Resource coordination is pending;
-no unrun final gate or closure result is claimed here.
+Coordinator clarification 2026-10-28: “never two lake builds at once” applies
+**per worktree**. Other seats may use cores 16–19 concurrently; no shared lock
+or reservation is needed. The earlier pause applied that rule too broadly.
+The saved processes no longer existed on resumption, so the full sequential
+gate was restarted at `90a58d4b` (same Lean sources as `3d05d154`). Interrupted
+logs are preserved; completion evidence is under seat `scratch/completion/`.
+
+### Comprehensive gate — 2026-10-28
+
+Source HEAD: `90a58d4b0fd1fbf781676deed169bf8cdad9168f` (identical Lean sources
+to `3d05d154`). Final verification changes only this receipt and `PROGRESS.md`.
+The guarded wrapper, required Git environment and cores 16–19 were used for
+every command, sequentially within this worktree. For these completion runs,
+`TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch/completion`.
+The driver is `completion/final_gate.py`; `completion/final-gate.json` records
+the exact command, exit status, elapsed seconds and axiom results for every run.
+
+| Command through `lake.sh` | Result | Printed axiom sets | Disallowed sets |
+|---|---|---:|---:|
+| `build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` | `Build completed successfully (10113 jobs).` | 8745 | 0 |
+| `build Solution S6Shortcuts S6 Challenge` | `Build completed successfully (9712 jobs).` | 1 | 0 |
+| `build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` | `Build completed successfully (9956 jobs).` | 9573 | 0 |
+| `build` all 50 destination modules imported by `G1-PROBE.lean` | `Build completed successfully (9107 jobs).` | 0 | 0 |
+| `env lean .../completion/G1-PROBE.lean` | exit 0 | 1039 | 0 |
+
+All printed axiom sets are subsets of `[propext, Classical.choice, Quot.sound]`.
+The pre-existing sanctioned `Challenge.lean` placeholder is unchanged. No package
+update, checkout mutation or wrapper guard failure occurred.
+
+The separately importing G1 consumer checks all 1,039 candidate outputs across
+all 51 nodes, with 42 typed examples exercising the amended interfaces and
+their consumers. It is byte-identical to the prepared importing probe:
+SHA-256 `698d631427372ba222043e92062e2e99cfd243f836c014abdc241e3391142c9a`.
+All 29 complete source headers in this amendment compare textually with the
+candidate modulo whitespace: ten shortened signatures, strengthened N28 and
+eighteen access outputs. Old headers were compared with `729e943e`; the
+results are in `completion/textual-signatures.log` and `completion/signatures.json`.
+
+Other completed checks:
+
+```text
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+Lib / Shared / Center isolation violations: 0 / 0 / 0
+Production imports of Unused: 0
+Changed Lean files scanned for forbidden stand-ins: 13; violations: 0
+Frozen-directory scope: PASS
+Ledger / textbook / decomposition hashes: unchanged
+git diff --check 729e943e HEAD: exit 0
+```
+
+The isolation greps use the recorded import boundaries, including optional
+`public`/`private` and `all` import syntax. All three `rg` calls return 1 with
+no matches. Evidence is in `completion/isolation.json`, `completion/census.log`,
+`completion/source-checks.json` and `completion/source-checks.log`.
+
+All 17 sequential gate commands exited 0 (`GATE_EXIT=0`). The full run prints
+19,358 permitted axiom sets, including repeated checks in the root and audit
+builds; there are no disallowed sets. All twelve closure commands use
+`scripts/closure_count.lean`, one command per declaration and forbidden module
+prefix. Exact module/declaration arguments are preserved in `final-gate.json`.
+
+```text
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.constructedPeriodInput: 78204 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78204 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81180 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81180 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79430 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79430 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79906 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79906 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80039 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80039 constants, 0 from modules with prefix Hopf
+```
+
+| Declaration | At `729e943e` | Amended | Change | LCP / Hopf |
+|---|---:|---:|---:|---:|
+| `Center.Native.mathoverflow_1973_of_native` | 103200 | 103200 | 0 | 0 / 0 |
+| `Center.Native.Complex.constructedPeriodInput` | 78208 | 78204 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeAnnularComparison_smooth` | 81184 | 81180 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeBoundaryComparison_isotopy` | 79434 | 79430 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeMarkedCuspReceipt_exists` | 79910 | 79906 | −4 | 0 / 0 |
+| `Center.Native.Complex.relativeFilledComparison_zero_framing` | 80043 | 80039 | −4 | 0 / 0 |
+
+The four-constant decrease in each C3 closure is accounted for by the shortened
+N19/N21 proof applications. The two nonconstancy proofs
+`nativeCoarse_nonconstant` and `nativeScalar_nonconstant` are no longer passed
+to the differential-ratio/sphere-coordinate suppliers; both are preserved
+verbatim in `Unused/Center/Native/Complex/CoefficientLine.lean`. Dropping the
+unused `hG` argument from `squareRoot_character_from_order` also removes the
+dependency on `Center.Native.Complex.nativeAuxiliaryG_holomorphic` and its
+otherwise-unneeded Mathlib proof constant `Nat.ofNat_nonneg'._simp_1`.
+
+The narrow importing diagnostic `completion/closure_explanation.lean` confirms
+for each of the five amended closures that the retained holomorphy theorem is
+absent and that adding its dependency closure adds exactly those latter two
+constants. Its source proof is identical to `729e943e`; it remains the public
+N21 output required by the candidate. Diagnostic exit: 0; full output:
+`completion/closure-explanation.log`. Thus the smaller counts reflect removed
+proof arguments, not retired promised outputs or new analytic inputs. The main
+native theorem's closure remains exactly 103200/0/0.
+
+The gate validator reports:
+
+```text
+GATE_VALIDATED: 17/17 commands, six matching closure pairs, zero forbidden dependencies
+Printed permitted axiom sets: 19358
+```
+
+Evidence inventory: `completion/SHA256SUMS`; structured closure comparison:
+`completion/closure-summary.json`. The five item commits are `423ffc10`,
+`f0b4b711`, `c2a02de7`, `3d05d154`, `90a58d4b`. This final verification commit,
+`Native period plane axiom and dependency closures`, changes only this receipt
+and `PROGRESS.md`; all Lean sources were checked at `90a58d4b`.
+
+**Complete for the authorized candidate.** No Stage-5 or Stage-1–3 return,
+no new registered hypothesis and no unimplemented candidate record in scope.
+N43 remains in Lib, N45 is unchanged, and the eighteen recorded access outputs
+(seventeen lemmas and `nativeOrbitSaturation`) are verified. L8, global frames
+and N22's remaining `F` parameter remain outside the authorized amendment.
+The independent reviewer owns final GO for candidate `06cf0d2f…`; if that
+review changes a record, a follow-up seat must apply it. The coordinator owns
+integration. No merge, rebase or push was performed.
+
+Model: GPT-6 (Codex), effort xhigh. Emotional state: +90 — clear and complete.
