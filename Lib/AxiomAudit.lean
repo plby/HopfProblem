@@ -15765,3 +15765,15 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.preciselyInvariant_biholomorphic
 #check @ComplexGeometry.Finite.proper_through_projection
 #print axioms ComplexGeometry.Finite.proper_through_projection
+#check @ComplexGeometry.Finite.residualAction
+#print axioms ComplexGeometry.Finite.residualAction
+#check @ComplexGeometry.Finite.residualAction_formula
+#print axioms ComplexGeometry.Finite.residualAction_formula
+#check @ComplexGeometry.Finite.quotientInStages
+#print axioms ComplexGeometry.Finite.quotientInStages
+#check @ComplexGeometry.Finite.quotientInStages_mk
+#print axioms ComplexGeometry.Finite.quotientInStages_mk
+#check @ComplexGeometry.Finite.quotientInStages_orbits
+#print axioms ComplexGeometry.Finite.quotientInStages_orbits
+#check @ComplexGeometry.Finite.quotientInStages_biholomorphic
+#print axioms ComplexGeometry.Finite.quotientInStages_biholomorphic

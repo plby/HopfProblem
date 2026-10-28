@@ -105,3 +105,9 @@ Outputs: restrictedAction, restrictedAction_formula, preciselyInvariantAtlas, re
 Outputs: proper_through_projection (the file's outer noncomputable section, previously open to end of file, is closed before the recorded context so that its universe line is verbatim). Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N10 — `Lib/Geometry/Complex/QuotientInStages.lean`
+
+Outputs: residualAction, residualAction_formula, quotientInStages, quotientInStages_mk, quotientInStages_orbits, quotientInStages_biholomorphic (6). The homeomorphism uses only the universal property of the quotient topologies (no openness, so no extra instance enters the recorded type). Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=6 mismatch=0`; 6 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
