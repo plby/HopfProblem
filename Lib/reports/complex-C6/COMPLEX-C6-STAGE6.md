@@ -175,3 +175,13 @@ Outputs `markedOpenAtlas` (literally `constructedOpenAtlas c hc`), `markedOpenAt
 C4 finite-point suppliers are not needed for these three statements. Import added:
 `Center.Native.Complex.PeriodOpenCenter`. Focused check `lake.sh build Center.Native.Complex.MarkedOpenCenter
 Center.Proof.AxiomAudit`: exit 0; `#print axioms` of all three: `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N05 — `Center/Native/Complex/RestrictedCover.lean` (new, legacy)
+
+Outputs `smallCap`, `smallOverlap`, `smallEnd`, `smallCollar`, `smallInclusion`, `smallCover`; signatures
+and representations as recorded (the open-set proofs are `isOpen_lt`, the small-collar membership is
+N01's height equation). The cover is `Topology.restrict_openEmbedding_cover` (N04) applied with
+`U = smallCap δ`; mixed equality, punctured image and projection come from N01. The hypothesis
+`hδone` is part of the recorded signature but not needed (scoped `linter.unusedVariables` off).
+Focused check `lake.sh build Center.Native.Complex.RestrictedCover Center.Proof.AxiomAudit`: exit 0;
+`#print axioms` of all 6: `[propext, Classical.choice, Quot.sound]`.

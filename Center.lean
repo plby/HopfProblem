@@ -205,6 +205,7 @@ import Center.Native.Complex.FixedCarrierTopology
 import Center.Native.Complex.MarkedPeriods
 import Center.Native.Complex.PeriodicFan
 import Center.Native.Complex.MarkedOpenCenter
+import Center.Native.Complex.RestrictedCover
 
 /-!
 # `Center`: material specific to the center construction

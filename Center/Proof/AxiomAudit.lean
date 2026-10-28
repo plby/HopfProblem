@@ -209,6 +209,7 @@ import Center.Native.Complex.FixedCarrierTopology
 import Center.Native.Complex.MarkedPeriods
 import Center.Native.Complex.PeriodicFan
 import Center.Native.Complex.MarkedOpenCenter
+import Center.Native.Complex.RestrictedCover
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5309,3 +5310,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.markedOpenAtlas_eq
 #check @Center.Native.Complex.FixedCarrier.markedOpen_projection
 #print axioms Center.Native.Complex.FixedCarrier.markedOpen_projection
+/-! ## `Center.Native.Complex.RestrictedCover` -/
+#check @Center.Native.Complex.FixedCarrier.smallCap
+#print axioms Center.Native.Complex.FixedCarrier.smallCap
+#check @Center.Native.Complex.FixedCarrier.smallOverlap
+#print axioms Center.Native.Complex.FixedCarrier.smallOverlap
+#check @Center.Native.Complex.FixedCarrier.smallEnd
+#print axioms Center.Native.Complex.FixedCarrier.smallEnd
+#check @Center.Native.Complex.FixedCarrier.smallCollar
+#print axioms Center.Native.Complex.FixedCarrier.smallCollar
+#check @Center.Native.Complex.FixedCarrier.smallInclusion
+#print axioms Center.Native.Complex.FixedCarrier.smallInclusion
+#check @Center.Native.Complex.FixedCarrier.smallCover
+#print axioms Center.Native.Complex.FixedCarrier.smallCover
