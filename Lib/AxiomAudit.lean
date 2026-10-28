@@ -16421,3 +16421,8 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.quotient_analytic
 #check @JacobiTheta.quotient_product
 #print axioms JacobiTheta.quotient_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Modular` (K8 N09) -/
+#check @JacobiTheta.odd_parameter_add_one
+#print axioms JacobiTheta.odd_parameter_add_one
+#check @JacobiTheta.odd_inversion
+#print axioms JacobiTheta.odd_inversion
