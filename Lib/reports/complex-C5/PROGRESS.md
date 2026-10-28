@@ -249,15 +249,22 @@ all earlier "Next" lists.
   review §6 ranks): `3b1c6e4d`.
 - Item 6 (`mathoverflow_1973_of_native_realization` in `W4W1/NativeCircuit.lean`; `P.closed` and
   `closedCenter` definitionally equal; closure 118869 / 0 Hopf / 0 Shared.Proof.LCP): `938371aa`.
-- Item 6b (`zeroHomeomorph`, `nativeZeroFilled` public in `FilledCuspComparison.lean`): this commit.
+- Item 6b (`zeroHomeomorph`, `nativeZeroFilled` public in `FilledCuspComparison.lean`): `518f1e5a`.
+- Item 7: receipt section "Review fixes 2026-10-30 (C5 tail) and the endpoint application" of
+  `COMPLEX-C5-STAGE6.md`, final check: this commit.
+- Final gate passed: comprehensive 10192 jobs, `W4W1.AxiomAudit` 9831, chain 9758, census 38,
+  isolation 0/0/0, `git diff --check` clean.
+- Closures: `mathoverflow_1973_of_native_realization` 118869 / 0 / 0; `native_analytic_realization`
+  85099 / 0 / 0; `native_marked_cusp_receipt` 85278 / 0 / 0; `mathoverflow_1973_of_native`
+  103200 / 0 / 0.
 
 ### In progress
 
-- Item 7 (receipt, final gate).
+- Nothing. Complete.
 
 ### Next
 
-- Item (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
+- Coordinator: merge `seat/stage6-complex-C5-5`; update the placeholder register for P11.
 
 ### Blocked
 

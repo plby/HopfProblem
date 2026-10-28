@@ -3359,3 +3359,58 @@ F2–F5 low). Contract: the recertified ledger `8e430113…`; no recorded statem
   its statement now names the horocyclic base point `horoPoint P.R _ θ ⟨r, _⟩` instead of the private
   abbreviation `nativeAnnularBase`, definitionally the same); FREE `ComplexGeometry.hol_comp`,
   `ComplexGeometry.Bihol.symm`, `ComplexGeometry.Bihol.trans` (`Lib/Geometry/Complex/PeriodBasics.lean`).
+
+### Items
+
+1. F1 — `1f98242c`: the supplier census is 318 declarations resolved; the 26 node identifiers
+   `N03` … `N38` are not declarations (receipt lines of the fifth seat and `SUPPLIER-SIGNATURES.md`
+   corrected; the 26 lines deleted from the scratch probe `complex-C5-5/Suppliers.lean`, now 318
+   `#check` lines).
+2. F2 — `9e3775f4`: `nativeBoundaryMk_surjective` and `nativeAnnularEmbedding_mk` public (same
+   proofs); the branch-private `boundary_rep`, `exists_boundaryMk`, `annularEmbedding_mk` and the
+   inline re-proof in `attachment_annular_formula` deleted (never landed).
+3. F3 — `a36d8ec8`: `hol_comp`, `Bihol.symm`, `Bihol.trans` in `Lib/Geometry/Complex/PeriodBasics.lean`
+   (FREE, probed); the four private copies deleted. Deviation: the composition lemma is named
+   `hol_comp`, not `Hol.comp` — a `ComplexGeometry.Hol.comp` would capture the dot notation `h.comp`
+   on `Hol` terms (28 sites, e.g. `Geometry.lean:972`, `CountableFan.lean:630`) with incompatible
+   arguments.
+4. F4/F5 — `a48ded46`: blank-line runs collapsed in `CuspAttachment.lean` and `FilledCuspComparison.lean`
+   (the two new files that had them); the Unused `maxHeartbeats` note added to the Unused-move section.
+5. Ledger notes — `3b1c6e4d` (section above).
+6. Endpoint application — `938371aa`: `Center.Native.mathoverflow_1973_of_native_realization
+   (P : Placeholders)` in `W4W1/NativeCircuit.lean` (imports `Center.Native.Complex.CuspAnalyticRealization`),
+   `:= mathoverflow_1973_of_native P (Classical.choice native_analytic_realization)`; `P.closed` and
+   `closedCenter` are definitionally equal (accepted by the kernel, no bridge). Probed in
+   `W4W1/AxiomAudit.lean`: `[propext, Classical.choice, Quot.sound]`. `Challenge.lean`,
+   `W4W1/LegacyAnalyticRealization.lean`, `Center/Native/PLACEHOLDERS.md` untouched.
+6b. `518f1e5a`: `zeroHomeomorph` and `nativeZeroFilled` public (coordinator decision; section above).
+7. This receipt; `PROGRESS.md` complete.
+
+### Final check (review fixes)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10192 jobs).` 9911 `#print axioms` lines, all within
+  `[propext, Classical.choice, Quot.sound]` (42 without axioms; 0 `sorryAx`).
+  `lake.sh build W4W1.AxiomAudit` — 9831 jobs, 2646 axiom lines, all within the three.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9758 jobs).`
+  (only the sanctioned `Challenge.lean:42` `sorry` warning).
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: `Lib` importing `Shared`/`Hopf`/`Center`/`W4W1`: 0; `Shared` importing `Hopf`/`Center`: 0;
+  `Center` importing `Hopf`: 0; nothing imports `Unused`; `git diff --stat 75971594 HEAD -- Hopf`: empty.
+- `git diff --check 75971594 HEAD` — clean. No `sorry`/`axiom`/`opaque`/`native_decide` added;
+  `maxHeartbeats` only in the verbatim Unused module.
+
+Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP`):
+
+- **`Center.Native.mathoverflow_1973_of_native_realization` (`W4W1.NativeCircuit`): 118869 constants,
+  0 / 0** — the statement of `Challenge.lean` from the native circuit and the native realization,
+  under the topological placeholders only. (The review's probe counted 118874 with a separate
+  `nativeRealization` def and before F2/F3: −1 for the def, −4 for the deduplicated lemmas.)
+- `Center.Native.Complex.CuspFilling.native_analytic_realization` (N31): 85099 constants, 0 / 0
+  (85103 before; −4 from F2/F3: seven private copies replaced by five shared lemmas, two of which
+  were already in the closure).
+- `Center.Native.Complex.CuspFilling.native_marked_cusp_receipt` (N39): 85278 constants, 0 / 0 (85282
+  before, same −4).
+- `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 / 0 (unchanged).
+
+Model: Claude Opus 5.5; effort: high.
