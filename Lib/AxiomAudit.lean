@@ -15558,3 +15558,16 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.rowHermitian
 #check @HolomorphicGraph.musical_hermitian_scale
 #print axioms HolomorphicGraph.musical_hermitian_scale
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N23) -/
+
+#check @HolomorphicGraph.hermitian_inertia
+#print axioms HolomorphicGraph.hermitian_inertia
+#check @HolomorphicGraph.inertia_congruence
+#print axioms HolomorphicGraph.inertia_congruence
+#check @HolomorphicGraph.inertia_scaling
+#print axioms HolomorphicGraph.inertia_scaling
+#check @HolomorphicGraph.inertia_locally_constant
+#print axioms HolomorphicGraph.inertia_locally_constant
+#check @HolomorphicGraph.inertia_connected
+#print axioms HolomorphicGraph.inertia_connected

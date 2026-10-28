@@ -29,7 +29,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B19 | 2e3ec4e1 | Lib.Geometry.Complex.GraphNormalization |
 | B20 | 038edf36 | Lib.Geometry.Complex.GraphNormalization |
 | B21 | f6dd0130 | Lib.Geometry.Complex.GraphNormalization |
-| B22 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B22 | 6eec1952 | Lib.Geometry.Complex.GraphNormalization |
+| B23 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -37,7 +38,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B23 (N23: inertia, congruence and local constancy).
+- B24 (N24: real symmetric metric and doubled signature).
 
 ## Blocked / returns
 

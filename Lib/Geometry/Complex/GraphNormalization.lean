@@ -2745,4 +2745,393 @@ theorem musical_hermitian_scale (K : Matrix (Fin n) (Fin n) ℝ)
 
 end N22
 
+section N23
+variable {n : ℕ}
+
+private theorem positiveIndex_bdd (H : Matrix (Fin n) (Fin n) ℂ) :
+    BddAbove {d : ℕ | ∃ P : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ P = d ∧
+      ∀ v ∈ P, v ≠ 0 → 0 < (firstLinearPairing H v v).re} := by
+  refine ⟨n, ?_⟩
+  rintro _ ⟨P, rfl, -⟩
+  exact (Submodule.finrank_le P).trans (by rw [Module.finrank_fin_fun])
+
+private theorem le_positiveIndex (H : Matrix (Fin n) (Fin n) ℂ) (P : Submodule ℂ (Fin n → ℂ))
+    (hP : ∀ v ∈ P, v ≠ 0 → 0 < (firstLinearPairing H v v).re) :
+    Module.finrank ℂ P ≤ positiveIndex H :=
+  le_csSup (positiveIndex_bdd H) ⟨P, rfl, hP⟩
+
+private theorem exists_positive_subspace (H : Matrix (Fin n) (Fin n) ℂ) :
+    ∃ P : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ P = positiveIndex H ∧
+      ∀ v ∈ P, v ≠ 0 → 0 < (firstLinearPairing H v v).re :=
+  Nat.sSup_mem (s := {d : ℕ | ∃ P : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ P = d ∧
+      ∀ v ∈ P, v ≠ 0 → 0 < (firstLinearPairing H v v).re})
+    ⟨0, ⊥, finrank_bot _ _, fun _ hv hne => absurd ((Submodule.mem_bot ℂ).1 hv) hne⟩
+    (positiveIndex_bdd H)
+
+private theorem firstLinearPairing_neg (H : Matrix (Fin n) (Fin n) ℂ) (v w : Fin n → ℂ) :
+    firstLinearPairing (-H) v w = -firstLinearPairing H v w := by
+  simp [firstLinearPairing, Matrix.neg_mulVec]
+
+private theorem firstLinearPairing_add (A B : Matrix (Fin n) (Fin n) ℂ) (v w : Fin n → ℂ) :
+    firstLinearPairing (A + B) v w = firstLinearPairing A v w + firstLinearPairing B v w := by
+  simp [firstLinearPairing, Matrix.add_mulVec, dotProduct_add]
+
+/-- A positive and a negative subspace meet in zero, so the two indices add up to at most `n`. -/
+private theorem positiveIndex_add_le (H : Matrix (Fin n) (Fin n) ℂ) :
+    positiveIndex H + positiveIndex (-H) ≤ n := by
+  obtain ⟨P, hP, hPpos⟩ := exists_positive_subspace H
+  obtain ⟨N, hN, hNpos⟩ := exists_positive_subspace (-H)
+  have hdis : P ⊓ N = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro v hv
+    by_contra hne
+    have h1 := hPpos v (Submodule.mem_inf.1 hv).1 hne
+    have h2 := hNpos v (Submodule.mem_inf.1 hv).2 hne
+    rw [firstLinearPairing_neg, Complex.neg_re] at h2
+    linarith
+  have := Submodule.finrank_sup_add_finrank_inf_eq P N
+  rw [hdis, finrank_bot, add_zero] at this
+  have hle := Submodule.finrank_le (P ⊔ N)
+  rw [Module.finrank_fin_fun] at hle
+  omega
+
+private theorem firstLinearPairing_diagonal_re (d : Fin n → ℝ) (v : Fin n → ℂ) :
+    (firstLinearPairing (Matrix.diagonal fun j => (d j : ℂ)) v v).re = ∑ j, d j * ‖v j‖ ^ 2 := by
+  simp only [firstLinearPairing, Matrix.mulVec_diagonal, dotProduct, Complex.re_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Pi.star_apply, mul_left_comm, Complex.star_def, Complex.mul_conj, ← Complex.ofReal_mul,
+    Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+
+/-- The vectors supported on the indices where `p` holds. -/
+private def supported (p : Fin n → Prop) [DecidablePred p] : Submodule ℂ (Fin n → ℂ) :=
+  LinearMap.ker (LinearMap.funLeft ℂ ℂ (Subtype.val : {j // ¬ p j} → Fin n))
+
+private theorem mem_supported (p : Fin n → Prop) [DecidablePred p] (v : Fin n → ℂ) :
+    v ∈ supported p ↔ ∀ j, ¬ p j → v j = 0 := by
+  simp only [supported, LinearMap.mem_ker, funext_iff, LinearMap.funLeft_apply,
+    Pi.zero_apply, Subtype.forall]
+
+private theorem finrank_supported (p : Fin n → Prop) [DecidablePred p] :
+    Module.finrank ℂ (supported p) = Fintype.card {j // p j} := by
+  have h := LinearMap.finrank_range_add_finrank_ker
+    (LinearMap.funLeft ℂ ℂ (Subtype.val : {j // ¬ p j} → Fin n))
+  rw [LinearMap.range_eq_top.2 (LinearMap.funLeft_surjective_of_injective _ _ _
+    Subtype.val_injective), finrank_top, Module.finrank_fintype_fun_eq_card,
+    Module.finrank_fin_fun, Fintype.card_subtype_compl, Fintype.card_fin] at h
+  have hle : Fintype.card {j // p j} ≤ n := by
+    simpa using Fintype.card_subtype_le p
+  rw [supported]
+  omega
+
+/-- The positive index of a diagonal matrix of signs is the number of entries `1`. -/
+private theorem positiveIndex_diagonal (d : Fin n → ℝ) (hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0) :
+    positiveIndex (Matrix.diagonal fun j => (d j : ℂ)) = Fintype.card {j // d j = 1} := by
+  classical
+  refine IsGreatest.csSup_eq ⟨⟨supported (fun j => d j = 1), finrank_supported _, ?_⟩, ?_⟩
+  · intro v hv hne
+    rw [firstLinearPairing_diagonal_re]
+    obtain ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
+      by_contra h
+      push Not at h
+      exact hne (funext h)
+    have hk1 : d k = 1 := by
+      by_contra h
+      exact hk ((mem_supported _ v).1 hv k h)
+    have : ∀ j, d j * ‖v j‖ ^ 2 = ‖v j‖ ^ 2 := by
+      intro j
+      by_cases hj : d j = 1
+      · rw [hj, one_mul]
+      · rw [(mem_supported _ v).1 hv j hj, norm_zero]; ring
+    simp only [this]
+    exact lt_of_lt_of_le (by positivity : 0 < ‖v k‖ ^ 2)
+      (Finset.single_le_sum (f := fun j => ‖v j‖ ^ 2) (fun j _ => by positivity)
+        (Finset.mem_univ k))
+  · rintro _ ⟨P, rfl, hP⟩
+    have hdis : P ⊓ supported (fun j => d j ≠ 1) = ⊥ := by
+      rw [Submodule.eq_bot_iff]
+      intro v hv
+      by_contra hne
+      have h1 := hP v (Submodule.mem_inf.1 hv).1 hne
+      rw [firstLinearPairing_diagonal_re] at h1
+      have : ∀ j, d j * ‖v j‖ ^ 2 ≤ 0 := by
+        intro j
+        rcases hd j with h | h | h
+        · rw [(mem_supported _ v).1 (Submodule.mem_inf.1 hv).2 j (by simp [h]), norm_zero]
+          simp
+        · rw [h]; nlinarith [norm_nonneg (v j)]
+        · rw [h, zero_mul]
+      linarith [Finset.sum_nonpos fun j (_ : j ∈ Finset.univ) => this j]
+    have h1 := Submodule.finrank_sup_add_finrank_inf_eq P (supported fun j => d j ≠ 1)
+    rw [hdis, finrank_bot, add_zero, finrank_supported] at h1
+    have hle := Submodule.finrank_le (P ⊔ supported fun j => d j ≠ 1)
+    rw [Module.finrank_fin_fun] at hle
+    have hc := Fintype.card_subtype_compl (fun j => d j = 1)
+    simp only [Fintype.card_fin] at hc
+    have hc' : Fintype.card {j // d j ≠ 1} = Fintype.card {j // ¬ d j = 1} := rfl
+    have hle2 : Fintype.card {j // d j = 1} ≤ n :=
+      (Fintype.card_subtype_le (fun j => d j = 1)).trans (by simp)
+    omega
+
+private theorem inertia_diagonal (d : Fin n → ℝ) (hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0) :
+    inertia (Matrix.diagonal fun j => (d j : ℂ)) =
+      (Fintype.card {j // d j = 1}, Fintype.card {j // d j = -1}) := by
+  have hneg : -(Matrix.diagonal fun j => (d j : ℂ)) = Matrix.diagonal fun j => ((-d j : ℝ) : ℂ) := by
+    ext i j
+    by_cases h : i = j <;> simp [h]
+  unfold inertia negativeIndex
+  rw [positiveIndex_diagonal d hd, hneg, positiveIndex_diagonal (fun j => -d j)
+    (fun j => by rcases hd j with h | h | h <;> simp [h])]
+  congr 1
+  exact Fintype.card_congr (Equiv.subtypeEquivRight fun j => by constructor <;> intro h <;> linarith)
+
+/-- The linear automorphism of `ℂⁿ` given by an invertible complex matrix. -/
+private def matrixEquiv (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.det ≠ 0) :
+    (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ) :=
+  LinearEquiv.ofBijective A.toLin'
+    ⟨Matrix.mulVec_injective_iff_isUnit.2
+        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hA)),
+      Matrix.mulVec_surjective_iff_isUnit.2
+        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hA))⟩
+
+private theorem firstLinearPairing_congr (H A : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) :
+    firstLinearPairing (A.transpose * H * A.map star) v v =
+      firstLinearPairing H (A.mulVec v) (A.mulVec v) := by
+  unfold firstLinearPairing
+  rw [mulVec_triple, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+  congr 2
+  rw [← star_mulVec_star, star_star]
+
+private theorem inertia_congr (H A : Matrix (Fin n) (Fin n) ℂ) (hA : A.det ≠ 0) :
+    inertia (A.transpose * H * A.map star) = inertia H := by
+  have hpos : ∀ H' : Matrix (Fin n) (Fin n) ℂ,
+      positiveIndex (A.transpose * H' * A.map star) = positiveIndex H' := fun H' =>
+    positiveIndex_congr (matrixEquiv A hA) fun v => firstLinearPairing_congr H' A v
+  unfold inertia negativeIndex
+  rw [hpos, ← hpos (-H), Matrix.mul_neg, Matrix.neg_mul]
+
+/-- Sylvester: a Hermitian matrix is congruent, `Aᵀ H Ā`, to a diagonal matrix of signs, whose
+numbers of `+1` and `-1` are its inertia. -/
+theorem hermitian_inertia (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) :
+    ∃ A : Matrix (Fin n) (Fin n) ℂ, A.det ≠ 0 ∧
+      ∃ d : Fin n → ℝ, (∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0) ∧
+      A.transpose*H*(A.map star) = Matrix.diagonal (fun j => (d j : ℂ)) ∧
+      inertia H = (Fintype.card {j // d j = 1}, Fintype.card {j // d j = -1}) := by
+  set U : Matrix (Fin n) (Fin n) ℂ := ↑hH.eigenvectorUnitary
+  set lam := hH.eigenvalues
+  have hD : U.conjTranspose * H * U = Matrix.diagonal fun j => (lam j : ℂ) := by
+    have := hH.conjStarAlgAut_star_eigenvectorUnitary
+    rw [Unitary.conjStarAlgAut_star_apply] at this
+    simp only [Matrix.star_eq_conjTranspose] at this
+    exact this
+  let sc : Fin n → ℝ := fun j => if lam j = 0 then 1 else (Real.sqrt |lam j|)⁻¹
+  let d : Fin n → ℝ := fun j => if 0 < lam j then 1 else if lam j < 0 then -1 else 0
+  have hsc : ∀ j, 0 < sc j := by
+    intro j
+    simp only [sc]
+    split_ifs with h
+    · exact one_pos
+    · exact inv_pos.2 (Real.sqrt_pos.2 (abs_pos.2 h))
+  have hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0 := by
+    intro j; simp only [d]; split_ifs <;> simp
+  have hscd : ∀ j, sc j * lam j * sc j = d j := by
+    intro j
+    simp only [sc, d]
+    rcases lt_trichotomy (lam j) 0 with h | h | h
+    · rw [if_neg h.ne, if_neg (not_lt.2 h.le), if_pos h, abs_of_neg h]
+      have h1 : Real.sqrt (-lam j) ^ 2 = -lam j := Real.sq_sqrt (by linarith)
+      have h2 : Real.sqrt (-lam j) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
+      field_simp
+      nlinarith
+    · simp [h]
+    · rw [if_neg h.ne', if_pos h, abs_of_pos h]
+      have h1 : Real.sqrt (lam j) ^ 2 = lam j := Real.sq_sqrt h.le
+      have h2 : Real.sqrt (lam j) ≠ 0 := (Real.sqrt_pos.2 h).ne'
+      field_simp
+      nlinarith
+  let S : Matrix (Fin n) (Fin n) ℂ := Matrix.diagonal fun j => (sc j : ℂ)
+  let A : Matrix (Fin n) (Fin n) ℂ := U.map star * S
+  have hAT : A.transpose = S * U.conjTranspose := by
+    simp only [A, S, Matrix.transpose_mul, Matrix.diagonal_transpose]
+    rfl
+  have hAs : A.map star = U * S := by
+    ext i j
+    simp [A, S, Matrix.mul_apply, Matrix.diagonal_apply]
+  have hkey : A.transpose * H * A.map star = Matrix.diagonal fun j => (d j : ℂ) := by
+    rw [hAT, hAs]
+    calc S * U.conjTranspose * H * (U * S) = S * (U.conjTranspose * H * U) * S := by
+          simp only [Matrix.mul_assoc]
+      _ = Matrix.diagonal fun j => (d j : ℂ) := by
+          rw [hD, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+          congr 1
+          ext j
+          rw [← hscd j]
+          push_cast
+          ring
+  have hUdet : U.det ≠ 0 := by
+    have hu : U ∈ Matrix.unitaryGroup (Fin n) ℂ := hH.eigenvectorUnitary.2
+    have := Matrix.det_of_mem_unitary hu
+    intro h0
+    rw [h0] at this
+    simpa using Unitary.star_mul_self_of_mem this
+  have hAdet : A.det ≠ 0 := by
+    simp only [A, S, Matrix.det_mul, Matrix.det_diagonal]
+    refine mul_ne_zero ?_ (Finset.prod_ne_zero_iff.2 fun j _ => by exact_mod_cast (hsc j).ne')
+    have := (starRingEnd ℂ).map_det U
+    rw [show (starRingEnd ℂ).mapMatrix U = U.map star from rfl] at this
+    rw [← this]
+    simpa using hUdet
+  refine ⟨A, hAdet, d, hd, hkey, ?_⟩
+  rw [← inertia_congr H A hAdet, hkey, inertia_diagonal d hd]
+
+/-- Inertia is invariant under congruence `H ↦ Aᵀ H Ā` by an invertible `A`. -/
+theorem inertia_congruence (H A : Matrix (Fin n) (Fin n) ℂ)
+    (hH : H.IsHermitian) (hA : A.det ≠ 0) :
+    inertia (A.transpose*H*(A.map star)) = inertia H :=
+  inertia_congr H A hA
+
+/-- Positive scaling preserves inertia and negative scaling exchanges its entries. -/
+theorem inertia_scaling (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) (k : ℝ) :
+    (0 < k → inertia ((k : ℂ) • H) = inertia H) ∧
+    (k < 0 → inertia ((k : ℂ) • H) = (inertia H).swap) := by
+  have hpos : ∀ (H' : Matrix (Fin n) (Fin n) ℂ) (c : ℝ), 0 < c →
+      inertia ((c : ℂ) • H') = inertia H' := by
+    intro H' c hc
+    set A : Matrix (Fin n) (Fin n) ℂ := (Real.sqrt c : ℂ) • 1
+    have hA : A.det ≠ 0 := by
+      simp only [A, Matrix.det_smul, Matrix.det_one, mul_one]
+      exact pow_ne_zero _ (by exact_mod_cast (Real.sqrt_pos.2 hc).ne')
+    have hAt : A.transpose * H' * A.map star = (c : ℂ) • H' := by
+      have hs : A.map star = A := by
+        ext i j
+        by_cases h : i = j <;> simp [A, h]
+      rw [hs]
+      simp only [A, Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul,
+        Matrix.one_mul, Matrix.mul_one, smul_smul]
+      congr 1
+      rw [← Complex.ofReal_mul, Real.mul_self_sqrt hc.le]
+    rw [← hAt, inertia_congr H' A hA]
+  refine ⟨hpos H k, fun hk => ?_⟩
+  have : (k : ℂ) • H = ((-k : ℝ) : ℂ) • -H := by
+    rw [smul_neg, ← neg_smul]; push_cast; ring_nf
+  rw [this, hpos (-H) (-k) (by linarith)]
+  unfold inertia negativeIndex
+  rw [neg_neg]
+  rfl
+
+private theorem norm_firstLinearPairing_le (M : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) :
+    ‖firstLinearPairing M v v‖ ≤ (∑ i, ∑ j, ‖M i j‖) * ∑ k, ‖v k‖ ^ 2 := by
+  set N := ∑ k, ‖v k‖ ^ 2
+  have hN : ∀ i, ‖v i‖ ^ 2 ≤ N := fun i =>
+    Finset.single_le_sum (f := fun k => ‖v k‖ ^ 2) (fun k _ => by positivity) (Finset.mem_univ i)
+  unfold firstLinearPairing
+  simp only [dotProduct, Matrix.mulVec, Finset.mul_sum, Finset.sum_mul]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => (norm_sum_le _ _).trans
+    (Finset.sum_le_sum fun j _ => ?_))
+  rw [norm_mul, norm_mul, Pi.star_apply, norm_star]
+  have h1 := hN i
+  have h2 := hN j
+  have : ‖v i‖ * ‖v j‖ ≤ N := by nlinarith [norm_nonneg (v i), norm_nonneg (v j)]
+  nlinarith [norm_nonneg (M i j), norm_nonneg (v i), norm_nonneg (v j)]
+
+/-- A matrix close to a diagonal matrix with entries `1` on the support of `p` is positive on the
+vectors supported there. -/
+private theorem positive_of_close (D : Fin n → ℝ) (M : Matrix (Fin n) (Fin n) ℂ)
+    (p : Fin n → Prop) [DecidablePred p] (hD : ∀ j, p j → D j = 1)
+    (hM : ∑ i, ∑ j, ‖(M - Matrix.diagonal fun j => (D j : ℂ)) i j‖ < 1) :
+    ∀ v ∈ supported p, v ≠ 0 → 0 < (firstLinearPairing M v v).re := by
+  intro v hv hne
+  have hsplit : M = Matrix.diagonal (fun j => (D j : ℂ)) +
+      (M - Matrix.diagonal fun j => (D j : ℂ)) := by abel
+  rw [hsplit, firstLinearPairing_add, Complex.add_re, firstLinearPairing_diagonal_re]
+  have hdiag : ∑ j, D j * ‖v j‖ ^ 2 = ∑ j, ‖v j‖ ^ 2 := by
+    refine Finset.sum_congr rfl fun j _ => ?_
+    by_cases hj : p j
+    · rw [hD j hj, one_mul]
+    · rw [(mem_supported p v).1 hv j hj, norm_zero]; ring
+  rw [hdiag]
+  have hNpos : 0 < ∑ j, ‖v j‖ ^ 2 := by
+    obtain ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
+      by_contra h
+      push Not at h
+      exact hne (funext h)
+    exact lt_of_lt_of_le (by positivity)
+      (Finset.single_le_sum (f := fun j => ‖v j‖ ^ 2) (fun j _ => by positivity)
+        (Finset.mem_univ k))
+  have hb := norm_firstLinearPairing_le (M - Matrix.diagonal fun j => (D j : ℂ)) v
+  have hre := Complex.abs_re_le_norm (firstLinearPairing (M - Matrix.diagonal fun j => (D j : ℂ)) v v)
+  have := abs_le.1 (hre.trans hb)
+  nlinarith
+
+/-- The inertia of a continuous family of nondegenerate Hermitian matrices is locally constant. -/
+theorem inertia_locally_constant {S : Type s} [TopologicalSpace S]
+    (H : S → Matrix (Fin n) (Fin n) ℂ) (hc : Continuous H)
+    (hh : ∀ s, (H s).IsHermitian) (hn : ∀ s, (H s).det ≠ 0) :
+    IsLocallyConstant (fun s => inertia (H s)) := by
+  rw [IsLocallyConstant.iff_eventually_eq]
+  intro s₀
+  obtain ⟨A, hA, d, hd, hAd, -⟩ := hermitian_inertia (H s₀) (hh s₀)
+  have hd0 : ∀ j, d j = 1 ∨ d j = -1 := by
+    have hdet : (Matrix.diagonal fun j => (d j : ℂ)).det ≠ 0 := by
+      rw [← hAd, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+      refine mul_ne_zero (mul_ne_zero hA (hn s₀)) ?_
+      have := (starRingEnd ℂ).map_det A
+      rw [show (starRingEnd ℂ).mapMatrix A = A.map star from rfl] at this
+      rw [← this]
+      simpa using hA
+    rw [Matrix.det_diagonal, Finset.prod_ne_zero_iff] at hdet
+    intro j
+    rcases hd j with h | h | h
+    · exact Or.inl h
+    · exact Or.inr h
+    · exact absurd (by simp [h]) (hdet j (Finset.mem_univ j))
+  set G : S → Matrix (Fin n) (Fin n) ℂ := fun s => A.transpose * H s * A.map star
+  have hG : Continuous G := (continuous_const.matrix_mul hc).matrix_mul continuous_const
+  have hev : ∀ᶠ s in 𝓝 s₀,
+      ∑ i, ∑ j, ‖(G s - Matrix.diagonal fun j => (d j : ℂ)) i j‖ < 1 := by
+    have hcont : Continuous fun s =>
+        ∑ i, ∑ j, ‖(G s - Matrix.diagonal fun j => (d j : ℂ)) i j‖ := by
+      refine continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => ?_
+      exact ((hG.matrix_elem i j).sub continuous_const).norm
+    have hG0 : G s₀ = Matrix.diagonal fun j => (d j : ℂ) := hAd
+    have h0 : (∑ i, ∑ j, ‖(G s₀ - Matrix.diagonal fun j => (d j : ℂ)) i j‖) = 0 := by
+      simp [hG0]
+    exact hcont.continuousAt.eventually (gt_mem_nhds (by simp only [h0]; norm_num))
+  filter_upwards [hev] with s hs
+  show inertia (H s) = inertia (H s₀)
+  rw [← inertia_congr (H s) A hA, ← inertia_congr (H s₀) A hA, hAd, inertia_diagonal d hd]
+  change inertia (G s) = _
+  have hp := le_positiveIndex (G s) _ (positive_of_close d (G s) (fun j => d j = 1)
+    (fun j h => h) hs)
+  have hq := le_positiveIndex (-G s) _ (positive_of_close (fun j => -d j) (-G s)
+    (fun j => d j = -1) (fun j h => by simp [h]) (by
+      have : -G s - (Matrix.diagonal fun j => ((-d j : ℝ) : ℂ)) =
+          -(G s - Matrix.diagonal fun j => (d j : ℂ)) := by
+        ext i j; simp [Matrix.diagonal_apply]; split_ifs <;> simp; ring
+      rw [this]
+      simp only [Matrix.neg_apply, norm_neg]
+      exact hs))
+  rw [finrank_supported] at hp hq
+  have hsum := positiveIndex_add_le (G s)
+  have hcard : Fintype.card {j // d j = 1} + Fintype.card {j // d j = -1} = n := by
+    have hc := Fintype.card_subtype_compl (fun j => d j = 1)
+    have heq : Fintype.card {j // ¬ d j = 1} = Fintype.card {j // d j = -1} :=
+      Fintype.card_congr (Equiv.subtypeEquivRight fun j => by
+        rcases hd0 j with h | h <;> norm_num [h])
+    have hle : Fintype.card {j // d j = 1} ≤ n :=
+      (Fintype.card_subtype_le (fun j => d j = 1)).trans (by simp)
+    simp only [Fintype.card_fin] at hc
+    omega
+  unfold inertia negativeIndex
+  ext <;> simp only <;> omega
+
+/-- On a connected base, a continuous family of nondegenerate Hermitian matrices has constant
+inertia. -/
+theorem inertia_connected {S : Type s} [TopologicalSpace S] [PreconnectedSpace S]
+    (H : S → Matrix (Fin n) (Fin n) ℂ) (hc : Continuous H)
+    (hh : ∀ s, (H s).IsHermitian) (hn : ∀ s, (H s).det ≠ 0) (x y : S) :
+    inertia (H x) = inertia (H y) :=
+  (inertia_locally_constant H hc hh hn).apply_eq_of_preconnectedSpace x y
+
+end N23
+
 end HolomorphicGraph
