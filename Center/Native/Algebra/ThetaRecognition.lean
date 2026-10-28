@@ -10,6 +10,7 @@ import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Mathlib.Analysis.Meromorphic.Order
+import Lib.Geometry.Complex.Surface.CyclicDescent
 
 /-!
 # Theta recognition of the native period functions
@@ -1030,4 +1031,116 @@ theorem auxiliary_cusp (D : ScalarCuspData) :
 
 end Center.Native.ThetaRecognition
 
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+private theorem hol_curveMeromorphic (f : UpperHalfPlane → ℂ) (hf : NativeHol f) :
+    CurveMeromorphic baseAtlas f := by
+  intro x
+  have := hol_analytic f hf x
+  exact this.meromorphicNFAt
+
+private theorem weight_two_order_at (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
+    (p : UpperHalfPlane) (s : Center.Native.Γ) (hs : s • p = p) (ξ : ℂ) (hξ : ξ ≠ 0)
+    (hsW : ∀ z, W (s • z) = period z^2*W z) (c : CenteredCurveChart baseAtlas p)
+    (hrot : (fun w => c.chart (s • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ * w))
+    (ψ : ℂ → ℂ) (hψa : AnalyticAt ℂ ψ 0) (hψ0 : ψ 0 = p)
+    (hcψ : ∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w) (hne : ¬ ∀ z, W z = 0) :
+    ∃ n : ℕ, curveMeromorphicOrder baseAtlas W p = (n : ℤ) ∧ ξ^n = period p ^ 2 := by
+  have htgt : c.chart.target ∈ 𝓝 (0 : ℂ) := by
+    rw [c.target]; exact Metric.ball_mem_nhds 0 c.positive
+  have hsymm (w : ℂ) (hw : w ∈ c.chart.target) :
+      c.chart.symm w = UpperHalfPlane.ofComplex (ψ w) := by
+    rw [← hcψ w hw, UpperHalfPlane.ofComplex_apply]
+  have hcomp (g : UpperHalfPlane → ℂ) (hg : NativeHol g) :
+      AnalyticAt ℂ (g ∘ c.chart.symm) 0 := by
+    have h1 : AnalyticAt ℂ (fun v : ℂ => g (UpperHalfPlane.ofComplex v)) (ψ 0) := by
+      rw [hψ0]; exact hol_analytic g hg p
+    refine (h1.comp hψa).congr ?_
+    filter_upwards [htgt] with w hw
+    simp only [Function.comp_apply, hsymm w hw]
+  set f := W ∘ c.chart.symm
+  have hf : AnalyticAt ℂ f 0 := hcomp W hW
+  have hsymm0 : c.chart.symm 0 = p := by rw [← c.center, c.chart.left_inv c.mem_source]
+  have hfin : analyticOrderAt f 0 ≠ ⊤ := by
+    intro htop
+    apply hne
+    have hz := analyticOrderAt_eq_top.mp htop
+    apply holomorphic_zero_germ baseAtlas W hW p
+    have hcT : Tendsto c.chart (𝓝 p) (𝓝 0) := by
+      have := (c.chart.continuousAt c.mem_source).tendsto
+      rwa [c.center] at this
+    filter_upwards [c.chart.open_source.mem_nhds c.mem_source, hcT.eventually hz] with y hy hyz
+    have : f (c.chart y) = W y := by
+      simp only [f, Function.comp_apply, c.chart.left_inv hy]
+    rw [← this]; exact hyz
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hfin
+  refine ⟨n, ?_, ?_⟩
+  · rw [curveMeromorphicOrder_chart baseAtlas W (hol_curveMeromorphic W hW) p c,
+      hf.meromorphicOrderAt_eq, ← hn]
+    rfl
+  · have ha : AnalyticAt ℂ (fun w => period (c.chart.symm w)^2) 0 :=
+      (hcomp period scalarLift_spec.1).pow 2
+    have hcont : ContinuousAt (fun w => s • c.chart.symm w) 0 :=
+      (continuous_const_smul s).continuousAt.comp
+        (c.chart.continuousAt_symm (by rw [c.target]; exact Metric.mem_ball_self c.positive))
+    have heq : (fun w => f (ξ * w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => period (c.chart.symm w)^2 * f w) := by
+      have hsrc : ∀ᶠ w in 𝓝 (0 : ℂ), s • c.chart.symm w ∈ c.chart.source := by
+        apply hcont.preimage_mem_nhds
+        simp only [hsymm0]
+        rw [hs]
+        exact c.chart.open_source.mem_nhds c.mem_source
+      filter_upwards [hrot, hsrc] with w hw hws
+      simp only [f, Function.comp_apply]
+      rw [← hw, c.chart.left_inv hws, hsW]
+    have hv := varying_character_order f (fun w => period (c.chart.symm w)^2) hf ha
+      (by simp only [hsymm0]; exact pow_ne_zero 2 (period_ne_zero p)) ξ hξ n hn.symm heq
+    simpa only [hsymm0] using hv
+
+private theorem mod_of_pow_eq {ξ : ℂ} {m : ℕ} (hξ : IsPrimitiveRoot ξ m) (hm : 2 < m) (n : ℕ)
+    (h : ξ^n = ξ^2) : n % m = 2 := by
+  have hm0 : 0 < m := by omega
+  apply hξ.pow_inj (Nat.mod_lt n hm0) hm
+  calc ξ^(n % m) = ξ^n := by
+        conv_rhs => rw [← Nat.mod_add_div n m, pow_add, pow_mul, hξ.pow_eq_one]
+        simp
+    _ = ξ^2 := h
+
+/-- A holomorphic function of weight two for the generators vanishes identically or has orders
+congruent to two modulo three and four at the two elliptic points. -/
+theorem native_weight_two_orders (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
+    (h1 : ∀ z, W (Center.Native.a₁ • z) = period z^2*W z)
+    (h2 : ∀ z, W (Center.Native.a₂ • z) = period z^2*W z) :
+    (∀ z, W z = 0) ∨ ∃ n₁ n₂ : ℕ,
+      curveMeromorphicOrder baseAtlas W nativeFirstPoint = (n₁ : ℤ) ∧
+      curveMeromorphicOrder baseAtlas W nativeSecondPoint = (n₂ : ℤ) ∧
+      n₁ % 3 = 2 ∧ n₂ % 4 = 2 ∧ 2 ≤ n₁ ∧ 2 ≤ n₂ := by
+  by_cases hall : ∀ z, W z = 0
+  · exact Or.inl hall
+  right
+  have hξ₁ : IsPrimitiveRoot (Complex.exp (2*Real.pi*Complex.I/3)) 3 := by
+    exact_mod_cast Complex.isPrimitiveRoot_exp 3 (by norm_num)
+  obtain ⟨c₁, -, hrot₁, ψ₁, hψa₁, hψ0₁, hcψ₁⟩ := first_chart
+  obtain ⟨c₂, -, hrot₂, ψ₂, hψa₂, hψ0₂, hcψ₂⟩ := second_chart
+  obtain ⟨n₁, ho₁, hp₁⟩ := weight_two_order_at W hW nativeFirstPoint Center.Native.a₁
+    native_fixed_point_characters.1 _ (Complex.exp_ne_zero _) h1 c₁ hrot₁ ψ₁ hψa₁ hψ0₁ hcψ₁ hall
+  obtain ⟨n₂, ho₂, hp₂⟩ := weight_two_order_at W hW nativeSecondPoint Center.Native.a₂
+    native_fixed_point_characters.2.1 _ Complex.I_ne_zero h2 c₂ hrot₂ ψ₂ hψa₂ hψ0₂ hcψ₂ hall
+  have hv₁ : period nativeFirstPoint ^ 2 = Complex.exp (2*Real.pi*Complex.I/3) ^ 2 := by
+    rw [scalar_finite_input.1, exp_two_pi_mul_I_div_three]
+    ring
+  have hv₂ : period nativeSecondPoint ^ 2 = Complex.I ^ 2 := by
+    rw [scalar_finite_input.2.1]; ring
+  have hm₁ := mod_of_pow_eq hξ₁ (by norm_num) n₁ (hp₁.trans hv₁)
+  have hm₂ := mod_of_pow_eq Complex.isPrimitiveRoot_I (by norm_num) n₂ (hp₂.trans hv₂)
+  exact ⟨n₁, n₂, ho₁, ho₂, hm₁, hm₂, by omega, by omega⟩
+
+end Center.Native.ThetaRecognition
 end
