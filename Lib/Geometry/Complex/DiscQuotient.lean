@@ -36,6 +36,12 @@ def discOpen (r : ℝ) : Opens ℂ := ⟨Metric.ball 0 r,Metric.isOpen_ball⟩
 def discAtlas (r : ℝ) : Atlas ℂ (discOpen r) :=
   restrictedAtlas ⟨inferInstance,inferInstance⟩ (discOpen r)
 
+/-- Membership in the open disc of radius `ρ`. -/
+theorem mem_discOpen_iff (ρ : ℝ) (w : ℂ) :
+    w ∈ discOpen ρ ↔ ‖w‖ < ρ := by
+  show w ∈ Metric.ball (0 : ℂ) ρ ↔ _
+  rw [Metric.mem_ball, dist_zero_right]
+
 private theorem rotate_mem {r : ℝ} {m : ℕ} (hm : 0 < m) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ m)
     (k : ℕ) (z : discOpen r) : ζ^k*z.val ∈ discOpen r := by
   show ζ^k*z.val ∈ Metric.ball (0 : ℂ) r

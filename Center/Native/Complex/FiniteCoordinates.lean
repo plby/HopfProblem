@@ -102,50 +102,34 @@ theorem native_multiplier_primitive (i : Fin 2) : IsPrimitiveRoot (nativeMultipl
 /-- The Euclidean radius `tanh(r/2)` of the Cayley image of the hyperbolic disc of radius `r`. -/
 def cayleyRadius (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) : ℝ := Real.tanh (r.val/2)
 
-/-- The Cayley coordinate has modulus `tanh(d/2)` at hyperbolic distance `d` from the centre. -/
-theorem norm_cayley (p z : UpperHalfPlane) :
-    ‖(ComplexGeometry.Finite.cayleyHomeomorph p z).val‖ = Real.tanh (dist z p/2) := by
-  set v := (StabilizerNeighborhood.hyperbolicExp p).symm z
-  have hz : StabilizerNeighborhood.hyperbolicExp p v = z := Homeomorph.apply_symm_apply _ z
-  have hc : (ComplexGeometry.Finite.cayleyHomeomorph p z).val =
-      StabilizerNeighborhood.discCoord p.im v := by
-    show StabilizerNeighborhood.cayleyInv p z = _
-    rw [← hz, StabilizerNeighborhood.hyperbolicExp_coe,
-      StabilizerNeighborhood.cayleyInv_cayley p (StabilizerNeighborhood.norm_discCoord_lt_one _ v)]
-  rw [hc, StabilizerNeighborhood.norm_discCoord_of_pos p.im_pos, dist_comm, ← hz,
-    StabilizerNeighborhood.hyperbolicExp_distance]
-  congr 1
-  field_simp
-
 /-- A point lies in the hyperbolic disc of radius `r` about `pᵢ` exactly when its Cayley coordinate
 has modulus less than `tanh(r/2)`. -/
 theorem mem_disc_iff_cayley (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i)
     (z : UpperHalfPlane) :
     z ∈ Center.Native.FinitePoint.Charts.disc i r ↔
       ‖(ComplexGeometry.Finite.cayleyHomeomorph (point i) z).val‖ < cayleyRadius i r := by
-  rw [mem_disc_iff, norm_cayley, cayleyRadius, Real.strictMono_tanh.lt_iff_lt]
+  rw [mem_disc_iff, ComplexGeometry.Finite.norm_cayley, cayleyRadius, Real.strictMono_tanh.lt_iff_lt]
   constructor <;> intro h <;> linarith
 
 /-- The Cayley radius is less than one. -/
 theorem cayleyRadius_lt_one (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) :
     cayleyRadius i r < 1 := Real.tanh_lt_one _
 
-/-- Membership in the open disc of radius `ρ`. -/
-theorem mem_discOpen_iff (ρ : ℝ) (w : ℂ) :
-    w ∈ ComplexGeometry.Finite.discOpen ρ ↔ ‖w‖ < ρ := by
-  show w ∈ Metric.ball (0 : ℂ) ρ ↔ _
-  rw [Metric.mem_ball, dist_zero_right]
+/-- The Euclidean disc of radius `tanh(r/2)` lies in the unit disc. -/
+theorem mem_discOpen_one_of_mem {i : Fin 2} {r : Center.Native.FinitePoint.Charts.Radius i}
+    {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r)) : w ∈ ComplexGeometry.Finite.discOpen 1 :=
+  (ComplexGeometry.Finite.mem_discOpen_iff _ _).2
+    ((ComplexGeometry.Finite.mem_discOpen_iff _ _).1 hw |>.trans (cayleyRadius_lt_one i r))
 
 /-- The Cayley coordinate of the hyperbolic disc of radius `r` about `pᵢ`, onto the Euclidean disc
 of radius `tanh(r/2)`. -/
 def nativeDiscCoordinate (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) : Center.Native.FinitePoint.Charts.disc i r ≃ₜ ComplexGeometry.Finite.discOpen (cayleyRadius i r) where
   toFun z := ⟨(ComplexGeometry.Finite.cayleyHomeomorph (point i) z.val).val,
-    (mem_discOpen_iff _ _).2 ((mem_disc_iff_cayley i r z.val).1 z.property)⟩
+    (ComplexGeometry.Finite.mem_discOpen_iff _ _).2 ((mem_disc_iff_cayley i r z.val).1 z.property)⟩
   invFun w := ⟨(ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm
-      ⟨w.val, (mem_discOpen_iff _ _).2 (((mem_discOpen_iff _ _).1 w.property).trans
-        (cayleyRadius_lt_one i r))⟩, by
+      ⟨w.val, mem_discOpen_one_of_mem w.property⟩, by
     rw [mem_disc_iff_cayley, Homeomorph.apply_symm_apply]
-    exact (mem_discOpen_iff _ _).1 w.property⟩
+    exact (ComplexGeometry.Finite.mem_discOpen_iff _ _).1 w.property⟩
   left_inv z := by
     apply Subtype.ext
     show (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm
@@ -188,15 +172,13 @@ theorem nativeDiscCoordinate_biholomorphic (i : Fin 2) (r : Center.Native.Finite
     have hincl : Hol (ComplexGeometry.Finite.discAtlas (cayleyRadius i r)).charts
         (ComplexGeometry.Finite.discAtlas 1).charts
         (fun w : ComplexGeometry.Finite.discOpen (cayleyRadius i r) =>
-          (⟨w.val, (mem_discOpen_iff _ _).2 (((mem_discOpen_iff _ _).1 w.property).trans
-            (cayleyRadius_lt_one i r))⟩ : ComplexGeometry.Finite.discOpen 1)) :=
+          (⟨w.val, mem_discOpen_one_of_mem w.property⟩ : ComplexGeometry.Finite.discOpen 1)) :=
       (hol_restricted_iff (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
         (ComplexGeometry.Finite.discOpen 1) (ComplexGeometry.Finite.discAtlas (cayleyRadius i r))
         _).2 hvρ
     show Hol _ _ (⇑(ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ∘
       (fun w : ComplexGeometry.Finite.discOpen (cayleyRadius i r) =>
-          (⟨w.val, (mem_discOpen_iff _ _).2 (((mem_discOpen_iff _ _).1 w.property).trans
-            (cayleyRadius_lt_one i r))⟩ : ComplexGeometry.Finite.discOpen 1)))
+          (⟨w.val, mem_discOpen_one_of_mem w.property⟩ : ComplexGeometry.Finite.discOpen 1)))
     exact holComp _ _ _ hc.2 hincl
 
 end Center.Native.Complex.Finite

@@ -15723,6 +15723,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.discOpen
 #check @ComplexGeometry.Finite.discAtlas
 #print axioms ComplexGeometry.Finite.discAtlas
+#check @ComplexGeometry.Finite.mem_discOpen_iff
+#print axioms ComplexGeometry.Finite.mem_discOpen_iff
 #check @ComplexGeometry.Finite.rotationAction
 #print axioms ComplexGeometry.Finite.rotationAction
 #check @ComplexGeometry.Finite.rotationAction_formula
@@ -15777,6 +15779,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.quotientInStages_biholomorphic
 #check @ComplexGeometry.Finite.cayleyHomeomorph
 #print axioms ComplexGeometry.Finite.cayleyHomeomorph
+#check @ComplexGeometry.Finite.cayleyInv_contDiffAt
+#print axioms ComplexGeometry.Finite.cayleyInv_contDiffAt
+#check @ComplexGeometry.Finite.cayley_contDiffAt
+#print axioms ComplexGeometry.Finite.cayley_contDiffAt
+#check @ComplexGeometry.Finite.norm_cayley
+#print axioms ComplexGeometry.Finite.norm_cayley
 #check @ComplexGeometry.Finite.cayleyHomeomorph_formula
 #print axioms ComplexGeometry.Finite.cayleyHomeomorph_formula
 #check @ComplexGeometry.Finite.cayleyHomeomorph_inverse

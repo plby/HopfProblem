@@ -4340,6 +4340,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph
 #check @Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
 #print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus
 #check @Center.Native.Complex.Finite.native_affine_data
 #print axioms Center.Native.Complex.Finite.native_affine_data
 #check @Center.Native.Complex.Finite.nativeMultiplier
@@ -4404,14 +4406,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.native_torus_shift
 #check @Center.Native.Complex.Finite.native_covariance
 #print axioms Center.Native.Complex.Finite.native_covariance
-#check @Center.Native.Complex.Finite.norm_cayley
-#print axioms Center.Native.Complex.Finite.norm_cayley
 #check @Center.Native.Complex.Finite.mem_disc_iff_cayley
 #print axioms Center.Native.Complex.Finite.mem_disc_iff_cayley
 #check @Center.Native.Complex.Finite.cayleyRadius_lt_one
 #print axioms Center.Native.Complex.Finite.cayleyRadius_lt_one
-#check @Center.Native.Complex.Finite.mem_discOpen_iff
-#print axioms Center.Native.Complex.Finite.mem_discOpen_iff
+#check @Center.Native.Complex.Finite.mem_discOpen_one_of_mem
+#print axioms Center.Native.Complex.Finite.mem_discOpen_one_of_mem
 #check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas
 #print axioms Center.Native.Complex.Finite.nativeTorusFamilyAtlas
 #check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas_marking

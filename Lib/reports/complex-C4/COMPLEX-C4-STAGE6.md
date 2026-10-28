@@ -314,3 +314,28 @@ the C3-amendment recert; no C4 record changed). No public statement changed.
   Quot.sound]`**; 131 of the probes are C4's (122 outputs + 9 helpers). (The reviewer's 8731 at e870110b
   is the same count before the merge of eb058ecd.)
 
+
+### F3/F4 — FREE helpers to Lib, private helpers deduplicated (item 3; done, the merged head built first try)
+
+- F3: `mem_discOpen_iff` moved from `Center/Native/Complex/FiniteCoordinates.lean` to
+  `Lib/Geometry/Complex/DiscQuotient.lean` (after `discAtlas`), now `ComplexGeometry.Finite.mem_discOpen_iff`;
+  `norm_cayley` moved to `Lib/Geometry/Complex/Cayley.lean`, now `ComplexGeometry.Finite.norm_cayley`. Statements
+  unchanged except the namespace (FREE: no project constant). Uses in FiniteCoordinates/FiniteNeighborhoods
+  qualified. Neither was a recorded output (both were in the nine-helper list); the helper list changes accordingly.
+- F4: (a) the two private copies `toTorus_symm` (FiniteOpenQuotient) and `nativeTorusHomeomorph_symm_toTorus`
+  (FiniteNeighborhoods) replaced by one public `Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus`
+  in FiniteMarking (after `nativeTorusHomeomorph_mk`); (b) the private `norm_lt_one_of_mem` (FiniteNeighborhoods)
+  and the three identical inline terms of FiniteCoordinates (`nativeDiscCoordinate`, two in
+  `nativeDiscCoordinate_biholomorphic`) replaced by one public `Center.Native.Complex.Finite.mem_discOpen_one_of_mem`
+  in FiniteCoordinates; (c) the Cayley differentiability terms now live once as public
+  `ComplexGeometry.Finite.cayleyInv_contDiffAt` and `cayley_contDiffAt` in Cayley.lean, used by
+  `cayleyHomeomorph_biholomorphic` and by the (now one-line) private `cayleyInv_contDiffOn`/`cayley_contDiffOn`
+  of FiniteNeighborhoods.
+- Audits: Center audit −`norm_cayley`, `mem_discOpen_iff` → `mem_discOpen_one_of_mem`,
+  +`nativeTorusHomeomorph_symm_toTorus`; Lib audit +`mem_discOpen_iff`, `cayleyInv_contDiffAt`,
+  `cayley_contDiffAt`, `norm_cayley` (next to their modules' probes).
+- Build: `lake.sh build Center.Native.Complex.FiniteFillings Center.Native.Complex.FiniteSmooth` exit 0; then
+  `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` exit 0
+  (`Build completed successfully (10131 jobs).`); the two audit modules: 8915 lists + 41 axiom-free = 8956
+  probes (Lib 7089, Center 1867), 0 outside `[propext, Classical.choice, Quot.sound]`. No new warnings in
+  the touched files.

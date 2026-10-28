@@ -94,6 +94,11 @@ def nativeTorusHomeomorph : (Center.Native.E 4 ⧸ nativeFullLattice) ≃ₜ Cen
 theorem nativeTorusHomeomorph_mk (x : Center.Native.E 4) :
     nativeTorusHomeomorph (nativeFullLattice.mkQ x)=Center.Native.toTorus x := rfl
 
+/-- The inverse of the identification sends `toTorus x` to the class of `x`. -/
+theorem nativeTorusHomeomorph_symm_toTorus (x : Center.Native.E 4) :
+    nativeTorusHomeomorph.symm (Center.Native.toTorus x) = nativeFullLattice.mkQ x := by
+  rw [Homeomorph.symm_apply_eq, nativeTorusHomeomorph_mk]
+
 /-- The native finite affine data: the matrix `Aᵢ` has order `mᵢ` and fixes the translation `vᵢ`,
 the character `γ` is `Aᵢ`-invariant with value the sign `σᵢ = ±1` on `vᵢ`, and `v₂` is the second
 translation. -/

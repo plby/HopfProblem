@@ -57,6 +57,37 @@ private theorem norm_lt_one (w : discOpen 1) : ‖w.val‖ < 1 := by
   have hw : w.val ∈ Metric.ball (0 : ℂ) 1 := w.property
   rwa [Metric.mem_ball, dist_zero_right] at hw
 
+/-- The Cayley map `w ↦ (w - p)/(w - p̄)` is complex differentiable on the upper half-plane of `ℂ`. -/
+theorem cayleyInv_contDiffAt (p : UpperHalfPlane) {z : ℂ} (hz : 0 < z.im) :
+    ContDiffAt ℂ 1 (StabilizerNeighborhood.cayleyInv p) z := by
+  unfold StabilizerNeighborhood.cayleyInv
+  exact ((contDiffAt_id.sub contDiffAt_const).sub contDiffAt_const).div
+    ((contDiffAt_id.sub contDiffAt_const).add contDiffAt_const)
+    (StabilizerNeighborhood.cayleyInv_denom_ne_zero p hz)
+
+/-- The inverse Cayley map `w ↦ (p - w p̄)/(1 - w)` is complex differentiable on the unit disc. -/
+theorem cayley_contDiffAt (p : UpperHalfPlane) {w : ℂ} (hw : ‖w‖ < 1) :
+    ContDiffAt ℂ 1 (StabilizerNeighborhood.cayley p) w := by
+  unfold StabilizerNeighborhood.cayley
+  exact contDiffAt_const.add ((contDiffAt_const.mul (contDiffAt_const.add contDiffAt_id)).div
+    (contDiffAt_const.sub contDiffAt_id)
+    (StabilizerNeighborhood.one_sub_ne_zero_of_norm_lt_one hw))
+
+/-- The Cayley coordinate has modulus `tanh(d/2)` at hyperbolic distance `d` from the centre. -/
+theorem norm_cayley (p z : UpperHalfPlane) :
+    ‖(cayleyHomeomorph p z).val‖ = Real.tanh (dist z p/2) := by
+  set v := (StabilizerNeighborhood.hyperbolicExp p).symm z
+  have hz : StabilizerNeighborhood.hyperbolicExp p v = z := Homeomorph.apply_symm_apply _ z
+  have hc : (cayleyHomeomorph p z).val =
+      StabilizerNeighborhood.discCoord p.im v := by
+    show StabilizerNeighborhood.cayleyInv p z = _
+    rw [← hz, StabilizerNeighborhood.hyperbolicExp_coe,
+      StabilizerNeighborhood.cayleyInv_cayley p (StabilizerNeighborhood.norm_discCoord_lt_one _ v)]
+  rw [hc, StabilizerNeighborhood.norm_discCoord_of_pos p.im_pos, dist_comm, ← hz,
+    StabilizerNeighborhood.hyperbolicExp_distance]
+  congr 1
+  field_simp
+
 /-- The Cayley coordinate is `(z - p)/(z - p̄)`. -/
 theorem cayleyHomeomorph_formula (p z : UpperHalfPlane) :
     (cayleyHomeomorph p z).val=((z:ℂ)-(p:ℂ))/((z:ℂ)-conj (p:ℂ)) := by
@@ -87,17 +118,13 @@ theorem cayleyHomeomorph_inverse (p : UpperHalfPlane) (w : discOpen 1) :
 theorem cayleyHomeomorph_biholomorphic (p : UpperHalfPlane) :
     Bihol (inferInstance : ChartedSpace ℂ UpperHalfPlane) (discAtlas 1).charts
       (cayleyHomeomorph p) := by
-  have hden : ∀ z : ℂ, 0 < z.im → z - (p.re : ℂ) + (p.im : ℂ) * Complex.I ≠ 0 :=
-    fun z hz => StabilizerNeighborhood.cayleyInv_denom_ne_zero p hz
   constructor
   · refine (hol_restricted_iff (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ) (discOpen 1)
       (⟨inferInstance, inferInstance⟩ : Atlas ℂ UpperHalfPlane) _).2 ?_
     show ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => StabilizerNeighborhood.cayleyInv p z)
     intro z
-    have hc : ContDiffAt ℂ 1 (StabilizerNeighborhood.cayleyInv p) (z : ℂ) := by
-      unfold StabilizerNeighborhood.cayleyInv
-      exact ((contDiffAt_id.sub contDiffAt_const).sub contDiffAt_const).div
-        ((contDiffAt_id.sub contDiffAt_const).add contDiffAt_const) (hden _ z.im_pos)
+    have hc : ContDiffAt ℂ 1 (StabilizerNeighborhood.cayleyInv p) (z : ℂ) :=
+      cayleyInv_contDiffAt p z.im_pos
     exact hc.contMDiffAt.comp z (UpperHalfPlane.contMDiff_coe z)
   · show @ContMDiff ℂ _ ℂ _ _ ℂ _ 𝓘(ℂ) (discOpen 1) _ (discAtlas 1).charts ℂ _ _ ℂ _ 𝓘(ℂ)
       UpperHalfPlane _ _ 1 (cayleyHomeomorph p).symm
@@ -108,11 +135,7 @@ theorem cayleyHomeomorph_biholomorphic (p : UpperHalfPlane) :
       StabilizerNeighborhood.cayley_im_pos p hw
     have hval : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 (Subtype.val : discOpen 1 → ℂ) w :=
       restriction_holomorphic (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ) (discOpen 1) w
-    have hc : ContDiffAt ℂ 1 (StabilizerNeighborhood.cayley p) w.val := by
-      unfold StabilizerNeighborhood.cayley
-      exact contDiffAt_const.add ((contDiffAt_const.mul (contDiffAt_const.add contDiffAt_id)).div
-        (contDiffAt_const.sub contDiffAt_id)
-        (StabilizerNeighborhood.one_sub_ne_zero_of_norm_lt_one hw))
+    have hc : ContDiffAt ℂ 1 (StabilizerNeighborhood.cayley p) w.val := cayley_contDiffAt p hw
     have h := (UpperHalfPlane.contMDiffAt_ofComplex (n := 1) him).comp w
       (hc.contMDiffAt.comp w hval)
     refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w' => ?_)

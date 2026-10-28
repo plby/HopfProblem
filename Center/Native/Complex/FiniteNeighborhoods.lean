@@ -92,10 +92,6 @@ private theorem sourceShift_spec (i : Fin 2)
       Center.Native.paperData.torusAction (factor i c) (Center.Native.toTorus x) :=
   (native_torus_shift (factor i c)).choose_spec x
 
-private theorem nativeTorusHomeomorph_symm_toTorus (x : Center.Native.E 4) :
-    nativeTorusHomeomorph.symm (Center.Native.toTorus x) = nativeFullLattice.mkQ x := by
-  rw [Homeomorph.symm_apply_eq, nativeTorusHomeomorph_mk]
-
 /-- The stabilizer acts holomorphically on the product structure. -/
 private theorem source_action_holomorphic (P : PeriodInput) (i : Fin 2)
     (r : Center.Native.FinitePoint.Charts.Radius i)
@@ -190,10 +186,6 @@ theorem finite_chart_biholomorphic (P : PeriodInput) (i : Fin 2) (r : Center.Nat
 
 /-! ### The Cayley rotation chart of the coarse base -/
 
-private theorem norm_lt_one_of_mem {i : Fin 2} {r : Center.Native.FinitePoint.Charts.Radius i}
-    {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r)) : w ∈ ComplexGeometry.Finite.discOpen 1 :=
-  (mem_discOpen_iff _ _).2 ((mem_discOpen_iff _ _).1 hw |>.trans (cayleyRadius_lt_one i r))
-
 attribute [local instance 100] Classical.propDecidable in
 /-- The Cayley coordinate of the disc `Dᵢ`, as a partial homeomorphism of `ℍ` onto the disc of
 radius `tanh(r/2)`. -/
@@ -201,7 +193,7 @@ private def cayleyCoordinate (i : Fin 2) (r : Center.Native.FinitePoint.Charts.R
     OpenPartialHomeomorph UpperHalfPlane ℂ where
   toFun z := (ComplexGeometry.Finite.cayleyHomeomorph (point i) z).val
   invFun w := if hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r) then
-    (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, norm_lt_one_of_mem hw⟩
+    (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, mem_discOpen_one_of_mem hw⟩
     else point i
   source := (Center.Native.FinitePoint.Charts.disc i r : Set UpperHalfPlane)
   target := Metric.ball (0 : ℂ) (cayleyRadius i r)
@@ -227,9 +219,9 @@ private def cayleyCoordinate (i : Fin 2) (r : Center.Native.FinitePoint.Charts.R
   continuousOn_invFun := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : (Metric.ball (0 : ℂ) (cayleyRadius i r)).domRestrict (fun w => if hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r) then
-        (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, norm_lt_one_of_mem hw⟩
+        (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, mem_discOpen_one_of_mem hw⟩
         else point i) = fun w => (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm
-          ⟨w.val, norm_lt_one_of_mem w.property⟩ := by
+          ⟨w.val, mem_discOpen_one_of_mem w.property⟩ := by
       funext w
       simp only [Set.domRestrict_apply, dif_pos w.property]
     rw [this]
@@ -240,7 +232,7 @@ attribute [local instance 100] Classical.propDecidable in
 private theorem cayleyCoordinate_symm_apply (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i)
     {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r)) :
     (cayleyCoordinate i r).symm w =
-      (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, norm_lt_one_of_mem hw⟩ := by
+      (ComplexGeometry.Finite.cayleyHomeomorph (point i)).symm ⟨w, mem_discOpen_one_of_mem hw⟩ := by
   show (if hw : w ∈ Metric.ball (0 : ℂ) (cayleyRadius i r) then _ else point i) = _
   rw [dif_pos hw]
 
@@ -343,7 +335,7 @@ private def cayleyRotationChart (i : Fin 2) (r : Center.Native.FinitePoint.Chart
     have hincl : Hol (ComplexGeometry.Finite.discAtlas (cayleyRadius i r)).charts
         (ComplexGeometry.Finite.discAtlas 1).charts
         (fun w : ComplexGeometry.Finite.discOpen (cayleyRadius i r) =>
-          (⟨w.val, norm_lt_one_of_mem w.property⟩ : ComplexGeometry.Finite.discOpen 1)) :=
+          (⟨w.val, mem_discOpen_one_of_mem w.property⟩ : ComplexGeometry.Finite.discOpen 1)) :=
       (hol_restricted_iff (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
         (ComplexGeometry.Finite.discOpen 1) (ComplexGeometry.Finite.discAtlas (cayleyRadius i r))
         _).2 hvρ
@@ -425,7 +417,7 @@ private theorem exists_root (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Ra
     ∃ z ∈ Metric.ball (0 : ℂ) (cayleyRadius i r), z ^ Center.Native.FinitePoint.order i = w := by
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq w (Center.Native.FinitePoint.order_pos i)
   refine ⟨z, ?_, hz⟩
-  rw [mem_discOpen_iff, ← hz, norm_pow] at hw
+  rw [ComplexGeometry.Finite.mem_discOpen_iff, ← hz, norm_pow] at hw
   rw [Metric.mem_ball, dist_zero_right]
   exact (pow_lt_pow_iff_left₀ (norm_nonneg _) (cayleyRadius_pos i r).le
     (Center.Native.FinitePoint.order_pos i).ne').1 hw
@@ -452,7 +444,7 @@ private theorem coarseChart_source_mem (i : Fin 2) (r : Center.Native.FinitePoin
     coarseChart i r y ∈ ComplexGeometry.Finite.discOpen (cayleyRadius i r ^ Center.Native.FinitePoint.order i) := by
   rw [coarseChart_source] at hy
   obtain ⟨z, hz, rfl⟩ := hy
-  rw [coarseChart_apply i r hz, mem_discOpen_iff, norm_pow]
+  rw [coarseChart_apply i r hz, ComplexGeometry.Finite.mem_discOpen_iff, norm_pow]
   exact pow_lt_pow_left₀ ((mem_disc_iff_cayley i r z).1 hz) (norm_nonneg _)
     (Center.Native.FinitePoint.order_pos i).ne'
 
@@ -551,7 +543,7 @@ theorem finiteBaseToOpen_localBiholomorphic (i : Fin 2) (r : Center.Native.Finit
   let _c := coarseBaseAtlas.charts
   set Φ := coarseChart i r
   have hρ : (0 : ℂ) ∈ ComplexGeometry.Finite.discOpen (cayleyRadius i r ^ Center.Native.FinitePoint.order i) := by
-    rw [mem_discOpen_iff, norm_zero]
+    rw [ComplexGeometry.Finite.mem_discOpen_iff, norm_zero]
     exact pow_pos (cayleyRadius_pos i r) _
   have hval := restriction_holomorphic (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
     (ComplexGeometry.Finite.discOpen (cayleyRadius i r ^ Center.Native.FinitePoint.order i))
@@ -792,21 +784,13 @@ private theorem neighborhoodChart_fst (P : PeriodInput) (i : Fin 2)
   exact productChart_fst P i r _ _ hs₁.2
 
 private theorem cayleyInv_contDiffOn (p : UpperHalfPlane) :
-    ContDiffOn ℂ 1 (StabilizerNeighborhood.cayleyInv p) {w : ℂ | 0 < w.im} := by
-  intro w hw
-  unfold StabilizerNeighborhood.cayleyInv
-  exact (((contDiffAt_id.sub contDiffAt_const).sub contDiffAt_const).div
-    ((contDiffAt_id.sub contDiffAt_const).add contDiffAt_const)
-    (StabilizerNeighborhood.cayleyInv_denom_ne_zero p hw)).contDiffWithinAt
+    ContDiffOn ℂ 1 (StabilizerNeighborhood.cayleyInv p) {w : ℂ | 0 < w.im} :=
+  fun _ hw => (ComplexGeometry.Finite.cayleyInv_contDiffAt p hw).contDiffWithinAt
 
 private theorem cayley_contDiffOn (p : UpperHalfPlane) :
-    ContDiffOn ℂ 1 (StabilizerNeighborhood.cayley p) (Metric.ball (0 : ℂ) 1) := by
-  intro w hw
-  have hw' : ‖w‖ < 1 := by rwa [Metric.mem_ball, dist_zero_right] at hw
-  unfold StabilizerNeighborhood.cayley
-  exact (contDiffAt_const.add ((contDiffAt_const.mul (contDiffAt_const.add contDiffAt_id)).div
-    (contDiffAt_const.sub contDiffAt_id)
-    (StabilizerNeighborhood.one_sub_ne_zero_of_norm_lt_one hw'))).contDiffWithinAt
+    ContDiffOn ℂ 1 (StabilizerNeighborhood.cayley p) (Metric.ball (0 : ℂ) 1) :=
+  fun _ hw => (ComplexGeometry.Finite.cayley_contDiffAt p
+    (by rwa [Metric.mem_ball, dist_zero_right] at hw)).contDiffWithinAt
 
 /-- The Cayley map `w ↦ (w - p)/(w - p̄)` of the open upper half-plane of `ℂ` onto the unit disc. -/
 private def cayleyPartial (p : UpperHalfPlane) : OpenPartialHomeomorph ℂ ℂ where

@@ -62,10 +62,6 @@ private theorem base_biholomorphic (g : Center.Native.Γ) :
     Bihol baseAtlas.charts baseAtlas.charts (Homeomorph.smul g : UpperHalfPlane ≃ₜ UpperHalfPlane) :=
   ⟨gamma_holomorphic g, gamma_holomorphic g⁻¹⟩
 
-private theorem toTorus_symm (x : Center.Native.E 4) :
-    nativeTorusHomeomorph.symm (Center.Native.toTorus x) = nativeFullLattice.mkQ x := by
-  rw [Homeomorph.symm_apply_eq, nativeTorusHomeomorph_mk]
-
 /-- The diagonal action of `Γ` is by holomorphic maps of the marked family. -/
 theorem native_diagonal_holomorphic (P : PeriodInput) (g : Center.Native.Γ) :
     Hol (nativeTorusFamilyAtlas P).charts (nativeTorusFamilyAtlas P).charts
@@ -82,7 +78,7 @@ theorem native_diagonal_holomorphic (P : PeriodInput) (g : Center.Native.Γ) :
     obtain ⟨x, rfl⟩ := Center.Native.toTorus_surjective t
     have h₁ : h.symm (z, Center.Native.toTorus x) = (z, nativeFullLattice.mkQ x) := by
       show (z, nativeTorusHomeomorph.symm (Center.Native.toTorus x)) = _
-      rw [toTorus_symm]
+      rw [nativeTorusHomeomorph_symm_toTorus]
     rw [Function.comp_apply, Function.comp_apply, h₁, hmk]
     show (g • z, g • Center.Native.toTorus x) = (g • z, nativeTorusHomeomorph (nativeFullLattice.mkQ _))
     rw [nativeTorusHomeomorph_mk, hc, nativeTorusAction_formula]
