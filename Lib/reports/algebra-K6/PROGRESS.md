@@ -51,7 +51,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B47 | 389f0d0b | Center.Native.Complex.GraphNormalization |
 | B36 | 13b4caad | Lib.Geometry.Complex.Surface.Covering |
 | B38 | 3d643eaa | Lib.Geometry.Complex.Surface.Covering |
-| B39 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B39 | 5e09d68b | Lib.Geometry.Complex.Surface.Covering |
+| B45 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -59,7 +60,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B45 (N45: the twice-punctured plane and its marked meridians)
+- B46 (N46: normal closure of the finite peripheral powers)
 
 ## Blocked / returns
 

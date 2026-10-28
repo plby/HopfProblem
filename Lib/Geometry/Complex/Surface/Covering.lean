@@ -631,15 +631,7 @@ private theorem pathCoverAtlas_hol [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ
   Classical.choose_spec (ComplexGeometry.liftGerm_localHomeomorph_atlas
     ⟨inferInstance, inferInstance⟩ (pathCoverProjection b) (isLocalHomeomorph_pathCoverProjection b))
 
-private theorem quotient_trans_left_cancel {x y z : B} (a : Path.Homotopic.Quotient x y)
-    {c c' : Path.Homotopic.Quotient y z} (h : a.trans c = a.trans c') : c = c' := by
-  have := congrArg (fun d => a.symm.trans d) h
-  simpa [← Path.Homotopic.Quotient.trans_assoc] using this
 
-private theorem quotient_trans_right_cancel {x y z : B} {a a' : Path.Homotopic.Quotient x y}
-    (c : Path.Homotopic.Quotient y z) (h : a.trans c = a'.trans c) : a = a' := by
-  have := congrArg (fun d => d.trans c.symm) h
-  simpa [Path.Homotopic.Quotient.trans_assoc] using this
 
 /-- Prepending loops at the base point: the deck action on the path cover. -/
 private abbrev prependAction (b : B) : MulAction (FundamentalGroup B b)ᵐᵒᵖ (PathCover b) where
@@ -655,8 +647,6 @@ private abbrev prependAction (b : B) : MulAction (FundamentalGroup B b)ᵐᵒᵖ
 
 attribute [local instance] prependAction
 
-private theorem prepend_apply {b : B} (a : (FundamentalGroup B b)ᵐᵒᵖ) (z : PathCover b) :
-    a • z = ⟨z.1, a.unop.trans z.2⟩ := rfl
 
 private theorem prepend_mem {b : B} (a : (FundamentalGroup B b)ᵐᵒᵖ) {z w : PathCover b}
     {V : TopologicalSpace.Opens B} (hw : w ∈ pathCoverNeighborhood b z V) :
@@ -684,10 +674,10 @@ private theorem prepend_disjoint {b : B} (z : PathCover b) {V : TopologicalSpace
   obtain ⟨q', hq', hwq'⟩ := haw
   change a.unop.trans w.2 = z.2.trans _ at hwq'
   rw [hwq, class_eq_of_range hV q' q hq' hq, ← Path.Homotopic.Quotient.trans_assoc] at hwq'
-  have h1 := quotient_trans_right_cancel _ hwq'
+  have h1 := FundamentalGroup.VanKampen.Cocone.PathClass.quotient_trans_right_cancel _ hwq'
   have h2 : a.unop.trans z.2 = (Path.Homotopic.Quotient.refl b).trans z.2 := by
     rw [h1, Path.Homotopic.Quotient.refl_trans]
-  exact MulOpposite.unop_injective (quotient_trans_right_cancel _ h2)
+  exact MulOpposite.unop_injective (FundamentalGroup.VanKampen.Cocone.PathClass.quotient_trans_right_cancel _ h2)
 
 private theorem prepend_fiber {b : B} {x y : PathCover b} (h : x.1 = y.1) :
     ∃ a : (FundamentalGroup B b)ᵐᵒᵖ, a • y = x := by
@@ -1308,7 +1298,7 @@ theorem path_cover_countability (b : B) :
   have hQ : ∀ x : B, Countable (Path.Homotopic.Quotient b x) := fun x =>
     Function.Injective.countable (f := fun α : Path.Homotopic.Quotient b x =>
       α.trans (Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x b)))
-      fun α β h => quotient_trans_right_cancel _ h
+      fun α β h => FundamentalGroup.VanKampen.Cocone.PathClass.quotient_trans_right_cancel _ h
   obtain ⟨𝔅, h𝔅c, -, h𝔅⟩ := TopologicalSpace.exists_countable_basis B
   choose W hxW hWU hW using fun (U : ↥𝔅) (x : ↥(U : Set B)) =>
     exists_simply_connected x.1 U.1 (h𝔅.isOpen U.2) x.2
@@ -2302,5 +2292,1153 @@ theorem holomorphic_log_descent [T2Space S] [SecondCountableTopology S] {T : Typ
     simpa using (congrFun hl (q t)).trans (hfib _ _ (by rw [hq, hq])).symm
 
 end N44
+
+section N45
+abbrev TwicePuncturedPlane := {z : ℂ // z ≠ 0 ∧ z ≠ 1}
+def IsPositiveMeridian (b : TwicePuncturedPlane) (p : ℂ)
+    (alpha : TraversalGroup b) : Prop :=
+  ∃ r : ℝ, 0 < r ∧ r < 1/2 ∧ ∃ x : TwicePuncturedPlane, x.val = p+r ∧
+    ∃ q : Path b x, ∃ c : Path x x,
+      (∀ t : unitInterval, (c t).val = p + r*Complex.exp (2*Real.pi*Complex.I*(t : ℝ))) ∧
+      alpha.unop = Path.Homotopic.Quotient.mk ((q.trans c).trans q.symm)
+def IsPositiveInfinityMeridian (b : TwicePuncturedPlane) (alpha : TraversalGroup b) : Prop :=
+  ∃ r : ℝ, 2 < r ∧ ∃ x : TwicePuncturedPlane, x.val = r ∧
+    ∃ q : Path b x, ∃ c : Path x x,
+      (∀ t : unitInterval, (c t).val = r*Complex.exp (-2*Real.pi*Complex.I*(t : ℝ))) ∧
+      alpha.unop = Path.Homotopic.Quotient.mk ((q.trans c).trans q.symm)
+
+/-- A path of the twice-punctured plane given by a formula. -/
+private def planePath {a c : TwicePuncturedPlane} (f : ℝ → ℂ) (hf : Continuous f)
+    (hmem : ∀ t : unitInterval, f t ≠ 0 ∧ f t ≠ 1) (h0 : f 0 = a.1) (h1 : f 1 = c.1) :
+    Path a c where
+  toFun t := ⟨f t, hmem t⟩
+  continuous_toFun := (hf.comp continuous_subtype_val).subtype_mk _
+  source' := Subtype.ext (by simpa using h0)
+  target' := Subtype.ext (by simpa using h1)
+
+private theorem planePath_apply {a c : TwicePuncturedPlane} (f : ℝ → ℂ) (hf : Continuous f)
+    (hmem : ∀ t : unitInterval, f t ≠ 0 ∧ f t ≠ 1) (h0 : f 0 = a.1) (h1 : f 1 = c.1)
+    (t : unitInterval) : (planePath f hf hmem h0 h1 t).1 = f t := rfl
+
+private theorem ne_zero_one_of_norm {z c : ℂ} {r : ℝ} (hz : ‖z - c‖ = r)
+    (h0 : ‖(0 : ℂ) - c‖ ≠ r) (h1 : ‖(1 : ℂ) - c‖ ≠ r) : z ≠ 0 ∧ z ≠ 1 :=
+  ⟨fun h => h0 (h ▸ hz), fun h => h1 (h ▸ hz)⟩
+
+private theorem norm_circle (c : ℂ) (r θ : ℝ) (hr : 0 ≤ r) :
+    ‖(c + r * Complex.exp (θ * Complex.I)) - c‖ = r := by
+  rw [add_sub_cancel_left, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+    Real.norm_of_nonneg hr]
+
+/-- Upward closed sets containing the upper half-plane are simply connected. -/
+private theorem isSimplyConnected_of_up (s : Set ℂ)
+    (hup : ∀ z ∈ s, ∀ τ : ℝ, 0 ≤ τ → z + τ * Complex.I ∈ s)
+    (hH : ∀ z : ℂ, 0 < z.im → z ∈ s) : IsSimplyConnected s := by
+  have hI : Complex.I ∈ s := hH _ (by simp)
+  have : ContractibleSpace s := by
+    rw [contractible_iff_id_nullhomotopic]
+    let push : C(s, s) := ⟨fun z => ⟨z.1 + (|z.1.im| + 1 : ℝ) * Complex.I,
+      hup z.1 z.2 _ (by positivity)⟩, by fun_prop⟩
+    have hpush_im : ∀ z : s, 1 ≤ (push z).1.im := fun z => by
+      simp only [push, ContinuousMap.coe_mk, Complex.add_im, Complex.mul_im, Complex.ofReal_re,
+        Complex.I_im, Complex.ofReal_im, Complex.I_re, mul_zero, add_zero, mul_one]
+      linarith [le_abs_self z.1.im, neg_abs_le z.1.im]
+    let H₁ : ContinuousMap.Homotopy (ContinuousMap.id s) push :=
+      { toFun := fun p => ⟨p.2.1 + ((p.1 : ℝ) * (|p.2.1.im| + 1) : ℝ) * Complex.I,
+          hup p.2.1 p.2.2 _ (mul_nonneg p.1.2.1 (by positivity))⟩
+        continuous_toFun := by fun_prop
+        map_zero_left := fun z => by ext; simp
+        map_one_left := fun z => by ext; simp [push] }
+    let H₂ : ContinuousMap.Homotopy push (ContinuousMap.const s ⟨Complex.I, hI⟩) :=
+      { toFun := fun p => ⟨(1 - (p.1 : ℝ) : ℝ) * (push p.2).1 + (p.1 : ℝ) * Complex.I, hH _ (by
+          have h1 := hpush_im p.2
+          have ht0 := p.1.2.1
+          have ht1 := p.1.2.2
+          simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+            Complex.I_im, Complex.I_re, zero_mul, add_zero, mul_one, mul_zero]
+          nlinarith)⟩
+        continuous_toFun := by fun_prop
+        map_zero_left := fun z => by ext; simp
+        map_one_left := fun z => by ext; simp }
+    exact ⟨⟨Complex.I, hI⟩, ⟨H₁.trans H₂⟩⟩
+  exact SimplyConnectedSpace.ofContractible _
+
+/-- The two vertical slit cover of the twice-punctured plane. -/
+private def upperSlits : Set ℂ := {w | 0 < w.im ∨ (w.re ≠ 0 ∧ w.re ≠ 1)}
+private def lowerSlits : Set ℂ := {w | w.im < 0 ∨ (w.re ≠ 0 ∧ w.re ≠ 1)}
+
+private theorem upperSlits_simply : IsSimplyConnected upperSlits := by
+  refine isSimplyConnected_of_up _ (fun z hz τ hτ => ?_) (fun z hz => Or.inl hz)
+  rcases hz with hz | hz
+  · left
+    simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, Complex.ofReal_im,
+      Complex.I_re, mul_one, mul_zero, add_zero]
+    linarith
+  · right
+    simpa [Complex.add_re] using hz
+
+private theorem lowerSlits_eq : lowerSlits = (starRingEnd ℂ) '' upperSlits := by
+  ext w
+  constructor
+  · intro hw
+    refine ⟨(starRingEnd ℂ) w, ?_, by simp⟩
+    rcases hw with hw | hw
+    · left
+      simpa using hw
+    · right
+      simpa using hw
+  · rintro ⟨z, hz, rfl⟩
+    rcases hz with hz | hz
+    · left
+      simpa using hz
+    · right
+      simpa using hz
+
+private theorem lowerSlits_simply : IsSimplyConnected lowerSlits := by
+  rw [lowerSlits_eq]
+  have := (Complex.conjCLE.toHomeomorph).isSimplyConnected_image (s := upperSlits)
+  exact this.2 upperSlits_simply
+
+private def slitU : TopologicalSpace.Opens TwicePuncturedPlane :=
+  ⟨{z | z.1 ∈ upperSlits}, by
+    refine (isOpen_lt continuous_const (Complex.continuous_im.comp continuous_subtype_val)).union
+      ((isOpen_ne_fun (Complex.continuous_re.comp continuous_subtype_val) continuous_const).inter
+        (isOpen_ne_fun (Complex.continuous_re.comp continuous_subtype_val) continuous_const))⟩
+
+private def slitV : TopologicalSpace.Opens TwicePuncturedPlane :=
+  ⟨{z | z.1 ∈ lowerSlits}, by
+    refine (isOpen_lt (Complex.continuous_im.comp continuous_subtype_val) continuous_const).union
+      ((isOpen_ne_fun (Complex.continuous_re.comp continuous_subtype_val) continuous_const).inter
+        (isOpen_ne_fun (Complex.continuous_re.comp continuous_subtype_val) continuous_const))⟩
+
+private theorem image_slit (S : Set ℂ) (hS : ∀ w ∈ S, w ≠ 0 ∧ w ≠ 1) :
+    Subtype.val '' {z : TwicePuncturedPlane | z.1 ∈ S} = S := by
+  ext w
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    exact hz
+  · intro hw
+    exact ⟨⟨w, hS w hw⟩, hw, rfl⟩
+
+private theorem upperSlits_ne (w : ℂ) (hw : w ∈ upperSlits) : w ≠ 0 ∧ w ≠ 1 := by
+  rcases hw with hw | hw
+  · exact ⟨fun h => by simp [h] at hw, fun h => by simp [h] at hw⟩
+  · exact ⟨fun h => hw.1 (by simp [h]), fun h => hw.2 (by simp [h])⟩
+
+private theorem lowerSlits_ne (w : ℂ) (hw : w ∈ lowerSlits) : w ≠ 0 ∧ w ≠ 1 := by
+  rcases hw with hw | hw
+  · exact ⟨fun h => by simp [h] at hw, fun h => by simp [h] at hw⟩
+  · exact ⟨fun h => hw.1 (by simp [h]), fun h => hw.2 (by simp [h])⟩
+
+private def baseQuarter : TwicePuncturedPlane := ⟨1/4, by norm_num, by norm_num⟩
+
+private abbrev slitCover : FundamentalGroup.VanKampen.Cocone.TwoSimplyConnectedCover
+    TwicePuncturedPlane where
+  U := slitU
+  V := slitV
+  cover := by
+    refine Set.eq_univ_of_forall fun z => ?_
+    by_cases hre : z.1.re ≠ 0 ∧ z.1.re ≠ 1
+    · exact Or.inl (Or.inr hre)
+    · have him : z.1.im ≠ 0 := by
+        intro him
+        apply hre
+        constructor
+        · intro h0
+          exact z.2.1 (Complex.ext (by simpa using h0) (by simpa using him))
+        · intro h1
+          exact z.2.2 (Complex.ext (by simpa using h1) (by simpa using him))
+      rcases lt_or_gt_of_ne him with h | h
+      · exact Or.inr (Or.inl h)
+      · exact Or.inl (Or.inl h)
+  simplyU := by
+    rw [← Topology.IsEmbedding.subtypeVal.isSimplyConnected_image]
+    change IsSimplyConnected (Subtype.val '' {z : TwicePuncturedPlane | z.1 ∈ upperSlits})
+    rw [image_slit _ upperSlits_ne]
+    exact upperSlits_simply
+  simplyV := by
+    rw [← Topology.IsEmbedding.subtypeVal.isSimplyConnected_image]
+    change IsSimplyConnected (Subtype.val '' {z : TwicePuncturedPlane | z.1 ∈ lowerSlits})
+    rw [image_slit _ lowerSlits_ne]
+    exact lowerSlits_simply
+  base := baseQuarter
+  baseU := Or.inr ⟨by norm_num [baseQuarter], by norm_num [baseQuarter]⟩
+  baseV := Or.inr ⟨by norm_num [baseQuarter], by norm_num [baseQuarter]⟩
+
+private theorem arc_im (c : ℝ) (r θ : ℝ) :
+    ((c : ℂ) + r * Complex.exp (θ * Complex.I)).im = r * Real.sin θ := by
+  rw [Complex.add_im, Complex.ofReal_im, zero_add, Complex.im_ofReal_mul,
+    Complex.exp_ofReal_mul_I_im]
+
+private theorem arc_re (c : ℝ) (r θ : ℝ) :
+    ((c : ℂ) + r * Complex.exp (θ * Complex.I)).re = c + r * Real.cos θ := by
+  rw [Complex.add_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
+
+private theorem cos_of_sin_eq_zero {θ : ℝ} (h : Real.sin θ = 0) :
+    Real.cos θ = 1 ∨ Real.cos θ = -1 := by
+  have := Real.sin_sq_add_cos_sq θ
+  rw [h] at this
+  have h2 : (Real.cos θ - 1) * (Real.cos θ + 1) = 0 := by nlinarith
+  rcases mul_eq_zero.1 h2 with h3 | h3
+  · left; linarith
+  · right; linarith
+
+private theorem arc_mem_upper (c r θ : ℝ) (hr : 0 < r) (hs : 0 ≤ Real.sin θ)
+    (hp : c + r ≠ 0 ∧ c + r ≠ 1) (hm : c - r ≠ 0 ∧ c - r ≠ 1) :
+    (c : ℂ) + r * Complex.exp (θ * Complex.I) ∈ upperSlits := by
+  rcases hs.lt_or_eq with hs | hs
+  · left
+    rw [arc_im]
+    positivity
+  · right
+    rw [arc_re]
+    rcases cos_of_sin_eq_zero hs.symm with hc | hc <;> rw [hc]
+    · simpa using hp
+    · simpa [← sub_eq_add_neg] using hm
+
+private theorem arc_mem_lower (c r θ : ℝ) (hr : 0 < r) (hs : Real.sin θ ≤ 0)
+    (hp : c + r ≠ 0 ∧ c + r ≠ 1) (hm : c - r ≠ 0 ∧ c - r ≠ 1) :
+    (c : ℂ) + r * Complex.exp (θ * Complex.I) ∈ lowerSlits := by
+  rcases hs.lt_or_eq with hs | hs
+  · left
+    rw [arc_im]
+    nlinarith
+  · right
+    rw [arc_re]
+    rcases cos_of_sin_eq_zero hs with hc | hc <;> rw [hc]
+    · simpa using hp
+    · simpa [← sub_eq_add_neg] using hm
+
+/-- A circular arc `c + r e^{i(θ₀ + om t)}`. -/
+private def arcPath (c r θ₀ om : ℝ) {a d : TwicePuncturedPlane} (hr : 0 < r)
+    (h0 : r ≠ |c|) (h1 : r ≠ |1 - c|)
+    (ha : (c : ℂ) + r * Complex.exp (θ₀ * Complex.I) = a.1)
+    (hd : (c : ℂ) + r * Complex.exp (((θ₀ + om : ℝ)) * Complex.I) = d.1) : Path a d :=
+  planePath (fun t => (c : ℂ) + r * Complex.exp (((θ₀ + om * t : ℝ)) * Complex.I)) (by fun_prop)
+    (fun t => by
+      have hn := norm_circle (c : ℂ) r (θ₀ + om * t) hr.le
+      refine ne_zero_one_of_norm hn ?_ ?_
+      · rw [zero_sub, norm_neg, Complex.norm_real, Real.norm_eq_abs]
+        exact fun h => h0 h.symm
+      · rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+        exact fun h => h1 h.symm)
+    (by simpa using ha) (by simpa using hd)
+
+private theorem arcPath_apply (c r θ₀ om : ℝ) {a d : TwicePuncturedPlane} (hr : 0 < r)
+    (h0 : r ≠ |c|) (h1 : r ≠ |1 - c|)
+    (ha : (c : ℂ) + r * Complex.exp (θ₀ * Complex.I) = a.1)
+    (hd : (c : ℂ) + r * Complex.exp (((θ₀ + om : ℝ)) * Complex.I) = d.1) (t : unitInterval) :
+    (arcPath c r θ₀ om hr h0 h1 ha hd t).1 =
+      (c : ℂ) + r * Complex.exp (((θ₀ + om * t : ℝ)) * Complex.I) := rfl
+
+
+private theorem exp_pi_I : Complex.exp ((Real.pi : ℝ) * Complex.I) = -1 := Complex.exp_pi_mul_I
+
+private theorem exp_two_pi_I : Complex.exp (((2 * Real.pi : ℝ)) * Complex.I) = 1 := by
+  rw [Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.exp_two_pi_mul_I]
+
+private theorem exp_neg_pi_I : Complex.exp (((-Real.pi : ℝ)) * Complex.I) = -1 := by
+  rw [Complex.ofReal_neg, neg_mul, Complex.exp_neg, exp_pi_I]
+  norm_num
+
+
+private def xLeft : TwicePuncturedPlane := ⟨-1/4, by norm_num, by norm_num⟩
+private def xMid : TwicePuncturedPlane := ⟨3/4, by norm_num, by norm_num⟩
+private def xRight : TwicePuncturedPlane := ⟨5/4, by norm_num, by norm_num⟩
+private def xFar : TwicePuncturedPlane := ⟨3, by norm_num, by norm_num⟩
+private def xFarLeft : TwicePuncturedPlane := ⟨-3, by norm_num, by norm_num⟩
+
+private def up0 : Path baseQuarter xLeft :=
+  arcPath 0 (1/4) 0 Real.pi (by norm_num) (by norm_num) (by norm_num)
+    (by simp [baseQuarter]) (by rw [zero_add, exp_pi_I]; simp [xLeft]; norm_num)
+private def lo0 : Path baseQuarter xLeft :=
+  arcPath 0 (1/4) 0 (-Real.pi) (by norm_num) (by norm_num) (by norm_num)
+    (by simp [baseQuarter]) (by rw [zero_add, exp_neg_pi_I]; simp [xLeft]; norm_num)
+private def loop0 : Path baseQuarter baseQuarter :=
+  arcPath 0 (1/4) 0 (2 * Real.pi) (by norm_num) (by norm_num) (by norm_num)
+    (by simp [baseQuarter]) (by rw [zero_add, exp_two_pi_I]; simp [baseQuarter])
+private def segMid : Path baseQuarter xMid :=
+  planePath (fun t => ((1/4 + t/2 : ℝ) : ℂ)) (by fun_prop)
+    (fun t => by
+      have h0 := t.2.1
+      have h1 := t.2.2
+      constructor
+      · rw [Ne, Complex.ofReal_eq_zero]; linarith
+      · rw [Ne, ← Complex.ofReal_one, Complex.ofReal_inj]; linarith)
+    (by simp [baseQuarter]) (by simp [xMid]; norm_num)
+private def up1 : Path xMid xRight :=
+  arcPath 1 (1/4) Real.pi (-Real.pi) (by norm_num) (by norm_num) (by norm_num)
+    (by rw [exp_pi_I]; simp [xMid]; norm_num) (by simp [xRight]; norm_num)
+private def lo1 : Path xMid xRight :=
+  arcPath 1 (1/4) Real.pi Real.pi (by norm_num) (by norm_num) (by norm_num)
+    (by rw [exp_pi_I]; simp [xMid]; norm_num)
+    (by rw [show Real.pi + Real.pi = 2 * Real.pi by ring, exp_two_pi_I]; simp [xRight]; norm_num)
+private def loop1 : Path xRight xRight :=
+  arcPath 1 (1/4) 0 (2 * Real.pi) (by norm_num) (by norm_num) (by norm_num)
+    (by simp [xRight]; norm_num) (by rw [zero_add, exp_two_pi_I]; simp [xRight]; norm_num)
+private def arcUp : Path xFar xFarLeft :=
+  arcPath 0 3 0 Real.pi (by norm_num) (by norm_num) (by norm_num)
+    (by simp [xFar]) (by rw [zero_add, exp_pi_I]; simp [xFarLeft])
+private def arcDown : Path xFarLeft xFar :=
+  arcPath 0 3 Real.pi Real.pi (by norm_num) (by norm_num) (by norm_num)
+    (by rw [exp_pi_I]; simp [xFarLeft])
+    (by rw [show Real.pi + Real.pi = 2 * Real.pi by ring, exp_two_pi_I]; simp [xFar])
+private def loopFar : Path xFar xFar :=
+  arcPath 0 3 0 (-(2 * Real.pi)) (by norm_num) (by norm_num) (by norm_num)
+    (by simp [xFar]) (by
+      rw [zero_add, Complex.ofReal_neg, neg_mul, Complex.exp_neg, exp_two_pi_I]; simp [xFar])
+
+private theorem arc_eq_of_angle (c : ℂ) (r : ℝ) {θ θ' : ℝ} (k : ℤ) (h : θ' = θ + 2 * Real.pi * k) :
+    c + r * Complex.exp (θ' * Complex.I) = c + r * Complex.exp (θ * Complex.I) := by
+  rw [h, show ((θ + 2 * Real.pi * k : ℝ) : ℂ) * Complex.I = θ * Complex.I + k * (2 * Real.pi * Complex.I) by
+    push_cast; ring, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+private theorem loop0_eq : loop0 = up0.trans lo0.symm := by
+  ext t
+  rw [Path.trans_apply]
+  split_ifs with ht
+  · change (loop0 t).1 = (up0 _).1
+    simp only [loop0, up0, arcPath_apply]
+    exact (arc_eq_of_angle _ _ 0 (by simp; ring)).symm
+  · change (loop0 t).1 = (lo0.symm _).1
+    rw [Path.symm_apply]
+    simp only [loop0, lo0, arcPath_apply]
+    exact arc_eq_of_angle _ _ 1 (by rw [unitInterval.coe_symm_eq]; push_cast; ring)
+
+private theorem loop1_eq : loop1 = up1.symm.trans lo1 := by
+  ext t
+  rw [Path.trans_apply]
+  split_ifs with ht
+  · change (loop1 t).1 = (up1.symm _).1
+    rw [Path.symm_apply]
+    simp only [loop1, up1, arcPath_apply]
+    exact (arc_eq_of_angle _ _ 0 (by rw [unitInterval.coe_symm_eq]; simp; ring)).symm
+  · change (loop1 t).1 = (lo1 _).1
+    simp only [loop1, lo1, arcPath_apply]
+    exact (arc_eq_of_angle _ _ 0 (by simp; ring)).symm
+
+private theorem loopFar_eq : loopFar = (arcUp.trans arcDown).symm := by
+  ext t
+  rw [Path.symm_apply, Function.comp_apply, Path.trans_apply]
+  split_ifs with ht
+  · show ((0 : ℝ) : ℂ) + ((3 : ℝ) : ℂ) * Complex.exp (((0 + -(2 * Real.pi) * t : ℝ)) * Complex.I) =
+      ((0 : ℝ) : ℂ) + ((3 : ℝ) : ℂ) *
+        Complex.exp (((0 + Real.pi * (2 * (unitInterval.symm t : ℝ)) : ℝ)) * Complex.I)
+    exact (arc_eq_of_angle _ _ 1 (by rw [unitInterval.coe_symm_eq]; push_cast; ring)).symm
+  · show ((0 : ℝ) : ℂ) + ((3 : ℝ) : ℂ) * Complex.exp (((0 + -(2 * Real.pi) * t : ℝ)) * Complex.I) =
+      ((0 : ℝ) : ℂ) + ((3 : ℝ) : ℂ) *
+        Complex.exp (((Real.pi + Real.pi * (2 * (unitInterval.symm t : ℝ) - 1)) : ℝ) * Complex.I)
+    exact (arc_eq_of_angle _ _ 1 (by rw [unitInterval.coe_symm_eq]; push_cast; ring)).symm
+
+private theorem up0_mem (t : unitInterval) : up0 t ∈ slitU := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  exact arc_mem_upper 0 (1/4) _ (by norm_num)
+    (Real.sin_nonneg_of_nonneg_of_le_pi (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos]))
+    (by norm_num) (by norm_num)
+
+private theorem lo0_mem (t : unitInterval) : lo0 t ∈ slitV := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  exact arc_mem_lower 0 (1/4) _ (by norm_num)
+    (Real.sin_nonpos_of_nonpos_of_neg_pi_le (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos]))
+    (by norm_num) (by norm_num)
+
+private theorem up1_mem (t : unitInterval) : up1 t ∈ slitU := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  exact arc_mem_upper 1 (1/4) _ (by norm_num)
+    (Real.sin_nonneg_of_nonneg_of_le_pi (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos]))
+    (by norm_num) (by norm_num)
+
+private theorem lo1_mem (t : unitInterval) : lo1 t ∈ slitV := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  refine arc_mem_lower 1 (1/4) _ (by norm_num) ?_ (by norm_num) (by norm_num)
+  rw [show Real.pi + Real.pi * t = (Real.pi * t - Real.pi) + 2 * Real.pi by ring, Real.sin_add_two_pi]
+  exact Real.sin_nonpos_of_nonpos_of_neg_pi_le (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos])
+
+private theorem arcUp_mem (t : unitInterval) : arcUp t ∈ slitU := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  exact arc_mem_upper 0 3 _ (by norm_num)
+    (Real.sin_nonneg_of_nonneg_of_le_pi (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos]))
+    (by norm_num) (by norm_num)
+
+private theorem arcDown_mem (t : unitInterval) : arcDown t ∈ slitV := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  refine arc_mem_lower 0 3 _ (by norm_num) ?_ (by norm_num) (by norm_num)
+  rw [show Real.pi + Real.pi * t = (Real.pi * t - Real.pi) + 2 * Real.pi by ring, Real.sin_add_two_pi]
+  exact Real.sin_nonpos_of_nonpos_of_neg_pi_le (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos])
+
+private theorem real_mem_slits {x : ℝ} (h0 : x ≠ 0) (h1 : x ≠ 1) :
+    (x : ℂ) ∈ upperSlits ∧ (x : ℂ) ∈ lowerSlits :=
+  ⟨Or.inr ⟨by simpa using h0, by simpa using h1⟩, Or.inr ⟨by simpa using h0, by simpa using h1⟩⟩
+
+private theorem segMid_mem (t : unitInterval) : segMid t ∈ slitU ∧ segMid t ∈ slitV := by
+  have ht0 := t.2.1
+  have ht1 := t.2.2
+  exact real_mem_slits (x := 1/4 + t/2) (by linarith) (by linarith)
+
+/-- Points of the overlap with real parts in a common convex range are joined in the overlap. -/
+private theorem joined_overlap (P : ℝ → Prop)
+    (hP : ∀ a c s : ℝ, P a → P c → 0 ≤ s → s ≤ 1 → P ((1 - s) * a + s * c))
+    (hP01 : ∀ a, P a → a ≠ 0 ∧ a ≠ 1) {x y : TwicePuncturedPlane} (hx : P x.1.re) (hy : P y.1.re) :
+    JoinedIn ((slitCover.U : Set TwicePuncturedPlane) ∩ slitCover.V) x y := by
+  have hre : ∀ t : unitInterval,
+      ((1 - (t : ℂ)) * x.1 + (t : ℂ) * y.1).re = (1 - t) * x.1.re + t * y.1.re := fun t => by
+    simp [Complex.add_re, Complex.mul_re]
+  have hmem : ∀ t : unitInterval, P ((1 - (t : ℂ)) * x.1 + (t : ℂ) * y.1).re := fun t => by
+    rw [hre]
+    exact hP _ _ _ hx hy t.2.1 t.2.2
+  have hne : ∀ t : unitInterval, (1 - (t : ℂ)) * x.1 + (t : ℂ) * y.1 ≠ 0 ∧
+      (1 - (t : ℂ)) * x.1 + (t : ℂ) * y.1 ≠ 1 := fun t => by
+    obtain ⟨h0, h1⟩ := hP01 _ (hmem t)
+    exact ⟨fun h => h0 (by rw [h]; simp), fun h => h1 (by rw [h]; simp)⟩
+  let γ : Path x y := planePath (fun t => (1 - (t : ℂ)) * x.1 + (t : ℂ) * y.1) (by fun_prop) hne
+    (by simp) (by simp)
+  refine ⟨γ, fun t => ?_⟩
+  obtain ⟨h0, h1⟩ := hP01 _ (hmem t)
+  exact ⟨Or.inr ⟨h0, h1⟩, Or.inr ⟨h0, h1⟩⟩
+
+private theorem overlap_re {x : TwicePuncturedPlane} (hU : x ∈ slitCover.U) (hV : x ∈ slitCover.V) :
+    x.1.re ≠ 0 ∧ x.1.re ≠ 1 := by
+  rcases hU with hU | hU
+  · rcases hV with hV | hV
+    · exact absurd (hU.trans hV) (lt_irrefl _)
+    · exact hV
+  · exact hU
+
+private theorem quotient_symm_trans' {x y z : TwicePuncturedPlane} (a : Path.Homotopic.Quotient x y)
+    (c : Path.Homotopic.Quotient y z) : (a.trans c).symm = c.symm.trans a.symm := by
+  induction a using Path.Homotopic.Quotient.ind with | mk a => ?_
+  induction c using Path.Homotopic.Quotient.ind with | mk c => ?_
+  rw [← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_symm, Path.trans_symm,
+    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
+    Path.Homotopic.Quotient.mk_symm]
+
+private theorem quotient_symm_symm' {x y : TwicePuncturedPlane}
+    (a : Path.Homotopic.Quotient x y) : a.symm.symm = a := by
+  induction a using Path.Homotopic.Quotient.ind with | mk a => ?_
+  rw [← Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.mk_symm, Path.symm_symm]
+
+private theorem quotient_trans_symm_trans {x y z : TwicePuncturedPlane}
+    (a : Path.Homotopic.Quotient x y) (c : Path.Homotopic.Quotient x z) :
+    a.trans (a.symm.trans c) = c := by
+  rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+    Path.Homotopic.Quotient.refl_trans]
+
+private def meridian0 : FundamentalGroup TwicePuncturedPlane baseQuarter :=
+  Path.Homotopic.Quotient.mk loop0
+private def tail1 : Path baseQuarter xRight := segMid.trans lo1
+private def meridian1 : FundamentalGroup TwicePuncturedPlane baseQuarter :=
+  Path.Homotopic.Quotient.mk ((tail1.trans loop1).trans tail1.symm)
+
+private theorem xLeft_mem : xLeft ∈ slitCover.U ∧ xLeft ∈ slitCover.V :=
+  ⟨Or.inr ⟨by norm_num [xLeft], by norm_num [xLeft]⟩, Or.inr ⟨by norm_num [xLeft], by norm_num [xLeft]⟩⟩
+private theorem xRight_mem : xRight ∈ slitCover.U ∧ xRight ∈ slitCover.V :=
+  ⟨Or.inr ⟨by norm_num [xRight], by norm_num [xRight]⟩,
+    Or.inr ⟨by norm_num [xRight], by norm_num [xRight]⟩⟩
+private theorem xFar_mem : xFar ∈ slitCover.U ∧ xFar ∈ slitCover.V :=
+  ⟨Or.inr ⟨by norm_num [xFar], by norm_num [xFar]⟩, Or.inr ⟨by norm_num [xFar], by norm_num [xFar]⟩⟩
+private theorem xFarLeft_mem : xFarLeft ∈ slitCover.U ∧ xFarLeft ∈ slitCover.V :=
+  ⟨Or.inr ⟨by norm_num [xFarLeft], by norm_num [xFarLeft]⟩,
+    Or.inr ⟨by norm_num [xFarLeft], by norm_num [xFarLeft]⟩⟩
+
+private theorem switch_left :
+    slitCover.switchClass xLeft xLeft_mem.1 xLeft_mem.2 = meridian0 := by
+  rw [slitCover.switchClass_eq_of_paths xLeft_mem.1 xLeft_mem.2 up0 lo0 up0_mem lo0_mem, meridian0,
+    loop0_eq]
+
+private theorem switch_right :
+    slitCover.switchClass xRight xRight_mem.1 xRight_mem.2 = meridian1⁻¹ := by
+  rw [slitCover.switchClass_eq_of_paths xRight_mem.1 xRight_mem.2 (segMid.trans up1)
+    (segMid.trans lo1)
+    (SimplyConnectedCover.trans_mem _ _ (fun t => (segMid_mem t).1) up1_mem)
+    (SimplyConnectedCover.trans_mem _ _ (fun t => (segMid_mem t).2) lo1_mem)]
+  rw [meridian1, tail1, loop1_eq, FundamentalGroup.inv_def]
+  change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.symm (Path.Homotopic.Quotient.mk _)
+  simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm, quotient_symm_trans',
+    quotient_symm_symm', Path.Homotopic.Quotient.trans_assoc, quotient_trans_symm_trans]
+
+private theorem convex_lt {a c B s : ℝ} (ha : a < B) (hc : c < B) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    (1 - s) * a + s * c < B := by
+  rcases eq_or_lt_of_le hs1 with rfl | hs
+  · simpa using hc
+  · have h1 : (1 - s) * a < (1 - s) * B := mul_lt_mul_of_pos_left ha (by linarith)
+    have h2 : s * c ≤ s * B := mul_le_mul_of_nonneg_left hc.le hs0
+    linarith
+
+private theorem convex_gt {a c B s : ℝ} (ha : B < a) (hc : B < c) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    B < (1 - s) * a + s * c := by
+  have := convex_lt (a := -a) (c := -c) (B := -B) (by linarith) (by linarith) hs0 hs1
+  linarith
+
+private theorem switch_cases (x : TwicePuncturedPlane) (hU : x ∈ slitCover.U)
+    (hV : x ∈ slitCover.V) :
+    slitCover.switchClass x hU hV = meridian0 ∨ slitCover.switchClass x hU hV = 1 ∨
+      slitCover.switchClass x hU hV = meridian1⁻¹ := by
+  obtain ⟨h0, h1⟩ := overlap_re hU hV
+  rcases lt_or_gt_of_ne h0 with hneg | hpos
+  · left
+    rw [← switch_left]
+    refine slitCover.switchClass_eq_of_joinedIn hU hV _ _
+      (joined_overlap (· < 0) (fun a c s ha hc hs0 hs1 => convex_lt ha hc hs0 hs1)
+        (fun a ha => ⟨ha.ne, by linarith⟩) hneg (by norm_num [xLeft]))
+  · rcases lt_or_gt_of_ne h1 with hlt | hgt
+    · right; left
+      rw [← slitCover.switchClass_base]
+      refine slitCover.switchClass_eq_of_joinedIn hU hV _ _
+        (joined_overlap (fun a => 0 < a ∧ a < 1)
+          (fun a c s ha hc hs0 hs1 => ⟨convex_gt ha.1 hc.1 hs0 hs1, convex_lt ha.2 hc.2 hs0 hs1⟩)
+          (fun a ha => ⟨ha.1.ne', ha.2.ne⟩) ⟨hpos, hlt⟩
+          (by norm_num [slitCover, baseQuarter]))
+    · right; right
+      rw [← switch_right]
+      refine slitCover.switchClass_eq_of_joinedIn hU hV _ _
+        (joined_overlap (1 < ·) (fun a c s ha hc hs0 hs1 => convex_gt ha hc hs0 hs1)
+          (fun a ha => ⟨by linarith, ha.ne'⟩) hgt (by norm_num [xRight]))
+
+/-- The marking of the two finite meridians. -/
+private def markHom : FreeGroup (Fin 2) →* TraversalGroup baseQuarter :=
+  FreeGroup.lift ![MulOpposite.op meridian0, MulOpposite.op meridian1]
+
+private theorem markHom_surjective : Surjective markHom := by
+  have htop := slitCover.subgroup_eq_top_of_switchClass_mem markHom.range.unop
+    (fun x hU hV => by
+      rcases switch_cases x hU hV with h | h | h <;> rw [h]
+      · exact Subgroup.mem_unop.2 ⟨FreeGroup.of 0, by simp [markHom]⟩
+      · exact one_mem _
+      · exact inv_mem (Subgroup.mem_unop.2 ⟨FreeGroup.of 1, by simp [markHom]⟩))
+  intro g
+  have : g.unop ∈ markHom.range.unop := by
+    rw [htop]
+    exact Subgroup.mem_top _
+  exact Subgroup.mem_unop.1 this
+
+private theorem infinity_relation :
+    Path.Homotopic.Quotient.mk (((slitCover.pathU xFar xFar_mem.1).trans loopFar).trans
+      (slitCover.pathU xFar xFar_mem.1).symm) =
+    Path.Homotopic.Quotient.symm
+      (Path.Homotopic.Quotient.trans (meridian0 : Path.Homotopic.Quotient baseQuarter baseQuarter)
+        (meridian1 : Path.Homotopic.Quotient baseQuarter baseQuarter)) := by
+  set PUF := Path.Homotopic.Quotient.mk (slitCover.pathU xFar xFar_mem.1)
+  set PUL := Path.Homotopic.Quotient.mk (slitCover.pathU xFarLeft xFarLeft_mem.1)
+  set PVF := Path.Homotopic.Quotient.mk (slitCover.pathV xFar xFar_mem.2)
+  set PVL := Path.Homotopic.Quotient.mk (slitCover.pathV xFarLeft xFarLeft_mem.2)
+  have hU : PUF.trans (Path.Homotopic.Quotient.mk arcUp) = PUL :=
+    slitCover.pathU_trans xFar_mem.1 xFarLeft_mem.1 arcUp arcUp_mem
+  have hV : PVL.trans (Path.Homotopic.Quotient.mk arcDown) = PVF :=
+    slitCover.pathV_trans xFarLeft_mem.2 xFar_mem.2 arcDown arcDown_mem
+  have sL : PUL.trans PVL.symm = (meridian0 : Path.Homotopic.Quotient baseQuarter baseQuarter) := by
+    rw [← switch_left]
+    exact slitCover.switchClass_eq_of_joinedIn xFarLeft_mem.1 xFarLeft_mem.2 _ _
+      (joined_overlap (· < 0) (fun a c s ha hc hs0 hs1 => convex_lt ha hc hs0 hs1)
+        (fun a ha => ⟨ha.ne, by linarith⟩) (by norm_num [xFarLeft]) (by norm_num [xLeft]))
+  have sR : PUF.trans PVF.symm =
+      Path.Homotopic.Quotient.symm (meridian1 : Path.Homotopic.Quotient baseQuarter baseQuarter) := by
+    rw [← FundamentalGroup.inv_def, ← switch_right]
+    exact slitCover.switchClass_eq_of_joinedIn xFar_mem.1 xFar_mem.2 _ _
+      (joined_overlap (1 < ·) (fun a c s ha hc hs0 hs1 => convex_gt ha hc hs0 hs1)
+        (fun a ha => ⟨by linarith, ha.ne'⟩) (by norm_num [xFar]) (by norm_num [xRight]))
+  have h1 : (meridian1 : Path.Homotopic.Quotient baseQuarter baseQuarter) =
+      (PUF.trans PVF.symm).symm := by
+    rw [sR, quotient_symm_symm']
+  have e1 : (Path.Homotopic.Quotient.mk arcUp).symm.trans PUF.symm = PUL.symm := by
+    rw [← hU, quotient_symm_trans']
+  have e2 : (Path.Homotopic.Quotient.mk arcDown).symm = PVF.symm.trans PVL := by
+    rw [← hV, quotient_symm_trans', Path.Homotopic.Quotient.trans_assoc,
+      Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.trans_refl]
+  rw [h1, ← sL, loopFar_eq]
+  simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
+    quotient_symm_trans', quotient_symm_symm', Path.Homotopic.Quotient.trans_assoc]
+  rw [e2, show (Path.Homotopic.Quotient.mk arcUp).symm.trans
+      (Path.Homotopic.Quotient.mk (slitCover.pathU xFar xFar_mem.1)).symm = PUL.symm from e1]
+  simp only [Path.Homotopic.Quotient.trans_assoc]
+  rfl
+
+private theorem period_zsmul_inj {k m : ℤ}
+    (h : k • (2 * Real.pi * Complex.I : ℂ) = m • (2 * Real.pi * Complex.I)) : k = m := by
+  have hne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  rw [zsmul_eq_mul, zsmul_eq_mul] at h
+  exact_mod_cast mul_right_cancel₀ hne h
+
+/-- The integer coefficient of a period `k • 2πi`. -/
+private def periodIndex : AddSubgroup.zmultiples (2 * Real.pi * Complex.I) →+ ℤ where
+  toFun g := Classical.choose (AddSubgroup.mem_zmultiples_iff.1 g.2)
+  map_zero' := by
+    apply period_zsmul_inj
+    rw [Classical.choose_spec (AddSubgroup.mem_zmultiples_iff.1
+      (0 : AddSubgroup.zmultiples (2 * Real.pi * Complex.I)).2), zero_zsmul]
+    rfl
+  map_add' g g' := by
+    apply period_zsmul_inj
+    rw [add_zsmul, Classical.choose_spec (AddSubgroup.mem_zmultiples_iff.1 (g + g').2),
+      Classical.choose_spec (AddSubgroup.mem_zmultiples_iff.1 g.2),
+      Classical.choose_spec (AddSubgroup.mem_zmultiples_iff.1 g'.2)]
+    rfl
+
+private theorem periodIndex_eq (g : AddSubgroup.zmultiples (2 * Real.pi * Complex.I)) (k : ℤ)
+    (hk : (g : ℂ) = k * (2 * Real.pi * Complex.I)) : periodIndex g = k := by
+  change Classical.choose (AddSubgroup.mem_zmultiples_iff.1 g.2) = k
+  apply period_zsmul_inj
+  rw [Classical.choose_spec (AddSubgroup.mem_zmultiples_iff.1 g.2), hk, zsmul_eq_mul]
+
+/-- The winding number of loops under a map to the punctured plane. -/
+private def windingHom {Y : Type*} [TopologicalSpace Y] (f : C(Y, {z : ℂ // z ≠ 0})) (y : Y)
+    (c : ℂ) (hc : Complex.exp c = f y) : FundamentalGroup Y y →* Multiplicative ℤ :=
+  (AddMonoidHom.toMultiplicative periodIndex).comp
+    ((MulOpposite.opMulEquiv).symm.toMonoidHom.comp
+      ((Complex.isAddQuotientCoveringMap_exp.fundamentalGroupToMulOpposite
+        (⟨c, Subtype.ext hc⟩ : (fun z : ℂ ↦ (⟨_, z.exp_ne_zero⟩ : {z : ℂ // z ≠ 0})) ⁻¹' {f y})).comp
+        (FundamentalGroup.map f y)))
+
+/-- A loop whose image lifts along the exponential from `c` to `c + 2πi` winds once. -/
+private theorem windingHom_mk {Y : Type*} [TopologicalSpace Y] (f : C(Y, {z : ℂ // z ≠ 0}))
+    (y : Y) (c : ℂ) (hc : Complex.exp c = f y) (γ : Path y y)
+    (Γ : Path c (c + 2 * Real.pi * Complex.I))
+    (hΓ : ∀ t, Complex.exp (Γ t) = f (γ t)) :
+    windingHom f y c hc (Path.Homotopic.Quotient.mk γ) = Multiplicative.ofAdd 1 := by
+  set hp := Complex.isAddQuotientCoveringMap_exp
+  set e : (fun z : ℂ ↦ (⟨_, z.exp_ne_zero⟩ : {z : ℂ // z ≠ 0})) ⁻¹' {f y} := ⟨c, Subtype.ext hc⟩
+  have hmem : (2 * Real.pi * Complex.I : ℂ) ∈ AddSubgroup.zmultiples (2 * Real.pi * Complex.I) :=
+    AddSubgroup.mem_zmultiples _
+  have hφ : hp.fundamentalGroupToMulOpposite e
+      (FundamentalGroup.map f y (Path.Homotopic.Quotient.mk γ)) =
+      MulOpposite.op (Multiplicative.ofAdd ⟨_, hmem⟩) := by
+    rw [hp.fundamentalGroupToMulOpposite_apply_eq_Iff]
+    have hlift : (Γ : C(unitInterval, ℂ)) = hp.isCoveringMap.liftPath
+        ((γ.map f.continuous : Path (f y) (f y)) : C(unitInterval, {z : ℂ // z ≠ 0})) c
+        (by simp [hc]) := by
+      refine (hp.isCoveringMap.eq_liftPath_iff' _).2 ⟨funext fun t => Subtype.ext ?_, ?_⟩
+      · simpa using hΓ t
+      · simp
+    change _ = (hp.isCoveringMap.liftPath _ c _ 1)
+    rw [← hlift]
+    change (2 * Real.pi * Complex.I : ℂ) + c = Γ 1
+    rw [Γ.target]
+    ring
+  change Multiplicative.ofAdd (periodIndex (Multiplicative.toAdd
+    ((hp.fundamentalGroupToMulOpposite e (FundamentalGroup.map f y
+      (Path.Homotopic.Quotient.mk γ))).unop))) = _
+  rw [hφ]
+  congr 1
+  exact periodIndex_eq _ 1 (by simp)
+
+/-- The plane minus the two outer real rays. -/
+private def middleCond (w : ℂ) : Prop := ¬(w.im = 0 ∧ (w.re ≤ 0 ∨ 1 ≤ w.re))
+
+private theorem middleCond_ne {w : ℂ} (hw : middleCond w) : w ≠ 0 ∧ w ≠ 1 :=
+  ⟨fun h => hw ⟨by simp [h], Or.inl (by simp [h])⟩, fun h => hw ⟨by simp [h], Or.inr (by simp [h])⟩⟩
+
+private theorem middleCond_star {w : ℂ} (hw : middleCond w) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    middleCond ((1 - s) * (1/4 : ℂ) + s * w) := by
+  rintro ⟨him, hre⟩
+  simp only [Complex.add_im, Complex.mul_im, Complex.sub_re, Complex.one_re, Complex.ofReal_re,
+    Complex.sub_im, Complex.one_im, Complex.ofReal_im, sub_zero, zero_mul, add_zero,
+    Complex.add_re, Complex.mul_re] at him hre
+  norm_num at him hre
+  rcases eq_or_lt_of_le hs0 with rfl | hs
+  · rcases hre with h | h <;> norm_num at h
+  · have hwim : w.im = 0 := by
+      rcases him with h | h
+      · exact absurd h hs.ne'
+      · exact h
+    have hwre : 0 < w.re ∧ w.re < 1 := by
+      by_contra hc
+      apply hw
+      refine ⟨hwim, ?_⟩
+      by_cases h0 : w.re ≤ 0
+      · exact Or.inl h0
+      · exact Or.inr (by
+          by_contra h1
+          exact hc ⟨lt_of_not_ge h0, lt_of_not_ge h1⟩)
+    rcases hre with h | h <;> nlinarith [hwre.1, hwre.2]
+
+private def outerU : TopologicalSpace.Opens TwicePuncturedPlane :=
+  ⟨{z | ¬(z.1.im = 0 ∧ 1 ≤ z.1.re)}, by
+    have : IsClosed {z : TwicePuncturedPlane | z.1.im = 0 ∧ 1 ≤ z.1.re} :=
+      (isClosed_eq (Complex.continuous_im.comp continuous_subtype_val) continuous_const).inter
+        (isClosed_le continuous_const (Complex.continuous_re.comp continuous_subtype_val))
+    exact this.isOpen_compl⟩
+
+private def outerV : TopologicalSpace.Opens TwicePuncturedPlane :=
+  ⟨{z | ¬(z.1.im = 0 ∧ z.1.re ≤ 0)}, by
+    have : IsClosed {z : TwicePuncturedPlane | z.1.im = 0 ∧ z.1.re ≤ 0} :=
+      (isClosed_eq (Complex.continuous_im.comp continuous_subtype_val) continuous_const).inter
+        (isClosed_le (Complex.continuous_re.comp continuous_subtype_val) continuous_const)
+    exact this.isOpen_compl⟩
+
+private theorem mem_outer_inter {z : TwicePuncturedPlane} :
+    z ∈ (outerU : Set TwicePuncturedPlane) ∩ outerV ↔ middleCond z.1 := by
+  constructor
+  · rintro ⟨hU, hV⟩ ⟨him, hre⟩
+    rcases hre with h | h
+    · exact hV ⟨him, h⟩
+    · exact hU ⟨him, h⟩
+  · intro h
+    exact ⟨fun hU => h ⟨hU.1, Or.inr hU.2⟩, fun hV => h ⟨hV.1, Or.inl hV.2⟩⟩
+
+private theorem middle_joined {z : TwicePuncturedPlane} (hz : middleCond z.1) :
+    JoinedIn ((outerU : Set TwicePuncturedPlane) ∩ outerV) baseQuarter z := by
+  let γ : Path baseQuarter z := planePath (fun s => (1 - (s : ℂ)) * (1/4 : ℂ) + s * z.1)
+    (by fun_prop) (fun t => middleCond_ne (middleCond_star hz t t.2.1 t.2.2))
+    (by simp [baseQuarter]) (by simp)
+  exact ⟨γ, fun t => mem_outer_inter.2 (middleCond_star hz t t.2.1 t.2.2)⟩
+
+/-- A vertical path from a point of an outer real ray into the middle region. -/
+private theorem vertical_joined {z : TwicePuncturedPlane} (S : Set TwicePuncturedPlane)
+    (hz : z.1.im = 0) (hzS : z ∈ S) (hS : ∀ w : TwicePuncturedPlane, w.1.im ≠ 0 → w ∈ S)
+    (hmid : middleCond (z.1 + Complex.I)) :
+    JoinedIn S z ⟨z.1 + Complex.I, middleCond_ne hmid⟩ := by
+  have hne : ∀ t : unitInterval, z.1 + (t : ℂ) * Complex.I ≠ 0 ∧ z.1 + (t : ℂ) * Complex.I ≠ 1 := by
+    intro t
+    rcases eq_or_lt_of_le t.2.1 with h0 | h0
+    · have : (t : ℝ) = 0 := h0.symm
+      simp only [this, Complex.ofReal_zero, zero_mul, add_zero]
+      exact z.2
+    · refine ⟨fun h => ?_, fun h => ?_⟩ <;>
+      · have := congrArg Complex.im h
+        simp [hz] at this
+        exact h0.ne' (by rw [this]; simp)
+  let γ : Path z ⟨z.1 + Complex.I, middleCond_ne hmid⟩ :=
+    planePath (fun s => z.1 + (s : ℂ) * Complex.I) (by fun_prop) hne (by simp) (by simp)
+  refine ⟨γ, fun t => ?_⟩
+  rcases eq_or_lt_of_le t.2.1 with h0 | h0
+  · have : γ t = z := by
+      apply Subtype.ext
+      change z.1 + ((t : ℝ) : ℂ) * Complex.I = z.1
+      rw [← h0]
+      simp
+    rw [this]
+    exact hzS
+  · refine hS _ ?_
+    change (z.1 + ((t : ℝ) : ℂ) * Complex.I).im ≠ 0
+    simp [hz, h0.ne']
+
+private theorem not_middle_re {y : TwicePuncturedPlane} (hy : ¬ middleCond y.1) :
+    y.1.im = 0 ∧ (y.1.re < 0 ∨ 1 < y.1.re) := by
+  unfold middleCond at hy
+  push Not at hy
+  refine ⟨hy.1, ?_⟩
+  rcases hy.2 with h | h
+  · rcases eq_or_lt_of_le h with h | h
+    · exact absurd (Complex.ext (by simpa using h) (by simpa using hy.1)) y.2.1
+    · exact Or.inl h
+  · rcases eq_or_lt_of_le h with h | h
+    · exact absurd (Complex.ext (by simpa using h.symm) (by simpa using hy.1)) y.2.2
+    · exact Or.inr h
+
+private theorem middle_up (y : TwicePuncturedPlane) (hy : y.1.im = 0) :
+    middleCond (y.1 + Complex.I) := by
+  rintro ⟨h, -⟩
+  simp [hy] at h
+
+private theorem outerU_pathConnected : IsPathConnected (outerU : Set TwicePuncturedPlane) := by
+  refine ⟨baseQuarter, fun h => (by norm_num [baseQuarter] at h), fun {y} hy => ?_⟩
+  by_cases hmid : middleCond y.1
+  · exact (middle_joined hmid).mono Set.inter_subset_left
+  · obtain ⟨him, hre⟩ := not_middle_re hmid
+    have hv := vertical_joined (outerU : Set TwicePuncturedPlane) him hy
+      (fun w hw h => hw h.1) (middle_up y him)
+    exact ((middle_joined (middle_up y him)).mono Set.inter_subset_left).trans hv.symm
+
+private theorem outerV_pathConnected : IsPathConnected (outerV : Set TwicePuncturedPlane) := by
+  refine ⟨baseQuarter, fun h => (by norm_num [baseQuarter] at h), fun {y} hy => ?_⟩
+  by_cases hmid : middleCond y.1
+  · exact (middle_joined hmid).mono Set.inter_subset_right
+  · obtain ⟨him, hre⟩ := not_middle_re hmid
+    have hv := vertical_joined (outerV : Set TwicePuncturedPlane) him hy
+      (fun w hw h => hw h.1) (middle_up y him)
+    exact ((middle_joined (middle_up y him)).mono Set.inter_subset_right).trans hv.symm
+
+private abbrev outerCover : FundamentalGroup.VanKampen.Cocone.TwoOpenCover TwicePuncturedPlane where
+  U := outerU
+  V := outerV
+  cover := by
+    refine Set.eq_univ_of_forall fun z => ?_
+    by_cases hz : z ∈ outerU
+    · exact Or.inl hz
+    · right
+      intro hV
+      have hz' : z.1.im = 0 ∧ 1 ≤ z.1.re := not_not.1 hz
+      linarith [hz'.2, hV.2]
+  pathConnectedU := outerU_pathConnected
+  pathConnectedV := outerV_pathConnected
+  pathConnectedIntersection :=
+    ⟨baseQuarter, mem_outer_inter.2 (by norm_num [middleCond, baseQuarter]),
+      fun {y} hy => middle_joined (mem_outer_inter.1 hy)⟩
+  base := baseQuarter
+  baseU := fun h => by norm_num [baseQuarter] at h
+  baseV := fun h => by norm_num [baseQuarter] at h
+
+private theorem outer_overlap_simply :
+    SimplyConnectedSpace outerCover.overlap := by
+  change IsSimplyConnected ((outerU ⊓ outerV : TopologicalSpace.Opens TwicePuncturedPlane) :
+    Set TwicePuncturedPlane)
+  rw [← Topology.IsEmbedding.subtypeVal.isSimplyConnected_image]
+  have himg : Subtype.val '' ((outerU ⊓ outerV : TopologicalSpace.Opens TwicePuncturedPlane) :
+      Set TwicePuncturedPlane) = {w : ℂ | middleCond w} := by
+    ext w
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact mem_outer_inter.1 hz
+    · intro hw
+      exact ⟨⟨w, middleCond_ne hw⟩, mem_outer_inter.2 hw, rfl⟩
+  rw [himg]
+  have hstar : StarConvex ℝ (1/4 : ℂ) {w : ℂ | middleCond w} := by
+    intro y hy a c ha hc hac
+    have := middleCond_star hy c hc (by linarith)
+    rw [show (1 - (c : ℂ)) = (a : ℂ) by rw [show a = 1 - c by linarith]; push_cast; ring] at this
+    simpa [smul_eq_mul, Complex.real_smul] using this
+  have := hstar.contractibleSpace ⟨(1/4 : ℂ), by norm_num [middleCond]⟩
+  exact SimplyConnectedSpace.ofContractible _
+
+/-- A path in the plane given by a formula on the unit interval. -/
+private def cPath {a c : ℂ} (f : unitInterval → ℂ) (hf : Continuous f) (h0 : f 0 = a)
+    (h1 : f 1 = c) : Path a c where
+  toFun := f
+  continuous_toFun := hf
+  source' := h0
+  target' := h1
+
+private theorem exp_log_real {r : ℝ} (hr : 0 < r) (θ : ℝ) :
+    Complex.exp ((Real.log r : ℂ) + θ * Complex.I) = r * Complex.exp (θ * Complex.I) := by
+  rw [Complex.exp_add, ← Complex.ofReal_exp, Real.exp_log hr]
+
+private theorem exp_trans {a b c : ℂ} {x y z : TwicePuncturedPlane} (g : TwicePuncturedPlane → ℂ)
+    (Γ₁ : Path a b) (Γ₂ : Path b c) (γ₁ : Path x y) (γ₂ : Path y z)
+    (h₁ : ∀ t, Complex.exp (Γ₁ t) = g (γ₁ t)) (h₂ : ∀ t, Complex.exp (Γ₂ t) = g (γ₂ t)) :
+    ∀ t, Complex.exp ((Γ₁.trans Γ₂) t) = g ((γ₁.trans γ₂) t) := by
+  intro t
+  rw [Path.trans_apply, Path.trans_apply]
+  split_ifs
+  · exact h₁ _
+  · exact h₂ _
+
+private theorem exp_symm {a b : ℂ} {x y : TwicePuncturedPlane} (g : TwicePuncturedPlane → ℂ)
+    (Γ : Path a b) (γ : Path x y) (h : ∀ t, Complex.exp (Γ t) = g (γ t)) :
+    ∀ t, Complex.exp (Γ.symm t) = g (γ.symm t) := fun t => by
+  rw [Path.symm_apply, Path.symm_apply]
+  exact h _
+
+private def windU : C(outerCover.U, {z : ℂ // z ≠ 0}) :=
+  ⟨fun z => ⟨z.1.1, z.1.2.1⟩, by fun_prop⟩
+private def windV : C(outerCover.V, {z : ℂ // z ≠ 0}) :=
+  ⟨fun z => ⟨z.1.1 - 1, sub_ne_zero.2 z.1.2.2⟩, by fun_prop⟩
+
+private theorem windU_base : Complex.exp ((Real.log (1/4) : ℝ) : ℂ) = windU outerCover.baseUPoint := by
+  rw [← Complex.ofReal_exp, Real.exp_log (by norm_num)]
+  simp [windU, baseQuarter]
+
+private theorem windV_base :
+    Complex.exp (((Real.log (3/4) : ℝ) : ℂ) + Real.pi * Complex.I) = windV outerCover.baseVPoint := by
+  rw [exp_log_real (by norm_num), exp_pi_I]
+  simp [windV, baseQuarter]
+  norm_num
+
+private def rhoU : outerCover.UGroup →* FreeGroup (Fin 2) :=
+  (zpowersHom (FreeGroup (Fin 2)) (FreeGroup.of 0)).comp
+    (windingHom windU outerCover.baseUPoint _ windU_base)
+private def rhoV : outerCover.VGroup →* FreeGroup (Fin 2) :=
+  (zpowersHom (FreeGroup (Fin 2)) (FreeGroup.of 1)).comp
+    (windingHom windV outerCover.baseVPoint _ windV_base)
+
+private theorem rho_compatible : outerCover.Compatible rhoU rhoV := by
+  have := outer_overlap_simply
+  ext g
+  rw [Subsingleton.elim g 1, map_one, map_one]
+
+/-- The free coordinates of the fundamental group, from the van Kampen decomposition along the
+two outer real rays. -/
+private def rho : FundamentalGroup TwicePuncturedPlane baseQuarter →* FreeGroup (Fin 2) :=
+  outerCover.lift rhoU rhoV rho_compatible
+
+private theorem loop0_memU (t : unitInterval) : loop0 t ∈ outerCover.U := by
+  rintro ⟨-, h⟩
+  have hn : ‖(loop0 t).1‖ = 1/4 := by
+    have := norm_circle 0 (1/4) (0 + 2 * Real.pi * t) (by norm_num)
+    simpa [loop0, arcPath_apply] using this
+  have := Complex.re_le_norm (loop0 t).1
+  linarith
+
+private theorem rho_meridian0 : rho meridian0 = FreeGroup.of 0 := by
+  let γ := FundamentalGroup.VanKampen.Cocone.pathIn (S := outerCover.U) loop0
+    outerCover.baseU outerCover.baseU loop0_memU
+  have hγ : meridian0 = outerCover.inclusionHomU
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) := by
+    change Path.Homotopic.Quotient.mk loop0 =
+      Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val)
+    congr 1
+  rw [hγ]
+  have := DFunLike.congr_fun (outerCover.lift_comp_inclusionU rhoU rhoV rho_compatible)
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))
+  rw [MonoidHom.comp_apply] at this
+  rw [rho, this, rhoU, MonoidHom.comp_apply]
+  let Γ : Path ((Real.log (1/4) : ℝ) : ℂ) (((Real.log (1/4) : ℝ) : ℂ) + 2 * Real.pi * Complex.I) :=
+    cPath (fun t => ((Real.log (1/4) : ℝ) : ℂ) + ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I)
+      (by fun_prop) (by simp) (by simp)
+  rw [windingHom_mk windU _ _ windU_base γ Γ (fun t => by
+    change Complex.exp (((Real.log (1/4) : ℝ) : ℂ) + ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) =
+      (0 : ℝ) + ((1/4 : ℝ) : ℂ) * Complex.exp (((0 + 2 * Real.pi * t : ℝ)) * Complex.I)
+    rw [exp_log_real (by norm_num), zero_add]
+    simp)]
+  simp
+
+private def liftStart : ℂ := ((Real.log (3/4) : ℝ) : ℂ) + Real.pi * Complex.I
+private def liftOne : ℂ := ((Real.log (1/4) : ℝ) : ℂ) + Real.pi * Complex.I
+private def liftTwo : ℂ := ((Real.log (1/4) : ℝ) : ℂ) + ((2 * Real.pi : ℝ) : ℂ) * Complex.I
+
+private def liftSeg : Path liftStart liftOne :=
+  cPath (fun t => ((Real.log (3/4 - (t : ℝ)/2) : ℝ) : ℂ) + Real.pi * Complex.I)
+    (by
+      have : Continuous fun t : unitInterval => Real.log (3/4 - (t : ℝ)/2) :=
+        Continuous.log (by fun_prop) (fun t => by have := t.2.2; linarith)
+      fun_prop)
+    (by simp [liftStart]) (by simp only [liftOne, Set.Icc.coe_one]; congr 3; norm_num)
+private def liftLo : Path liftOne liftTwo :=
+  cPath (fun t => ((Real.log (1/4) : ℝ) : ℂ) + ((Real.pi + Real.pi * t : ℝ) : ℂ) * Complex.I)
+    (by fun_prop) (by simp [liftOne]) (by simp [liftTwo]; ring)
+private def liftLoop : Path liftTwo (liftTwo + 2 * Real.pi * Complex.I) :=
+  cPath (fun t => liftTwo + ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I)
+    (by fun_prop) (by simp) (by simp)
+private def liftBack : Path (liftStart + 2 * Real.pi * Complex.I)
+    (liftTwo + 2 * Real.pi * Complex.I) :=
+  cPath (fun t => (liftSeg.trans liftLo) t + 2 * Real.pi * Complex.I) (by fun_prop) (by simp)
+    (by simp)
+
+private theorem exp_add_two_pi_I (z : ℂ) : Complex.exp (z + 2 * Real.pi * Complex.I) = Complex.exp z := by
+  rw [Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+
+private theorem liftSeg_exp (t : unitInterval) :
+    Complex.exp (liftSeg t) = (segMid t).1 - 1 := by
+  have ht := t.2.2
+  change Complex.exp (((Real.log (3/4 - (t : ℝ)/2) : ℝ) : ℂ) + Real.pi * Complex.I) =
+    ((1/4 + (t : ℝ)/2 : ℝ) : ℂ) - 1
+  rw [exp_log_real (by linarith), exp_pi_I]
+  push_cast
+  ring
+
+private theorem liftLo_exp (t : unitInterval) : Complex.exp (liftLo t) = (lo1 t).1 - 1 := by
+  change Complex.exp (((Real.log (1/4) : ℝ) : ℂ) + ((Real.pi + Real.pi * t : ℝ) : ℂ) * Complex.I) =
+    ((1 : ℝ) : ℂ) + ((1/4 : ℝ) : ℂ) * Complex.exp (((Real.pi + Real.pi * t : ℝ)) * Complex.I) - 1
+  rw [exp_log_real (by norm_num)]
+  push_cast
+  ring
+
+private theorem liftLoop_exp (t : unitInterval) : Complex.exp (liftLoop t) = (loop1 t).1 - 1 := by
+  change Complex.exp (liftTwo + ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) =
+    ((1 : ℝ) : ℂ) + ((1/4 : ℝ) : ℂ) * Complex.exp (((0 + 2 * Real.pi * t : ℝ)) * Complex.I) - 1
+  rw [liftTwo, add_assoc, ← add_mul, ← Complex.ofReal_add, exp_log_real (by norm_num)]
+  have := arc_eq_of_angle 0 (1/4) 1 (θ := 0 + 2 * Real.pi * t) (θ' := 2 * Real.pi + 2 * Real.pi * t)
+    (by push_cast; ring)
+  simp only [zero_add] at this
+  rw [this]
+  push_cast
+  ring_nf
+
+private theorem loopOne_memV (t : unitInterval) :
+    ((tail1.trans loop1).trans tail1.symm) t ∈ outerCover.V := by
+  have hseg : ∀ t, segMid t ∈ outerCover.V := fun t h => by
+    have := t.2.1
+    have hre : (segMid t).1.re = 1/4 + (t : ℝ)/2 := by simp [segMid, planePath_apply]
+    linarith [h.2]
+  have harc : ∀ θ : ℝ, 0 < ((1 : ℝ) + ((1/4 : ℝ) : ℂ) * Complex.exp (θ * Complex.I)).re := fun θ => by
+    rw [arc_re]
+    nlinarith [Real.neg_one_le_cos θ]
+  have hlo : ∀ t, lo1 t ∈ outerCover.V := fun t h => by
+    have := harc (Real.pi + Real.pi * t)
+    exact absurd (show ((1 : ℝ) + ((1/4 : ℝ) : ℂ) *
+      Complex.exp (((Real.pi + Real.pi * t : ℝ)) * Complex.I)).re ≤ 0 from h.2) (not_le.2 this)
+  have hloop : ∀ t, loop1 t ∈ outerCover.V := fun t h => by
+    have := harc (0 + 2 * Real.pi * t)
+    exact absurd (show ((1 : ℝ) + ((1/4 : ℝ) : ℂ) *
+      Complex.exp (((0 + 2 * Real.pi * t : ℝ)) * Complex.I)).re ≤ 0 from h.2) (not_le.2 this)
+  have htail : ∀ t, tail1 t ∈ outerCover.V := SimplyConnectedCover.trans_mem _ _ hseg hlo
+  refine SimplyConnectedCover.trans_mem _ _ (SimplyConnectedCover.trans_mem _ _ htail hloop)
+    (fun t => ?_) t
+  rw [Path.symm_apply]
+  exact htail _
+
+private theorem rho_meridian1 : rho meridian1 = FreeGroup.of 1 := by
+  let γ := FundamentalGroup.VanKampen.Cocone.pathIn (S := outerCover.V)
+    ((tail1.trans loop1).trans tail1.symm) outerCover.baseV outerCover.baseV loopOne_memV
+  have hγ : meridian1 = outerCover.inclusionHomV
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) := by
+    change Path.Homotopic.Quotient.mk _ =
+      Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val)
+    congr 1
+  rw [hγ]
+  have := DFunLike.congr_fun (outerCover.lift_comp_inclusionV rhoU rhoV rho_compatible)
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))
+  rw [MonoidHom.comp_apply] at this
+  rw [rho, this, rhoV, MonoidHom.comp_apply]
+  let Γ : Path liftStart (liftStart + 2 * Real.pi * Complex.I) :=
+    ((liftSeg.trans liftLo).trans liftLoop).trans liftBack.symm
+  have hq : ∀ t, Complex.exp (liftBack t) = (tail1 t).1 - 1 := fun t => by
+    change Complex.exp ((liftSeg.trans liftLo) t + 2 * Real.pi * Complex.I) = _
+    rw [exp_add_two_pi_I]
+    exact exp_trans (fun x => x.1 - 1) liftSeg liftLo segMid lo1 liftSeg_exp liftLo_exp t
+  rw [windingHom_mk windV _ _ windV_base γ Γ (fun t =>
+    exp_trans (fun x => x.1 - 1) _ _ _ _
+      (exp_trans (fun x => x.1 - 1) _ _ _ _
+        (exp_trans (fun x => x.1 - 1) _ _ _ _ liftSeg_exp liftLo_exp) liftLoop_exp)
+      (exp_symm (fun x => x.1 - 1) _ _ hq) t)]
+  simp
+
+private theorem markHom_of0 : markHom (FreeGroup.of 0) = MulOpposite.op meridian0 := by
+  rw [markHom, FreeGroup.lift_apply_of]
+  rfl
+
+private theorem markHom_of1 : markHom (FreeGroup.of 1) = MulOpposite.op meridian1 := by
+  rw [markHom, FreeGroup.lift_apply_of]
+  rfl
+
+private theorem markHom_injective : Injective markHom := by
+  let τ : TraversalGroup baseQuarter →* FreeGroup (Fin 2) :=
+    { toFun := fun g => (rho g.unop)⁻¹
+      map_one' := by
+        change (rho 1)⁻¹ = 1
+        rw [map_one, inv_one]
+      map_mul' := fun g h => by
+        change (rho (h.unop * g.unop))⁻¹ = _
+        rw [map_mul, mul_inv_rev] }
+  let σ : FreeGroup (Fin 2) →* FreeGroup (Fin 2) := FreeGroup.lift fun i => (FreeGroup.of i)⁻¹
+  have hτ : τ.comp markHom = σ := by
+    ext i
+    fin_cases i
+    · change (rho (markHom (FreeGroup.of 0)).unop)⁻¹ = σ (FreeGroup.of 0)
+      rw [markHom_of0, MulOpposite.unop_op, rho_meridian0, FreeGroup.lift_apply_of]
+    · change (rho (markHom (FreeGroup.of 1)).unop)⁻¹ = σ (FreeGroup.of 1)
+      rw [markHom_of1, MulOpposite.unop_op, rho_meridian1, FreeGroup.lift_apply_of]
+  have hσ : ∀ x, σ (σ x) = x := by
+    have : σ.comp σ = MonoidHom.id _ := by
+      ext i
+      rw [MonoidHom.comp_apply, FreeGroup.lift_apply_of, map_inv, FreeGroup.lift_apply_of, inv_inv]
+      rfl
+    exact fun x => DFunLike.congr_fun this x
+  intro x y h
+  have : σ (τ (markHom x)) = σ (τ (markHom y)) := by rw [h]
+  rw [← MonoidHom.comp_apply τ markHom, ← MonoidHom.comp_apply τ markHom, hτ, hσ, hσ] at this
+  exact this
+
+
+private theorem conj_mul_aux {x y : TwicePuncturedPlane} (a : Path.Homotopic.Quotient y x)
+    (g h : Path.Homotopic.Quotient x x) :
+    a.trans ((h.trans g).trans a.symm) = (a.trans (h.trans a.symm)).trans (a.trans (g.trans a.symm)) := by
+  simp only [Path.Homotopic.Quotient.trans_assoc, FundamentalGroup.VanKampen.Cocone.PathClass.quotient_symm_trans_cancel]
+
+/-- Conjugation by a path, on fundamental groups. -/
+private def pathConj {x y : TwicePuncturedPlane} (σ : Path y x) :
+    FundamentalGroup TwicePuncturedPlane x ≃* FundamentalGroup TwicePuncturedPlane y where
+  toFun g := (Path.Homotopic.Quotient.mk σ).trans
+    (Path.Homotopic.Quotient.trans g (Path.Homotopic.Quotient.mk σ).symm)
+  invFun g := (Path.Homotopic.Quotient.mk σ).symm.trans
+    (Path.Homotopic.Quotient.trans g (Path.Homotopic.Quotient.mk σ))
+  left_inv g := by
+    change Path.Homotopic.Quotient.trans _ _ = g
+    simp only [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+      Path.Homotopic.Quotient.refl_trans]
+    rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+      Path.Homotopic.Quotient.trans_refl]
+  right_inv g := by
+    change Path.Homotopic.Quotient.trans _ _ = g
+    simp only [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+      Path.Homotopic.Quotient.refl_trans]
+    rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+      Path.Homotopic.Quotient.trans_refl]
+  map_mul' g h := conj_mul_aux _ _ _
+
+private theorem pathConj_apply_mk {x y z : TwicePuncturedPlane} (σ : Path y x) (q : Path x z)
+    (c : Path z z) :
+    pathConj σ (Path.Homotopic.Quotient.mk ((q.trans c).trans q.symm)) =
+      Path.Homotopic.Quotient.mk (((σ.trans q).trans c).trans (σ.trans q).symm) := by
+  show (Path.Homotopic.Quotient.mk σ).trans ((Path.Homotopic.Quotient.mk ((q.trans c).trans q.symm)).trans
+    (Path.Homotopic.Quotient.mk σ).symm) = _
+  simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm, quotient_symm_trans',
+    Path.Homotopic.Quotient.trans_assoc]
+
+private theorem isPositiveMeridian_conj {x y : TwicePuncturedPlane} (σ : Path y x) (p : ℂ)
+    (α : TraversalGroup x) (h : IsPositiveMeridian x p α) :
+    IsPositiveMeridian y p (MulEquiv.op (pathConj σ) α) := by
+  obtain ⟨r, hr0, hr1, z, hz, q, c, hc, hα⟩ := h
+  refine ⟨r, hr0, hr1, z, hz, σ.trans q, c, hc, ?_⟩
+  change pathConj σ α.unop = _
+  rw [hα, pathConj_apply_mk]
+
+private theorem isPositiveInfinityMeridian_conj {x y : TwicePuncturedPlane} (σ : Path y x)
+    (α : TraversalGroup x) (h : IsPositiveInfinityMeridian x α) :
+    IsPositiveInfinityMeridian y (MulEquiv.op (pathConj σ) α) := by
+  obtain ⟨r, hr, z, hz, q, c, hc, hα⟩ := h
+  refine ⟨r, hr, z, hz, σ.trans q, c, hc, ?_⟩
+  change pathConj σ α.unop = _
+  rw [hα, pathConj_apply_mk]
+
+theorem pair_of_pants_marking (b : TwicePuncturedPlane) :
+    ∃ e : FreeGroup (Fin 2) ≃* TraversalGroup b,
+      IsPositiveMeridian b 0 (e (FreeGroup.of 0)) ∧
+      IsPositiveMeridian b 1 (e (FreeGroup.of 1)) ∧
+      IsPositiveInfinityMeridian b ((e (FreeGroup.of 0)*e (FreeGroup.of 1))⁻¹) := by
+  let e₀ : FreeGroup (Fin 2) ≃* TraversalGroup baseQuarter :=
+    MulEquiv.ofBijective markHom ⟨markHom_injective, markHom_surjective⟩
+  have he₀ : ∀ x, e₀ x = markHom x := fun x => rfl
+  have h0 : IsPositiveMeridian baseQuarter 0 (e₀ (FreeGroup.of 0)) := by
+    refine ⟨1/4, by norm_num, by norm_num, baseQuarter, by simp [baseQuarter], Path.refl _, loop0,
+      fun t => ?_, ?_⟩
+    · change ((0 : ℝ) : ℂ) + ((1/4 : ℝ) : ℂ) * Complex.exp (((0 + 2 * Real.pi * t : ℝ)) * Complex.I) = _
+      push_cast
+      ring_nf
+    · rw [he₀, markHom_of0, MulOpposite.unop_op, meridian0, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans,
+        Path.refl_symm, Path.Homotopic.Quotient.mk_refl, Path.Homotopic.Quotient.refl_trans,
+        Path.Homotopic.Quotient.trans_refl]
+  have h1 : IsPositiveMeridian baseQuarter 1 (e₀ (FreeGroup.of 1)) := by
+    refine ⟨1/4, by norm_num, by norm_num, xRight, by simp [xRight]; norm_num, tail1, loop1,
+      fun t => ?_, by rw [he₀, markHom_of1, MulOpposite.unop_op]; rfl⟩
+    change ((1 : ℝ) : ℂ) + ((1/4 : ℝ) : ℂ) * Complex.exp (((0 + 2 * Real.pi * t : ℝ)) * Complex.I) = _
+    push_cast
+    ring_nf
+  have hinf : IsPositiveInfinityMeridian baseQuarter
+      ((e₀ (FreeGroup.of 0) * e₀ (FreeGroup.of 1))⁻¹) := by
+    refine ⟨3, by norm_num, xFar, by simp [xFar], slitCover.pathU xFar xFar_mem.1, loopFar,
+      fun t => ?_, ?_⟩
+    · change ((0 : ℝ) : ℂ) + ((3 : ℝ) : ℂ) * Complex.exp (((0 + -(2 * Real.pi) * t : ℝ)) * Complex.I) = _
+      push_cast
+      ring_nf
+    · rw [infinity_relation, he₀, he₀, markHom_of0,
+        markHom_of1, MulOpposite.unop_inv, MulOpposite.unop_mul, MulOpposite.unop_op, MulOpposite.unop_op,
+        FundamentalGroup.inv_def, FundamentalGroup.mul_def]
+  have hb : ∃ σ : Path b baseQuarter, True := by
+    rcases (slitCover.cover.symm ▸ Set.mem_univ b : b ∈ (slitCover.U : Set _) ∪ slitCover.V) with
+      hb | hb
+    · exact ⟨(slitCover.pathU b hb).symm, trivial⟩
+    · exact ⟨(slitCover.pathV b hb).symm, trivial⟩
+  obtain ⟨σ, -⟩ := hb
+  refine ⟨e₀.trans (MulEquiv.op (pathConj σ)), isPositiveMeridian_conj σ 0 _ h0,
+    isPositiveMeridian_conj σ 1 _ h1, ?_⟩
+  rw [MulEquiv.trans_apply, MulEquiv.trans_apply, ← map_mul, ← map_inv]
+  exact isPositiveInfinityMeridian_conj σ _ hinf
+
+def traversalMap {B : Type s} {C : Type t} [TopologicalSpace B] [TopologicalSpace C]
+    (f : C(B,C)) (b : B) : TraversalGroup b →* TraversalGroup (f b) where
+  toFun a := MulOpposite.op (Path.Homotopic.Quotient.map a.unop f)
+  map_one' := by
+    change MulOpposite.op (Path.Homotopic.Quotient.map (Path.Homotopic.Quotient.mk (Path.refl b)) f) =
+      MulOpposite.op (Path.Homotopic.Quotient.mk (Path.refl (f b)))
+    rw [← Path.Homotopic.Quotient.mk_map]
+    rfl
+  map_mul' a c := by
+    change MulOpposite.op (Path.Homotopic.Quotient.map (a.unop.trans c.unop) f) =
+      MulOpposite.op ((Path.Homotopic.Quotient.map a.unop f).trans (Path.Homotopic.Quotient.map c.unop f))
+    congr 1
+    induction a.unop using Path.Homotopic.Quotient.ind with | mk p => ?_
+    induction c.unop using Path.Homotopic.Quotient.ind with | mk q => ?_
+    rw [← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_map,
+      ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_map, Path.map_trans,
+      Path.Homotopic.Quotient.mk_trans]
+theorem traversalMap_apply {B : Type s} {C : Type t} [TopologicalSpace B] [TopologicalSpace C]
+    (f : C(B,C)) (b : B) (a : TraversalGroup b) :
+    (traversalMap f b a).unop = Path.Homotopic.Quotient.map a.unop f := rfl
+
+end N45
 
 end RiemannSurface

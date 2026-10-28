@@ -15773,3 +15773,18 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.intermediate_quotient_biholomorphic
 #check @RiemannSurface.intermediate_quotient_projection_holomorphic
 #print axioms RiemannSurface.intermediate_quotient_projection_holomorphic
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N45) -/
+
+#check @RiemannSurface.TwicePuncturedPlane
+#print axioms RiemannSurface.TwicePuncturedPlane
+#check @RiemannSurface.IsPositiveMeridian
+#print axioms RiemannSurface.IsPositiveMeridian
+#check @RiemannSurface.IsPositiveInfinityMeridian
+#print axioms RiemannSurface.IsPositiveInfinityMeridian
+#check @RiemannSurface.pair_of_pants_marking
+#print axioms RiemannSurface.pair_of_pants_marking
+#check @RiemannSurface.traversalMap
+#print axioms RiemannSurface.traversalMap
+#check @RiemannSurface.traversalMap_apply
+#print axioms RiemannSurface.traversalMap_apply
