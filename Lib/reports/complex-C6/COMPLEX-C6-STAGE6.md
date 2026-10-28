@@ -86,3 +86,11 @@ downstream), so that file is unchanged. Representation: `twoOpenEmbeddingCoverAt
 `twoOpenEmbeddingCoverAtlas_atlas` carries the section instance `[NormedSpace ℂ E]` (unused-section-variable
 linter warning, kept to match the recorded binders). Focused check `lake.sh build Lib.Geometry.Complex.Atlas`:
 exit 0; `#print axioms` of all 8 outputs: `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N12 — `Lib/Topology/MappingTorus/Basic.lean` (append, modern module)
+
+Outputs `MappingTorus.homeomorphOfPositiveGenerator`, `MappingTorus.homeomorphOfPositiveGenerator_spec`;
+signatures as recorded, inside the file's `@[expose] public section`. Private helpers
+`symm_zpow_neg`, `positiveGenerator_rel`, `positiveGenerator_fwd`, `positiveGenerator_bwd` (used only in
+proof fields). Focused check `lake.sh build Lib.Topology.MappingTorus.Basic`: exit 0; `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for both.

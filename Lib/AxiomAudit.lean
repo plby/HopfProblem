@@ -17072,3 +17072,8 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.holomorphic_iff_two_parameterizations
 #check @ComplexManifold.holomorphic_descend_two_parameterizations
 #print axioms ComplexManifold.holomorphic_descend_two_parameterizations
+/-! ## Mapping tori presented by a positive generator (C6-N12) -/
+#check @MappingTorus.homeomorphOfPositiveGenerator
+#print axioms MappingTorus.homeomorphOfPositiveGenerator
+#check @MappingTorus.homeomorphOfPositiveGenerator_spec
+#print axioms MappingTorus.homeomorphOfPositiveGenerator_spec
