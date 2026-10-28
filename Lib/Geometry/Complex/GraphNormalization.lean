@@ -330,6 +330,53 @@ private theorem exists_kernelPlane [FiniteDimensional ℂ U] [FiniteDimensional 
     rw [this]
     exact (e.symm x.1).2
 
+/-- On a set where a holomorphic injective frame spans the kernel planes of `Z`, the family `Z`
+is holomorphic: `Z = -D C⁻¹` for the frame `(C, D)`. -/
+private theorem holLinear_of_frame [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    {Z : S → U →ₗ[ℂ] W} {O : Set S}
+    {A : S → (Fin (Module.finrank ℂ U) → ℂ) →ₗ[ℂ] (U × W)} (hA : HolLinear (H := H) A O)
+    (hfr : ∀ t ∈ O, Function.Injective (A t) ∧ (A t).range = kernelPlane (Z t)) :
+    HolLinear (H := H) Z O := by
+  classical
+  let C : S → (Fin (Module.finrank ℂ U) → ℂ) →ₗ[ℂ] U := fun t => (LinearMap.fst ℂ U W).comp (A t)
+  let D : S → (Fin (Module.finrank ℂ U) → ℂ) →ₗ[ℂ] W := fun t => (LinearMap.snd ℂ U W).comp (A t)
+  have hCb : ∀ t ∈ O, Function.Bijective (C t) := by
+    intro t ht'
+    obtain ⟨hinj, hr⟩ := hfr t ht'
+    have hi : Function.Injective (C t) := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro v hv
+      have hmem : A t v ∈ kernelPlane (Z t) := hr ▸ LinearMap.mem_range_self _ v
+      have h2 := (mem_kernelPlane_iff _ _).1 hmem
+      have h1 : (A t v).1 = 0 := hv
+      rw [h1, map_zero, neg_zero] at h2
+      exact hinj ((Prod.ext h1 h2).trans (map_zero _).symm)
+    exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (Module.finrank_fin_fun ℂ)).1 hi⟩
+  let G : S → U →ₗ[ℂ] (Fin (Module.finrank ℂ U) → ℂ) := fun t =>
+    if hb : Function.Bijective (C t) then (LinearEquiv.ofBijective _ hb).symm.toLinearMap else 0
+  have hG : ∀ t ∈ O, (G t).comp (C t) = LinearMap.id := by
+    intro t ht'
+    refine LinearMap.ext fun v => ?_
+    simp only [G, dif_pos (hCb t ht'), LinearMap.comp_apply]
+    exact (LinearEquiv.ofBijective _ (hCb t ht')).symm_apply_apply v
+  have hCG : ∀ t ∈ O, ∀ u, C t (G t u) = u := by
+    intro t ht' u
+    simp only [G, dif_pos (hCb t ht'), LinearEquiv.coe_coe]
+    exact (LinearEquiv.ofBijective _ (hCb t ht')).apply_symm_apply u
+  have hC : HolLinear (H := H) C O := fun v => (hA v).map (LinearMap.fst ℂ U W)
+  have hD : HolLinear (H := H) D O := fun v => (hA v).map (LinearMap.snd ℂ U W)
+  have hGhol : HolLinear (H := H) G O :=
+    hC.inverse (Module.finrank_fin_fun ℂ) hG
+  refine (hD.comp hGhol).neg.congr fun t ht' => ?_
+  ext u
+  have hmem : A t (G t u) ∈ kernelPlane (Z t) :=
+    (hfr t ht').2 ▸ LinearMap.mem_range_self _ _
+  have h2 := (mem_kernelPlane_iff _ _).1 hmem
+  have h1 : (A t (G t u)).1 = u := hCG t ht' u
+  rw [h1] at h2
+  simp only [LinearMap.neg_apply, LinearMap.comp_apply, D, LinearMap.snd_apply, h2, neg_neg]
+
 /-- Unique holomorphic normalization of a holomorphic rank-`dim U` subbundle transverse to `W`:
 it is the family of kernel planes of a unique holomorphic `Z : S → Hom(U, W)`. -/
 theorem column_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
@@ -349,43 +396,7 @@ theorem column_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1
   refine ⟨Z, ⟨holLinear_of_local fun s => ?_, hZ⟩, fun Z' hZ' =>
     funext fun s => kernelPlane_inj ((hZ'.2 s).symm.trans (hZ s))⟩
   obtain ⟨O, hs, A, hA, hfr⟩ := hP s
-  refine ⟨O, hs, ?_⟩
-  let C : S → (Fin n → ℂ) →ₗ[ℂ] U := fun t => (LinearMap.fst ℂ U W).comp (A t)
-  let D : S → (Fin n → ℂ) →ₗ[ℂ] W := fun t => (LinearMap.snd ℂ U W).comp (A t)
-  have hCb : ∀ t ∈ O, Function.Bijective (C t) := by
-    intro t ht'
-    obtain ⟨hinj, hr⟩ := hfr t ht'
-    have hi : Function.Injective (C t) := by
-      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      intro v hv
-      have hmem : A t v ∈ P t := hr ▸ LinearMap.mem_range_self _ v
-      have hw : A t v ∈ (LinearMap.inr ℂ U W).range := ⟨(A t v).2, Prod.ext hv.symm rfl⟩
-      exact hinj (((Submodule.disjoint_def.1 (ht t)) _ hmem hw).trans (map_zero _).symm)
-    exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      (Module.finrank_fin_fun ℂ)).1 hi⟩
-  let G : S → U →ₗ[ℂ] (Fin n → ℂ) := fun t =>
-    if hb : Function.Bijective (C t) then (LinearEquiv.ofBijective _ hb).symm.toLinearMap else 0
-  have hG : ∀ t ∈ O, (G t).comp (C t) = LinearMap.id := by
-    intro t ht'
-    refine LinearMap.ext fun v => ?_
-    simp only [G, dif_pos (hCb t ht'), LinearMap.comp_apply]
-    exact (LinearEquiv.ofBijective _ (hCb t ht')).symm_apply_apply v
-  have hCG : ∀ t ∈ O, ∀ u, C t (G t u) = u := by
-    intro t ht' u
-    simp only [G, dif_pos (hCb t ht'), LinearEquiv.coe_coe]
-    exact (LinearEquiv.ofBijective _ (hCb t ht')).apply_symm_apply u
-  have hC : HolLinear (H := H) C O := fun v => (hA v).map (LinearMap.fst ℂ U W)
-  have hD : HolLinear (H := H) D O := fun v => (hA v).map (LinearMap.snd ℂ U W)
-  have hGhol : HolLinear (H := H) G O :=
-    hC.inverse (Module.finrank_fin_fun ℂ) hG
-  refine (hD.comp hGhol).neg.congr fun t ht' => ?_
-  ext u
-  have hmem : A t (G t u) ∈ kernelPlane (Z t) :=
-    hZ t ▸ (hfr t ht').2 ▸ LinearMap.mem_range_self _ _
-  have h2 := (mem_kernelPlane_iff _ _).1 hmem
-  have h1 : (A t (G t u)).1 = u := hCG t ht' u
-  rw [h1] at h2
-  simp only [LinearMap.neg_apply, LinearMap.comp_apply, D, LinearMap.snd_apply, h2, neg_neg]
+  exact ⟨O, hs, holLinear_of_frame hA fun t ht' => ⟨(hfr t ht').1, (hfr t ht').2.trans (hZ t)⟩⟩
 
 /-- A column frame `(C, D)` of a kernel plane with invertible `C` gives `Z = -D C⁻¹`. -/
 theorem column_frame_formula [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] (Z : U →ₗ[ℂ] W) (C : U ≃ₗ[ℂ] U) (D : U →ₗ[ℂ] W)
@@ -762,5 +773,144 @@ theorem same_kernel_target_holomorphic [FiniteDimensional ℂ H] [IsManifold �
   simpa using this
 
 end N04
+
+section N05
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {U : Type u} {W : Type v} {E : Type w}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [AddCommGroup E] [Module ℂ E]
+
+/-- A family of subspaces is a holomorphic rank-`n` subbundle over the set `O` when it has local
+holomorphic injective frames on open subsets of `O` around each of its points. -/
+def HolPlaneOn (P : S → Submodule ℂ E) (n : ℕ) (O : Set S) : Prop :=
+  ∀ s ∈ O, ∃ V : TopologicalSpace.Opens S, s ∈ V ∧ (V : Set S) ⊆ O ∧
+    ∃ A : S → (Fin n → ℂ) →ₗ[ℂ] E, HolLinear (H := H) A V ∧
+      ∀ t ∈ V, Function.Injective (A t) ∧ (A t).range = P t
+
+/-- Transversality of a holomorphic subbundle of the dimension of `U` to `W` is an open
+condition. -/
+theorem graph_domain_open [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (P : S → Submodule ℂ (U × W)) (hP : HolPlane (H := H) P (Module.finrank ℂ U)) :
+    IsOpen {s | Disjoint (P s) (LinearMap.inr ℂ U W).range} := by
+  refine isOpen_iff_forall_mem_open.2 fun s₀ _ => ?_
+  obtain ⟨O, hs, A, hA, hfr⟩ := hP s₀
+  let C : S → (Fin (Module.finrank ℂ U) → ℂ) →ₗ[ℂ] U := fun t => (LinearMap.fst ℂ U W).comp (A t)
+  have hC : HolLinear (H := H) C O := fun v => (hA v).map (LinearMap.fst ℂ U W)
+  have key : ∀ t ∈ O, Disjoint (P t) (LinearMap.inr ℂ U W).range ↔ Function.Bijective (C t) := by
+    intro t ht
+    obtain ⟨hinj, hr⟩ := hfr t ht
+    constructor
+    · intro hdis
+      have hi : Function.Injective (C t) := by
+        rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+        intro v hv
+        have hmem : A t v ∈ P t := hr ▸ LinearMap.mem_range_self _ v
+        have hw : A t v ∈ (LinearMap.inr ℂ U W).range := ⟨(A t v).2, Prod.ext hv.symm rfl⟩
+        exact hinj (((Submodule.disjoint_def.1 hdis) _ hmem hw).trans (map_zero _).symm)
+      exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        (Module.finrank_fin_fun ℂ)).1 hi⟩
+    · intro hb
+      rw [Submodule.disjoint_def]
+      intro x hx hw
+      rw [← hr] at hx
+      obtain ⟨v, rfl⟩ := hx
+      obtain ⟨w, hw⟩ := hw
+      have : C t v = 0 := by simp [C, ← hw]
+      rw [show v = 0 from hb.1 (this.trans (map_zero _).symm), map_zero]
+  obtain ⟨hopen, -⟩ := hC.local_inverse O.isOpen (Module.finrank_fin_fun ℂ)
+  refine ⟨O ∩ {t | Function.Bijective (C t)}, fun t ht => (key t ht.1).2 ht.2, hopen,
+    hs, (key s₀ hs).1 ‹_›⟩
+
+/-- Holomorphic families of linear maps pull back along holomorphic maps of the base. -/
+theorem graph_holomorphic_pullback {H' : Type w'} [NormedAddCommGroup H'] [NormedSpace ℂ H']
+    {T : Type t} [TopologicalSpace T] [ChartedSpace H' T]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    [FiniteDimensional ℂ H'] [IsManifold 𝓘(ℂ,H') 1 T] [T2Space T] [SecondCountableTopology T]
+    [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (Z : S → U →ₗ[ℂ] W) (O : Set S) (hZ : HolLinear (H := H) Z O)
+    (f : T → S) (hf : ContMDiff 𝓘(ℂ,H') 𝓘(ℂ,H) 1 f) :
+    HolLinear (H := H') (Z ∘ f) (f ⁻¹' O) :=
+  fun u ell => (hZ u ell).comp hf.contMDiffOn fun _ ht => ht
+
+/-- Normalization of a holomorphic subbundle of a split pair of bundles, given by local
+trivializations of the summands: the normalized bundle map is unique and holomorphic in every
+trivialization. -/
+theorem relative_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    {BU : S → Type u} {BW : S → Type v}
+    [∀ s, AddCommGroup (BU s)] [∀ s, Module ℂ (BU s)]
+    [∀ s, AddCommGroup (BW s)] [∀ s, Module ℂ (BW s)]
+    (J : Type w) (O : J → TopologicalSpace.Opens S) (hcover : ∀ s, ∃ j, s ∈ O j)
+    (tu : ∀ j : J, ∀ s : S, BU s ≃ₗ[ℂ] U) (tw : ∀ j : J, ∀ s : S, BW s ≃ₗ[ℂ] W)
+    (P : ∀ s, Submodule ℂ (BU s × BW s))
+    (hP : ∀ j, HolPlaneOn (H := H)
+      (fun s => (P s).map ((tu j s).prodCongr (tw j s)).toLinearMap) (Module.finrank ℂ U) (O j))
+    (ht : ∀ s, Disjoint (P s) (LinearMap.inr ℂ (BU s) (BW s)).range) :
+    ∃! Z : ∀ s, BU s →ₗ[ℂ] BW s,
+      (∀ s, P s = kernelPlane (Z s)) ∧
+      ∀ j, HolLinear (H := H)
+        (fun s => (tw j s).toLinearMap.comp ((Z s).comp (tu j s).symm.toLinearMap)) (O j) := by
+  classical
+  have hZex : ∀ s, ∃ Z : BU s →ₗ[ℂ] BW s, P s = kernelPlane Z := by
+    intro s
+    obtain ⟨j, hj⟩ := hcover s
+    have := LinearEquiv.finiteDimensional (tu j s).symm
+    have := LinearEquiv.finiteDimensional (tw j s).symm
+    obtain ⟨V, hsV, -, A, -, hfr⟩ := hP j s hj
+    obtain ⟨hinj, hr⟩ := hfr s hsV
+    have hd : Module.finrank ℂ (P s) = Module.finrank ℂ (BU s) := by
+      rw [(tu j s).finrank_eq, ← Module.finrank_fin_fun ℂ (n := Module.finrank ℂ U),
+        ← LinearMap.finrank_range_of_inj hinj, hr,
+        LinearEquiv.finrank_map_eq]
+    exact exists_kernelPlane (P s) hd (ht s)
+  choose Z hZ using hZex
+  refine ⟨Z, ⟨hZ, fun j => ?_⟩, fun Z' hZ' => funext fun s =>
+    kernelPlane_inj ((hZ'.1 s).symm.trans (hZ s))⟩
+  refine fun u ell => contMDiffOn_of_locally_contMDiffOn fun s hs => ?_
+  obtain ⟨V, hsV, hVO, A, hA, hfr⟩ := hP j s hs
+  refine ⟨V, V.isOpen, hsV, ?_⟩
+  have : HolLinear (H := H)
+      (fun s => (tw j s).toLinearMap.comp ((Z s).comp (tu j s).symm.toLinearMap)) V := by
+    refine holLinear_of_frame hA fun t htV => ⟨(hfr t htV).1, (hfr t htV).2.trans ?_⟩
+    show Submodule.map _ (P t) = _
+    rw [hZ t]
+    ext ⟨x, y⟩
+    simp only [Submodule.mem_map, LinearEquiv.coe_coe, LinearEquiv.prodCongr_apply,
+      Prod.exists, Prod.mk.injEq]
+    rw [mem_kernelPlane_iff]
+    constructor
+    · rintro ⟨a, b, hab, rfl, rfl⟩
+      have := (mem_kernelPlane_iff _ _).1 hab
+      simp only at this
+      simp [this]
+    · intro hxy
+      refine ⟨(tu j t).symm x, (tw j t).symm y, ?_, by simp, by simp⟩
+      rw [mem_kernelPlane_iff]
+      simp only at hxy ⊢
+      rw [hxy]
+      simp
+  exact (this u ell).mono Set.inter_subset_right
+
+/-- The normalized bundle map in one pair of trivializations determines it in any other. -/
+theorem relative_coordinate_change [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] {BU : Type u} {BW : Type v}
+    [AddCommGroup BU] [Module ℂ BU] [AddCommGroup BW] [Module ℂ BW]
+    (Z : BU →ₗ[ℂ] BW) (tu tu' : BU ≃ₗ[ℂ] U) (tw tw' : BW ≃ₗ[ℂ] W) :
+    tw'.toLinearMap.comp (Z.comp tu'.symm.toLinearMap) =
+      (tw.symm.trans tw').toLinearMap.comp
+        ((tw.toLinearMap.comp (Z.comp tu.symm.toLinearMap)).comp (tu'.symm.trans tu).toLinearMap) := by
+  ext x
+  simp
+
+/-- The tautological line of the projective line takes the value of the excluded complement, so
+it does not lie in a single graph chart. -/
+theorem tautological_misses_fixed_chart :
+    ∃ p : Projectivization ℂ (ℂ × ℂ), p.submodule = (LinearMap.inr ℂ ℂ ℂ).range := by
+  refine ⟨Projectivization.mk ℂ ((0 : ℂ), (1 : ℂ)) (by simp), ?_⟩
+  rw [Projectivization.submodule_mk]
+  ext ⟨x, y⟩
+  simp only [Submodule.mem_span_singleton, LinearMap.mem_range, LinearMap.inr_apply,
+    Prod.smul_mk, smul_eq_mul, mul_zero, mul_one, Prod.mk.injEq]
+
+end N05
 
 end HolomorphicGraph

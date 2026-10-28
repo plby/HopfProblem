@@ -11,7 +11,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B01 | c624aebc | N01 in `Lib/Geometry/Complex/GraphNormalization.lean` |
 | B02 | a42f9f1a | Lib.Geometry.Complex.GraphNormalization |
 | B03 | 4704e795 | Lib.Geometry.Complex.GraphNormalization |
-| B04 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B04 | 5852e6de | Lib.Geometry.Complex.GraphNormalization |
+| B05 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -19,7 +20,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B05 (N05: open graph domains, holomorphic pullback, relative normalization).
+- B06 (N06: annihilator factorization through a quotient).
 
 ## Blocked / returns
 

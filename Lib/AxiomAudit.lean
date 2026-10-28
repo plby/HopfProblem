@@ -15324,3 +15324,18 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.quotient_frame_invariance
 #check @HolomorphicGraph.same_kernel_target_holomorphic
 #print axioms HolomorphicGraph.same_kernel_target_holomorphic
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N05) -/
+
+#check @HolomorphicGraph.HolPlaneOn
+#print axioms HolomorphicGraph.HolPlaneOn
+#check @HolomorphicGraph.graph_domain_open
+#print axioms HolomorphicGraph.graph_domain_open
+#check @HolomorphicGraph.graph_holomorphic_pullback
+#print axioms HolomorphicGraph.graph_holomorphic_pullback
+#check @HolomorphicGraph.relative_normalization
+#print axioms HolomorphicGraph.relative_normalization
+#check @HolomorphicGraph.relative_coordinate_change
+#print axioms HolomorphicGraph.relative_coordinate_change
+#check @HolomorphicGraph.tautological_misses_fixed_chart
+#print axioms HolomorphicGraph.tautological_misses_fixed_chart
