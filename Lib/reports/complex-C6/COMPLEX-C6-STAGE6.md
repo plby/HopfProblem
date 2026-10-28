@@ -108,3 +108,12 @@ elaborated record, `covariantTranslation_spec` carries the unused section instan
 `[IsTopologicalAddGroup V]` (linter warning). Registered in `Lib.lean`. Focused check
 `lake.sh build Lib.Topology.MappingTorus.CovariantTranslation`: exit 0; `#print axioms`:
 `[propext, Classical.choice, Quot.sound]` for all three.
+
+### C6-N14 — `Lib/Geometry/Complex/Cusp/FrameResidual.lean` (new, modern module)
+
+Outputs `ComplexManifold.squareZero_negativePolynomial`, `ComplexManifold.covariantFrameResidual`;
+signatures as recorded. The record's import field is empty; the file has `public import Mathlib`,
+as the ledger's C6ModernFree provider does. Continuity of the inverse frames is
+`contDiffAt_map_inverse` (Mathlib) at each `P(s, z)`. Registered in `Lib.lean`. Focused check
+`lake.sh build Lib.Geometry.Complex.Cusp.FrameResidual`: exit 0; `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for both.

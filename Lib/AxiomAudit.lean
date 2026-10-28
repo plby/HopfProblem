@@ -17084,3 +17084,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.covariantTranslation
 #check @MappingTorus.covariantTranslation_spec
 #print axioms MappingTorus.covariantTranslation_spec
+/-! ## Negative gauge polynomial and covariant frame residuals (C6-N14) -/
+#check @ComplexManifold.squareZero_negativePolynomial
+#print axioms ComplexManifold.squareZero_negativePolynomial
+#check @ComplexManifold.covariantFrameResidual
+#print axioms ComplexManifold.covariantFrameResidual

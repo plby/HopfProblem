@@ -13,10 +13,11 @@ Each boundary is one commit whose subject names it; `git log --oneline` gives th
 - C6-N06 (`Lib/Geometry/Complex/Atlas.lean`): commit "feat(Lib): complex structure of a two-member open-embedding cover".
 - C6-N12 (`Lib/Topology/MappingTorus/Basic.lean`): commit "feat(Lib): mapping tori presented by a positive generator".
 - C6-N13 (`Lib/Topology/MappingTorus/CovariantTranslation.lean`): commit "feat(Lib): covariant translations of an affine mapping torus".
+- C6-N14 (`Lib/Geometry/Complex/Cusp/FrameResidual.lean`): commit "feat(Lib): negative gauge polynomial and covariant frame residuals".
 
 ## Next
 
-Lib first (one downstream rebuild afterwards): C6-N14, N20, the N07 FREE factor
+Lib first (one downstream rebuild afterwards): C6-N20, the N07 FREE factor
 `Lib/Geometry/Complex/LogarithmicBound.lean`; then rebuild and the Center boundaries N05, N07, N08,
 N09, N10.
 

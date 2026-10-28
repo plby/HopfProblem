@@ -982,6 +982,7 @@ import Lib.Geometry.Complex.Surface.MeridianEndpoint
 import Lib.Geometry.Complex.Surface.PuncturedDiscWinding
 import Lib.Geometry.Complex.Cusp.RelativeDeformation
 import Lib.Topology.MappingTorus.CovariantTranslation
+import Lib.Geometry.Complex.Cusp.FrameResidual
 
 /-!
 # Reusable V10 Section 6 library
