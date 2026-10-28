@@ -1992,4 +1992,80 @@ theorem conjugate_graph_mem (Z : Matrix (Fin n) (Fin n) ℂ) (x : CVector n × C
 
 end N17
 
+section N18
+variable {n : ℕ}
+
+/-- The explicit inverse `u = Y⁻¹ Im v`, `w = Re v - X Y⁻¹ Im v` of the real quotient map. -/
+def realQuotientInverse (Z : Matrix (Fin n) (Fin n) ℂ) (v : CVector n) : RVector n × RVector n :=
+  ((Z.map Complex.im)⁻¹.mulVec (fun j => (v j).im),
+    (fun j => (v j).re) - (Z.map Complex.re).mulVec ((Z.map Complex.im)⁻¹.mulVec (fun j => (v j).im)))
+
+/-- On `det Y ≠ 0` the explicit formula inverts the real quotient map. -/
+theorem realQuotient_inverse (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0) :
+    Function.LeftInverse (realQuotientInverse Z) (realQuotient Z) ∧
+    Function.RightInverse (realQuotientInverse Z) (realQuotient Z) :=
+  ⟨ComplexGeometry.realGraphInverse_left Z (isUnit_iff_ne_zero.2 h),
+    ComplexGeometry.realGraphInverse_right Z (isUnit_iff_ne_zero.2 h)⟩
+
+/-- The determinant of a real matrix family with smooth entries is smooth. -/
+private theorem contDiffOn_det_real {ι X : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] {M : X → Matrix ι ι ℝ} {t : Set X}
+    (hM : ∀ i j, ContDiffOn ℝ ∞ (fun x => M x i j) t) :
+    ContDiffOn ℝ ∞ (fun x => (M x).det) t := by
+  simp only [Matrix.det_apply]
+  refine ContDiffOn.sum fun σ _ => ?_
+  simp only [Units.smul_def, zsmul_eq_mul]
+  exact contDiffOn_const.mul (contDiffOn_prod fun i _ => hM _ _)
+
+/-- Cramer's rule: on the invertible locus the inverse of a smooth real matrix family has smooth
+entries. -/
+private theorem contDiffOn_inv_real {ι X : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] {M : X → Matrix ι ι ℝ} {t : Set X}
+    (hM : ∀ i j, ContDiffOn ℝ ∞ (fun x => M x i j) t) (hd : ∀ x ∈ t, (M x).det ≠ 0)
+    (i j : ι) : ContDiffOn ℝ ∞ (fun x => (M x)⁻¹ i j) t := by
+  simp only [Matrix.inv_def, Matrix.smul_apply, Matrix.adjugate_apply, Ring.inverse_eq_inv',
+    smul_eq_mul]
+  refine ((contDiffOn_det_real hM).inv hd).mul (contDiffOn_det_real fun k l => ?_)
+  simp only [Matrix.updateRow_apply]
+  split_ifs
+  · exact contDiffOn_const
+  · exact hM k l
+
+private theorem contDiff_im_entry (a b : Fin n) :
+    ContDiff ℝ ∞ (fun M : Matrix (Fin n) (Fin n) ℂ => (M a b).im) :=
+  Complex.imCLM.contDiff.comp ((contDiff_apply ℝ ℂ b).comp (contDiff_apply ℝ (Fin n → ℂ) a))
+
+private theorem contDiff_re_entry (a b : Fin n) :
+    ContDiff ℝ ∞ (fun M : Matrix (Fin n) (Fin n) ℂ => (M a b).re) :=
+  Complex.reCLM.contDiff.comp ((contDiff_apply ℝ ℂ b).comp (contDiff_apply ℝ (Fin n → ℂ) a))
+
+/-- The real quotient inverse is smooth in `(Z, v)` on `det Y ≠ 0`. -/
+theorem realQuotientInverse_smooth : ContDiffOn ℝ ∞
+    (fun p : Matrix (Fin n) (Fin n) ℂ × CVector n => realQuotientInverse p.1 p.2)
+    {p | (p.1.map Complex.im).det ≠ 0} := by
+  have hY : ∀ a b, ContDiffOn ℝ ∞
+      (fun p : Matrix (Fin n) (Fin n) ℂ × CVector n => p.1.map Complex.im a b)
+      {p | (p.1.map Complex.im).det ≠ 0} :=
+    fun a b => ((contDiff_im_entry a b).comp contDiff_fst).contDiffOn
+  have hYi := contDiffOn_inv_real hY fun p hp => hp
+  have hv : ∀ j, ContDiffOn ℝ ∞
+      (fun p : Matrix (Fin n) (Fin n) ℂ × CVector n => (p.2 j).im)
+      {p | (p.1.map Complex.im).det ≠ 0} :=
+    fun j => (Complex.imCLM.contDiff.comp ((contDiff_apply ℝ ℂ j).comp contDiff_snd)).contDiffOn
+  have hu : ∀ i, ContDiffOn ℝ ∞
+      (fun p : Matrix (Fin n) (Fin n) ℂ × CVector n =>
+        ((p.1.map Complex.im)⁻¹.mulVec (fun j => (p.2 j).im)) i)
+      {p | (p.1.map Complex.im).det ≠ 0} := by
+    intro i
+    simp only [Matrix.mulVec, dotProduct]
+    exact ContDiffOn.sum fun j _ => (hYi i j).mul (hv j)
+  refine ContDiffOn.prodMk (contDiffOn_pi.2 hu) (contDiffOn_pi.2 fun i => ?_)
+  simp only [Pi.sub_apply, Matrix.mulVec, dotProduct]
+  refine ContDiffOn.sub (Complex.reCLM.contDiff.comp ((contDiff_apply ℝ ℂ i).comp
+    contDiff_snd)).contDiffOn (ContDiffOn.sum fun j _ => ?_)
+  exact (((contDiff_re_entry i j).comp contDiff_fst).contDiffOn).mul (hu j)
+
+end N18
+
 end HolomorphicGraph

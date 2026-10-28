@@ -15505,3 +15505,12 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.real_transversality
 #check @HolomorphicGraph.conjugate_graph_mem
 #print axioms HolomorphicGraph.conjugate_graph_mem
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N18) -/
+
+#check @HolomorphicGraph.realQuotientInverse
+#print axioms HolomorphicGraph.realQuotientInverse
+#check @HolomorphicGraph.realQuotient_inverse
+#print axioms HolomorphicGraph.realQuotient_inverse
+#check @HolomorphicGraph.realQuotientInverse_smooth
+#print axioms HolomorphicGraph.realQuotientInverse_smooth
