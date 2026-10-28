@@ -3042,3 +3042,19 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Lib.Topology.Gluing.DiagramComparison` — `Build completed
   successfully (1403 jobs).` Comprehensive build — 10182 jobs, all axiom lines within the allowed
   set. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N21c — Native exponential collar and restricted atlas
+
+- Destination: new `Center/Native/Complex/CommonHeightCollar.lean` (legacy; the recorded imports).
+- Outputs (13, verbatim): `commonHeightRadius`, `commonHeightRadius_pos`, `commonHeightRadius_lt_one`,
+  `commonHeightRadius_strictMono`, `commonHeightRadius_inv_limit`, `commonHeightCollarRadius`,
+  `commonHeightScalar_exists`, `commonHeightAnnularCollar`, `commonHeightAnnularCollar_norm`,
+  `commonHeightAnnularCollar_mem`, `commonHeightAnnularCollar_height`,
+  `commonHeightAnnularComparison_mem`, `naturalFilledAtlas`.
+- Proofs: `commonHeightScalar_exists` applies N21a to `F(r) = exp (-2π/r)` with `F(a) < a < b`
+  (private `commonHeightRadius_lt_self`, from `exp x ≥ 1 + x`); the height identity is
+  `capHeight_collar_mk` with `log F(r) = -2π/r`; `commonHeightAnnularComparison_mem` reads off the
+  corrected radius `-2π/log‖q‖ ∈ (inner, outer)` of a point of `CorrectedAnnulus` (`R = 1/2`).
+- Focused check: `lake.sh build Center.Native.Complex.CommonHeightCollar` — `Build completed
+  successfully (9111 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9760 jobs. No warning
+  in the module. Axioms: all 13 within `[propext, Classical.choice, Quot.sound]`.

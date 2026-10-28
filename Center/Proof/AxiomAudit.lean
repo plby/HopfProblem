@@ -206,6 +206,7 @@ import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.CuspAttachment
+import Center.Native.Complex.CommonHeightCollar
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5352,3 +5353,31 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeRayCone_isFace
 #check @Center.Native.Complex.nativeRayCone_shear
 #print axioms Center.Native.Complex.nativeRayCone_shear
+
+/-! ## `Center.Native.Complex.CommonHeightCollar` (C5-N21c) -/
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_pos
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_pos
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_lt_one
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_lt_one
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_strictMono
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_strictMono
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_inv_limit
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_inv_limit
+#check @Center.Native.Complex.CuspFilling.commonHeightCollarRadius
+#print axioms Center.Native.Complex.CuspFilling.commonHeightCollarRadius
+#check @Center.Native.Complex.CuspFilling.commonHeightScalar_exists
+#print axioms Center.Native.Complex.CuspFilling.commonHeightScalar_exists
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_norm
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_norm
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_mem
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_mem
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_height
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_height
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularComparison_mem
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularComparison_mem
+#check @Center.Native.Complex.CuspFilling.naturalFilledAtlas
+#print axioms Center.Native.Complex.CuspFilling.naturalFilledAtlas

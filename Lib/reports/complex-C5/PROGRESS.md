@@ -224,9 +224,11 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 
 - C5-N21b: commit "feat(Lib): supported regluing of a collar", `Collar.supported_regluing`.
 
+- C5-N21c: commit "feat(Center): the native exponential collar", 13 outputs.
+
 ### In progress
 
-- C5-N21c, then N21d, N22.
+- C5-N21d, then N22.
 
 ### Next
 
