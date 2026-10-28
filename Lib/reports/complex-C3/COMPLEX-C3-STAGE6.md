@@ -9522,3 +9522,69 @@ All six closure counts are unchanged from the seventh seat's lines (and 103200 f
 6. N45/N47 representation simplifications (target-radius parameters; explicit marked cusp receipt).
 7. Consolidate the N19/N20 chart infrastructure with three supplier lemmas (≈ −90 lines).
 8. Textbook alignment only (P015 ¶2, P011a/P011b).
+
+
+## Amendment packet 2026-10-28 (ledger candidate 06cf0d2f…)
+
+Model: GPT-6 (Codex), effort xhigh; one agent, no delegation.
+Initial HEAD `729e943e2b6df91c4a8a717a8259185ee04adf42`, branch
+`seat/stage6-complex-C3-amend`, verified before source edits.
+Verified contract SHA-256 values:
+
+- Ledger: `06cf0d2f070907d894cea73d1ab9311c862e88893db945ddffeb74f1d23fffb3`.
+- Textbook: `eb578c1414fa37a16a468257707a859b0858af4a13c8f091d9a4ec7e4c956f3f`.
+- Decomposition: `d3198ad8b7a1ccb3b528b0163782fbce8fd0c03e4f21abc8ad07a9329437eda6`.
+- Amendment receipt: `b8c979da05ee66372a35fd126ede004decba5f5cd252a384e621f4fefccad6ea`.
+
+This implements the explicitly authorized **candidate pending final GO**. The
+independent reviewer owns final freeze; any later record change needs a follow-up
+seat. The amendment receipt (including N43 and freeze corrections), verified
+old/new annex, failed final-GO attempt and G1 diagnostics were inspected. N43
+remains in Lib. L8, the later N22 F removal and downstream contract changes are
+outside this packet. No new hypothesis is introduced.
+
+All commands below use the guarded wrapper
+`/home/goblin/seats/stage6-complex-C3-amend/lake.sh`, with
+`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`
+and `TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch`.
+Builds/probes are sequential, on cores 16–19; scratch and full logs are under
+that seat scratch directory. Commit attribution is Fabian Franz with
+`Co-Authored-By: codex (xhigh) <noreply@openai.com>` and this session's
+`Codex-Session: 01a180f0-1f68-7b42-a0b9-35de6b46be35` (the referenced C3-5
+brief supplies no additional session-trailer name or value).
+
+### Item 1 — real-valued holomorphy
+
+Commit: this boundary, `Real-valued holomorphy in the unused library`.
+Moved the complete file from `Lib/Geometry/Complex/Surface/RealValued.lean` to
+`Unused/Geometry/Complex/Surface/RealValued.lean` with **byte identity**:
+SHA-256 `76fd2e4f2db4a8edb5a034ac6eb02d8886248adea3304c83ed31bd6c525398b0`.
+Its imports, namespace, header, statement and proof are unchanged. Registered
+it in `Unused.lean`, including its `#check` and `#print axioms`; removed its
+`Lib.lean` import and both active audit commands. CuspScope drops its RealValued
+import; its proof already applies `AnalyticOnNhd.eq_const_of_im_eq_const` to
+the ball of radius ρ/2 centered at ρ/2, so that proof is unchanged. No production
+source imports Unused or the removed Lib module.
+
+Old → new public signature (identical; only module ownership changes):
+
+```lean
+theorem real_valued_holomorphic_constant {X : Type uX} [TopologicalSpace X]
+    [ConnectedSpace X] (a : Atlas ℂ X) (f : X → ℂ)
+    (hf : Hol a.charts complexCharts f) (hr : ∀ x, (f x).im=0) :
+    ∃ c : ℝ, ∀ x, f x=c
+```
+
+Focused destinations and importers:
+`lake.sh build Unused Center.Native.Complex.CuspScope Lib Lib.AxiomAudit Center Center.Proof.AxiomAudit`;
+`lake.sh env lean .../scratch/item1.lean`. Both exit 0.
+`Build completed successfully (9922 jobs).`; 8745 printed axiom sets all permitted.
+
+```text
+'ComplexGeometry.real_valued_holomorphic_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.Complex.nativeRadialBaseChange_not_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+No Stage-5 return. `git diff --check` passes. Full evidence: `item1.log`.

@@ -1,3 +1,32 @@
+# C3 amendment progress — 2026-10-28
+
+Model: GPT-6 (Codex), xhigh. Candidate ledger `06cf0d2f…`; final GO pending.
+Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
+
+## Done
+
+- Landed C3: 51/51, including review fixes through `20de3df6`, merged at `729e943e`.
+- Item 1: verbatim RealValued archive and registration/import cleanup;
+  current commit `Real-valued holomorphy in the unused library`.
+  Focused modules, all importers and axiom probe pass; full receipt above.
+
+## In progress
+
+- Item 2: preserve N28 quotient-projection holomorphy.
+
+## Next
+
+- Item 3: nine binder drops / eleven occurrences and consumer calls.
+- Item 4: recorded import conformance.
+- Item 5: access-output certification; then comprehensive gates and six closures.
+
+## Blocked
+
+None. No new hypothesis or Stage-5 return. Independent final GO remains with
+its owner after implementation evidence is available.
+
+---
+
 # Native period plane: Stage 6 progress
 
 Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-7`.

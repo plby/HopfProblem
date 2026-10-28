@@ -14566,8 +14566,6 @@ is an evidence command rather than library content.
 
 /-! ## Real-valued holomorphic functions -/
 
-#check @ComplexGeometry.real_valued_holomorphic_constant
-#print axioms ComplexGeometry.real_valued_holomorphic_constant
 /-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
 
 #check @MappingTorus.LatticeModel.Data
