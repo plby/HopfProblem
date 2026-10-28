@@ -575,3 +575,16 @@ plane with two cone points (N29–N46). The CHARGED part (N47) is the short nati
 Nothing in the packet uses the old analytic construction (closure lines above).
 
 Model and effort: Claude Opus 5.5, effort high.
+
+## Zero-context review 2026-10-28 — notes for the ledger (coordinator)
+
+The review `/home/goblin/s6-notes/review/stage6-algebra-K6-FABLE-REVIEW.md` returned MERGEABLE with six low,
+optional items, deferred to the K6 amendment seat: two missing audit lines for the N55 reuse names; the
+`Lib.lean` import placement; a possible Mathlib one-liner for `covering_hausdorff`; a local-instance
+docstring note for the two class-valued defs; duplicated private lemmas in the GraphNormalization file; its
+module docstring covering only N01. Ledger items it confirms: the N35 restatement with
+`[T2Space S] [LocallyCompactSpace S]`; the unused recorded binders; the extra `Lib.*` imports; the
+`Classical.choose` atlases and private deck action; two weak record shapes (`tautological_misses_fixed_chart`
+witnessed by a single point, `block_identity` with an always-true hypothesis). Its §6 rank 1: the native Γ
+is by definition `Monoid.Coprod (Multiplicative (ZMod 3)) (Multiplicative (ZMod 4))`, so N46's presentation
+conclusion is natively tautological — export `cone_order` + N39 surjectivity instead (~900 lines dead).
