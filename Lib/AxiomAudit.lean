@@ -15867,3 +15867,16 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.maximalChartPoint_characters
 #check @ComplexGeometry.CuspFilling.torusCharacters_unique
 #print axioms ComplexGeometry.CuspFilling.torusCharacters_unique
+
+/-! ## `Lib.Geometry.Complex.Cusp.ExtendedPlane` (C5-N10) -/
+
+#check @ComplexGeometry.CuspFilling.extended_plane_graph
+#print axioms ComplexGeometry.CuspFilling.extended_plane_graph
+#check @ComplexGeometry.CuspFilling.bounded_log_remainder
+#print axioms ComplexGeometry.CuspFilling.bounded_log_remainder
+#check @ComplexGeometry.CuspFilling.normalizedPeriodFrame
+#print axioms ComplexGeometry.CuspFilling.normalizedPeriodFrame
+#check @ComplexGeometry.CuspFilling.normalizedPeriodFrame_apply
+#print axioms ComplexGeometry.CuspFilling.normalizedPeriodFrame_apply
+#check @ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame
+#print axioms ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame

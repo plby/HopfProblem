@@ -178,3 +178,21 @@ re-proved: every output name resolves (`#check`), and every declaration quoted i
 signature blocks occurs verbatim (modulo whitespace) in the destination files — scratch
 `sigcheck.py`: N09 21/21, N12 15/15, N14 12/12, N34 28/28, N35 25/25, N36 7/7, N37 15/15 quoted
 declarations matched. No source change; no commit of their own (recorded here and in PROGRESS).
+- Commit (receipt only): `7279b3a9`.
+
+### C5-N10 — Graph form and removability
+
+- Destination: new `Lib/Geometry/Complex/Cusp/ExtendedPlane.lean`; legacy; recorded context.
+  Imports: the record's two plus `Mathlib.Analysis.Complex.Periodic` (the cusp function
+  `Function.Periodic.cuspFunction` used for P017's descent).
+- Outputs (5), verbatim.
+- Proof (P016–P017): transversality at `0` makes the first block of a local frame invertible; its
+  determinant stays nonzero nearby and `C = -M₂ M₁⁻¹` is holomorphic (adjugate formula), giving the
+  graph. Removability: extend `Q - ζB` by zero below the strip to a globally `1`-periodic function and
+  apply Mathlib's cusp-function theorems (differentiability at nonzero `q` and, by boundedness, at
+  `0`). The equivariant statement combines the graph with C3's `blockPeriod_exp_kernel`,
+  `originalGraphPlane_transverse_iff`, `graphQuotient_real` and `realGraphPeriod_bijective_iff`.
+- The recorded hypotheses `hA`, `hdisc`, `hP`, `hcov` of `equivariant_plane_normalized_frame` are
+  not needed by the proof (unused-variable warnings; signature kept as recorded).
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.ExtendedPlane` — `Build completed successfully (8763 jobs).`
+- Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
