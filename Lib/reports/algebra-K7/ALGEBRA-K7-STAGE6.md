@@ -36,7 +36,8 @@ so no K7 boundary waits on them.
 | B06 | 48f6db2b | `PeriodLinearAlgebra.antisymplectic_hermitian` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B07 | deed4653 | `PeriodLinearAlgebra.symmetric_two_negative_det` | `lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B08 | 30b839f3 | `AffineMarking.linearAffine`, `AffineMarking.involution_lifts` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B09 | (this commit) | `AffineMarking.marked_extension_transport` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B09 | 1d658775 | `AffineMarking.marked_extension_transport` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B10 | (this commit) | `PeripheralTransport.inverse_peripheral`, `PeripheralTransport.coinvariants`, `PeripheralTransport.reverseRebase`, `PeripheralTransport.reverseRebase_mk`, `PeripheralTransport.cocycle_reverse_rebase`, `PeripheralTransport.boundary_reverse` | `lake.sh build Lib.Topology.MappingTorus.PeripheralTransport` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -54,6 +55,11 @@ None so far.
 - B05: `Lib/LinearAlgebra/Complex/Realification.lean` additionally imports
   `Mathlib.RingTheory.Complex` and `Mathlib.RingTheory.Norm.Transitivity` (the proof uses
   `LinearMap.det_restrictScalars` and `Algebra.norm_complex_apply`).
+- B10: `Lib/Topology/MappingTorus/PeripheralTransport.lean` additionally imports
+  `Mathlib.Tactic.Abel` and `Mathlib.Tactic.Group` (tactics used in the proofs). The quotient
+  identification `reverseRebase` is `Submodule.Quotient.equiv` of `x ↦ -ρ(h) ρ(g)⁻¹ x`, with its
+  range equality proved inline (an exposed definition cannot use a private lemma);
+  `reverseRebase_mk` holds by `rfl`. Private helper `rho_conj_apply`.
 - B07: `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` imports
   `Lib.Geometry.Complex.GraphNormalization`, as the ledger's N07 imports field records
   (`HolomorphicGraph.inertia`, `HolomorphicGraph.hermitian_inertia`); no cycle (GraphNormalization

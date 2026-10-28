@@ -16128,3 +16128,16 @@ is an evidence command rather than library content.
 /-! ## Period convention dictionary, `Lib.LinearAlgebra.AffineSpace.Marking` (K7 N09) -/
 #check @AffineMarking.marked_extension_transport
 #print axioms AffineMarking.marked_extension_transport
+/-! ## Period convention dictionary, `Lib.Topology.MappingTorus.PeripheralTransport` (K7 N10) -/
+#check @PeripheralTransport.inverse_peripheral
+#print axioms PeripheralTransport.inverse_peripheral
+#check @PeripheralTransport.coinvariants
+#print axioms PeripheralTransport.coinvariants
+#check @PeripheralTransport.reverseRebase
+#print axioms PeripheralTransport.reverseRebase
+#check @PeripheralTransport.reverseRebase_mk
+#print axioms PeripheralTransport.reverseRebase_mk
+#check @PeripheralTransport.cocycle_reverse_rebase
+#print axioms PeripheralTransport.cocycle_reverse_rebase
+#check @PeripheralTransport.boundary_reverse
+#print axioms PeripheralTransport.boundary_reverse

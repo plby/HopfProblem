@@ -941,6 +941,7 @@ import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.Surface.Covering
 import Lib.LinearAlgebra.Complex.Realification
 import Lib.LinearAlgebra.AffineSpace.Marking
+import Lib.Topology.MappingTorus.PeripheralTransport
 
 /-!
 # Reusable V10 Section 6 library
