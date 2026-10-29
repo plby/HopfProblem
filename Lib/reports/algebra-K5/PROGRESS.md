@@ -69,14 +69,15 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B31 `Center.Native.Algebra.SmoothFillingGauge` (+ two FREE lemmas in `Lib.Geometry.Manifold.Orientation`)
   — committed ("the relative native cap shear").
 - B46 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the native smooth LR normal form").
+- B49 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the exact native smooth receipt"). K5 49/49 (+ B30a).
 
 ## In progress
 
-- B49 (N49) `Center.Native.Algebra.SmoothFillingGauge` (fourth seat).
+- the comprehensive gate (fourth seat).
 
 ## Next
 
-- B49, then the gate (receipt section "Resumed 2026-10-30 (fourth seat …)").
+- the gate, receipt final check (receipt section "Resumed 2026-10-30 (fourth seat …)").
 
 ## Blocked / waiting
 

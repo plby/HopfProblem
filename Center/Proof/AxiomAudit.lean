@@ -5608,3 +5608,26 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation
 #check @Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B49) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_inclusions
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_inclusions
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_signs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_signs
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_point
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_orientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_orientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeDivisorStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeDivisorStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison
+#check @Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison_values
+#print axioms Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison_values
+#check @Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt
+#print axioms Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt
+#check @Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
+#print axioms Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect

@@ -450,6 +450,7 @@ Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
 | B30a | (commit "feat(Lib): negating the block of a periodic fan" in `git log`) | 19/19 | `lake.sh build Lib.Geometry.Complex.Cusp.BlockSignReindex` → `Build completed successfully` | all 19 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`, run against the module) |
 | B31 | (commit "feat(Center): the relative native cap shear" in `git log`) | 17/17 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9166 jobs).` | all 17 + 2 new `SmoothOrientation` lemmas `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean`) |
 | B46 | (commit "feat(Center): the native smooth LR normal form" in `git log`) | 22/22 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9168 jobs).` | all 22 `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
+| B49 | (commit "feat(Center): the exact native smooth receipt" in `git log`) | 11/11 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9168 jobs).` | all 11 `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
 
 B30a notes. New legacy module `Lib/Geometry/Complex/Cusp/BlockSignReindex.lean` with exactly the recorded
 import `Lib.Geometry.Complex.Cusp.RelativeDeformation`, registered in `Lib.lean`. The four constructor
@@ -545,3 +546,14 @@ signature comparison with the record, `#print axioms`, no `sorry`/`axiom`/`opaqu
   `second_coordinate_lift` that also exports `boundaryClass h = (0, λ₁)` and the horocycle formula, from which the
   public theorem is derived (for the ledger: proof-only change of a landed CHARGED node).
 - About 100 private helpers (names in the file's `section Orientation` / `section Gauge`).
+
+B49 notes (delegated Opus sub-agent, checked here as for B46). `section Receipt`: `nativeOrientation` = `gluedOrientation`
+of `nativeOpenOrientation` (−1) and `nativeCapOrientation` (+1) on the unchanged `toricSmoothZero.chartedSpace`; its
+sign hypothesis is obtained at each `cuspEnd w` from the annular `orientation_transition` of an auxiliary zero-lift,
+zero-residue attachment, transferred through `nativeZeroOpen` and the subtype inclusions. `nativeZeroOpen :=
+normalizeOpen 0 0` (`S_0 = 1`). `zeroAssemblyComparison` = `Glue.lift` of `inl p ↦ inclusion 0 (nativeZeroOpen p)`,
+`inr p ↦ capInclusion 0 p`, made a diffeomorphism by `IsLocalDiffeomorph.diffeomorphOfBijective` (as
+`restrictionDiffeomorph`). `exact_native_smooth_receipt` = `smooth_normal_form` (class `(0,b)` ⇒ `λ₀ = 0`) composed with
+it; `signed_minus_one_full_defect` from `signed_attachment_charge`. In proofs `ToricCap.Cap.instChartedSpace` is used
+directly (type-class search does not see through the eta-expanded `inferInstanceAs` of the frozen statement, which
+itself is kept verbatim). 18 private helpers (`section Receipt`).
