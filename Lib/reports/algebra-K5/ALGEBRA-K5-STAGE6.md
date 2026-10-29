@@ -557,3 +557,33 @@ normalizeOpen 0 0` (`S_0 = 1`). `zeroAssemblyComparison` = `Glue.lift` of `inl p
 it; `signed_minus_one_full_defect` from `signed_attachment_charge`. In proofs `ToricCap.Cap.instChartedSpace` is used
 directly (type-class search does not see through the eta-expanded `inferInstanceAs` of the frozen statement, which
 itself is kept verbatim). 18 private helpers (`section Receipt`).
+
+### Final check (fourth seat, head `17b8b07d` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → `Build completed successfully (10209 jobs).`;
+  single-line axiom lists: 9765 × `[propext, Classical.choice, Quot.sound]`, 265 × `[propext, Quot.sound]`, 57 × `[propext]`,
+  5 × `[Quot.sound]`; no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9765 jobs).`; only the sanctioned
+  `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` added in `.lean` files; `git diff --check c936d738 HEAD` empty.
+- closure (`scripts/closure_count.lean`): `Center.Native.mathoverflow_1973_of_native` → 103200 / 0 Shared.Proof.LCP / 0 Hopf
+  (unchanged); `Center.Native.mathoverflow_1973_of_native_realization` → 118861 / 0 / 0 (unchanged);
+  N31 `native_relative_cap_shear` → 72890 / 0 / 0; N49 `exact_native_smooth_receipt` → 77080 / 0 / 0.
+
+**K5 is complete: 49/49 boundaries (plus the amendment node B30a).**
+
+### For the ledger (fourth seat)
+- New public FREE declarations consumed by N31: `SmoothOrientation.preserving_comp_iff_at`,
+  `SmoothOrientation.complexOrientation_preserving` (`Lib/Geometry/Manifold/Orientation.lean`).
+- Proof-only change of landed N39 `second_coordinate_exact_annulus` (statement unchanged).
+- Duplicates for a later hygiene pass: C5's private `crossingAt_bihol_iff`/`crossingAt_restricted_iff`
+  (`FilledCuspComparison.lean`) and BlockShear's private `crossingAt_of_bihol` are now FREE in N30a.
+- `overlapNonempty` (record: `def` of a Prop) needs `set_option linter.defProp false in`; `D.orientation` is the glued
+  orientation transported along `D.charts = Glue.chartedSpace …` (only propositionally equal).
+
+### For the owner (fourth seat)
+- K5 keeps block −B₀; with it the filled real-period coordinates and the collar coordinates agree without sign
+  (`((v₀,v₁),(v₂,v₃))`), and the cap shear is the explicit collar shear beyond the filled radius.
+
+Model and effort (fourth seat): Claude Opus 5.5 (seat; B46 and B49 by delegated Opus 5.5 sub-agents, checked here).

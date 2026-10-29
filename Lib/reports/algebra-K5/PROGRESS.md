@@ -73,11 +73,11 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## In progress
 
-- the comprehensive gate (fourth seat).
+- none (fourth seat finished; gate green, receipt "Final check (fourth seat …)").
 
 ## Next
 
-- the gate, receipt final check (receipt section "Resumed 2026-10-30 (fourth seat …)").
+- coordinator: review and merge `seat/stage6-algebra-K5-4`. K5 complete 49/49. (receipt section "Resumed 2026-10-30 (fourth seat …)").
 
 ## Blocked / waiting
 
