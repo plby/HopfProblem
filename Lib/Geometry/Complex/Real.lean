@@ -730,21 +730,11 @@ composite with the local diffeomorphism is `C^n` at the point. -/
 private theorem contMDiffAt_of_comp_localDiffeo {φ : M → N} {g : N → X} {x : M}
     (hφ : IsLocalDiffeomorphAt I₁ I₂ n φ x) (h : ContMDiffAt I₁ I₃ n (g ∘ φ) x) :
     ContMDiffAt I₂ I₃ n g (φ x) := by
-  obtain ⟨Φ, hx, heq⟩ := hφ
-  have hφx : φ x = Φ x := heq hx
-  have hmem : Φ x ∈ Φ.target := Φ.map_source hx
-  have h1 : ContMDiffAt I₂ I₁ n Φ.invFun (φ x) := by
-    rw [hφx]
-    exact Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds hmem)
-  have hinv : Φ.invFun (φ x) = x := by rw [hφx]; exact Φ.left_inv hx
-  have h2 : ContMDiffAt I₁ I₃ n (g ∘ φ) (Φ.invFun (φ x)) := by rw [hinv]; exact h
-  refine (h2.comp (φ x) h1).congr_of_eventuallyEq ?_
-  have hev : ∀ᶠ y in 𝓝 (φ x), y ∈ Φ.target := by
-    rw [hφx]; exact Φ.open_target.mem_nhds hmem
-  filter_upwards [hev] with y hy
-  show g y = g (φ (Φ.invFun y))
-  have h3 : φ (Φ.invFun y) = y := (heq (Φ.map_target hy)).trans (Φ.right_inv hy)
-  rw [h3]
+  have h2 : ContMDiffAt I₁ I₃ n (g ∘ φ) (hφ.localInverse (φ x)) := by
+    rw [hφ.localInverse_left_inv hφ.localInverse_mem_target]; exact h
+  refine (h2.comp (φ x) hφ.localInverse_contMDiffAt).congr_of_eventuallyEq ?_
+  filter_upwards [hφ.localInverse_eventuallyEq_right] with y hy
+  exact congrArg g hy.symm
 
 end LocalDiffeoTarget
 
