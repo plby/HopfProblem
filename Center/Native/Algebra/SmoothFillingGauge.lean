@@ -36,6 +36,9 @@ set_option autoImplicit false
 
 open Set Function Filter Topology
 open scoped ContDiff Manifold BigOperators Matrix
+open Glue (isLocalDiffeomorph_of_isOpenEmbedding isLocalDiffeomorph_subtypeVal restrictDiffeo
+  restrictDiffeo_val restrictDiffeo_symm_val)
+open SmoothOrientation (preservingAt_congr preserving_comp_at preserving_of_comp_left)
 
 namespace Center.Native.Algebra.SmoothFillingGauge
 
@@ -889,31 +892,6 @@ private theorem residueCollar_projection (r₁ r₂ : ℤ) (q : ((Fin 4 → ℝ)
       q.2) = ToricCap.capMk (tubeLift r₁ r₂ q) := by
   rw [residueCollar_point]
   rfl
-
-/-- An open embedding that is smooth with smooth inverse on its image is a local
-diffeomorphism. -/
-private theorem isLocalDiffeomorph_of_isOpenEmbedding {E H M E' H' N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    [TopologicalSpace N] [ChartedSpace H' N] [Nonempty M] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ E' H'} {f : M → N} (hf : IsOpenEmbedding f)
-    (hs : ContMDiff I J ∞ f) (hi : ContMDiffOn J I ∞ (hf.toOpenPartialHomeomorph f).symm
-      (Set.range f)) : IsLocalDiffeomorph I J ∞ f := by
-  set e := hf.toOpenPartialHomeomorph f with he
-  let Φ : PartialDiffeomorph I J M N ∞ :=
-    { toPartialEquiv := e.toPartialEquiv
-      open_source := e.open_source
-      open_target := e.open_target
-      contMDiffOn_toFun := hs.contMDiffOn
-      contMDiffOn_invFun := by
-        change ContMDiffOn J I ∞ e.symm e.target
-        rw [he, hf.toOpenPartialHomeomorph_target]
-        exact hi }
-  intro x
-  refine ⟨Φ, ?_, fun _ _ => rfl⟩
-  change x ∈ e.source
-  rw [he, hf.toOpenPartialHomeomorph_source]
-  trivial
 
 /-- A map out of the residue boundary times the collar is smooth when its lift to
 `(ℝ⁴ × ℝ) × (0,1)` is. -/
@@ -4171,31 +4149,6 @@ private theorem nativeFilledComparison_collar (z : ℤ) (ρ : ℝ)
       Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hL] <;> ring_nf
 
 
-/-- The sign condition of orientation preservation at a point depends only on the germ of the
-map. -/
-private theorem preservingAt_congr {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
-    [ChartedSpace E Y] (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
-    {f g : X → Y} {x : X} (h : f =ᶠ[𝓝 x] g)
-    (hf : 0 < oY.sign (chartAt E (f x)) (f x) *
-      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
-    0 < oY.sign (chartAt E (g x)) (g x) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g x)) ∘ g ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
-  have hx : f x = g x := h.eq_of_nhds
-  have hcs : ContinuousAt (chartAt E x).symm (chartAt E x x) :=
-    (chartAt E x).continuousAt_symm (mem_chart_target E x)
-  have hc : ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm) =ᶠ[𝓝 (chartAt E x x)]
-      ((chartAt E (f x)) ∘ g ∘ (chartAt E x).symm) := by
-    have hpre : (chartAt E x).symm ⁻¹' {y | f y = g y} ∈ 𝓝 (chartAt E x x) :=
-      hcs.preimage_mem_nhds (by rw [(chartAt E x).left_inv (mem_chart_source E x)]; exact h)
-    filter_upwards [hpre] with w hw
-    simp only [Function.comp_apply]
-    rw [show f ((chartAt E x).symm w) = g ((chartAt E x).symm w) from hw]
-  rw [← hx, ← hc.fderiv_eq]
-  exact hf
-
 /-- In real period coordinates the shear `S_z` is `(x, y) ↦ (x, y + L_z x)`. -/
 private theorem shear_period_coords (z : ℤ) (v : Fin 4 → ℝ) :
     ![((realMat (shearMatrix z)).mulVec v) 0, ((realMat (shearMatrix z)).mulVec v) 1] = ![v 0, v 1] ∧
@@ -4300,7 +4253,8 @@ private theorem isOpen_torusPart : IsOpen ToricCap.torusPart :=
 
 /-- For every integer `z` and every compact radius interval `[a, b] ⊂ (0, 1)` the cap carries an
 orientation-preserving diffeomorphism which preserves the height and the divisor strata and is the
-collar shear `S_z` near `[a, b]` (textbook P015 (15)): the filled integral block shear of `L_z`,
+collar shear `[x, s, r] ↦ [S_z x, s, r]` near `[a, b]`, i.e. on the collar lifts it is
+`(r₁, r₂, x, s, r) ↦ (r₁ - z, r₂ + z, S_z x, s, r)`: the filled integral block shear of `L_z`,
 transported by the zero-correction comparison, near the divisor, and the collar shear outside. -/
 theorem native_relative_cap_shear (z : ℤ) (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b < 1) :
   ∃ D : ToricCap.Cap ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricCap.Cap, CapShear z a b D := by
@@ -4651,45 +4605,6 @@ private theorem fderiv_component {F : ModelSpace → ModelSpace} {g : ℂ → �
   have := congrArg (fun L : ModelSpace →L[ℝ] ℂ => L δ) (h1.unique h2)
   simpa using this
 
-/-- A smooth map with a smooth left inverse has an invertible derivative in any charts. -/
-private theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold (𝓘(ℝ,E)) ∞ X]
-    [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold (𝓘(ℝ,E)) ∞ Y] {T : X → Y} {R : Y → X}
-    {w : X} (hT : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ T w)
-    (hR : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ R (T w)) (hRT : ∀ᶠ z in 𝓝 w, R (T z) = z)
-    (x : X) (y : Y) (hx : w ∈ (chartAt E x).source) (hy : T w ∈ (chartAt E y).source) :
-    LinearMap.det (fderiv ℝ (chartAt E y ∘ T ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap ≠ 0 := by
-  set c := chartAt E x
-  set d := chartAt E y
-  have hRw : R (T w) = w := hRT.self_of_nhds
-  have hF := (contDiffAt_chart_of_contMDiffAt (n := ∞) hT x y hx hy).differentiableAt (by simp)
-  have hG := (contDiffAt_chart_of_contMDiffAt (n := ∞) hR y x hy (by rw [hRw]; exact hx)).differentiableAt
-    (by simp)
-  have hpt : (d ∘ T ∘ c.symm) (c w) = d (T w) := by simp only [Function.comp_apply, c.left_inv hx]
-  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
-  have hTc : ContinuousAt (T ∘ c.symm) (c w) := by
-    refine ContinuousAt.comp ?_ hcs
-    rw [c.left_inv hx]; exact hT.continuousAt
-  have hid : ((c ∘ R ∘ d.symm) ∘ (d ∘ T ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
-    have h1 : (T ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
-      apply hTc.preimage_mem_nhds
-      simp only [Function.comp_apply, c.left_inv hx]
-      exact d.open_source.mem_nhds hy
-    have h2 : c.symm ⁻¹' {z | R (T z) = z} ∈ 𝓝 (c w) :=
-      hcs.preimage_mem_nhds (by rw [c.left_inv hx]; exact hRT)
-    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h1, h2] with z hz hz1 hz2
-    simp only [mem_preimage, Function.comp_apply, Set.mem_ofPred_eq] at hz1 hz2 ⊢
-    rw [d.left_inv hz1, hz2, c.right_inv hz]; rfl
-  have hG' : DifferentiableAt ℝ (c ∘ R ∘ d.symm) ((d ∘ T ∘ c.symm) (c w)) := by
-    rw [hpt]; exact hG
-  have hcomp := fderiv_comp (c w) hG' hF
-  rw [hid.fderiv_eq, fderiv_id] at hcomp
-  intro h0
-  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
-  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
-    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
-  exact one_ne_zero this
-
 /-- The monodromy matrices have determinant one when the two generating monodromies do. -/
 private theorem det_linRepReal (D : LatticeData 4) (h₁ : D.A₁.det = 1) (h₂ : D.A₂.det = 1) (g : Γ) :
     (D.linRepReal g).det = 1 := by
@@ -4800,7 +4715,8 @@ private theorem quotient_compatible (D : LatticeData 4)
   let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
   have := CoveringQuotient.isManifold hq ∞ hG
   rintro _ ⟨x₁, rfl⟩ _ ⟨y₁, rfl⟩ x ⟨hxe, hxf⟩
-  have hne := det_ne_zero_of_leftInverse (T := id) (R := id) (w := x) contMDiffAt_id contMDiffAt_id
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse (T := id) (R := id) (w := x)
+    contMDiffAt_id contMDiffAt_id
     (Eventually.of_forall fun _ => rfl) x₁ y₁ hxe hxf
   let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
   set e := CoveringQuotient.chart (E := ModelSpace) hq x₁ with he
@@ -5238,7 +5154,7 @@ private theorem orientation_transition (D : AnnularAttachment) [Nonempty D.Overl
     filter_upwards [D.left_openEmbedding.isOpen_range.mem_nhds ⟨q₁, rfl⟩] with z hz
     obtain ⟨q, rfl⟩ := hz
     rw [hTapp, Glue.transitionRL_apply]
-  have hne := det_ne_zero_of_leftInverse hTy hR hRT (D.left q₁) (T (D.left q₁))
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse hTy hR hRT (D.left q₁) (T (D.left q₁))
     (mem_chart_source _ _) (mem_chart_source _ _)
   -- the derivative has nonpositive determinant
   set y := D.left q₁ with hy
@@ -5843,117 +5759,11 @@ private theorem normalBoundary_point (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : 
   rfl
 
 
-/-- A diffeomorphism carrying an open subset onto an open subset restricts to a diffeomorphism of
-the subsets. -/
-private def restrictDiffeo {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) :
-    U ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ V where
-  toFun x := ⟨Φ x, (h x).mpr x.2⟩
-  invFun y := ⟨Φ.symm y, (h _).mp (by rw [Φ.apply_symm_apply]; exact y.2)⟩
-  left_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
-  right_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
-  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff V _).mp (Φ.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff U _).mp (Φ.symm.contMDiff.comp contMDiff_subtype_val)
-
-private theorem restrictDiffeo_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (x : U) :
-    (restrictDiffeo Φ U V h x : M') = Φ x := rfl
-
-private theorem restrictDiffeo_symm_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (y : V) :
-    ((restrictDiffeo Φ U V h).symm y : M) = Φ.symm y := rfl
-
 private theorem left_val (D : AnnularAttachment) (q : D.Overlap) :
     (D.left q : (residueData D.r₁ D.r₂).OpenCenter) = D.translatedEnd q := rfl
 
 private theorem right_val (D : AnnularAttachment) (q : D.Overlap) :
     (D.right q : ToricCap.Cap) = residueCollar D.r₁ D.r₂ q.1 := rfl
-
-/-- At a point where `g` preserves orientations, `f` preserves orientations as soon as `g ∘ f`
-does. -/
-private theorem preserving_of_comp_left {E X Y Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
-    [ChartedSpace E Y] [TopologicalSpace Z] [ChartedSpace E Z]
-    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
-    (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
-    (oZ : SmoothOrientation.Data E Z) {f : X → Y} {g : Y → Z} {x : X}
-    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
-    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
-        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x))
-    (hgf : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
-    0 < oY.sign (chartAt E (f x)) (f x) *
-      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
-  set c := chartAt E x
-  set d := chartAt E (f x)
-  set k := chartAt E (g (f x))
-  have hx : x ∈ c.source := mem_chart_source E x
-  have hy : f x ∈ d.source := mem_chart_source E (f x)
-  have hz : g (f x) ∈ k.source := mem_chart_source E (g (f x))
-  have hF : DifferentiableAt ℝ (d ∘ f ∘ c.symm) (c x) :=
-    (contDiffAt_chart_of_contMDiffAt (n := ∞) hf x (f x) hx hy).differentiableAt (by simp)
-  have hG : DifferentiableAt ℝ (k ∘ g ∘ d.symm) (d (f x)) :=
-    (contDiffAt_chart_of_contMDiffAt (n := ∞) hg (f x) (g (f x)) hy hz).differentiableAt
-      (by simp)
-  have hpt : (d ∘ f ∘ c.symm) (c x) = d (f x) := by simp only [Function.comp_apply, c.left_inv hx]
-  have hcs : ContinuousAt c.symm (c x) := c.continuousAt_symm (c.map_source hx)
-  have hfc : ContinuousAt (f ∘ c.symm) (c x) := by
-    refine ContinuousAt.comp ?_ hcs
-    rw [c.left_inv hx]
-    exact hf.continuousAt
-  have hnear : (f ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c x) := by
-    apply hfc.preimage_mem_nhds
-    simp only [Function.comp_apply, c.left_inv hx]
-    exact d.open_source.mem_nhds hy
-  have heq : (k ∘ (g ∘ f) ∘ c.symm) =ᶠ[𝓝 (c x)] (k ∘ g ∘ d.symm) ∘ (d ∘ f ∘ c.symm) := by
-    filter_upwards [hnear] with w hw
-    simp only [mem_preimage, Function.comp_apply] at hw ⊢
-    rw [d.left_inv hw]
-  have hG' : DifferentiableAt ℝ (k ∘ g ∘ d.symm) ((d ∘ f ∘ c.symm) (c x)) := by rw [hpt]; exact hG
-  have hder : fderiv ℝ (k ∘ (g ∘ f) ∘ c.symm) (c x) =
-      (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).comp (fderiv ℝ (d ∘ f ∘ c.symm) (c x)) := by
-    rw [heq.fderiv_eq, fderiv_comp (c x) hG' hF, hpt]
-  rw [hder, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp] at hgf
-  have hu := oY.unit d (chart_mem_atlas E (f x)) (f x) hy
-  set a := LinearMap.det (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).toLinearMap
-  set b := LinearMap.det (fderiv ℝ (d ∘ f ∘ c.symm) (c x)).toLinearMap
-  set sZ := oZ.sign k (g (f x))
-  set sY := oY.sign d (f x)
-  set sX := oX.sign c x
-  have hprod : (sZ * a * sY) * (sY * b * sX) = sZ * (a * b) * sX := by
-    linear_combination (sZ * a * b * sX) * hu
-  rw [← hprod] at hgf
-  exact (pos_iff_pos_of_mul_pos hgf).mp hgx
-
-/-- The composition of maps preserving orientations at matching points. -/
-private theorem preserving_comp_at {E X Y Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
-    [ChartedSpace E Y] [TopologicalSpace Z] [ChartedSpace E Z]
-    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
-    (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
-    (oZ : SmoothOrientation.Data E Z) {f : X → Y} {g : Y → Z} {x : X}
-    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
-    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
-      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x)
-    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
-        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) :
-    0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x :=
-  (SmoothOrientation.preserving_comp_iff_at oX oY oZ hf hg hfx).mp hgx
-
 
 /-- A point of the end `r ≤ c` has a base point some translate of which lies in the closed horoball
 `B̄_{1/(2c)}`. -/
@@ -6408,7 +6218,7 @@ private theorem shear_zero_mulVec (x : Fin 4 → ℝ) : (realMat (shearMatrix 0)
   funext i
   fin_cases i <;> simp
 
-/-- The residue cusp shift of the residues `(0, 0)` is the paper's `c₀`. -/
+/-- The residue cusp shift of the residues `(0, 0)` is the native cusp shift `c₀`. -/
 private theorem residueCuspShift_zero : residueCuspShift 0 0 = paperData.cuspShift := by
   rw [(residue_cusp_shift_formula 0 0).1]
   simp
@@ -6434,7 +6244,8 @@ theorem nativeZeroOpen_orientation :
   let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
   set c := chartAt ModelSpace y with hc
   set d := chartAt ModelSpace (nativeZeroOpen y) with hd
-  have hne := det_ne_zero_of_leftInverse (T := nativeZeroOpen) (R := nativeZeroOpen.symm) (w := y)
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse (T := nativeZeroOpen)
+    (R := nativeZeroOpen.symm) (w := y)
     nativeZeroOpen.contMDiff.contMDiffAt nativeZeroOpen.symm.contMDiff.contMDiffAt
     (Eventually.of_forall fun z => nativeZeroOpen.symm_apply_apply z) y (nativeZeroOpen y)
     (mem_chart_source _ _) (mem_chart_source _ _)
@@ -6486,20 +6297,6 @@ theorem nativeZeroOpen_orientation :
   show (0:ℝ) < -1 * _ * -1
   linarith
 
-/-- The inclusion of an open subset is a local diffeomorphism. -/
-private theorem isLocalDiffeomorph_subtypeVal {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ModelSpace M] (R : TopologicalSpace.Opens M) [Nonempty R] :
-    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (Subtype.val : R → M) := by
-  have hRe : IsOpenEmbedding (Subtype.val : R → M) := R.isOpen.isOpenEmbedding_subtypeVal
-  refine isLocalDiffeomorph_of_isOpenEmbedding hRe contMDiff_subtype_val ?_
-  intro y hy
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  apply (ContMDiffAt.subtypeVal_comp_iff R _ y).mp
-  refine contMDiffAt_id.congr_of_eventuallyEq ?_
-  filter_upwards [hRe.isOpen_range.mem_nhds hy] with z hz
-  obtain ⟨z', rfl⟩ := hz
-  simp [hRe.toOpenPartialHomeomorph_left_inv]
-
 /-- Both inclusions of the pieces of the closed center are local diffeomorphisms. -/
 private theorem native_inclusions_localDiffeo :
     letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
@@ -6526,7 +6323,7 @@ private theorem native_inclusions_localDiffeo :
       contMDiff_invFun := hφs }
   have hφ : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ φ :=
     Δ.symm.isLocalDiffeomorph
-  have hval := isLocalDiffeomorph_subtypeVal R
+  have hval := isLocalDiffeomorph_subtypeVal (E := ModelSpace) R
   have hleftLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.cuspEnd :=
     fun q => IsLocalDiffeomorphAt.comp (hf := hφ q) (hg := hval (φ q))
   let T : PartialDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) OpenCenter toricCuspCap.Cap ∞ :=
@@ -6704,7 +6501,7 @@ private theorem native_transition :
   have hTDs : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
       (Glue.transitionLR D.left_openEmbedding D.right) (D.left q) :=
     (D.contMDiffOn_transitionLR).contMDiffAt (D.left_openEmbedding.isOpen_range.mem_nhds ⟨q, rfl⟩)
-  have h1 := AnnularAttachment.preserving_comp_at
+  have h1 := preserving_comp_at
     (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
     (SmoothOrientation.restrict nativeCapOrientation D.capPart) nativeCapOrientation
     (f := Glue.transitionLR D.left_openEmbedding D.right) (g := Subtype.val) hTDs
@@ -6724,7 +6521,7 @@ private theorem native_transition :
       (nativeZeroOpen : (residueData D.r₁ D.r₂).OpenCenter → OpenCenter) := nativeZeroOpen_orientation
   have hNs : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
       (nativeZeroOpen : (residueData D.r₁ D.r₂).OpenCenter → OpenCenter) := nativeZeroOpen.contMDiff
-  have h3 := AnnularAttachment.preserving_comp_at
+  have h3 := preserving_comp_at
     (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
     (residueOrientation D.r₁ D.r₂) nativeOpenOrientation (f := Subtype.val) (g := nativeZeroOpen) (x := D.left q)
     contMDiff_subtype_val.contMDiffAt hNs.contMDiffAt
@@ -6951,12 +6748,12 @@ theorem zeroAssemblyComparison_values (D : AnnularAttachment) :
     have hNs : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
         (nativeZeroOpen : (residueData E.r₁ E.r₂).OpenCenter → OpenCenter) := nativeZeroOpen.contMDiff
     rcases Glue.exists_rep x with ⟨p, rfl⟩ | ⟨c, -, rfl⟩
-    · have h1 := AnnularAttachment.preserving_comp_at
+    · have h1 := preserving_comp_at
         (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart)
         (residueOrientation E.r₁ E.r₂) nativeOpenOrientation (f := Subtype.val) (g := nativeZeroOpen)
         (x := p) (contMDiff_subtype_val (U := E.openPart)).contMDiffAt hNs.contMDiffAt
         (SmoothOrientation.restrict_inclusion _ _ _) (hN _)
-      have h2 := AnnularAttachment.preserving_comp_at
+      have h2 := preserving_comp_at
         (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart)
         nativeOpenOrientation nativeOrientation (f := nativeZeroOpen ∘ Subtype.val)
         (g := toricCuspCap.inclusion 0) (x := p)
@@ -6966,7 +6763,7 @@ theorem zeroAssemblyComparison_values (D : AnnularAttachment) :
         (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart) E.orientation
         nativeOrientation (f := _root_.Glue.inl E.left E.right) (g := F.toHomeomorph)
         (hinl p).contMDiffAt F.contMDiff.contMDiffAt (hoE.1 p)).mpr h2
-    · have h2 := AnnularAttachment.preserving_comp_at
+    · have h2 := preserving_comp_at
         (SmoothOrientation.restrict nativeCapOrientation E.capPart)
         nativeCapOrientation nativeOrientation (f := Subtype.val)
         (g := toricCuspCap.capInclusion 0) (x := c)
@@ -7032,7 +6829,7 @@ theorem exact_native_smooth_receipt (D : AnnularAttachment) (b : ℤ)
   have hEM := (D.normalForm 0).manifold.2.2.1
   refine ⟨z, n₁, n₂, h, hz, hm, F.trans (zeroAssemblyComparison D), fun x => ?_, fun x => ?_,
     fun x k => ?_, U, hU, hU1, hU2, fun b hb x => ?_⟩
-  · exact AnnularAttachment.preserving_comp_at D.orientation (D.normalForm 0).orientation
+  · exact preserving_comp_at D.orientation (D.normalForm 0).orientation
       nativeOrientation (f := F) (g := (zeroAssemblyComparison D).toHomeomorph) (x := x) F.contMDiff.contMDiffAt
       (zeroAssemblyComparison D).contMDiff.contMDiffAt (hFo x) (hG.2.2.2 (F x))
   · exact (hG.2.2.1 (F x)).trans (hFp x)

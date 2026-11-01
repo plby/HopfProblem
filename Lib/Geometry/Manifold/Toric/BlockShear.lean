@@ -7,6 +7,7 @@ import Lib.Geometry.Manifold.Toric.ParameterQuotient
 import Lib.Geometry.Manifold.Flow.NormalCrossingDeformation
 import Lib.Geometry.Complex.Cusp.RelativeDeformation
 import Lib.Geometry.Manifold.Orientation
+import Lib.Geometry.Complex.Cusp.BlockSignReindex
 
 /-!
 # The filled block shear of an integral matrix
@@ -500,43 +501,6 @@ private theorem dense_positive (A : Family P L ρ hρ) :
   rw [Finset.prod_congr rfl this, Finset.prod_const]
   exact pow_ne_zero _ ht0
 
-
-/-- A biholomorphic homeomorphism compatible with two functions carries their crossings. -/
-private theorem crossingAt_of_bihol {d : ℕ} {X : Type v} {Y : Type w} [TopologicalSpace X]
-    [TopologicalSpace Y] (a : Atlas (Fin d → ℂ) X) (b : Atlas (Fin d → ℂ) Y) (hX : X → ℂ)
-    (hY : Y → ℂ) (φ : X ≃ₜ Y) (hφ : Hol a.charts b.charts φ) (hφi : Hol b.charts a.charts φ.symm)
-    (hh : ∀ x, hY (φ x) = hX x) (x : X) (k : ℕ) (hx : CrossingAt a hX x k) :
-    CrossingAt b hY (φ x) k := by
-  let _ := a.charts
-  let _ := b.charts
-  obtain ⟨hk, hkd, ψ, hxψ, hψ, hψi, hz, hprod⟩ := hx
-  let ψ' := φ.symm.toOpenPartialHomeomorph.trans ψ
-  have hsrc : ψ'.source = φ.symm ⁻¹' ψ.source := by
-    simp [ψ']
-  have htgt : ψ'.target = ψ.target := by
-    simp [ψ']
-  have happ : ∀ y, ψ' y = ψ (φ.symm y) := fun _ => rfl
-  have hsymm : ∀ z, ψ'.symm z = φ (ψ.symm z) := fun _ => rfl
-  refine ⟨hk, hkd, ψ', by rw [hsrc]; simpa using hxψ, ?_, ?_, ?_, ?_⟩
-  · have h1 : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ ψ.source := hψ
-    have h2 : ContMDiff 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ.symm := hφi
-    change ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ' ψ'.source
-    rw [hsrc]
-    exact h1.comp h2.contMDiffOn (fun y hy => hy)
-  · have h1 : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ.symm ψ.target := hψi
-    have h2 : ContMDiff 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ := hφ
-    change ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ'.symm ψ'.target
-    rw [htgt]
-    exact h2.comp_contMDiffOn h1
-  · intro i hi
-    rw [happ, φ.symm_apply_apply]
-    exact hz i hi
-  · intro y hy
-    rw [hsrc] at hy
-    rw [← φ.apply_symm_apply y, hh, φ.apply_symm_apply y]
-    simp only [happ]
-    exact hprod _ hy
-
 /-- The endpoint identification preserves the height. -/
 private theorem endpointIdentification_height (x : Fibre P L ρ hρ 1) :
     filledHeight P (scaledCorrection (integralCorrection L) 0) ρ hρ (endpointIdentification P L ρ hρ x) =
@@ -795,19 +759,7 @@ theorem filled_integral_shear [Countable ι] (A₀ : Family P L ρ hρ)
     exact Subtype.ext (hD₁h x)
   · intro x k
     rw [hDapp, hD₁c x k]
-    constructor
-    · intro h
-      exact crossingAt_of_bihol _ _ _ _ E₁ hEh hEhi
-        (fun y => congrArg Subtype.val (endpointIdentification_height P L ρ hρ y)) _ k h
-    · intro h
-      have := crossingAt_of_bihol _ _
-        (fun z => (filledHeight P (scaledCorrection (integralCorrection L) 0) ρ hρ z).val)
-        (fun z => (filledHeight P (scaledCorrection (integralCorrection L) 1) ρ hρ z).val)
-        E₁.symm hEhi (by simpa using hEh)
-        (fun y => by
-          have := congrArg Subtype.val (endpointIdentification_height P L ρ hρ (E₁.symm y))
-          rw [Homeomorph.apply_symm_apply] at this
-          exact this.symm) _ k h
-      simpa using this
+    exact BlockSignReindex.crossingAt_bihol_iff _ _ _ _ E₁ ⟨hEh, hEhi⟩
+      (fun y => congrArg Subtype.val (endpointIdentification_height P L ρ hρ y)) _ k
 
 end ToricBlockShear

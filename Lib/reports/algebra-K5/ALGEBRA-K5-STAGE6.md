@@ -587,3 +587,77 @@ itself is kept verbatim). 18 private helpers (`section Receipt`).
   (`((v₀,v₁),(v₂,v₃))`), and the cap shear is the explicit collar shear beyond the filled radius.
 
 Model and effort (fourth seat): Claude Opus 5.5 (seat; B46 and B49 by delegated Opus 5.5 sub-agents, checked here).
+
+## Hygiene packet 2026-11-01
+
+Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256 `ad91f139af9863d3bb42bb0451bc90db87a3a93345c277b318d9a8967be74b49`
+(verified), §6.2 items (v), (iv), (iii) and the BlockShear half of (i). Branch `seat/stage6-algebra-K5-hygiene` from
+`568648e9`. Old line numbers are at `568648e9` (they coincide with the ledger's `b79ebdf4` numbers); new ones at the head.
+No recorded statement changed: the `#check @` output of all 251 audited names of `SmoothFillingGauge`,
+`SmoothOrientation`, `ToricBlockShear` and `BlockSignReindex` (all 185 K5 `SmoothFillingGauge` records among them,
+`preserving_comp_iff_at` and `complexOrientation_preserving` included) is textually identical before and after.
+
+| Item | Commit | Change (file:line old → new) |
+|---|---|---|
+| (v) docstrings | `af1a8540` | `SmoothFillingGauge.lean:4301–4304 → 4254–4258` "textbook P015 (15)" replaced by the collar formula `[x, s, r] ↦ [S_z x, s, r]`, i.e. `(r₁, r₂, x, s, r) ↦ (r₁ - z, r₂ + z, S_z x, s, r)` on collar lifts; `:6411 → 6221` "the paper's `c₀`" → "the native cusp shift `c₀`" |
+| (iv) generic helpers | `89fa8c4d` | moved out of `SmoothFillingGauge.lean` (`4655–4691`, `5848–5871`, `6490–6501`, and the open-embedding criterion at `895–918` that `isLocalDiffeomorph_subtypeVal` uses) |
+| (iii) signed determinant | `94f017bc` | new `SmoothOrientation.signed_det_comp`; `preserving_comp_iff_at` re-proved from it; K5 private `preservingAt_congr` (`4176–4197`), `preserving_of_comp_left` (`5881–5936`), wrapper `preserving_comp_at` (`5939–5955`) deleted |
+| (i) BlockShear half | `b0449ffb` | `BlockShear.lean` imports `Lib.Geometry.Complex.Cusp.BlockSignReindex`; private `crossingAt_of_bihol` (`504–538`, with its docstring) deleted; the stratum clause of `filled_integral_shear` (`797–811 → 761–763`) is `BlockSignReindex.crossingAt_bihol_iff … E₁ ⟨hEh, hEhi⟩ …` |
+
+Moved / new public Lib names (each with a `#check`/`#print axioms` probe in `Lib/AxiomAudit.lean`, all
+`[propext, Classical.choice, Quot.sound]`):
+
+- `Lib/Geometry/Manifold/Orientation.lean`: `SmoothOrientation.det_ne_zero_of_leftInverse` (:248, moved verbatim),
+  `SmoothOrientation.signed_det_comp` (:366, new FREE: `sZ · det D(g ∘ f) · sX = (sZ · det Dg · sY) · (sY · det Df · sX)`,
+  chain rule and `sY² = 1`; first attempt), `preserving_comp_iff_at` (:417, statement unchanged, proof now two lines),
+  `SmoothOrientation.preserving_comp_at` (:434, the former K5 wrapper, statement verbatim), `SmoothOrientation.preserving_of_comp_left`
+  (:451, verbatim, two lines from `signed_det_comp`), `SmoothOrientation.preservingAt_congr` (:469, germ invariance, verbatim).
+- `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean` (namespace `Glue`, new section `OpenSubsets`; chosen because it imports all of
+  Mathlib and is not a `module` file, so the anonymous `PartialDiffeomorph`/`IsLocalDiffeomorphAt` constructors used by the
+  proofs are available; `Lib.Geometry.Manifold.LocalDiffeomorph` is a `module` file and does not expose them):
+  `Glue.isLocalDiffeomorph_of_isOpenEmbedding` (:800), `Glue.restrictDiffeo` (:825), `Glue.restrictDiffeo_val` (:838),
+  `Glue.restrictDiffeo_symm_val` (:844), `Glue.isLocalDiffeomorph_subtypeVal` (:851). Statements verbatim, except that
+  `isLocalDiffeomorph_subtypeVal` is stated for any real normed model space `E` instead of the project constant `ModelSpace`
+  (one K5 call site gives `(E := ModelSpace)`). The namespace avoids the root-level `isLocalDiffeomorph_subtypeVal` of
+  `Shared/Proof/LCP/LocalModels.lean`. `isLocalDiffeomorph_of_isOpenEmbedding` was not on the ledger list; it is the generic
+  private dependency of `isLocalDiffeomorph_subtypeVal` and moves with it (its five K5 callers re-pointed).
+- K5 re-points its callers by `open Glue (…)` and `open SmoothOrientation (preservingAt_congr preserving_comp_at
+  preserving_of_comp_left)` (`SmoothFillingGauge.lean:39–41`); the six `AnnularAttachment.preserving_comp_at` call sites
+  now read `preserving_comp_at`.
+- Deleted private duplicates: K5 `preservingAt_congr`, `preserving_of_comp_left`, `preserving_comp_at` (branch-private
+  helpers); `ToricBlockShear.crossingAt_of_bihol` (branch-only private helper of a Lib module; N30a's private
+  `crossingAt_of_bihol` in `BlockSignReindex.lean` stays as the proof of its public iff). Nothing public was deleted.
+- Not touched: `Center/Native/Complex/FilledCuspComparison.lean` and every other C5/C6 file (items (i)-C5 and (ii) held for
+  the C5 visibility decision); `Hopf/`, `Shared/`, `W4W1/`.
+
+Line counts (`568648e9` → head): `SmoothFillingGauge.lean` 7059 → 6856 (−203); `Orientation.lean` 1018 → 1126 (+108);
+`Gluing/OpenEmbedding.lean` 798 → 868 (+70); `Toric/BlockShear.lean` 813 → 765 (−48); `Lib/AxiomAudit.lean` +22.
+Lean total over the four source files −73.
+
+### Finish gate (hygiene seat)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → `Build completed successfully (10217 jobs).`;
+  10183 `#print axioms` lines, every one within `[propext, Classical.choice, Quot.sound]` (single-line forms: 7569 × all three,
+  256 × `[propext, Quot.sound]`, 57 × `[propext]`, 5 × `[Quot.sound]`; the rest wrapped), 44 × no axioms; no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9765 jobs).`; only the sanctioned
+  `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps (`--include='*.lean'`, `import` and `public import`) empty; no `sorry`/`axiom`/`opaque`/`native_decide`/
+  `maxHeartbeats` added; `git diff --check 568648e9 HEAD` empty; no diff under `Hopf/`, `Shared/`, `W4W1/`, `Center/Native/Complex/`.
+- closure (`scripts/closure_count.lean`, prefixes `Shared.Proof.LCP` / `Hopf`):
+  `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → 103200 / 0 / 0 (unchanged);
+  `Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt` → 77079 / 0 / 0 (was 77080);
+  `Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear` → 72890 / 0 / 0 (unchanged).
+- `exact_native_smooth_receipt`, constant by constant (21 out, 20 in): 18 renames private K5 → public Lib
+  (`restrictDiffeo` with its `_proof_1…8`, `restrictDiffeo_val`, `restrictDiffeo_symm_val` → `Glue.*`;
+  `det_ne_zero_of_leftInverse` and its `._simp_1_1` → `SmoothOrientation.*`; `isLocalDiffeomorph_of_isOpenEmbedding`,
+  `isLocalDiffeomorph_subtypeVal` → `Glue.*`; `preservingAt_congr`, `AnnularAttachment.preserving_comp_at`,
+  `AnnularAttachment.preserving_of_comp_left` → `SmoothOrientation.*`); out: `AnnularAttachment.preserving_of_comp_left._simp_1_1`,
+  `SmoothOrientation.preserving_comp_iff_at._simp_1_1` (the two chain-rule proofs), `ToricBlockShear.crossingAt_of_bihol`
+  (BlockShear now uses `crossingAt_bihol_iff`, already in the closure through N30a); in: `SmoothOrientation.signed_det_comp`
+  and its `._simp_1_1` (the one chain-rule proof). Net −1.
+- `native_relative_cap_shear` (4 out, 4 in): K5 `isLocalDiffeomorph_of_isOpenEmbedding`, K5 `preservingAt_congr` →
+  `Glue.isLocalDiffeomorph_of_isOpenEmbedding`, `SmoothOrientation.preservingAt_congr`; `preserving_comp_iff_at._simp_1_1` →
+  `signed_det_comp`, `signed_det_comp._simp_1_1`; `ToricBlockShear.crossingAt_of_bihol` out. Net 0.
+
+Model and effort (hygiene seat): Claude Opus 5.5, effort low.

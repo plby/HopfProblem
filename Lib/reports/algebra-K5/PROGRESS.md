@@ -71,13 +71,18 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B46 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the native smooth LR normal form").
 - B49 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the exact native smooth receipt"). K5 49/49 (+ B30a).
 
+- (hygiene seat, 2026-11-01, base `568648e9`, ledger `ad91f139…4b74`, branch `seat/stage6-algebra-K5-hygiene`,
+  ledger §6.2) item (v) docstrings — `af1a8540`; item (iv) generic helpers moved to Lib — `89fa8c4d`; item (iii) signed determinant of a
+  composition — `94f017bc`; item (i), BlockShear half — `b0449ffb`; receipt section "Hygiene packet 2026-11-01" and gate
+  — this commit.
+
 ## In progress
 
-- none (fourth seat finished; gate green, receipt "Final check (fourth seat …)").
+- none (hygiene seat finished; gate green, receipt "Hygiene packet 2026-11-01").
 
 ## Next
 
-- coordinator: review and merge `seat/stage6-algebra-K5-4`. K5 complete 49/49. (receipt section "Resumed 2026-10-30 (fourth seat …)").
+- coordinator: review and merge `seat/stage6-algebra-K5-hygiene`. Held: §6.2 (i) C5 half and (ii) (C5 visibility decision).
 
 ## Blocked / waiting
 
