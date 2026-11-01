@@ -10,7 +10,7 @@ import Center.Native.ClosedCenterData
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
 import Lib.Geometry.Manifold.ChartedSpace.Transport
-import Center.Native.Complex.CuspAnalyticRealization
+import Center.Native.Complex.NativeRealization
 
 /-!
 # The circuit and the six-sphere endpoint for the native center
@@ -28,8 +28,9 @@ hypotheses, and a six-sphere recognition theorem from its homology alone:
 * `native_w1_zero` and `mathoverflow_1973_of_native`: the same conclusions under the
   homology and Leray-page hypotheses;
 * `mathoverflow_1973_of_native_realization`: the complex atlas on the six-sphere under the
-  homology and Leray-page hypotheses alone, the analytic realization being the native one of the
-  holomorphic cusp filling (`Center.Native.Complex.CuspFilling.native_analytic_realization`);
+  homology and Leray-page hypotheses alone, the analytic realization being the native one
+  (`Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`), constructed on the zero
+  member `X₀` itself by its two-cover atlas;
 * `mathoverflow_1973_of_identification` in `W4W1/LegacyIdentificationEndpoint.lean`: the same
   with the realization supplied by the old threefold through an identification of the zero members.
 
@@ -152,9 +153,10 @@ theorem mathoverflow_1973_of_native (P : Placeholders) (A : AnalyticRealization 
 
 /-- Under the homology and Leray-page hypotheses, the standard six-sphere carries a complex atlas
 modelled on `EuclideanSpace ℂ (Fin 3)` with `C¹` transitions. The analytic realization of the zero
-member is not an input: it is the native one, obtained by filling the cusp of the open center
-holomorphically (`Center.Native.Complex.CuspFilling.native_analytic_realization`); only the
-topological fields `homology`, `sections` and `packagingNonzero` of `Placeholders` remain. -/
+member is not an input: it is the native one
+(`Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`), constructed on the zero member
+`X₀` itself by its two-cover atlas; only the topological fields `homology`, `sections` and
+`packagingNonzero` of `Placeholders` remain. -/
 theorem mathoverflow_1973_of_native_realization (P : Placeholders) :
     ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
@@ -162,6 +164,6 @@ theorem mathoverflow_1973_of_native_realization (P : Placeholders) :
       IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) :=
   mathoverflow_1973_of_native P
-    (Classical.choice Center.Native.Complex.CuspFilling.native_analytic_realization)
+    Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
 
 end Center.Native

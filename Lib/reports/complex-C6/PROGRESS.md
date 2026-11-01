@@ -51,3 +51,16 @@ placeholder of `Center/Native/PLACEHOLDERS.md` (not edited here).
 ## Blocked / waiting
 
 Nothing.
+
+## Simplification packet 2 (2026-11-01: C, F)
+
+Seat: Claude Opus 5.5, branch `seat/stage6-complex-simplification-2` from `43734e97`. Frozen
+contracts verified before editing: C5 ledger `393075f3…b777`, C6 ledger `8dc76059…2330`. Receipt
+section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: C step 1 — `mathoverflow_1973_of_native_realization` applies N19
+  (`nativeAnalyticRealization`); `CuspCompactness` imports `CompletedCuspComparison`; P11 register
+  wording replaced (commit "refactor(W4W1): the native endpoint applies the native realization").
+- In progress: C step 2 (move of `CuspAnalyticRealization` to `Unused/`).
+- Next: F (move of `FrameResidual` to `Unused/`), receipt, finish gate.
+- Blocked: nothing.
