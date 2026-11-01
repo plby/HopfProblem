@@ -677,3 +677,38 @@ half of (i) (FilledCuspComparison's private crossing twins → N30a's public lem
 Item B is not applied: both fans, `negBlock_nativePeriodicFan`, `filledCast` and its lemmas stay.
 Closure of `exact_native_smooth_receipt`: 77079 / 0 / 0 → 77079 / 0 / 0 (private copy out, public C5
 lemma in). No K5 public statement changed.
+
+## Hygiene packet 2 — 2026-11-02
+
+Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256 `88716f41de0252226d140dccd7a4aad601eabf7f153196496a25e8a59d12e4a2`
+(verified; GO "Re-freeze of the 2026-11-01 hygiene-record amendment"), §6.2 later item (vi). Branch
+`seat/stage6-algebra-K5-hygiene-2` from `67ee9a76`.
+
+| Item | Commit | Change (file:line old → new) |
+|---|---|---|
+| (vi) diffeomorphism determinant corollary | `3a6e03dc` | private `det_ne_zero_of_diffeomorph` (`Orientation.lean:207–245`, 37-line chain-rule proof) → `:246–254`, placed after `det_ne_zero_of_leftInverse` (`:248 → 208`) and before `isClopen_preserving_points` (`:288 → 257`, sole use `:328 → 297`); proof `det_ne_zero_of_leftInverse f.contMDiff.contMDiffAt f.symm.contMDiff.contMDiffAt (Filter.Eventually.of_forall f.symm_apply_apply) x y hx hy` (term mode); statement unchanged, still private; its `omit [FiniteDimensional ℝ E] in` dropped (the supplier needs the instance and the sole consumer has it) |
+
+Signatures: `#check @` of all 33 public constants of `Lib.Geometry.Manifold.Orientation` (the 18 source-level
+declarations with the structure's generated constants), 452 output lines, before and after: `diff` empty,
+both SHA-256 `b6efe3b497b7c30a52e01ab84825b791373a77e073cd0d5082f21c75f0e6f9ae`. The public name set is identical.
+Nothing public deleted or changed.
+
+Line counts (`67ee9a76` → head): `Orientation.lean` 1126 → 1095 (−31; 9 insertions, 40 deletions).
+
+### Finish gate (hygiene seat 2)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → `Build completed successfully (10217 jobs).`;
+  10198 `#print axioms` lines, every one within `[propext, Classical.choice, Quot.sound]`; 44 × no axioms; no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9764 jobs).`; only the sanctioned
+  `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps (`--include='*.lean'`, `import` and `public import`) empty; no `sorry`/`axiom`/`opaque`/`native_decide`/
+  `maxHeartbeats` added; `git diff --check 67ee9a76 HEAD` empty; only `Orientation.lean` and this report directory changed.
+- closure (`scripts/closure_count.lean`, prefixes `Shared.Proof.LCP` / `Hopf`):
+  `Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt` → 77078 / 0 / 0 (was 77079).
+  Constant by constant (1 out, 0 in): out is the private simp auxiliary `det_ne_zero_of_diffeomorph._simp_1_1` of the old
+  proof. The private lemma itself stays in the closure (through `isClopen_preserving_points`) and now uses only
+  `SmoothOrientation.det_ne_zero_of_leftInverse`, which was already in the closure; every other constant the old proof used
+  is still in the closure at the head (checked against the full closure listing).
+
+Model and effort (hygiene seat 2): Claude Opus 5.5, effort low.

@@ -76,13 +76,18 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
   composition — `94f017bc`; item (i), BlockShear half — `b0449ffb`; receipt section "Hygiene packet 2026-11-01" and gate
   — this commit.
 
+- (hygiene seat 2, 2026-11-02, base `67ee9a76`, ledger `88716f41…e4a2`, branch `seat/stage6-algebra-K5-hygiene-2`,
+  ledger §6.2 item (vi)) private `det_ne_zero_of_diffeomorph` as a corollary of `det_ne_zero_of_leftInverse` — `3a6e03dc`;
+  receipt section "Hygiene packet 2 — 2026-11-02" and gate — this commit.
+
 ## In progress
 
-- none (hygiene seat finished; gate green, receipt "Hygiene packet 2026-11-01").
+- none (hygiene seat 2 finished; gate green, receipt "Hygiene packet 2 — 2026-11-02").
 
 ## Next
 
-- coordinator: review and merge `seat/stage6-algebra-K5-hygiene`. Held: §6.2 (i) C5 half and (ii) (C5 visibility decision).
+- coordinator: review and merge `seat/stage6-algebra-K5-hygiene-2`.
+- `seat/stage6-algebra-K5-hygiene` is merged (ancestor of `67ee9a76`). Held there: §6.2 (i) C5 half and (ii) (C5 visibility decision).
 - §6.2 (i) C5 half and (ii): done in `seat/stage6-complex-simplification-1` (item A, 2026-11-01); see the receipt section "Simplification packet 1 — 2026-11-01".
 
 ## Blocked / waiting
