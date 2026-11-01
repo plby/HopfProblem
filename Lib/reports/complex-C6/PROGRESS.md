@@ -102,6 +102,9 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
   `Unused/Center/Native/Complex/`; Center root and audit imports removed, its six audit lines in
   `Unused.lean`; P11 register wording replaced; `Center/` imports nothing of `W4W1`
   (commit "chore(Unused): archive the six-sphere wrappers of the native realization").
-- In progress: item 2 (C5 N28 visibility).
-- Next: items 3 (N16/N21 consume C5 N28), 4 (eight N15 names to Unused), 5 (receipt), finish gate.
+- Done: item 2 — C5 N28 `endR`, `endR_isOpenEmbedding`, `capPoint`, `capPoint_ne` public
+  (statements verbatim; docstrings added to the two theorems), four audit pairs
+  (commit "refactor(Center): publish the native end over small radii and its collar point").
+- In progress: item 3 (N16/N21 consume C5 N28).
+- Next: items 4 (eight N15 names to Unused), 5 (receipt), finish gate.
 - Blocked: nothing.

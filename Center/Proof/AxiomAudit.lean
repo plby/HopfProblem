@@ -5524,12 +5524,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.toCollar
 #check @Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
 #print axioms Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
+#check @Center.Native.Complex.CuspFilling.endR
+#print axioms Center.Native.Complex.CuspFilling.endR
+#check @Center.Native.Complex.CuspFilling.endR_isOpenEmbedding
+#print axioms Center.Native.Complex.CuspFilling.endR_isOpenEmbedding
 #check @Center.Native.Complex.CuspFilling.shearedCollar_zero
 #print axioms Center.Native.Complex.CuspFilling.shearedCollar_zero
 #check @Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
 #print axioms Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
 #check @Center.Native.Complex.CuspFilling.height_map
 #print axioms Center.Native.Complex.CuspFilling.height_map
+#check @Center.Native.Complex.CuspFilling.capPoint
+#print axioms Center.Native.Complex.CuspFilling.capPoint
+#check @Center.Native.Complex.CuspFilling.capPoint_ne
+#print axioms Center.Native.Complex.CuspFilling.capPoint_ne
 #check @Center.Native.Complex.CuspFilling.psi
 #print axioms Center.Native.Complex.CuspFilling.psi
 #check @Center.Native.Complex.CuspFilling.continuous_psi
