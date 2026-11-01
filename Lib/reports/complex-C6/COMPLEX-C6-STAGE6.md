@@ -444,6 +444,9 @@ At the final head (each line: total constants, constants from `Hopf`, from `Shar
   applies N20 directly because the filling model is `Fin 3 → ℂ`, not `E₃`).
 - Imports beyond the record fields: N15 `CuspFraming`, `EndIsotopy`; N16 `ClosedCuspEnd`; N21
   `SignedAnnulus`, `CuspScope`.
+- N15's record names N14's outputs (`Lib.Geometry.Complex.Cusp.FrameResidual`) as dependencies, but
+  the construction uses N13 (`covariantTranslation`) only; the import is removed. Strike N14 from N15's
+  import and dependency fields at the next C6 amendment.
 
 ### For the owner
 

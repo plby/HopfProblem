@@ -5,7 +5,6 @@ Authors: Fabian Franz
 -/
 import Center.Native.Complex.MarkedAttachment
 import Lib.Topology.MappingTorus.CovariantTranslation
-import Lib.Geometry.Complex.Cusp.FrameResidual
 import Center.Native.Complex.CuspFraming
 import Lib.Topology.Gluing.EndIsotopy
 
