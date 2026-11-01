@@ -11,6 +11,13 @@ import Lib.Topology.Equivariant.AffineSections
 import Lib.Topology.Toric.LogarithmicShear
 import Lib.Topology.Equivariant.TranslationCocycles
 import Lib.GroupTheory.AffineCharge
+import Lib.Geometry.Manifold.Toric.BlockShear
+import Center.Native.Complex.NaturalCusp
+import Center.Native.Complex.Fan
+import Center.Native.Complex.PeriodicFan
+import Lib.Geometry.Complex.Cusp.BlockSignReindex
+import Center.Native.Complex.FilledCuspComparison
+import Lib.Geometry.Manifold.Gluing.TranslationReduction
 
 /-!
 # The smooth filling gauge of the native center
@@ -2625,23 +2632,20 @@ private theorem equivariant_extension (ψ : UpperHalfPlane → Fin 4 → ℝ)
     have h1 : (1 : Γ)⁻¹ • z ∈ horoball (1/2) := by rw [inv_one, one_smul]; exact hz
     rw [hwd 1 z h1, inv_one, one_smul, map_one, Units.val_one, realMat_one, Matrix.one_mulVec]
 
-/-- A collar family of translations with zero first defect coordinate is realized exactly, on a
-compact annulus, by a global smooth translation of the residue open center. -/
-theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
+/-- A collar family of translations with zero first defect coordinate is, on a compact annulus and
+up to a constant integral vector, the restriction to the horocycles of a smooth translation lift of
+boundary class `(0, λ₁)`. -/
+private theorem second_coordinate_lift (a b c d : ℝ)
     (ha : 0 < a) (hab : a < b) (hbc : b < c) (hcd : c < d) (hd : d < 1)
     (v : ℝ × ℝ → Fin 4 → ℝ) (lambda : Λ)
     (hvs : ContDiffOn ℝ ∞ v (Set.univ ×ˢ Set.Ioo a d))
     (hv : ∀ s r, r ∈ Set.Ioo a d →
       v (s+1,r)-M₀ℝ.mulVec (v (s,r))=(fun i => (lambda i:ℝ)))
     (hl : lambda 0=0) :
-  ∃ h : SmoothTranslationLift,
-    let H := globalTranslation r₁ r₂ h
-    (∀ x, (residueData r₁ r₂).baseProjection (H x)=(residueData r₁ r₂).baseProjection x) ∧
-    ∃ J : Set ℝ, IsOpen J ∧ Set.Icc b c ⊆ J ∧ J ⊆ Set.Ioo a d ∧
-      ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
-        H (residueEnd r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s,r))=
-          residueEnd r₁ r₂
-            (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ (x+v (s,r))) s,r) := by
+    ∃ h : SmoothTranslationLift, boundaryClass h = (0, lambda 1) ∧ ∃ u : Λ, ∃ J : Set ℝ,
+      IsOpen J ∧ Set.Icc b c ⊆ J ∧ J ⊆ Set.Ioo a d ∧
+      ∀ (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+        h.lift (horoPoint (1/2) (by norm_num) s r) = v (s, r) + fun i => (u i : ℝ) := by
   -- a global translation of the same boundary class
   obtain ⟨h, hh⟩ : ((0 : ℤ), lambda 1) ∈ Set.range boundaryClass := by
     rw [global_boundary_image]; rfl
@@ -2738,14 +2742,8 @@ theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
       equivariant := fun g z => by
         rw [h.equivariant, hζ g z, Matrix.mulVec_add]
         abel }
-  refine ⟨h', ?_⟩
-  refine ⟨fun x => ?_, Metric.ball ctr ρ.rIn, Metric.isOpen_ball, fun x hx => ?_, fun x hx => ?_,
-    fun x s r hr => ?_⟩
-  · obtain ⟨⟨z, y⟩, rfl⟩ := Quotient.mk_surjective x
-    change (residueData r₁ r₂).baseProjection
-      (globalTranslation r₁ r₂ h' ((residueData r₁ r₂).openCenterMk (z, y))) =
-      (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (z, y))
-    rw [globalTranslation_point, LatticeData.baseProjection_mk, LatticeData.baseProjection_mk]
+  refine ⟨h', Prod.ext hh.1 hh.2, u, Metric.ball ctr ρ.rIn, Metric.isOpen_ball, fun x hx => ?_,
+    fun x hx => ?_, fun s r hr => ?_⟩
   · rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     change -((c - b) / 2 + m / 3) < x - (b + c) / 2 ∧ x - (b + c) / 2 < (c - b) / 2 + m / 3
     constructor <;> linarith [hx.1, hx.2]
@@ -2760,14 +2758,37 @@ theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
       simp only [horoR, hzdef, im_cuspCoord_horoPoint]
       exact div_div_cancel₀ (by norm_num)
     have hρ1 : ρ (r : ℝ) = 1 := ρ.one_of_mem_closedBall (Metric.ball_subset_closedBall hr)
-    have hlift : h'.lift z = v (s, r) + fun i => (u i : ℝ) := by
-      change h.lift z + ζ z = _
-      rw [hζψ z hzB]
-      simp only [hψdef, hS, hR, hρ1, one_smul]
-      abel
-    change globalTranslation r₁ r₂ h' (residueEnd r₁ r₂
-      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s, r)) = _
-    rw [residueEnd_point, globalTranslation_point, ← residueEnd_point, hlift]
+    change h.lift z + ζ z = _
+    rw [hζψ z hzB]
+    simp only [hψdef, hS, hR, hρ1, one_smul]
+    abel
+
+/-- A collar family of translations with zero first defect coordinate is realized exactly, on a
+compact annulus, by a global smooth translation of the residue open center. -/
+theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
+    (ha : 0 < a) (hab : a < b) (hbc : b < c) (hcd : c < d) (hd : d < 1)
+    (v : ℝ × ℝ → Fin 4 → ℝ) (lambda : Λ)
+    (hvs : ContDiffOn ℝ ∞ v (Set.univ ×ˢ Set.Ioo a d))
+    (hv : ∀ s r, r ∈ Set.Ioo a d →
+      v (s+1,r)-M₀ℝ.mulVec (v (s,r))=(fun i => (lambda i:ℝ)))
+    (hl : lambda 0=0) :
+  ∃ h : SmoothTranslationLift,
+    let H := globalTranslation r₁ r₂ h
+    (∀ x, (residueData r₁ r₂).baseProjection (H x)=(residueData r₁ r₂).baseProjection x) ∧
+    ∃ J : Set ℝ, IsOpen J ∧ Set.Icc b c ⊆ J ∧ J ⊆ Set.Ioo a d ∧
+      ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+        H (residueEnd r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s,r))=
+          residueEnd r₁ r₂
+            (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ (x+v (s,r))) s,r) := by
+  obtain ⟨h, -, u, J, hJ, hbcJ, hJad, hlift⟩ :=
+    second_coordinate_lift a b c d ha hab hbc hcd hd v lambda hvs hv hl
+  refine ⟨h, fun x => ?_, J, hJ, hbcJ, hJad, fun x s r hr => ?_⟩
+  · obtain ⟨⟨z, y⟩, rfl⟩ := Quotient.mk_surjective x
+    change (residueData r₁ r₂).baseProjection
+      (globalTranslation r₁ r₂ h ((residueData r₁ r₂).openCenterMk (z, y))) =
+      (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (z, y))
+    rw [globalTranslation_point, LatticeData.baseProjection_mk, LatticeData.baseProjection_mk]
+  · rw [residueEnd_point, globalTranslation_point, ← residueEnd_point, hlift s r hr]
     congr 3
     have hu0 : integerLattice.mkQ (fun i => (u i : ℝ)) = 0 :=
       (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
@@ -3692,5 +3713,3347 @@ theorem restriction_projection (D : AnnularAttachment) (lo hi : ℝ)
   rcases a with x | y <;> rfl
 
 end AnnularAttachment
+
+
+/-! ### The relative native cap shear -/
+
+section CapShear
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+open _root_.ComplexGeometry _root_.ComplexGeometry.CuspFilling
+open _root_.Center.Native.Complex _root_.Center.Native.Complex.CuspFilling
+
+/-- The orientation of the native cap: the orientation of its natural complex atlas, with sign `+1`
+in every chart. -/
+def nativeCapOrientation : SmoothOrientation.Data ModelSpace ToricCap.Cap :=
+  SmoothOrientation.complexOrientation naturalCapAtlas
+
+theorem nativeCapOrientation_sign :
+  ∀ e ∈ atlas ModelSpace ToricCap.Cap, ∀ x ∈ e.source, nativeCapOrientation.sign e x=1 :=
+  fun _ _ _ _ => rfl
+
+/-- The periodic fan of the native cap with block `-B₀`. -/
+def nativePeriodicFan : PeriodicFan 2 NativeFanIndex :=
+  Center.Native.Complex.FixedCarrier.signedNativePeriodicFan
+
+theorem nativePeriodicFan_fan : nativePeriodicFan.fan = nativeSmoothFan := rfl
+
+theorem nativePeriodicFan_block : nativePeriodicFan.block = -B₀ := rfl
+
+/-- The integral block `L_z = [[0, 0], [-z, 0]]` of the shear `S_z`. -/
+def nativeIntegralBlock (z : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![0,0;-z,0]
+
+/-- With the blocks `(e_γ, e_u)`, `(e_w, e_δ)` the shear `S_z` is `(x, y) ↦ (x, y + L_z x)`. -/
+theorem nativeIntegralBlock_shear (z : ℤ) (x : Fin 4 → ℝ) :
+  (realMat (shearMatrix z)).mulVec x =
+    ![x 0,x 1,(x 2 + (realMat (nativeIntegralBlock z)).mulVec ![x 0,x 1] 0),
+      (x 3 + (realMat (nativeIntegralBlock z)).mulVec ![x 0,x 1] 1)] := by
+  rw [realMat_shear_mulVec]
+  funext i
+  fin_cases i <;> simp [realMat, nativeIntegralBlock, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  ring
+
+theorem capNeighborhood_open (ρ : ℝ) : IsOpen {x : ToricCap.Cap | ‖ToricCap.capHeight x‖ < ρ} :=
+  isOpen_lt ToricCap.continuous_capHeight.norm continuous_const
+
+/-- The part `‖t‖ < ρ` of the cap. -/
+def capNeighborhood (ρ : ℝ) : TopologicalSpace.Opens ToricCap.Cap :=
+  ⟨{x | ‖ToricCap.capHeight x‖ < ρ},capNeighborhood_open ρ⟩
+
+/-- A point of the height tube of radius `ρ < 1`, read in the native threefold. -/
+def nativeUpstairs (ρ : ℝ) (hρ : ρ < 1)
+    (x : ToricTube nativePeriodicFan.fan nativePeriodicFan.heightOne ρ) : ToricCap.Tube :=
+  ⟨nativeFanHomeomorph (cast (congrArg ToricFanSpace nativePeriodicFan_fan) x.val), by
+    change ‖ToricCap.height _‖ < 1
+    rw [nativeFanHomeomorph_height]
+    exact x.property.trans hρ⟩
+
+theorem nativeUpstairs_value (ρ : ℝ) (hρ : ρ < 1)
+    (x : ToricTube nativePeriodicFan.fan nativePeriodicFan.heightOne ρ) :
+  (nativeUpstairs ρ hρ x).val = nativeFanHomeomorph
+    (cast (congrArg ToricFanSpace nativePeriodicFan_fan) x.val) := rfl
+
+/-- The fan with the negated block is the positive native periodic fan. -/
+private theorem negBlock_nativePeriodicFan :
+    BlockSignReindex.negBlock nativePeriodicFan = Center.Native.Complex.CuspFilling.nativePeriodicFan :=
+  BlockSignReindex.fan_block_ext _ _ rfl (by
+    change -(-B₀) = Center.Native.Complex.CuspFilling.nativePeriodicFan.block
+    rw [neg_neg]
+    rfl)
+
+/-- Equal periodic fans have the same filled quotients. -/
+private def filledCast {P Q : PeriodicFan 2 NativeFanIndex} (h : P = Q) (C : Correction 2) (ρ : ℝ)
+    (hρ : ρ ≤ C.radius) :
+    Filled P (scaledCorrection C 0) ρ hρ ≃ₜ Filled Q (scaledCorrection C 0) ρ hρ := by
+  subst h
+  exact Homeomorph.refl _
+
+private theorem filledCast_mk {P Q : PeriodicFan 2 NativeFanIndex} (h : P = Q) (C : Correction 2)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (x : ToricTube P.fan P.heightOne ρ) :
+    filledCast h C ρ hρ (filledMk P (scaledCorrection C 0) ρ hρ x) =
+      filledMk Q (scaledCorrection C 0) ρ hρ
+        (cast (congrArg (fun R : PeriodicFan 2 NativeFanIndex => ToricTube R.fan R.heightOne ρ) h) x) := by
+  subst h
+  rfl
+
+private theorem filledCast_height {P Q : PeriodicFan 2 NativeFanIndex} (h : P = Q) (C : Correction 2)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (x : Filled P (scaledCorrection C 0) ρ hρ) :
+    filledHeight Q (scaledCorrection C 0) ρ hρ (filledCast h C ρ hρ x) =
+      filledHeight P (scaledCorrection C 0) ρ hρ x := by
+  subst h
+  rfl
+
+private theorem filledCast_bihol {P Q : PeriodicFan 2 NativeFanIndex} (h : P = Q) (C : Correction 2)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ) (A : FillingData P C ρ hρ ε)
+    (ha : (0:ℝ) ∈ Set.Icc (-ε) (1+ε)) :
+    Bihol (A.atlas 0 ha).charts ((h ▸ A : FillingData Q C ρ hρ ε).atlas 0 ha).charts
+      (filledCast h C ρ hρ) := by
+  subst h
+  let _ := (A.atlas 0 ha).charts
+  exact ⟨contMDiff_id, contMDiff_id⟩
+
+/-- The comparison of the filled quotient for the correction `0` with the part `‖t‖ < ρ` of the
+cap: re-indexing to the positive native fan, followed by the zero-correction comparison. -/
+def nativeFilledComparison (z : ℤ) (ρ : ℝ) (hρ : ρ ≤ (ToricBlockShear.integralCorrection (nativeIntegralBlock z)).radius)
+    (hsmall : ρ < 1) :
+  ToricBlockShear.Fibre nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0 ≃ₜ capNeighborhood ρ :=
+  ((BlockSignReindex.filledNegBlock nativePeriodicFan
+      (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) ρ hρ 0).symm.trans
+    (filledCast negBlock_nativePeriodicFan (BlockSignReindex.negCorrection
+      (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ)).trans
+    (zeroHomeomorph (BlockSignReindex.negCorrection
+      (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ hsmall.le)
+
+theorem nativeFilledComparison_mk (z : ℤ) (ρ : ℝ)
+    (hρ : ρ ≤ (ToricBlockShear.integralCorrection (nativeIntegralBlock z)).radius) (hsmall : ρ < 1)
+    (x : ToricTube nativePeriodicFan.fan nativePeriodicFan.heightOne ρ) :
+  (nativeFilledComparison z ρ hρ hsmall
+    (filledMk nativePeriodicFan (scaledCorrection (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) 0) ρ hρ x)).val =
+      ToricCap.capMk (nativeUpstairs ρ hsmall x) := by
+  set C := ToricBlockShear.integralCorrection (nativeIntegralBlock z)
+  have h1 : (BlockSignReindex.filledNegBlock nativePeriodicFan C ρ hρ 0).symm
+      (filledMk nativePeriodicFan (scaledCorrection C 0) ρ hρ x) =
+      filledMk (BlockSignReindex.negBlock nativePeriodicFan)
+        (scaledCorrection (BlockSignReindex.negCorrection C) 0) ρ hρ x := rfl
+  have h2 := filledCast_mk negBlock_nativePeriodicFan (BlockSignReindex.negCorrection C) ρ hρ x
+  change (zeroHomeomorph (BlockSignReindex.negCorrection C) ρ hρ hsmall.le
+    (filledCast negBlock_nativePeriodicFan (BlockSignReindex.negCorrection C) ρ hρ
+      ((BlockSignReindex.filledNegBlock nativePeriodicFan C ρ hρ 0).symm
+        (filledMk nativePeriodicFan (scaledCorrection C 0) ρ hρ x)))).val = _
+  rw [h1, h2]
+  rfl
+
+
+/-- The zero-correction comparison of a filling of the positive native fan is the one of
+`nativeZeroFilled`. -/
+private theorem zeroFilled_eq (C : Correction 2) (ρ : ℝ) (hρ : ρ ≤ C.radius) (hρ1 : ρ < 1) (ε : ℝ)
+    (A : FillingData Center.Native.Complex.CuspFilling.nativePeriodicFan C ρ hρ ε)
+    (ha : (0:ℝ) ∈ Set.Icc (-ε) (1+ε)) :
+    (∀ x, ToricCap.capHeight (zeroHomeomorph C ρ hρ hρ1.le x).val =
+      (filledHeight Center.Native.Complex.CuspFilling.nativePeriodicFan (scaledCorrection C 0) ρ hρ x).val) ∧
+    Bihol (A.atlas 0 ha).charts (naturalFilledAtlas ρ).charts (zeroHomeomorph C ρ hρ hρ1.le) := by
+  obtain ⟨Z, hZh, hZb, hZv⟩ := nativeZeroFilled C ρ hρ hρ1.le ε A ha
+  have hZ : Z = zeroHomeomorph C ρ hρ hρ1.le := by
+    ext p
+    induction p using Quotient.inductionOn with
+    | h x =>
+      have hx : ‖ToricCap.height (nativeFanHomeomorph x.val)‖ < 1 :=
+        (congrArg norm (nativeFanHomeomorph_height x.val)).trans_lt (x.property.trans hρ1)
+      exact Subtype.ext ((hZv x hx).trans rfl)
+  rw [← hZ]
+  exact ⟨hZh, hZb⟩
+
+theorem nativeFilledComparison_smooth (z : ℤ) (ρ : ℝ)
+    (hρ : ρ ≤ (ToricBlockShear.integralCorrection (nativeIntegralBlock z)).radius) (hsmall : ρ < 1)
+    (A : ToricBlockShear.Family nativePeriodicFan (nativeIntegralBlock z) ρ hρ) :
+  Smooth (A.atlas 0 (by norm_num)).charts (inferInstance : ChartedSpace ModelSpace (capNeighborhood ρ))
+    (nativeFilledComparison z ρ hρ hsmall) ∧
+  Smooth (inferInstance : ChartedSpace ModelSpace (capNeighborhood ρ)) (A.atlas 0 (by norm_num)).charts
+    (nativeFilledComparison z ρ hρ hsmall).symm ∧
+
+  (∀ x, ToricCap.capHeight (nativeFilledComparison z ρ hρ hsmall x).val =
+    (filledHeight nativePeriodicFan (scaledCorrection (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) 0) ρ hρ x).val) ∧
+  (letI := (A.atlas 0 (by norm_num)).charts
+   SmoothOrientation.Preserving (E := ModelSpace)
+     (SmoothOrientation.complexOrientation (A.atlas 0 (by norm_num)))
+     (SmoothOrientation.restrict nativeCapOrientation (capNeighborhood ρ))
+     (nativeFilledComparison z ρ hρ hsmall)) ∧
+  ∀ x k, CrossingAt (A.atlas 0 (by norm_num))
+    (fun y => (filledHeight nativePeriodicFan (scaledCorrection (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) 0) ρ hρ y).val) x k ↔
+      CrossingAt naturalCapAtlas ToricCap.capHeight (nativeFilledComparison z ρ hρ hsmall x).val k := by
+  have ha : (0:ℝ) ∈ Set.Icc (-1) (1+1) := by norm_num
+  let A' := BlockSignReindex.fillingData_neg nativePeriodicFan
+    (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) ρ hρ 1 A
+  let A'' : FillingData Center.Native.Complex.CuspFilling.nativePeriodicFan
+      (BlockSignReindex.negCorrection (ToricBlockShear.integralCorrection (nativeIntegralBlock z)))
+      ρ hρ 1 := negBlock_nativePeriodicFan ▸ A'
+  obtain ⟨hZh, hZb⟩ := zeroFilled_eq (BlockSignReindex.negCorrection
+    (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ hsmall 1 A'' ha
+  have hR := BlockSignReindex.filledNegBlock_bihol nativePeriodicFan
+    (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) ρ hρ 1 A A' 0 ha
+  have hc := filledCast_bihol negBlock_nativePeriodicFan (BlockSignReindex.negCorrection
+    (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ 1 A' ha
+  have hΦ : Bihol (A.atlas 0 ha).charts (naturalFilledAtlas ρ).charts
+      (nativeFilledComparison z ρ hρ hsmall) :=
+    Bihol.trans _ _ _ (Bihol.trans _ _ _ (Bihol.symm _ _ hR) hc) hZb
+  have hΦ' : Bihol (A.atlas 0 ha).charts (inferInstance : ChartedSpace ModelSpace (capNeighborhood ρ))
+      (nativeFilledComparison z ρ hρ hsmall) := hΦ
+  have hheight : ∀ x, ToricCap.capHeight (nativeFilledComparison z ρ hρ hsmall x).val =
+      (filledHeight nativePeriodicFan (scaledCorrection
+        (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) 0) ρ hρ x).val := by
+    intro x
+    change ToricCap.capHeight (zeroHomeomorph (BlockSignReindex.negCorrection
+        (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ hsmall.le
+      (filledCast negBlock_nativePeriodicFan (BlockSignReindex.negCorrection
+          (ToricBlockShear.integralCorrection (nativeIntegralBlock z))) ρ hρ
+        ((BlockSignReindex.filledNegBlock nativePeriodicFan
+          (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) ρ hρ 0).symm x))).val = _
+    rw [hZh, filledCast_height, ← BlockSignReindex.filledNegBlock_height nativePeriodicFan
+      (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) ρ hρ 0,
+      Homeomorph.apply_symm_apply]
+  let _ := (A.atlas 0 ha).charts
+  have := (A.atlas 0 ha).manifold
+  refine ⟨fun x => ComplexManifold.contMDiffAt_real_of_holomorphic (hΦ'.1 x),
+    fun x => ComplexManifold.contMDiffAt_real_of_holomorphic (hΦ'.2 x), hheight, ?_, ?_⟩
+  · intro x
+    have h := SmoothOrientation.complexOrientation_preserving (A.atlas 0 ha) (naturalFilledAtlas ρ)
+      (nativeFilledComparison z ρ hρ hsmall) hΦ x
+    rw [SmoothOrientation.restrict_sign nativeCapOrientation (capNeighborhood ρ) 1
+      nativeCapOrientation_sign _ (chart_mem_atlas _ _) _ (mem_chart_source _ _)]
+    exact h
+  · intro x k
+    rw [BlockSignReindex.crossingAt_bihol_iff (A.atlas 0 ha) (naturalFilledAtlas ρ) _
+      (fun y => ToricCap.capHeight y.val) (nativeFilledComparison z ρ hρ hsmall) hΦ
+      (fun y => (hheight y)) x k]
+    exact BlockSignReindex.crossingAt_restricted_iff naturalCapAtlas (capNeighborhood ρ)
+      ToricCap.capHeight (nativeFilledComparison z ρ hρ hsmall x) k
+
+
+/-- A crossing point is a zero of the function. -/
+private theorem crossingAt_zero {d : ℕ} {X : Type*} [TopologicalSpace X] {A : Atlas (Fin d → ℂ) X}
+    {h : X → ℂ} {x : X} {k : ℕ} (hx : CrossingAt A h x k) : h x = 0 := by
+  obtain ⟨hk, hkd, φ, hxφ, -, -, hz, hp⟩ := hx
+  rw [hp x hxφ]
+  exact Finset.prod_eq_zero (i := ⟨0, by omega⟩) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hk⟩)
+    (hz _ hk)
+
+/-! #### The collar shear on the torus part of the cap -/
+
+/-- `S_z` commutes with the square-zero polynomial of a cusp shift. -/
+private theorem cuspPolynomial_shear (z : ℤ) (d : Fin 4 → ℝ) (s : ℝ) :
+    (realMat (shearMatrix z)).mulVec (cuspPolynomial d s) =
+      cuspPolynomial ((realMat (shearMatrix z)).mulVec d) s := by
+  simp only [realMat_shear_mulVec, cuspPolynomial, ToricCap.nilpotent]
+  funext i
+  fin_cases i <;> (simp; try ring)
+
+/-- The collar lift for two residue pairs differs by the difference of their cusp polynomials. -/
+private theorem residueCollarLift_shift (r₁ r₂ r₁' r₂' : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+    residueCollarLift r₁ r₂ x s r = residueCollarLift r₁' r₂'
+      (x + cuspPolynomial (residueCuspShift r₁' r₂') s - cuspPolynomial (residueCuspShift r₁ r₂) s)
+        s r := by
+  unfold residueCollarLift
+  congr 1
+  abel
+
+private theorem shearBoundary_mem (z : ℤ) :
+    (shearIntertwiner z).realMap (residueCuspShift 0 0) + 0 - nativeData.monodromy 0 -
+      residueCuspShift (0-z) (0+z) ∈ nativeData.lattice := by
+  convert zero_mem nativeData.lattice using 1
+  rw [map_zero, add_zero, sub_zero, residue_cusp_shift_shear]
+  exact sub_self _
+
+/-- The shear `[x, s] ↦ [S_z x, s]` of residue boundaries. -/
+private def shearBoundary (z : ℤ) : ResidueBoundary 0 0 ≃ₜ ResidueBoundary (0-z) (0+z) :=
+  (shearIntertwiner z).affineConjugacy (residueCuspShift 0 0) (residueCuspShift (0-z) (0+z)) 0
+    (shearBoundary_mem z)
+
+private theorem shearBoundary_point (z : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+    shearBoundary z (nativeData.point (residueCuspShift 0 0) (integerLattice.mkQ x) s) =
+      nativeData.point (residueCuspShift (0-z) (0+z))
+        (integerLattice.mkQ ((realMat (shearMatrix z)).mulVec x)) s := by
+  rw [shearBoundary, MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk,
+    MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk, map_zero, add_zero]
+  rfl
+
+private theorem shearBoundary_symm_point (z : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+    (shearBoundary z).symm (nativeData.point (residueCuspShift (0-z) (0+z)) (integerLattice.mkQ x) s) =
+      nativeData.point (residueCuspShift 0 0)
+        (integerLattice.mkQ ((realMat (shearMatrix (-z))).mulVec x)) s := by
+  rw [Homeomorph.symm_apply_eq, shearBoundary_point,
+    realMat_mulVec_cancel _ _ (shearMatrix_mul_neg z)]
+
+private theorem contMDiff_shearBoundary (z : ℤ) :
+    ContMDiff (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞ (shearBoundary z) := by
+  apply MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+  have hlin : ContMDiff (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+      (fun p : (Fin 4 → ℝ) × ℝ => ((realMat (shearMatrix z)).mulVec p.1, p.2)) := by
+    apply ContDiff.contMDiff
+    exact ((Matrix.mulVecLin (realMat (shearMatrix z))).toContinuousLinearMap.contDiff.comp
+      contDiff_fst).prodMk contDiff_snd
+  refine ((nativeData.total_smooth (residueCuspShift (0-z) (0+z))).2.contMDiff.comp hlin).congr ?_
+  intro p
+  exact shearBoundary_point z p.1 p.2
+
+private theorem contMDiff_shearBoundary_symm (z : ℤ) :
+    ContMDiff (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞ (shearBoundary z).symm := by
+  apply MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+  have hlin : ContMDiff (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+      (fun p : (Fin 4 → ℝ) × ℝ => ((realMat (shearMatrix (-z))).mulVec p.1, p.2)) := by
+    apply ContDiff.contMDiff
+    exact ((Matrix.mulVecLin (realMat (shearMatrix (-z)))).toContinuousLinearMap.contDiff.comp
+      contDiff_fst).prodMk contDiff_snd
+  refine ((nativeData.total_smooth (residueCuspShift 0 0)).2.contMDiff.comp hlin).congr ?_
+  intro p
+  exact shearBoundary_symm_point z p.1 p.2
+
+/-- The inverse of the residue collar on the torus part of the cap. -/
+private def collarChart (r₁ r₂ : ℤ) :
+    OpenPartialHomeomorph (ResidueBoundary r₁ r₂ × Collar) ToricCap.Cap :=
+  (residue_collar_geometry r₁ r₂).1.toOpenPartialHomeomorph (residueCollar r₁ r₂)
+
+private theorem collarChart_left (r₁ r₂ : ℤ) (q : ResidueBoundary r₁ r₂ × Collar) :
+    (collarChart r₁ r₂).symm (residueCollar r₁ r₂ q) = q :=
+  (residue_collar_geometry r₁ r₂).1.toOpenPartialHomeomorph_left_inv _
+
+private theorem collarChart_right (r₁ r₂ : ℤ) {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    residueCollar r₁ r₂ ((collarChart r₁ r₂).symm p) = p :=
+  (residue_collar_geometry r₁ r₂).1.toOpenPartialHomeomorph_right_inv _
+    (by rw [(residue_collar_geometry r₁ r₂).2.1]; exact hp)
+
+private theorem contMDiffOn_collarChart_symm (r₁ r₂ : ℤ) :
+    ContMDiffOn (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+      (collarChart r₁ r₂).symm ToricCap.torusPart := by
+  intro p hp
+  set a := (collarChart r₁ r₂).symm p
+  obtain ⟨Φ, ha, heq⟩ := (residue_collar_geometry r₁ r₂).2.2 a
+  have hpa : residueCollar r₁ r₂ a = p := collarChart_right r₁ r₂ hp
+  have hpt : p ∈ Φ.target := by
+    rw [← hpa, heq ha]
+    exact Φ.map_source ha
+  refine (Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds hpt)).congr_of_eventuallyEq ?_
+    |>.contMDiffWithinAt
+  filter_upwards [Φ.open_target.mem_nhds hpt] with q hq
+  have hs : Φ.invFun q ∈ Φ.source := Φ.toPartialEquiv.map_target hq
+  have h1 : residueCollar r₁ r₂ (Φ.invFun q) = q := (heq hs).trans (Φ.toPartialEquiv.right_inv hq)
+  rw [← h1, collarChart_left, h1]
+
+/-- Every point of the torus part of the cap is a collar lift with radius its height. -/
+private theorem exists_residueCollarLift {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    ∃ x s r, residueCollarLift 0 0 x s r = p := by
+  have hr : p ∈ Set.range (residueCollar 0 0) := by
+    rw [(residue_collar_geometry 0 0).2.1]; exact hp
+  obtain ⟨⟨b, r⟩, rfl⟩ := hr
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift 0 0) b
+  exact ⟨x, s, r, (residueCollar_point 0 0 x s r).symm⟩
+
+/-- The norm of the height of a collar lift is its radius. -/
+private theorem norm_capHeight_residueCollarLift (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+    ‖ToricCap.capHeight (residueCollarLift r₁ r₂ x s r)‖ = r := by
+  rw [residue_collar_height, Complex.norm_exp]
+  simp [Real.exp_log r.2.1]
+
+/-- The collar shear `[x, s, r] ↦ [S_z x, s, r]` on the torus part of the cap. -/
+private def collarShear (z : ℤ) (p : ToricCap.Cap) : ToricCap.Cap :=
+  residueCollar (0-z) (0+z) (Prod.map (shearBoundary z) id ((collarChart 0 0).symm p))
+
+/-- The inverse collar shear. -/
+private def collarShearInv (z : ℤ) (p : ToricCap.Cap) : ToricCap.Cap :=
+  residueCollar 0 0 (Prod.map (shearBoundary z).symm id ((collarChart (0-z) (0+z)).symm p))
+
+private theorem collarShear_lift (z r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+    collarShear z (residueCollarLift r₁ r₂ x s r) =
+      residueCollarLift (r₁-z) (r₂+z) ((realMat (shearMatrix z)).mulVec x) s r := by
+  rw [residueCollarLift_shift r₁ r₂ 0 0, ← residueCollar_point, collarShear, collarChart_left]
+  simp only [Prod.map, id]
+  rw [shearBoundary_point, residueCollar_point, residueCollarLift_shift (0-z) (0+z) (r₁-z) (r₂+z)]
+  congr 1
+  rw [Matrix.mulVec_sub, Matrix.mulVec_add, cuspPolynomial_shear, cuspPolynomial_shear,
+    ← residue_cusp_shift_shear, ← residue_cusp_shift_shear]
+  abel
+
+private theorem capHeight_collarShear (z : ℤ) {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    ToricCap.capHeight (collarShear z p) = ToricCap.capHeight p := by
+  obtain ⟨x, s, r, rfl⟩ := exists_residueCollarLift hp
+  rw [collarShear_lift, residue_collar_height, residue_collar_height]
+
+private theorem collarShearInv_collarShear (z : ℤ) {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    collarShearInv z (collarShear z p) = p := by
+  rw [collarShear, collarShearInv, collarChart_left]
+  simp only [Prod.map, id, Homeomorph.symm_apply_apply]
+  exact collarChart_right 0 0 hp
+
+private theorem collarShear_collarShearInv (z : ℤ) {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    collarShear z (collarShearInv z p) = p := by
+  rw [collarShear, collarShearInv, collarChart_left]
+  simp only [Prod.map, id, Homeomorph.apply_symm_apply]
+  exact collarChart_right _ _ hp
+
+private theorem collarShearInv_mem (z : ℤ) (p : ToricCap.Cap) :
+    collarShearInv z p ∈ ToricCap.torusPart := by
+  have h : collarShearInv z p ∈ Set.range (residueCollar 0 0) := ⟨_, rfl⟩
+  rwa [(residue_collar_geometry 0 0).2.1] at h
+
+private theorem capHeight_collarShearInv (z : ℤ) {p : ToricCap.Cap} (hp : p ∈ ToricCap.torusPart) :
+    ToricCap.capHeight (collarShearInv z p) = ToricCap.capHeight p := by
+  conv_rhs => rw [← collarShear_collarShearInv z hp]
+  rw [capHeight_collarShear z (collarShearInv_mem z p)]
+
+private theorem contMDiffOn_collarShear (z : ℤ) :
+    ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (collarShear z) ToricCap.torusPart := by
+  have h1 := contMDiffOn_collarChart_symm 0 0
+  have h2 : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ (Prod.map (shearBoundary z) (id : Collar → Collar)) :=
+    (contMDiff_shearBoundary z).prodMap contMDiff_id
+  have h3 := (residue_collar_geometry (0-z) (0+z)).2.2.contMDiff
+  exact h3.comp_contMDiffOn (h2.comp_contMDiffOn h1)
+
+private theorem contMDiffOn_collarShearInv (z : ℤ) :
+    ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (collarShearInv z) ToricCap.torusPart := by
+  have h1 := contMDiffOn_collarChart_symm (0-z) (0+z)
+  have h2 : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+        (Prod.map (shearBoundary z).symm (id : Collar → Collar)) :=
+    (contMDiff_shearBoundary_symm z).prodMap contMDiff_id
+  have h3 := (residue_collar_geometry 0 0).2.2.contMDiff
+  exact h3.comp_contMDiffOn (h2.comp_contMDiffOn h1)
+
+
+/-! #### Real period coordinates and collar coordinates -/
+
+/-- In the native toric threefold the dense-torus point with coordinates `(u, q)` is the torus
+point `(u₀, u₁, q)`. -/
+private theorem nativeFanHomeomorph_dense (ρ : ℝ) (t : ToricOpen 2 ρ) :
+    nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ t).val =
+      ToricCap.torusMk ![t.val.1 0, t.val.1 1, t.val.2] := by
+  set u : Fin 3 → ℂ := ![t.val.1 0, t.val.1 1, t.val.2] with hu_def
+  have hu : ∀ k, u k ≠ 0 := by
+    intro k
+    fin_cases k
+    · exact t.property.1 0
+    · exact t.property.1 1
+    · exact norm_pos_iff.mp t.property.2.1
+  set w : Fin 3 → ℂ := fun i => ToricCap.monomial u (ToricCap.dual ToricCap.baseCone i)
+  have hd : toricChartMap nativeSmoothFan (nativeConeIndex ToricCap.baseCone)
+      (nativeChartCharacter ToricCap.baseCone w) = (denseTorusPoint nativePeriodicFan ρ t).val := by
+    refine denseTorusPoint_of_characters nativePeriodicFan ρ t (nativeConeIndex ToricCap.baseCone) _ ?_
+    intro m
+    change ToricCap.charValue (ToricCap.baseCone, w) m.val = _
+    rw [ToricCap.charValue_eq_monomial ToricCap.baseCone hu]
+    simp [ToricCap.monomial, Fin.prod_univ_three, Fin.prod_univ_two, u]
+  rw [← hd, nativeFanHomeomorph_chart]
+  rfl
+
+/-- With `2πiζ = log r + 2πis`, the point of the filled quotient with real period coordinates
+`((v₀, v₁), (v₂, v₃))` is the collar point of `v` at `(s, r)`. -/
+private theorem nativeFilledComparison_collar (z : ℤ) (ρ : ℝ)
+    (hρ : ρ ≤ (ToricBlockShear.integralCorrection (nativeIntegralBlock z)).radius) (hsmall : ρ < 1)
+    (v : Fin 4 → ℝ) (s : ℝ) (r : Collar) (ζ : ℂ)
+    (hζ : ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ < ρ)
+    (hL : 2*Real.pi*Complex.I*ζ = ToricCap.logHeight s r) :
+    (nativeFilledComparison z ρ hρ hsmall (ToricBlockShear.realPoint nativePeriodicFan
+      (nativeIntegralBlock z) ρ hρ 0 ζ hζ ![v 0, v 1] ![v 2, v 3])).val =
+      ToricCap.collarLift (v - ToricCap.isotopy s) s r := by
+  unfold ToricBlockShear.realPoint realPeriodPoint
+  rw [nativeFilledComparison_mk]
+  unfold ToricCap.collarLift
+  congr 1
+  apply Subtype.ext
+  rw [nativeUpstairs_value, ToricCap.collarTube_val]
+  change nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ _).val = _
+  rw [nativeFanHomeomorph_dense]
+  congr 1
+  simp only [ToricCap.affineParam, sub_add_cancel]
+  funext k
+  fin_cases k <;>
+    simp [ToricCap.param, ToricCap.logParam, ComplexGeometry.CuspFilling.periodMatrix,
+      nativePeriodicFan_block, B₀,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hL] <;> ring_nf
+
+
+/-- The sign condition of orientation preservation at a point depends only on the germ of the
+map. -/
+private theorem preservingAt_congr {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
+    [ChartedSpace E Y] (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
+    {f g : X → Y} {x : X} (h : f =ᶠ[𝓝 x] g)
+    (hf : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    0 < oY.sign (chartAt E (g x)) (g x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g x)) ∘ g ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
+  have hx : f x = g x := h.eq_of_nhds
+  have hcs : ContinuousAt (chartAt E x).symm (chartAt E x x) :=
+    (chartAt E x).continuousAt_symm (mem_chart_target E x)
+  have hc : ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm) =ᶠ[𝓝 (chartAt E x x)]
+      ((chartAt E (f x)) ∘ g ∘ (chartAt E x).symm) := by
+    have hpre : (chartAt E x).symm ⁻¹' {y | f y = g y} ∈ 𝓝 (chartAt E x x) :=
+      hcs.preimage_mem_nhds (by rw [(chartAt E x).left_inv (mem_chart_source E x)]; exact h)
+    filter_upwards [hpre] with w hw
+    simp only [Function.comp_apply]
+    rw [show f ((chartAt E x).symm w) = g ((chartAt E x).symm w) from hw]
+  rw [← hx, ← hc.fderiv_eq]
+  exact hf
+
+/-- In real period coordinates the shear `S_z` is `(x, y) ↦ (x, y + L_z x)`. -/
+private theorem shear_period_coords (z : ℤ) (v : Fin 4 → ℝ) :
+    ![((realMat (shearMatrix z)).mulVec v) 0, ((realMat (shearMatrix z)).mulVec v) 1] = ![v 0, v 1] ∧
+    ![((realMat (shearMatrix z)).mulVec v) 2, ((realMat (shearMatrix z)).mulVec v) 3] =
+      ![v 2, v 3] + ((nativeIntegralBlock z).map (Int.cast : ℤ → ℝ)).mulVec ![v 0, v 1] := by
+  rw [realMat_shear_mulVec]
+  constructor <;> funext i <;> fin_cases i <;> (simp [nativeIntegralBlock]; try ring)
+
+/-- The height parameter `ζ = s - i log r / 2π` of a collar point. -/
+private theorem collar_logHeight (s : ℝ) (r : Collar) :
+    2*Real.pi*Complex.I*((s:ℂ) + Complex.I * ((-Real.log r / (2*Real.pi) : ℝ) : ℂ)) =
+      ToricCap.logHeight s r := by
+  have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  unfold ToricCap.logHeight
+  push_cast
+  field_simp
+  ring_nf
+  rw [Complex.I_sq]
+  ring
+
+private theorem norm_collar_height (s : ℝ) (r : Collar) :
+    ‖Complex.exp (2*Real.pi*Complex.I*((s:ℂ) + Complex.I * ((-Real.log r / (2*Real.pi) : ℝ) : ℂ)))‖ =
+      r := by
+  rw [collar_logHeight, ToricCap.logHeight, Complex.norm_exp]
+  simp [Real.exp_log r.2.1]
+
+/-- The part of the cap where the filled comparison and the collar shear are glued: on the annulus
+`(2m/5, 4m/5)` the conjugated filled shear is the collar shear. -/
+private theorem filled_shear_collar (z : ℤ) (ρ : ℝ)
+    (hρ : ρ ≤ (ToricBlockShear.integralCorrection (nativeIntegralBlock z)).radius) (hsmall : ρ < 1)
+    (F : ToricBlockShear.Fibre nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0 →
+      ToricBlockShear.Fibre nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0)
+    (U : Set ℝ) (hU : U ⊆ Set.Ioo 0 ρ)
+    (hF : ∀ ζ hζ, ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ ∈ U → ∀ x y,
+        F (ToricBlockShear.realPoint nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0 ζ hζ x y) =
+          ToricBlockShear.realPoint nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0 ζ hζ x
+            (y+((nativeIntegralBlock z).map (Int.cast : ℤ → ℝ)).mulVec x))
+    (p : capNeighborhood ρ) (hp : ‖ToricCap.capHeight p.val‖ ∈ U) :
+    (nativeFilledComparison z ρ hρ hsmall (F ((nativeFilledComparison z ρ hρ hsmall).symm p))).val =
+      collarShear z p.val := by
+  have hpt : p.val ∈ ToricCap.torusPart := by
+    change ToricCap.capHeight p.val ≠ 0
+    intro h0
+    have := (hU hp).1
+    rw [h0, norm_zero] at this
+    exact lt_irrefl _ this
+  obtain ⟨x, s, r, hxsr⟩ := exists_residueCollarLift hpt
+  set ζ : ℂ := (s:ℂ) + Complex.I * ((-Real.log r / (2*Real.pi) : ℝ) : ℂ)
+  have hr : ‖ToricCap.capHeight p.val‖ = r := by
+    rw [← hxsr, norm_capHeight_residueCollarLift]
+  have hζU : ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ ∈ U := by
+    rw [norm_collar_height, ← hr]; exact hp
+  have hζ : ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ < ρ := (hU hζU).2
+  obtain ⟨v, hv⟩ : ∃ v : Fin 4 → ℝ, v = x - cuspPolynomial (residueCuspShift 0 0) s := ⟨_, rfl⟩
+  have hv' : (realMat (shearMatrix z)).mulVec v =
+      (realMat (shearMatrix z)).mulVec x - cuspPolynomial (residueCuspShift (0-z) (0+z)) s := by
+    rw [hv, Matrix.mulVec_sub, cuspPolynomial_shear, ← residue_cusp_shift_shear]
+  have h1 : nativeFilledComparison z ρ hρ hsmall (ToricBlockShear.realPoint nativePeriodicFan
+      (nativeIntegralBlock z) ρ hρ 0 ζ hζ ![v 0, v 1] ![v 2, v 3]) = p := by
+    apply Subtype.ext
+    rw [nativeFilledComparison_collar z ρ hρ hsmall v s r ζ hζ (collar_logHeight s r), ← hxsr, hv]
+    rfl
+  obtain ⟨hc1, hc2⟩ := shear_period_coords z v
+  calc (nativeFilledComparison z ρ hρ hsmall (F ((nativeFilledComparison z ρ hρ hsmall).symm p))).val
+      = (nativeFilledComparison z ρ hρ hsmall (F (ToricBlockShear.realPoint nativePeriodicFan
+          (nativeIntegralBlock z) ρ hρ 0 ζ hζ ![v 0, v 1] ![v 2, v 3]))).val := by
+        rw [← h1, Homeomorph.symm_apply_apply]
+    _ = (nativeFilledComparison z ρ hρ hsmall (ToricBlockShear.realPoint nativePeriodicFan
+          (nativeIntegralBlock z) ρ hρ 0 ζ hζ ![v 0, v 1]
+          (![v 2, v 3] + ((nativeIntegralBlock z).map (Int.cast : ℤ → ℝ)).mulVec ![v 0, v 1]))).val := by
+        rw [hF ζ hζ hζU]
+    _ = (nativeFilledComparison z ρ hρ hsmall (ToricBlockShear.realPoint nativePeriodicFan
+          (nativeIntegralBlock z) ρ hρ 0 ζ hζ
+          ![((realMat (shearMatrix z)).mulVec v) 0, ((realMat (shearMatrix z)).mulVec v) 1]
+          ![((realMat (shearMatrix z)).mulVec v) 2, ((realMat (shearMatrix z)).mulVec v) 3])).val := by
+        rw [hc1, hc2]
+    _ = ToricCap.collarLift ((realMat (shearMatrix z)).mulVec v - ToricCap.isotopy s) s r :=
+        nativeFilledComparison_collar z ρ hρ hsmall _ s r ζ hζ (collar_logHeight s r)
+    _ = collarShear z p.val := by
+        rw [← hxsr, collarShear_lift, hv']
+        rfl
+
+
+/-- `x` is a point of the central divisor of the cap of crossing order `k`. -/
+def CapStratum (x : ToricCap.Cap) (k : ℕ) : Prop := CrossingAt naturalCapAtlas ToricCap.capHeight x k
+
+/-- `D` is an orientation-preserving diffeomorphism of the cap preserving the height and the
+divisor strata which, for radii in an open set around `[a, b]`, is the collar shear
+`(r₁, r₂, x) ↦ (r₁ - z, r₂ + z, S_z x)`. -/
+def CapShear (z : ℤ) (a b : ℝ)
+    (D : ToricCap.Cap ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricCap.Cap) : Prop :=
+  SmoothOrientation.Preserving nativeCapOrientation nativeCapOrientation D ∧
+  (∀ x, ToricCap.capHeight (D x)=ToricCap.capHeight x) ∧
+  (∀ x k, CapStratum (D x) k ↔ CapStratum x k) ∧
+  ∃ J : Set ℝ, IsOpen J ∧ Set.Icc a b ⊆ J ∧ J ⊆ Set.Ioo 0 1 ∧
+    ∀ r₁ r₂ (x : Fin 4 → ℝ) (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+      D (residueCollarLift r₁ r₂ x s r)=
+        residueCollarLift (r₁-z) (r₂+z) ((realMat (shearMatrix z)).mulVec x) s r
+
+private theorem isOpen_torusPart : IsOpen ToricCap.torusPart :=
+  isOpen_ne_fun ToricCap.continuous_capHeight continuous_const
+
+/-- For every integer `z` and every compact radius interval `[a, b] ⊂ (0, 1)` the cap carries an
+orientation-preserving diffeomorphism which preserves the height and the divisor strata and is the
+collar shear `S_z` near `[a, b]` (textbook P015 (15)): the filled integral block shear of `L_z`,
+transported by the zero-correction comparison, near the divisor, and the collar shear outside. -/
+theorem native_relative_cap_shear (z : ℤ) (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b < 1) :
+  ∃ D : ToricCap.Cap ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricCap.Cap, CapShear z a b D := by
+  obtain ⟨ρ, hρ, hρ0, -, ⟨A₀⟩⟩ := filling_exists nativePeriodicFan
+    (ToricBlockShear.integralCorrection (nativeIntegralBlock z)) 1 one_pos
+  have hρ1 : ρ < 1 := lt_of_le_of_lt hρ (by norm_num [ToricBlockShear.integralCorrection])
+  obtain ⟨m, hm0, hma, hmρ⟩ : ∃ m : ℝ, 0 < m ∧ m ≤ a ∧ m ≤ ρ :=
+    ⟨min a ρ, lt_min ha hρ0, min_le_left _ _, min_le_right _ _⟩
+  obtain ⟨Df, hDfo, hDfh, hDfc, U, -, hUrs, hUsub, hUf⟩ := ToricBlockShear.filled_integral_shear
+    nativePeriodicFan (nativeIntegralBlock z) ρ hρ A₀ (m/5) (4*m/5) (by positivity) (by linarith)
+    (by linarith)
+  let A := ToricBlockShear.coherentFamily nativePeriodicFan (nativeIntegralBlock z) ρ hρ A₀
+  have ha0 : (0:ℝ) ∈ Set.Icc (-1) (1+1) := by norm_num
+  let _ := (A.atlas 0 ha0).charts
+  have := (A.atlas 0 ha0).manifold
+  have hA := nativeFilledComparison_smooth z ρ hρ hρ1 A
+  obtain ⟨hΦs, hΦis, hΦh, hΦo, hΦc⟩ := hA
+  set Φ := nativeFilledComparison z ρ hρ hρ1 with hΦdef
+  have htρ : 3*m/5 < ρ := by linarith
+  have hann : ∀ p : capNeighborhood ρ, 2*m/5 < ‖ToricCap.capHeight p.val‖ →
+      ‖ToricCap.capHeight p.val‖ < 4*m/5 → (Φ (Df (Φ.symm p))).val = collarShear z p.val :=
+    fun p h1 h2 => filled_shear_collar z ρ hρ hρ1 Df U hUsub hUf p
+      (hUrs ⟨by linarith, h2.le⟩)
+  -- the two pieces and their inverses
+  let G : capNeighborhood ρ → capNeighborhood ρ := fun p => Φ (Df (Φ.symm p))
+  let Gi : capNeighborhood ρ → capNeighborhood ρ := fun p => Φ (Df.symm (Φ.symm p))
+  have hGGi : ∀ p, Gi (G p) = p := fun p => by
+    simp only [G, Gi, Homeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply,
+      Homeomorph.apply_symm_apply]
+  have hGiG : ∀ p, G (Gi p) = p := fun p => by
+    simp only [G, Gi, Homeomorph.symm_apply_apply, Diffeomorph.apply_symm_apply,
+      Homeomorph.apply_symm_apply]
+  have hGh : ∀ p, ToricCap.capHeight (G p).val = ToricCap.capHeight p.val := fun p => by
+    simp only [G]
+    rw [hΦh, hDfh, ← hΦh, Homeomorph.apply_symm_apply]
+  have hGih : ∀ p, ToricCap.capHeight (Gi p).val = ToricCap.capHeight p.val := fun p => by
+    conv_rhs => rw [← hGiG p]
+    rw [hGh]
+  have htor : ∀ p : ToricCap.Cap, 0 < ‖ToricCap.capHeight p‖ → p ∈ ToricCap.torusPart :=
+    fun p hp => norm_pos_iff.mp hp
+  have hGi_ann : ∀ q : capNeighborhood ρ, 2*m/5 < ‖ToricCap.capHeight q.val‖ →
+      ‖ToricCap.capHeight q.val‖ < 4*m/5 → (Gi q).val = collarShearInv z q.val := by
+    intro q h1 h2
+    have hq : q.val ∈ ToricCap.torusPart := htor _ (by linarith)
+    have hpn : ‖ToricCap.capHeight (collarShearInv z q.val)‖ < ρ := by
+      rw [capHeight_collarShearInv z hq]; exact q.property
+    set p : capNeighborhood ρ := ⟨collarShearInv z q.val, hpn⟩
+    have hph : ToricCap.capHeight p.val = ToricCap.capHeight q.val := capHeight_collarShearInv z hq
+    have hGp : G p = q := by
+      apply Subtype.ext
+      rw [show (G p).val = collarShear z p.val from hann p (by rw [hph]; exact h1)
+        (by rw [hph]; exact h2)]
+      exact collarShear_collarShearInv z hq
+    have hGiq : Gi q = p := by rw [← hGp, hGGi]
+    rw [hGiq]
+  let Dfun : ToricCap.Cap → ToricCap.Cap := fun p =>
+    if h : ‖ToricCap.capHeight p‖ < 3*m/5 then (G ⟨p, h.trans htρ⟩).val else collarShear z p
+  let Dinv : ToricCap.Cap → ToricCap.Cap := fun p =>
+    if h : ‖ToricCap.capHeight p‖ < 3*m/5 then (Gi ⟨p, h.trans htρ⟩).val else collarShearInv z p
+  have hDh : ∀ p, ToricCap.capHeight (Dfun p) = ToricCap.capHeight p := by
+    intro p
+    simp only [Dfun]
+    split_ifs with h
+    · exact hGh _
+    · exact capHeight_collarShear z (htor p (by linarith [norm_nonneg (ToricCap.capHeight p)]))
+  have hDih : ∀ p, ToricCap.capHeight (Dinv p) = ToricCap.capHeight p := by
+    intro p
+    simp only [Dinv]
+    split_ifs with h
+    · exact hGih _
+    · exact capHeight_collarShearInv z (htor p (by linarith [norm_nonneg (ToricCap.capHeight p)]))
+  have hleft : ∀ p, Dinv (Dfun p) = p := by
+    intro p
+    by_cases h : ‖ToricCap.capHeight p‖ < 3*m/5
+    · have h' : ‖ToricCap.capHeight (Dfun p)‖ < 3*m/5 := by rw [hDh]; exact h
+      simp only [Dinv, dif_pos h']
+      simp only [Dfun, dif_pos h]
+      rw [hGGi]
+    · have h' : ¬ ‖ToricCap.capHeight (Dfun p)‖ < 3*m/5 := by rw [hDh]; exact h
+      simp only [Dinv, dif_neg h']
+      simp only [Dfun, dif_neg h]
+      exact collarShearInv_collarShear z (htor p (by linarith [norm_nonneg (ToricCap.capHeight p)]))
+  have hright : ∀ p, Dfun (Dinv p) = p := by
+    intro p
+    by_cases h : ‖ToricCap.capHeight p‖ < 3*m/5
+    · have h' : ‖ToricCap.capHeight (Dinv p)‖ < 3*m/5 := by rw [hDih]; exact h
+      simp only [Dfun, dif_pos h']
+      simp only [Dinv, dif_pos h]
+      rw [hGiG]
+    · have h' : ¬ ‖ToricCap.capHeight (Dinv p)‖ < 3*m/5 := by rw [hDih]; exact h
+      simp only [Dfun, dif_neg h']
+      simp only [Dinv, dif_neg h]
+      exact collarShear_collarShearInv z (htor p (by linarith [norm_nonneg (ToricCap.capHeight p)]))
+  -- smoothness
+  have hΦs' : ContMDiff 𝓘(ℝ, Fin (2+1) → ℂ) 𝓘(ℝ, ModelSpace) ∞ Φ := hΦs
+  have hΦis' : ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, Fin (2+1) → ℂ) ∞ Φ.symm := hΦis
+  have hHs : ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ (fun q : capNeighborhood ρ => (G q).val) :=
+    contMDiff_subtype_val.comp (hΦs'.comp (Df.contMDiff.comp hΦis'))
+  have hHis : ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ (fun q : capNeighborhood ρ => (Gi q).val) :=
+    contMDiff_subtype_val.comp (hΦs'.comp (Df.symm.contMDiff.comp hΦis'))
+  have hsmooth : ∀ (H : capNeighborhood ρ → capNeighborhood ρ) (K : ToricCap.Cap → ToricCap.Cap),
+      ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ (fun q => (H q).val) →
+      ContMDiffOn 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ K ToricCap.torusPart →
+      (∀ q : capNeighborhood ρ, 2*m/5 < ‖ToricCap.capHeight q.val‖ →
+        ‖ToricCap.capHeight q.val‖ < 4*m/5 → (H q).val = K q.val) →
+      ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ (fun p =>
+        if h : ‖ToricCap.capHeight p‖ < 3*m/5 then (H ⟨p, h.trans htρ⟩).val else K p) := by
+    intro H K hH hK hHK p
+    by_cases hp : ‖ToricCap.capHeight p‖ < 3*m/5
+    · have hpρ : ‖ToricCap.capHeight p‖ < ρ := hp.trans htρ
+      apply (contMDiffAt_subtype_iff (U := capNeighborhood ρ) (x := ⟨p, hpρ⟩)).mp
+      refine (hH ⟨p, hpρ⟩).congr_of_eventuallyEq ?_
+      have hopen : IsOpen {q : capNeighborhood ρ | ‖ToricCap.capHeight q.val‖ < 3*m/5} :=
+        isOpen_lt (ToricCap.continuous_capHeight.comp continuous_subtype_val).norm continuous_const
+      filter_upwards [hopen.mem_nhds hp] with q hq
+      simp only [dif_pos (show ‖ToricCap.capHeight q.val‖ < 3*m/5 from hq)]
+    · have hpt : p ∈ ToricCap.torusPart := htor p (by linarith)
+      refine ((hK p hpt).contMDiffAt (isOpen_torusPart.mem_nhds hpt)).congr_of_eventuallyEq ?_
+      have hopen : IsOpen {q : ToricCap.Cap | 2*m/5 < ‖ToricCap.capHeight q‖} :=
+        isOpen_lt continuous_const ToricCap.continuous_capHeight.norm
+      filter_upwards [hopen.mem_nhds (show 2*m/5 < ‖ToricCap.capHeight p‖ by linarith)] with q hq
+      by_cases hq' : ‖ToricCap.capHeight q‖ < 3*m/5
+      · simp only [dif_pos hq']
+        exact hHK ⟨q, hq'.trans htρ⟩ hq (by linarith)
+      · simp only [dif_neg hq']
+  have hDs := hsmooth G (collarShear z) hHs (contMDiffOn_collarShear z) hann
+  have hDis := hsmooth Gi (collarShearInv z) hHis (contMDiffOn_collarShearInv z) hGi_ann
+  let D : ToricCap.Cap ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricCap.Cap :=
+    { toFun := Dfun
+      invFun := Dinv
+      left_inv := hleft
+      right_inv := hright
+      contMDiff_toFun := hDs
+      contMDiff_invFun := hDis }
+  have hDapp : ∀ p, D p = Dfun p := fun _ => rfl
+  refine ⟨D, ?_, hDh, ?_, ?_⟩
+  · -- orientation
+    have : IsManifold 𝓘(ℝ, ModelSpace) ∞
+        (ToricBlockShear.Fibre nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0) :=
+      ComplexManifold.induced_real_isManifold
+    let Ψ : ToricBlockShear.Fibre nativePeriodicFan (nativeIntegralBlock z) ρ hρ 0 → ToricCap.Cap :=
+      fun y => (Φ y).val
+    have hΨs : ContMDiff 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ Ψ :=
+      contMDiff_subtype_val.comp hΦs'
+    have hΨ := fun y => (SmoothOrientation.preserving_comp_iff_at (E := ModelSpace)
+      (SmoothOrientation.complexOrientation (A.atlas 0 ha0))
+      (SmoothOrientation.restrict nativeCapOrientation (capNeighborhood ρ)) nativeCapOrientation
+      (f := Φ) (g := Subtype.val) (hΦs' y) contMDiff_subtype_val.contMDiffAt (hΦo y)).mp
+      (SmoothOrientation.restrict_inclusion nativeCapOrientation (capNeighborhood ρ) (Φ y))
+    have hS : ∀ p, ‖ToricCap.capHeight p‖ < 3*m/5 → 0 < nativeCapOrientation.sign
+        (chartAt ModelSpace (D p)) (D p) * LinearMap.det (fderiv ℝ ((chartAt ModelSpace (D p)) ∘ D ∘
+          (chartAt ModelSpace p).symm) (chartAt ModelSpace p p)).toLinearMap *
+        nativeCapOrientation.sign (chartAt ModelSpace p) p := by
+      intro p hp
+      set w := Φ.symm ⟨p, hp.trans htρ⟩ with hw
+      have hΨw : Ψ w = p := by simp only [Ψ, w, Homeomorph.apply_symm_apply]
+      have hΨD := (SmoothOrientation.preserving_comp_iff_at (E := ModelSpace)
+        (SmoothOrientation.complexOrientation (A.atlas 0 ha0))
+        (SmoothOrientation.complexOrientation (A.atlas 0 ha0)) nativeCapOrientation
+        (f := Df) (g := Ψ) (Df.contMDiff w) (hΨs (Df w)) (hDfo w)).mp (hΨ (Df w))
+      have heq : (Ψ ∘ Df) =ᶠ[𝓝 w] (D ∘ Ψ) := by
+        have hopen : IsOpen (Ψ ⁻¹' {q | ‖ToricCap.capHeight q‖ < 3*m/5}) :=
+          (isOpen_lt ToricCap.continuous_capHeight.norm continuous_const).preimage hΨs.continuous
+        have hwmem : w ∈ Ψ ⁻¹' {q | ‖ToricCap.capHeight q‖ < 3*m/5} := by
+          change ‖ToricCap.capHeight (Ψ w)‖ < 3*m/5
+          rw [hΨw]; exact hp
+        filter_upwards [hopen.mem_nhds hwmem] with y hy
+        change Ψ (Df y) = Dfun (Ψ y)
+        have hy' : ‖ToricCap.capHeight (Ψ y)‖ < 3*m/5 := hy
+        simp only [Dfun, dif_pos hy']
+        show (Φ (Df y)).val = (Φ (Df (Φ.symm (Φ y)))).val
+        rw [Homeomorph.symm_apply_apply]
+      have hDΨ := preservingAt_congr _ _ heq hΨD
+      have h := (SmoothOrientation.preserving_comp_iff_at (E := ModelSpace)
+        (SmoothOrientation.complexOrientation (A.atlas 0 ha0)) nativeCapOrientation
+        nativeCapOrientation (f := Ψ) (g := D) (hΨs w) (D.contMDiff (Ψ w)) (hΨ w)).mpr hDΨ
+      rw [hΨw] at h
+      exact h
+    have hcl := SmoothOrientation.isClopen_preserving_points nativeCapOrientation nativeCapOrientation D
+    have : PreconnectedSpace (Set.Ioo (2*m/5) (1:ℝ)) := Subtype.preconnectedSpace isPreconnected_Ioo
+    let g : (Fin 4 → ℝ) × ℝ × Set.Ioo (2*m/5) (1:ℝ) → ((Fin 4 → ℝ) × ℝ) × Collar := fun q =>
+      ((q.1 - cuspPolynomial (residueCuspShift 0 0) q.2.1 - ToricCap.isotopy q.2.1, q.2.1),
+        ⟨q.2.2.val, by linarith [q.2.2.2.1], q.2.2.2.2⟩)
+    have hg : Continuous g := by
+      refine Continuous.prodMk (Continuous.prodMk ?_ (continuous_fst.comp continuous_snd)) ?_
+      · exact (continuous_fst.sub ((contDiff_cuspPolynomial _).continuous.comp
+          (continuous_fst.comp continuous_snd))).sub
+          (ToricCap.continuous_isotopy.comp (continuous_fst.comp continuous_snd))
+      · exact (continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).subtype_mk _
+    let κ : (Fin 4 → ℝ) × ℝ × Set.Ioo (2*m/5) (1:ℝ) → ToricCap.Cap :=
+      (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => ToricCap.collarLift q.1.1 q.1.2 q.2) ∘ g
+    have hκ : Continuous κ := ToricCap.continuous_collarLift'.comp hg
+    have hκv : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) (hr : (r:ℝ) ∈ Set.Ioo (2*m/5) 1),
+        κ (x, s, ⟨r, hr⟩) = residueCollarLift 0 0 x s r := fun _ _ _ _ => rfl
+    have hne : (Set.range κ ∩ {x | 0 < nativeCapOrientation.sign
+        (chartAt ModelSpace (D x)) (D x) * LinearMap.det (fderiv ℝ ((chartAt ModelSpace (D x)) ∘ D ∘
+          (chartAt ModelSpace x).symm) (chartAt ModelSpace x x)).toLinearMap *
+        nativeCapOrientation.sign (chartAt ModelSpace x) x}).Nonempty := by
+      have hr : m/2 ∈ Set.Ioo (0:ℝ) 1 := ⟨by linarith, by linarith⟩
+      have hr' : ((⟨m/2, hr⟩ : Collar) : ℝ) ∈ Set.Ioo (2*m/5) 1 := ⟨by change 2*m/5 < m/2; linarith,
+        by change m/2 < 1; linarith⟩
+      refine ⟨κ (0, 0, ⟨_, hr'⟩), ⟨_, rfl⟩, hS _ ?_⟩
+      rw [hκv, norm_capHeight_residueCollarLift]
+      change m/2 < 3*m/5
+      linarith
+    have hKS := (isPreconnected_range hκ).subset_isClopen hcl hne
+    intro p
+    by_cases hp : ‖ToricCap.capHeight p‖ < 3*m/5
+    · exact hS p hp
+    · obtain ⟨x, s, r, rfl⟩ := exists_residueCollarLift (htor p (by linarith))
+      rw [norm_capHeight_residueCollarLift] at hp
+      have hr' : (r:ℝ) ∈ Set.Ioo (2*m/5) 1 := ⟨by linarith, r.2.2⟩
+      rw [← hκv x s r hr']
+      exact hKS ⟨_, rfl⟩
+  · -- divisor strata
+    intro x k
+    change CrossingAt naturalCapAtlas ToricCap.capHeight (Dfun x) k ↔
+      CrossingAt naturalCapAtlas ToricCap.capHeight x k
+    by_cases hx : ToricCap.capHeight x = 0
+    · have hx' : ‖ToricCap.capHeight x‖ < 3*m/5 := by rw [hx, norm_zero]; positivity
+      have hDx : Dfun x = (Φ (Df (Φ.symm ⟨x, hx'.trans htρ⟩))).val := by
+        simp only [Dfun, dif_pos hx']
+        rfl
+      rw [hDx, ← hΦc, ← hDfc, hΦc, Homeomorph.apply_symm_apply]
+    · constructor
+      · intro h
+        have h0 := crossingAt_zero h
+        rw [hDh] at h0
+        exact absurd h0 hx
+      · intro h
+        exact absurd (crossingAt_zero h) hx
+  · -- the collar formula
+    refine ⟨Set.Ioo (3*m/5) 1, isOpen_Ioo, fun y hy => ⟨by linarith [hy.1], by linarith [hy.2]⟩,
+      fun y hy => ⟨by linarith [hy.1], hy.2⟩, ?_⟩
+    intro r₁ r₂ x s r hr
+    have hnot : ¬ ‖ToricCap.capHeight (residueCollarLift r₁ r₂ x s r)‖ < 3*m/5 := by
+      rw [norm_capHeight_residueCollarLift]
+      exact not_lt.mpr hr.1.le
+    rw [hDapp]
+    simp only [Dfun, dif_neg hnot]
+    exact collarShear_lift z r₁ r₂ x s r
+
+end CapShear
+
+/-! ### Orientations of the open centers and of the truncated assembly -/
+
+section Orientation
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+open scoped MatrixGroups
+/-- The determinant of a block lower-triangular endomorphism of `P × Q`. -/
+private theorem det_triangular {P Q : Type*} [AddCommGroup P] [Module ℝ P] [Module.Free ℝ P]
+    [Module.Finite ℝ P] [AddCommGroup Q] [Module ℝ Q] [Module.Free ℝ Q] [Module.Finite ℝ Q]
+    (F : (P × Q) →ₗ[ℝ] (P × Q)) (ℓ : P →ₗ[ℝ] P) (N : Q →ₗ[ℝ] Q)
+    (h1 : ∀ a b, (F (a, b)).1 = ℓ a) (h2 : ∀ b, (F (0, b)).2 = N b) :
+    LinearMap.det F = LinearMap.det ℓ * LinearMap.det N := by
+  classical
+  let bP := Module.Free.chooseBasis ℝ P
+  let bQ := Module.Free.chooseBasis ℝ Q
+  let b := bP.prod bQ
+  rw [← LinearMap.det_toMatrix b, ← LinearMap.det_toMatrix bP, ← LinearMap.det_toMatrix bQ]
+  have : LinearMap.toMatrix b b F = Matrix.fromBlocks (LinearMap.toMatrix bP bP ℓ) 0
+      (Matrix.of fun i j => (b.repr (F (b (Sum.inl j)))) (Sum.inr i)) (LinearMap.toMatrix bQ bQ N) := by
+    ext (i|i) (j|j)
+    · rw [LinearMap.toMatrix_apply, Matrix.fromBlocks_apply₁₁, LinearMap.toMatrix_apply,
+        Module.Basis.prod_repr_inl]
+      have : b (Sum.inl j) = (bP j, 0) := Prod.ext (bP.prod_apply_inl_fst bQ j) (bP.prod_apply_inl_snd bQ j)
+      rw [this, h1]
+    · rw [LinearMap.toMatrix_apply, Matrix.fromBlocks_apply₁₂, Module.Basis.prod_repr_inl]
+      have : b (Sum.inr j) = (0, bQ j) := Prod.ext (bP.prod_apply_inr_fst bQ j) (bP.prod_apply_inr_snd bQ j)
+      rw [this, h1, map_zero, map_zero]; rfl
+    · rw [LinearMap.toMatrix_apply, Matrix.fromBlocks_apply₂₁]; rfl
+    · rw [LinearMap.toMatrix_apply, Matrix.fromBlocks_apply₂₂, LinearMap.toMatrix_apply,
+        Module.Basis.prod_repr_inr]
+      have : b (Sum.inr j) = (0, bQ j) := Prod.ext (bP.prod_apply_inr_fst bQ j) (bP.prod_apply_inr_snd bQ j)
+      rw [this, h2]
+  rw [this, Matrix.det_fromBlocks_zero₁₂]
+
+/-- The splitting `ℂ³ ≅ ℂ × ℂ²` as a real linear equivalence. -/
+private def orientSplit : ModelSpace ≃ₗ[ℝ] ℂ × (ℂ × ℂ) := tripleEquiv.symm.toLinearEquiv
+
+/-- An endomorphism of `ℂ³` whose first output coordinate depends only on the first input
+coordinate, through `ℓ`, and which acts on the last two coordinates of vectors with vanishing
+first coordinate through `N`, has determinant `det ℓ · det N`. -/
+private theorem det_block (f : ModelSpace →ₗ[ℝ] ModelSpace) (ℓ : ℂ →ₗ[ℝ] ℂ) (N : (ℂ × ℂ) →ₗ[ℝ] (ℂ × ℂ))
+    (h1 : ∀ δ, f δ 0 = ℓ (δ 0)) (h2 : ∀ b : ℂ × ℂ, (f ![0, b.1, b.2] 1, f ![0, b.1, b.2] 2) = N b) :
+    LinearMap.det f = LinearMap.det ℓ * LinearMap.det N := by
+  rw [← LinearMap.det_conj f orientSplit]
+  refine det_triangular _ ℓ N (fun a b => ?_) (fun b => ?_)
+  · change f _ 0 = _
+    rw [h1]; rfl
+  · change (f ![0, b.1, b.2] 1, f ![0, b.1, b.2] 2) = _
+    exact h2 b
+
+/-- The cyclic permutation `(x₀, x₁, x₂) ↦ (x₂, x₀, x₁)` of the coordinates of `ℂ³`. -/
+private def cycMap : ModelSpace →ₗ[ℝ] ModelSpace where
+  toFun x := ![x 2, x 0, x 1]
+  map_add' x y := by funext i; fin_cases i <;> rfl
+  map_smul' a x := by funext i; fin_cases i <;> rfl
+
+/-- The cyclic permutation of the coordinates of `ℂ³` has determinant one: its cube is the identity. -/
+private theorem det_cycMap : LinearMap.det cycMap = 1 := by
+  have h3 : cycMap ∘ₗ cycMap ∘ₗ cycMap = LinearMap.id := by
+    refine LinearMap.ext fun x => funext fun i => ?_
+    fin_cases i <;> rfl
+  have := congrArg LinearMap.det h3
+  rw [LinearMap.det_comp, LinearMap.det_comp, LinearMap.det_id] at this
+  have h : (LinearMap.det cycMap)^3 = 1 := by rw [← this]; ring
+  have h' := (pow_eq_one_iff_of_ne_zero (n := 3) (by norm_num)).mp h
+  nlinarith [sq_nonneg (LinearMap.det cycMap - 1), sq_nonneg (LinearMap.det cycMap + 1/2)]
+
+/-- A complex-differentiable map has nonnegative real Jacobian determinant `|det_ℂ|²`. -/
+private theorem det_nonneg_of_complex {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+    [FiniteDimensional ℂ V] [NormedSpace ℝ V] [IsScalarTower ℝ ℂ V] {F : V → V} {z : V}
+    (h : DifferentiableAt ℂ F z) : 0 ≤ LinearMap.det (fderiv ℝ F z).toLinearMap := by
+  rw [h.fderiv_restrictScalars ℝ, ContinuousLinearMap.coe_restrictScalars,
+    LinearMap.det_restrictScalars, Algebra.norm_complex_apply]
+  exact Complex.normSq_nonneg _
+
+/-- The derivative in a direction is the derivative along the corresponding line. -/
+private theorem fderiv_line {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {f : E → F} {w v : E} {u : F} (hf : DifferentiableAt ℝ f w)
+    (h : HasDerivAt (fun t : ℝ => f (w + t • v)) u 0) : fderiv ℝ f w v = u := by
+  have hl : HasDerivAt (fun t : ℝ => w + t • v) v 0 := by
+    simpa using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add w
+  have h2 := HasFDerivAt.comp_hasDerivAt_of_eq (0:ℝ) hf.hasFDerivAt hl (by simp)
+  exact h2.unique h
+
+/-- The derivative in a direction along which the map is affine. -/
+private theorem fderiv_line_affine {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {f : E → F} {w v : E} {u : F} (hf : DifferentiableAt ℝ f w)
+    (h : ∀ t : ℝ, f (w + t • v) = f w + t • u) : fderiv ℝ f w v = u := by
+  refine fderiv_line hf ?_
+  rw [show (fun t : ℝ => f (w + t • v)) = fun t => f w + t • u from funext h]
+  simpa using ((hasDerivAt_id (0:ℝ)).smul_const u).const_add (f w)
+
+/-- A coordinate of a map which depends only on the first coordinate has the derivative of that
+dependence. -/
+private theorem fderiv_component {F : ModelSpace → ModelSpace} {g : ℂ → ℂ} {w : ModelSpace} (k : Fin 3)
+    (hF : DifferentiableAt ℝ F w) (hg : DifferentiableAt ℝ g (w 0))
+    (hk : ∀ w', F w' k = g (w' 0)) (δ : ModelSpace) :
+    fderiv ℝ F w δ k = fderiv ℝ g (w 0) (δ 0) := by
+  have h1 := (hasFDerivAt_pi'.mp hF.hasFDerivAt) k
+  have h2 : HasFDerivAt (fun w' : ModelSpace => F w' k)
+      ((fderiv ℝ g (w 0)).comp (ContinuousLinearMap.proj 0)) w := by
+    rw [show (fun w' : ModelSpace => F w' k) = g ∘ fun w' => w' 0 from funext hk]
+    exact hg.hasFDerivAt.comp w (hasFDerivAt_apply 0 w)
+  have := congrArg (fun L : ModelSpace →L[ℝ] ℂ => L δ) (h1.unique h2)
+  simpa using this
+
+/-- A smooth map with a smooth left inverse has an invertible derivative in any charts. -/
+private theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold (𝓘(ℝ,E)) ∞ X]
+    [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold (𝓘(ℝ,E)) ∞ Y] {T : X → Y} {R : Y → X}
+    {w : X} (hT : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ T w)
+    (hR : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ R (T w)) (hRT : ∀ᶠ z in 𝓝 w, R (T z) = z)
+    (x : X) (y : Y) (hx : w ∈ (chartAt E x).source) (hy : T w ∈ (chartAt E y).source) :
+    LinearMap.det (fderiv ℝ (chartAt E y ∘ T ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap ≠ 0 := by
+  set c := chartAt E x
+  set d := chartAt E y
+  have hRw : R (T w) = w := hRT.self_of_nhds
+  have hF := (contDiffAt_chart_of_contMDiffAt (n := ∞) hT x y hx hy).differentiableAt (by simp)
+  have hG := (contDiffAt_chart_of_contMDiffAt (n := ∞) hR y x hy (by rw [hRw]; exact hx)).differentiableAt
+    (by simp)
+  have hpt : (d ∘ T ∘ c.symm) (c w) = d (T w) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
+  have hTc : ContinuousAt (T ∘ c.symm) (c w) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [c.left_inv hx]; exact hT.continuousAt
+  have hid : ((c ∘ R ∘ d.symm) ∘ (d ∘ T ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
+    have h1 : (T ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
+      apply hTc.preimage_mem_nhds
+      simp only [Function.comp_apply, c.left_inv hx]
+      exact d.open_source.mem_nhds hy
+    have h2 : c.symm ⁻¹' {z | R (T z) = z} ∈ 𝓝 (c w) :=
+      hcs.preimage_mem_nhds (by rw [c.left_inv hx]; exact hRT)
+    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h1, h2] with z hz hz1 hz2
+    simp only [mem_preimage, Function.comp_apply, Set.mem_ofPred_eq] at hz1 hz2 ⊢
+    rw [d.left_inv hz1, hz2, c.right_inv hz]; rfl
+  have hG' : DifferentiableAt ℝ (c ∘ R ∘ d.symm) ((d ∘ T ∘ c.symm) (c w)) := by
+    rw [hpt]; exact hG
+  have hcomp := fderiv_comp (c w) hG' hF
+  rw [hid.fderiv_eq, fderiv_id] at hcomp
+  intro h0
+  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
+  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
+    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
+  exact one_ne_zero this
+
+/-- The monodromy matrices have determinant one when the two generating monodromies do. -/
+private theorem det_linRepReal (D : LatticeData 4) (h₁ : D.A₁.det = 1) (h₂ : D.A₂.det = 1) (g : Γ) :
+    (D.linRepReal g).det = 1 := by
+  have hint : ((D.linRep g : Matrix (Fin 4) (Fin 4) ℤ)).det = 1 := by
+    induction g using Monoid.Coprod.induction_on with
+    | inl x =>
+      obtain ⟨k, rfl⟩ : ∃ k : ℕ, x = Multiplicative.ofAdd 1 ^ k := ⟨_, Multiplicative.zmod_eq_pow x⟩
+      rw [map_pow, ← a₁, map_pow, D.linRep_a₁, Units.val_pow_eq_pow_val, Matrix.det_pow]
+      simp [LatticeData.A₁unit, h₁]
+    | inr x =>
+      obtain ⟨k, rfl⟩ : ∃ k : ℕ, x = Multiplicative.ofAdd 1 ^ k := ⟨_, Multiplicative.zmod_eq_pow x⟩
+      rw [map_pow, ← a₂, map_pow, D.linRep_a₂, Units.val_pow_eq_pow_val, Matrix.det_pow]
+      simp [LatticeData.A₂unit, h₂]
+    | mul x y hx hy => rw [map_mul, Units.val_mul, Matrix.det_mul, hx, hy, one_mul]
+  rw [LatticeData.linRepReal, realMat, ← RingHom.mapMatrix_apply, ← RingHom.map_det, hint, map_one]
+
+/-- The order-three monodromy has determinant one. -/
+private theorem A₁_det_eq_one : A₁.det = 1 := by decide
+/-- The order-four monodromy has determinant one. -/
+private theorem A₂_det_eq_one : A₂.det = 1 := by decide
+
+/-- In the chart of `ℍ × ℝ⁴` a deck transformation is an affine chart map. -/
+private theorem totalChart_deck (D : LatticeData 4) (g : D.DeckGroup) :
+    ∃ m : SL(2, ℝ), ∃ γ' : Γ, ∃ c : E 4, ∀ p : Total 4,
+      totalChart (g • p) = affineChart m (D.linRepReal γ') c (totalChart p) := by
+  obtain ⟨γ', c, hgc⟩ := D.deckGroup_le_affineLift g.2
+  obtain ⟨m, hm⟩ := exists_sl_baseAction γ'
+  refine ⟨m, γ', c, fun p => ?_⟩
+  change totalChart ((g : Total 4 ≃ₜ Total 4) p) = _
+  rw [hgc.1 p, hm]
+  simp only [affineChart, totalChart, tripleEquiv_apply, slToHomeo_apply,
+    UpperHalfPlane.coe_sl_smul]
+  congr 2
+
+/-- Near a point, a local inverse of the orbit projection composed with the projection is a deck
+transformation. -/
+private theorem localInverse_germ (D : LatticeData 4)
+    (hq : IsQuotientCoveringMap D.openCenterMk D.DeckGroup) (a p₀ : Total 4)
+    (hp : D.openCenterMk p₀ ∈ (CoveringQuotient.localInverse hq a).source) :
+    ∃ g : D.DeckGroup, (CoveringQuotient.localInverse hq a ∘ D.openCenterMk) =ᶠ[𝓝 p₀]
+      (fun p => g • p) := by
+  have hcont : ContinuousAt (CoveringQuotient.localInverse hq a ∘ D.openCenterMk) p₀ :=
+    ((CoveringQuotient.localInverse hq a).continuousAt hp).comp hq.continuous.continuousAt
+  obtain ⟨g, hg⟩ := hq.apply_eq_iff_mem_orbit.mp (CoveringQuotient.project_localInverse hq a hp)
+  have hsource : ∀ᶠ y in 𝓝 p₀, D.openCenterMk y ∈ (CoveringQuotient.localInverse hq a).source :=
+    hq.continuous.continuousAt ((CoveringQuotient.localInverse hq a).open_source.mem_nhds hp)
+  refine ⟨g, eventuallyEq_of_localHomeomorph_comp_eq hq.isCoveringMap.isLocalHomeomorph hcont
+    (g : Total 4 ≃ₜ Total 4).continuous.continuousAt hg.symm ?_⟩
+  exact hsource.mono fun y hy =>
+    (CoveringQuotient.project_localInverse hq a hy).trans (hq.map_smul g).symm
+
+/-- The affine chart map is affine along the fibre directions. -/
+private theorem affineChart_line (m : SL(2, ℝ)) (A : Matrix (Fin 4) (Fin 4) ℝ) (c : E 4) (w : ModelSpace)
+    (b : ℂ × ℂ) (t : ℝ) :
+    affineChart m A c (w + t • ![0, b.1, b.2]) = affineChart m A c w +
+      t • ![0, (fibreEquiv (A.mulVec (fibreEquiv.symm b))).1,
+        (fibreEquiv (A.mulVec (fibreEquiv.symm b))).2] := by
+  have h : fibreEquiv.symm ((w + t • ![0, b.1, b.2]) 1, (w + t • ![0, b.1, b.2]) 2) =
+      fibreEquiv.symm (w 1, w 2) + t • fibreEquiv.symm b := by
+    rw [← map_smul, ← map_add]
+    congr 1
+  simp only [affineChart, h, Matrix.mulVec_add, Matrix.mulVec_smul, map_add, map_smul]
+  funext i
+  fin_cases i <;> simp [tripleEquiv_apply] <;> ring
+
+/-- An affine chart map with monodromy of nonnegative determinant has nonnegative Jacobian
+determinant: it is block diagonal with a holomorphic Möbius block. -/
+private theorem det_affineChart_nonneg (m : SL(2, ℝ)) (A : Matrix (Fin 4) (Fin 4) ℝ) (c : E 4)
+    {w : ModelSpace} (hw : 0 < (w 0).im) (hA : 0 ≤ A.det) :
+    0 ≤ LinearMap.det (fderiv ℝ (affineChart m A c) w).toLinearMap := by
+  have hd : DifferentiableAt ℝ (affineChart m A c) w :=
+    ((contDiffOn_affineChart m A c).contDiffAt
+      (isOpen_range_totalChart.mem_nhds (by rw [range_totalChart]; exact hw))).differentiableAt
+      (by simp)
+  have hmc : DifferentiableAt ℂ (UpperHalfPlane.mobius m) (w 0) := by
+    unfold UpperHalfPlane.mobius
+    exact ((differentiableAt_id.const_mul _).add_const _).div
+      ((differentiableAt_id.const_mul _).add_const _) (UpperHalfPlane.mobius_denom_ne_zero m hw)
+  let N : (ℂ × ℂ) →ₗ[ℝ] (ℂ × ℂ) :=
+    fibreEquiv.toLinearEquiv.toLinearMap ∘ₗ Matrix.toLin' A ∘ₗ fibreEquiv.symm.toLinearEquiv.toLinearMap
+  have hdet := det_block (fderiv ℝ (affineChart m A c) w).toLinearMap
+    (fderiv ℝ (UpperHalfPlane.mobius m) (w 0)).toLinearMap N
+    (fun δ => fderiv_component 0 hd (hmc.restrictScalars ℝ) (fun w' => by
+      simp [affineChart, tripleEquiv_apply]) δ)
+    (fun b => by
+      have := fderiv_line_affine hd (affineChart_line m A c w b)
+      change (fderiv ℝ (affineChart m A c) w ![0, b.1, b.2] 1,
+        fderiv ℝ (affineChart m A c) w ![0, b.1, b.2] 2) = _
+      rw [this]
+      rfl)
+  rw [hdet]
+  refine mul_nonneg (det_nonneg_of_complex hmc) ?_
+  have : LinearMap.det N = A.det := by
+    rw [show N = (fibreEquiv.toLinearEquiv : E 4 ≃ₗ[ℝ] ℂ × ℂ).toLinearMap ∘ₗ Matrix.toLin' A ∘ₗ
+      (fibreEquiv.toLinearEquiv : E 4 ≃ₗ[ℝ] ℂ × ℂ).symm.toLinearMap from rfl,
+      LinearMap.det_conj, LinearMap.det_toLin']
+  rw [this]; exact hA
+
+/-- The transitions of the quotient charts of an open center whose monodromies have determinant
+one have positive Jacobian determinant. -/
+private theorem quotient_compatible (D : LatticeData 4)
+    (hq : IsQuotientCoveringMap D.openCenterMk D.DeckGroup)
+    (hG : ∀ g : D.DeckGroup, ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun p : Total 4 => g • p)) (h₁ : D.A₁.det = 1) (h₂ : D.A₂.det = 1) :
+    letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+    ∀ e ∈ atlas ModelSpace D.OpenCenter, ∀ f ∈ atlas ModelSpace D.OpenCenter,
+      ∀ x ∈ e.source ∩ f.source, 0 < LinearMap.det (fderiv ℝ (f ∘ e.symm) (e x)).toLinearMap := by
+  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+  have := CoveringQuotient.isManifold hq ∞ hG
+  rintro _ ⟨x₁, rfl⟩ _ ⟨y₁, rfl⟩ x ⟨hxe, hxf⟩
+  have hne := det_ne_zero_of_leftInverse (T := id) (R := id) (w := x) contMDiffAt_id contMDiffAt_id
+    (Eventually.of_forall fun _ => rfl) x₁ y₁ hxe hxf
+  let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
+  set e := CoveringQuotient.chart (E := ModelSpace) hq x₁ with he
+  set f := CoveringQuotient.chart (E := ModelSpace) hq y₁ with hf
+  have hmem : e x ∈ oph.target := by
+    have := e.map_source hxe
+    rw [he, CoveringQuotient.chart, OpenPartialHomeomorph.trans_target] at this
+    exact this.1
+  have hq₀ : D.openCenterMk (oph.symm (e x)) = x := by
+    have h := congrFun (CoveringQuotient.chart_symm (E := ModelSpace) hq x₁) (e x)
+    rw [e.left_inv hxe] at h
+    exact h.symm
+  have hp : D.openCenterMk (oph.symm (e x)) ∈
+      (CoveringQuotient.localInverse hq (CoveringQuotient.representative hq y₁)).source := by
+    rw [hq₀]
+    rw [hf, CoveringQuotient.chart, OpenPartialHomeomorph.trans_source] at hxf
+    exact hxf.1
+  obtain ⟨g, hg⟩ := localInverse_germ D hq _ _ hp
+  obtain ⟨m, γ', c, hgc⟩ := totalChart_deck D g
+  have hgerm : (f ∘ e.symm) =ᶠ[𝓝 (e x)] affineChart m (D.linRepReal γ') c := by
+    have hfun : (f ∘ e.symm : ModelSpace → ModelSpace) = totalChart ∘
+        (CoveringQuotient.localInverse hq (CoveringQuotient.representative hq y₁) ∘
+          D.openCenterMk) ∘ oph.symm := by
+      rw [← OpenPartialHomeomorph.coe_trans, CoveringQuotient.transition_eq]
+      rfl
+    rw [hfun]
+    have hc : ContinuousAt oph.symm (e x) := oph.continuousAt_symm hmem
+    filter_upwards [hc.preimage_mem_nhds hg, oph.open_target.mem_nhds hmem] with w hw1 hw2
+    simp only [mem_preimage, Set.mem_ofPred_eq] at hw1
+    simp only [Function.comp_apply]
+    rw [show (CoveringQuotient.localInverse hq (CoveringQuotient.representative hq y₁))
+      (D.openCenterMk (oph.symm w)) = g • oph.symm w from hw1, hgc]
+    congr 1
+    exact oph.right_inv hw2
+  have him : 0 < (e x 0).im := by
+    have : e x ∈ Set.range totalChart := by
+      simpa [oph] using hmem
+    rwa [range_totalChart] at this
+  rw [hgerm.fderiv_eq]
+  refine lt_of_le_of_ne (det_affineChart_nonneg m _ c him
+    (by rw [det_linRepReal D h₁ h₂]; norm_num)) ?_
+  rw [← hgerm.fderiv_eq]
+  exact Ne.symm hne
+
+/-- The logarithmic height `ζ ↦ log ((1/2) / im ζ) + 2πi (2 re ζ)` in the cusp coordinate. -/
+private def cuspLog (ζ : ℂ) : ℂ := ToricCap.logHeight (2 * ζ.re) ((1/2) / ζ.im)
+
+/-- The logarithmic height is smooth on the upper half plane. -/
+private theorem contDiffAt_cuspLog {ζ : ℂ} (hζ : 0 < ζ.im) : ContDiffAt ℝ ∞ cuspLog ζ := by
+  have h : ContDiffAt ℝ ∞ (fun ζ : ℂ => ((2 * ζ.re, (1/2) / ζ.im) : ℝ × ℝ)) ζ :=
+    ((contDiff_const.mul Complex.reCLM.contDiff).contDiffAt).prodMk
+      (contDiffAt_const.div Complex.imCLM.contDiff.contDiffAt hζ.ne')
+  exact (ToricCap.contDiffOn_logHeight.contDiffAt ((isOpen_lt continuous_const continuous_snd).mem_nhds
+    (show (0:ℝ) < (1/2) / ζ.im from by positivity))).comp ζ h
+
+/-- The logarithmic height has nonnegative Jacobian determinant: in the basis `1, i` its derivative
+is `[[0, -1/im ζ], [4π, *]]`. -/
+private theorem det_cuspLog_nonneg {ζ : ℂ} (hζ : 0 < ζ.im) :
+    0 ≤ LinearMap.det (fderiv ℝ cuspLog ζ).toLinearMap := by
+  have hd := (contDiffAt_cuspLog hζ).differentiableAt (by simp)
+  set f := fderiv ℝ cuspLog ζ
+  have h1 : f 1 = (4 * Real.pi : ℝ) * Complex.I := by
+    refine fderiv_line_affine hd fun t => ?_
+    simp only [cuspLog, ToricCap.logHeight, Complex.add_re, Complex.add_im, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im, Complex.one_re, Complex.one_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    push_cast
+    ring_nf
+  have hI : (f Complex.I).re ≤ 0 := by
+    have hre : HasDerivAt (fun t : ℝ => (cuspLog (ζ + t • Complex.I)).re) (f Complex.I).re 0 := by
+      have hl' : HasDerivAt (fun t : ℝ => ζ + t • Complex.I) Complex.I 0 := by
+        simpa using ((hasDerivAt_id (0:ℝ)).smul_const Complex.I).const_add ζ
+      have := HasFDerivAt.comp_hasDerivAt_of_eq (0:ℝ) hd.hasFDerivAt hl' (by simp)
+      exact Complex.reCLM.hasFDerivAt.comp_hasDerivAt (0:ℝ) this
+    have hfun : (fun t : ℝ => (cuspLog (ζ + t • Complex.I)).re) =
+        fun t => Real.log ((1/2) * (ζ.im + t)⁻¹) := by
+      funext t
+      simp [cuspLog, ToricCap.logHeight_re, div_eq_mul_inv]
+    rw [hfun] at hre
+    have hy : HasDerivAt (fun t : ℝ => ζ.im + t) 1 0 := by
+      simpa using (hasDerivAt_id (0:ℝ)).const_add ζ.im
+    have h2 := ((hy.inv (by simp [hζ.ne'])).const_mul (1/2 : ℝ)).log
+      (by simp [hζ.ne'])
+    have := hre.unique h2
+    rw [this]
+    apply div_nonpos_of_nonpos_of_nonneg
+    · exact mul_nonpos_of_nonneg_of_nonpos (by norm_num)
+        (div_nonpos_of_nonpos_of_nonneg (by norm_num) (by positivity))
+    · have : 0 < ζ.im + 0 := by simpa using hζ
+      exact mul_nonneg (by norm_num) (inv_nonneg.mpr this.le)
+  rw [← LinearMap.det_toMatrix Complex.basisOneI, Matrix.det_fin_two]
+  simp only [LinearMap.toMatrix_apply, Complex.coe_basisOneI_repr, Complex.coe_basisOneI]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ContinuousLinearMap.coe_coe, h1]
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+    Complex.I_im]
+  nlinarith [Real.pi_pos]
+
+/-- The logarithmic torus coordinates of the collar, in the chart of `ℍ × ℝ⁴`, of the point
+translated by `-φ (s, r)`: `w ↦ logParam (x - φ (s, r), s, r)` with `(x, s, r)` the horocyclic
+parameters of `w`. -/
+private def logChart (φ : ℝ × ℝ → Fin 4 → ℝ) (w : ModelSpace) : ModelSpace :=
+  ToricCap.logParam ((ToricCap.horoParamChart (1/2) w).1 -
+      φ ((ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2),
+    (ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2)
+
+/-- The last logarithmic coordinate is the logarithmic height of the cusp coordinate. -/
+private theorem logChart_two (φ : ℝ × ℝ → Fin 4 → ℝ) (w : ModelSpace) :
+    logChart φ w 2 = (cuspLog ∘ UpperHalfPlane.mobius cuspCoordMat) (w 0) := rfl
+
+/-- The logarithmic collar coordinates are smooth where the translation is. -/
+private theorem contDiffAt_logChart {φ : ℝ × ℝ → Fin 4 → ℝ} {w : ModelSpace} (hw : 0 < (w 0).im)
+    (hφ : ContDiffAt ℝ ∞ φ ((ToricCap.horoParamChart (1/2) w).2.1,
+      (ToricCap.horoParamChart (1/2) w).2.2)) : ContDiffAt ℝ ∞ (logChart φ) w := by
+  have hH : ContDiffAt ℝ ∞ (ToricCap.horoParamChart (1/2)) w :=
+    (ToricCap.contDiffOn_horoParamChart (1/2) (by norm_num)).contDiffAt
+      (isOpen_range_totalChart.mem_nhds (by rw [range_totalChart]; exact hw))
+  have hsr : ContDiffAt ℝ ∞ (fun w => ((ToricCap.horoParamChart (1/2) w).2.1,
+      (ToricCap.horoParamChart (1/2) w).2.2)) w :=
+    (contDiffAt_fst.comp w (contDiffAt_snd.comp w hH)).prodMk
+      (contDiffAt_snd.comp w (contDiffAt_snd.comp w hH))
+  have hin : ContDiffAt ℝ ∞ (fun w => ((ToricCap.horoParamChart (1/2) w).1 -
+      φ ((ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2),
+    (ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2)) w :=
+    ((contDiffAt_fst.comp w hH).sub (hφ.comp w hsr)).prodMk (contDiffAt_snd.comp w hH)
+  have hr : (0:ℝ) < (1/2) / (UpperHalfPlane.mobius cuspCoordMat (w 0)).im :=
+    div_pos (by norm_num) (UpperHalfPlane.mobius_im_pos _ hw)
+  exact (ToricCap.contDiffOn_logParam.contDiffAt (ToricCap.isOpen_posRadius.mem_nhds hr)).comp w hin
+
+/-- The real matrix of `y ↦ (2πi y₂ - y₁ L, 2πi y₃ + y₀ L)` in real coordinates. -/
+private def collarPeriodMatrix (L : ℂ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  !![0, -L.re, 0, 0; 0, -L.im, 2 * Real.pi, 0; L.re, 0, 0, 0; L.im, 0, 0, 2 * Real.pi]
+
+/-- The period matrix has determinant `-4π² (re L)²`. -/
+private theorem det_collarPeriodMatrix (L : ℂ) : (collarPeriodMatrix L).det = -(4 * Real.pi ^ 2 * L.re ^ 2) := by
+  simp [collarPeriodMatrix, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove]
+  ring
+
+/-- The logarithmic collar coordinates are affine along the fibre directions, with linear part the
+period matrix. -/
+private theorem logChart_line (φ : ℝ × ℝ → Fin 4 → ℝ) (w : ModelSpace) (b : ℂ × ℂ) (t : ℝ) :
+    logChart φ (w + t • ![0, b.1, b.2]) = logChart φ w +
+      t • ![(fibreEquiv ((collarPeriodMatrix (logChart φ w 2)).mulVec (fibreEquiv.symm b))).1,
+        (fibreEquiv ((collarPeriodMatrix (logChart φ w 2)).mulVec (fibreEquiv.symm b))).2, 0] := by
+  have h0 : (w + t • ![0, b.1, b.2]) 0 = w 0 := by simp
+  have h : fibreEquiv.symm ((w + t • ![0, b.1, b.2]) 1, (w + t • ![0, b.1, b.2]) 2) =
+      fibreEquiv.symm (w 1, w 2) + t • fibreEquiv.symm b := by
+    rw [← map_smul, ← map_add]
+    congr 1
+  simp only [logChart, ToricCap.horoParamChart, h0, h]
+  funext k
+  fin_cases k <;> apply Complex.ext <;>
+    simp [ToricCap.logParam, collarPeriodMatrix, ToricCap.logHeight] <;> ring
+
+/-- A Möbius transformation is holomorphic on the upper half plane. -/
+private theorem differentiableAt_mobius (m : SL(2, ℝ)) {z : ℂ} (hz : 0 < z.im) :
+    DifferentiableAt ℂ (UpperHalfPlane.mobius m) z := by
+  unfold UpperHalfPlane.mobius
+  exact ((differentiableAt_id.const_mul _).add_const _).div
+    ((differentiableAt_id.const_mul _).add_const _) (UpperHalfPlane.mobius_denom_ne_zero m hz)
+
+/-- The logarithmic collar coordinates have nonpositive Jacobian determinant: the derivative is
+block triangular with a height block of nonnegative determinant and the period block of
+determinant `-4π² (re L)²`. -/
+private theorem det_logChart_nonpos {φ : ℝ × ℝ → Fin 4 → ℝ} {w : ModelSpace} (hw : 0 < (w 0).im)
+    (hφ : ContDiffAt ℝ ∞ φ ((ToricCap.horoParamChart (1/2) w).2.1,
+      (ToricCap.horoParamChart (1/2) w).2.2)) :
+    LinearMap.det (fderiv ℝ (logChart φ) w).toLinearMap ≤ 0 := by
+  have hd := (contDiffAt_logChart hw hφ).differentiableAt (by simp)
+  have hm := differentiableAt_mobius cuspCoordMat hw
+  have hζ := UpperHalfPlane.mobius_im_pos cuspCoordMat hw
+  have hc := (contDiffAt_cuspLog hζ).differentiableAt (by simp)
+  have hg : DifferentiableAt ℝ (cuspLog ∘ UpperHalfPlane.mobius cuspCoordMat) (w 0) :=
+    hc.comp (w 0) (hm.restrictScalars ℝ)
+  let N : (ℂ × ℂ) →ₗ[ℝ] (ℂ × ℂ) :=
+    (fibreEquiv.toLinearEquiv : E 4 ≃ₗ[ℝ] ℂ × ℂ).toLinearMap ∘ₗ
+      Matrix.toLin' (collarPeriodMatrix (logChart φ w 2)) ∘ₗ
+      (fibreEquiv.toLinearEquiv : E 4 ≃ₗ[ℝ] ℂ × ℂ).symm.toLinearMap
+  have hdet := det_block (cycMap ∘ₗ (fderiv ℝ (logChart φ) w).toLinearMap)
+    (fderiv ℝ (cuspLog ∘ UpperHalfPlane.mobius cuspCoordMat) (w 0)).toLinearMap N
+    (fun δ => fderiv_component 2 hd hg (logChart_two φ) δ)
+    (fun b => by
+      have := fderiv_line_affine hd (logChart_line φ w b)
+      change (fderiv ℝ (logChart φ) w ![0, b.1, b.2] 0,
+        fderiv ℝ (logChart φ) w ![0, b.1, b.2] 1) = _
+      rw [this]
+      rfl)
+  rw [LinearMap.det_comp, det_cycMap, one_mul] at hdet
+  rw [hdet]
+  have hN : LinearMap.det N = -(4 * Real.pi ^ 2 * (logChart φ w 2).re ^ 2) := by
+    rw [LinearMap.det_conj, LinearMap.det_toLin', det_collarPeriodMatrix]
+  rw [hN, fderiv_comp (w 0) (hc) (hm.restrictScalars ℝ), ContinuousLinearMap.toLinearMap_comp,
+    LinearMap.det_comp]
+  refine mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (det_cuspLog_nonneg hζ)
+    (det_nonneg_of_complex hm)) ?_
+  have := sq_nonneg (logChart φ w 2).re
+  nlinarith [Real.pi_pos]
+
+/-- A fixed point of the tube. -/
+private def collarTubeBase : ToricCap.Tube := ToricCap.collarTube 0 0 ⟨1/2, by norm_num, by norm_num⟩
+
+/-- The tube point `torusMk u` of a torus point `u` of height `< 1` (a fixed point otherwise). -/
+private def tubeOf (u : ModelSpace) : ToricCap.Tube := by
+  classical
+  exact if h : ToricCap.torusMk u ∈ ToricCap.tubeSet then ⟨_, h⟩ else collarTubeBase
+
+/-- The cap point of a torus point. -/
+private def torusCap (u : ModelSpace) : ToricCap.Cap := ToricCap.capMk (tubeOf u)
+
+/-- The torus points of height `< 1`. -/
+private def goodTorus : Set ModelSpace := {u | (∀ k, u k ≠ 0) ∧ ‖u 2‖ < 1}
+
+/-- The torus points of height `< 1` form an open set. -/
+private theorem isOpen_goodTorus : IsOpen goodTorus := by
+  have h : {u : ModelSpace | ∀ k, u k ≠ 0} = ⋂ k, {u | u k ≠ 0} := by ext; simp
+  change IsOpen ({u : ModelSpace | ∀ k, u k ≠ 0} ∩ {u | ‖u 2‖ < 1})
+  refine IsOpen.inter ?_ (isOpen_lt (continuous_norm.comp (continuous_apply 2)) continuous_const)
+  rw [h]
+  exact isOpen_iInter_of_finite fun k => isOpen_ne_fun (continuous_apply k) continuous_const
+
+/-- On torus points of height `< 1` the tube point is the torus point. -/
+private theorem tubeOf_val {u : ModelSpace} (hu : u ∈ goodTorus) : (tubeOf u : ToricCap.Threefold) =
+    ToricCap.torusMk u := by
+  have h : ToricCap.torusMk u ∈ ToricCap.tubeSet := by
+    change ‖ToricCap.height (ToricCap.torusMk u)‖ < 1
+    rw [ToricCap.height_torusMk hu.1]; exact hu.2
+  simp [tubeOf, h]
+
+/-- The torus point map is holomorphic on the torus. -/
+private theorem torusMk_holomorphicAt {u : ModelSpace} (hu : ∀ k, u k ≠ 0) :
+    ContMDiffAt 𝓘(ℂ, ModelSpace) 𝓘(ℂ, ModelSpace) 1 ToricCap.torusMk u := by
+  have hm : ContDiffAt ℂ 1 (fun u : ModelSpace => fun i =>
+      ToricCap.monomial u (ToricCap.dual ToricCap.baseCone i)) u := by
+    refine contDiffAt_pi.mpr fun i => ?_
+    unfold ToricCap.monomial
+    refine contDiffAt_prod fun k _ => ?_
+    exact (contDiffAt_zpow_complex _ (Or.inl (hu k)) 1).comp u (contDiff_apply ℂ ℂ k).contDiffAt
+  exact (Center.Native.Complex.CuspFilling.nativeChart_holomorphic ToricCap.baseCone).contMDiffAt.comp u
+    hm.contMDiffAt
+
+/-- The cap point map is holomorphic on the torus points of height `< 1`. -/
+private theorem torusCap_holomorphicAt {u : ModelSpace} (hu : u ∈ goodTorus) :
+    ContMDiffAt 𝓘(ℂ, ModelSpace) 𝓘(ℂ, ModelSpace) 1 torusCap u := by
+  have hval : ContMDiffAt 𝓘(ℂ, ModelSpace) 𝓘(ℂ, ModelSpace) 1
+      (Subtype.val ∘ tubeOf : ModelSpace → ToricCap.Threefold) u := by
+    refine (torusMk_holomorphicAt hu.1).congr_of_eventuallyEq ?_
+    filter_upwards [isOpen_goodTorus.mem_nhds hu] with v hv
+    exact tubeOf_val hv
+  have htube : ContMDiffAt 𝓘(ℂ, ModelSpace) 𝓘(ℂ, ModelSpace) 1 tubeOf u := by
+    have := (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff
+      (P := ContDiffWithinAtProp 𝓘(ℂ, ModelSpace) 𝓘(ℂ, ModelSpace) 1) (U := ToricCap.tubeOpens)
+      tubeOf Set.univ u).mp hval
+    exact this
+  exact Center.Native.Complex.CuspFilling.native_natural_complex.2.2.2.2.2.1.contMDiffAt.comp u htube
+
+/-- In a chart of the cap, the cap point map is complex differentiable. -/
+private theorem torusCap_chart_differentiableAt {u : ModelSpace} (hu : u ∈ goodTorus) (c : ToricCap.Cap)
+    (hc : torusCap u ∈ (chartAt ModelSpace c).source) :
+    DifferentiableAt ℂ (chartAt ModelSpace c ∘ torusCap) u := by
+  have := Center.Native.Complex.CuspFilling.native_natural_complex.2.2.1
+  have h := contDiffAt_chart_of_contMDiffAt (𝕜 := ℂ) (n := 1) (torusCap_holomorphicAt hu) u c
+    (mem_chart_source ModelSpace u) hc
+  simp only [chartAt_self_eq, mfld_simps] at h
+  exact h.differentiableAt one_ne_zero
+
+/-- Componentwise exponential `ℂ³ → ℂ³`. -/
+private def coordExp (z : ModelSpace) : ModelSpace := fun k => Complex.exp (z k)
+
+/-- The componentwise exponential is holomorphic. -/
+private theorem coordExp_differentiableAt (z : ModelSpace) : DifferentiableAt ℂ coordExp z :=
+  differentiableAt_pi.mpr fun k => Complex.differentiableAt_exp.comp z (differentiableAt_apply k z)
+
+/-- The exponentiated logarithmic collar coordinates are torus points of height `< 1` below the unit
+radius. -/
+private theorem coordExp_logChart_mem {φ : ℝ × ℝ → Fin 4 → ℝ} {w : ModelSpace} (hw : 0 < (w 0).im)
+    (hr : (ToricCap.horoParamChart (1/2) w).2.2 < 1) : coordExp (logChart φ w) ∈ goodTorus := by
+  refine ⟨fun k => Complex.exp_ne_zero _, ?_⟩
+  have h := ToricCap.norm_param_two (p := ((ToricCap.horoParamChart (1/2) w).1 -
+      φ ((ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2),
+    (ToricCap.horoParamChart (1/2) w).2.1, (ToricCap.horoParamChart (1/2) w).2.2))
+    (div_pos (by norm_num) (UpperHalfPlane.mobius_im_pos _ hw))
+  change ‖ToricCap.param _ 2‖ < 1
+  rw [h]; exact hr
+
+/-- The orientation of the open center of the admitted residues: every quotient chart has sign
+`-1` (its transitions are deck transformations, of positive Jacobian determinant). -/
+def residueOrientation (r₁ r₂ : ℤ) :
+  SmoothOrientation.Data ModelSpace (residueData r₁ r₂).OpenCenter where
+  sign := fun _ _ => -1
+  unit := fun _ _ _ _ => by norm_num
+  continuous := fun _ _ => continuousOn_const
+  compatible := fun e he f hf x hx => by
+    have := quotient_compatible (residueData r₁ r₂) (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residue_deck_smooth r₁ r₂) A₁_det_eq_one A₂_det_eq_one e he f hf x hx
+    show (0:ℝ) < -1 * _ * -1
+    linarith
+
+/-- Every installed chart of the open center of the admitted residues has sign `-1`. -/
+theorem residueOrientation_sign (r₁ r₂ : ℤ) :
+  ∀ e ∈ atlas ModelSpace (residueData r₁ r₂).OpenCenter, ∀ x ∈ e.source,
+    (residueOrientation r₁ r₂).sign e x = -1 := fun _ _ _ _ => rfl
+
+/-- The orientation of the native open center: every quotient chart has sign `-1`. -/
+def nativeOpenOrientation : SmoothOrientation.Data ModelSpace OpenCenter where
+  sign := fun _ _ => -1
+  unit := fun _ _ _ _ => by norm_num
+  continuous := fun _ _ => continuousOn_const
+  compatible := fun e he f hf x hx => by
+    have := quotient_compatible paperData isQuotientCoveringMap_openCenterMk contMDiff_deck_smul
+      A₁_det_eq_one A₂_det_eq_one e he f hf x hx
+    show (0:ℝ) < -1 * _ * -1
+    linarith
+
+/-- Every installed chart of the native open center has sign `-1`. -/
+theorem nativeOpenOrientation_sign :
+  ∀ e ∈ atlas ModelSpace OpenCenter, ∀ x ∈ e.source, nativeOpenOrientation.sign e x = -1 :=
+  fun _ _ _ _ => rfl
+
+/-- Transport of an orientation along an equality of charted structures. -/
+private def transportData {X : Type*} [TopologicalSpace X] {c₁ c₂ : ChartedSpace ModelSpace X}
+    (h : c₁ = c₂) (o : @SmoothOrientation.Data ModelSpace _ _ _ X _ c₂) :
+    @SmoothOrientation.Data ModelSpace _ _ _ X _ c₁ :=
+  h ▸ o
+
+/-- Transport does not change the signs. -/
+private theorem transportData_sign {X : Type*} [TopologicalSpace X]
+    {c₁ c₂ : ChartedSpace ModelSpace X} (h : c₁ = c₂)
+    (o : @SmoothOrientation.Data ModelSpace _ _ _ X _ c₂) :
+    @SmoothOrientation.Data.sign ModelSpace _ _ _ X _ c₁ (transportData h o) =
+      @SmoothOrientation.Data.sign ModelSpace _ _ _ X _ c₂ o := by
+  subst h; rfl
+
+/-- A map preserving an orientation preserves its transport. -/
+private theorem transportData_preserving {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [ChartedSpace ModelSpace Y] {c₁ c₂ : ChartedSpace ModelSpace X} (h : c₁ = c₂)
+    (o : @SmoothOrientation.Data ModelSpace _ _ _ X _ c₂) (oY : SmoothOrientation.Data ModelSpace Y)
+    (f : Y → X) (hf : @SmoothOrientation.Preserving ModelSpace _ _ _ Y _ _ X _ c₂ oY o f) :
+    @SmoothOrientation.Preserving ModelSpace _ _ _ Y _ _ X _ c₁ oY (transportData h o) f := by
+  subst h; exact hf
+
+namespace AnnularAttachment
+
+/-- The translation `(s, r) ↦ v(s, r) + p_c(s)` of the collar coordinates. -/
+private def collarShift (D : AnnularAttachment) (q : ℝ × ℝ) : Fin 4 → ℝ :=
+  D.lift q + cuspPolynomial (residueCuspShift D.r₁ D.r₂) q.1
+
+/-- The translation of the collar coordinates is smooth on the collar annulus. -/
+private theorem contDiffAt_collarShift (D : AnnularAttachment) {q : ℝ × ℝ}
+    (hq : q.2 ∈ Set.Ioo D.a D.b) : ContDiffAt ℝ ∞ D.collarShift q :=
+  (D.smooth.contDiffAt ((isOpen_univ.prod isOpen_Ioo).mem_nhds ⟨Set.mem_univ _, hq⟩)).add
+    ((contDiff_cuspPolynomial _).contDiffAt.comp q contDiffAt_fst)
+
+/-- Over the gluing annulus the attachment identifies the open-center point `[p]` with the cap
+point of the exponentiated logarithmic collar coordinates of `p`. -/
+private theorem overlap_point (D : AnnularAttachment) {p : Total 4} (hp : p.1 ∈ horoball (1/2))
+    (hr : D.lo < (ToricCap.horoParam (1/2) p).2.2 ∧ (ToricCap.horoParam (1/2) p).2.2 < D.hi) :
+    ∃ q : D.Overlap, (D.left q).1 = (residueData D.r₁ D.r₂).openCenterMk p ∧
+      (D.right q).1 = torusCap (coordExp (logChart D.collarShift (totalChart p))) := by
+  obtain ⟨h, he⟩ := residueEnd_horoParam D.r₁ D.r₂ hp
+  have hmem : coordExp (logChart D.collarShift (totalChart p)) ∈ goodTorus := by
+    refine coordExp_logChart_mem (by simpa using p.1.im_pos) ?_
+    rw [← ToricCap.horoParam_eq]; exact h.2
+  refine ⟨⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ
+    ((ToricCap.horoParam (1/2) p).1 - D.lift ((ToricCap.horoParam (1/2) p).2.1,
+      (ToricCap.horoParam (1/2) p).2.2))) (ToricCap.horoParam (1/2) p).2.1, ⟨_, h⟩), hr⟩, ?_, ?_⟩
+  · change D.translatedEnd _ = _
+    rw [D.translatedEnd_point _ _ _ hr, sub_add_cancel]
+    exact he
+  · dsimp only [right]
+    rw [residueCollar_point, residueCollarLift, ToricCap.collarLift]
+    unfold torusCap
+    congr 1
+    apply Subtype.ext
+    rw [ToricCap.collarTube_val, tubeOf_val hmem]
+    congr 1
+    rw [logChart, ← ToricCap.horoParam_eq]
+    simp only [ToricCap.affineParam, collarShift, sub_add_cancel]
+    rw [sub_sub]
+    rfl
+
+/-- Every point of the open side of the gluing annulus is the class of a point of the horoball
+whose radius lies in the gluing annulus. -/
+private theorem left_lift (D : AnnularAttachment) (q : D.Overlap) :
+    ∃ p : Total 4, (p.1 ∈ horoball (1/2) ∧ D.lo < (ToricCap.horoParam (1/2) p).2.2 ∧
+      (ToricCap.horoParam (1/2) p).2.2 < D.hi) ∧
+      (D.left q).1 = (residueData D.r₁ D.r₂).openCenterMk p := by
+  obtain ⟨⟨z, r⟩, hq⟩ := q
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) z
+  refine ⟨(horoPoint (1/2) (by norm_num) s r, x + D.lift (s, r)), ?_, ?_⟩
+  · have hr : (ToricCap.horoParam (1/2) (horoPoint (1/2) (by norm_num) s r, x + D.lift (s, r))).2.2
+        = r := by
+      change (1/2) / (cuspCoord (horoPoint (1/2) (by norm_num) s r)).im = _
+      rw [im_cuspCoord_horoPoint]
+      field_simp [r.2.1.ne']
+    rw [hr]
+    exact ⟨horoPoint_mem_horoball (1/2) (by norm_num) s r, hq⟩
+  · change D.translatedEnd ⟨(nativeData.point _ (integerLattice.mkQ x) s, r), hq⟩ = _
+    rw [D.translatedEnd_point _ _ _ hq, residueEnd_point]
+
+/-- The collar transition reverses the standard orientations: with the open charts of sign `-1`
+and the cap charts of sign `+1` its signed Jacobian determinant is positive. -/
+private theorem orientation_transition (D : AnnularAttachment) [Nonempty D.Overlap] :
+    ∀ x ∈ Set.range D.left,
+      0 < (SmoothOrientation.restrict nativeCapOrientation D.capPart).sign
+          (chartAt ModelSpace (Glue.transitionLR D.left_openEmbedding D.right x))
+          (Glue.transitionLR D.left_openEmbedding D.right x) *
+        LinearMap.det (fderiv ℝ
+          ((chartAt ModelSpace (Glue.transitionLR D.left_openEmbedding D.right x)) ∘
+            (Glue.transitionLR D.left_openEmbedding D.right) ∘ (chartAt ModelSpace x).symm)
+          (chartAt ModelSpace x x)).toLinearMap *
+        (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart).sign
+          (chartAt ModelSpace x) x := by
+  have hman := (residue_manifold D.r₁ D.r₂).1
+  have : Nonempty D.openPart := ⟨D.left (Classical.arbitrary D.Overlap)⟩
+  have : Nonempty D.capPart := ⟨D.right (Classical.arbitrary D.Overlap)⟩
+  intro y hy
+  rw [SmoothOrientation.restrict_sign _ _ 1 nativeCapOrientation_sign _ (chart_mem_atlas _ _) _
+      (mem_chart_source _ _),
+    SmoothOrientation.restrict_sign _ _ (-1) (residueOrientation_sign D.r₁ D.r₂) _
+      (chart_mem_atlas _ _) _ (mem_chart_source _ _)]
+  set T := Glue.transitionLR D.left_openEmbedding D.right with hT
+  obtain ⟨q₁, rfl⟩ := hy
+  have hTapp : ∀ q, T (D.left q) = D.right q := fun q =>
+    Glue.transitionLR_apply (he := D.left_openEmbedding) q
+  have hTq : T (D.left q₁) = D.right q₁ := hTapp q₁
+  -- the derivative is invertible: the transition has the smooth inverse `transitionRL`
+  have hTy : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ T (D.left q₁) :=
+    (D.contMDiffOn_transitionLR).contMDiffAt
+      (D.left_openEmbedding.isOpen_range.mem_nhds ⟨q₁, rfl⟩)
+  have hR : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionRL D.right_openEmbedding D.left) (T (D.left q₁)) := by
+    rw [hTq]
+    exact (D.contMDiffOn_transitionRL).contMDiffAt
+      (D.right_openEmbedding.isOpen_range.mem_nhds ⟨q₁, rfl⟩)
+  have hRT : ∀ᶠ z in 𝓝 (D.left q₁), Glue.transitionRL D.right_openEmbedding D.left (T z) = z := by
+    filter_upwards [D.left_openEmbedding.isOpen_range.mem_nhds ⟨q₁, rfl⟩] with z hz
+    obtain ⟨q, rfl⟩ := hz
+    rw [hTapp, Glue.transitionRL_apply]
+  have hne := det_ne_zero_of_leftInverse hTy hR hRT (D.left q₁) (T (D.left q₁))
+    (mem_chart_source _ _) (mem_chart_source _ _)
+  -- the derivative has nonpositive determinant
+  set y := D.left q₁ with hy
+  have hq := (residueHypotheses D.r₁ D.r₂).isQuotientCoveringMap
+  obtain ⟨p₁, hp₁S, hy₁⟩ := D.left_lift q₁
+  rw [← hy] at hy₁
+  let S : Set (Total 4) := {p | p.1 ∈ horoball (1/2) ∧ D.lo < (ToricCap.horoParam (1/2) p).2.2 ∧
+    (ToricCap.horoParam (1/2) p).2.2 < D.hi}
+  have hc : Continuous fun p : Total 4 => (ToricCap.horoParam (1/2) p).2.2 :=
+    continuous_snd.comp (continuous_snd.comp
+      (ToricCap.contMDiff_horoParam (1/2) (by norm_num)).continuous)
+  have hS : IsOpen S :=
+    (isOpen_horoTotal (1/2)).inter ((isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const))
+  let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
+  set w₀ := chartAt ModelSpace y y with hw₀def
+  have hw₀ : w₀ ∈ oph.target := by
+    have := (chartAt ModelSpace (y : (residueData D.r₁ D.r₂).OpenCenter)).map_source
+      (mem_chart_source ModelSpace (y : (residueData D.r₁ D.r₂).OpenCenter))
+    change _ ∈ ((CoveringQuotient.localInverse hq _).trans oph).target at this
+    rw [OpenPartialHomeomorph.trans_target] at this
+    exact this.1
+  have hsymm : ∀ w, ((chartAt ModelSpace (y : (residueData D.r₁ D.r₂).OpenCenter)).symm w) =
+      (residueData D.r₁ D.r₂).openCenterMk (oph.symm w) := fun w =>
+    congrFun (CoveringQuotient.chart_symm (E := ModelSpace) hq _) w
+  have hq₀ : (residueData D.r₁ D.r₂).openCenterMk (oph.symm w₀) = y.1 := by
+    rw [← hsymm]
+    exact (chartAt ModelSpace (y : (residueData D.r₁ D.r₂).OpenCenter)).left_inv
+      (mem_chart_source _ _)
+  obtain ⟨g, hg'⟩ := hq.apply_eq_iff_mem_orbit.mp (hy₁.symm.trans hq₀.symm)
+  have hg : g • oph.symm w₀ = p₁ := hg'
+  obtain ⟨m, γ', c, hgc⟩ := totalChart_deck _ g
+  set aff := affineChart m ((residueData D.r₁ D.r₂).linRepReal γ') c with haff
+  have htot : ∀ w ∈ oph.target, totalChart (oph.symm w) = w := fun w hw => oph.right_inv hw
+  have hpt : aff w₀ = totalChart p₁ := by
+    rw [← hg, hgc, htot w₀ hw₀]
+  -- the cap side at the image point
+  obtain ⟨q₁', hl₁, hr₁⟩ := D.overlap_point hp₁S.1 hp₁S.2
+  have hyq : D.left q₁' = y := Subtype.ext (hl₁.trans hy₁.symm)
+  have hTy' : (T y).1 = torusCap (coordExp (logChart D.collarShift (aff w₀))) := by
+    rw [hpt, ← hr₁, ← hyq, hTapp]
+  -- the germ of the transition in charts
+  have hcont : ContinuousAt (fun w => g • oph.symm w) w₀ :=
+    (g : Total 4 ≃ₜ Total 4).continuous.continuousAt.comp (oph.continuousAt_symm hw₀)
+  have hgerm : (chartAt ModelSpace (T y) ∘ T ∘ (chartAt ModelSpace y).symm) =ᶠ[𝓝 w₀]
+      (chartAt ModelSpace (T y).1 ∘ torusCap) ∘ (coordExp ∘ logChart D.collarShift) ∘ aff := by
+    have h3 : (fun w => g • oph.symm w) ⁻¹' S ∈ 𝓝 w₀ :=
+      hcont.preimage_mem_nhds (hS.mem_nhds (by rw [hg]; exact hp₁S))
+    filter_upwards [(chartAt ModelSpace y).open_target.mem_nhds (mem_chart_target ModelSpace y),
+      oph.open_target.mem_nhds hw₀, h3] with w hw1 hw2 hw3
+    obtain ⟨q', hl, hr⟩ := D.overlap_point hw3.1 hw3.2
+    have hz : (chartAt ModelSpace y).symm w = D.left q' := by
+      apply Subtype.ext
+      rw [hl]
+      have h1 := OpenPartialHomeomorph.subtypeRestr_symm_apply
+        (chartAt ModelSpace (y : (residueData D.r₁ D.r₂).OpenCenter)) ⟨y⟩ hw1
+      change ((chartAt ModelSpace y).symm w).1 = _ at h1
+      rw [h1, hsymm]
+      exact (hq.map_smul g).symm
+    simp only [Function.comp_apply]
+    rw [hz]
+    change chartAt ModelSpace (T y).1 (T (D.left q')).1 = _
+    rw [hTapp q', hr, hgc, htot w hw2]
+  -- differentiability of the three factors
+  have hwp : 0 < (totalChart p₁ 0).im := by simpa using p₁.1.im_pos
+  have hhp : ToricCap.horoParamChart (1/2) (totalChart p₁) = ToricCap.horoParam (1/2) p₁ :=
+    (ToricCap.horoParam_eq _ _).symm
+  have hφ : ContDiffAt ℝ ∞ D.collarShift ((ToricCap.horoParamChart (1/2) (totalChart p₁)).2.1,
+      (ToricCap.horoParamChart (1/2) (totalChart p₁)).2.2) := by
+    refine D.contDiffAt_collarShift ?_
+    rw [hhp]
+    exact ⟨D.a_lo.trans hp₁S.2.1, hp₁S.2.2.trans D.hi_b⟩
+  have hu₁ : coordExp (logChart D.collarShift (totalChart p₁)) ∈ goodTorus := by
+    refine coordExp_logChart_mem hwp ?_
+    rw [hhp]; linarith [hp₁S.2.2, D.hi_b, D.b_one]
+  have hL := (contDiffAt_logChart hwp hφ).differentiableAt (by simp)
+  have hE : DifferentiableAt ℝ (coordExp ∘ logChart D.collarShift) (aff w₀) := by
+    rw [hpt]
+    exact ((coordExp_differentiableAt _).restrictScalars ℝ).comp _ hL
+  have hcsrc : torusCap (coordExp (logChart D.collarShift (aff w₀))) ∈
+      (chartAt ModelSpace (T y).1).source := by
+    rw [← hTy']; exact mem_chart_source _ _
+  have hHc : DifferentiableAt ℂ (chartAt ModelSpace (T y).1 ∘ torusCap)
+      ((coordExp ∘ logChart D.collarShift) (aff w₀)) := by
+    refine torusCap_chart_differentiableAt ?_ _ hcsrc
+    change coordExp (logChart D.collarShift (aff w₀)) ∈ goodTorus
+    rw [hpt]; exact hu₁
+  have hw₀im : 0 < (w₀ 0).im := by
+    have : w₀ ∈ Set.range totalChart := by simpa [oph] using hw₀
+    rwa [range_totalChart] at this
+  have hA : DifferentiableAt ℝ aff w₀ :=
+    ((contDiffOn_affineChart m _ c).contDiffAt
+      (isOpen_range_totalChart.mem_nhds (by rw [range_totalChart]; exact hw₀im))).differentiableAt
+      (by simp)
+  have hle : LinearMap.det (fderiv ℝ (chartAt ModelSpace (T y) ∘ T ∘ (chartAt ModelSpace y).symm)
+      w₀).toLinearMap ≤ 0 := by
+    rw [hgerm.fderiv_eq, fderiv_comp w₀ (hHc.restrictScalars ℝ) (hE.comp w₀ hA),
+      fderiv_comp w₀ hE hA, ContinuousLinearMap.toLinearMap_comp,
+      ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, LinearMap.det_comp]
+    have hEx : DifferentiableAt ℝ coordExp (logChart D.collarShift (aff w₀)) :=
+      (coordExp_differentiableAt _).restrictScalars ℝ
+    have hL' : DifferentiableAt ℝ (logChart D.collarShift) (aff w₀) := by rw [hpt]; exact hL
+    rw [fderiv_comp (aff w₀) hEx hL', ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp]
+    have h1 : 0 ≤ LinearMap.det (fderiv ℝ (chartAt ModelSpace (T y).1 ∘ torusCap)
+        (((coordExp ∘ logChart D.collarShift) ∘ aff) w₀)).toLinearMap := det_nonneg_of_complex hHc
+    have h2 := det_nonneg_of_complex (coordExp_differentiableAt (logChart D.collarShift (aff w₀)))
+    have h3 : LinearMap.det (fderiv ℝ (logChart D.collarShift) (aff w₀)).toLinearMap ≤ 0 := by
+      rw [hpt]; exact det_logChart_nonpos hwp hφ
+    have hdet1 : 0 ≤ ((residueData D.r₁ D.r₂).linRepReal γ').det := by
+      rw [det_linRepReal (residueData D.r₁ D.r₂) A₁_det_eq_one A₂_det_eq_one γ']; norm_num
+    have h4 : 0 ≤ LinearMap.det (fderiv ℝ aff w₀).toLinearMap :=
+      det_affineChart_nonneg m ((residueData D.r₁ D.r₂).linRepReal γ') c hw₀im hdet1
+    have h23 := mul_nonpos_of_nonneg_of_nonpos h2 h3
+    exact mul_nonpos_of_nonneg_of_nonpos h1 (mul_nonpos_of_nonpos_of_nonneg h23 h4)
+  have hlt := lt_of_le_of_ne hle hne
+  linarith
+
+/-- With a nonempty overlap the charts of the truncated assembly are the glued charts. -/
+private theorem charts_eq (D : AnnularAttachment) [Nonempty D.Overlap] [Nonempty D.openPart]
+    [Nonempty D.capPart] :
+    D.charts = Glue.chartedSpace (E := ModelSpace) D.left_openEmbedding D.right_openEmbedding := by
+  unfold charts Glue.gluingCharts
+  rw [dif_pos ‹_›]
+
+/-- The orientation of the truncated assembly: the glued orientation of the open piece (charts of
+sign `-1`) and the cap piece (charts of sign `+1`), along the orientation-reversing collar
+transition. -/
+def orientation (D : AnnularAttachment) : SmoothOrientation.Data ModelSpace D.Space :=
+  haveI := D.overlap_nonempty
+  haveI : Nonempty D.openPart := Nonempty.map D.left D.overlap_nonempty
+  haveI : Nonempty D.capPart := Nonempty.map D.right D.overlap_nonempty
+  haveI := (residue_manifold D.r₁ D.r₂).1
+  transportData D.charts_eq
+    (SmoothOrientation.gluedOrientation D.left_openEmbedding D.right_openEmbedding
+      (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+      (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+      D.contMDiffOn_transitionLR D.contMDiffOn_transitionRL D.orientation_transition)
+
+/-- Both inclusions preserve the orientation of the truncated assembly. -/
+theorem orientation_inclusions (D : AnnularAttachment) :
+  SmoothOrientation.Preserving
+    (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+    D.orientation (_root_.Glue.inl D.left D.right) ∧
+  SmoothOrientation.Preserving (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+    D.orientation (_root_.Glue.inr D.left D.right) := by
+  have := D.overlap_nonempty
+  have : Nonempty D.openPart := Nonempty.map D.left D.overlap_nonempty
+  have : Nonempty D.capPart := Nonempty.map D.right D.overlap_nonempty
+  have := (residue_manifold D.r₁ D.r₂).1
+  have h := SmoothOrientation.gluedOrientation_inclusions D.left_openEmbedding D.right_openEmbedding
+      (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+      (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+      D.contMDiffOn_transitionLR D.contMDiffOn_transitionRL D.orientation_transition
+  exact ⟨transportData_preserving D.charts_eq _ _ _ h.1,
+    transportData_preserving D.charts_eq _ _ _ h.2⟩
+
+set_option linter.defProp false in
+/-- The overlap of the truncated assembly is nonempty. -/
+@[instance_reducible] def overlapNonempty (D : AnnularAttachment) : Nonempty D.Overlap := D.overlap_nonempty
+
+/-- The orientation of the truncated assembly has sign `-1` on the charts from the open piece and
+sign `+1` on the charts from the cap piece. -/
+theorem orientation_signs (D : AnnularAttachment) :
+  letI := overlapNonempty D
+  letI : Nonempty D.openPart := Nonempty.map D.left (overlapNonempty D)
+  letI : Nonempty D.capPart := Nonempty.map D.right (overlapNonempty D)
+  (∀ x z, z ∈ (_root_.Glue.chartL (E := ModelSpace) D.left_openEmbedding D.right_openEmbedding x).source →
+    D.orientation.sign (_root_.Glue.chartL (E := ModelSpace) D.left_openEmbedding D.right_openEmbedding x) z = -1) ∧
+  ∀ y z, z ∈ (_root_.Glue.chartR (E := ModelSpace) D.left_openEmbedding D.right_openEmbedding y).source →
+    D.orientation.sign (_root_.Glue.chartR (E := ModelSpace) D.left_openEmbedding D.right_openEmbedding y) z = 1 := by
+  let _ := overlapNonempty D
+  let _ : Nonempty D.openPart := Nonempty.map D.left (overlapNonempty D)
+  let _ : Nonempty D.capPart := Nonempty.map D.right (overlapNonempty D)
+  have := (residue_manifold D.r₁ D.r₂).1
+  have h := SmoothOrientation.gluedOrientation_signs D.left_openEmbedding D.right_openEmbedding
+      (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+      (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+      D.contMDiffOn_transitionLR D.contMDiffOn_transitionRL D.orientation_transition
+  refine ⟨fun x z hz => ?_, fun y z hz => ?_⟩
+  · change (transportData D.charts_eq _).sign _ z = _
+    rw [transportData_sign, h.1 x z hz]
+    exact SmoothOrientation.restrict_sign _ _ (-1) (residueOrientation_sign D.r₁ D.r₂) _
+      (chart_mem_atlas _ _) _ ((Glue.mem_chartL_source_iff D.left_openEmbedding D.right_openEmbedding x z).mp hz).2
+  · change (transportData D.charts_eq _).sign _ z = _
+    rw [transportData_sign, h.2 y z hz]
+    exact SmoothOrientation.restrict_sign _ _ 1 nativeCapOrientation_sign _
+      (chart_mem_atlas _ _) _ ((Glue.mem_chartR_source_iff D.left_openEmbedding D.right_openEmbedding y z).mp hz).2
+
+end AnnularAttachment
+
+end Orientation
+
+/-! ### The gauge moves and the smooth normal form of an attachment -/
+
+section Gauge
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+
+namespace AnnularAttachment
+
+/-- Two attachments with the same collar and gluing annuli. -/
+def SameWindow (D E : AnnularAttachment) : Prop := D.a=E.a ∧ D.lo=E.lo ∧ D.hi=E.hi ∧ D.b=E.b
+/-- On the collar annulus of `D` the lift of `E` agrees with `v` modulo the lattice. -/
+def LiftEqualsOn (D E : AnnularAttachment) (v : ℝ × ℝ → Fin 4 → ℝ) : Prop :=
+  ∀ s r, r ∈ Set.Ioo D.a D.b → integerLattice.mkQ (E.lift (s,r))=integerLattice.mkQ (v (s,r))
+/-- One gauge move: a finite lift change, a shear, a global translation, a change of lift within
+the defect class, or a restriction to smaller annuli. -/
+def GaugeStep (D E : AnnularAttachment) : Prop :=
+  (SameWindow D E ∧ ∃ n₁ n₂ : ℤ, E.r₁=D.r₁+3*n₁ ∧ E.r₂=D.r₂+4*n₂ ∧ LiftEqualsOn D E D.lift) ∨
+  (SameWindow D E ∧ ∃ z : ℤ, E.r₁=D.r₁-z ∧ E.r₂=D.r₂+z ∧
+    LiftEqualsOn D E (fun p => (realMat (shearMatrix z)).mulVec (D.lift p))) ∨
+  (SameWindow D E ∧ E.r₁=D.r₁ ∧ E.r₂=D.r₂ ∧ ∃ h : SmoothTranslationLift,
+    ∀ s (r : Collar), (r:ℝ) ∈ Set.Ioo D.a D.b →
+      integerLattice.mkQ (E.lift (s,r))=integerLattice.mkQ
+        (D.lift (s,r)+h.lift (horoPoint (1/2) (by norm_num) s r))) ∨
+  (SameWindow D E ∧ E.r₁=D.r₁ ∧ E.r₂=D.r₂ ∧ E.sigma=D.sigma) ∨
+  E.r₁=D.r₁ ∧ E.r₂=D.r₂ ∧ D.a ≤ E.a ∧ E.b ≤ D.b ∧ D.lo < E.lo ∧ E.hi < D.hi ∧
+    ∀ s r, r ∈ Set.Ioo E.a E.b → integerLattice.mkQ (E.lift (s,r))=integerLattice.mkQ (D.lift (s,r))
+/-- Gauge equivalence: the equivalence relation generated by the gauge moves. -/
+def GaugeEquivalent : AnnularAttachment → AnnularAttachment → Prop := Relation.EqvGen GaugeStep
+/-- The normal lift `v_ℓ(s, r) = ℓ (s e_γ - s (s - 1)/2 e_δ)`. -/
+def normalLift (ell : ℤ) (p : ℝ × ℝ) : Fin 4 → ℝ :=
+  (ell:ℝ) • (p.1 • (fun i => (eγ i:ℝ)) - (p.1*(p.1-1)/2) • (fun i => (eδ i:ℝ)))
+/-- The normal lift is smooth. -/
+theorem normalLift_smooth (ell : ℤ) : ContDiff ℝ ∞ (normalLift ell) := by
+  unfold normalLift
+  fun_prop
+/-- The normal lift has the constant defect `ℓ e_γ`. -/
+theorem normalLift_equivariant (ell : ℤ) (s r : ℝ) :
+  normalLift ell (s+1,r)-M₀ℝ.mulVec (normalLift ell (s,r))=(fun i => ((ell • eγ) i:ℝ)) := by
+  rw [M₀ℝ_mulVec]
+  funext i
+  fin_cases i <;> simp [normalLift, eγ, eδ] <;> ring
+/-- The normal form of the residues `(0, 0)` with the normal lift of `ℓ` on the annuli of `D`. -/
+def normalForm (D : AnnularAttachment) (ell : ℤ) : AnnularAttachment :=
+  { D with
+    r₁ := 0
+    r₂ := 0
+    lift := normalLift ell
+    smooth := (normalLift_smooth ell).contDiffOn
+    lambda := ell • eγ
+    equivariant := fun s r _ => normalLift_equivariant ell s r }
+/-- The defect class of the normal form is `(ℓ, 0)`. -/
+theorem normalForm_sigma (D : AnnularAttachment) (ell : ℤ) :
+  integralCoinvariantCoordinates (D.normalForm ell).sigma=(ell,0) := by
+  rw [sigma_coordinates]
+  simp [normalForm, eγ]
+/-- The points of the cap piece on the stratum of crossing order `k` of the central divisor. -/
+def DivisorStratum (D : AnnularAttachment) (k : ℕ) : Set D.Space :=
+  {x | ∃ p : D.capPart, CapStratum p.val k ∧ _root_.Glue.inr D.left D.right p=x}
+/-- The algebraic marks carried along by the shear `S_z` to the residues `(0, 0)` and by the global
+translation `h`. -/
+def TransportedMarks (D : AnnularAttachment) (z n₁ n₂ : ℤ) (h : SmoothTranslationLift) : Prop :=
+  D.r₁-z=3*n₁ ∧ D.r₂+z=4*n₂ ∧ boundaryClass h=(0,-D.lambda 1) ∧
+  (∀ x, γ ((shearMatrix z).mulVec x)=γ x) ∧
+  (∀ x y, latticeForm ((shearMatrix z).mulVec x) ((shearMatrix z).mulVec y)=latticeForm x y) ∧
+  (∀ i, (shearMatrix z).mulVec (directedEdges i)=directedEdges i) ∧
+  (shearMatrix z).mulVec (fillingVector 0 D.r₁)=fillingVector 0 0 + (3*n₁) • deltaVector ∧
+  (shearMatrix z).mulVec (fillingVector 1 D.r₂)=fillingVector 1 0 + (4*n₂) • deltaVector ∧
+  (translationHomeo (h.cocycle a₁) * (residueData 0 0).liftHomeo₁)^3=translationHomeo (fillingVector 0 0) ∧
+  (translationHomeo (h.cocycle a₂) * (residueData 0 0).liftHomeo₂)^4=translationHomeo (fillingVector 1 0)
+
+/-- Two continuous families congruent modulo the lattice have the same first defect coordinate. -/
+private theorem first_defect_eq {u w : ℝ → Fin 4 → ℝ} (hu : Continuous u) (hw : Continuous w)
+    (huw : ∀ s, integerLattice.mkQ (u s) = integerLattice.mkQ (w s)) :
+    u 1 0 - u 0 0 = w 1 0 - w 0 0 := by
+  have hk := lattice_const (fun s => u s - w s) (hu.sub hw)
+    (fun s => (Submodule.Quotient.eq _).mp (huw s)) 1 0
+  have h0 := congrFun hk 0
+  simp only [Pi.sub_apply] at h0
+  linarith
+
+/-- The first defect coordinate of an attachment from its lift on one horocycle. -/
+private theorem lambda_zero_eq (D : AnnularAttachment) {r : ℝ} (hr : r ∈ Set.Ioo D.a D.b) :
+    (D.lambda 0 : ℝ) = D.lift (1, r) 0 - D.lift (0, r) 0 := by
+  have h := congrFun (D.equivariant 0 r hr) 0
+  rw [M₀ℝ_mulVec, zero_add] at h
+  simpa using h.symm
+
+/-- The shear fixes the first coordinate. -/
+private theorem shear_zero (z : ℤ) (x : Fin 4 → ℝ) :
+    (realMat (shearMatrix z)).mulVec x 0 = x 0 := by
+  rw [realMat_shear_mulVec]; rfl
+
+/-- The cusp loop moves the horocycle parameter by one. -/
+private theorem horoPoint_one (s : ℝ) (r : Collar) :
+    horoPoint (1/2) (by norm_num) (s + 1) r = a₀ • horoPoint (1/2) (by norm_num) s r := by
+  have h := horoPoint_add_int (1/2) (by norm_num) s 1 r
+  rw [Int.cast_one, zpow_one] at h
+  exact h
+
+/-- A global translation has vanishing first boundary coordinate. -/
+private theorem cocycle_a₀_zero (h : SmoothTranslationLift) : h.cocycle a₀ 0 = 0 := by
+  have : boundaryClass h ∈ Set.range boundaryClass := ⟨h, rfl⟩
+  rw [global_boundary_image] at this
+  exact this
+
+theorem gauge_step_preserves_first (D E : AnnularAttachment) (h : GaugeStep D E) : D.lambda 0=E.lambda 0 := by
+  have hElo : E.lo ∈ Set.Ioo E.a E.b := ⟨E.a_lo, E.lo_hi.trans E.hi_b⟩
+  have hc : ∀ (F : AnnularAttachment) {r : ℝ}, r ∈ Set.Ioo F.a F.b →
+      Continuous fun s : ℝ => F.lift (s, r) :=
+    fun F _ hr => F.smooth.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
+      fun _ => ⟨Set.mem_univ _, hr⟩
+  -- the defect from the lift on the horocycle `r = E.lo`
+  have key : (∃ w : ℝ → Fin 4 → ℝ, Continuous w ∧
+      (∀ s, integerLattice.mkQ (E.lift (s, E.lo)) = integerLattice.mkQ (w s)) ∧
+      w 1 0 - w 0 0 = D.lambda 0) → D.lambda 0 = E.lambda 0 := by
+    rintro ⟨w, hw, hEw, hw0⟩
+    have := first_defect_eq (hc E hElo) hw hEw
+    rw [← lambda_zero_eq E hElo, hw0] at this
+    exact_mod_cast this.symm
+  rcases h with ⟨⟨ha, hlo, hhi, hb⟩, n₁, n₂, -, -, hl⟩ | ⟨⟨ha, hlo, hhi, hb⟩, z, -, -, hl⟩ |
+    ⟨⟨ha, hlo, hhi, hb⟩, -, -, k, hl⟩ | ⟨⟨ha, hlo, hhi, hb⟩, -, -, hs⟩ |
+    ⟨-, -, ha, hb, hlo, -, hl⟩
+  · have hr : E.lo ∈ Set.Ioo D.a D.b := by rw [ha, hb]; exact hElo
+    exact key ⟨fun s => D.lift (s, E.lo), hc D hr, fun s => hl s _ hr, by
+      rw [lambda_zero_eq D hr]⟩
+  · have hr : E.lo ∈ Set.Ioo D.a D.b := by rw [ha, hb]; exact hElo
+    exact key ⟨fun s => (realMat (shearMatrix z)).mulVec (D.lift (s, E.lo)),
+      ((Matrix.mulVecLin (realMat (shearMatrix z))).continuous_of_finiteDimensional).comp (hc D hr),
+      fun s => hl s _ hr, by dsimp only; rw [shear_zero, shear_zero, lambda_zero_eq D hr]⟩
+  · apply key
+    have hr : E.lo ∈ Set.Ioo D.a D.b := by rw [ha, hb]; exact hElo
+    have hr1 : E.lo ∈ Set.Ioo (0:ℝ) 1 :=
+      ⟨E.a_pos.trans E.a_lo, E.lo_hi.trans (E.hi_b.trans E.b_one)⟩
+    refine ⟨fun s => D.lift (s, E.lo) + k.lift (horoPoint (1/2) (by norm_num) s ⟨E.lo, hr1⟩),
+      (hc D hr).add (k.smooth.continuous.comp
+        (Continuous.horoPoint (1/2) (by norm_num) continuous_id continuous_const)),
+      fun s => hl s ⟨E.lo, hr1⟩ hr, ?_⟩
+    have he := congrFun (k.equivariant a₀ (horoPoint (1/2) (by norm_num) 0 ⟨E.lo, hr1⟩)) 0
+    rw [homologyRep_a₀, ← horoPoint_one, zero_add] at he
+    have hM : (realMat M₀).mulVec (k.lift (horoPoint (1/2) (by norm_num) 0 ⟨E.lo, hr1⟩)) 0 =
+        k.lift (horoPoint (1/2) (by norm_num) 0 ⟨E.lo, hr1⟩) 0 := by
+      have := M₀ℝ_mulVec (k.lift (horoPoint (1/2) (by norm_num) 0 ⟨E.lo, hr1⟩))
+      exact congrFun this 0
+    simp only [Pi.add_apply]
+    rw [he, Pi.add_apply, hM, cocycle_a₀_zero, lambda_zero_eq D hr]
+    push_cast; ring
+  · have h1 := congrArg Prod.fst (congrArg integralCoinvariantCoordinates hs)
+    rw [sigma_coordinates, sigma_coordinates] at h1
+    exact h1.symm
+  · have hr : E.lo ∈ Set.Ioo D.a D.b := ⟨lt_of_le_of_lt ha hElo.1, lt_of_lt_of_le hElo.2 hb⟩
+    exact key ⟨fun s => D.lift (s, E.lo), hc D hr, fun s => hl s _ hElo, by
+      rw [lambda_zero_eq D hr]⟩
+
+
+/-- The shear commutes with the cusp monodromy. -/
+private theorem shear_monodromy (z : ℤ) (y : Fin 4 → ℝ) :
+    M₀ℝ.mulVec ((realMat (shearMatrix z)).mulVec y) =
+      (realMat (shearMatrix z)).mulVec (M₀ℝ.mulVec y) := by
+  rw [M₀ℝ_mulVec, M₀ℝ_mulVec, realMat_shear_mulVec, realMat_shear_mulVec]
+  funext i
+  fin_cases i <;> simp
+  ring
+
+/-- The shear of a constant-defect family has the sheared defect. -/
+private theorem shear_defect (z : ℤ) (v : ℝ × ℝ → Fin 4 → ℝ) (lambda : Λ) {s r : ℝ}
+    (hv : v (s+1,r)-M₀ℝ.mulVec (v (s,r))=(fun i => (lambda i:ℝ))) :
+    (realMat (shearMatrix z)).mulVec (v (s+1,r)) -
+        M₀ℝ.mulVec ((realMat (shearMatrix z)).mulVec (v (s,r))) =
+      (fun i => (((shearMatrix z).mulVec lambda) i:ℝ)) := by
+  rw [shear_monodromy, ← Matrix.mulVec_sub, hv]
+  exact realMat_mulVec_realVec _ _
+
+/-- The difference of the normal lift and the sheared lift is realized on the gluing annulus by a
+global translation of boundary class `(0, -λ₁)`, up to a constant integral vector. -/
+private theorem normal_translation (D : AnnularAttachment) :
+    ∃ h : SmoothTranslationLift, boundaryClass h = (0, -D.lambda 1) ∧ ∃ u : Λ, ∃ J : Set ℝ,
+      IsOpen J ∧ Set.Icc D.lo D.hi ⊆ J ∧ J ⊆ Set.Ioo D.a D.b ∧
+      ∀ (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+        h.lift (horoPoint (1/2) (by norm_num) s r) = normalLift (D.lambda 0) (s, r) -
+          (realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec (D.lift (s, r)) + fun i => (u i : ℝ) := by
+  set z := 4*D.r₁+3*D.r₂
+  set lam : Λ := D.lambda 0 • eγ - (shearMatrix z).mulVec D.lambda with hlam
+  have hws : ContDiffOn ℝ ∞ (fun p => normalLift (D.lambda 0) p -
+      (realMat (shearMatrix z)).mulVec (D.lift p)) (Set.univ ×ˢ Set.Ioo D.a D.b) :=
+    (normalLift_smooth _).contDiffOn.sub
+      ((LinearMap.toContinuousLinearMap
+        (Matrix.mulVecLin (realMat (shearMatrix z)))).contDiff.comp_contDiffOn D.smooth)
+  have hw : ∀ s r, r ∈ Set.Ioo D.a D.b →
+      (normalLift (D.lambda 0) (s+1,r) - (realMat (shearMatrix z)).mulVec (D.lift (s+1,r))) -
+        M₀ℝ.mulVec (normalLift (D.lambda 0) (s,r) -
+          (realMat (shearMatrix z)).mulVec (D.lift (s,r))) =
+        (fun i => (lam i:ℝ)) := by
+    intro s r hr
+    have h1 := normalLift_equivariant (D.lambda 0) s r
+    have h2 := shear_defect z D.lift D.lambda (D.equivariant s r hr)
+    rw [Matrix.mulVec_sub]
+    funext i
+    have e1 := congrFun h1 i
+    have e2 := congrFun h2 i
+    simp only [Pi.sub_apply] at e1 e2 ⊢
+    rw [hlam, Pi.sub_apply, Int.cast_sub]
+    linarith
+  have hl0 : lam 0 = 0 := by simp [hlam, shearMatrix_mulVec, eγ]
+  obtain ⟨h, hh, u, J, hJ, hJ1, hJ2, hlift⟩ := second_coordinate_lift D.a D.lo D.hi D.b D.a_pos
+    D.a_lo D.lo_hi D.hi_b D.b_one _ lam hws hw hl0
+  refine ⟨h, ?_, u, J, hJ, hJ1, hJ2, hlift⟩
+  rw [hh]
+  congr 1
+  simp [hlam, shearMatrix_mulVec, eγ]
+
+
+/-- The attachment with the collar annulus shrunk to the gluing annulus `lo < r < hi` and the gluing
+annulus to its middle third. -/
+private def shrink (D : AnnularAttachment) : AnnularAttachment :=
+  { D with
+    a := D.lo
+    lo := (2*D.lo+D.hi)/3
+    hi := (D.lo+2*D.hi)/3
+    b := D.hi
+    a_pos := D.a_pos.trans D.a_lo
+    a_lo := by linarith [D.lo_hi]
+    lo_hi := by linarith [D.lo_hi]
+    hi_b := by linarith [D.lo_hi]
+    b_one := D.hi_b.trans D.b_one
+    smooth := D.smooth.mono (Set.prod_mono subset_rfl (Set.Ioo_subset_Ioo D.a_lo.le D.hi_b.le))
+    equivariant := fun s r hr => D.equivariant s r ⟨D.a_lo.trans hr.1, hr.2.trans D.hi_b⟩ }
+
+/-- The sheared attachment of the residues `(r₁ - z, r₂ + z)` with lift `S_z v`. -/
+private def shearAttachment (D : AnnularAttachment) (z : ℤ) : AnnularAttachment :=
+  { D with
+    r₁ := D.r₁ - z
+    r₂ := D.r₂ + z
+    lift := fun p => (realMat (shearMatrix z)).mulVec (D.lift p)
+    smooth := (LinearMap.toContinuousLinearMap
+      (Matrix.mulVecLin (realMat (shearMatrix z)))).contDiff.comp_contDiffOn D.smooth
+    lambda := (shearMatrix z).mulVec D.lambda
+    equivariant := fun s r hr => shear_defect z D.lift D.lambda (D.equivariant s r hr) }
+
+/-- The same lift read with the residues `(0, 0)`. -/
+private def zeroResidues (D : AnnularAttachment) : AnnularAttachment :=
+  { D with r₁ := 0, r₂ := 0 }
+
+/-- Every attachment is gauge equivalent to its normal form: restrict, shear by `z = 4 r₁ + 3 r₂`,
+change the lift to the residues `(0, 0)`, translate globally to the normal lift, and return to the
+annuli of `D`. -/
+private theorem gauge_normal (D : AnnularAttachment) :
+    GaugeEquivalent D (D.normalForm (D.lambda 0)) := by
+  obtain ⟨h, -, u, J, -, hJ, -, hlift⟩ := normal_translation D
+  have hm1 : D.lo < (2*D.lo+D.hi)/3 := by linarith [D.lo_hi]
+  have hm2 : (D.lo+2*D.hi)/3 < D.hi := by linarith [D.lo_hi]
+  have s1 : GaugeStep D (shrink D) :=
+    Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, D.a_lo.le, D.hi_b.le, hm1, hm2, fun _ _ _ => rfl⟩)))
+  have s2 : GaugeStep (shrink D) (shearAttachment (shrink D) (4*D.r₁+3*D.r₂)) :=
+    Or.inr (Or.inl ⟨⟨rfl, rfl, rfl, rfl⟩, 4*D.r₁+3*D.r₂, rfl, rfl, fun _ _ _ => rfl⟩)
+  have s3 : GaugeStep (zeroResidues (shearAttachment (shrink D) (4*D.r₁+3*D.r₂)))
+      (shearAttachment (shrink D) (4*D.r₁+3*D.r₂)) :=
+    Or.inl ⟨⟨rfl, rfl, rfl, rfl⟩, -(D.r₁+D.r₂), D.r₁+D.r₂,
+      show D.r₁ - (4*D.r₁+3*D.r₂) = 0 + 3*(-(D.r₁+D.r₂)) by ring,
+      show D.r₂ + (4*D.r₁+3*D.r₂) = 0 + 4*(D.r₁+D.r₂) by ring, fun _ _ _ => rfl⟩
+  have s4 : GaugeStep (zeroResidues (shearAttachment (shrink D) (4*D.r₁+3*D.r₂)))
+      ((shrink D).normalForm (D.lambda 0)) := by
+    refine Or.inr (Or.inr (Or.inl ⟨⟨rfl, rfl, rfl, rfl⟩, rfl, rfl, h, fun s r hr => ?_⟩))
+    have hrJ : (r:ℝ) ∈ J := hJ ⟨hr.1.le, hr.2.le⟩
+    change integerLattice.mkQ (normalLift (D.lambda 0) (s, r)) = integerLattice.mkQ
+      ((realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec (D.lift (s, r)) +
+        h.lift (horoPoint (1/2) (by norm_num) s r))
+    have hu0 : integerLattice.mkQ (fun i => (u i : ℝ)) = 0 :=
+      (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
+    rw [hlift s r hrJ, ← add_assoc, add_sub_cancel, map_add, hu0, add_zero]
+  have s5 : GaugeStep (D.normalForm (D.lambda 0)) ((shrink D).normalForm (D.lambda 0)) :=
+    Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, D.a_lo.le, D.hi_b.le, hm1, hm2, fun _ _ _ => rfl⟩)))
+  exact ((((Relation.EqvGen.rel _ _ s1).trans _ _ _ (Relation.EqvGen.rel _ _ s2)).trans _ _ _
+    (Relation.EqvGen.rel _ _ s3).symm).trans _ _ _ (Relation.EqvGen.rel _ _ s4)).trans _ _ _
+    (Relation.EqvGen.rel _ _ s5).symm
+
+
+/-! ### The normalizing comparison of the pieces -/
+
+private theorem shearNormal_conj (r₁ r₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData r₁ r₂).DeckGroup) :
+    totalLinear (shearMatrix (4*r₁+3*r₂)) (shearMatrix (-(4*r₁+3*r₂)))
+      (shearMatrix_mul_neg _) (shearMatrix_neg_mul _) * g *
+      (totalLinear (shearMatrix (4*r₁+3*r₂)) (shearMatrix (-(4*r₁+3*r₂)))
+        (shearMatrix_mul_neg _) (shearMatrix_neg_mul _))⁻¹ ∈ (residueData 0 0).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (native_shear _ 0 0 0).2.1 (native_shear _ 0 0 0).2.2.1
+    ((-(r₁+r₂)) • deltaVector) ((r₁+r₂) • deltaVector)
+    (by
+      refine ((shear_fillings _ r₁ r₂).1).trans ?_
+      rw [show r₁ - (4*r₁+3*r₂) = 0 + ((3:ℕ):ℤ) * (-(r₁+r₂)) by push_cast; ring,
+        fillingVector_add_mul]
+      rfl)
+    (by
+      refine ((shear_fillings _ r₁ r₂).2).trans ?_
+      rw [show r₂ + (4*r₁+3*r₂) = 0 + ((4:ℕ):ℤ) * (r₁+r₂) by push_cast; ring,
+        fillingVector_add_mul]
+      rfl) hg
+
+private theorem shearNormal_conj_symm (r₁ r₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData 0 0).DeckGroup) :
+    totalLinear (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix (4*r₁+3*r₂))
+      (shearMatrix_neg_mul _) (shearMatrix_mul_neg _) * g *
+      (totalLinear (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix (4*r₁+3*r₂))
+        (shearMatrix_neg_mul _) (shearMatrix_mul_neg _))⁻¹ ∈ (residueData r₁ r₂).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (native_shear _ 0 0 0).2.1 (native_shear _ 0 0 0).2.2.1
+    ((r₁+r₂) • deltaVector) ((-(r₁+r₂)) • deltaVector)
+    (by
+      refine ((shear_fillings _ 0 0).1).trans ?_
+      rw [show (0:ℤ) - -(4*r₁+3*r₂) = r₁ + ((3:ℕ):ℤ) * (r₁+r₂) by push_cast; ring,
+        fillingVector_add_mul]
+      rfl)
+    (by
+      refine ((shear_fillings _ 0 0).2).trans ?_
+      rw [show (0:ℤ) + -(4*r₁+3*r₂) = r₂ + ((4:ℕ):ℤ) * (-(r₁+r₂)) by push_cast; ring,
+        fillingVector_add_mul]
+      rfl) hg
+
+/-- The shear `[b, x] ↦ [b, S_z x]`, `z = 4 r₁ + 3 r₂`, onto the open center of the residues
+`(0, 0)`. -/
+private def shearNormal (r₁ r₂ : ℤ) :
+    (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+      (residueData 0 0).OpenCenter :=
+  { toEquiv := (openHomeo (residueData r₁ r₂) (residueData 0 0) (shearMatrix (4*r₁+3*r₂))
+      (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix_mul_neg _) (shearMatrix_neg_mul _)
+      (fun _ hg => shearNormal_conj r₁ r₂ hg) (fun _ hg => shearNormal_conj_symm r₁ r₂ hg)).toEquiv
+    contMDiff_toFun := contMDiff_openMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residueHypotheses 0 0).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => shearNormal_conj r₁ r₂ hg)
+    contMDiff_invFun := contMDiff_openMap (residueHypotheses 0 0).isQuotientCoveringMap
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => shearNormal_conj_symm r₁ r₂ hg) }
+
+/-- The normalizing open comparison `[b, x] ↦ [b, S_z x + h(b)]`. -/
+private def normalOpen (r₁ r₂ : ℤ) (h : SmoothTranslationLift) :
+    (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+      (residueData 0 0).OpenCenter :=
+  (shearNormal r₁ r₂).trans (globalTranslation 0 0 h)
+
+private theorem normalOpen_point (r₁ r₂ : ℤ) (h : SmoothTranslationLift) (b : UpperHalfPlane)
+    (x : Fin 4 → ℝ) :
+    normalOpen r₁ r₂ h ((residueData r₁ r₂).openCenterMk (b, x)) =
+      (residueData 0 0).openCenterMk (b, (realMat (shearMatrix (4*r₁+3*r₂))).mulVec x + h.lift b) :=
+  rfl
+
+private theorem normalOpen_symm_point (r₁ r₂ : ℤ) (h : SmoothTranslationLift) (b : UpperHalfPlane)
+    (y : Fin 4 → ℝ) :
+    ∃ x, (normalOpen r₁ r₂ h).symm ((residueData 0 0).openCenterMk (b, y)) =
+      (residueData r₁ r₂).openCenterMk (b, x) :=
+  ⟨_, rfl⟩
+
+private theorem normalOpen_base (r₁ r₂ : ℤ) (h : SmoothTranslationLift)
+    (y : (residueData r₁ r₂).OpenCenter) :
+    (residueData 0 0).baseProjection (normalOpen r₁ r₂ h y) =
+      (residueData r₁ r₂).baseProjection y := by
+  obtain ⟨⟨b, x⟩, rfl⟩ := Quotient.mk_surjective y
+  change (residueData 0 0).baseProjection
+      (normalOpen r₁ r₂ h ((residueData r₁ r₂).openCenterMk (b, x))) =
+    (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (b, x))
+  rw [normalOpen_point, LatticeData.baseProjection_mk, LatticeData.baseProjection_mk]
+
+/-- A point of an open center lies on the end `r ≤ c` exactly when it is the class of a point of a
+horocycle of radius `≤ c`. -/
+private theorem mem_end_iff (r₁ r₂ : ℤ) (c : ℝ) (y : (residueData r₁ r₂).OpenCenter) :
+    y ∈ residueEnd r₁ r₂ '' {q | (q.2:ℝ) ≤ c} ↔ ∃ (s : ℝ) (r : Collar) (x : Fin 4 → ℝ),
+      (r:ℝ) ≤ c ∧ y = (residueData r₁ r₂).openCenterMk (horoPoint (1/2) (by norm_num) s r, x) := by
+  constructor
+  · rintro ⟨⟨w, r⟩, hr, rfl⟩
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift r₁ r₂) w
+    exact ⟨s, r, x, hr, residueEnd_point r₁ r₂ x s r⟩
+  · rintro ⟨s, r, x, hr, rfl⟩
+    exact ⟨(nativeData.point _ (integerLattice.mkQ x) s, r), hr, residueEnd_point r₁ r₂ x s r⟩
+
+/-- The normalizing comparison respects the ends. -/
+private theorem normalOpen_end (r₁ r₂ : ℤ) (h : SmoothTranslationLift) (c : ℝ)
+    (y : (residueData r₁ r₂).OpenCenter) :
+    normalOpen r₁ r₂ h y ∈ residueEnd 0 0 '' {q | (q.2:ℝ) ≤ c} ↔
+      y ∈ residueEnd r₁ r₂ '' {q | (q.2:ℝ) ≤ c} := by
+  rw [mem_end_iff, mem_end_iff]
+  constructor
+  · rintro ⟨s, r, x, hr, hx⟩
+    obtain ⟨x', hx'⟩ := normalOpen_symm_point r₁ r₂ h (horoPoint (1/2) (by norm_num) s r) x
+    refine ⟨s, r, x', hr, ?_⟩
+    rw [← hx', ← hx, Diffeomorph.symm_apply_apply]
+  · rintro ⟨s, r, x, hr, rfl⟩
+    exact ⟨s, r, _, hr, normalOpen_point r₁ r₂ h _ x⟩
+
+/-- The residues `(r₁ - z, r₂ + z)`, `z = 4 r₁ + 3 r₂`, have the cusp shift of `(0, 0)`. -/
+private theorem residueCuspShift_normal (r₁ r₂ : ℤ) :
+    residueCuspShift (r₁ - (4*r₁+3*r₂)) (r₂ + (4*r₁+3*r₂)) = residueCuspShift 0 0 := by
+  rw [(residue_cusp_shift_formula _ _).1, (residue_cusp_shift_formula _ _).1]
+  congr 2
+  push_cast; ring
+
+private theorem normalBoundary_mem (r₁ r₂ : ℤ) :
+    (shearIntertwiner (4*r₁+3*r₂)).realMap (residueCuspShift r₁ r₂) + 0 -
+      nativeData.monodromy 0 - residueCuspShift 0 0 ∈ nativeData.lattice := by
+  convert zero_mem nativeData.lattice using 1
+  rw [map_zero, add_zero, sub_zero, ← residueCuspShift_normal r₁ r₂, residue_cusp_shift_shear]
+  exact sub_self _
+
+/-- The boundary identification `[x, s] ↦ [S_z x, s]` with the boundary of the residues `(0, 0)`. -/
+private def normalBoundary (r₁ r₂ : ℤ) : ResidueBoundary r₁ r₂ ≃ₜ ResidueBoundary 0 0 :=
+  (shearIntertwiner (4*r₁+3*r₂)).affineConjugacy (residueCuspShift r₁ r₂) (residueCuspShift 0 0) 0
+    (normalBoundary_mem r₁ r₂)
+
+private theorem normalBoundary_point (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+    normalBoundary r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s) =
+      nativeData.point (residueCuspShift 0 0)
+        (integerLattice.mkQ ((realMat (shearMatrix (4*r₁+3*r₂))).mulVec x)) s := by
+  rw [normalBoundary, MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk,
+    MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk, map_zero, add_zero]
+  rfl
+
+
+/-- A diffeomorphism carrying an open subset onto an open subset restricts to a diffeomorphism of
+the subsets. -/
+private def restrictDiffeo {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) :
+    U ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ V where
+  toFun x := ⟨Φ x, (h x).mpr x.2⟩
+  invFun y := ⟨Φ.symm y, (h _).mp (by rw [Φ.apply_symm_apply]; exact y.2)⟩
+  left_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
+  right_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
+  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff V _).mp (Φ.contMDiff.comp contMDiff_subtype_val)
+  contMDiff_invFun :=
+    (ContMDiff.subtypeVal_comp_iff U _).mp (Φ.symm.contMDiff.comp contMDiff_subtype_val)
+
+private theorem restrictDiffeo_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (x : U) :
+    (restrictDiffeo Φ U V h x : M') = Φ x := rfl
+
+private theorem restrictDiffeo_symm_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (y : V) :
+    ((restrictDiffeo Φ U V h).symm y : M) = Φ.symm y := rfl
+
+private theorem left_val (D : AnnularAttachment) (q : D.Overlap) :
+    (D.left q : (residueData D.r₁ D.r₂).OpenCenter) = D.translatedEnd q := rfl
+
+private theorem right_val (D : AnnularAttachment) (q : D.Overlap) :
+    (D.right q : ToricCap.Cap) = residueCollar D.r₁ D.r₂ q.1 := rfl
+
+/-- At a point where `g` preserves orientations, `f` preserves orientations as soon as `g ∘ f`
+does. -/
+private theorem preserving_of_comp_left {E X Y Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
+    [ChartedSpace E Y] [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
+    (oZ : SmoothOrientation.Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x))
+    (hgf : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
+  set c := chartAt E x
+  set d := chartAt E (f x)
+  set k := chartAt E (g (f x))
+  have hx : x ∈ c.source := mem_chart_source E x
+  have hy : f x ∈ d.source := mem_chart_source E (f x)
+  have hz : g (f x) ∈ k.source := mem_chart_source E (g (f x))
+  have hF : DifferentiableAt ℝ (d ∘ f ∘ c.symm) (c x) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) hf x (f x) hx hy).differentiableAt (by simp)
+  have hG : DifferentiableAt ℝ (k ∘ g ∘ d.symm) (d (f x)) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) hg (f x) (g (f x)) hy hz).differentiableAt
+      (by simp)
+  have hpt : (d ∘ f ∘ c.symm) (c x) = d (f x) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c x) := c.continuousAt_symm (c.map_source hx)
+  have hfc : ContinuousAt (f ∘ c.symm) (c x) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [c.left_inv hx]
+    exact hf.continuousAt
+  have hnear : (f ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c x) := by
+    apply hfc.preimage_mem_nhds
+    simp only [Function.comp_apply, c.left_inv hx]
+    exact d.open_source.mem_nhds hy
+  have heq : (k ∘ (g ∘ f) ∘ c.symm) =ᶠ[𝓝 (c x)] (k ∘ g ∘ d.symm) ∘ (d ∘ f ∘ c.symm) := by
+    filter_upwards [hnear] with w hw
+    simp only [mem_preimage, Function.comp_apply] at hw ⊢
+    rw [d.left_inv hw]
+  have hG' : DifferentiableAt ℝ (k ∘ g ∘ d.symm) ((d ∘ f ∘ c.symm) (c x)) := by rw [hpt]; exact hG
+  have hder : fderiv ℝ (k ∘ (g ∘ f) ∘ c.symm) (c x) =
+      (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).comp (fderiv ℝ (d ∘ f ∘ c.symm) (c x)) := by
+    rw [heq.fderiv_eq, fderiv_comp (c x) hG' hF, hpt]
+  rw [hder, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp] at hgf
+  have hu := oY.unit d (chart_mem_atlas E (f x)) (f x) hy
+  set a := LinearMap.det (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).toLinearMap
+  set b := LinearMap.det (fderiv ℝ (d ∘ f ∘ c.symm) (c x)).toLinearMap
+  set sZ := oZ.sign k (g (f x))
+  set sY := oY.sign d (f x)
+  set sX := oX.sign c x
+  have hprod : (sZ * a * sY) * (sY * b * sX) = sZ * (a * b) * sX := by
+    linear_combination (sZ * a * b * sX) * hu
+  rw [← hprod] at hgf
+  exact (pos_iff_pos_of_mul_pos hgf).mp hgx
+
+/-- The composition of maps preserving orientations at matching points. -/
+private theorem preserving_comp_at {E X Y Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [TopologicalSpace Y]
+    [ChartedSpace E Y] [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : SmoothOrientation.Data E X) (oY : SmoothOrientation.Data E Y)
+    (oZ : SmoothOrientation.Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x)
+    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) :
+    0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x :=
+  (SmoothOrientation.preserving_comp_iff_at oX oY oZ hf hg hfx).mp hgx
+
+
+/-- A point of the end `r ≤ c` has a base point some translate of which lies in the closed horoball
+`B̄_{1/(2c)}`. -/
+private theorem end_base (r₁ r₂ : ℤ) {c : ℝ} {b : UpperHalfPlane} {x : Fin 4 → ℝ}
+    (h : (residueData r₁ r₂).openCenterMk (b, x) ∈ residueEnd r₁ r₂ '' {q | (q.2:ℝ) ≤ c}) :
+    b ∈ ⋃ γ : Γ, baseAction γ ⁻¹' closedHoroball ((1/2)/c) := by
+  obtain ⟨s, r, y, hr, he⟩ := (mem_end_iff r₁ r₂ c _).mp h
+  obtain ⟨g, hg⟩ := (residueHypotheses r₁ r₂).isQuotientCoveringMap.apply_eq_iff_mem_orbit.mp he
+  obtain ⟨γ', c', hgc⟩ := (residueData r₁ r₂).deckGroup_le_affineLift g.2
+  have hb : baseAction γ' (horoPoint (1/2) (by norm_num) s r) = b := by
+    have hg' : (g : Total 4 ≃ₜ Total 4) (horoPoint (1/2) (by norm_num) s r, y) = (b, x) := hg
+    have := congrArg Prod.fst hg'
+    rw [hgc.1] at this
+    exact this
+  refine Set.mem_iUnion.mpr ⟨γ'⁻¹, ?_⟩
+  rw [Set.mem_preimage, ← hb]
+  have hinv : baseAction γ'⁻¹ (baseAction γ' (horoPoint (1/2) (by norm_num) s r)) =
+      horoPoint (1/2) (by norm_num) s r := by
+    have := baseAction_mul_inv_apply γ'⁻¹ (horoPoint (1/2) (by norm_num) s r)
+    rwa [inv_inv] at this
+  rw [hinv, mem_closedHoroball_iff, im_cuspCoord_horoPoint]
+  exact div_le_div_of_nonneg_left (by norm_num) r.2.1 hr
+
+/-- A nontrivial element of finite order of `Γ` fixes no point of the horoball `B_{1/2}`, so no
+point fixed by a conjugate of `a₁` or `a₂` has a translate in `B̄_H`, `H > 1/2`. -/
+private theorem fixed_not_mem {H : ℝ} (hH : 1/2 < H) {b : UpperHalfPlane}
+    (hb : ∃ g : Γ, a₁ • (g • b) = g • b ∨ a₂ • (g • b) = g • b) :
+    b ∉ ⋃ γ : Γ, baseAction γ ⁻¹' closedHoroball H := by
+  intro hmem
+  obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hmem
+  obtain ⟨g, hg⟩ := hb
+  have hP := horoballPreciselyInvariant (R := 1/2) le_rfl
+  have hp : baseAction γ b ∈ horoball (1/2) := lt_of_lt_of_le hH hγ
+  have key : ∀ (e : Γ) (n : ℕ), 0 < n → e ^ n = 1 → e • (g • b) = g • b → e = 1 := by
+    intro e n hn hen hfix
+    set t := γ * g⁻¹
+    have hfp : baseAction (t * e * t⁻¹) (baseAction γ b) = baseAction γ b := by
+      rw [← Γ_smul_def, ← Γ_smul_def, mul_smul, mul_smul, show t⁻¹ • γ • b = g • b by
+        rw [smul_smul, mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one], hfix, smul_smul,
+        mul_assoc, inv_mul_cancel, mul_one]
+    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp (hP _ _ hp (by rw [hfp]; exact hp))
+    have hpow : a₀ ^ (k * n) = 1 := by
+      rw [zpow_mul, hk, zpow_natCast, conj_pow, hen, mul_one, mul_inv_cancel]
+    have hre := re_cuspCoord_a₀_zpow (k * n) (baseAction γ b)
+    rw [hpow, map_one] at hre
+    have hk0 : k = 0 := by
+      have h1 : ((k * n : ℤ) : ℝ) = 0 := by
+        change (cuspCoord (baseAction γ b)).re = _ at hre
+        linarith
+      have h2 : (k * n : ℤ) = 0 := by exact_mod_cast h1
+      rcases mul_eq_zero.mp h2 with h | h
+      · exact h
+      · exact absurd h (by exact_mod_cast hn.ne')
+    rw [hk0, zpow_zero] at hk
+    have : e = t⁻¹ * (t * e * t⁻¹) * t := by group
+    rw [this, ← hk]
+    group
+  rcases hg with hg | hg
+  · have h1 := key a₁ 3 (by norm_num) a₁_pow_three hg
+    have := congrArg (fun g => (homologyRep g : M4)) h1
+    simp only [homologyRep_a₁, A₁gl_val, map_one, Units.val_one] at this
+    exact absurd this (by decide)
+  · have h1 := key a₂ 4 (by norm_num) a₂_pow_four hg
+    have := congrArg (fun g => (homologyRep g : M4)) h1
+    simp only [homologyRep_a₂, A₂gl_val, map_one, Units.val_one] at this
+    exact absurd this (by decide)
+
+
+/-- The normalizing open comparison into the open center of the normal form. -/
+private def normalOpenN (D : AnnularAttachment) (ell : ℤ) (h : SmoothTranslationLift) :
+    (residueData D.r₁ D.r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+      (residueData (D.normalForm ell).r₁ (D.normalForm ell).r₂).OpenCenter :=
+  normalOpen D.r₁ D.r₂ h
+
+private theorem normalOpenN_apply (D : AnnularAttachment) (ell : ℤ) (h : SmoothTranslationLift)
+    (y : (residueData D.r₁ D.r₂).OpenCenter) :
+    D.normalOpenN ell h y = normalOpen D.r₁ D.r₂ h y := rfl
+
+/-- The identification of the gluing annuli `([x, s], r) ↦ ([S_z x, s], r)`. -/
+private def overlapMap (D : AnnularAttachment) (ell : ℤ) (q : D.Overlap) :
+    (D.normalForm ell).Overlap :=
+  ⟨(normalBoundary D.r₁ D.r₂ q.1.1, q.1.2), q.2⟩
+
+private def overlapInv (D : AnnularAttachment) (ell : ℤ) (q : (D.normalForm ell).Overlap) :
+    D.Overlap :=
+  ⟨((normalBoundary D.r₁ D.r₂).symm q.1.1, q.1.2), q.2⟩
+
+private theorem overlapMap_apply (D : AnnularAttachment) (ell : ℤ) (q : D.Overlap) :
+    D.overlapMap ell q = ⟨(normalBoundary D.r₁ D.r₂ q.1.1, q.1.2), q.2⟩ := rfl
+
+private theorem overlapInv_apply (D : AnnularAttachment) (ell : ℤ)
+    (q : (D.normalForm ell).Overlap) :
+    D.overlapInv ell q = ⟨((normalBoundary D.r₁ D.r₂).symm q.1.1, q.1.2), q.2⟩ := rfl
+
+/-- The identification of the gluing annuli as an equivalence. -/
+private def overlapEquiv (D : AnnularAttachment) (ell : ℤ) :
+    D.Overlap ≃ (D.normalForm ell).Overlap where
+  toFun := D.overlapMap ell
+  invFun := D.overlapInv ell
+  left_inv q := by
+    rw [overlapMap_apply, overlapInv_apply]
+    exact Subtype.ext (Prod.ext ((normalBoundary D.r₁ D.r₂).symm_apply_apply _) rfl)
+  right_inv q := by
+    rw [overlapInv_apply, overlapMap_apply]
+    exact Subtype.ext (Prod.ext ((normalBoundary D.r₁ D.r₂).apply_symm_apply _) rfl)
+
+private theorem overlapEquiv_point (D : AnnularAttachment) (ell : ℤ) (x : Fin 4 → ℝ) (s : ℝ)
+    (r : Collar) (hr : D.lo < (r:ℝ) ∧ (r:ℝ) < D.hi) :
+    D.overlapEquiv ell
+        ⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r), hr⟩ =
+      ⟨(nativeData.point (residueCuspShift 0 0)
+        (integerLattice.mkQ ((realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec x)) s, r), hr⟩ := by
+  change D.overlapMap ell _ = _
+  rw [overlapMap_apply]
+  exact Subtype.ext (Prod.ext (normalBoundary_point _ _ x s) rfl)
+
+
+/-- The normalizing diffeomorphism of the truncated assemblies, built from the open comparison
+`[b, x] ↦ [b, S_z x + h(b)]`, a relative cap shear and the boundary identification. -/
+private theorem normal_diffeomorph (D : AnnularAttachment) (h : SmoothTranslationLift) (u : Λ)
+    (J : Set ℝ) (hJ : Set.Icc D.lo D.hi ⊆ J)
+    (hlift : ∀ (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+      h.lift (horoPoint (1/2) (by norm_num) s r) = normalLift (D.lambda 0) (s, r) -
+        (realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec (D.lift (s, r)) + fun i => (u i : ℝ)) :
+    ∃ F : D.Space ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ (D.normalForm (D.lambda 0)).Space,
+      SmoothOrientation.Preserving D.orientation (D.normalForm (D.lambda 0)).orientation F ∧
+      (∀ x, (D.normalForm (D.lambda 0)).projection (F x)=D.projection x) ∧
+      (∀ x k, F x ∈ (D.normalForm (D.lambda 0)).DivisorStratum k ↔ x ∈ D.DivisorStratum k) ∧
+      (∀ (p : D.openPart) (q : (D.normalForm (D.lambda 0)).openPart),
+        q.val = D.normalOpenN (D.lambda 0) h p.val →
+        F (_root_.Glue.inl D.left D.right p) = _root_.Glue.inl (D.normalForm (D.lambda 0)).left
+          (D.normalForm (D.lambda 0)).right q) := by
+  obtain ⟨C, hCo, hCh, hCs, J', -, hJ'1, -, hJ'f⟩ := native_relative_cap_shear (4*D.r₁+3*D.r₂)
+    D.lo D.hi (D.a_pos.trans D.a_lo) D.lo_hi (D.hi_b.trans D.b_one)
+  have hΦU : ∀ y, D.normalOpenN (D.lambda 0) h y ∈ (D.normalForm (D.lambda 0)).openPart ↔
+      y ∈ D.openPart :=
+    fun y => not_congr (normalOpen_end D.r₁ D.r₂ h D.lo y)
+  have hCU : ∀ y, C y ∈ (D.normalForm (D.lambda 0)).capPart ↔ y ∈ D.capPart := fun y => by
+    change ‖ToricCap.capHeight (C y)‖ < D.hi ↔ ‖ToricCap.capHeight y‖ < D.hi
+    rw [hCh]
+  have hu0 : integerLattice.mkQ (fun i => (u i : ℝ)) = 0 :=
+    (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
+  have he : ∀ q, restrictDiffeo (D.normalOpenN (D.lambda 0) h) D.openPart _ hΦU (D.left q) =
+      (D.normalForm (D.lambda 0)).left (D.overlapEquiv (D.lambda 0) q) := by
+    rintro ⟨⟨w, r⟩, hq⟩
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) w
+    apply Subtype.ext
+    rw [restrictDiffeo_val, left_val, left_val, normalOpenN_apply]
+    change normalOpen D.r₁ D.r₂ h (D.translatedEnd
+        ⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r), hq⟩) =
+      (D.normalForm (D.lambda 0)).translatedEnd (D.overlapEquiv (D.lambda 0)
+        ⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r), hq⟩)
+    rw [overlapEquiv_point, D.translatedEnd_point _ _ _ hq, residueEnd_point, normalOpen_point,
+      show (D.normalForm (D.lambda 0)).translatedEnd ⟨(nativeData.point (residueCuspShift 0 0)
+        (integerLattice.mkQ ((realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec x)) s, r), hq⟩ =
+        residueEnd 0 0 (nativeData.point (residueCuspShift 0 0) (integerLattice.mkQ
+          ((realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec x + normalLift (D.lambda 0) (s, r)))
+          s, r) from
+        (D.normalForm (D.lambda 0)).translatedEnd_point _ s r hq,
+      residueEnd_point, hlift s r (hJ ⟨hq.1.le, hq.2.le⟩), ← residueEnd_point, ← residueEnd_point]
+    congr 2
+    rw [Matrix.mulVec_add, show ∀ a b c d : Fin 4 → ℝ, a + b + (c - b + d) = (a + c) + d from
+      fun a b c d => by abel, map_add, hu0, add_zero]
+  have hf : ∀ q, restrictDiffeo C D.capPart _ hCU (D.right q) =
+      (D.normalForm (D.lambda 0)).right (D.overlapEquiv (D.lambda 0) q) := by
+    rintro ⟨⟨w, r⟩, hq⟩
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) w
+    apply Subtype.ext
+    rw [restrictDiffeo_val, right_val, right_val]
+    change C (residueCollar D.r₁ D.r₂
+        (nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r)) =
+      residueCollar 0 0 (D.overlapEquiv (D.lambda 0)
+        ⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r), hq⟩).1
+    rw [overlapEquiv_point]
+    change _ = residueCollar 0 0 (nativeData.point (residueCuspShift 0 0)
+      (integerLattice.mkQ ((realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec x)) s, r)
+    rw [residueCollar_point, residueCollar_point,
+      hJ'f _ _ x s r (hJ'1 ⟨hq.1.le, hq.2.le⟩), residueCollarLift, residueCollarLift,
+      residueCuspShift_normal]
+  let F := _root_.Glue.pieceDiffeomorph D.left D.right (D.normalForm (D.lambda 0)).left
+    (D.normalForm (D.lambda 0)).right
+    (restrictDiffeo (D.normalOpenN (D.lambda 0) h) D.openPart _ hΦU)
+    (restrictDiffeo C D.capPart _ hCU) (D.overlapEquiv (D.lambda 0)) he hf
+    ⟨D.charts, D.manifold.2.2.2.1, D.manifold.2.2.2.2⟩
+    ⟨(D.normalForm (D.lambda 0)).charts, (D.normalForm (D.lambda 0)).manifold.2.2.2.1,
+      (D.normalForm (D.lambda 0)).manifold.2.2.2.2⟩
+  refine ⟨F, ?_, ?_, ?_, fun p q hpq => ?_⟩
+  · have := (residue_manifold D.r₁ D.r₂).1
+    have := (residue_manifold (D.normalForm (D.lambda 0)).r₁ (D.normalForm (D.lambda 0)).r₂).1
+    obtain ⟨-, -, hDM, hinlD, hinrD⟩ := D.manifold
+    obtain ⟨-, -, hNM, hinlN, hinrN⟩ := (D.normalForm (D.lambda 0)).manifold
+    have hoD := D.orientation_inclusions
+    have hoN := (D.normalForm (D.lambda 0)).orientation_inclusions
+    let K := restrictDiffeo (D.normalOpenN (D.lambda 0) h) D.openPart _ hΦU
+    let L := restrictDiffeo C D.capPart _ hCU
+    -- the cap piece preserves orientations
+    have hL : SmoothOrientation.Preserving
+        (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+        (SmoothOrientation.restrict nativeCapOrientation (D.normalForm (D.lambda 0)).capPart)
+        L := by
+      intro y
+      have h1 := preserving_comp_at (SmoothOrientation.restrict nativeCapOrientation D.capPart)
+        nativeCapOrientation nativeCapOrientation (f := Subtype.val) (g := C)
+        contMDiff_subtype_val.contMDiffAt C.contMDiff.contMDiffAt
+        (SmoothOrientation.restrict_inclusion _ _ y) (hCo y.1)
+      have h2 := preservingAt_congr _ _ (f := C ∘ Subtype.val) (g := Subtype.val ∘ L)
+        (Filter.Eventually.of_forall fun z => (restrictDiffeo_val _ _ _ _ z).symm) h1
+      exact preserving_of_comp_left _ _ nativeCapOrientation (f := L) (g := Subtype.val)
+        L.contMDiff.contMDiffAt contMDiff_subtype_val.contMDiffAt
+        (SmoothOrientation.restrict_inclusion _ _ (L y)) h2
+    -- hence `F` preserves orientations on the cap piece
+    have hFr := fun y : D.capPart =>
+      (SmoothOrientation.preserving_comp_iff_at
+        (SmoothOrientation.restrict nativeCapOrientation D.capPart) D.orientation
+        (D.normalForm (D.lambda 0)).orientation (f := _root_.Glue.inr D.left D.right) (g := F)
+        (hinrD y).contMDiffAt F.contMDiff.contMDiffAt (hoD.2 y)).mpr
+        (preservingAt_congr _ _ (f := _root_.Glue.inr (D.normalForm (D.lambda 0)).left
+            (D.normalForm (D.lambda 0)).right ∘ L) (g := F ∘ _root_.Glue.inr D.left D.right)
+          (Filter.Eventually.of_forall fun _ => rfl)
+          (preserving_comp_at _ _ (D.normalForm (D.lambda 0)).orientation (f := L)
+            (g := _root_.Glue.inr (D.normalForm (D.lambda 0)).left
+              (D.normalForm (D.lambda 0)).right)
+            L.contMDiff.contMDiffAt (hinrN (L y)).contMDiffAt (hL y) (hoN.2 (L y))))
+    -- at a point of the gluing annulus the open comparison preserves orientations
+    obtain ⟨q₀⟩ := D.overlapNonempty
+    have hx₀ := hFr (D.right q₀)
+    rw [← _root_.Glue.inl_eq_inr] at hx₀
+    have h1 := (SmoothOrientation.preserving_comp_iff_at
+      (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart) D.orientation
+      (D.normalForm (D.lambda 0)).orientation (f := _root_.Glue.inl D.left D.right) (g := F)
+      (hinlD _).contMDiffAt F.contMDiff.contMDiffAt (hoD.1 _)).mp hx₀
+    have h2 := preservingAt_congr _ _ (f := F ∘ _root_.Glue.inl D.left D.right)
+      (g := _root_.Glue.inl (D.normalForm (D.lambda 0)).left (D.normalForm (D.lambda 0)).right ∘ K)
+      (Filter.Eventually.of_forall fun _ => rfl) h1
+    have h3 := preserving_of_comp_left _
+      (SmoothOrientation.restrict (residueOrientation (D.normalForm (D.lambda 0)).r₁
+        (D.normalForm (D.lambda 0)).r₂) (D.normalForm (D.lambda 0)).openPart)
+      (D.normalForm (D.lambda 0)).orientation (f := K)
+      (g := _root_.Glue.inl (D.normalForm (D.lambda 0)).left (D.normalForm (D.lambda 0)).right)
+      K.contMDiff.contMDiffAt (hinlN _).contMDiffAt (hoN.1 _) h2
+    have h4 := preserving_comp_at _ _ (residueOrientation (D.normalForm (D.lambda 0)).r₁
+        (D.normalForm (D.lambda 0)).r₂) (f := K) (g := Subtype.val)
+      K.contMDiff.contMDiffAt contMDiff_subtype_val.contMDiffAt h3
+      (SmoothOrientation.restrict_inclusion _ _ _)
+    have h5 := preservingAt_congr _ _ (f := Subtype.val ∘ K)
+      (g := D.normalOpenN (D.lambda 0) h ∘ Subtype.val)
+      (Filter.Eventually.of_forall fun z => restrictDiffeo_val _ _ _ _ z) h4
+    have h6 := (SmoothOrientation.preserving_comp_iff_at
+      (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+      (residueOrientation D.r₁ D.r₂)
+      (residueOrientation (D.normalForm (D.lambda 0)).r₁ (D.normalForm (D.lambda 0)).r₂)
+      (f := Subtype.val) (g := D.normalOpenN (D.lambda 0) h) contMDiff_subtype_val.contMDiffAt
+      (D.normalOpenN (D.lambda 0) h).contMDiff.contMDiffAt
+      (SmoothOrientation.restrict_inclusion _ _ _)).mpr h5
+    -- the open center is connected, so the open comparison preserves orientations everywhere
+    have hΦ : SmoothOrientation.Preserving (residueOrientation D.r₁ D.r₂)
+        (residueOrientation (D.normalForm (D.lambda 0)).r₁ (D.normalForm (D.lambda 0)).r₂)
+        (D.normalOpenN (D.lambda 0) h) := by
+      have hcl := SmoothOrientation.isClopen_preserving_points (residueOrientation D.r₁ D.r₂)
+        (residueOrientation (D.normalForm (D.lambda 0)).r₁ (D.normalForm (D.lambda 0)).r₂)
+        (D.normalOpenN (D.lambda 0) h)
+      have huniv := hcl.eq_univ ⟨_, h6⟩
+      intro y
+      have hy : y ∈ (Set.univ : Set _) := Set.mem_univ y
+      rw [← huniv] at hy
+      exact hy
+    have hK : SmoothOrientation.Preserving
+        (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+        (SmoothOrientation.restrict (residueOrientation (D.normalForm (D.lambda 0)).r₁
+          (D.normalForm (D.lambda 0)).r₂) (D.normalForm (D.lambda 0)).openPart) K := by
+      intro p
+      have k1 := preserving_comp_at _ (residueOrientation D.r₁ D.r₂)
+        (residueOrientation (D.normalForm (D.lambda 0)).r₁ (D.normalForm (D.lambda 0)).r₂)
+        (f := Subtype.val) (g := D.normalOpenN (D.lambda 0) h) contMDiff_subtype_val.contMDiffAt
+        (D.normalOpenN (D.lambda 0) h).contMDiff.contMDiffAt
+        (SmoothOrientation.restrict_inclusion _ _ p) (hΦ p.1)
+      have k2 := preservingAt_congr _ _ (f := D.normalOpenN (D.lambda 0) h ∘ Subtype.val)
+        (g := Subtype.val ∘ K)
+        (Filter.Eventually.of_forall fun z => (restrictDiffeo_val _ _ _ _ z).symm) k1
+      exact preserving_of_comp_left _ _ _ (f := K) (g := Subtype.val) K.contMDiff.contMDiffAt
+        contMDiff_subtype_val.contMDiffAt (SmoothOrientation.restrict_inclusion _ _ (K p)) k2
+    have hFl := fun p : D.openPart =>
+      (SmoothOrientation.preserving_comp_iff_at
+        (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart) D.orientation
+        (D.normalForm (D.lambda 0)).orientation (f := _root_.Glue.inl D.left D.right) (g := F)
+        (hinlD p).contMDiffAt F.contMDiff.contMDiffAt (hoD.1 p)).mpr
+        (preservingAt_congr _ _ (f := _root_.Glue.inl (D.normalForm (D.lambda 0)).left
+            (D.normalForm (D.lambda 0)).right ∘ K) (g := F ∘ _root_.Glue.inl D.left D.right)
+          (Filter.Eventually.of_forall fun _ => rfl)
+          (preserving_comp_at _ _ (D.normalForm (D.lambda 0)).orientation (f := K)
+            (g := _root_.Glue.inl (D.normalForm (D.lambda 0)).left
+              (D.normalForm (D.lambda 0)).right)
+            K.contMDiff.contMDiffAt (hinlN (K p)).contMDiffAt (hK p) (hoN.1 (K p))))
+    intro x
+    rcases _root_.Glue.exists_rep x with ⟨p, rfl⟩ | ⟨y, -, rfl⟩
+    · exact hFl p
+    · exact hFr y
+  · intro x
+    rcases _root_.Glue.exists_rep x with ⟨p, rfl⟩ | ⟨y, -, rfl⟩
+    · change (D.normalForm (D.lambda 0)).projection (_root_.Glue.inl _ _
+        (restrictDiffeo (D.normalOpenN (D.lambda 0) h) D.openPart _ hΦU p)) = _
+      rw [projection, projection, _root_.Glue.lift_inl, _root_.Glue.lift_inl, restrictDiffeo_val,
+        normalOpenN_apply]
+      exact congrArg _ (normalOpen_base D.r₁ D.r₂ h p.1)
+    · change (D.normalForm (D.lambda 0)).projection (_root_.Glue.inr _ _
+        (restrictDiffeo C D.capPart _ hCU y)) = _
+      rw [projection, projection, _root_.Glue.lift_inr, _root_.Glue.lift_inr, restrictDiffeo_val]
+      simp only [ToricCap.capProjection, ToricCap.depth, hCh]
+  · intro x k
+    constructor
+    · rintro ⟨p', hp', hpx⟩
+      refine ⟨(restrictDiffeo C D.capPart _ hCU).symm p', ?_, ?_⟩
+      · rw [restrictDiffeo_symm_val]
+        have := hCs (C.symm p'.val) k
+        rw [C.apply_symm_apply] at this
+        exact this.mp hp'
+      · refine F.injective ?_
+        change _root_.Glue.inr _ _ (restrictDiffeo C D.capPart _ hCU
+          ((restrictDiffeo C D.capPart _ hCU).symm p')) = F x
+        rw [Diffeomorph.apply_symm_apply, hpx]
+    · rintro ⟨p, hp, rfl⟩
+      exact ⟨restrictDiffeo C D.capPart _ hCU p,
+        by rw [restrictDiffeo_val]; exact (hCs p.val k).mpr hp, rfl⟩
+  change _root_.Glue.inl _ _ (restrictDiffeo (D.normalOpenN (D.lambda 0) h) D.openPart _ hΦU p) = _
+  congr 1
+  exact Subtype.ext ((restrictDiffeo_val _ _ _ _ p).trans hpq.symm)
+
+
+theorem smooth_normal_form (D : AnnularAttachment) :
+  GaugeEquivalent D (D.normalForm (D.lambda 0)) ∧
+  ∃ z n₁ n₂ : ℤ, ∃ h : SmoothTranslationLift,
+    z=4*D.r₁+3*D.r₂ ∧ TransportedMarks D z n₁ n₂ h ∧
+    ∃ F : D.Space ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ (D.normalForm (D.lambda 0)).Space,
+      SmoothOrientation.Preserving D.orientation (D.normalForm (D.lambda 0)).orientation F ∧
+      (∀ x, (D.normalForm (D.lambda 0)).projection (F x)=D.projection x) ∧
+      (∀ x k, F x ∈ (D.normalForm (D.lambda 0)).DivisorStratum k ↔ x ∈ D.DivisorStratum k) ∧
+      ∃ U : Set UpperHalfPlane, IsOpen U ∧
+        (∀ b, (∃ g : Γ, a₁ • (g • b)=g • b ∨ a₂ • (g • b)=g • b) → b ∈ U) ∧
+        (∀ g : Γ, ∀ b ∈ U, g • b ∈ U) ∧
+        ∀ b ∈ U, ∀ x : Fin 4 → ℝ,
+          ∃ p : D.openPart, p.val=(residueData D.r₁ D.r₂).openCenterMk (b,x) ∧
+          ∃ q : (D.normalForm (D.lambda 0)).openPart,
+            q.val=(residueData 0 0).openCenterMk (b,(realMat (shearMatrix z)).mulVec x+h.lift b) ∧
+            F (_root_.Glue.inl D.left D.right p)=
+              _root_.Glue.inl (D.normalForm (D.lambda 0)).left (D.normalForm (D.lambda 0)).right q := by
+  obtain ⟨h, hcl, u, J, -, hJ, -, hlift⟩ := normal_translation D
+  obtain ⟨F, hFo, hFp, hFs, hFl⟩ := normal_diffeomorph D h u J hJ hlift
+  have hlo0 : 0 < D.lo := D.a_pos.trans D.a_lo
+  have hlo1 : D.lo < 1 := D.lo_hi.trans (D.hi_b.trans D.b_one)
+  have hH : (1/2 : ℝ) < (1/2)/D.lo := by
+    rw [lt_div_iff₀ hlo0]; linarith
+  refine ⟨gauge_normal D, 4*D.r₁+3*D.r₂, -(D.r₁+D.r₂), D.r₁+D.r₂, h, rfl, ⟨by ring, by ring, hcl,
+    fun x => (native_shear_marks _ x).1, fun x y => (native_shear _ 0 x y).2.2.2.2.1, fun i => ?_,
+    ?_, ?_, (global_translation_finite_lifts 0 0 h).2.2.1,
+    (global_translation_finite_lifts 0 0 h).2.2.2⟩,
+    F, hFo, hFp, hFs, (⋃ γ : Γ, baseAction γ ⁻¹' closedHoroball ((1/2)/D.lo))ᶜ,
+    (isClosed_iUnion_closedHoroball (by norm_num) hH
+      (horoballPreciselyInvariant le_rfl)).isOpen_compl, fun b hb => fixed_not_mem hH hb,
+    fun g b hb hgb => ?_, fun b hb x => ?_⟩
+  · obtain ⟨h1, h2, h3⟩ := (native_shear_marks (4*D.r₁+3*D.r₂) 0).2
+    fin_cases i
+    · exact h1
+    · exact h3
+    · change (shearMatrix _).mulVec (-eδ) = -eδ
+      rw [Matrix.mulVec_neg, h2]
+  · rw [(shear_fillings (4*D.r₁+3*D.r₂) D.r₁ D.r₂).1]
+    simp only [fillingVector]
+    rw [zero_smul, add_zero, show D.r₁ - (4*D.r₁+3*D.r₂) = 3 * -(D.r₁+D.r₂) by ring]
+  · rw [(shear_fillings (4*D.r₁+3*D.r₂) D.r₁ D.r₂).2]
+    simp only [fillingVector]
+    rw [zero_smul, add_zero, show D.r₂ + (4*D.r₁+3*D.r₂) = 4 * (D.r₁+D.r₂) by ring]
+  · obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hgb
+    refine hb (Set.mem_iUnion.mpr ⟨γ * g, ?_⟩)
+    rw [Set.mem_preimage, map_mul, Homeomorph.mul_apply]
+    exact hγ
+  · have hp : (residueData D.r₁ D.r₂).openCenterMk (b, x) ∈ D.openPart := fun hm =>
+      hb (end_base D.r₁ D.r₂ hm)
+    have hq : (residueData 0 0).openCenterMk
+        (b, (realMat (shearMatrix (4*D.r₁+3*D.r₂))).mulVec x + h.lift b) ∈
+        (D.normalForm (D.lambda 0)).openPart := fun hm => hb (end_base 0 0 hm)
+    exact ⟨⟨_, hp⟩, rfl, ⟨_, hq⟩, rfl, hFl _ _ (normalOpen_point D.r₁ D.r₂ h b x).symm⟩
+
+
+theorem gauge_orbits (D E : AnnularAttachment) : GaugeEquivalent D E ↔ D.lambda 0=E.lambda 0 := by
+  constructor
+  · intro h
+    induction h with
+    | rel _ _ h => exact gauge_step_preserves_first _ _ h
+    | refl => rfl
+    | symm _ _ _ ih => exact ih.symm
+    | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  · intro hl
+    -- a common larger window for the two normal forms
+    let G : AnnularAttachment :=
+      { r₁ := 0
+        r₂ := 0
+        a := min D.a E.a
+        lo := (min D.a E.a + min D.lo E.lo)/2
+        hi := (max D.hi E.hi + max D.b E.b)/2
+        b := max D.b E.b
+        a_pos := lt_min D.a_pos E.a_pos
+        a_lo := by
+          have := lt_min (min_le_left D.a E.a |>.trans_lt D.a_lo)
+            (min_le_right D.a E.a |>.trans_lt E.a_lo)
+          linarith
+        lo_hi := by
+          have h1 := min_le_left D.lo E.lo
+          have h2 := le_max_left D.hi E.hi
+          linarith [D.lo_hi, D.hi_b, le_max_left D.b E.b, min_le_left D.a E.a, D.a_lo]
+        hi_b := by
+          have := max_lt (D.hi_b.trans_le (le_max_left D.b E.b))
+            (E.hi_b.trans_le (le_max_right D.b E.b))
+          linarith
+        b_one := max_lt D.b_one E.b_one
+        lift := normalLift (D.lambda 0)
+        smooth := (normalLift_smooth _).contDiffOn
+        lambda := D.lambda 0 • eγ
+        equivariant := fun s r _ => normalLift_equivariant _ s r }
+    have hmin : min D.a E.a < min D.lo E.lo :=
+      lt_min ((min_le_left _ _).trans_lt D.a_lo) ((min_le_right _ _).trans_lt E.a_lo)
+    have hmax : max D.hi E.hi < max D.b E.b :=
+      max_lt (D.hi_b.trans_le (le_max_left _ _)) (E.hi_b.trans_le (le_max_right _ _))
+    have hGD : GaugeStep G (D.normalForm (D.lambda 0)) :=
+      Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, min_le_left _ _, le_max_left _ _,
+        show (min D.a E.a + min D.lo E.lo)/2 < D.lo by linarith [min_le_left D.lo E.lo],
+        show D.hi < (max D.hi E.hi + max D.b E.b)/2 by linarith [le_max_left D.hi E.hi],
+        fun _ _ _ => rfl⟩)))
+    have hGE : GaugeStep G (E.normalForm (D.lambda 0)) :=
+      Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, min_le_right _ _, le_max_right _ _,
+        show (min D.a E.a + min D.lo E.lo)/2 < E.lo by linarith [min_le_right D.lo E.lo],
+        show E.hi < (max D.hi E.hi + max D.b E.b)/2 by linarith [le_max_right D.hi E.hi],
+        fun _ _ _ => rfl⟩)))
+    have hD := gauge_normal D
+    have hE := gauge_normal E
+    rw [← hl] at hE
+    exact (hD.trans _ _ _ (Relation.EqvGen.rel _ _ hGD).symm).trans _ _ _
+      ((Relation.EqvGen.rel _ _ hGE).trans _ _ _ hE.symm)
+
+end AnnularAttachment
+
+end Gauge
+
+/-! ### The exact native receipt -/
+
+section Receipt
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+
+/-- The shear `S_0` is the identity. -/
+private theorem shear_zero_mulVec (x : Fin 4 → ℝ) : (realMat (shearMatrix 0)).mulVec x = x := by
+  rw [realMat_shear_mulVec]
+  funext i
+  fin_cases i <;> simp
+
+/-- The residue cusp shift of the residues `(0, 0)` is the paper's `c₀`. -/
+private theorem residueCuspShift_zero : residueCuspShift 0 0 = paperData.cuspShift := by
+  rw [(residue_cusp_shift_formula 0 0).1]
+  simp
+
+/-- The native open comparison of the residues `(0, 0)`: the normalizing shear `S_0 = 1`. -/
+def nativeZeroOpen : (residueData 0 0).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ OpenCenter :=
+  normalizeOpen 0 0
+
+/-- The native open comparison is the identity on representatives. -/
+theorem nativeZeroOpen_point (p : Total 4) : nativeZeroOpen ((residueData 0 0).openCenterMk p)=openCenterMk p := by
+  obtain ⟨b, x⟩ := p
+  change normalizeOpen 0 0 ((residueData 0 0).openCenterMk (b, x)) = _
+  rw [normalizeOpen_point, show (4*0+3*0 : ℤ) = 0 by norm_num, shear_zero_mulVec]
+
+/-- The native open comparison preserves the orientations: in the quotient charts it is a deck
+transformation of `ℍ × ℝ⁴`, of positive Jacobian determinant. -/
+theorem nativeZeroOpen_orientation :
+  SmoothOrientation.Preserving (residueOrientation 0 0) nativeOpenOrientation nativeZeroOpen := by
+  intro y
+  have hqr := (residueHypotheses 0 0).isQuotientCoveringMap
+  have hqn := isQuotientCoveringMap_openCenterMk
+  have := (residue_manifold 0 0).1
+  let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
+  set c := chartAt ModelSpace y with hc
+  set d := chartAt ModelSpace (nativeZeroOpen y) with hd
+  have hne := det_ne_zero_of_leftInverse (T := nativeZeroOpen) (R := nativeZeroOpen.symm) (w := y)
+    nativeZeroOpen.contMDiff.contMDiffAt nativeZeroOpen.symm.contMDiff.contMDiffAt
+    (Eventually.of_forall fun z => nativeZeroOpen.symm_apply_apply z) y (nativeZeroOpen y)
+    (mem_chart_source _ _) (mem_chart_source _ _)
+  have hmem : c y ∈ oph.target := by
+    have := c.map_source (mem_chart_source ModelSpace y)
+    change _ ∈ ((CoveringQuotient.localInverse hqr _).trans oph).target at this
+    rw [OpenPartialHomeomorph.trans_target] at this
+    exact this.1
+  have hsymm : ∀ w, c.symm w = (residueData 0 0).openCenterMk (oph.symm w) := fun w =>
+    congrFun (CoveringQuotient.chart_symm (E := ModelSpace) hqr y) w
+  have hq₀ : (residueData 0 0).openCenterMk (oph.symm (c y)) = y := by
+    rw [← hsymm]
+    exact c.left_inv (mem_chart_source _ _)
+  have hp : openCenterMk (oph.symm (c y)) ∈ (CoveringQuotient.localInverse hqn
+      (CoveringQuotient.representative hqn (nativeZeroOpen y))).source := by
+    rw [← nativeZeroOpen_point, hq₀]
+    have := mem_chart_source ModelSpace (nativeZeroOpen y)
+    change _ ∈ ((CoveringQuotient.localInverse hqn _).trans oph).source at this
+    rw [OpenPartialHomeomorph.trans_source] at this
+    exact this.1
+  obtain ⟨g, hg⟩ := localInverse_germ paperData hqn _ _ hp
+  obtain ⟨m, γ', c', hgc⟩ := totalChart_deck paperData g
+  have hgerm : (d ∘ nativeZeroOpen ∘ c.symm) =ᶠ[𝓝 (c y)] affineChart m (paperData.linRepReal γ') c' := by
+    have hfun : (d ∘ nativeZeroOpen ∘ c.symm : ModelSpace → ModelSpace) = totalChart ∘
+        (CoveringQuotient.localInverse hqn (CoveringQuotient.representative hqn (nativeZeroOpen y)) ∘
+          openCenterMk) ∘ oph.symm := by
+      funext w
+      simp only [Function.comp_apply]
+      rw [hsymm, nativeZeroOpen_point]
+      rfl
+    rw [hfun]
+    have hcs : ContinuousAt oph.symm (c y) := oph.continuousAt_symm hmem
+    filter_upwards [hcs.preimage_mem_nhds hg, oph.open_target.mem_nhds hmem] with w hw1 hw2
+    simp only [mem_preimage, Set.mem_ofPred_eq] at hw1
+    simp only [Function.comp_apply]
+    rw [show (CoveringQuotient.localInverse hqn (CoveringQuotient.representative hqn
+      (nativeZeroOpen y))) (openCenterMk (oph.symm w)) = g • oph.symm w from hw1, hgc]
+    congr 1
+    exact oph.right_inv hw2
+  have him : 0 < (c y 0).im := by
+    have : c y ∈ Set.range totalChart := by simpa [oph] using hmem
+    rwa [range_totalChart] at this
+  have hpos : 0 < LinearMap.det (fderiv ℝ (d ∘ nativeZeroOpen ∘ c.symm) (c y)).toLinearMap := by
+    rw [hgerm.fderiv_eq]
+    refine lt_of_le_of_ne (det_affineChart_nonneg m _ c' him
+      (by rw [det_linRepReal paperData A₁_det_eq_one A₂_det_eq_one]; norm_num)) ?_
+    rw [← hgerm.fderiv_eq]
+    exact Ne.symm hne
+  show (0:ℝ) < -1 * _ * -1
+  linarith
+
+/-- The inclusion of an open subset is a local diffeomorphism. -/
+private theorem isLocalDiffeomorph_subtypeVal {M : Type*} [TopologicalSpace M]
+    [ChartedSpace ModelSpace M] (R : TopologicalSpace.Opens M) [Nonempty R] :
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (Subtype.val : R → M) := by
+  have hRe : IsOpenEmbedding (Subtype.val : R → M) := R.isOpen.isOpenEmbedding_subtypeVal
+  refine isLocalDiffeomorph_of_isOpenEmbedding hRe contMDiff_subtype_val ?_
+  intro y hy
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  apply (ContMDiffAt.subtypeVal_comp_iff R _ y).mp
+  refine contMDiffAt_id.congr_of_eventuallyEq ?_
+  filter_upwards [hRe.isOpen_range.mem_nhds hy] with z hz
+  obtain ⟨z', rfl⟩ := hz
+  simp [hRe.toOpenPartialHomeomorph_left_inv]
+
+/-- Both inclusions of the pieces of the closed center are local diffeomorphisms. -/
+private theorem native_inclusions_localDiffeo :
+    letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+    letI : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (toricCuspCap.inclusion 0) ∧
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (toricCuspCap.capInclusion 0) := by
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  have hl := toricCuspCap.cuspEnd_isOpenEmbedding
+  have hr := toricCuspCap.shearedCollar_isOpenEmbedding 0
+  have hLR : ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionLR hl (toricCuspCap.shearedCollar 0)) (Set.range toricCuspCap.cuspEnd) :=
+    ToricCap.contMDiffOn_transitionLR (1/2) le_rfl
+  have hRL : ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionRL hr toricCuspCap.cuspEnd) (Set.range (toricCuspCap.shearedCollar 0)) :=
+    ToricCap.contMDiffOn_transitionRL (1/2) le_rfl
+  let R : TopologicalSpace.Opens OpenCenter := ⟨Set.range toricCuspCap.cuspEnd, hl.isOpen_range⟩
+  have : Nonempty R := ⟨⟨toricCuspCap.cuspEnd (Classical.arbitrary _), Set.mem_range_self _⟩⟩
+  let φ : (_root_.Center.Native.MappingTorus × Collar) ≃ₜ R := hl.isEmbedding.toHomeomorph
+  let _ : ChartedSpace ModelSpace (_root_.Center.Native.MappingTorus × Collar) := φ.symm.chartedSpace
+  obtain ⟨hφsymm, hφs⟩ := Glue.pushed_homeomorph_smooth (I := 𝓘(ℝ,ModelSpace)) φ.symm
+  let Δ : R ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ (_root_.Center.Native.MappingTorus × Collar) :=
+    { toEquiv := φ.symm.toEquiv
+      contMDiff_toFun := hφsymm.contMDiff
+      contMDiff_invFun := hφs }
+  have hφ : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ φ :=
+    Δ.symm.isLocalDiffeomorph
+  have hval := isLocalDiffeomorph_subtypeVal R
+  have hleftLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.cuspEnd :=
+    fun q => IsLocalDiffeomorphAt.comp (hf := hφ q) (hg := hval (φ q))
+  let T : PartialDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) OpenCenter toricCuspCap.Cap ∞ :=
+    { toFun := Glue.transitionLR hl (toricCuspCap.shearedCollar 0)
+      invFun := Glue.transitionRL hr toricCuspCap.cuspEnd
+      source := Set.range toricCuspCap.cuspEnd
+      target := Set.range (toricCuspCap.shearedCollar 0)
+      map_source' := by
+        rintro _ ⟨q, rfl⟩
+        exact ⟨q, (Glue.transitionLR_apply (he := hl) q).symm⟩
+      map_target' := by
+        rintro _ ⟨q, rfl⟩
+        exact ⟨q, (Glue.transitionRL_apply (hf := hr) q).symm⟩
+      left_inv' := by
+        rintro _ ⟨q, rfl⟩
+        rw [Glue.transitionLR_apply, Glue.transitionRL_apply]
+      right_inv' := by
+        rintro _ ⟨q, rfl⟩
+        rw [Glue.transitionRL_apply, Glue.transitionLR_apply]
+      open_source := hl.isOpen_range
+      open_target := hr.isOpen_range
+      contMDiffOn_toFun := hLR
+      contMDiffOn_invFun := hRL }
+  have hrightLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (toricCuspCap.shearedCollar 0) := by
+    intro q
+    have h := IsLocalDiffeomorphAt.comp (hf := hleftLD q)
+      (hg := T.isLocalDiffeomorphAt _ _ _ (x := toricCuspCap.cuspEnd q) ⟨q, rfl⟩)
+    have e : (T : OpenCenter → toricCuspCap.Cap) ∘ toricCuspCap.cuspEnd = toricCuspCap.shearedCollar 0 :=
+      funext fun q => Glue.transitionLR_apply (he := hl) (f := toricCuspCap.shearedCollar 0) q
+    rwa [e] at h
+  let S := Glue.smoothCharts (𝓘(ℝ,ModelSpace)) _ _ hl hr hleftLD hrightLD
+  have hcs : Glue.gluingCharts (H := ModelSpace) toricCuspCap.cuspEnd (toricCuspCap.shearedCollar 0)
+      hl hr = (toricSmoothZero.chartedSpace : ChartedSpace ModelSpace (ToricClosed 0)) := by
+    unfold Glue.gluingCharts
+    rw [dif_pos ⟨Classical.arbitrary _⟩]
+    rfl
+  have key : ∀ c : ChartedSpace ModelSpace (ToricClosed 0),
+      c = Glue.gluingCharts toricCuspCap.cuspEnd (toricCuspCap.shearedCollar 0) hl hr →
+      (letI := c
+       IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (toricCuspCap.inclusion 0) ∧
+       IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (toricCuspCap.capInclusion 0)) := by
+    rintro c rfl
+    exact ⟨S.left, S.right⟩
+  exact key _ hcs.symm
+
+namespace AnnularAttachment
+
+/-- The normal lift of the class `0` vanishes. -/
+private theorem normalLift_zero (p : ℝ × ℝ) : normalLift 0 p = 0 := by
+  simp [normalLift]
+
+/-- The shift of the normal form of the class `0` is the identity. -/
+private theorem shift_normalForm_zero (D : AnnularAttachment)
+    (w : ResidueBoundary (D.normalForm 0).r₁ (D.normalForm 0).r₂ × Collar) :
+    (D.normalForm 0).shift 1 w = w := by
+  obtain ⟨z, r⟩ := w
+  by_cases hr : (r : ℝ) ∈ Set.Ioo (D.normalForm 0).a (D.normalForm 0).b
+  · obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective
+      (residueCuspShift (D.normalForm 0).r₁ (D.normalForm 0).r₂) z
+    change (D.normalForm 0).shift 1
+        (nativeData.point (residueCuspShift (D.normalForm 0).r₁ (D.normalForm 0).r₂)
+          (integerLattice.mkQ x) s, r) =
+      (nativeData.point (residueCuspShift (D.normalForm 0).r₁ (D.normalForm 0).r₂)
+        (integerLattice.mkQ x) s, r)
+    rw [(D.normalForm 0).shift_point 1 x s r hr,
+      show (D.normalForm 0).lift (s, (r:ℝ)) = 0 from normalLift_zero (s, r), smul_zero, add_zero]
+  · unfold shift
+    exact dif_neg hr
+
+end AnnularAttachment
+
+/-- The boundary identifications of the residues `(0, 0)` with `MT(g₀)` agree. -/
+private theorem zero_boundary (z : ResidueBoundary 0 0) :
+    nativeHomeomorph (boundaryShear 0 0 z) = boundaryHomeomorph 0 0 z := by
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift 0 0) z
+  change nativeHomeomorph (boundaryShear 0 0
+      (nativeData.point (residueCuspShift 0 0) (integerLattice.mkQ x) s)) =
+    boundaryHomeomorph 0 0 (nativeData.point (residueCuspShift 0 0) (integerLattice.mkQ x) s)
+  simp only [boundaryHomeomorph, boundaryShear, Homeomorph.trans_apply]
+  rw [MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk,
+    MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk, map_zero, add_zero]
+  erw [MappingTorus.LatticeModel.Data.untwist_mk, MappingTorus.LatticeModel.Data.untwist_symm_mk,
+    nativeHomeomorph_mk, nativeHomeomorph_mk]
+  have h1 : (shearIntertwiner (4*0+3*0)).realMap x = x := shear_zero_mulVec x
+  have h2 : integerLattice.mkQ x - integerLattice.mkQ (cuspPath (residueCuspShift 0 0) s) +
+      integerLattice.mkQ (cuspPath paperData.cuspShift s) = integerLattice.mkQ x := by
+    have : cuspPath (residueCuspShift 0 0) s = cuspPath paperData.cuspShift s := by
+      change cuspPolynomial (residueCuspShift 0 0) s = cuspPolynomial paperData.cuspShift s
+      rw [residueCuspShift_zero]
+    rw [this, sub_add_cancel]
+  erw [h1, h2]
+
+/-- The boundary identification of the residues `(0, 0)` with `MT(g₀)`. -/
+private def zeroBoundary : ResidueBoundary 0 0 ≃ₜ _root_.Center.Native.MappingTorus :=
+  (boundaryShear 0 0).trans nativeHomeomorph
+
+/-- The native comparison carries the cusp end of the residues `(0, 0)` to the native cusp end. -/
+private theorem zero_end (w : ResidueBoundary 0 0 × Collar) :
+    nativeZeroOpen (residueEnd 0 0 w) = toricCuspCap.cuspEnd (zeroBoundary w.1, w.2) := by
+  change normalizeOpen 0 0 ((normalizeOpen 0 0).symm
+    (toricCusp.toCuspCapData.cuspEnd (zeroBoundary w.1, w.2))) = _
+  rw [Diffeomorph.apply_symm_apply]
+
+/-- The literal collar of the residues `(0, 0)` is the native sheared collar. -/
+private theorem zero_collar (w : ResidueBoundary 0 0 × Collar) :
+    residueCollar 0 0 w = toricCuspCap.shearedCollar 0 (zeroBoundary w.1, w.2) := by
+  rw [ToricCap.shearedCollar_zero toricCusp]
+  change ToricCap.collar (boundaryHomeomorph 0 0 w.1, w.2) =
+    ToricCap.collar (nativeHomeomorph (boundaryShear 0 0 w.1), w.2)
+  rw [zero_boundary]
+
+namespace AnnularAttachment
+
+private theorem normalForm_zero_left (D : AnnularAttachment) (q : (D.normalForm 0).Overlap) :
+    nativeZeroOpen ((D.normalForm 0).left q).1 = toricCuspCap.cuspEnd (zeroBoundary q.1.1, q.1.2) := by
+  change nativeZeroOpen (residueEnd (D.normalForm 0).r₁ (D.normalForm 0).r₂
+    ((D.normalForm 0).shift 1 q.1)) = _
+  rw [shift_normalForm_zero]
+  exact zero_end q.1
+
+private theorem normalForm_zero_right (D : AnnularAttachment) (q : (D.normalForm 0).Overlap) :
+    ((D.normalForm 0).right q).1 = toricCuspCap.shearedCollar 0 (zeroBoundary q.1.1, q.1.2) :=
+  zero_collar q.1
+
+end AnnularAttachment
+
+/-- The native collar transition from the open center (charts of sign `-1`) to the cap (charts of
+sign `+1`) has negative Jacobian determinant: near each point it is the collar transition of an
+annular attachment of the residues `(0, 0)` with vanishing lift, read through the native open
+comparison. -/
+private theorem native_transition :
+    letI : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+    ∀ x ∈ Set.range toricCuspCap.cuspEnd,
+      0 < nativeCapOrientation.sign
+          (chartAt ModelSpace (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding
+            (toricCuspCap.shearedCollar 0) x))
+          (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0) x) *
+        LinearMap.det (fderiv ℝ
+          ((chartAt ModelSpace (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding
+            (toricCuspCap.shearedCollar 0) x)) ∘
+            (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0)) ∘
+            (chartAt ModelSpace x).symm)
+          (chartAt ModelSpace x x)).toLinearMap *
+        nativeOpenOrientation.sign (chartAt ModelSpace x) x := by
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  rintro _ ⟨w, rfl⟩
+  have hr0 := w.2.2.1
+  have hr1 := w.2.2.2
+  let D₀ : AnnularAttachment :=
+    { r₁ := 0, r₂ := 0, a := (w.2:ℝ)/4, lo := (w.2:ℝ)/2, hi := (1 + (w.2:ℝ))/2, b := (3 + (w.2:ℝ))/4
+      a_pos := by positivity
+      a_lo := by linarith
+      lo_hi := by linarith
+      hi_b := by linarith
+      b_one := by linarith
+      lift := fun _ => 0
+      smooth := contDiffOn_const
+      lambda := 0
+      equivariant := fun s r _ => by funext i; simp }
+  let D := D₀.normalForm 0
+  let q : D.Overlap := ⟨(zeroBoundary.symm w.1, w.2),
+    ⟨show (w.2:ℝ)/2 < (w.2:ℝ) by linarith, show (w.2:ℝ) < (1 + (w.2:ℝ))/2 by linarith⟩⟩
+  have hq : nativeZeroOpen (D.left q).1 = toricCuspCap.cuspEnd w := by
+    rw [AnnularAttachment.normalForm_zero_left]
+    change toricCuspCap.cuspEnd (zeroBoundary (zeroBoundary.symm w.1), w.2) = _
+    rw [Homeomorph.apply_symm_apply]
+  rw [← hq]
+  have : Nonempty D.Overlap := ⟨q⟩
+  have : Nonempty D.openPart := ⟨D.left q⟩
+  have : Nonempty D.capPart := ⟨D.right q⟩
+  have := (residue_manifold D.r₁ D.r₂).1
+  have := (residue_manifold 0 0).1
+  have hTD := D.orientation_transition (D.left q) ⟨q, rfl⟩
+  have hTDs : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionLR D.left_openEmbedding D.right) (D.left q) :=
+    (D.contMDiffOn_transitionLR).contMDiffAt (D.left_openEmbedding.isOpen_range.mem_nhds ⟨q, rfl⟩)
+  have h1 := AnnularAttachment.preserving_comp_at
+    (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+    (SmoothOrientation.restrict nativeCapOrientation D.capPart) nativeCapOrientation
+    (f := Glue.transitionLR D.left_openEmbedding D.right) (g := Subtype.val) hTDs
+    contMDiff_subtype_val.contMDiffAt hTD (SmoothOrientation.restrict_inclusion _ _ _)
+  have heq : (Subtype.val ∘ Glue.transitionLR D.left_openEmbedding D.right) =ᶠ[𝓝 (D.left q)]
+      (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0) ∘
+        (nativeZeroOpen ∘ Subtype.val)) := by
+    filter_upwards [D.left_openEmbedding.isOpen_range.mem_nhds ⟨q, rfl⟩] with z hz
+    obtain ⟨q', rfl⟩ := hz
+    simp only [Function.comp_apply]
+    rw [Glue.transitionLR_apply (he := D.left_openEmbedding)]
+    exact (AnnularAttachment.normalForm_zero_right D₀ q').trans
+      ((Glue.transitionLR_apply (he := toricCuspCap.cuspEnd_isOpenEmbedding) _).symm.trans
+        (congrArg _ (AnnularAttachment.normalForm_zero_left D₀ q').symm))
+  have h2 := preservingAt_congr _ _ heq h1
+  have hN : SmoothOrientation.Preserving (residueOrientation D.r₁ D.r₂) nativeOpenOrientation
+      (nativeZeroOpen : (residueData D.r₁ D.r₂).OpenCenter → OpenCenter) := nativeZeroOpen_orientation
+  have hNs : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (nativeZeroOpen : (residueData D.r₁ D.r₂).OpenCenter → OpenCenter) := nativeZeroOpen.contMDiff
+  have h3 := AnnularAttachment.preserving_comp_at
+    (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart)
+    (residueOrientation D.r₁ D.r₂) nativeOpenOrientation (f := Subtype.val) (g := nativeZeroOpen) (x := D.left q)
+    contMDiff_subtype_val.contMDiffAt hNs.contMDiffAt
+    (SmoothOrientation.restrict_inclusion _ _ _) (hN _)
+  have hTs : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0))
+      (nativeZeroOpen (D.left q).1) := by
+    have hLR : ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+        (Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0))
+        (Set.range toricCuspCap.cuspEnd) :=
+      ToricCap.contMDiffOn_transitionLR (1/2) le_rfl
+    refine hLR.contMDiffAt (toricCuspCap.cuspEnd_isOpenEmbedding.isOpen_range.mem_nhds ?_)
+    rw [hq]; exact ⟨w, rfl⟩
+  exact (SmoothOrientation.preserving_comp_iff_at
+    (SmoothOrientation.restrict (residueOrientation D.r₁ D.r₂) D.openPart) nativeOpenOrientation
+    nativeCapOrientation (f := nativeZeroOpen ∘ Subtype.val)
+    (g := Glue.transitionLR toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar 0))
+    (hNs.contMDiffAt.comp (D.left q) (contMDiff_subtype_val (U := D.openPart)).contMDiffAt) hTs h3).mpr h2
+
+/-- The orientation of the closed center `X_0`: the glued orientation of the open center (charts
+of sign `-1`) and the cap (charts of sign `+1`) along the orientation-reversing collar
+transition. -/
+def nativeOrientation :
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  SmoothOrientation.Data ModelSpace (ToricClosed 0) :=
+  letI : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  haveI : IsManifold (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.Cap := ToricCap.Cap.instIsManifold
+  haveI : Nonempty toricCuspCap.Cap := ⟨toricCuspCap.collar (Classical.arbitrary _)⟩
+  SmoothOrientation.gluedOrientation toricCuspCap.cuspEnd_isOpenEmbedding
+    (toricCuspCap.shearedCollar_isOpenEmbedding 0) nativeOpenOrientation nativeCapOrientation
+    (ToricCap.contMDiffOn_transitionLR (1/2) le_rfl) (ToricCap.contMDiffOn_transitionRL (1/2) le_rfl)
+    native_transition
+
+/-- Both inclusions preserve the orientation of the closed center. -/
+theorem nativeOrientation_inclusions :
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  SmoothOrientation.Preserving nativeOpenOrientation nativeOrientation (toricCuspCap.inclusion 0) ∧
+  SmoothOrientation.Preserving nativeCapOrientation nativeOrientation (toricCuspCap.capInclusion 0) := by
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  have : IsManifold (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.Cap := ToricCap.Cap.instIsManifold
+  have : Nonempty toricCuspCap.Cap := ⟨toricCuspCap.collar (Classical.arbitrary _)⟩
+  exact SmoothOrientation.gluedOrientation_inclusions toricCuspCap.cuspEnd_isOpenEmbedding
+    (toricCuspCap.shearedCollar_isOpenEmbedding 0) nativeOpenOrientation nativeCapOrientation
+    (ToricCap.contMDiffOn_transitionLR (1/2) le_rfl) (ToricCap.contMDiffOn_transitionRL (1/2) le_rfl)
+    native_transition
+
+/-- The orientation of the closed center has sign `-1` on the charts from the open center and
+sign `+1` on the charts from the cap. -/
+theorem nativeOrientation_signs :
+  letI : ChartedSpace ModelSpace toricCuspCap.Cap := inferInstanceAs (ChartedSpace ModelSpace ToricCap.Cap)
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  (∀ x z, z ∈ (_root_.Glue.chartL (E := ModelSpace)
+      toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar_isOpenEmbedding 0) x).source →
+    nativeOrientation.sign (_root_.Glue.chartL (E := ModelSpace)
+      toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar_isOpenEmbedding 0) x) z = -1) ∧
+  ∀ y z, z ∈ (_root_.Glue.chartR (E := ModelSpace)
+      toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar_isOpenEmbedding 0) y).source →
+    nativeOrientation.sign (_root_.Glue.chartR (E := ModelSpace)
+      toricCuspCap.cuspEnd_isOpenEmbedding (toricCuspCap.shearedCollar_isOpenEmbedding 0) y) z = 1 := by
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  have : IsManifold (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.Cap := ToricCap.Cap.instIsManifold
+  have : Nonempty toricCuspCap.Cap := ⟨toricCuspCap.collar (Classical.arbitrary _)⟩
+  have h := SmoothOrientation.gluedOrientation_signs toricCuspCap.cuspEnd_isOpenEmbedding
+    (toricCuspCap.shearedCollar_isOpenEmbedding 0) nativeOpenOrientation nativeCapOrientation
+    (ToricCap.contMDiffOn_transitionLR (1/2) le_rfl) (ToricCap.contMDiffOn_transitionRL (1/2) le_rfl)
+    native_transition
+  exact ⟨fun x z hz => h.1 x z hz, fun y z hz => h.2 y z hz⟩
+
+/-- The points of the closed center on the stratum of crossing order `k` of the central divisor of
+the cap. -/
+def nativeDivisorStratum (k : ℕ) : Set (ToricClosed 0) :=
+  {x | ∃ p : ToricCap.Cap, CapStratum p k ∧ toricCuspCap.capInclusion 0 p=x}
+
+namespace AnnularAttachment
+
+/-- The comparison of the normal form of the class `0` with the closed center: the native open
+comparison on the open piece and the inclusion on the cap piece. -/
+private def zeroAssemblyMap (D : AnnularAttachment) : (D.normalForm 0).Space → ToricClosed 0 :=
+  _root_.Glue.lift (fun p => toricCuspCap.inclusion 0 (nativeZeroOpen p.val))
+    (fun p => toricCuspCap.capInclusion 0 p.val) fun q => by
+      rw [normalForm_zero_left, normalForm_zero_right]
+      exact Glue.inl_eq_inr _ _ _
+
+/-- On the collar the literal collar of the residues `(0, 0)` has height of norm `r`. -/
+private theorem norm_capHeight_zeroCollar (D : AnnularAttachment) (w : ResidueBoundary 0 0 × Collar) :
+    ‖ToricCap.capHeight (residueCollar 0 0 w)‖ = (w.2 : ℝ) :=
+  (D.normalForm 0).norm_capHeight_residueCollar w
+
+private theorem zeroAssemblyMap_bijective (D : AnnularAttachment) :
+    Function.Bijective (D.zeroAssemblyMap) := by
+  have hl := toricCuspCap.cuspEnd_isOpenEmbedding
+  have hr := toricCuspCap.shearedCollar_isOpenEmbedding 0
+  refine ⟨Glue.lift_injective _ _ _ ?_ ?_ ?_, Glue.lift_surjective _ _ _ ?_⟩
+  · intro p₁ p₂ h
+    exact Subtype.ext (nativeZeroOpen.injective (Glue.inl_injective hl.injective hr.injective h))
+  · intro c₁ c₂ h
+    exact Subtype.ext (Glue.inr_injective hl.injective hr.injective h)
+  · intro p c h
+    obtain ⟨w, hw1, hw2⟩ :=
+      (ComplexManifold.glue_inl_eq_inr_iff hl.injective hr.injective _ _).mp h
+    let v : ResidueBoundary 0 0 × Collar := (zeroBoundary.symm w.1, w.2)
+    have hvw : (zeroBoundary v.1, v.2) = w := by
+      change (zeroBoundary (zeroBoundary.symm w.1), w.2) = w
+      rw [Homeomorph.apply_symm_apply]
+    have hv1 : p.val = residueEnd 0 0 v := by
+      have e : nativeZeroOpen (residueEnd 0 0 v) = nativeZeroOpen p.val := by
+        rw [zero_end, hvw]; exact hw1
+      exact (nativeZeroOpen.injective e).symm
+    have hv2 : c.val = residueCollar 0 0 v := by
+      rw [zero_collar, hvw]
+      exact hw2.symm
+    have hlo : (D.normalForm 0).lo < (v.2 : ℝ) := by
+      by_contra hle
+      exact p.2 ⟨v, not_lt.mp hle, hv1.symm⟩
+    have hhi : (v.2 : ℝ) < (D.normalForm 0).hi := by
+      have h1 : ‖ToricCap.capHeight c.val‖ < (D.normalForm 0).hi := c.2
+      rw [hv2, norm_capHeight_zeroCollar D] at h1
+      exact h1
+    refine ⟨⟨v, hlo, hhi⟩, ?_, ?_⟩
+    · apply Subtype.ext
+      exact hv1.trans (congrArg (residueEnd 0 0) (shift_normalForm_zero D v).symm)
+    · exact Subtype.ext hv2
+  · apply Set.eq_univ_of_forall
+    intro z
+    rcases Glue.exists_rep z with ⟨y, rfl⟩ | ⟨c, hc, rfl⟩
+    · by_cases hy : nativeZeroOpen.symm y ∈ (D.normalForm 0).openSet
+      · left
+        refine ⟨⟨_, hy⟩, ?_⟩
+        change Glue.inl _ _ (nativeZeroOpen (nativeZeroOpen.symm y)) = _
+        rw [Diffeomorph.apply_symm_apply]
+      · right
+        obtain ⟨v, hv, hvy⟩ : nativeZeroOpen.symm y ∈
+            residueEnd 0 0 '' {q | (q.2:ℝ) ≤ (D.normalForm 0).lo} := not_not.mp hy
+        have hv' : (v.2 : ℝ) ≤ (D.normalForm 0).lo := hv
+        have hcap : residueCollar 0 0 v ∈ (D.normalForm 0).capSet := by
+          change ‖ToricCap.capHeight (residueCollar 0 0 v)‖ < (D.normalForm 0).hi
+          rw [norm_capHeight_zeroCollar D]
+          linarith [(D.normalForm 0).lo_hi]
+        refine ⟨⟨residueCollar 0 0 v, hcap⟩, ?_⟩
+        have hy' : toricCuspCap.cuspEnd (zeroBoundary v.1, v.2) = y := by
+          rw [← zero_end, hvy, Diffeomorph.apply_symm_apply]
+        exact (congrArg (Glue.inr toricCuspCap.cuspEnd (toricCuspCap.shearedCollar 0))
+          (zero_collar v)).trans ((Glue.inl_eq_inr _ _ _).symm.trans
+            (congrArg (Glue.inl toricCuspCap.cuspEnd (toricCuspCap.shearedCollar 0)) hy'))
+    · right
+      have h0 : ToricCap.capHeight c = 0 := by
+        by_contra hne
+        obtain ⟨w, hw⟩ : c ∈ Set.range ToricCap.collar := by
+          rw [range_collar]; exact hne
+        exact hc ⟨w, (ToricCap.shearedCollar_zero toricCusp w).trans hw⟩
+      refine ⟨⟨c, ?_⟩, rfl⟩
+      change ‖ToricCap.capHeight c‖ < (D.normalForm 0).hi
+      rw [h0, norm_zero]
+      linarith [(D.normalForm 0).a_pos, (D.normalForm 0).a_lo, (D.normalForm 0).lo_hi]
+
+private theorem zeroAssemblyMap_isLocalDiffeomorph (D : AnnularAttachment) :
+    letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ D.zeroAssemblyMap := by
+  let _ : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  have hne := (D.normalForm 0).overlap_nonempty
+  have : Nonempty (D.normalForm 0).openPart := ⟨(D.normalForm 0).left (Classical.arbitrary _)⟩
+  have : Nonempty (D.normalForm 0).capPart := ⟨(D.normalForm 0).right (Classical.arbitrary _)⟩
+  obtain ⟨-, -, -, hinl, hinr⟩ := (D.normalForm 0).manifold
+  obtain ⟨hnl, hnr⟩ := native_inclusions_localDiffeo
+  have hN : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (nativeZeroOpen : (residueData (D.normalForm 0).r₁ (D.normalForm 0).r₂).OpenCenter → OpenCenter) :=
+    nativeZeroOpen.isLocalDiffeomorph
+  intro z
+  rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+  · have h := IsLocalDiffeomorphAt.comp (hf := IsLocalDiffeomorphAt.comp
+      (hf := isLocalDiffeomorph_subtypeVal (D.normalForm 0).openPart x) (hg := hN x.val))
+      (hg := hnl (nativeZeroOpen x.val))
+    exact isLocalDiffeomorphAt_of_comp (f := D.zeroAssemblyMap) (hinl x) h
+  · have h := IsLocalDiffeomorphAt.comp
+      (hf := isLocalDiffeomorph_subtypeVal (D.normalForm 0).capPart y) (hg := hnr y.val)
+    exact isLocalDiffeomorphAt_of_comp (f := D.zeroAssemblyMap) (hinr y) h
+
+end AnnularAttachment
+
+/-- The comparison of the normal form of the class `0` of an attachment with the closed center
+`X_0`: the native open comparison on the open piece, the inclusion on the cap piece. -/
+def zeroAssemblyComparison (D : AnnularAttachment) :
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  (D.normalForm 0).Space ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricClosed 0 :=
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  (D.zeroAssemblyMap_isLocalDiffeomorph).diffeomorphOfBijective D.zeroAssemblyMap_bijective
+
+/-- The comparison is the native open comparison on the open piece and the inclusion on the cap
+piece; it covers the identity of the compactified base and preserves the orientations. -/
+theorem zeroAssemblyComparison_values (D : AnnularAttachment) :
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  (∀ p : (D.normalForm 0).openPart,
+    (zeroAssemblyComparison D).toHomeomorph (_root_.Glue.inl (D.normalForm 0).left (D.normalForm 0).right p)=
+      toricCuspCap.inclusion 0 (nativeZeroOpen p.val)) ∧
+  (∀ p : (D.normalForm 0).capPart,
+    (zeroAssemblyComparison D).toHomeomorph (_root_.Glue.inr (D.normalForm 0).left (D.normalForm 0).right p)=
+      toricCuspCap.capInclusion 0 p.val) ∧
+  (∀ x, toricProjection 0 ((zeroAssemblyComparison D).toHomeomorph x)=(D.normalForm 0).projection x) ∧
+  SmoothOrientation.Preserving (D.normalForm 0).orientation nativeOrientation (zeroAssemblyComparison D).toHomeomorph := by
+  let _ : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  let _ : ChartedSpace ModelSpace toricCuspCap.Cap := ToricCap.Cap.instChartedSpace
+  have : IsManifold (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.Cap := ToricCap.Cap.instIsManifold
+  have : IsManifold (𝓘(ℝ,ModelSpace)) ∞ (ToricClosed 0) := toricSmoothZero.isManifold
+  set E := D.normalForm 0 with hE
+  set F := zeroAssemblyComparison D with hF
+  refine ⟨fun p => rfl, fun p => rfl, fun x => ?_, fun x => ?_⟩
+  · obtain ⟨a, rfl⟩ := Glue.mk_surjective _ _ x
+    rcases a with p | c
+    · change (baseProjection (nativeZeroOpen p.val) : CompactBase) =
+        ((residueData 0 0).baseProjection p.val : CompactBase)
+      exact congrArg _ ((open_comparisons_base 0 0 0).2 p.val)
+    · rfl
+  · have hne := E.overlap_nonempty
+    have : Nonempty E.openPart := ⟨E.left (Classical.arbitrary _)⟩
+    have : Nonempty E.capPart := ⟨E.right (Classical.arbitrary _)⟩
+    have := (residue_manifold E.r₁ E.r₂).1
+    obtain ⟨-, -, hEM, hinl, hinr⟩ := E.manifold
+    obtain ⟨hnl, hnr⟩ := native_inclusions_localDiffeo
+    have hoE := E.orientation_inclusions
+    have hoN := nativeOrientation_inclusions
+    have hN : SmoothOrientation.Preserving (residueOrientation E.r₁ E.r₂) nativeOpenOrientation
+        (nativeZeroOpen : (residueData E.r₁ E.r₂).OpenCenter → OpenCenter) := nativeZeroOpen_orientation
+    have hNs : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+        (nativeZeroOpen : (residueData E.r₁ E.r₂).OpenCenter → OpenCenter) := nativeZeroOpen.contMDiff
+    rcases Glue.exists_rep x with ⟨p, rfl⟩ | ⟨c, -, rfl⟩
+    · have h1 := AnnularAttachment.preserving_comp_at
+        (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart)
+        (residueOrientation E.r₁ E.r₂) nativeOpenOrientation (f := Subtype.val) (g := nativeZeroOpen)
+        (x := p) (contMDiff_subtype_val (U := E.openPart)).contMDiffAt hNs.contMDiffAt
+        (SmoothOrientation.restrict_inclusion _ _ _) (hN _)
+      have h2 := AnnularAttachment.preserving_comp_at
+        (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart)
+        nativeOpenOrientation nativeOrientation (f := nativeZeroOpen ∘ Subtype.val)
+        (g := toricCuspCap.inclusion 0) (x := p)
+        (hNs.contMDiffAt.comp p (contMDiff_subtype_val (U := E.openPart)).contMDiffAt)
+        (hnl _).contMDiffAt h1 (hoN.1 _)
+      exact (SmoothOrientation.preserving_comp_iff_at
+        (SmoothOrientation.restrict (residueOrientation E.r₁ E.r₂) E.openPart) E.orientation
+        nativeOrientation (f := _root_.Glue.inl E.left E.right) (g := F.toHomeomorph)
+        (hinl p).contMDiffAt F.contMDiff.contMDiffAt (hoE.1 p)).mpr h2
+    · have h2 := AnnularAttachment.preserving_comp_at
+        (SmoothOrientation.restrict nativeCapOrientation E.capPart)
+        nativeCapOrientation nativeOrientation (f := Subtype.val)
+        (g := toricCuspCap.capInclusion 0) (x := c)
+        (contMDiff_subtype_val (U := E.capPart)).contMDiffAt
+        (hnr _).contMDiffAt (SmoothOrientation.restrict_inclusion _ _ _) (hoN.2 _)
+      exact (SmoothOrientation.preserving_comp_iff_at
+        (SmoothOrientation.restrict nativeCapOrientation E.capPart) E.orientation
+        nativeOrientation (f := _root_.Glue.inr E.left E.right) (g := F.toHomeomorph)
+        (hinr c).contMDiffAt F.contMDiff.contMDiffAt (hoE.2 c)).mpr h2
+
+/-- The comparison preserves the divisor strata. -/
+private theorem zeroAssemblyComparison_divisor (D : AnnularAttachment) (y : (D.normalForm 0).Space)
+    (k : ℕ) :
+    letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+    (zeroAssemblyComparison D).toHomeomorph y ∈ nativeDivisorStratum k ↔
+      y ∈ (D.normalForm 0).DivisorStratum k := by
+  let _ : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  constructor
+  · rintro ⟨c, hc, hcy⟩
+    have h0 : ToricCap.capHeight c = 0 := crossingAt_zero hc
+    have hcap : c ∈ (D.normalForm 0).capSet := by
+      change ‖ToricCap.capHeight c‖ < (D.normalForm 0).hi
+      rw [h0, norm_zero]
+      linarith [(D.normalForm 0).a_pos, (D.normalForm 0).a_lo, (D.normalForm 0).lo_hi]
+    refine ⟨⟨c, hcap⟩, hc, ?_⟩
+    apply (zeroAssemblyComparison D).toHomeomorph.injective
+    rw [(zeroAssemblyComparison_values D).2.1]
+    exact hcy
+  · rintro ⟨p, hp, rfl⟩
+    exact ⟨p.val, hp, ((zeroAssemblyComparison_values D).2.1 p).symm⟩
+
+/-- **The exact native receipt.** An attachment whose full defect class has coordinates `(0, b)`
+is, by an orientation-preserving diffeomorphism over the compactified base respecting the divisor
+strata, the closed center `X_0`; away from the fixed points and the cusp it is
+`[b, x] ↦ [b, S_z x + h(b)]`. -/
+theorem exact_native_smooth_receipt (D : AnnularAttachment) (b : ℤ)
+    (hsigma : integralCoinvariantCoordinates D.sigma=(0,b)) :
+  letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  ∃ z n₁ n₂ : ℤ, ∃ h : SmoothTranslationLift,
+    z=4*D.r₁+3*D.r₂ ∧ D.TransportedMarks z n₁ n₂ h ∧
+    ∃ F : D.Space ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricClosed 0,
+      SmoothOrientation.Preserving D.orientation nativeOrientation F ∧
+      (∀ x, toricProjection 0 (F x)=D.projection x) ∧
+      (∀ x k, F x ∈ nativeDivisorStratum k ↔ x ∈ D.DivisorStratum k) ∧
+      ∃ U : Set UpperHalfPlane, IsOpen U ∧
+        (∀ b, (∃ g : Γ, a₁ • (g • b)=g • b ∨ a₂ • (g • b)=g • b) → b ∈ U) ∧
+        (∀ g : Γ, ∀ b ∈ U, g • b ∈ U) ∧
+        ∀ b ∈ U, ∀ x : Fin 4 → ℝ,
+          ∃ p : D.openPart, p.val=(residueData D.r₁ D.r₂).openCenterMk (b,x) ∧
+            F (_root_.Glue.inl D.left D.right p)=
+              toricCuspCap.inclusion 0 (openCenterMk (b,(realMat (shearMatrix z)).mulVec x+h.lift b)) := by
+  let _ : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
+  have : IsManifold (𝓘(ℝ,ModelSpace)) ∞ (ToricClosed 0) := toricSmoothZero.isManifold
+  have hl0 : D.lambda 0 = 0 := by
+    have h := D.sigma_coordinates
+    rw [hsigma] at h
+    exact (Prod.mk.inj h).1.symm
+  have key := (AnnularAttachment.smooth_normal_form D).2
+  rw [hl0] at key
+  obtain ⟨z, n₁, n₂, h, hz, hm, F, hFo, hFp, hFs, U, hU, hU1, hU2, hU3⟩ := key
+  have hG := zeroAssemblyComparison_values D
+  have hDM := D.manifold.2.2.1
+  have hEM := (D.normalForm 0).manifold.2.2.1
+  refine ⟨z, n₁, n₂, h, hz, hm, F.trans (zeroAssemblyComparison D), fun x => ?_, fun x => ?_,
+    fun x k => ?_, U, hU, hU1, hU2, fun b hb x => ?_⟩
+  · exact AnnularAttachment.preserving_comp_at D.orientation (D.normalForm 0).orientation
+      nativeOrientation (f := F) (g := (zeroAssemblyComparison D).toHomeomorph) (x := x) F.contMDiff.contMDiffAt
+      (zeroAssemblyComparison D).contMDiff.contMDiffAt (hFo x) (hG.2.2.2 (F x))
+  · exact (hG.2.2.1 (F x)).trans (hFp x)
+  · rw [← hFs x k]
+    exact zeroAssemblyComparison_divisor D (F x) k
+  · obtain ⟨p, hp, q, hq, hFq⟩ := hU3 b hb x
+    refine ⟨p, hp, ?_⟩
+    change (zeroAssemblyComparison D).toHomeomorph (F (_root_.Glue.inl D.left D.right p)) = _
+    rw [hFq, hG.1 q, hq, nativeZeroOpen_point]
+
+/-- An attachment whose translated meridian has charge `-1` has full defect class `(0, b)`. -/
+theorem signed_minus_one_full_defect (D : AnnularAttachment)
+    (hp : residueCharacter D.r₁ D.r₂ (translatedMeridian D.r₁ D.r₂ D.lambda)=Multiplicative.ofAdd (-1)) :
+  ∃ b : ℤ, integralCoinvariantCoordinates D.sigma=(0,b) := by
+  refine ⟨D.lambda 1, ?_⟩
+  rw [D.sigma_coordinates]
+  rw [(signed_attachment_charge D.r₁ D.r₂ D.lambda).1] at hp
+  have h1 : 12 * D.lambda 0 - 1 = -1 := Multiplicative.ofAdd.injective hp
+  have h0 : D.lambda 0 = 0 := by omega
+  rw [h0]
+
+end Receipt
 
 end Center.Native.Algebra.SmoothFillingGauge

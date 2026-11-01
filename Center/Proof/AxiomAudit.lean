@@ -5528,3 +5528,106 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.Complex.MarkedCuspReceipt` (C5-N39) -/
 #check @Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
 #print axioms Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B31) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.CapShear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.CapShear
+#check @Center.Native.Algebra.SmoothFillingGauge.CapStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.CapStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.capNeighborhood
+#print axioms Center.Native.Algebra.SmoothFillingGauge.capNeighborhood
+#check @Center.Native.Algebra.SmoothFillingGauge.capNeighborhood_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.capNeighborhood_open
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation_sign
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_mk
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_block
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_block
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_fan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_fan
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs_value
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs_value
+#check @Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B46) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.DivisorStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.DivisorStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeEquivalent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeEquivalent
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeStep
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeStep
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.LiftEqualsOn
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.LiftEqualsOn
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.SameWindow
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.SameWindow
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.TransportedMarks
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.TransportedMarks
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_orbits
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_orbits
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_step_preserves_first
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_step_preserves_first
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm_sigma
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm_sigma
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_inclusions
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_inclusions
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_signs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_signs
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.overlapNonempty
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.overlapNonempty
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth_normal_form
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth_normal_form
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation_sign
+#check @Center.Native.Algebra.SmoothFillingGauge.residueOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B49) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_inclusions
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_inclusions
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_signs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOrientation_signs
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_point
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_orientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeZeroOpen_orientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeDivisorStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeDivisorStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison
+#check @Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison_values
+#print axioms Center.Native.Algebra.SmoothFillingGauge.zeroAssemblyComparison_values
+#check @Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt
+#print axioms Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt
+#check @Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
+#print axioms Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect

@@ -17,9 +17,12 @@ such that every transition, multiplied by the two signs, has positive Jacobian d
 preserves orientations (`Preserving`) when its chart representations, multiplied by the signs, have
 positive Jacobian determinant.
 
-An orientation restricts to open subsets (`restrict`), a complex atlas carries the orientation with
-all signs `+1` (`complexOrientation`), since the real determinant of a complex-linear map is the
-squared modulus of its complex determinant, and two oriented manifolds glued along an open set by
+By the chain rule, at a point where `f` preserves orientations, `g` preserves them at `f x` exactly
+when `g ∘ f` preserves them at `x` (`preserving_comp_iff_at`). An orientation restricts to open
+subsets (`restrict`), a complex atlas carries the orientation with all signs `+1`
+(`complexOrientation`), since the real determinant of a complex-linear map is the squared modulus
+of its complex determinant, a biholomorphism preserves these orientations
+(`complexOrientation_preserving`), and two oriented manifolds glued along an open set by
 an orientation-preserving smooth transition carry the glued orientation (`gluedOrientation`), whose
 signs are those of the two sides (`gluedOrientation_signs`) and for which both inclusions preserve
 orientations (`gluedOrientation_inclusions`).
@@ -312,6 +315,70 @@ theorem isClopen_preserving_points [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold 
     filter_upwards [key x₀] with w hw
     exact hw.mpr hx₀
 
+/-! ### Composition -/
+
+/-- At a point where `f` preserves orientations, `g` preserves orientations at `f x` exactly when
+`g ∘ f` preserves orientations at `x`: by the chain rule the signed Jacobian determinant of
+`g ∘ f` is the product of those of `g` and `f`. -/
+theorem preserving_comp_iff_at {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : Data E X) (oY : Data E Y) (oZ : Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) ↔
+    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) := by
+  set c := chartAt E x
+  set d := chartAt E (f x)
+  set k := chartAt E (g (f x))
+  have hx : x ∈ c.source := mem_chart_source E x
+  have hy : f x ∈ d.source := mem_chart_source E (f x)
+  have hz : g (f x) ∈ k.source := mem_chart_source E (g (f x))
+  have hF : DifferentiableAt ℝ (d ∘ f ∘ c.symm) (c x) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) hf x (f x) hx hy).differentiableAt (by simp)
+  have hG : DifferentiableAt ℝ (k ∘ g ∘ d.symm) (d (f x)) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) hg (f x) (g (f x)) hy hz).differentiableAt
+      (by simp)
+  have hpt : (d ∘ f ∘ c.symm) (c x) = d (f x) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c x) := c.continuousAt_symm (c.map_source hx)
+  have hfc : ContinuousAt (f ∘ c.symm) (c x) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [c.left_inv hx]
+    exact hf.continuousAt
+  have hnear : (f ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c x) := by
+    apply hfc.preimage_mem_nhds
+    simp only [Function.comp_apply, c.left_inv hx]
+    exact d.open_source.mem_nhds hy
+  have heq : (k ∘ (g ∘ f) ∘ c.symm) =ᶠ[𝓝 (c x)] (k ∘ g ∘ d.symm) ∘ (d ∘ f ∘ c.symm) := by
+    filter_upwards [hnear] with w hw
+    simp only [mem_preimage, Function.comp_apply] at hw ⊢
+    rw [d.left_inv hw]
+  have hG' : DifferentiableAt ℝ (k ∘ g ∘ d.symm) ((d ∘ f ∘ c.symm) (c x)) := by rw [hpt]; exact hG
+  have hder : fderiv ℝ (k ∘ (g ∘ f) ∘ c.symm) (c x) =
+      (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).comp (fderiv ℝ (d ∘ f ∘ c.symm) (c x)) := by
+    rw [heq.fderiv_eq, fderiv_comp (c x) hG' hF, hpt]
+  rw [hder, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp]
+  have hu := oY.unit d (chart_mem_atlas E (f x)) (f x) hy
+  set a := LinearMap.det (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).toLinearMap
+  set b := LinearMap.det (fderiv ℝ (d ∘ f ∘ c.symm) (c x)).toLinearMap
+  set sZ := oZ.sign k (g (f x))
+  set sY := oY.sign d (f x)
+  set sX := oX.sign c x
+  have hprod : (sZ * a * sY) * (sY * b * sX) = sZ * (a * b) * sX := by
+    linear_combination (sZ * a * b * sX) * hu
+  constructor
+  · intro h
+    rw [← hprod]
+    exact mul_pos h hfx
+  · intro h
+    rw [← hprod] at h
+    exact pos_of_mul_pos_left h hfx.le
+
 /-! ### Restriction to open subsets -/
 
 open Classical in
@@ -497,6 +564,59 @@ theorem complexOrientation_sign (A : _root_.ComplexGeometry.Atlas (Fin d → ℂ
   letI := A.charts
   ∀ e ∈ atlas (Fin d → ℂ) Z, ∀ x ∈ e.source, (complexOrientation A).sign e x=1 :=
   fun _ _ _ _ => rfl
+/-- A biholomorphism preserves the orientations of the two complex atlases. -/
+theorem complexOrientation_preserving {Y' : Type w} [TopologicalSpace Y']
+    (A : _root_.ComplexGeometry.Atlas (Fin d → ℂ) Z)
+    (B : _root_.ComplexGeometry.Atlas (Fin d → ℂ) Y') (f : Z ≃ₜ Y')
+    (hf : _root_.ComplexGeometry.Bihol A.charts B.charts f) :
+    letI := A.charts
+    letI := B.charts
+    Preserving (complexOrientation A) (complexOrientation B) f := by
+  let _ := A.charts
+  let _ := B.charts
+  have := A.manifold
+  have := B.manifold
+  intro x
+  change 0 < 1 * _ * 1
+  rw [one_mul, mul_one]
+  set c := chartAt (Fin d → ℂ) x
+  set e := chartAt (Fin d → ℂ) (f x)
+  have hx : x ∈ c.source := mem_chart_source _ x
+  have hy : f x ∈ e.source := mem_chart_source _ (f x)
+  have hfx : f.symm (f x) = x := f.symm_apply_apply x
+  have hF : DifferentiableAt ℂ (e ∘ f ∘ c.symm) (c x) :=
+    (contDiffAt_chart_of_contMDiffAt (𝕜 := ℂ) (n := 1) (hf.1 x) x (f x) hx hy).differentiableAt
+      one_ne_zero
+  have hG : DifferentiableAt ℂ (c ∘ f.symm ∘ e.symm) (e (f x)) :=
+    (contDiffAt_chart_of_contMDiffAt (𝕜 := ℂ) (n := 1) (hf.2 (f x)) (f x) x hy
+      (by rw [hfx]; exact hx)).differentiableAt one_ne_zero
+  have hpt : (e ∘ f ∘ c.symm) (c x) = e (f x) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c x) := c.continuousAt_symm (c.map_source hx)
+  have hfc : ContinuousAt (f ∘ c.symm) (c x) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [c.left_inv hx]
+    exact f.continuous.continuousAt
+  have hid : ((c ∘ f.symm ∘ e.symm) ∘ (e ∘ f ∘ c.symm)) =ᶠ[𝓝 (c x)] id := by
+    have h2 : (f ∘ c.symm) ⁻¹' e.source ∈ 𝓝 (c x) := by
+      apply hfc.preimage_mem_nhds
+      simp only [Function.comp_apply, c.left_inv hx]
+      exact e.open_source.mem_nhds hy
+    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h2] with z hz hz2
+    simp only [mem_preimage, Function.comp_apply] at hz2
+    simp only [Function.comp_apply, id_eq, e.left_inv hz2, f.symm_apply_apply, c.right_inv hz]
+  have hG' : DifferentiableAt ℂ (c ∘ f.symm ∘ e.symm) ((e ∘ f ∘ c.symm) (c x)) := by
+    rw [hpt]; exact hG
+  have hcomp := fderiv_comp (c x) hG' hF
+  rw [hid.fderiv_eq, fderiv_id] at hcomp
+  have hdet : LinearMap.det (fderiv ℂ (e ∘ f ∘ c.symm) (c x)).toLinearMap ≠ 0 := by
+    intro h0
+    have := congrArg (fun L : (Fin d → ℂ) →L[ℂ] (Fin d → ℂ) => LinearMap.det L.toLinearMap) hcomp
+    simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
+      ContinuousLinearMap.coe_id, LinearMap.det_id] at this
+    exact one_ne_zero this
+  rw [hF.fderiv_restrictScalars ℝ, ContinuousLinearMap.coe_restrictScalars,
+    LinearMap.det_restrictScalars, Algebra.norm_complex_apply]
+  exact Complex.normSq_pos.mpr hdet
 end Complex
 
 section Gluing

@@ -434,3 +434,156 @@ proposes stating `filled_integral_shear` for `A₀` directly and retiring ≈230
 records). §6.3: the B31 route via a FREE `m ↦ −m` re-indexing lemma between periodic fans over the same fan
 (block sign flip also flips the correction sign `L ↔ −L` and `x ↦ −x` in real period coordinates; 150–300
 lines through `toricUnitShear`).
+
+## Resumed 2026-10-30 (fourth seat: N30a, B31, B46, B49)
+
+Base `c936d738` (center/native: K5 46/49 incl. B08–B10 and the `endpoint_transport` packet; C5 complete
+incl. the post-tail record; C6 `signedNativePeriodicFan` landed); branch `seat/stage6-algebra-K5-4`.
+Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
+`c540eddded7a9560e2fe2fdf544af36131ba02e20999eb1e94ec219b792b9e15`, verified before the first edit (GO:
+"Re-freeze of the 2026-10-30 re-indexing amendment" of the ledger review). Scope N30a → B31 → B46 → B49.
+
+### Boundaries completed in this resumption (fourth seat)
+
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| B30a | (commit "feat(Lib): negating the block of a periodic fan" in `git log`) | 19/19 | `lake.sh build Lib.Geometry.Complex.Cusp.BlockSignReindex` → `Build completed successfully` | all 19 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`, run against the module) |
+| B31 | (commit "feat(Center): the relative native cap shear" in `git log`) | 17/17 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9166 jobs).` | all 17 + 2 new `SmoothOrientation` lemmas `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean`) |
+| B46 | (commit "feat(Center): the native smooth LR normal form" in `git log`) | 22/22 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9168 jobs).` | all 22 `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
+| B49 | (commit "feat(Center): the exact native smooth receipt" in `git log`) | 11/11 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9168 jobs).` | all 11 `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
+
+B30a notes. New legacy module `Lib/Geometry/Complex/Cusp/BlockSignReindex.lean` with exactly the recorded
+import `Lib.Geometry.Complex.Cusp.RelativeDeformation`, registered in `Lib.lean`. The four constructor
+bodies (`negShears`, `negBlock`, `negCorrection` as `abbrev`, `filledNegBlock`) are the recorded ones
+verbatim; the fourteen closed proofs of the amendment scratch are reused (two unused `simp` arguments
+dropped). The five obligations are proved:
+- `fillingData_neg`: every field transported along `filledNegBlock` (fibres) and along the analogous
+  identity-on-representatives homeomorphism of the open joint quotients; atlases carried back with
+  `ManifoldAtlasTransport.chartedSpace` (the Lib `pullbackAtlas` of `Lib.Geometry.Complex.Transport` is
+  outside the recorded import closure, so a private three-line `transportAtlas` is used); freeness and
+  proper discontinuity through generic "actions differing by `m ↦ m⁻¹`" lemmas; nondegeneracy from
+  `periodMatrix_neg` and `det(-M) = (-1)^g det M`.
+- `filledNegBlock_bihol`: both quotient maps are holomorphic local diffeomorphisms of the same tube
+  (`ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt`), for any two filling data.
+- `filledNegBlock_crossings`: `crossingAt_bihol_iff` with `filledNegBlock_height`.
+- `crossingAt_bihol_iff`, `crossingAt_restricted_iff`: the statements and proofs of the private C5 lemmas
+  (`FilledCuspComparison.lean`), at their FREE home.
+Kernel note: definitional unfolding between types over `negBlock P` and over `P` (e.g. `x ∈ J ⁻¹' S` vs.
+`J x ∈ S`) makes the kernel compare the two quotient types and time out; the proofs use
+`Set.mem_preimage`, `trans_source`, `coe_trans` and `subset_rfl` instead of such definitional steps.
+Private helpers: `crossingAt_of_bihol`, `normalCrossings_iff`, `orbitRel_of_inv`, `isCancelSMul_of_inv`,
+`properlyDiscontinuous_of_inv`, `transportAtlas`, `transportAtlas_bihol`, `jointActions_neg`,
+`jointNegBlock`, `jointNegBlock_heightParameter`, `jointOpenNegBlock`, `filledMk_neg`, `filledHeight_neg`,
+`nondegenerate_neg`, `free_neg`, `proper_action_neg`, `atlasNeg`, `quotient_holomorphic_neg`,
+`quotient_local_neg`, `height_holomorphic_neg`, `normal_crossings_neg`, `proper_height_neg`,
+`joint_proper_neg`, `jointChartsNeg`, `joint_smooth_neg`, `joint_product_neg`. Remaining linter
+warnings come only from the recorded text (`letI` in the normative `filledNegBlock` body; unused binder
+names `hf`, `hh` in the recorded `∀`-type of `crossingAt_bihol_iff`).
+
+B31 notes. Imports added to `Center/Native/Algebra/SmoothFillingGauge.lean` exactly as recorded
+(`Lib.Geometry.Manifold.Toric.BlockShear`, `Center.Native.Complex.NaturalCusp`, `…Complex.Fan`,
+`…Complex.PeriodicFan`, `Lib.Geometry.Complex.Cusp.BlockSignReindex`, `…Complex.FilledCuspComparison`;
+the other recorded imports were present). The N31 block is a `section` with the recorded opens; all 17
+signatures compared textually with the record (whitespace-normalised: identical).
+- Representation as recorded: `nativePeriodicFan := FixedCarrier.signedNativePeriodicFan` (block `-B₀`,
+  `_fan`/`_block` by `rfl`); `nativeFilledComparison := (filledNegBlock P C ρ hρ 0).symm ≫ (cast along
+  negBlock P = C5 nativePeriodicFan) ≫ zeroHomeomorph (negCorrection C) ρ hρ hsmall.le`, landing in
+  `NativeFilledNeighborhood ρ` = `capNeighborhood ρ` definitionally. `negBlock P = C5 fan` by
+  `fan_block_ext`; the cast is a private `subst` homeomorphism (`filledCast`) with its value, height and
+  biholomorphy lemmas. `_mk` holds by the representative equations.
+- `_smooth`: the Family is transported by `fillingData_neg` and the fan equality; `nativeZeroFilled`'s
+  existential `Z` is identified with `zeroHomeomorph` by the representative formula (private
+  `zeroFilled_eq`); the composite is biholomorphic (`filledNegBlock_bihol`, cast, `Z`), hence smooth both
+  ways (`contMDiffAt_real_of_holomorphic`), orientation preserving (new FREE
+  `SmoothOrientation.complexOrientation_preserving`; the restricted cap orientation has sign `+1` by
+  `restrict_sign`), and preserves crossings (`crossingAt_bihol_iff`, `crossingAt_restricted_iff`).
+- `native_relative_cap_shear`: `filling_exists` gives `A₀` (radius `ρ < 1/2`); with `m = min a ρ`,
+  `filled_integral_shear` on `coherentFamily A₀` for `[m/5, 4m/5]`. The cap map is
+  `Φ ∘ D_f ∘ Φ⁻¹` on `‖t‖ < 3m/5` and the explicit collar shear beyond (private `collarShear`:
+  `residueCollar (0-z) (0+z) ∘ (S_z × id) ∘ (residueCollar 0 0)⁻¹`, `S_z` the affine conjugacy of the
+  private `shearIntertwiner z`). Real-period dictionary: with `2πiζ = log r + 2πis`,
+  `Φ(realPoint ((v₀,v₁),(v₂,v₃))) = collarLift (v - isotopy s) s r` — sign-free because K5 keeps `-B₀`
+  (C5's `+B₀` dictionary is `((v₂,v₃), -(v₀,v₁))`); `L_z x = (0, -z x₀)` is `S_z`, so the two maps agree on
+  `(2m/5, 4m/5)`. Height, inverse and smoothness follow piecewise. Orientation: preserving on `‖t‖ < 3m/5`
+  by the new FREE chain-rule lemma `SmoothOrientation.preserving_comp_iff_at` (through `Φ` and the open
+  inclusion), and everywhere by `isClopen_preserving_points` on the preconnected collar region
+  `{‖t‖ > 2m/5}` (continuous image of `ℝ⁴ × ℝ × (2m/5, 1)`). Strata: on the divisor the map is the
+  filled one; off it both sides are false (a crossing point is a zero of the height). Formula on
+  `J = (3m/5, 1)` for all residues, by `residueCollarLift_shift` and `S_z p_c = p_{S_z c}`.
+- New public FREE declarations consumed by N31 (for the ledger), in `Lib/Geometry/Manifold/Orientation.lean`:
+  `SmoothOrientation.preserving_comp_iff_at`, `SmoothOrientation.complexOrientation_preserving`.
+- Private helpers (SmoothFillingGauge, N31): `negBlock_nativePeriodicFan`, `filledCast`, `filledCast_mk`,
+  `filledCast_height`, `filledCast_bihol`, `zeroFilled_eq`, `crossingAt_zero`, `cuspPolynomial_shear`,
+  `residueCollarLift_shift`, `shearBoundary_mem`, `shearBoundary`, `shearBoundary_point`,
+  `shearBoundary_symm_point`, `contMDiff_shearBoundary`, `contMDiff_shearBoundary_symm`, `collarChart`,
+  `collarChart_left`, `collarChart_right`, `contMDiffOn_collarChart_symm`, `exists_residueCollarLift`,
+  `norm_capHeight_residueCollarLift`, `collarShear`, `collarShearInv`, `collarShear_lift`,
+  `capHeight_collarShear`, `collarShearInv_collarShear`, `collarShear_collarShearInv`,
+  `collarShearInv_mem`, `capHeight_collarShearInv`, `contMDiffOn_collarShear`,
+  `contMDiffOn_collarShearInv`, `nativeFanHomeomorph_dense` (the statement of C5's private lemma of the
+  same name, for the signed fan), `nativeFilledComparison_collar`, `preservingAt_congr`,
+  `shear_period_coords`, `collar_logHeight`, `norm_collar_height`, `filled_shear_collar`,
+  `isOpen_torusPart`.
+
+B46 notes (implemented by two delegated Opus sub-agents under this seat's brief, checked here: build,
+signature comparison with the record, `#print axioms`, no `sorry`/`axiom`/`opaque`/`native_decide`).
+- Import `Lib.Geometry.Manifold.Gluing.TranslationReduction` added (recorded N46 import).
+- Orientation part (`section Orientation`): residue/native open orientations have sign −1; their atlases are oriented
+  because chart transitions are deck maps, in `totalChart` coordinates a Möbius block (holomorphic) times a linear
+  block of det 1 (`det A₁ = det A₂ = 1`). `AnnularAttachment.orientation` is `gluedOrientation` of the restricted
+  open (−1) and cap (+1) orientations; its sign hypothesis: the collar transition is, locally, holomorphic factors ∘ a
+  block-triangular log-chart with period block of determinant `−4π²(Re L)² ≤ 0`, nonzero since the transition has a
+  smooth left inverse. `D.charts` equals `Glue.chartedSpace …` only propositionally (`gluingCharts` is an `if`),
+  so the glued Data is transported (private `transportData`, `charts_eq`). `overlapNonempty` (a `def` of a Prop in the
+  record) carries `set_option linter.defProp false in` and `@[instance_reducible]`; signature unchanged.
+- Normal form part (`section Gauge`): with `z = 4r₁+3r₂`, `n₁ = -(r₁+r₂)`, `n₂ = r₁+r₂` one has `n₁+n₂ = 0`, so the finite
+  lift change is trivial on representatives (`finite_lift_exact_annulus` not needed). `F` is one
+  `Glue.pieceDiffeomorph`: open piece `[b,x] ↦ [b, S_z x + h(b)]` (shear then `globalTranslation 0 0 h`), cap piece the
+  restriction of `native_relative_cap_shear z lo hi`, overlap `([x,s],r) ↦ ([S_z x, s], r)`. Orientation on the open
+  side by connectedness of the open center and one preserving overlap point. `U` = complement of the Γ-orbit of a
+  closed horoball. `gauge_orbits ←` through normal forms and a common larger window (two restriction steps).
+- `second_coordinate_exact_annulus` (N39, landed): statement unchanged; its proof moved into a private
+  `second_coordinate_lift` that also exports `boundaryClass h = (0, λ₁)` and the horocycle formula, from which the
+  public theorem is derived (for the ledger: proof-only change of a landed CHARGED node).
+- About 100 private helpers (names in the file's `section Orientation` / `section Gauge`).
+
+B49 notes (delegated Opus sub-agent, checked here as for B46). `section Receipt`: `nativeOrientation` = `gluedOrientation`
+of `nativeOpenOrientation` (−1) and `nativeCapOrientation` (+1) on the unchanged `toricSmoothZero.chartedSpace`; its
+sign hypothesis is obtained at each `cuspEnd w` from the annular `orientation_transition` of an auxiliary zero-lift,
+zero-residue attachment, transferred through `nativeZeroOpen` and the subtype inclusions. `nativeZeroOpen :=
+normalizeOpen 0 0` (`S_0 = 1`). `zeroAssemblyComparison` = `Glue.lift` of `inl p ↦ inclusion 0 (nativeZeroOpen p)`,
+`inr p ↦ capInclusion 0 p`, made a diffeomorphism by `IsLocalDiffeomorph.diffeomorphOfBijective` (as
+`restrictionDiffeomorph`). `exact_native_smooth_receipt` = `smooth_normal_form` (class `(0,b)` ⇒ `λ₀ = 0`) composed with
+it; `signed_minus_one_full_defect` from `signed_attachment_charge`. In proofs `ToricCap.Cap.instChartedSpace` is used
+directly (type-class search does not see through the eta-expanded `inferInstanceAs` of the frozen statement, which
+itself is kept verbatim). 18 private helpers (`section Receipt`).
+
+### Final check (fourth seat, head `17b8b07d` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → `Build completed successfully (10209 jobs).`;
+  single-line axiom lists: 9765 × `[propext, Classical.choice, Quot.sound]`, 265 × `[propext, Quot.sound]`, 57 × `[propext]`,
+  5 × `[Quot.sound]`; no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9765 jobs).`; only the sanctioned
+  `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` added in `.lean` files; `git diff --check c936d738 HEAD` empty.
+- closure (`scripts/closure_count.lean`): `Center.Native.mathoverflow_1973_of_native` → 103200 / 0 Shared.Proof.LCP / 0 Hopf
+  (unchanged); `Center.Native.mathoverflow_1973_of_native_realization` → 118861 / 0 / 0 (unchanged);
+  N31 `native_relative_cap_shear` → 72890 / 0 / 0; N49 `exact_native_smooth_receipt` → 77080 / 0 / 0.
+
+**K5 is complete: 49/49 boundaries (plus the amendment node B30a).**
+
+### For the ledger (fourth seat)
+- New public FREE declarations consumed by N31: `SmoothOrientation.preserving_comp_iff_at`,
+  `SmoothOrientation.complexOrientation_preserving` (`Lib/Geometry/Manifold/Orientation.lean`).
+- Proof-only change of landed N39 `second_coordinate_exact_annulus` (statement unchanged).
+- Duplicates for a later hygiene pass: C5's private `crossingAt_bihol_iff`/`crossingAt_restricted_iff`
+  (`FilledCuspComparison.lean`) and BlockShear's private `crossingAt_of_bihol` are now FREE in N30a.
+- `overlapNonempty` (record: `def` of a Prop) needs `set_option linter.defProp false in`; `D.orientation` is the glued
+  orientation transported along `D.charts = Glue.chartedSpace …` (only propositionally equal).
+
+### For the owner (fourth seat)
+- K5 keeps block −B₀; with it the filled real-period coordinates and the collar coordinates agree without sign
+  (`((v₀,v₁),(v₂,v₃))`), and the cap shear is the explicit collar shear beyond the filled radius.
+
+Model and effort (fourth seat): Claude Opus 5.5 (seat; B46 and B49 by delegated Opus 5.5 sub-agents, checked here).
