@@ -517,3 +517,75 @@ the open center with its constructed period atlas and a small corrected cap, glu
 common-height attachment after an exterior correction of the open center, with the holomorphic new
 center projection; its proof closure contains no declaration of `Shared.Proof.LCP` or `Hopf` (and no
 `Shared` declaration at all), and the six-sphere application `nativeSphere` has the same property.
+
+## Simplification packet 2 — 2026-11-01 (C, F)
+
+Seat: Claude Opus 5.5, effort high; branch `seat/stage6-complex-simplification-2` from `43734e97`
+(check-center48 PASS). Items C (two steps) and F of the executable Stage-6 order (rows 5–6) of
+`COMPLEX_C5_C6_SIMPLIFICATION_AMENDMENT_RECEIPT.md`; items A, D, E belong to the concurrent first seat
+and are not touched here. Contracts verified before editing (SHA-256):
+C5 ledger `393075f3815e7d32ecf0c36e78679170c36b6c8f747b355414e384ef6171b777`,
+C6 ledger `8dc76059d1fb18767e1ce8e61d9c891aa25b8bf9491ff00917937209ff0b2330`; both GO sections
+"Re-freeze of the 2026-11-01 simplification amendment" read.
+
+### Boundaries (`git log --oneline 43734e97..HEAD`)
+
+- `75874269` refactor(W4W1): the native endpoint applies the native realization — C step 1.
+  `W4W1/NativeCircuit.lean`: import `Center.Native.Complex.NativeRealization` instead of
+  `Center.Native.Complex.CuspAnalyticRealization`; body of
+  `mathoverflow_1973_of_native_realization (P : Placeholders)` is now
+  `mathoverflow_1973_of_native P Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`
+  (was `… (Classical.choice Center.Native.Complex.CuspFilling.native_analytic_realization)`); statement
+  byte-identical; both docstring mentions name the N19 realization constructed on `X₀` by its
+  two-cover atlas. `Center/Native/Complex/CuspCompactness.lean`: its only import retargeted to
+  `Center.Native.Complex.CompletedCuspComparison`. `Center/Native/PLACEHOLDERS.md`: the P11 row's
+  status cell and the `AnalyticRealization` (P11) Inhabitation cell replaced by the receipt's exact
+  wording (block-quote markers dropped, lines joined into one table cell); in the final 2026-11-01
+  coordinator paragraph the undecided-retirement sentence is removed and the receipt's exact
+  replacement text follows as its own paragraph (it begins with its own "Coordinator (2026-11-01,
+  simplification amendment)" prefix). The dated 2026-10-30 paragraph is unchanged.
+  Focused build: `W4W1`, `CuspCompactness`, `CuspAlgebraicDimension`, `SphereApplication` green.
+- `ca07f431` chore(Unused): archive the pullback analytic realization — C step 2.
+  `git diff -M --summary`: `rename {Center/Native/Complex => Unused/Geometry/Complex/Surface}/CuspAnalyticRealization.lean (100%)`
+  (52 lines, byte-identical, names and namespace unchanged). `Center.lean` and
+  `Center/Proof/AxiomAudit.lean` lose their import of it; the audit section header and its four lines
+  (`native_analytic_realization`, `native_transported_projection_holomorphic`, `#check`/`#print
+  axioms` each) leave `Center/Proof/AxiomAudit.lean`; `Unused.lean` gains the import, a module bullet and
+  the four lines. Before the move the only importers were `Center.lean`, `Center/Proof/AxiomAudit.lean`,
+  `W4W1/NativeCircuit.lean` and `CuspCompactness.lean` (the last two retargeted in step 1);
+  `grep -rn --include='*.lean' CuspAnalyticRealization` now hits only `Unused.lean`.
+  Focused build: the moved module, `Unused`, `Center`, `Center.Proof.AxiomAudit` green.
+- `1bb79e34` chore(Unused): archive the frame residual lemmas — F.
+  `rename {Lib => Unused}/Geometry/Complex/Cusp/FrameResidual.lean (100%)` (80 lines, byte-identical).
+  Consumer grep before the move, `grep -rn --include='*.lean' 'FrameResidual\|squareZero_negativePolynomial\|covariantFrameResidual'`:
+  only `Lib.lean:984` (root import), `Lib/AxiomAudit.lean:17080–17083` (the four probes) and the
+  file itself — no consumer, as the receipt states. `Lib.lean` loses the import, `Lib/AxiomAudit.lean`
+  the section header and the four lines; `Unused.lean` gains the import, a module bullet and the four
+  lines. Focused build: the moved module, `Lib`, `Lib.AxiomAudit`, `Unused` green.
+
+`Unused.lean` edits are append-only (one import line after the last import, one bullet at the end
+of the module list, the probes at the end of the file) for the coordinator's merge with seat 1.
+
+### Final gate (head `1bb79e34`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10217 jobs).` 10183 `depends on axioms` lines, each within
+  `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9764 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation (`--include='*.lean'`): `Lib` → `Shared|Hopf|Center|W4W1` 0; `Shared` → `Hopf|Center` 0;
+  `Center` → `Hopf` 0; nothing outside `Unused/` and `Unused.lean` imports `Unused`.
+- `git diff --check 43734e97 HEAD`: clean. No `sorry`/`axiom`/`native_decide`/`maxHeartbeats` in the
+  touched files; no edits under `Hopf/` or `Shared/`.
+
+### Closure lines (`scripts/closure_count.lean`; total / `Hopf` / `Shared.Proof.LCP`)
+
+- `Center.Native.mathoverflow_1973_of_native`: **103200 / 0 / 0** (unchanged).
+- `Center.Native.mathoverflow_1973_of_native_realization`: **118956 / 0 / 0** (118861 before, through
+  N31; now equal to `nativeSphere`, which it coincides with up to the wrapper name).
+- `Center.Native.Complex.FixedCarrier.nativeSphere`: **118956 / 0 / 0** (unchanged).
+
+### Open
+
+Nothing for this packet. `Center/reports/native/P11-RECEIPT.md` and the C5 receipt carry a
+cross-reference line to this section.

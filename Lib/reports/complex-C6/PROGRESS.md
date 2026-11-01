@@ -51,3 +51,25 @@ placeholder of `Center/Native/PLACEHOLDERS.md` (not edited here).
 ## Blocked / waiting
 
 Nothing.
+
+## Simplification packet 2 (2026-11-01: C, F)
+
+Seat: Claude Opus 5.5, branch `seat/stage6-complex-simplification-2` from `43734e97`. Frozen
+contracts verified before editing: C5 ledger `393075f3…b777`, C6 ledger `8dc76059…2330`. Receipt
+section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: C step 1 — `mathoverflow_1973_of_native_realization` applies N19
+  (`nativeAnalyticRealization`); `CuspCompactness` imports `CompletedCuspComparison`; P11 register
+  wording replaced (commit "refactor(W4W1): the native endpoint applies the native realization").
+- Done: C step 2 — `CuspAnalyticRealization` moved verbatim (100% rename) to
+  `Unused/Geometry/Complex/Surface/`; Center root and Center audit imports removed, its four audit
+  lines in `Unused.lean` (commit "chore(Unused): archive the pullback analytic realization").
+- Done: F — `FrameResidual` moved verbatim (100% rename) to `Unused/Geometry/Complex/Cusp/`;
+  Lib root import and its `Lib/AxiomAudit.lean` lines removed, its four audit lines in `Unused.lean`
+  (commit "chore(Unused): archive the frame residual lemmas").
+- Done: receipt section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md`
+  (cross-references in the C5 receipt and `Center/reports/native/P11-RECEIPT.md`); finish gate green
+  at `1bb79e34` (closures 103200 / 118956 / 118956, each 0 `Hopf`, 0 `Shared.Proof.LCP`).
+- In progress: nothing.
+- Next: nothing; for the coordinator, merge with seat 1 (append-only `Unused.lean`/PROGRESS edits).
+- Blocked: nothing.

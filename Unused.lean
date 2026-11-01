@@ -57,6 +57,8 @@ import Unused.Geometry.Complex.Cusp.RadialField
 import Unused.Geometry.Manifold.VectorBundle.PositiveMetric
 import Unused.Topology.MetricSpace.TruncatedMetric
 import Unused.Geometry.Manifold.Flow.RadialTransport
+import Unused.Geometry.Complex.Surface.CuspAnalyticRealization
+import Unused.Geometry.Complex.Cusp.FrameResidual
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -171,6 +173,14 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   integral curves, proved towards the retired radial lift `normal_crossing_radial_lift` (receipt
   `Lib/reports/complex-C5/COMPLEX-C5-STAGE6.md`, "Resumed 2026-10-29 (fifth seat: the
   common-height tail)").
+* `Unused.Geometry.Complex.Surface.CuspAnalyticRealization`: the analytic realization of the native
+  closed center pulled back from the completion of a common-height comparison, the whole file
+  `Center.Native.Complex.CuspAnalyticRealization` moved verbatim; the endpoint uses the two-cover
+  realization `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` instead (receipt
+  `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Simplification packet 2 — 2026-11-01 (C, F)").
+* `Unused.Geometry.Complex.Cusp.FrameResidual`: the negative gauge polynomial of a square-zero
+  operator and the covariant residual of two real frames, the whole file
+  `Lib.Geometry.Complex.Cusp.FrameResidual` moved verbatim; nothing uses them (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -198,3 +208,12 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 #print axioms RiemannSurface.peripheral_normal_closure
 #check @ComplexGeometry.CuspFilling.radialChange
 #print axioms ComplexGeometry.CuspFilling.radialChange
+
+#check @Center.Native.Complex.CuspFilling.native_analytic_realization
+#print axioms Center.Native.Complex.CuspFilling.native_analytic_realization
+#check @Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
+#check @ComplexManifold.squareZero_negativePolynomial
+#print axioms ComplexManifold.squareZero_negativePolynomial
+#check @ComplexManifold.covariantFrameResidual
+#print axioms ComplexManifold.covariantFrameResidual
