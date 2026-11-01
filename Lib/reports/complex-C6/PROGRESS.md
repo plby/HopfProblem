@@ -128,4 +128,24 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
 - In progress: nothing.
 - Next: coordinator merges; successor check script replaces the two `nativeSphere` closure lines.
 - Blocked: nothing.
+
+## Dead-annulus archive packet — 2026-11-02
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-dead-annulus` from `1cc2df9e`. Frozen
+contracts verified before editing: C6 ledger `cfb3cbeb…4c5e`, C5 ledger `ccd4510e…274a`. Receipt
+section "Dead-annulus archive packet — 2026-11-02" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: items 1–5 — N12 block (Basic 672–767) → `Unused/Topology/MappingTorus/PositiveGenerator.lean`;
+  N13 `CovariantTranslation` and N15 `SignedAnnulus` moved whole to `Unused` (100 % / 99 % renames, the
+  latter only for its redirected import block); `InitialDiscrepancy` imports the archived
+  `SignedAnnulus`; root/audit imports removed; the five Lib and seven Center audit pairs in
+  `Unused.lean` (commit `948b501b` "chore(Unused): archive the positive-generator presentation, the
+  covariant translations and the signed annular comparison").
+- Done: item 6 — duplicate `- Blocked: nothing.` removed (commit `70b8d717`).
+- Done: item 7 — receipt section and cross-references (C5 receipt and PROGRESS, C6-N12/N13 entries);
+  finish gate green at `70b8d717` (10219 / 9763 jobs, census 38, isolation 0, `Center` → `W4W1` 0,
+  diff-check clean); closures 103200 / 118940 / 85721, each 0 `Hopf`, 0 `Shared.Proof.LCP`, 0 `Unused`
+  (commit "docs(reports): receipt for the archive of the dead annular-isotopy route").
+- In progress: nothing.
+- Next: coordinator merges.
 - Blocked: nothing.

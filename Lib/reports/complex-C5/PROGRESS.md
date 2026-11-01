@@ -282,3 +282,9 @@ all earlier "Next" lists.
   `capPoint_ne` public (commit "refactor(Center): publish the native end over small radii and its
   collar point"); C6 N16/N21 consume them directly. Receipt in
   `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Retirement packet — 2026-11-02".
+
+### Dead-annulus archive packet — 2026-11-02
+
+- Nothing in C5 changed (seat `seat/stage6-complex-dead-annulus`); C6 N12/N13/N15 archived to
+  `Unused`. Receipt in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Dead-annulus archive packet —
+  2026-11-02".

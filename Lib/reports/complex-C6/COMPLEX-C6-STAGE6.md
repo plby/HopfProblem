@@ -99,6 +99,8 @@ signatures as recorded, inside the file's `@[expose] public section`. Private he
 `symm_zpow_neg`, `positiveGenerator_rel`, `positiveGenerator_fwd`, `positiveGenerator_bwd` (used only in
 proof fields). Focused check `lake.sh build Lib.Topology.MappingTorus.Basic`: exit 0; `#print axioms`:
 `[propext, Classical.choice, Quot.sound]` for both.
+Retired 2026-11-02: the block is now `Unused/Topology/MappingTorus/PositiveGenerator.lean` (section
+"Dead-annulus archive packet — 2026-11-02" below).
 
 ### C6-N13 — `Lib/Topology/MappingTorus/CovariantTranslation.lean` (new, modern module)
 
@@ -113,6 +115,8 @@ elaborated record, `covariantTranslation_spec` carries the unused section instan
 `[IsTopologicalAddGroup V]` (linter warning). Registered in `Lib.lean`. Focused check
 `lake.sh build Lib.Topology.MappingTorus.CovariantTranslation`: exit 0; `#print axioms`:
 `[propext, Classical.choice, Quot.sound]` for all three.
+Retired 2026-11-02: the file is now `Unused/Topology/MappingTorus/CovariantTranslation.lean` (section
+"Dead-annulus archive packet — 2026-11-02" below).
 
 ### C6-N14 — `Lib/Geometry/Complex/Cusp/FrameResidual.lean` (new, modern module)
 
@@ -877,3 +881,129 @@ replace the two `nativeSphere` closure invocations (module `Center.Native.Comple
 no longer exists in `Center`) by `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization`
 or drop them as duplicates (receipt §3). `Center/reports/native/P11-RECEIPT.md` and the C5 receipt
 carry a cross-reference to this section.
+
+## Dead-annulus archive packet — 2026-11-02
+
+Seat: Claude Opus 5.5, effort high; branch `seat/stage6-complex-dead-annulus` from `1cc2df9e`
+(check-center52 PASS). Contracts verified before editing (SHA-256): C6 ledger
+`cfb3cbebd7914c9542588af0b62e0ddf495d061a56e2ebf45e27bf06815c4e5e` (GO section "Re-freeze of the
+2026-11-02 dead-annulus amendment" of the ledger review; N12, N13, N15 RETIRED), C5 ledger
+`ccd4510e68d5ee267fa4ce61f6f37662a0ee68391e56566f4e83d639ab2e274a`. Worklist: the reviewer's ordered
+Stage-6 list (§4 of that section) and the author receipt `COMPLEX_C6_DEAD_ANNULUS_AMENDMENT_RECEIPT.md`
+§§2–4. Nothing deleted: every declaration moved verbatim; no public statement changed; no edit under
+`Hopf/`, `Shared/`, `W4W1/`.
+
+Baselines at `1cc2df9e` (match the frozen records): `Center/Native/Complex/SignedAnnulus.lean` 295
+lines, SHA-256 `44b8ef9f…c312e`; `Lib/Topology/MappingTorus/CovariantTranslation.lean` 171 lines,
+`8552059a…369d1c`; `Lib/Topology/MappingTorus/Basic.lean` lines 672–767 (96 lines: the section
+docstring "Mapping tori presented by a positive generator", `namespace MappingTorus`, `universe u v`,
+the private `symm_zpow_neg`, `positiveGenerator_rel`, `positiveGenerator_fwd`,
+`positiveGenerator_bwd`, `homeomorphOfPositiveGenerator` at 711, `homeomorphOfPositiveGenerator_spec`
+at 749, `end MappingTorus` at 767), `0bc9f0b4…291eb30`. Fresh consumer grep
+(`git grep -n -w <name> -- '*.lean'`, the twelve retired outputs): no consumer outside SignedAnnulus,
+the archived InitialDiscrepancy and the audits — no new external consumer.
+
+### Boundaries (`git log --oneline 1cc2df9e..HEAD`)
+
+Items 1–5 of the brief (reviewer steps 2–6) are one coupled boundary: removing the N12 block breaks
+the active SignedAnnulus and the two audits until all three moves and the registrations agree.
+
+- `948b501b` chore(Unused): archive the positive-generator presentation, the covariant translations
+  and the signed annular comparison — items 1–5. `git diff -M --summary 1cc2df9e HEAD`:
+
+  ```text
+  rename {Center => Unused/Center}/Native/Complex/SignedAnnulus.lean (99%)
+  rename {Lib => Unused}/Topology/MappingTorus/CovariantTranslation.lean (100%)
+  create mode 100644 Unused/Topology/MappingTorus/PositiveGenerator.lean
+  ```
+
+  1. N12: `Basic.lean` lines 672–767 moved to `Unused/Topology/MappingTorus/PositiveGenerator.lean`
+     (archive lines 30–125) after the original copyright header, `module`,
+     `public import Lib.Topology.MappingTorus.Basic`, a module docstring, `@[expose] public section`,
+     `open Set Function Filter Manifold Topology`, `open scoped ContinuousMap`,
+     `noncomputable section` (Basic's own context, lines 30–36). `tail -n 96` of the archive `cmp`
+     the saved block: identical, SHA-256 `0bc9f0b4…291eb30`. Basic keeps lines 1–670 byte-identical
+     (`head -n 670` of the old file `cmp` the new one); line 671 — the blank separator before the
+     moved block — also goes, otherwise Basic ends in a blank line and `git diff --check` fails.
+     `Lib.lean:230` (`import Lib.Topology.MappingTorus.Basic`) unchanged.
+  2. N13: 100 % rename, SHA-256 unchanged `8552059a…369d1c`; it keeps its
+     `public import Lib.Topology.MappingTorus.Basic` (it calls nothing of N12). `Lib.lean:983`
+     `import Lib.Topology.MappingTorus.CovariantTranslation` removed.
+  3. N15: whole-file move; the only edit is the import block,
+
+     ```diff
+     -import Lib.Topology.MappingTorus.CovariantTranslation
+     +import Unused.Topology.MappingTorus.CovariantTranslation
+     +import Unused.Topology.MappingTorus.PositiveGenerator
+     ```
+
+     (the old file with line 7 deleted `cmp` the archive with lines 7–8 deleted: identical; the
+     `MarkedAttachment`, `EndIsotopy`, `CompletedCuspComparison` imports stay). The
+     `PositiveGenerator` import is needed: N13's Basic import no longer supplies the N12 names.
+     `Center.lean:227` and `Center/Proof/AxiomAudit.lean:225` (`import
+     Center.Native.Complex.SignedAnnulus`) removed.
+  4. `Unused/Center/Native/Complex/InitialDiscrepancy.lean:6`: `import
+     Center.Native.Complex.SignedAnnulus` → `import Unused.Center.Native.Complex.SignedAnnulus`;
+     line 7 and every body unchanged.
+  5. `Unused.lean`: imports of `PositiveGenerator`, `CovariantTranslation`, `SignedAnnulus` added
+     (before `InitialDiscrepancy`); three module bullets added and the InitialDiscrepancy bullet
+     names its archived supplier. `Lib/AxiomAudit.lean` lines 17067–17078 (headings C6-N12, C6-N13;
+     five check/axiom pairs) and `Center/Proof/AxiomAudit.lean` lines 5680–5694 at `1cc2df9e`
+     (heading C6-N15; seven pairs) appended to `Unused.lean` (lines 280–291 and 292–306, each `cmp`
+     the old lines: identical). The rules paragraph is unchanged (Unused modules importing Unused
+     modules have precedent, e.g. `PositiveOrder`, `Shear`).
+
+  Focused builds (guarded wrapper, sequential): `Lib.Topology.MappingTorus.Basic
+  Unused.Topology.MappingTorus.PositiveGenerator Unused.Topology.MappingTorus.CovariantTranslation
+  Unused.Center.Native.Complex.SignedAnnulus Unused.Center.Native.Complex.InitialDiscrepancy`:
+  `Build completed successfully (9163 jobs).`; then the roots and audits (below).
+- `70b8d717` docs(reports): drop a duplicated line of the C6 progress file — item 6
+  (`Lib/reports/complex-C6/PROGRESS.md:131`, the second of two consecutive `- Blocked: nothing.`).
+- This receipt, with cross-references under C6-N12/C6-N13 above, in the C5 receipt and the two
+  PROGRESS files — item 7.
+
+### Line counts (`1cc2df9e` → head)
+
+| File | Before | After |
+|---|---:|---:|
+| `Lib/Topology/MappingTorus/Basic.lean` | 767 | 670 |
+| `Lib/Topology/MappingTorus/CovariantTranslation.lean` | 171 | — |
+| `Center/Native/Complex/SignedAnnulus.lean` | 295 | — |
+| `Unused/Topology/MappingTorus/PositiveGenerator.lean` | — | 125 (29 header + 96 moved) |
+| `Unused/Topology/MappingTorus/CovariantTranslation.lean` | — | 171 |
+| `Unused/Center/Native/Complex/SignedAnnulus.lean` | — | 296 |
+| `Unused/Center/Native/Complex/InitialDiscrepancy.lean` | 168 | 168 |
+| `Lib.lean` / `Center.lean` | 1001 / 244 | 1000 / 243 |
+| `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean` | 17276 / 5815 | 17264 / 5799 |
+| `Unused.lean` | 259 | 306 |
+| `Lib/reports/complex-C6/PROGRESS.md` | 131 | 130 (before this receipt's update) |
+
+Active mathematical source leaving `Lib`/`Center`: 96 + 171 + 295 = **562 lines** (plus Basic's
+blank separator), all in `Unused`; 24 audit lines and 3 headings moved; 3 root/audit imports removed.
+
+### Final gate (head `70b8d717`; the docs commit changes no Lean file)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10219 jobs).`; 10202 `depends on axioms` reports, each within
+  `[propext, Classical.choice, Quot.sound]` (parsed across wrapped lines); no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9763 jobs).`
+  (9764 before: `S6` imports `Lib`, which no longer contains `CovariantTranslation`).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation (`--include='*.lean'`): `Lib` → `Shared|Hopf|Center|W4W1` 0; `Shared` → `Hopf|Center` 0;
+  `Center` → `Hopf` 0; `Center` → `W4W1` **0**; files outside `Unused/`, `Unused.lean` importing
+  `Unused`: 0; references to the old module paths outside `Unused`: 0; old source paths absent.
+- No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added; `git diff --check 1cc2df9e HEAD`:
+  clean.
+
+### Closure lines (`scripts/closure_count.lean`; total / `Hopf` / `Shared.Proof.LCP` / `Unused`)
+
+- `Center.Native.mathoverflow_1973_of_native`: **103200 / 0 / 0 / 0** (unchanged).
+- `Center.Native.mathoverflow_1973_of_native_realization`: **118940 / 0 / 0 / 0** — unchanged, as an
+  archive move must leave it (no retired constant was in the closure; 25 constants of `Basic`,
+  none from its moved block).
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: **85721 / 0 / 0 / 0** (unchanged).
+
+### Open
+
+Nothing for this packet. The owner items carried by the amendment (direct annular descent, all-+1
+chart signs, homology-only endpoint, one fan) are untouched.

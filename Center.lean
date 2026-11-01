@@ -224,7 +224,6 @@ import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
-import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas

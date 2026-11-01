@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.Complex.MarkedAttachment
-import Lib.Topology.MappingTorus.CovariantTranslation
+import Unused.Topology.MappingTorus.CovariantTranslation
+import Unused.Topology.MappingTorus.PositiveGenerator
 import Lib.Topology.Gluing.EndIsotopy
 import Center.Native.Complex.CompletedCuspComparison
 

@@ -60,6 +60,9 @@ import Unused.Geometry.Manifold.Flow.RadialTransport
 import Unused.Geometry.Complex.Surface.CuspAnalyticRealization
 import Unused.Geometry.Complex.Cusp.FrameResidual
 import Unused.Center.Native.Complex.SphereApplication
+import Unused.Topology.MappingTorus.PositiveGenerator
+import Unused.Topology.MappingTorus.CovariantTranslation
+import Unused.Center.Native.Complex.SignedAnnulus
 import Unused.Center.Native.Complex.InitialDiscrepancy
 
 /-!
@@ -198,7 +201,23 @@ builds it explicitly with `lake build Unused`.
   `Center.Native.Complex.SignedAnnulus` moved verbatim (with a verbatim copy of the private lemma
   `base_nativeConventionBridge` of that file); the restricted comparison uses the discrepancy
   `Center.Native.Complex.CuspFilling.psi` of the completed comparison, the end `endR` and the
-  collar point `capPoint` directly, which are these objects by definition (same receipt).
+  collar point `capPoint` directly, which are these objects by definition (same receipt). Its
+  supplier is the archived `Unused.Center.Native.Complex.SignedAnnulus` below (receipt
+  `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Dead-annulus archive packet — 2026-11-02").
+* `Unused.Topology.MappingTorus.PositiveGenerator`: the homeomorphism of a quotient of `T × ℝ`
+  by the positive generator `(x, s) ↦ (g x, s + 1)` with the mapping torus of `g⁻¹`
+  (`MappingTorus.homeomorphOfPositiveGenerator` and its specification), the final section of
+  `Lib.Topology.MappingTorus.Basic` moved verbatim with its private helpers (same receipt).
+* `Unused.Topology.MappingTorus.CovariantTranslation`: the affine homeomorphism `x ↦ L x + π c` of
+  a torus and the covariant translations of its mapping torus with their specification, the whole
+  file `Lib.Topology.MappingTorus.CovariantTranslation` moved verbatim (same receipt).
+* `Unused.Center.Native.Complex.SignedAnnulus`: the native affine cusp homeomorphism, the
+  homeomorphism of the native mapping torus with the mapping torus of its inverse, the signed
+  residual with its covariance, and the direct annular isotopy from the identity to the native
+  boundary comparison, the whole file `Center.Native.Complex.SignedAnnulus` moved verbatim (its
+  import of `CovariantTranslation` redirected to the archive and the archived `PositiveGenerator`
+  imported); the restricted comparison obtains its isotopy from the discrepancy family
+  `Center.Native.Complex.CuspFilling.psi` of the completed comparison instead (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -257,3 +276,31 @@ builds it explicitly with `lake build Unused`.
 #print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
 #check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
 #print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+
+/-! ## Mapping tori presented by a positive generator (C6-N12) -/
+#check @MappingTorus.homeomorphOfPositiveGenerator
+#print axioms MappingTorus.homeomorphOfPositiveGenerator
+#check @MappingTorus.homeomorphOfPositiveGenerator_spec
+#print axioms MappingTorus.homeomorphOfPositiveGenerator_spec
+/-! ## Covariant translations of an affine mapping torus (C6-N13) -/
+#check @MappingTorus.covariantAffineHomeomorph
+#print axioms MappingTorus.covariantAffineHomeomorph
+#check @MappingTorus.covariantTranslation
+#print axioms MappingTorus.covariantTranslation
+#check @MappingTorus.covariantTranslation_spec
+#print axioms MappingTorus.covariantTranslation_spec
+/-! ## `Center.Native.Complex.SignedAnnulus` (C6-N15) -/
+#check @Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#print axioms Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#check @Center.Native.Complex.FixedCarrier.signedResidual
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual
+#check @Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
