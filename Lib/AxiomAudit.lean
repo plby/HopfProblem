@@ -17252,3 +17252,8 @@ is an evidence command rather than library content.
 #print axioms SmoothOrientation.preserving_comp_iff_at
 #check @SmoothOrientation.complexOrientation_preserving
 #print axioms SmoothOrientation.complexOrientation_preserving
+/-! ## `Lib.Geometry.Complex.Real`, `Lib.Geometry.Complex.Atlas` (C6-N21 FREE factors) -/
+#check @ComplexManifold.smooth_identity_iff_on_two_parameterizations
+#print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations
+#check @ComplexManifold.holomorphic_of_local_sections
+#print axioms ComplexManifold.holomorphic_of_local_sections

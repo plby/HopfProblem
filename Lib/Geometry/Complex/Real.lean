@@ -713,6 +713,72 @@ theorem real_transport_iff [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) 1 X]
     exact real_maxAtlas_eq_of_contMDiff_id T rY hT hrY h₁ h₂
 end N18Gluing
 
+/-! ## Smooth comparison on two parameterizations -/
+
+section LocalDiffeoTarget
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] {H₁ : Type*} [TopologicalSpace H₁]
+  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] {H₂ : Type*} [TopologicalSpace H₂]
+  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃] {H₃ : Type*} [TopologicalSpace H₃]
+  {I₁ : ModelWithCorners 𝕜 E₁ H₁} {I₂ : ModelWithCorners 𝕜 E₂ H₂} {I₃ : ModelWithCorners 𝕜 E₃ H₃}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H₁ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H₂ N]
+  {X : Type*} [TopologicalSpace X] [ChartedSpace H₃ X] {n : WithTop ℕ∞}
+
+/-- A map out of the target of a local diffeomorphism is `C^n` at the image point as soon as its
+composite with the local diffeomorphism is `C^n` at the point. -/
+private theorem contMDiffAt_of_comp_localDiffeo {φ : M → N} {g : N → X} {x : M}
+    (hφ : IsLocalDiffeomorphAt I₁ I₂ n φ x) (h : ContMDiffAt I₁ I₃ n (g ∘ φ) x) :
+    ContMDiffAt I₂ I₃ n g (φ x) := by
+  have h2 : ContMDiffAt I₁ I₃ n (g ∘ φ) (hφ.localInverse (φ x)) := by
+    rw [hφ.localInverse_left_inv hφ.localInverse_mem_target]; exact h
+  refine (h2.comp (φ x) hφ.localInverse_contMDiffAt).congr_of_eventuallyEq ?_
+  filter_upwards [hφ.localInverse_eventuallyEq_right] with y hy
+  exact congrArg g hy.symm
+
+end LocalDiffeoTarget
+
+section SmoothCover
+universe z
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {P : Type w} [TopologicalSpace P] [ChartedSpace E P] [IsManifold 𝓘(ℝ,E) ∞ P]
+  {Q : Type z} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ,E) ∞ Q]
+  {X : Type*} [TopologicalSpace X]
+
+set_option linter.unusedSectionVars false in
+set_option linter.unusedVariables false in
+/-- For two real smooth structures on `X` and two covering local diffeomorphisms for the first,
+the identity is a diffeomorphism between the two structures exactly when both maps are local
+diffeomorphisms for the second. -/
+theorem smooth_identity_iff_on_two_parameterizations (c : ChartedSpace E X) (d : ChartedSpace F X)
+    (hc : letI := c; IsManifold 𝓘(ℝ,E) ∞ X) (hd : letI := d; IsManifold 𝓘(ℝ,F) ∞ X)
+    (a : P → X) (b : Q → X) (hcover : range a ∪ range b=univ)
+    (ha : letI := c; IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ a)
+    (hb : letI := c; IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ b) :
+    (@ContMDiff ℝ _ E _ _ E _ 𝓘(ℝ,E) X _ c F _ _ F _ 𝓘(ℝ,F) X _ d ∞ id ∧
+     @ContMDiff ℝ _ F _ _ F _ 𝓘(ℝ,F) X _ d E _ _ E _ 𝓘(ℝ,E) X _ c ∞ id) ↔
+    (letI := d; IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,F) ∞ a ∧
+      IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,F) ∞ b) := by
+  let _ := c
+  let _ := d
+  constructor
+  · rintro ⟨h1, h2⟩
+    let Φ : Diffeomorph 𝓘(ℝ,E) 𝓘(ℝ,F) X X ∞ :=
+      { toEquiv := Equiv.refl X, contMDiff_toFun := h1, contMDiff_invFun := h2 }
+    have hΦ : IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,F) ∞ (id : X → X) := Φ.isLocalDiffeomorph
+    exact ⟨fun p => (ha p).comp (hg := hΦ (a p)), fun q => (hb q).comp (hg := hΦ (b q))⟩
+  · rintro ⟨had, hbd⟩
+    refine ⟨fun x => ?_, fun x => ?_⟩
+    · rcases eq_univ_iff_forall.mp hcover x with ⟨p, rfl⟩ | ⟨q, rfl⟩
+      · exact contMDiffAt_of_comp_localDiffeo (ha p) (had p).contMDiffAt
+      · exact contMDiffAt_of_comp_localDiffeo (hb q) (hbd q).contMDiffAt
+    · rcases eq_univ_iff_forall.mp hcover x with ⟨p, rfl⟩ | ⟨q, rfl⟩
+      · exact contMDiffAt_of_comp_localDiffeo (had p) (ha p).contMDiffAt
+      · exact contMDiffAt_of_comp_localDiffeo (hbd q) (hb q).contMDiffAt
+
+end SmoothCover
+
 end ComplexManifold
 
 end

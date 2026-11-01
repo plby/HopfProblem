@@ -222,6 +222,14 @@ import Center.Native.Complex.CuspAnalyticRealization
 import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
+import Center.Native.Complex.MarkedAttachment
+import Center.Native.Complex.SignedAnnulus
+import Center.Native.Complex.RestrictedComparison
+import Center.Native.Complex.AnalyticCenterData
+import Center.Native.Complex.FixedCarrierAtlas
+import Center.Native.Complex.NativeRealization
+import Center.Native.Complex.SphereApplication
+import Center.Native.Complex.SmoothObstruction
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5631,3 +5639,169 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt
 #check @Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
 #print axioms Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
+/-! ## `Center.Native.Complex.MarkedAttachment` (C6-N11) -/
+#check @Center.Native.Complex.FixedCarrier.initialComparison
+#print axioms Center.Native.Complex.FixedCarrier.initialComparison
+#check @Center.Native.Complex.FixedCarrier.initialAttachment
+#print axioms Center.Native.Complex.FixedCarrier.initialAttachment
+#check @Center.Native.Complex.FixedCarrier.initialAttachment_eq
+#print axioms Center.Native.Complex.FixedCarrier.initialAttachment_eq
+/-! ## `Center.Native.Complex.SignedAnnulus` (C6-N15) -/
+#check @Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#print axioms Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#check @Center.Native.Complex.FixedCarrier.signedResidual
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual
+#check @Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
+#check @Center.Native.Complex.FixedCarrier.initialEnd
+#print axioms Center.Native.Complex.FixedCarrier.initialEnd
+#check @Center.Native.Complex.FixedCarrier.initialCollar
+#print axioms Center.Native.Complex.FixedCarrier.initialCollar
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+/-! ## `Center.Native.Complex.RestrictedComparison` (C6-N16) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.mk
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.mk
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.radius
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.radius
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.positive
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.positive
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.less_one
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.less_one
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.openAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.openAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.baseAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.baseAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.Cap
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.Cap
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.topology
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.topology
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.capAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.capAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.cap_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.cap_projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.open_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.open_projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.H
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.H
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.K
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.K
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.U
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.U
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.V
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.V
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.U_eq
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.U_eq
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.V_eq
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.V_eq
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.G
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.G
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.overlap_projection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.overlap_projection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.attachment
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.attachment
+#check @Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec
+#print axioms Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec
+#check @Center.Native.Complex.FixedCarrier.restrictedComparison_exists
+#print axioms Center.Native.Complex.FixedCarrier.restrictedComparison_exists
+/-! ## `Center.Native.Complex.AnalyticCenterData` (C6-N17) -/
+#check @Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData_spec
+#print axioms Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData_spec
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData_atlases
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData_atlases
+#check @Center.Native.Complex.FixedCarrier.selectedAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.selectedAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.alpha
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.alpha
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.beta
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.beta
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations
+/-! ## `Center.Native.Complex.FixedCarrierAtlas` (C6-N18) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.manifold
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.manifold
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.localDiffeomorph
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.localDiffeomorph
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.centerProjection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.centerProjection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_equations
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_equations
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_nonconstant
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_nonconstant
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas_unique
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas_unique
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.quotientDiffeomorph
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.quotientDiffeomorph
+#check @Center.Native.Complex.FixedCarrier.constructedAtlas
+#print axioms Center.Native.Complex.FixedCarrier.constructedAtlas
+#check @Center.Native.Complex.FixedCarrier.constructedAtlas_manifold
+#print axioms Center.Native.Complex.FixedCarrier.constructedAtlas_manifold
+#check @Center.Native.Complex.FixedCarrier.constructedCenterProjection
+#print axioms Center.Native.Complex.FixedCarrier.constructedCenterProjection
+#check @Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
+/-! ## `Center.Native.Complex.NativeRealization` (C6-N19) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization_atlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization_atlas
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticRealization
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticRealization_atlas
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticRealization_atlas
+#check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
+#check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
+#print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
+/-! ## `Center.Native.Complex.SphereApplication` (C6-N22) -/
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#check @Center.Native.Complex.FixedCarrier.nativeSphere
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphere
+/-! ## `Center.Native.Complex.SmoothObstruction` (C6-N21) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
+#check @Center.Native.Complex.FixedCarrier.literal_collar_not_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.literal_collar_not_holomorphic
+#check @Center.Native.Complex.FixedCarrier.native_height_smooth
+#print axioms Center.Native.Complex.FixedCarrier.native_height_smooth
+#check @Center.Native.Complex.FixedCarrier.native_height_rank_obstruction
+#print axioms Center.Native.Complex.FixedCarrier.native_height_rank_obstruction
+#check @Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
+#check @Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
+#print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
+#check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+#print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+#check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
+#print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+#check @Center.Native.Complex.FixedCarrier.toCollar
+#print axioms Center.Native.Complex.FixedCarrier.toCollar
+#check @Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
+#print axioms Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding

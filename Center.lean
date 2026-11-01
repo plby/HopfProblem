@@ -224,6 +224,14 @@ import Center.Native.Complex.CuspAnalyticRealization
 import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
+import Center.Native.Complex.MarkedAttachment
+import Center.Native.Complex.SignedAnnulus
+import Center.Native.Complex.RestrictedComparison
+import Center.Native.Complex.AnalyticCenterData
+import Center.Native.Complex.FixedCarrierAtlas
+import Center.Native.Complex.NativeRealization
+import Center.Native.Complex.SphereApplication
+import Center.Native.Complex.SmoothObstruction
 
 /-!
 # `Center`: material specific to the center construction

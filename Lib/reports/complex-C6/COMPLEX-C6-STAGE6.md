@@ -306,3 +306,214 @@ closure of `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 `Hop
 (unchanged).
 
 Model: Claude Opus 5.5; effort high.
+
+## Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)
+
+Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
+
+- Branch `seat/stage6-complex-C6-2`, start head `ebaca7bc` (center/native with the C6 partial packet
+  and the C5 tail landed), verified with `git rev-parse HEAD` before editing.
+- Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_ANALYTIC_CENTER_LEDGER.md`, `sha256sum` =
+  `6695e763042372ff07948f2ca148fbcd5f3f3693d5fc79c811f7e7179d04b0d0` (equals the hash of the brief);
+  textbook `482464df…` (verified).
+- Toolchain Lean v4.33.0 through `/home/goblin/seats/stage6-complex-C6-2/lake.sh` only.
+
+### Supplier census at `ebaca7bc`
+
+Same method as `SUPPLIER-SIGNATURES.md` (names re-extracted from the current ledger's `dependencies`
+fields: identical name sets per record). 587 names: 585 resolve, 2 are not declarations. The 568
+types recorded at 75971594 are unchanged byte for byte; the 17 former C5-tail waits resolve with the
+types appended verbatim to `SUPPLIER-SIGNATURES.md` (section "Re-run at ebaca7bc"). They match the
+ledger's quoted C5 contexts (`NativeAttachment`, `NativeFilledComparison`, `nativeEndOpen`,
+`commonHeightRadius`, `commonHeightCollarRadius`, `commonHeightRadius_inv_limit`,
+`commonHeightScalar_exists`, `native_regluing`, `native_attachment_exists`,
+`native_filled_comparison_exists`). No supplier wait remains.
+
+### Boundaries (one commit each; `git log --oneline ebaca7bc..HEAD`)
+
+- C6-N11 `a81c39dd` — `Center/Native/Complex/MarkedAttachment.lean` (new, legacy): `initialComparison`,
+  `initialAttachment`, `initialAttachment_eq`, literally as recorded.
+- C6-N15 `8fed1e78` (simplified in `0de03f08`) — `Center/Native/Complex/SignedAnnulus.lean` (new, legacy): the 12 recorded outputs.
+  `nativeConventionBridge` is N12's `homeomorphOfPositiveGenerator` with the recorded quotient map; the
+  deck relation (`(x, s) ~ (g₀ⁿ x, s + n)`) from the powers of `glueHomeo`. `directAnnularIsotopy` is
+  N13's `covariantTranslation` for `π = toTorus`, `A = nativePeripheralLinear` (= `M₀` on `ℝ⁴`),
+  `L = intAct M₀` and the section `-E = δ`, conjugated by `nativeConventionBridge` to the boundary
+  annulus (N13's affine map `L + π c₀` is definitionally `nativeAffineHomeomorph`).
+  `signedResidual_covariance` is C5's `nativeBoundaryDelta_defect`; at `u = 1` the
+  translation is C5's `nativeBoundaryComparison_identity`. `initialDiscrepancy` is the discrepancy
+  `Ξ_r`: the end coordinates of `map⁻¹ (comparison (initialCollar (x, r)))`, with inverse the collar
+  coordinates of `comparison⁻¹ (map (initialEnd (x, r)))`; radius and circle coordinate are kept
+  because both heights are `F(r) e^{2πiθ}`. Its annulus identity is C5's `native_zero_framing`. This
+  is the construction of the private `psi` of C5's `CompletedCuspComparison.lean`, restated in the
+  ledger's names (the C5 lemmas are private there; the helpers here are private). Imports beyond the
+  record: `Center.Native.Complex.CuspFraming` (`native_zero_framing`), `Lib.Topology.Gluing.EndIsotopy`
+  (`IsotopyOver`). Since the N21 commit `cuspEnd_boundaryMk` is public (consumer N21).
+- C6-N16 `c6985627` — `Center/Native/Complex/RestrictedComparison.lean` (new, legacy): the structure
+  (24 names), `RestrictedComparisonSpec`, `restrictedComparison_exists`. The exterior correction:
+  `extend_end_isotopy` on `initialEnd` with the closed truncations of `compact_closed_native_end`
+  gives `Kx = Ξ_r` for `r ≤ b''`; C5's `commonHeightScalar_exists (m₀/2) m₀` (`m₀ = min b'' 1/2`) and
+  `native_regluing` give `Kr`; `K = Kx ∘ Kr`. With `b' = m₀/2` and `δ = F(b'/2)`: `D.radius = δ`,
+  `-2π/log δ = b'/2` exactly, `K '' range (smallEnd δ) = range (smallEnd (b'/2))`, support radius
+  `max d m₀`. The cap is `{‖q‖ < δ}` in the filling with the restriction of the filling atlas after
+  the model change `ℂ³ ≅ ℓ²(3)` (`EuclideanSpace.equiv`, as C5's private `fillingModel`); `H` is the
+  comparison restricted to `smallCap δ`; `G` is the attachment restricted to `U`, onto the punctured
+  cap, biholomorphic by the attachment's `holomorphic` field and the open-subset lemmas of N02.
+  Imports beyond the record: `Center.Native.Complex.ClosedCuspEnd`. Since the N21 commit
+  `shearedCollar_zero` is public (consumer N21).
+- C6-N17 `2767a8c4` — `Center/Native/Complex/AnalyticCenterData.lean` (new, legacy): the 8 outputs;
+  the parameterizations from N01/N05 and the field `attachment`, for arbitrary data.
+- C6-N18 `6b4cc9a7` — `Center/Native/Complex/FixedCarrierAtlas.lean` (new, legacy): the 13 outputs.
+  `manifold`/`localDiffeomorph` from N06's `twoOpenEmbeddingCover_isManifold`, `atlas_unique` from
+  `twoOpenEmbeddingCover_unique`, `projection_holomorphic` from `holomorphic_iff_two_parameterizations`,
+  `projection_nonconstant` from two end points of different radius (`baseCuspEnd_injective`),
+  `quotientDiffeomorph` from `glueDiffeomorph` (the overlap biholomorphism is `G`). `atlas` and
+  `constructedAtlas` carry `set_option warn.classDefReducibility false in` (ChartedSpace-valued
+  definitions; the record has no `@[instance_reducible]`).
+- C6-N19 `6186a2c0` — `Center/Native/Complex/NativeRealization.lean` (new, legacy): the 6 outputs,
+  literally as recorded (`rfl` proofs as recorded).
+- C6-N22 `305f738a` — `Center/Native/Complex/SphereApplication.lean` (new, legacy): the 3 outputs and the
+  recorded `example`, literal applications of `Center.Native.mathoverflow_1973_of_native`. Committed
+  before N21: N22 depends only on N19 and N21 has no consumer.
+- C6-N21 `feb17c29` — `Center/Native/Complex/SmoothObstruction.lean` (new, legacy) and the FREE factors
+  appended to `Lib/Geometry/Complex/Real.lean` (`smooth_identity_iff_on_two_parameterizations`, section
+  `SmoothCover`, with a private general-model lemma for maps out of the target of a local
+  diffeomorphism) and `Lib/Geometry/Complex/Atlas.lean` (`holomorphic_of_local_sections`, section
+  `LocalSections`). Charged outputs: `native_smooth_criterion` (FREE criterion with the induced real
+  structures; holomorphic local diffeomorphisms are real smooth ones); `literal_collar_not_holomorphic`
+  (along the holomorphic section `w ↦ [(z(w), 0)]`, `cuspParameter (z(w)) = w`, the cap height of the
+  identification is `(1/Im w) e^{2πi Re w}`; multiplied by `e^{-2πiw}` it is real and nonconstant,
+  so by `AnalyticOnNhd.eq_const_of_im_eq_const` it is not holomorphic); `native_height_smooth` (the
+  native real charts of the cap are the natural cap charts, and the height is holomorphic there);
+  `native_height_rank_obstruction` and `native_stratum_comparison_obstruction` (N20's
+  `no_localDiffeomorph_of_rank`; `nativeRadialBaseChange (1/2) = flatRadial (2π)`; for the latter a
+  point of the filling divisor with surjective height differential is obtained from a normal-crossing
+  chart by perturbing the coordinates so that exactly one vanishes);
+  `native_literal_height_not_holomorphic` (the same analytic lemma). Imports beyond the record:
+  `Center.Native.Complex.SignedAnnulus`, `Center.Native.Complex.CuspScope`. Nothing was retired: no
+  proof of nonsmoothness of the constructed restricted comparison existed.
+
+Every new module is registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`; the two
+FREE theorems are probed in `Lib/AxiomAudit.lean`. Focused check of each boundary: `lake.sh build
+<module>` exit 0, no warning in the new modules; `#print axioms` of every output (and of the two public
+helpers) within `[propext, Classical.choice, Quot.sound]`.
+
+### Returns and waits
+
+None. No Stage-5 return, no Stage-1–3 return, no supplier wait.
+
+### Closure lines (`scripts/closure_count.lean`)
+
+At the final head (each line: total constants, constants from `Hopf`, from `Shared.Proof.LCP`):
+
+- **`Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` (N19): 85739 / 0 / 0** (0 from
+  `Shared` at all).
+- **`mathoverflow_1973_of_native_homology` applied to it** (closure of
+  `{Center.Native.mathoverflow_1973_of_native_homology, nativeAnalyticRealization}`, the proof term of
+  `mathoverflow_1973_of_native_homology H nativeAnalyticRealization`): **108648 / 0 / 0**.
+- **`mathoverflow_1973_of_native` applied to it** (`nativeSphere`, N22): **118959 / 0 / 0**.
+- `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 — unchanged (no C6 module is in its
+  closure).
+
+### Final gate
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
+  `Build completed successfully (10215 jobs)`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0, `Build completed successfully (9764 jobs)`.
+- Audits: `#print axioms` outputs `Lib/AxiomAudit.lean` 7527, `Center/Proof/AxiomAudit.lean` 2410; every
+  list is a subset of `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, nothing outside).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf): 0, 0, 0.
+  File filter: `grep -rlE '^import (Shared|Hopf|Center|W4W1)' --include='*.lean' Lib` (and likewise for
+  the other two). Without `--include='*.lean'` the `Lib` grep finds 12 files, all archived probe logs
+  (`.txt`/`.md`) under `Lib/docs` and `Lib/reports`, not sources.
+- `git diff --check ebaca7bc HEAD`: clean. No `sorry`/`axiom`/`opaque`/`native_decide` in the changed
+  files.
+- After the gate one simplification (commit `0de03f08`): the second bridge of N15 removed (the affine
+  form is definitionally the affine cusp map); the gate above and the closure lines were re-run after it.
+
+### For the ledger
+
+- Unrecorded public helpers (consumer N21): `Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk`
+  (N15 file) and `Center.Native.Complex.FixedCarrier.shearedCollar_zero` (N16 file).
+  Since the review fixes also `Center.Native.Complex.FixedCarrier.toCollar` and
+  `Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding` (N15 file; consumers N15 and N16, whose
+  private duplicate was deleted). C5's private copy in `CompletedCuspComparison.lean:37–45` is left
+  (C5 frozen; owner item).
+- Duplication with C5: N15's private discrepancy helpers restate the private construction of `psi` in
+  C5's `CompletedCuspComparison.lean` (the C5 declarations are private, so not reusable); N16's
+  private `fillingModel`/`fillingAtlas` restate C5's private ones in `CuspAttachment.lean`. Hoisting
+  them to public C5 outputs would remove roughly 250 lines here.
+- Unused recorded binders: N15 `signedResidual_covariance` `hc`; N21 FREE
+  `smooth_identity_iff_on_two_parameterizations` `hc`, `hd`; N21 `native_stratum_comparison_obstruction`
+  does not need its strata hypothesis (the filling's own normal-crossing charts suffice).
+- `holomorphic_of_local_sections` and `native_height_rank_obstruction` are not consumed by the other
+  N21 proofs (`literal_collar_not_holomorphic` uses a global holomorphic section; the stratum theorem
+  applies N20 directly because the filling model is `Fin 3 → ℂ`, not `E₃`).
+- Imports beyond the record fields: N15 `CuspFraming`, `EndIsotopy`; N16 `ClosedCuspEnd`; N21
+  `SignedAnnulus`, `CuspScope`.
+- N15's record names N14's outputs (`Lib.Geometry.Complex.Cusp.FrameResidual`) as dependencies, but
+  the construction uses N13 (`covariantTranslation`) only; the import is removed. Strike N14 from N15's
+  import and dependency fields at the next C6 amendment.
+
+- Dates: the sections of this file dated 2026-10-29 ("Review fixes 2026-10-29 (partial packet)" and
+  "Resumed 2026-10-29") were executed on 2026-10-28 by the system clock (the last commit of the second
+  seat, `e2bbb429`, is dated 2026-10-28 22:54 +0100).
+- N14 (`Lib.Geometry.Complex.Cusp.FrameResidual`: `ComplexManifold.squareZero_negativePolynomial`,
+  `ComplexManifold.covariantFrameResidual`) has no consumer anywhere in the tree after this packet
+  (reviewer's finding, confirmed): `grep -rn "FrameResidual\|covariantFrameResidual\|squareZero_negativePolynomial"
+  --include='*.lean' Lib Shared Center W4W1 Unused Hopf *.lean`, outside the module itself, prints only
+
+  ```
+  Lib/AxiomAudit.lean:17080:#check @ComplexManifold.squareZero_negativePolynomial
+  Lib/AxiomAudit.lean:17081:#print axioms ComplexManifold.squareZero_negativePolynomial
+  Lib/AxiomAudit.lean:17082:#check @ComplexManifold.covariantFrameResidual
+  Lib/AxiomAudit.lean:17083:#print axioms ComplexManifold.covariantFrameResidual
+  Lib.lean:984:import Lib.Geometry.Complex.Cusp.FrameResidual
+  ```
+
+  i.e. the audit probes and the `Lib` umbrella import. A dead-but-proved FREE module: `Unused/`
+  candidate for the next C6 amendment (not moved here).
+
+### Review fixes 2026-10-28
+
+Fixes from the zero-context review `/home/goblin/s6-notes/review/stage6-complex-C6-2-FABLE-REVIEW.md`
+(verdict MERGEABLE WITH FIXES; review dated 2026-10-28, fixes executed 2026-11-01 by the system clock).
+Fix seat: Claude Opus 5.5.
+
+1. F1 (`97204f08`): `import Lib.Geometry.Complex.Cusp.FrameResidual` removed from `SignedAnnulus.lean`;
+   ledger line on N15's N14 dependency added above.
+2. F2 (`d705d252`): `toCollar` / `toCollar_isOpenEmbedding` public in `SignedAnnulus.lean` (one
+   docstring each), the private duplicate in `RestrictedComparison.lean` deleted; both probed in
+   `Center/Proof/AxiomAudit.lean` and listed under "For the ledger". C5's copy in
+   `CompletedCuspComparison.lean:37–45` untouched (owner item).
+3. F3 (`c7329805`): `contMDiffAt_of_comp_localDiffeo` (`Lib/Geometry/Complex/Real.lean`, private, same
+   statement) now proved from Mathlib's `IsLocalDiffeomorphAt.localInverse_left_inv`,
+   `localInverse_mem_target`, `localInverse_contMDiffAt` and `localInverse_eventuallyEq_right`
+   (−15/+5 lines); green on the first focused build.
+4. F4 (this commit): isolation-grep filter, date note and the N14 no-consumer finding above.
+
+Checks after the fixes: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit
+W4W1` exit 0 (10215 jobs); chain `Solution S6Shortcuts S6 Challenge` exit 0 (9764 jobs), the only
+`sorry` is the sanctioned `Challenge.lean:42:8`; every `depends on axioms` list in the gate log (10101)
+within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; census `ratchet PASS: 38 <= baseline
+1648`; isolation (`--include='*.lean'`) 0/0/0; `git diff --check ebaca7bc HEAD` clean.
+
+Closure lines (`scripts/closure_count.lean`; total / `Hopf` / `Shared.Proof.LCP`):
+
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: **85736 / 0 / 0** (was 85739);
+- `Center.Native.Complex.FixedCarrier.nativeSphere`: **118956 / 0 / 0** (was 118959);
+- `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 (unchanged).
+
+The −3 in the first two is F2: the deleted private `toCollar`, its auxiliary `toCollar._proof_1` and
+`toCollar_isOpenEmbedding` of `RestrictedComparison.lean` (the shared public pair of `SignedAnnulus.lean`
+was already in the closure). F3 changes neither line (`Real.lean`'s lemma is used only by N21, which is
+in neither closure).
+
+### For the owner
+
+The complex structure on the native closed center is now constructed natively and on the fixed
+carrier itself: `nativeAnalyticRealization : AnalyticRealization closedCenter` is the atlas carried by
+the open center with its constructed period atlas and a small corrected cap, glued along the
+common-height attachment after an exterior correction of the open center, with the holomorphic new
+center projection; its proof closure contains no declaration of `Shared.Proof.LCP` or `Hopf` (and no
+`Shared` declaration at all), and the six-sphere application `nativeSphere` has the same property.

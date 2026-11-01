@@ -1486,3 +1486,65 @@ modelWithCornersSelf : (𝕜 : Type u_1) →
     (E : Type u_2) → [inst_1 : NormedAddCommGroup E] → [inst_2 : NormedSpace 𝕜 E] → ModelWithCorners 𝕜 E E
 @nhds : {X : Type u_1} → [TopologicalSpace X] → X → Filter X
 ```
+
+## Re-run at ebaca7bc (second seat, 2026-10-29)
+
+Same method and the same 587 names (re-extracted from the `dependencies` fields of the current ledger,
+SHA-256 `6695e763…b04b0d0`: identical name sets per record), `#check @name` against `ebaca7bc` plus the new
+C6-N11 module. 585 resolve, 2 tokens are not declarations (`W4W1.NativeCircuit`, a module;
+`a176d42d…`, a commit hash). The 568 types recorded above are unchanged byte for byte; the 17 former
+C5-tail waits now resolve with these types (verbatim):
+
+```text
+Center.Native.Complex.CuspFilling.NativeAttachment : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+@Center.Native.Complex.CuspFilling.NativeAttachment.filling : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    Center.Native.Complex.CuspFilling.NativeAttachment c hc → Center.Native.Complex.C5CorrectedFilling c hc
+@Center.Native.Complex.CuspFilling.NativeAttachment.map : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.CuspFilling.NativeAttachment c hc) →
+      ↥(Center.Native.Complex.CuspFilling.nativeEndOpen self.radius) ≃ₜ { x // ↑(self.filling.height x) ≠ 0 }
+@Center.Native.Complex.CuspFilling.NativeAttachment.projection : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.CuspFilling.NativeAttachment c hc) → self.filling.Space → Center.Native.CompactBase
+@Center.Native.Complex.CuspFilling.NativeAttachment.radius : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} → Center.Native.Complex.CuspFilling.NativeAttachment c hc → ℝ
+Center.Native.Complex.CuspFilling.NativeFilledComparison : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+@Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    Center.Native.Complex.CuspFilling.NativeFilledComparison c hc → Center.Native.Complex.NativeAnnularParameters c
+@Center.Native.Complex.CuspFilling.NativeFilledComparison.attachment : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    Center.Native.Complex.CuspFilling.NativeFilledComparison c hc →
+      Center.Native.Complex.CuspFilling.NativeAttachment c hc
+@Center.Native.Complex.CuspFilling.NativeFilledComparison.comparison : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc) →
+      Center.Native.Complex.NativeFilledNeighborhood self.attachment.filling.radius ≃ₜ self.attachment.filling.Space
+Center.Native.Complex.CuspFilling.commonHeightCollarRadius : ↑Center.Native.Collar → ↑Center.Native.Collar
+Center.Native.Complex.CuspFilling.commonHeightRadius : ℝ → ℝ
+Center.Native.Complex.CuspFilling.commonHeightRadius_inv_limit : Filter.Tendsto (fun t => -2 * Real.pi / Real.log t)
+  (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+Center.Native.Complex.CuspFilling.commonHeightScalar_exists : ∀ (a b : ℝ),
+  0 < a →
+    a < b →
+      b < 1 →
+        ∃ F,
+          (∀ (r : ↑Center.Native.Collar), ↑r ≤ a → F r = Center.Native.Complex.CuspFilling.commonHeightCollarRadius r) ∧
+            ∀ (r : ↑Center.Native.Collar), b ≤ ↑r → F r = r
+Center.Native.Complex.CuspFilling.nativeEndOpen : ℝ → TopologicalSpace.Opens Center.Native.OpenCenter
+Center.Native.Complex.CuspFilling.native_attachment_exists : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c), Nonempty (Center.Native.Complex.CuspFilling.NativeAttachment c hc)
+Center.Native.Complex.CuspFilling.native_filled_comparison_exists : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c),
+  Nonempty (Center.Native.Complex.CuspFilling.NativeFilledComparison c hc)
+Center.Native.Complex.CuspFilling.native_regluing : ∀ (F : ↑Center.Native.Collar ≃ₜ ↑Center.Native.Collar),
+  (∀ (r : ↑Center.Native.Collar), 1 / 2 < ↑r → F r = r) →
+    have D := Center.Native.toricCuspCap;
+    have ψ := (Homeomorph.refl Center.Native.MappingTorus).prodCongr F;
+    ∃ K H,
+      (∀ (p : Center.Native.MappingTorus × ↑Center.Native.Collar), K (D.cuspEnd p) = D.cuspEnd (p.1, F.symm p.2)) ∧
+        (∀ x ∉ D.cuspEnd '' {p | ↑p.2 ≤ 1 / 2}, K x = x) ∧
+          (∀ (x : Center.Native.OpenCenter), H (D.inclusion 0 x) = Glue.inl D.cuspEnd (D.shearedCollar 0 ∘ ⇑ψ) (K x)) ∧
+            ∀ (y : D.Cap), H (D.capInclusion 0 y) = Glue.inr D.cuspEnd (D.shearedCollar 0 ∘ ⇑ψ) y
+```
