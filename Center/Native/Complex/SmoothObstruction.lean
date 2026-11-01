@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.Complex.FixedCarrierAtlas
-import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.CuspScope
 import Lib.Geometry.Complex.Real
 import Lib.Geometry.Complex.RadialObstruction
@@ -293,7 +292,7 @@ theorem literal_collar_not_holomorphic (c : ℂ) (hc : Center.Native.Complex.Adm
     have hG' : G w = toricCuspCap.cuspEnd (Center.Native.Complex.nativeBoundaryMk w.re 0, t) := by
       change openCenterMk (Center.Native.Complex.nativeCuspHomeomorph.symm
         (UpperHalfPlane.ofComplex w), 0) = _
-      rw [hz, cuspEnd_boundaryMk]
+      rw [hz, Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk]
     let q : smallOverlap δ := ⟨(Center.Native.Complex.nativeBoundaryMk w.re 0, t), htδ⟩
     obtain ⟨hq, hfq⟩ := hf q
     have hGW : G w ∈ W := hmem w hw

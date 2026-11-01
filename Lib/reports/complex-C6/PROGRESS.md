@@ -105,6 +105,12 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
 - Done: item 2 — C5 N28 `endR`, `endR_isOpenEmbedding`, `capPoint`, `capPoint_ne` public
   (statements verbatim; docstrings added to the two theorems), four audit pairs
   (commit "refactor(Center): publish the native end over small radii and its collar point").
-- In progress: item 3 (N16/N21 consume C5 N28).
-- Next: items 4 (eight N15 names to Unused), 5 (receipt), finish gate.
+- Done: item 3 — N16 `RestrictedComparison` and N21 `SmoothObstruction` consume C5 N28 directly
+  (`endR`, `endR_isOpenEmbedding`, `psi`, `psi_isotopy`, `continuous_psi(_symm)`, `psi_over`,
+  `endR_psi`, `capPoint(_ne)`, `height_map`, `toCollar`, `cuspEnd_boundaryMk`); neither imports
+  `SignedAnnulus`; public N16/N21 types unchanged (`pp.all` listing; only the generated
+  `toCollar.congr_simp` follows the C5 name)
+  (commit "refactor(Center): the restricted comparison consumes the completed-comparison discrepancy").
+- In progress: item 4 (eight N15 names to Unused).
+- Next: item 5 (receipt), finish gate.
 - Blocked: nothing.
