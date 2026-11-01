@@ -73,11 +73,12 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 - (hygiene seat, 2026-11-01, base `568648e9`, ledger `ad91f139…4b74`, branch `seat/stage6-algebra-K5-hygiene`,
   ledger §6.2) item (v) docstrings — `af1a8540`; item (iv) generic helpers moved to Lib — `89fa8c4d`; item (iii) signed determinant of a
-  composition — this commit ("signed Jacobian determinant of a composition").
+  composition — `94f017bc`; item (i), BlockShear half — this commit ("crossing orders through
+  the block sign reindexing").
 
 ## In progress
 
-- hygiene seat: item (i) BlockShear crossing twin, receipt.
+- hygiene seat: receipt.
 
 ## Next
 
