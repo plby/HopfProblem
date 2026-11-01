@@ -83,6 +83,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 ## Next
 
 - coordinator: review and merge `seat/stage6-algebra-K5-hygiene`. Held: §6.2 (i) C5 half and (ii) (C5 visibility decision).
+- §6.2 (i) C5 half and (ii): done in `seat/stage6-complex-simplification-1` (item A, 2026-11-01); see the receipt section "Simplification packet 1 — 2026-11-01".
 
 ## Blocked / waiting
 

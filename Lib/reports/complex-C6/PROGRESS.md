@@ -51,9 +51,12 @@ C5 ledger `393075f3…`, C6 ledger `8dc76059…`, K5 ledger `47ee57f6…`. Recei
   public crossing lemmas and one fan-generic dense-torus lemma".
 - Done: D — `44430fac` "refactor: drop seven unused hypotheses from six cover, base, residual and
   smooth criteria" (all six signatures match the amended records textually).
-- Done: E — commit "refactor(Center): the signed-annulus discrepancy is the completed-comparison
+- Done: E — `1ede38be` "refactor(Center): the signed-annulus discrepancy is the completed-comparison
   discrepancy" (all 19 public N15/N16 `#check` types byte-identical before/after).
-- In progress: receipt sections, finish gate.
+- Done: receipt sections (C6 full, C5 and K5 cross-references), final gate green (10217 / 9765 jobs,
+  census 38, isolation 0/0/0, diff-check clean); closures 103200 / 85748 / 118968 / 77079, each 0 / 0.
+- In progress: nothing.
+- Next (coordinator): merge together with packet 2 (items C, F).
 - Blocked: nothing.
 
 ## Next

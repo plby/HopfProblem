@@ -3414,3 +3414,14 @@ Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP
 - `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 / 0 (unchanged).
 
 Model: Claude Opus 5.5; effort: high.
+
+## Simplification packet 1 — 2026-11-01 (cross-reference)
+
+Items A and E of the 2026-11-01 C5/C6 simplification amendment (frozen C5 ledger `393075f3…`) were
+applied by seat `seat/stage6-complex-simplification-1` (Claude Opus 5.5, effort high); full receipt in
+`Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section "Simplification packet 1 — 2026-11-01 (A, D, E)".
+C5 changes: the twelve N28 helpers of `CompletedCuspComparison.lean` and the N16 pair `fillingModel`,
+`attachmentFillingAtlas` of `CuspAttachment.lean` are public (statements unchanged, audit probes added);
+N22 `nativeFanHomeomorph_dense` is public and fan-generic (`P.fan = nativeSmoothFan`); N22's private
+crossing lemmas are replaced by `BlockSignReindex.crossingAt_bihol_iff`/`crossingAt_restricted_iff`
+(the three private copies deleted). C6 N15/N16 now use these. No C5 public statement changed.

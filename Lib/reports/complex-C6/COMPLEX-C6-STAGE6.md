@@ -517,3 +517,165 @@ the open center with its constructed period atlas and a small corrected cap, glu
 common-height attachment after an exterior correction of the open center, with the holomorphic new
 center projection; its proof closure contains no declaration of `Shared.Proof.LCP` or `Hopf` (and no
 `Shared` declaration at all), and the six-sphere application `nativeSphere` has the same property.
+
+## Simplification packet 1 — 2026-11-01 (A, D, E)
+
+Seat: Claude Opus 5.5, effort high; branch `seat/stage6-complex-simplification-1` from `43734e97`.
+Contracts (hashes verified before editing): C5 ledger `393075f3815e7d32ecf0c36e78679170c36b6c8f747b355414e384ef6171b777`,
+C6 ledger `8dc76059d1fb18767e1ce8e61d9c891aa25b8bf9491ff00917937209ff0b2330`, K5 ledger
+`47ee57f6c1d01e2b6d7d290cc1ef67b9002fe52da75fcb4bd92931dddba35456`; GO sections "Re-freeze of the
+2026-11-01 simplification amendment"; author receipt `COMPLEX_C5_C6_SIMPLIFICATION_AMENDMENT_RECEIPT.md`
+(A, D, E, "Executable Stage-6 packet order"). Items B (not applied by the amendment), C and F (second seat)
+are not in this packet. No sign, block, correction or fan convention changed; both fans and all K5 casts stay.
+
+### Boundaries
+
+| Item | Commit | Subject |
+|---|---|---|
+| A | `2c9c0c1b` | refactor(Center): publish the C5 discrepancy and model helpers, reuse the public crossing lemmas and one fan-generic dense-torus lemma |
+| D | `44430fac` | refactor: drop seven unused hypotheses from six cover, base, residual and smooth criteria |
+| E | `1ede38be` | refactor(Center): the signed-annulus discrepancy is the completed-comparison discrepancy |
+
+Focused checks per boundary: the touched modules, then `lake.sh build Center Center.Proof.AxiomAudit`
+(D also `Lib`), exit 0, no new warning in a touched file; every `#print axioms` within
+`[propext, Classical.choice, Quot.sound]`.
+
+### A — visibility, crossing reuse, fan-generic dense lemma
+
+- `private` removed, statements and bodies verbatim, one-line docstring added where missing (six):
+  `CompletedCuspComparison.lean` — `toCollar`, `toCollar_isOpenEmbedding`, `shearedCollar_zero`,
+  `cuspEnd_boundaryMk`, `height_map`, `psi`, `continuous_psi`, `continuous_psi_symm`, `psi_over`,
+  `endR_psi`, `psi_annulus`, `psi_isotopy`; `CuspAttachment.lean` — `fillingModel`,
+  `attachmentFillingAtlas` (all in `Center.Native.Complex.CuspFilling`). `endR_psi` still mentions the
+  private `endR`/`endPoint`, as recorded.
+- `nativeFanHomeomorph_dense` (`FilledCuspComparison.lean`) is public with the recorded signature
+  `(P : PeriodicFan 2 NativeFanIndex) (hP : P.fan = nativeSmoothFan) (ρ : ℝ) (t : ToricOpen 2 ρ) :
+  nativeFanHomeomorph (cast (congrArg ToricFanSpace hP) (denseTorusPoint P ρ t).val) = torusMk ![…]`,
+  proof of scratch `FanGeneric.lean`. C5 calls it as `nativeFanHomeomorph_dense nativePeriodicFan rfl ρ t`
+  (one local `have` at the call site); K5 (`SmoothFillingGauge.lean`, `nativeFilledComparison_collar`) as
+  `nativeFanHomeomorph_dense nativePeriodicFan nativePeriodicFan_fan` (its signed fan); the preceding
+  `change` was a no-op and is removed.
+- `FilledCuspComparison.lean` imports `Lib.Geometry.Complex.Cusp.BlockSignReindex`; the calls at the
+  former lines 584/596 use `BlockSignReindex.crossingAt_restricted_iff`/`crossingAt_bihol_iff` with the
+  same arguments.
+- Private duplicates deleted: C5 `crossingAt_of_bihol`, `crossingAt_bihol_iff`, `crossingAt_restricted_iff`
+  (the first was dead after the replacement; the Lib file has its own private twin), C5's old private
+  `nativeFanHomeomorph_dense` (replaced by the public generic one), K5's private `nativeFanHomeomorph_dense`.
+- Audit: 15 `#check`/`#print axioms` pairs added to `Center/Proof/AxiomAudit.lean` (N16: 2, N22: 1, N28: 12).
+
+### D — seven binder drops in six declarations
+
+Each new signature is textually (whitespace-normalised) equal to the "New" block of the amended C6
+ledger and the receipt (script check, all six `True`). Old → new:
+
+| Node / declaration | Removed binder | Call sites changed |
+|---|---|---|
+| N04 `Topology.restrict_openEmbedding_cover` (`Lib/Topology/Gluing/OpenEmbedding.lean`) | `(hi : IsOpenEmbedding i)` | `RestrictedCover.lean` (`_ _ hinc hcap hcov` → `_ _ hcap hcov`) |
+| N05 `FixedCarrier.smallCover` (`RestrictedCover.lean`) | `(hδone : δ < 1)` | `AnalyticCenterData.lean` (1), `RestrictedComparison.lean` (3) |
+| N10 `markedCompactBase_unique` (`MarkedCompactBase.lean`) | `(hqi : HolOn complexCharts c.charts q.symm q.target)` | none |
+| N15 `FixedCarrier.signedResidual_covariance` (`SignedAnnulus.lean`) | `(hc : AdmissibleConstant c)` | `SignedAnnulus.lean` `residualSection_covariant` |
+| N21 FREE `ComplexManifold.smooth_identity_iff_on_two_parameterizations` (`Lib/Geometry/Complex/Real.lean`) | `(hc : letI := c; IsManifold 𝓘(ℝ,E) ∞ X)`, `(hd : letI := d; IsManifold 𝓘(ℝ,F) ∞ X)` | `SmoothObstruction.lean` (`hc closedCenter.isManifold` removed, and the 4-line local proof of `hc`) |
+| N21 `native_stratum_comparison_obstruction` (`SmoothObstruction.lean`) | the crossing-order premise `(∀ x k, CrossingAt … ↔ CrossingAt …) →` | none; `intro F hrad _ hsm` → `intro F hrad hsm` |
+
+Full old/new blocks: the receipt, section "D — G1 evidence". The `set_option linter.unusedVariables
+false in` before N04, N05, N10, N15 and N21-FREE is no longer needed and removed (the
+`unusedSectionVars` option of N21-FREE stays: the inherited P/Q manifold instances are kept). With
+`hc` gone from N15, the private `residualSection_covariant` no longer includes `hc` (its two private
+callers updated). No drop failed; no Stage-5 return.
+
+### E — N15 via C5 `psi`, N16 via C5 model/atlas
+
+- `SignedAnnulus.lean` imports `Center.Native.Complex.CompletedCuspComparison` (acyclic: the C5 module
+  imports no C6 module). `initialDiscrepancy C := fun r => CuspFilling.psi C (show Radius
+  C.attachment.radius from r)`. `initialDiscrepancy_spec` uses `continuous_psi`, `continuous_psi_symm`,
+  `psi_over`, `endR_psi` (read at the defeq type `initialEnd C (Ξ_r x, r) = (map.symm ⟨comparison
+  (initialCollar C (x, r)), _⟩).val`) and `psi_annulus`; `initialDiscrepancy_boundary` uses `psi_annulus`.
+  No coercion helper.
+- Public wrappers kept with unchanged types: `FixedCarrier.toCollar`, `toCollar_isOpenEmbedding`,
+  `cuspEnd_boundaryMk` (bodies now the C5 lemmas), `FixedCarrier.shearedCollar_zero`
+  (`RestrictedComparison.lean`, body `CuspFilling.shearedCollar_zero q`).
+- N16: private `fillingModel` deleted (the C5 public one is used); private `fillingAtlas C :=
+  attachmentFillingAtlas C.attachment` kept as the short alias the ledger allows.
+- Private duplicates deleted from `SignedAnnulus.lean`: `mtProj_eq_of_capHeight`, `height_map`,
+  `continuous_commonHeightCollarRadius`, `continuous_initialEnd`, `continuous_initialCollar`,
+  `initialCollar_ne`, `endPoint`, `continuous_endPoint`, `endPoint_mem`, `endParam`,
+  `continuous_endParam`, `cuspEnd_endParam`, `endParam_spec`, `endPoint_eq`, `backPoint`,
+  `continuous_backPoint`, `height_backPoint`, `backPoint_mem`, `backParam`, `continuous_backParam`,
+  `collar_backParam`, `backParam_snd`, `back_left`, `back_right`, `psi`, `continuous_psi`,
+  `continuous_psi_symm`, `initialEnd_psi`, `annular_cuspEnd`, `psi_annulus`.
+- All 19 public declarations of `SignedAnnulus.lean`/`RestrictedComparison.lean`: `#check` output
+  (`pp.fullNames`, `pp.universes`, `pp.proofs`) byte-identical before and after E.
+
+### Line counts (before `43734e97` → after)
+
+| File | Before | After |
+|---|---:|---:|
+| `Center/Native/Complex/SignedAnnulus.lean` | 712 | 432 |
+| `Center/Native/Complex/RestrictedComparison.lean` | 647 | 630 |
+| `Center/Native/Complex/FilledCuspComparison.lean` | 739 | 657 |
+| `Center/Native/Complex/CompletedCuspComparison.lean` | 629 | 636 |
+| `Center/Native/Complex/CuspAttachment.lean` | 1833 | 1833 |
+| `Center/Native/Algebra/SmoothFillingGauge.lean` | 6856 | 6832 |
+| `Center/Native/Complex/SmoothObstruction.lean` | 519 | 511 |
+| `Center/Native/Complex/MarkedCompactBase.lean` | 168 | 166 |
+| `Center/Native/Complex/RestrictedCover.lean` | 110 | 109 |
+| `Center/Native/Complex/AnalyticCenterData.lean` | 95 | 95 |
+| `Lib/Topology/Gluing/OpenEmbedding.lean` | 816 | 815 |
+| `Lib/Geometry/Complex/Real.lean` | 784 | 782 |
+| `Center/Proof/AxiomAudit.lean` | 5807 | 5837 |
+
+Lean total (all `.lean` files): 117 insertions, 497 deletions (−380 net; −410 without the 30 audit
+lines). Per item (net Lean lines): A −99 in source plus 30 audit lines, D −16, E −295.
+
+### Final gate (at the E head; the docs commit changes no Lean file)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
+  `Build completed successfully (10217 jobs)`; 10192 `depends on axioms` lists, all within
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0 (9765 jobs); the only `sorry` is the
+  sanctioned `Challenge.lean:42:8`; `Mathoverflow1973.mathoverflow_1973` axioms `[propext,
+  Classical.choice, Quot.sound]`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation (`--include='*.lean'`): `Lib` → Shared/Hopf/Center/W4W1 0; `Shared` → Hopf/Center 0;
+  `Center` → Hopf 0. No edit under `Hopf/` or `Shared/`.
+- `git diff --check 43734e97 HEAD`: clean. No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added.
+
+### Closure lines (total / `Hopf` / `Shared.Proof.LCP`), before → after
+
+Before: the `43734e97` sources rebuilt in this worktree; both lists dumped name by name.
+
+- `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 → **103200 / 0 / 0** (identical set).
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: 85736 / 0 / 0 → **85748 / 0 / 0** (+12).
+- `Center.Native.Complex.FixedCarrier.nativeSphere`: 118956 / 0 / 0 → **118968 / 0 / 0** (+12, the same 60
+  in / 48 out as the line above).
+- `Center.Native.Algebra.SmoothFillingGauge.exact_native_smooth_receipt`: 77079 / 0 / 0 → **77079 / 0 / 0**
+  (K5's private `nativeFanHomeomorph_dense` out, the public C5 one in).
+
+The +12, constant by constant:
+
+- E, discrepancy: 41 out of `SignedAnnulus` (the 39 private constants of the deleted construction with
+  their `_proof_i`/`eq_1`, plus `FixedCarrier.cuspEnd_boundaryMk` and `FixedCarrier.toCollar._proof_1`,
+  now reached only through the wrappers' C5 bodies); 51 in from `CompletedCuspComparison` — the same
+  construction (`psi` + 4 `_proof_i`, `continuous_psi(_symm)`, `psi_over`, `endR_psi`, `psi_annulus`,
+  `height_map`, `cuspEnd_boundaryMk`, `mtProj_eq_of_capHeight`, `continuous_commonHeightCollarRadius`,
+  `capPoint`/`_proof_1`/`_proof_2`/`capPoint_ne`/`continuous_capPoint`, `endPoint`/`eq_1`/`_mem`/`_eq`,
+  `continuous_endPoint`, `endParam`/`_proof_1`/`_spec`, `continuous_endParam`, `cuspEnd_endParam`,
+  `backPoint`/`_proof_1`/`eq_1`/`_mem`, `continuous_backPoint`, `height_backPoint`,
+  `backParam`/`_proof_1`/`_snd`, `continuous_backParam`, `collar_backParam`, `back_left`, `back_right`,
+  `annular_cuspEnd`) plus the C5 factorisation through `endR`/`endR.eq_1`/`endR_isOpenEmbedding`,
+  `toCollar`/`_proof_1`, `toCollar_isOpenEmbedding`, and `cuspShear_zero`/`shearedCollar_zero` (the body
+  of the RestrictedComparison wrapper). Net +10.
+- E, model: out the private C6 `fillingModel`, `fillingModel._proof_1`; in C5 `fillingModel`,
+  `fillingModel._proof_1`, `attachmentFillingAtlas`. Net +1.
+- A, crossing: out the three private C5 crossing lemmas; in `BlockSignReindex.crossingAt_bihol_iff`,
+  `crossingAt_restricted_iff` and its private `crossingAt_of_bihol`. Net 0.
+- A, dense: out the private C5 `nativeFanHomeomorph_dense`; in the public generic one and
+  `PeriodicFan.rec`, `PeriodicFan.casesOn` (its `rcases` on the fan). Net +2.
+- D: out `AnalyticCenterData.less_one` (no longer passed to `smallCover`). Net −1.
+
+### Simpler mathematics
+
+Nothing new from this packet beyond the reviewers' ranked proposals (direct annular descent for
+N12/N13/N15, then atlas/period alias removal), which are separate amendments. After E the C6 N15 file
+is a thin layer over C5 N28: the remaining duplication is `RestrictedComparison`'s exterior correction
+reading `Ψ` back on the end, which the direct-descent proposal would also absorb.
