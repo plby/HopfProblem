@@ -204,46 +204,6 @@ private theorem pos_of_chartAt [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (�
   rw [h]
   exact mul_pos (mul_pos hα hpos) hβ
 
-omit [FiniteDimensional ℝ E] in
-/-- The Jacobian determinant of a diffeomorphism in charts does not vanish. -/
-private theorem det_ne_zero_of_diffeomorph [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
-    (f : X ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ Y) {w : X} (x : X) (y : Y) (hx : w ∈ (chartAt E x).source)
-    (hy : f w ∈ (chartAt E y).source) :
-    LinearMap.det (fderiv ℝ ((chartAt E y) ∘ f ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap
-      ≠ 0 := by
-  set c := chartAt E x
-  set d := chartAt E y
-  have hF : DifferentiableAt ℝ (d ∘ f ∘ c.symm) (c w) :=
-    (contDiffAt_chart_of_contMDiffAt (n := ∞) (f.contMDiff.contMDiffAt) x y hx hy).differentiableAt
-      (by simp)
-  have hfw : f.symm (f w) = w := f.symm_apply_apply w
-  have hG : DifferentiableAt ℝ (c ∘ f.symm ∘ d.symm) (d (f w)) :=
-    (contDiffAt_chart_of_contMDiffAt (n := ∞) (f.symm.contMDiff.contMDiffAt) y x hy
-      (by rw [hfw]; exact hx)).differentiableAt (by simp)
-  have hpt : (d ∘ f ∘ c.symm) (c w) = d (f w) := by simp only [Function.comp_apply, c.left_inv hx]
-  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
-  have hfc : ContinuousAt (f ∘ c.symm) (c w) := by
-    refine ContinuousAt.comp ?_ hcs
-    rw [c.left_inv hx]
-    exact f.continuous.continuousAt
-  have hid : ((c ∘ f.symm ∘ d.symm) ∘ (d ∘ f ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
-    have h2 : (f ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
-      apply hfc.preimage_mem_nhds
-      simp only [Function.comp_apply, c.left_inv hx]
-      exact d.open_source.mem_nhds hy
-    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h2] with z hz hz2
-    simp only [mem_preimage, Function.comp_apply] at hz2
-    simp only [Function.comp_apply, id_eq, d.left_inv hz2, f.symm_apply_apply, c.right_inv hz]
-  have hG' : DifferentiableAt ℝ (c ∘ f.symm ∘ d.symm) ((d ∘ f ∘ c.symm) (c w)) := by
-    rw [hpt]; exact hG
-  have hcomp := fderiv_comp (c w) hG' hF
-  rw [hid.fderiv_eq, fderiv_id] at hcomp
-  intro h0
-  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
-  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
-    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
-  exact one_ne_zero this
-
 /-- A smooth map with a smooth left inverse has an invertible derivative in any charts. -/
 theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold (𝓘(ℝ,E)) ∞ X]
@@ -282,6 +242,15 @@ theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [Norme
   simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
     ContinuousLinearMap.coe_id, LinearMap.det_id] at this
   exact one_ne_zero this
+
+/-- The Jacobian determinant of a diffeomorphism in charts does not vanish. -/
+private theorem det_ne_zero_of_diffeomorph [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
+    (f : X ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ Y) {w : X} (x : X) (y : Y) (hx : w ∈ (chartAt E x).source)
+    (hy : f w ∈ (chartAt E y).source) :
+    LinearMap.det (fderiv ℝ ((chartAt E y) ∘ f ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap
+      ≠ 0 :=
+  det_ne_zero_of_leftInverse f.contMDiff.contMDiffAt f.symm.contMDiff.contMDiffAt
+    (Filter.Eventually.of_forall f.symm_apply_apply) x y hx hy
 
 /-- The points at which a diffeomorphism between oriented manifolds preserves orientation form a
 clopen set. -/
