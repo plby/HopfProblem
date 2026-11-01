@@ -4300,7 +4300,8 @@ private theorem isOpen_torusPart : IsOpen ToricCap.torusPart :=
 
 /-- For every integer `z` and every compact radius interval `[a, b] ⊂ (0, 1)` the cap carries an
 orientation-preserving diffeomorphism which preserves the height and the divisor strata and is the
-collar shear `S_z` near `[a, b]` (textbook P015 (15)): the filled integral block shear of `L_z`,
+collar shear `[x, s, r] ↦ [S_z x, s, r]` near `[a, b]`, i.e. on the collar lifts it is
+`(r₁, r₂, x, s, r) ↦ (r₁ - z, r₂ + z, S_z x, s, r)`: the filled integral block shear of `L_z`,
 transported by the zero-correction comparison, near the divisor, and the collar shear outside. -/
 theorem native_relative_cap_shear (z : ℤ) (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b < 1) :
   ∃ D : ToricCap.Cap ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ ToricCap.Cap, CapShear z a b D := by
@@ -6408,7 +6409,7 @@ private theorem shear_zero_mulVec (x : Fin 4 → ℝ) : (realMat (shearMatrix 0)
   funext i
   fin_cases i <;> simp
 
-/-- The residue cusp shift of the residues `(0, 0)` is the paper's `c₀`. -/
+/-- The residue cusp shift of the residues `(0, 0)` is the native cusp shift `c₀`. -/
 private theorem residueCuspShift_zero : residueCuspShift 0 0 = paperData.cuspShift := by
   rw [(residue_cusp_shift_formula 0 0).1]
   simp
