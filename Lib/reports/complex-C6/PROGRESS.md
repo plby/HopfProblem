@@ -41,6 +41,18 @@ local-inverse route, same statement), F4 receipt (grep filter, dates, N14 has no
 section "Review fixes 2026-10-28". Final gate green; closures 85736 / 118956 / 103200, each 0 `Hopf`,
 0 `Shared.Proof.LCP` (−3 from F2, explained in the receipt).
 
+## Simplification packet 1 — 2026-11-01 (A, D, E; Claude Opus 5.5, effort high)
+
+Branch `seat/stage6-complex-simplification-1` from `43734e97`. Frozen contracts verified before editing:
+C5 ledger `393075f3…`, C6 ledger `8dc76059…`, K5 ledger `47ee57f6…`. Receipt section
+"Simplification packet 1 — 2026-11-01 (A, D, E)" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: A — commit "refactor(Center): publish the C5 discrepancy and model helpers, reuse the public
+  crossing lemmas and one fan-generic dense-torus lemma".
+- In progress: D (seven binder drops).
+- Next: E (N15 via C5 `psi`, N16 via C5 model/atlas), receipt sections, finish gate.
+- Blocked: nothing.
+
 ## Next
 
 Nothing for this seat: all eight boundaries are committed, the final gate is green (receipt section

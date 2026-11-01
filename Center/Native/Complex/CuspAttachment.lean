@@ -1668,11 +1668,11 @@ attribute [local instance] C5CorrectedFilling.topology
 variable {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc)
 
 /-- The model change `ℂ³ ≅ ℓ²(3)`. -/
-private def fillingModel : (Fin 3 → ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin 3) :=
+def fillingModel : (Fin 3 → ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin 3) :=
   (EuclideanSpace.equiv (Fin 3) ℂ).symm
 
 /-- The complex structure of the filling in the model of the open center. -/
-private def attachmentFillingAtlas : Atlas (EuclideanSpace ℂ (Fin 3)) A.filling.Space :=
+def attachmentFillingAtlas : Atlas (EuclideanSpace ℂ (Fin 3)) A.filling.Space :=
   changeModelAtlas fillingModel A.filling.atlas
 
 /-- The nonzero-height part of the filling. -/

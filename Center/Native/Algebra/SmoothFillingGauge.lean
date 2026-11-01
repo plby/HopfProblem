@@ -4099,29 +4099,6 @@ private theorem contMDiffOn_collarShearInv (z : ℤ) :
 
 /-! #### Real period coordinates and collar coordinates -/
 
-/-- In the native toric threefold the dense-torus point with coordinates `(u, q)` is the torus
-point `(u₀, u₁, q)`. -/
-private theorem nativeFanHomeomorph_dense (ρ : ℝ) (t : ToricOpen 2 ρ) :
-    nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ t).val =
-      ToricCap.torusMk ![t.val.1 0, t.val.1 1, t.val.2] := by
-  set u : Fin 3 → ℂ := ![t.val.1 0, t.val.1 1, t.val.2] with hu_def
-  have hu : ∀ k, u k ≠ 0 := by
-    intro k
-    fin_cases k
-    · exact t.property.1 0
-    · exact t.property.1 1
-    · exact norm_pos_iff.mp t.property.2.1
-  set w : Fin 3 → ℂ := fun i => ToricCap.monomial u (ToricCap.dual ToricCap.baseCone i)
-  have hd : toricChartMap nativeSmoothFan (nativeConeIndex ToricCap.baseCone)
-      (nativeChartCharacter ToricCap.baseCone w) = (denseTorusPoint nativePeriodicFan ρ t).val := by
-    refine denseTorusPoint_of_characters nativePeriodicFan ρ t (nativeConeIndex ToricCap.baseCone) _ ?_
-    intro m
-    change ToricCap.charValue (ToricCap.baseCone, w) m.val = _
-    rw [ToricCap.charValue_eq_monomial ToricCap.baseCone hu]
-    simp [ToricCap.monomial, Fin.prod_univ_three, Fin.prod_univ_two, u]
-  rw [← hd, nativeFanHomeomorph_chart]
-  rfl
-
 /-- With `2πiζ = log r + 2πis`, the point of the filled quotient with real period coordinates
 `((v₀, v₁), (v₂, v₃))` is the collar point of `v` at `(s, r)`. -/
 private theorem nativeFilledComparison_collar (z : ℤ) (ρ : ℝ)
@@ -4138,8 +4115,7 @@ private theorem nativeFilledComparison_collar (z : ℤ) (ρ : ℝ)
   congr 1
   apply Subtype.ext
   rw [nativeUpstairs_value, ToricCap.collarTube_val]
-  change nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ _).val = _
-  rw [nativeFanHomeomorph_dense]
+  rw [nativeFanHomeomorph_dense nativePeriodicFan nativePeriodicFan_fan]
   congr 1
   simp only [ToricCap.affineParam, sub_add_cancel]
   funext k

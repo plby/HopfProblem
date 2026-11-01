@@ -5436,6 +5436,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeRayCone_isFace
 #check @Center.Native.Complex.nativeRayCone_shear
 #print axioms Center.Native.Complex.nativeRayCone_shear
+#check @Center.Native.Complex.CuspFilling.fillingModel
+#print axioms Center.Native.Complex.CuspFilling.fillingModel
+#check @Center.Native.Complex.CuspFilling.attachmentFillingAtlas
+#print axioms Center.Native.Complex.CuspFilling.attachmentFillingAtlas
 /-! ## `Center.Native.Complex.CommonHeightCollar` (C5-N21c) -/
 #check @Center.Native.Complex.CuspFilling.commonHeightRadius
 #print axioms Center.Native.Complex.CuspFilling.commonHeightRadius
@@ -5505,6 +5509,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.zeroHomeomorph
 #check @Center.Native.Complex.CuspFilling.nativeZeroFilled
 #print axioms Center.Native.Complex.CuspFilling.nativeZeroFilled
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_dense
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_dense
 /-! ## `Center.Native.Complex.CuspFraming` (C5-N24) -/
 #check @Center.Native.Complex.CuspFilling.native_zero_framing
 #print axioms Center.Native.Complex.CuspFilling.native_zero_framing
@@ -5516,6 +5522,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #check @Center.Native.Complex.CuspFilling.native_filled_boundary_defect
 #print axioms Center.Native.Complex.CuspFilling.native_filled_boundary_defect
 /-! ## `Center.Native.Complex.CompletedCuspComparison` (C5-N28) -/
+#check @Center.Native.Complex.CuspFilling.toCollar
+#print axioms Center.Native.Complex.CuspFilling.toCollar
+#check @Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
+#print axioms Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
+#check @Center.Native.Complex.CuspFilling.shearedCollar_zero
+#print axioms Center.Native.Complex.CuspFilling.shearedCollar_zero
+#check @Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
+#print axioms Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
+#check @Center.Native.Complex.CuspFilling.height_map
+#print axioms Center.Native.Complex.CuspFilling.height_map
+#check @Center.Native.Complex.CuspFilling.psi
+#print axioms Center.Native.Complex.CuspFilling.psi
+#check @Center.Native.Complex.CuspFilling.continuous_psi
+#print axioms Center.Native.Complex.CuspFilling.continuous_psi
+#check @Center.Native.Complex.CuspFilling.continuous_psi_symm
+#print axioms Center.Native.Complex.CuspFilling.continuous_psi_symm
+#check @Center.Native.Complex.CuspFilling.psi_over
+#print axioms Center.Native.Complex.CuspFilling.psi_over
+#check @Center.Native.Complex.CuspFilling.endR_psi
+#print axioms Center.Native.Complex.CuspFilling.endR_psi
+#check @Center.Native.Complex.CuspFilling.psi_annulus
+#print axioms Center.Native.Complex.CuspFilling.psi_annulus
+#check @Center.Native.Complex.CuspFilling.psi_isotopy
+#print axioms Center.Native.Complex.CuspFilling.psi_isotopy
 #check @Center.Native.Complex.CuspFilling.native_completed_comparison
 #print axioms Center.Native.Complex.CuspFilling.native_completed_comparison
 /-! ## `Center.Native.Complex.CuspAnalyticRealization` (C5-N31) -/
