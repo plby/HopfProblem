@@ -3,7 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Center.Native.Complex.SignedAnnulus
+import Unused.Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.CompletedCuspComparison
 
 /-!
