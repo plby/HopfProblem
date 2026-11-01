@@ -275,3 +275,10 @@ all earlier "Next" lists.
 - Done in `seat/stage6-complex-simplification-1`: amendment items A (C5 visibility, fan-generic dense
   lemma, N30a crossing reuse) and E (C6 N15/N16 reuse of C5 `psi`/model/atlas); receipt in
   `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`. Items C (N31 retirement) and F: second seat.
+
+### Retirement packet — 2026-11-02
+
+- Done in `seat/stage6-complex-retirement`: C5 N28 `endR`, `endR_isOpenEmbedding`, `capPoint`,
+  `capPoint_ne` public (commit "refactor(Center): publish the native end over small radii and its
+  collar point"); C6 N16/N21 consume them directly. Receipt in
+  `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Retirement packet — 2026-11-02".

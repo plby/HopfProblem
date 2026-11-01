@@ -195,3 +195,12 @@ no `sorry`, `axiom`, `opaque`, `native_decide` in any file touched.
 `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` (C6 N19; closure 118956 / 0 `Hopf` / 0
 `Shared.Proof.LCP`); C5 N31 moved verbatim to `Unused/`. See
 `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Simplification packet 2 — 2026-11-01 (C, F)".
+
+## 2026-11-02 (retirement packet)
+
+C6 N22 `SphereApplication` (the `nativeSphere` wrappers) moved verbatim to
+`Unused/Center/Native/Complex/`; the P11 register names only the W4W1 endpoint
+`Center.Native.mathoverflow_1973_of_native_realization` on N19 (closure 118940 / 0 `Hopf` / 0
+`Shared.Proof.LCP`); `Center/` imports nothing of `W4W1`. See
+`Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Retirement packet — 2026-11-02 (N22, N15 layer, N28
+visibility)".

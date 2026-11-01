@@ -118,6 +118,14 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
   `Unused/Center/Native/Complex/InitialDiscrepancy.lean`; their sixteen audit lines in
   `Unused.lean`; the seven remaining N15 outputs unchanged
   (commit "chore(Unused): archive the initial discrepancy of a common-height comparison").
-- In progress: item 5 (receipt), finish gate.
-- Next: nothing further.
+- Done: item 5 — receipt section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)"
+  in `COMPLEX-C6-STAGE6.md` (cross-references in the C5 receipt and
+  `Center/reports/native/P11-RECEIPT.md`); finish gate green at `20bca6c1` (10218 / 9764 jobs,
+  census 38, isolation 0, `Center` → `W4W1` 0, diff-check clean); closures 103200 / 118940 / 85721,
+  each 0 `Hopf`, 0 `Shared.Proof.LCP` (the −28 / −27 explained by module in the receipt)
+  (commit "docs(reports): receipt for the retirement of the six-sphere wrappers and the initial
+  discrepancy").
+- In progress: nothing.
+- Next: coordinator merges; successor check script replaces the two `nativeSphere` closure lines.
+- Blocked: nothing.
 - Blocked: nothing.

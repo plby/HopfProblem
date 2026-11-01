@@ -729,3 +729,151 @@ Nothing new from this packet beyond the reviewers' ranked proposals (direct annu
 N12/N13/N15, then atlas/period alias removal), which are separate amendments. After E the C6 N15 file
 is a thin layer over C5 N28: the remaining duplication is `RestrictedComparison`'s exterior correction
 reading `Ψ` back on the end, which the direct-descent proposal would also absorb.
+
+## Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)
+
+Seat: Claude Opus 5.5, effort high; branch `seat/stage6-complex-retirement` from `b918e4ed`
+(check-center51 PASS). Contracts verified before editing (SHA-256): C6 ledger
+`64f335982f5a2bf846836358651088069ae8484c1b0451654fbd17cb4b622dda` (GO section "Final GO 2026-11-02 —
+post-packet amendment after corrections 1–2" of the ledger review), C5 ledger
+`0d76f2182d5e61404ab97403e4b6cac7672133df2420cd5c931ddf4f928ac98f`. Worklist: author receipt
+`COMPLEX_C6_POST_PACKETS_AMENDMENT_RECEIPT.md` §§3–4 and the reviewer's Stage-6 order (§5 of
+"Re-freeze of the 2026-11-02 post-packet amendment"). No sign, block, correction, collar or endpoint
+convention changed; no edit under `Hopf/` or `Shared/`; nothing deleted except the originals of the
+moved declarations (and the one private helper of N16 the record removes).
+
+### Boundaries (`git log --oneline b918e4ed..HEAD`)
+
+- `c317a96b` chore(Unused): archive the six-sphere wrappers of the native realization — item 1 (N22).
+  `git diff -M --summary`: `rename {Center => Unused/Center}/Native/Complex/SphereApplication.lean (100%)`
+  (62 lines, byte-identical, namespace `Center.Native.Complex.FixedCarrier` unchanged).
+  `Center.lean:232` and `Center/Proof/AxiomAudit.lean:230` lose `import
+  Center.Native.Complex.SphereApplication`; the N22 audit heading and its six lines
+  (`nativeSphereOfData`, `nativeSphereOfConstructed`, `nativeSphere`) leave the Center audit and
+  are appended to `Unused.lean` with the import and a module bullet. The `Unused` rules paragraph
+  gains "(a whole file moved here keeps its imports)", since the archive keeps its
+  `import W4W1.NativeCircuit`. `grep -rn --include='*.lean' '^import W4W1' Center/`: **0**.
+  `Center/Native/PLACEHOLDERS.md`: the four replacements of receipt §3 verbatim (P11 status cell:
+  endpoint sentence and "was moved verbatim to Unused at `3cd693da`"; `AnalyticRealization`
+  inhabitation cell; final clause of the 2026-11-01 coordinator paragraph); the register names only
+  `Center.Native.mathoverflow_1973_of_native_realization` on N19 (`grep -c nativeSphere`: 0); the
+  2026-10-30 paragraph is unchanged. Focused build: the moved module, `Center`,
+  `Center.Proof.AxiomAudit`, `Unused`, `W4W1` green.
+- `bb959630` refactor(Center): publish the native end over small radii and its collar point — item 2
+  (C5 N28). `private` removed from `endR`, `endR_isOpenEmbedding`, `capPoint`, `capPoint_ne` in
+  `CompletedCuspComparison.lean`; statements and proofs unchanged; one-line docstrings added to the
+  two theorems (the two defs had one). `endPoint` stays private. Four audit pairs added to the C5-N28
+  section of the Center audit. Focused build: `Center`, `Center.Proof.AxiomAudit`, `Unused`, `W4W1`.
+- `d6b4717d` refactor(Center): the restricted comparison consumes the completed-comparison
+  discrepancy — item 3 (N16/N21). The compiled prototype `RestrictedCandidate.lean` of the author
+  seat, applied with the real import and with the `CuspFilling.` prefixes dropped inside
+  `section Construction` (where `Center.Native.Complex.CuspFilling` is open) and five long lines
+  wrapped. Imports: N16 `SignedAnnulus` → `MarkedAttachment` + `CompletedCuspComparison`; N21 drops
+  `SignedAnnulus`. Call-site table (C5 = `Center.Native.Complex.CuspFilling`):
+
+  | Site (HEAD `b918e4ed` lines) | Before | After |
+  |---|---|---|
+  | RestrictedComparison:94 (`RestrictedComparisonSpec` body) | `initialEnd C (initialDiscrepancy C r x,r)` | `C5.endR C.attachment.less_one (C5.psi C r x,r)` — `rfl`-equal (author/reviewer whole-spec probe) |
+  | :104–107 | private `initialEnd_isOpenEmbedding` | removed; `C5.endR_isOpenEmbedding` |
+  | :115, :123, :129, :197 | `initialEnd` / `initialDiscrepancy` | `endR C.attachment.less_one` / `psi C` |
+  | :140–141 | `initialDiscrepancy_boundary`, `initialDiscrepancy_spec` | `psi_isotopy`, `continuous_psi`, `continuous_psi_symm`, `psi_over` |
+  | :144–147 | bridge-circle base, `initialEnd`, private embedding, discrepancy | `mtProj`, `continuous_mtProj`, `endR`, `endR_isOpenEmbedding`, `psi` |
+  | :134, :159–162, :179, :277, :293 | C6 `toCollar` (wrapper) | C5 `toCollar` (same text, resolves to C5) |
+  | :244–253 (`norm_height_map`) | `_spec` inverse-discrepancy detour | `height_map`, `ToricCap.norm_capHeight_collar` |
+  | :258, :270 | `initialEnd` | `endR C.attachment.less_one` |
+  | :325, :330 | `initialDiscrepancy` and inverse | `psi C`, `(psi C r).symm` |
+  | :564–571 (`attachment_small`) | `initialEnd`/`initialDiscrepancy`, `_spec` | `endR_psi`, `capPoint`, `capPoint_ne`, `Homeomorph.apply_symm_apply` |
+  | SmoothObstruction:296 | C6 `cuspEnd_boundaryMk` | `Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk` |
+  | SmoothObstruction:306 | `shearedCollar_zero` (N16) | unchanged |
+
+  Public N16/N21 (and N17/N18) types: a `pp.all` listing of every public constant of
+  `RestrictedComparison`, `SmoothObstruction`, `SignedAnnulus`, `AnalyticCenterData`,
+  `FixedCarrierAtlas` before and after is identical except the generated
+  `toCollar.congr_simp`, which now belongs to `CuspFilling.toCollar`; a header comparison of the
+  sources shows only private headers changed (`exterior_correction`, `exterior_spec`,
+  `norm_height_map`, `nativeEnd_point`). Focused build: `Center`, `Center.Proof.AxiomAudit`,
+  `Unused`, `W4W1` green.
+- `20bca6c1` chore(Unused): archive the initial discrepancy of a common-height comparison — item 4
+  (eight N15 names). `SignedAnnulus.lean` lines 300–428 (`initialEnd`, `initialCollar`,
+  `section Discrepancy` with `toCollar`, `toCollar_isOpenEmbedding`, `cuspEnd_boundaryMk`, then
+  `initialDiscrepancy`, `initialDiscrepancy_spec`, `initialDiscrepancy_boundary`) moved verbatim to
+  the new `Unused/Center/Native/Complex/InitialDiscrepancy.lean` (imports
+  `Center.Native.Complex.SignedAnnulus`, `Center.Native.Complex.CompletedCuspComparison`), preceded
+  by a verbatim copy of the private `base_nativeConventionBridge` (lines 113–120; the active copy
+  stays for `directAnnularIsotopy_spec`). `diff` of the old lines 300–428 against archive lines
+  37–165: empty; against the author's `InitialDiscrepancyArchive.lean` body: empty. The second
+  paragraph of the `SignedAnnulus` module docstring (it described `Ξ_r`) moves to the archive's
+  docstring; `SignedAnnulus` imports are the recorded four, unchanged. The sixteen audit lines of
+  the eight names leave the Center audit (ten in the N15 section, six in the N21 section) and are
+  appended to `Unused.lean` with the import and a module bullet. The seven remaining N15 outputs
+  (`nativeAffineHomeomorph`, `nativeConventionBridge`, `nativeConventionBridge_mk`,
+  `signedResidual`, `signedResidual_covariance`, `directAnnularIsotopy`, `directAnnularIsotopy_spec`)
+  keep their `pp.all` types. `grep -rnw --include='*.lean'` for the eight names: only the archive and
+  its `Unused.lean` probes. Focused build: `Center`, `Center.Proof.AxiomAudit`, `Unused`, `W4W1`.
+
+### Line counts (`b918e4ed` → head)
+
+| File | Before | After |
+|---|---:|---:|
+| `Center/Native/Complex/SignedAnnulus.lean` | 431 | 295 |
+| `Center/Native/Complex/RestrictedComparison.lean` | 630 | 635 |
+| `Center/Native/Complex/SmoothObstruction.lean` | 511 | 510 |
+| `Center/Native/Complex/CompletedCuspComparison.lean` | 636 | 638 |
+| `Center/Native/Complex/SphereApplication.lean` | 62 | — |
+| `Unused/Center/Native/Complex/SphereApplication.lean` | — | 62 |
+| `Unused/Center/Native/Complex/InitialDiscrepancy.lean` | — | 168 |
+| `Center.lean` / `Center/Proof/AxiomAudit.lean` / `Unused.lean` | 245 / 5831 / 219 | 244 / 5815 / 259 |
+
+Active `Center/Native/Complex` lines in the five touched modules: 2270 → 2078 (**−192**; the
+prototype's −130 plus N22's −62: `SignedAnnulus` −136 = 129 moved + the 7-line docstring
+paragraph; `RestrictedComparison` +5 from wrapping; `CompletedCuspComparison` +2 docstrings).
+
+### Final gate (head `20bca6c1`; the docs commit changes no Lean file)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10218 jobs).`; with `Shared.Proof.AxiomAudit` 10327
+  `depends on axioms` lines, each within `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9764 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation (`--include='*.lean'`): `Lib` → `Shared|Hopf|Center|W4W1` 0; `Shared` → `Hopf|Center` 0;
+  `Center` → `Hopf` 0; `Center` → `W4W1` **0**; nothing outside `Unused/`, `Unused.lean` imports `Unused`.
+- `git diff --check b918e4ed HEAD`: clean.
+
+### Closure lines (`scripts/closure_count.lean`; total / `Hopf` / `Shared.Proof.LCP`)
+
+- `Center.Native.mathoverflow_1973_of_native`: **103200 / 0 / 0** (unchanged).
+- `Center.Native.mathoverflow_1973_of_native_realization`: **118940 / 0 / 0** (118968 before).
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: **85721 / 0 / 0** (85748 before;
+  0 `Shared` at all).
+
+The before counts were reproduced by compiling the `b918e4ed` versions of `SignedAnnulus` and
+`RestrictedComparison` with unchanged copies of `AnalyticCenterData`, `FixedCarrierAtlas`,
+`NativeRealization` and `W4W1.NativeCircuit` as scratch modules over the current tree (118968 and
+85748), and the two closures were compared constant by constant. Both lose the same 98 constants:
+all 45 of `SignedAnnulus` (the eight moved names and, now, the seven remaining N15 outputs with
+their auxiliaries), 21 of `Lib.Topology.MappingTorus.Basic` (`homeomorphOfPositiveGenerator`,
+`base`, …), 13 of `Lib.Topology.MappingTorus.CovariantTranslation`, 13 of
+`ContinuousAddEquiv`, 5 other Mathlib constants and the private `initialEnd_isOpenEmbedding`. They
+gain 70 (realization) / 71 (N19): `psi_isotopy` and the C5 route behind it — 15 of
+`Center.Native.Complex.BoundaryClass` (`nativeBoundaryComparison_isotopy`,
+`nativeMappingTorusHomeomorph`, …), 30 of `Lib.Topology.MappingTorus.TranslationDefect`
+(`translation_family_isotopy`, …), 5 of `Center.Native.Complex.Geometry` (`nativeFullLattice`),
+`continuous_mtProj`, `RestrictedComparisonSpec._proof_3` and 17 Mathlib lattice/basis constants
+(N19 one more, `Mathlib.LinearAlgebra.StdBasis`, already in the realization closure by another
+route). Net −28 / −27.
+
+### Observation (not acted on)
+
+After this packet no active declaration uses `Center/Native/Complex/SignedAnnulus.lean` (its seven
+outputs are consumed only by the archive), nor, through it, the N12/N13 suppliers
+`MappingTorus.homeomorphOfPositiveGenerator(_spec)` and `MappingTorus.covariantTranslation(_spec)`:
+none is in any endpoint closure. The frozen record keeps the seven N15 outputs and N12/N13 active,
+so they stay; retiring them is a ledger decision.
+
+### Open
+
+Nothing for this packet. For the coordinator: the successor of `check-center51/check.sh` must
+replace the two `nativeSphere` closure invocations (module `Center.Native.Complex.SphereApplication`
+no longer exists in `Center`) by `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization`
+or drop them as duplicates (receipt §3). `Center/reports/native/P11-RECEIPT.md` and the C5 receipt
+carry a cross-reference to this section.
