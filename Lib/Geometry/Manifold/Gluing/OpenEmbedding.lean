@@ -793,6 +793,76 @@ theorem contMDiff_capMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     conv_lhs => rw [← h1]
     exact capMap_apply e₀ e₁ i hi.injective K _
 
+section OpenSubsets
+
+/-- An open embedding that is smooth with smooth inverse on its image is a local
+diffeomorphism. -/
+theorem isLocalDiffeomorph_of_isOpenEmbedding {E H M E' H' N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    [TopologicalSpace N] [ChartedSpace H' N] [Nonempty M] {I : ModelWithCorners ℝ E H}
+    {J : ModelWithCorners ℝ E' H'} {f : M → N} (hf : IsOpenEmbedding f)
+    (hs : ContMDiff I J ∞ f) (hi : ContMDiffOn J I ∞ (hf.toOpenPartialHomeomorph f).symm
+      (Set.range f)) : IsLocalDiffeomorph I J ∞ f := by
+  set e := hf.toOpenPartialHomeomorph f with he
+  let Φ : PartialDiffeomorph I J M N ∞ :=
+    { toPartialEquiv := e.toPartialEquiv
+      open_source := e.open_source
+      open_target := e.open_target
+      contMDiffOn_toFun := hs.contMDiffOn
+      contMDiffOn_invFun := by
+        change ContMDiffOn J I ∞ e.symm e.target
+        rw [he, hf.toOpenPartialHomeomorph_target]
+        exact hi }
+  intro x
+  refine ⟨Φ, ?_, fun _ _ => rfl⟩
+  change x ∈ e.source
+  rw [he, hf.toOpenPartialHomeomorph_source]
+  trivial
+
+/-- A diffeomorphism carrying an open subset onto an open subset restricts to a diffeomorphism of
+the subsets. -/
+def restrictDiffeo {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) :
+    U ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ V where
+  toFun x := ⟨Φ x, (h x).mpr x.2⟩
+  invFun y := ⟨Φ.symm y, (h _).mp (by rw [Φ.apply_symm_apply]; exact y.2)⟩
+  left_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
+  right_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
+  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff V _).mp (Φ.contMDiff.comp contMDiff_subtype_val)
+  contMDiff_invFun :=
+    (ContMDiff.subtypeVal_comp_iff U _).mp (Φ.symm.contMDiff.comp contMDiff_subtype_val)
+
+theorem restrictDiffeo_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (x : U) :
+    (restrictDiffeo Φ U V h x : M') = Φ x := rfl
+
+theorem restrictDiffeo_symm_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
+    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (y : V) :
+    ((restrictDiffeo Φ U V h).symm y : M) = Φ.symm y := rfl
+
+/-- The inclusion of an open subset is a local diffeomorphism. -/
+theorem isLocalDiffeomorph_subtypeVal {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] (R : TopologicalSpace.Opens M) [Nonempty R] :
+    IsLocalDiffeomorph (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ (Subtype.val : R → M) := by
+  have hRe : IsOpenEmbedding (Subtype.val : R → M) := R.isOpen.isOpenEmbedding_subtypeVal
+  refine isLocalDiffeomorph_of_isOpenEmbedding hRe contMDiff_subtype_val ?_
+  intro y hy
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  apply (ContMDiffAt.subtypeVal_comp_iff R _ y).mp
+  refine contMDiffAt_id.congr_of_eventuallyEq ?_
+  filter_upwards [hRe.isOpen_range.mem_nhds hy] with z hz
+  obtain ⟨z', rfl⟩ := hz
+  simp [hRe.toOpenPartialHomeomorph_left_inv]
+
+end OpenSubsets
+
 end Glue
 
 end

@@ -17252,6 +17252,20 @@ is an evidence command rather than library content.
 #print axioms SmoothOrientation.preserving_comp_iff_at
 #check @SmoothOrientation.complexOrientation_preserving
 #print axioms SmoothOrientation.complexOrientation_preserving
+/-! ## `Lib.Geometry.Manifold.Orientation` (K5 helpers moved from `SmoothFillingGauge`) -/
+#check @SmoothOrientation.det_ne_zero_of_leftInverse
+#print axioms SmoothOrientation.det_ne_zero_of_leftInverse
+/-! ## `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (K5 helpers moved from `SmoothFillingGauge`) -/
+#check @Glue.isLocalDiffeomorph_of_isOpenEmbedding
+#print axioms Glue.isLocalDiffeomorph_of_isOpenEmbedding
+#check @Glue.restrictDiffeo
+#print axioms Glue.restrictDiffeo
+#check @Glue.restrictDiffeo_val
+#print axioms Glue.restrictDiffeo_val
+#check @Glue.restrictDiffeo_symm_val
+#print axioms Glue.restrictDiffeo_symm_val
+#check @Glue.isLocalDiffeomorph_subtypeVal
+#print axioms Glue.isLocalDiffeomorph_subtypeVal
 /-! ## `Lib.Geometry.Complex.Real`, `Lib.Geometry.Complex.Atlas` (C6-N21 FREE factors) -/
 #check @ComplexManifold.smooth_identity_iff_on_two_parameterizations
 #print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations

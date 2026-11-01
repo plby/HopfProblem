@@ -36,6 +36,8 @@ set_option autoImplicit false
 
 open Set Function Filter Topology
 open scoped ContDiff Manifold BigOperators Matrix
+open Glue (isLocalDiffeomorph_of_isOpenEmbedding isLocalDiffeomorph_subtypeVal restrictDiffeo
+  restrictDiffeo_val restrictDiffeo_symm_val)
 
 namespace Center.Native.Algebra.SmoothFillingGauge
 
@@ -889,31 +891,6 @@ private theorem residueCollar_projection (r₁ r₂ : ℤ) (q : ((Fin 4 → ℝ)
       q.2) = ToricCap.capMk (tubeLift r₁ r₂ q) := by
   rw [residueCollar_point]
   rfl
-
-/-- An open embedding that is smooth with smooth inverse on its image is a local
-diffeomorphism. -/
-private theorem isLocalDiffeomorph_of_isOpenEmbedding {E H M E' H' N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    [TopologicalSpace N] [ChartedSpace H' N] [Nonempty M] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ E' H'} {f : M → N} (hf : IsOpenEmbedding f)
-    (hs : ContMDiff I J ∞ f) (hi : ContMDiffOn J I ∞ (hf.toOpenPartialHomeomorph f).symm
-      (Set.range f)) : IsLocalDiffeomorph I J ∞ f := by
-  set e := hf.toOpenPartialHomeomorph f with he
-  let Φ : PartialDiffeomorph I J M N ∞ :=
-    { toPartialEquiv := e.toPartialEquiv
-      open_source := e.open_source
-      open_target := e.open_target
-      contMDiffOn_toFun := hs.contMDiffOn
-      contMDiffOn_invFun := by
-        change ContMDiffOn J I ∞ e.symm e.target
-        rw [he, hf.toOpenPartialHomeomorph_target]
-        exact hi }
-  intro x
-  refine ⟨Φ, ?_, fun _ _ => rfl⟩
-  change x ∈ e.source
-  rw [he, hf.toOpenPartialHomeomorph_source]
-  trivial
 
 /-- A map out of the residue boundary times the collar is smooth when its lift to
 `(ℝ⁴ × ℝ) × (0,1)` is. -/
@@ -4652,45 +4629,6 @@ private theorem fderiv_component {F : ModelSpace → ModelSpace} {g : ℂ → �
   have := congrArg (fun L : ModelSpace →L[ℝ] ℂ => L δ) (h1.unique h2)
   simpa using this
 
-/-- A smooth map with a smooth left inverse has an invertible derivative in any charts. -/
-private theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold (𝓘(ℝ,E)) ∞ X]
-    [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold (𝓘(ℝ,E)) ∞ Y] {T : X → Y} {R : Y → X}
-    {w : X} (hT : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ T w)
-    (hR : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ R (T w)) (hRT : ∀ᶠ z in 𝓝 w, R (T z) = z)
-    (x : X) (y : Y) (hx : w ∈ (chartAt E x).source) (hy : T w ∈ (chartAt E y).source) :
-    LinearMap.det (fderiv ℝ (chartAt E y ∘ T ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap ≠ 0 := by
-  set c := chartAt E x
-  set d := chartAt E y
-  have hRw : R (T w) = w := hRT.self_of_nhds
-  have hF := (contDiffAt_chart_of_contMDiffAt (n := ∞) hT x y hx hy).differentiableAt (by simp)
-  have hG := (contDiffAt_chart_of_contMDiffAt (n := ∞) hR y x hy (by rw [hRw]; exact hx)).differentiableAt
-    (by simp)
-  have hpt : (d ∘ T ∘ c.symm) (c w) = d (T w) := by simp only [Function.comp_apply, c.left_inv hx]
-  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
-  have hTc : ContinuousAt (T ∘ c.symm) (c w) := by
-    refine ContinuousAt.comp ?_ hcs
-    rw [c.left_inv hx]; exact hT.continuousAt
-  have hid : ((c ∘ R ∘ d.symm) ∘ (d ∘ T ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
-    have h1 : (T ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
-      apply hTc.preimage_mem_nhds
-      simp only [Function.comp_apply, c.left_inv hx]
-      exact d.open_source.mem_nhds hy
-    have h2 : c.symm ⁻¹' {z | R (T z) = z} ∈ 𝓝 (c w) :=
-      hcs.preimage_mem_nhds (by rw [c.left_inv hx]; exact hRT)
-    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h1, h2] with z hz hz1 hz2
-    simp only [mem_preimage, Function.comp_apply, Set.mem_ofPred_eq] at hz1 hz2 ⊢
-    rw [d.left_inv hz1, hz2, c.right_inv hz]; rfl
-  have hG' : DifferentiableAt ℝ (c ∘ R ∘ d.symm) ((d ∘ T ∘ c.symm) (c w)) := by
-    rw [hpt]; exact hG
-  have hcomp := fderiv_comp (c w) hG' hF
-  rw [hid.fderiv_eq, fderiv_id] at hcomp
-  intro h0
-  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
-  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
-    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
-  exact one_ne_zero this
-
 /-- The monodromy matrices have determinant one when the two generating monodromies do. -/
 private theorem det_linRepReal (D : LatticeData 4) (h₁ : D.A₁.det = 1) (h₂ : D.A₂.det = 1) (g : Γ) :
     (D.linRepReal g).det = 1 := by
@@ -4801,7 +4739,8 @@ private theorem quotient_compatible (D : LatticeData 4)
   let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
   have := CoveringQuotient.isManifold hq ∞ hG
   rintro _ ⟨x₁, rfl⟩ _ ⟨y₁, rfl⟩ x ⟨hxe, hxf⟩
-  have hne := det_ne_zero_of_leftInverse (T := id) (R := id) (w := x) contMDiffAt_id contMDiffAt_id
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse (T := id) (R := id) (w := x)
+    contMDiffAt_id contMDiffAt_id
     (Eventually.of_forall fun _ => rfl) x₁ y₁ hxe hxf
   let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
   set e := CoveringQuotient.chart (E := ModelSpace) hq x₁ with he
@@ -5239,7 +5178,7 @@ private theorem orientation_transition (D : AnnularAttachment) [Nonempty D.Overl
     filter_upwards [D.left_openEmbedding.isOpen_range.mem_nhds ⟨q₁, rfl⟩] with z hz
     obtain ⟨q, rfl⟩ := hz
     rw [hTapp, Glue.transitionRL_apply]
-  have hne := det_ne_zero_of_leftInverse hTy hR hRT (D.left q₁) (T (D.left q₁))
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse hTy hR hRT (D.left q₁) (T (D.left q₁))
     (mem_chart_source _ _) (mem_chart_source _ _)
   -- the derivative has nonpositive determinant
   set y := D.left q₁ with hy
@@ -5844,33 +5783,6 @@ private theorem normalBoundary_point (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : 
   rfl
 
 
-/-- A diffeomorphism carrying an open subset onto an open subset restricts to a diffeomorphism of
-the subsets. -/
-private def restrictDiffeo {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) :
-    U ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ V where
-  toFun x := ⟨Φ x, (h x).mpr x.2⟩
-  invFun y := ⟨Φ.symm y, (h _).mp (by rw [Φ.apply_symm_apply]; exact y.2)⟩
-  left_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
-  right_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
-  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff V _).mp (Φ.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff U _).mp (Φ.symm.contMDiff.comp contMDiff_subtype_val)
-
-private theorem restrictDiffeo_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (x : U) :
-    (restrictDiffeo Φ U V h x : M') = Φ x := rfl
-
-private theorem restrictDiffeo_symm_val {E M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
-    (Φ : M ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ M') (U : TopologicalSpace.Opens M)
-    (V : TopologicalSpace.Opens M') (h : ∀ x, Φ x ∈ V ↔ x ∈ U) (y : V) :
-    ((restrictDiffeo Φ U V h).symm y : M) = Φ.symm y := rfl
-
 private theorem left_val (D : AnnularAttachment) (q : D.Overlap) :
     (D.left q : (residueData D.r₁ D.r₂).OpenCenter) = D.translatedEnd q := rfl
 
@@ -6435,7 +6347,8 @@ theorem nativeZeroOpen_orientation :
   let oph := totalChart_isOpenEmbedding.toOpenPartialHomeomorph totalChart
   set c := chartAt ModelSpace y with hc
   set d := chartAt ModelSpace (nativeZeroOpen y) with hd
-  have hne := det_ne_zero_of_leftInverse (T := nativeZeroOpen) (R := nativeZeroOpen.symm) (w := y)
+  have hne := SmoothOrientation.det_ne_zero_of_leftInverse (T := nativeZeroOpen)
+    (R := nativeZeroOpen.symm) (w := y)
     nativeZeroOpen.contMDiff.contMDiffAt nativeZeroOpen.symm.contMDiff.contMDiffAt
     (Eventually.of_forall fun z => nativeZeroOpen.symm_apply_apply z) y (nativeZeroOpen y)
     (mem_chart_source _ _) (mem_chart_source _ _)
@@ -6487,20 +6400,6 @@ theorem nativeZeroOpen_orientation :
   show (0:ℝ) < -1 * _ * -1
   linarith
 
-/-- The inclusion of an open subset is a local diffeomorphism. -/
-private theorem isLocalDiffeomorph_subtypeVal {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ModelSpace M] (R : TopologicalSpace.Opens M) [Nonempty R] :
-    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (Subtype.val : R → M) := by
-  have hRe : IsOpenEmbedding (Subtype.val : R → M) := R.isOpen.isOpenEmbedding_subtypeVal
-  refine isLocalDiffeomorph_of_isOpenEmbedding hRe contMDiff_subtype_val ?_
-  intro y hy
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  apply (ContMDiffAt.subtypeVal_comp_iff R _ y).mp
-  refine contMDiffAt_id.congr_of_eventuallyEq ?_
-  filter_upwards [hRe.isOpen_range.mem_nhds hy] with z hz
-  obtain ⟨z', rfl⟩ := hz
-  simp [hRe.toOpenPartialHomeomorph_left_inv]
-
 /-- Both inclusions of the pieces of the closed center are local diffeomorphisms. -/
 private theorem native_inclusions_localDiffeo :
     letI : ChartedSpace ModelSpace (ToricClosed 0) := toricSmoothZero.chartedSpace
@@ -6527,7 +6426,7 @@ private theorem native_inclusions_localDiffeo :
       contMDiff_invFun := hφs }
   have hφ : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ φ :=
     Δ.symm.isLocalDiffeomorph
-  have hval := isLocalDiffeomorph_subtypeVal R
+  have hval := isLocalDiffeomorph_subtypeVal (E := ModelSpace) R
   have hleftLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ toricCuspCap.cuspEnd :=
     fun q => IsLocalDiffeomorphAt.comp (hf := hφ q) (hg := hval (φ q))
   let T : PartialDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) OpenCenter toricCuspCap.Cap ∞ :=

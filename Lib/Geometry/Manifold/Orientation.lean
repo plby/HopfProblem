@@ -240,6 +240,45 @@ private theorem det_ne_zero_of_diffeomorph [IsManifold (𝓘(ℝ,E)) ∞ X] [IsM
     ContinuousLinearMap.coe_id, LinearMap.det_id] at this
   exact one_ne_zero this
 
+/-- A smooth map with a smooth left inverse has an invertible derivative in any charts. -/
+theorem det_ne_zero_of_leftInverse {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace X] [ChartedSpace E X] [IsManifold (𝓘(ℝ,E)) ∞ X]
+    [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold (𝓘(ℝ,E)) ∞ Y] {T : X → Y} {R : Y → X}
+    {w : X} (hT : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ T w)
+    (hR : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ R (T w)) (hRT : ∀ᶠ z in 𝓝 w, R (T z) = z)
+    (x : X) (y : Y) (hx : w ∈ (chartAt E x).source) (hy : T w ∈ (chartAt E y).source) :
+    LinearMap.det (fderiv ℝ (chartAt E y ∘ T ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap ≠ 0 := by
+  set c := chartAt E x
+  set d := chartAt E y
+  have hRw : R (T w) = w := hRT.self_of_nhds
+  have hF := (contDiffAt_chart_of_contMDiffAt (n := ∞) hT x y hx hy).differentiableAt (by simp)
+  have hG := (contDiffAt_chart_of_contMDiffAt (n := ∞) hR y x hy (by rw [hRw]; exact hx)).differentiableAt
+    (by simp)
+  have hpt : (d ∘ T ∘ c.symm) (c w) = d (T w) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
+  have hTc : ContinuousAt (T ∘ c.symm) (c w) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [c.left_inv hx]; exact hT.continuousAt
+  have hid : ((c ∘ R ∘ d.symm) ∘ (d ∘ T ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
+    have h1 : (T ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
+      apply hTc.preimage_mem_nhds
+      simp only [Function.comp_apply, c.left_inv hx]
+      exact d.open_source.mem_nhds hy
+    have h2 : c.symm ⁻¹' {z | R (T z) = z} ∈ 𝓝 (c w) :=
+      hcs.preimage_mem_nhds (by rw [c.left_inv hx]; exact hRT)
+    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h1, h2] with z hz hz1 hz2
+    simp only [mem_preimage, Function.comp_apply, Set.mem_ofPred_eq] at hz1 hz2 ⊢
+    rw [d.left_inv hz1, hz2, c.right_inv hz]; rfl
+  have hG' : DifferentiableAt ℝ (c ∘ R ∘ d.symm) ((d ∘ T ∘ c.symm) (c w)) := by
+    rw [hpt]; exact hG
+  have hcomp := fderiv_comp (c w) hG' hF
+  rw [hid.fderiv_eq, fderiv_id] at hcomp
+  intro h0
+  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
+  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
+    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
+  exact one_ne_zero this
+
 /-- The points at which a diffeomorphism between oriented manifolds preserves orientation form a
 clopen set. -/
 theorem isClopen_preserving_points [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
