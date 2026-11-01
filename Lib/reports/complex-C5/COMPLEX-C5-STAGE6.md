@@ -3428,3 +3428,12 @@ C5 changes: the twelve N28 helpers of `CompletedCuspComparison.lean` and the N16
 N22 `nativeFanHomeomorph_dense` is public and fan-generic (`P.fan = nativeSmoothFan`); N22's private
 crossing lemmas are replaced by `BlockSignReindex.crossingAt_bihol_iff`/`crossingAt_restricted_iff`
 (the three private copies deleted). C6 N15/N16 now use these. No C5 public statement changed.
+
+## Retirement packet — 2026-11-02 (cross-reference)
+
+C5 N28 `endR`, `endR_isOpenEmbedding`, `capPoint`, `capPoint_ne` of `CompletedCuspComparison.lean` are
+public (statements and proofs unchanged; docstrings on the two theorems; audit probes added); C6 N16/N21
+consume them, `psi` and its lemmas directly (frozen C5 ledger `0d76f218…`). Seat
+`seat/stage6-complex-retirement` (Claude Opus 5.5, effort high); full receipt in
+`Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section "Retirement packet — 2026-11-02 (N22, N15 layer,
+N28 visibility)".

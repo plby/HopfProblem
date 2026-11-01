@@ -59,6 +59,8 @@ import Unused.Topology.MetricSpace.TruncatedMetric
 import Unused.Geometry.Manifold.Flow.RadialTransport
 import Unused.Geometry.Complex.Surface.CuspAnalyticRealization
 import Unused.Geometry.Complex.Cusp.FrameResidual
+import Unused.Center.Native.Complex.SphereApplication
+import Unused.Center.Native.Complex.InitialDiscrepancy
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -71,9 +73,9 @@ anything else; it just exists.
 
 Rules: a module of `Unused` may import `Lib` (also with `import all` of a `Lib` module, to reach
 the private helpers of the declarations it received) and, for declarations moved out of `Center`,
-the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
-`Hopf`, not a root file.  It is not a default target; the check chain builds it explicitly with
-`lake build Unused`.
+the `Center` module they came from (a whole file moved here keeps its imports); nothing imports
+`Unused` — not `Lib`, not `Hopf`, not a root file.  It is not a default target; the check chain
+builds it explicitly with `lake build Unused`.
 
 ## Modules
 
@@ -181,6 +183,22 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Geometry.Complex.Cusp.FrameResidual`: the negative gauge polynomial of a square-zero
   operator and the covariant residual of two real frames, the whole file
   `Lib.Geometry.Complex.Cusp.FrameResidual` moved verbatim; nothing uses them (same receipt).
+* `Unused.Center.Native.Complex.SphereApplication`: the complex atlas on the six-sphere from the
+  realization of local analytic data, of the constructed realization and of the native
+  realization, the whole file `Center.Native.Complex.SphereApplication` moved verbatim with its
+  import of `W4W1.NativeCircuit`; the endpoint
+  `Center.Native.mathoverflow_1973_of_native_realization` in `W4W1.NativeCircuit` is the same
+  application of `Center.Native.mathoverflow_1973_of_native` to the native realization (receipt
+  `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Retirement packet — 2026-11-02 (N22, N15
+  layer, N28 visibility)").
+* `Unused.Center.Native.Complex.InitialDiscrepancy`: the end point and the collar point of
+  physical radius `r < a`, the initial discrepancy `Ξ_r` with its specification and its isotopy to
+  the identity at one radius inside the annulus, and the wrappers `toCollar`,
+  `toCollar_isOpenEmbedding`, `cuspEnd_boundaryMk` of the completed comparison, the final section of
+  `Center.Native.Complex.SignedAnnulus` moved verbatim (with a verbatim copy of the private lemma
+  `base_nativeConventionBridge` of that file); the restricted comparison uses the discrepancy
+  `Center.Native.Complex.CuspFilling.psi` of the completed comparison, the end `endR` and the
+  collar point `capPoint` directly, which are these objects by definition (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -217,3 +235,25 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 #print axioms ComplexManifold.squareZero_negativePolynomial
 #check @ComplexManifold.covariantFrameResidual
 #print axioms ComplexManifold.covariantFrameResidual
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#check @Center.Native.Complex.FixedCarrier.nativeSphere
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphere
+#check @Center.Native.Complex.FixedCarrier.initialEnd
+#print axioms Center.Native.Complex.FixedCarrier.initialEnd
+#check @Center.Native.Complex.FixedCarrier.initialCollar
+#print axioms Center.Native.Complex.FixedCarrier.initialCollar
+#check @Center.Native.Complex.FixedCarrier.toCollar
+#print axioms Center.Native.Complex.FixedCarrier.toCollar
+#check @Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
+#print axioms Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+#check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+#print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk

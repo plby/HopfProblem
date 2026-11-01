@@ -3,7 +3,8 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Center.Native.Complex.SignedAnnulus
+import Center.Native.Complex.MarkedAttachment
+import Center.Native.Complex.CompletedCuspComparison
 import Center.Native.Complex.RestrictedCover
 import Center.Native.Complex.CommonHeightRegluing
 import Center.Native.Complex.ClosedCuspEnd
@@ -91,7 +92,8 @@ def RestrictedComparisonSpec {c : ℂ} {hc : Center.Native.Complex.AdmissibleCon
           (∀ x (r : Ioo (0:ℝ) C.attachment.radius), r.val ≤ b' →
             D.K (toricCuspCap.cuspEnd (x,Center.Native.Complex.CuspFilling.commonHeightCollarRadius
               ⟨r.val,by exact ⟨r.property.1,r.property.2.trans C.attachment.less_one⟩⟩))=
-                initialEnd C (initialDiscrepancy C r x,r)) ∧
+                Center.Native.Complex.CuspFilling.endR C.attachment.less_one
+                  (Center.Native.Complex.CuspFilling.psi C r x,r)) ∧
           ∀ o ∉ toricCuspCap.cuspEnd '' {q | (q.2 : ℝ) < d}, D.K o=o
 
 section Construction
@@ -101,10 +103,6 @@ attribute [local instance] Center.Native.Complex.C5CorrectedFilling.topology
 
 variable {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c} (C : NativeFilledComparison c hc)
 
-private theorem initialEnd_isOpenEmbedding : IsOpenEmbedding (initialEnd C) :=
-  toricCuspCap.cuspEnd_isOpenEmbedding.comp
-    (IsOpenEmbedding.id.prodMap (toCollar_isOpenEmbedding C.attachment.less_one))
-
 /-- The exterior correction: a homeomorphism of the open center which on the collar reparametrised
 by `F` is the discrepancy for radii up to `m`, and the identity outside the end of radius `d < a`. -/
 private theorem exterior_correction : ∃ m d : ℝ, 0 < m ∧ m < d ∧ d < C.attachment.radius ∧
@@ -112,7 +110,7 @@ private theorem exterior_correction : ∃ m d : ℝ, 0 < m ∧ m < d ∧ d < C.a
       (∀ x (r : Ioo (0:ℝ) C.attachment.radius), r.val ≤ m →
         K (toricCuspCap.cuspEnd (x, commonHeightCollarRadius
           ⟨r.val, r.property.1, r.property.2.trans C.attachment.less_one⟩)) =
-            initialEnd C (initialDiscrepancy C r x, r)) ∧
+            endR C.attachment.less_one (psi C r x, r)) ∧
       ∀ o ∉ toricCuspCap.cuspEnd '' {q | (q.2 : ℝ) < d}, K o = o := by
   classical
   have ha1 : C.attachment.radius < 1 := C.attachment.less_one
@@ -120,13 +118,13 @@ private theorem exterior_correction : ∃ m d : ℝ, 0 < m ∧ m < d ∧ d < C.a
   have : CompactSpace Center.Native.MappingTorus := compact_closed_native_end.1
   -- the truncations of the end are closed
   have hclosed : ∃ d₀ : ℝ, 0 < d₀ ∧ d₀ < C.attachment.radius ∧ ∀ d : ℝ, 0 < d → d ≤ d₀ →
-      IsClosed (initialEnd C '' {z | z.2.val ≤ d}) := by
+      IsClosed (endR C.attachment.less_one '' {z | z.2.val ≤ d}) := by
     have hm := min_le_left C.attachment.radius (1/2)
     have hm' := min_le_right C.attachment.radius (1/2)
     have hm0 : 0 < min C.attachment.radius (1/2) := lt_min ha0 (by norm_num)
     refine ⟨min C.attachment.radius (1/2) / 2, by linarith, by linarith, fun d hd hdd => ?_⟩
     have hda : d < C.attachment.radius := by linarith
-    have heq : initialEnd C '' {z | z.2.val ≤ d} =
+    have heq : endR C.attachment.less_one '' {z | z.2.val ≤ d} =
         toricCuspCap.cuspEnd '' {q | (q.2:ℝ) ≤ d} := by
       ext y
       constructor
@@ -137,14 +135,16 @@ private theorem exterior_correction : ∃ m d : ℝ, 0 < m ∧ m < d ∧ d < C.a
     rw [heq]
     exact compact_closed_native_end.2.2.1 d hd (by linarith)
   -- the extension of the discrepancy from a small end
-  obtain ⟨b, -, -, hb⟩ := initialDiscrepancy_boundary C
-  obtain ⟨hΨ, hΨinv, hover, -, -⟩ := initialDiscrepancy_spec C
+  obtain ⟨b, hb⟩ := psi_isotopy C
+  have hΨ := continuous_psi C
+  have hΨinv := continuous_psi_symm C
+  have hover := psi_over C
   obtain ⟨b'', d, hb''0, hb''b, hb''d, hda, Kx, -, hKe, hKout⟩ :=
     ComplexGeometry.CuspFilling.extend_end_isotopy C.attachment.radius ha0
-      (fun x => _root_.MappingTorus.base nativeAffineHomeomorph.symm (nativeConventionBridge x))
-      ((_root_.MappingTorus.base _).continuous.comp nativeConventionBridge.continuous)
-      (initialEnd C) (initialEnd_isOpenEmbedding C) hclosed (fun _ => ()) (fun _ => ())
-      (fun _ => rfl) (initialDiscrepancy C) hΨ hΨinv hover b hb
+      Center.Native.mtProj Center.Native.continuous_mtProj
+      (endR C.attachment.less_one) (endR_isOpenEmbedding C.attachment.less_one) hclosed
+      (fun _ => ()) (fun _ => ())
+      (fun _ => rfl) (psi C) hΨ hΨinv hover b hb
   have hba : b.val < C.attachment.radius := b.2.2
   -- the regluing at the exponential height radius
   set m0 := min b'' (1/2) with hm0
@@ -194,7 +194,7 @@ private theorem exterior_spec : 0 < exteriorRadius C ∧ exteriorRadius C < exte
     (∀ x (r : Ioo (0:ℝ) C.attachment.radius), r.val ≤ exteriorRadius C →
       exteriorK C (toricCuspCap.cuspEnd (x, commonHeightCollarRadius
         ⟨r.val, r.property.1, r.property.2.trans C.attachment.less_one⟩)) =
-          initialEnd C (initialDiscrepancy C r x, r)) ∧
+          endR C.attachment.less_one (psi C r x, r)) ∧
     ∀ o ∉ toricCuspCap.cuspEnd '' {q | (q.2 : ℝ) < exteriorSupport C}, exteriorK C o = o :=
   let h := (exterior_correction C).choose_spec.choose_spec
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.choose_spec.1, h.2.2.2.choose_spec.2⟩
@@ -241,21 +241,20 @@ theorem shearedCollar_zero (q : Center.Native.MappingTorus × Center.Native.Coll
 
 /-- The end point of radius `r < a` attached to the filling has height of modulus `F(r)`. -/
 private theorem norm_height_map (y : Center.Native.MappingTorus) (r : Ioo (0:ℝ) C.attachment.radius)
-    (h : initialEnd C (y, r) ∈ nativeEndOpen C.attachment.radius) :
-    ‖(C.attachment.filling.height (C.attachment.map ⟨initialEnd C (y, r), h⟩).val).val‖ =
+    (h : endR C.attachment.less_one (y, r) ∈ nativeEndOpen C.attachment.radius) :
+    ‖(C.attachment.filling.height
+      (C.attachment.map ⟨endR C.attachment.less_one (y, r), h⟩).val).val‖ =
       commonHeightRadius r.val := by
-  obtain ⟨h', he⟩ := (initialDiscrepancy_spec C).2.2.2.1 r ((initialDiscrepancy C r).symm y)
-  have hw : (⟨initialEnd C (y, r), h⟩ : nativeEndOpen C.attachment.radius) = ⟨_, h'⟩ :=
-    Subtype.ext (congrArg (fun z => initialEnd C (z, r))
-      ((initialDiscrepancy C r).apply_symm_apply y).symm)
-  rw [hw, ← he, C.height]
-  change ‖ToricCap.capHeight (ToricCap.collar _)‖ = _
-  rw [ToricCap.norm_capHeight_collar]
+  change ‖(C.attachment.filling.height (C.attachment.map
+    ⟨toricCuspCap.cuspEnd (y, toCollar C.attachment.less_one r), h⟩).val).val‖ = _
+  rw [height_map C.attachment (y, toCollar C.attachment.less_one r) r.property.2,
+    ToricCap.norm_capHeight_collar]
   rfl
 
 /-- Every point of the native end of radius `a` is an end point of some radius `r < a`. -/
 private theorem nativeEnd_point (x : nativeEndOpen C.attachment.radius) :
-    ∃ (y : Center.Native.MappingTorus) (r : Ioo (0:ℝ) C.attachment.radius), x.val = initialEnd C (y, r) := by
+    ∃ (y : Center.Native.MappingTorus) (r : Ioo (0:ℝ) C.attachment.radius),
+      x.val = endR C.attachment.less_one (y, r) := by
   obtain ⟨q, hq, hx⟩ := x.2
   exact ⟨q.1, ⟨q.2.val, q.2.2.1, hq⟩, hx.symm⟩
 
@@ -267,7 +266,7 @@ private theorem mem_smallEnd_iff (x : nativeEndOpen C.attachment.radius) :
   obtain ⟨y, r, hx⟩ := nativeEnd_point C x
   have hh : ‖(C.attachment.filling.height (C.attachment.map x).val).val‖ =
       commonHeightRadius r.val := by
-    have hxe : x = ⟨initialEnd C (y, r), hx ▸ x.2⟩ := Subtype.ext hx
+    have hxe : x = ⟨endR C.attachment.less_one (y, r), hx ▸ x.2⟩ := Subtype.ext hx
     rw [hxe]
     exact norm_height_map C y r _
   have hpos : (0:ℝ) < exteriorRadius C / 2 := by linarith [(exterior_spec C).1]
@@ -322,12 +321,12 @@ private theorem image_smallEnd :
       Prod.ext rfl (Subtype.ext hFr.symm)
     change exteriorK C (toricCuspCap.cuspEnd q.val) ∈ _
     rw [hq, hagree _ r (by linarith)]
-    exact ⟨⟨(initialDiscrepancy C r q.val.1, toCollar C.attachment.less_one r), hr0m⟩, rfl⟩
+    exact ⟨⟨(psi C r q.val.1, toCollar C.attachment.less_one r), hr0m⟩, rfl⟩
   · rintro ⟨q, rfl⟩
     have hq2 : (q.val.2 : ℝ) < exteriorRadius C / 2 := q.2
     let r : Ioo (0:ℝ) C.attachment.radius :=
       ⟨q.val.2, q.val.2.2.1, hq2.trans (half_lt_radius C)⟩
-    let y := (initialDiscrepancy C r).symm q.val.1
+    let y := (psi C r).symm q.val.1
     have hFr : (commonHeightCollarRadius ⟨r.val, r.property.1,
         r.property.2.trans C.attachment.less_one⟩ : ℝ) < capRadius C :=
       commonHeightRadius_strictMono q.val.2.2.1 hpos hq2
@@ -561,17 +560,23 @@ private theorem attachment_small (q : smallOverlap (capRadius C)) :
   let r : Ioo (0:ℝ) C.attachment.radius := ⟨r0, hr0, hr0m.trans (half_lt_radius C)⟩
   have hFc : commonHeightCollarRadius ⟨r.val, r.property.1, r.property.2.trans C.attachment.less_one⟩ =
       q.val.2 := Subtype.ext hFr
-  have hK : exteriorK C (smallEnd (capRadius C) q) = initialEnd C (initialDiscrepancy C r q.val.1, r) := by
+  have hK : exteriorK C (smallEnd (capRadius C) q) =
+      endR C.attachment.less_one (psi C r q.val.1, r) := by
     rw [← hagree q.val.1 r (by linarith), hFc]
     rfl
-  obtain ⟨h', he⟩ := (initialDiscrepancy_spec C).2.2.2.1 r q.val.1
+  have he : endR C.attachment.less_one (psi C r q.val.1, r) =
+      (C.attachment.map.symm ⟨C.comparison (capPoint C (q.val.1, r)),
+        capPoint_ne C (q.val.1, r)⟩).val := endR_psi C r q.val.1
   have hw : (⟨exteriorK C (smallEnd (capRadius C) q),
       smallEnd_sub C _ (image_smallEnd C ▸ ⟨_, ⟨q, rfl⟩, rfl⟩)⟩ : nativeEndOpen C.attachment.radius) =
-      ⟨initialEnd C (initialDiscrepancy C r q.val.1, r), h'⟩ := Subtype.ext hK
-  rw [hw, ← he]
+      C.attachment.map.symm ⟨C.comparison (capPoint C (q.val.1, r)),
+        capPoint_ne C (q.val.1, r)⟩ := Subtype.ext (hK.trans he)
+  rw [hw, Homeomorph.apply_symm_apply]
+  change C.comparison (capPoint C (q.val.1, r)) = _
   congr 1
   apply Subtype.ext
   change ToricCap.collar (q.val.1, _) = toricCuspCap.shearedCollar 0 q.val
+  change commonHeightCollarRadius (toCollar C.attachment.less_one r) = q.val.2 at hFc
   rw [hFc, shearedCollar_zero]
 
 /-- The local analytic data restricted from the comparison. -/

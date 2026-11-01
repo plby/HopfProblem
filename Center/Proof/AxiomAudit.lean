@@ -227,7 +227,6 @@ import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
-import Center.Native.Complex.SphereApplication
 import Center.Native.Complex.SmoothObstruction
 
 /-!
@@ -5525,12 +5524,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.toCollar
 #check @Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
 #print axioms Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding
+#check @Center.Native.Complex.CuspFilling.endR
+#print axioms Center.Native.Complex.CuspFilling.endR
+#check @Center.Native.Complex.CuspFilling.endR_isOpenEmbedding
+#print axioms Center.Native.Complex.CuspFilling.endR_isOpenEmbedding
 #check @Center.Native.Complex.CuspFilling.shearedCollar_zero
 #print axioms Center.Native.Complex.CuspFilling.shearedCollar_zero
 #check @Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
 #print axioms Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk
 #check @Center.Native.Complex.CuspFilling.height_map
 #print axioms Center.Native.Complex.CuspFilling.height_map
+#check @Center.Native.Complex.CuspFilling.capPoint
+#print axioms Center.Native.Complex.CuspFilling.capPoint
+#check @Center.Native.Complex.CuspFilling.capPoint_ne
+#print axioms Center.Native.Complex.CuspFilling.capPoint_ne
 #check @Center.Native.Complex.CuspFilling.psi
 #print axioms Center.Native.Complex.CuspFilling.psi
 #check @Center.Native.Complex.CuspFilling.continuous_psi
@@ -5685,16 +5692,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy
 #check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
 #print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
-#check @Center.Native.Complex.FixedCarrier.initialEnd
-#print axioms Center.Native.Complex.FixedCarrier.initialEnd
-#check @Center.Native.Complex.FixedCarrier.initialCollar
-#print axioms Center.Native.Complex.FixedCarrier.initialCollar
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
 /-! ## `Center.Native.Complex.RestrictedComparison` (C6-N16) -/
 #check @Center.Native.Complex.FixedCarrier.AnalyticCenterData
 #print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData
@@ -5801,13 +5798,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
 #check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
 #print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
-/-! ## `Center.Native.Complex.SphereApplication` (C6-N22) -/
-#check @Center.Native.Complex.FixedCarrier.nativeSphereOfData
-#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfData
-#check @Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
-#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
-#check @Center.Native.Complex.FixedCarrier.nativeSphere
-#print axioms Center.Native.Complex.FixedCarrier.nativeSphere
 /-! ## `Center.Native.Complex.SmoothObstruction` (C6-N21) -/
 #check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
 #print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
@@ -5821,11 +5811,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
 #check @Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
-#check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
-#print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
-#check @Center.Native.Complex.FixedCarrier.toCollar
-#print axioms Center.Native.Complex.FixedCarrier.toCollar
-#check @Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
-#print axioms Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding

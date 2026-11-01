@@ -45,11 +45,12 @@ theorem toCollar_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (toCol
   · exact isOpen_Ioo.isOpenMap_subtype_val.codRestrict _
 
 /-- The native end over the radii `(0, a)`. -/
-private def endR {a : ℝ} (ha : a < 1) (z : Center.Native.MappingTorus × Radius a) :
+def endR {a : ℝ} (ha : a < 1) (z : Center.Native.MappingTorus × Radius a) :
     Center.Native.OpenCenter :=
   Center.Native.toricCuspCap.cuspEnd (z.1, toCollar ha z.2)
 
-private theorem endR_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (endR ha) :=
+/-- The native end over the radii `(0, a)` is an open embedding. -/
+theorem endR_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (endR ha) :=
   Center.Native.toricCuspCap.cuspEnd_isOpenEmbedding.comp
     (IsOpenEmbedding.id.prodMap (toCollar_isOpenEmbedding ha))
 
@@ -158,7 +159,7 @@ private theorem continuous_commonHeightCollarRadius : Continuous commonHeightCol
     (continuous_const.div continuous_subtype_val fun r => r.2.1.ne')) _
 
 /-- The collar point at height radius `exp (-2π/r)` over the end point of radius `r`. -/
-private def capPoint (z : Center.Native.MappingTorus × Radius D.attachment.radius) :
+def capPoint (z : Center.Native.MappingTorus × Radius D.attachment.radius) :
     NativeFilledNeighborhood D.attachment.filling.radius :=
   ⟨collar (z.1, commonHeightCollarRadius (toCollar D.attachment.less_one z.2)), by
     rw [norm_capHeight_collar, D.attachment.common_radius]
@@ -169,7 +170,8 @@ private theorem continuous_capPoint : Continuous (capPoint D) :=
     (continuous_commonHeightCollarRadius.comp
       ((toCollar_isOpenEmbedding D.attachment.less_one).continuous.comp continuous_snd)))) _
 
-private theorem capPoint_ne (z : Center.Native.MappingTorus × Radius D.attachment.radius) :
+/-- The height of the comparison of a collar point is nonzero. -/
+theorem capPoint_ne (z : Center.Native.MappingTorus × Radius D.attachment.radius) :
     (D.attachment.filling.height (D.comparison (capPoint D z))).val ≠ 0 := by
   rw [D.height]; exact capHeight_collar_ne_zero _
 

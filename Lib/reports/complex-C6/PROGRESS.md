@@ -91,3 +91,41 @@ section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md
 - In progress: nothing.
 - Next: nothing; for the coordinator, merge with seat 1 (append-only `Unused.lean`/PROGRESS edits).
 - Blocked: nothing.
+
+## Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-retirement` from `b918e4ed`. Frozen
+contracts verified before editing: C6 ledger `64f33598…2dda`, C5 ledger `0d76f218…8f`. Receipt
+section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: item 1 — N22 `SphereApplication` moved verbatim (100% rename) to
+  `Unused/Center/Native/Complex/`; Center root and audit imports removed, its six audit lines in
+  `Unused.lean`; P11 register wording replaced; `Center/` imports nothing of `W4W1`
+  (commit "chore(Unused): archive the six-sphere wrappers of the native realization").
+- Done: item 2 — C5 N28 `endR`, `endR_isOpenEmbedding`, `capPoint`, `capPoint_ne` public
+  (statements verbatim; docstrings added to the two theorems), four audit pairs
+  (commit "refactor(Center): publish the native end over small radii and its collar point").
+- Done: item 3 — N16 `RestrictedComparison` and N21 `SmoothObstruction` consume C5 N28 directly
+  (`endR`, `endR_isOpenEmbedding`, `psi`, `psi_isotopy`, `continuous_psi(_symm)`, `psi_over`,
+  `endR_psi`, `capPoint(_ne)`, `height_map`, `toCollar`, `cuspEnd_boundaryMk`); neither imports
+  `SignedAnnulus`; public N16/N21 types unchanged (`pp.all` listing; only the generated
+  `toCollar.congr_simp` follows the C5 name)
+  (commit "refactor(Center): the restricted comparison consumes the completed-comparison discrepancy").
+- Done: item 4 — `initialEnd`, `initialCollar`, `toCollar`, `toCollar_isOpenEmbedding`,
+  `cuspEnd_boundaryMk`, `initialDiscrepancy`, `initialDiscrepancy_spec`,
+  `initialDiscrepancy_boundary` moved verbatim (the 129-line final section of `SignedAnnulus`,
+  with a verbatim copy of the private `base_nativeConventionBridge`) to
+  `Unused/Center/Native/Complex/InitialDiscrepancy.lean`; their sixteen audit lines in
+  `Unused.lean`; the seven remaining N15 outputs unchanged
+  (commit "chore(Unused): archive the initial discrepancy of a common-height comparison").
+- Done: item 5 — receipt section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)"
+  in `COMPLEX-C6-STAGE6.md` (cross-references in the C5 receipt and
+  `Center/reports/native/P11-RECEIPT.md`); finish gate green at `20bca6c1` (10218 / 9764 jobs,
+  census 38, isolation 0, `Center` → `W4W1` 0, diff-check clean); closures 103200 / 118940 / 85721,
+  each 0 `Hopf`, 0 `Shared.Proof.LCP` (the −28 / −27 explained by module in the receipt)
+  (commit "docs(reports): receipt for the retirement of the six-sphere wrappers and the initial
+  discrepancy").
+- In progress: nothing.
+- Next: coordinator merges; successor check script replaces the two `nativeSphere` closure lines.
+- Blocked: nothing.
+- Blocked: nothing.
