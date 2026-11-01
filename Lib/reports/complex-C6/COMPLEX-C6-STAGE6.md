@@ -536,6 +536,12 @@ are not in this packet. No sign, block, correction or fan convention changed; bo
 | D | `44430fac` | refactor: drop seven unused hypotheses from six cover, base, residual and smooth criteria |
 | E | `1ede38be` | refactor(Center): the signed-annulus discrepancy is the completed-comparison discrepancy |
 
+Review fixes 2026-11-02 (Fable review `stage6-complex-simplification-1-FABLE-REVIEW.md` §6): `3cb57e8a`
+(dead `import Center.Native.Complex.CuspFraming` dropped from `SignedAnnulus.lean`) and the commit
+carrying this note (the K5 `change` wording above and in `ALGEBRA-K5-STAGE6.md`). Provenance, no change:
+the K5 ledger hash `47ee57f6…` cited above is the GO hash at authoring time; the file now hashes
+`88716f41de0252226d140dccd7a4aad601eabf7f153196496a25e8a59d12e4a2` after a later record-only amendment.
+
 Focused checks per boundary: the touched modules, then `lake.sh build Center Center.Proof.AxiomAudit`
 (D also `Lib`), exit 0, no new warning in a touched file; every `#print axioms` within
 `[propext, Classical.choice, Quot.sound]`.
@@ -554,7 +560,8 @@ Focused checks per boundary: the touched modules, then `lake.sh build Center Cen
   proof of scratch `FanGeneric.lean`. C5 calls it as `nativeFanHomeomorph_dense nativePeriodicFan rfl ρ t`
   (one local `have` at the call site); K5 (`SmoothFillingGauge.lean`, `nativeFilledComparison_collar`) as
   `nativeFanHomeomorph_dense nativePeriodicFan nativePeriodicFan_fan` (its signed fan); the preceding
-  `change` was a no-op and is removed.
+  `change` (which erased the `cast` by K-reduction for the cast-free private lemma) is removed because
+  the generic lemma's left side carries the cast.
 - `FilledCuspComparison.lean` imports `Lib.Geometry.Complex.Cusp.BlockSignReindex`; the calls at the
   former lines 584/596 use `BlockSignReindex.crossingAt_restricted_iff`/`crossingAt_bihol_iff` with the
   same arguments.

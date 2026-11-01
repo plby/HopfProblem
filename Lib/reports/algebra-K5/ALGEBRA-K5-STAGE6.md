@@ -671,7 +671,8 @@ Applied by seat `seat/stage6-complex-simplification-1` (Claude Opus 5.5, effort 
 section "Simplification packet 1 — 2026-11-01 (A, D, E)". K5 change: the private
 `nativeFanHomeomorph_dense` of `SmoothFillingGauge.lean` is deleted; `nativeFilledComparison_collar`
 calls the public fan-generic C5 lemma as `nativeFanHomeomorph_dense nativePeriodicFan
-nativePeriodicFan_fan` (signed fan, block −B₀ unchanged; a no-op `change` before it removed). The C5
+nativePeriodicFan_fan` (signed fan, block −B₀ unchanged; the preceding `change`, which erased the `cast` by K-reduction for the
+cast-free private lemma, is removed because the generic lemma's left side carries the cast). The C5
 half of (i) (FilledCuspComparison's private crossing twins → N30a's public lemmas) is done in C5.
 Item B is not applied: both fans, `negBlock_nativePeriodicFan`, `filledCast` and its lemmas stay.
 Closure of `exact_native_smooth_receipt`: 77079 / 0 / 0 → 77079 / 0 / 0 (private copy out, public C5
