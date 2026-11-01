@@ -157,10 +157,6 @@ theorem AnalyticCenterData.native_smooth_criterion (D : AnalyticCenterData) :
   have := D.capAtlas.manifold
   have hP : IsManifold 𝓘(ℝ,E₃) ∞ OpenCenter := ComplexManifold.induced_real_isManifold
   have hQ : IsManifold 𝓘(ℝ,E₃) ∞ D.Cap := ComplexManifold.induced_real_isManifold
-  have hc : letI := D.atlas; IsManifold 𝓘(ℝ,E₃) ∞ (closedCenter.Space 0) := by
-    let _ := D.atlas
-    have := D.manifold
-    exact ComplexManifold.induced_real_isManifold
   obtain ⟨hla, hlb⟩ := D.localDiffeomorph
   have ha : letI := D.atlas; IsLocalDiffeomorph 𝓘(ℝ,E₃) 𝓘(ℝ,E₃) ∞ D.alpha := by
     let _ := D.atlas
@@ -169,8 +165,7 @@ theorem AnalyticCenterData.native_smooth_criterion (D : AnalyticCenterData) :
     let _ := D.atlas
     exact real_isLocalDiffeomorph hlb
   exact ComplexManifold.smooth_identity_iff_on_two_parameterizations D.atlas
-    closedCenter.chartedSpace hc closedCenter.isManifold D.alpha D.beta
-    D.parameterizations.2.2.1 ha hb
+    closedCenter.chartedSpace D.alpha D.beta D.parameterizations.2.2.1 ha hb
 
 /-- A map from the small cap whose composite with a function of surjective differential is the
 flat radial map of the native height near a point of the central fibre is not a local
@@ -444,14 +439,11 @@ theorem native_stratum_comparison_obstruction {c : ℂ} {hc : Center.Native.Comp
     ∀ F : smallCap C.attachment.radius ≃ₜ C.attachment.filling.Space,
       (∀ x, (C.attachment.filling.height (F x)).val=
         Center.Native.Complex.nativeRadialBaseChange (1/2) (ToricCap.capHeight x.val)) →
-      (∀ x k, ComplexGeometry.CuspFilling.CrossingAt Center.Native.Complex.CuspFilling.naturalCapAtlas
-        ToricCap.capHeight x.val k ↔ ComplexGeometry.CuspFilling.CrossingAt C.attachment.filling.atlas
-          (fun y => (C.attachment.filling.height y).val) (F x) k) →
       ¬ (Smooth (inferInstance : ChartedSpace Center.Native.ModelSpace (smallCap C.attachment.radius))
           C.attachment.filling.atlas.charts F ∧
         Smooth C.attachment.filling.atlas.charts
           (inferInstance : ChartedSpace Center.Native.ModelSpace (smallCap C.attachment.radius)) F.symm) := by
-  intro F hrad _ hsm
+  intro F hrad hsm
   let A := C.attachment.filling
   let _ := A.topology
   let _ := A.atlas.charts

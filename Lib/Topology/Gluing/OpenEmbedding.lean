@@ -791,13 +791,12 @@ open Set Function _root_.Topology
 
 namespace Topology
 
-set_option linter.unusedVariables false in
 /-- Restricting the second member `j` of a two-member open-embedding cover to an open subset `U`
 keeps a cover, provided `j` maps the complement of `U` into the first member; the restriction is
 `j ∘ Subtype.val`, and its mixed equalities with `i` are those of `j`. -/
 theorem restrict_openEmbedding_cover {P : Type u} [TopologicalSpace P]
     {Q : Type v} [TopologicalSpace Q] {X : Type w} [TopologicalSpace X]
-    (i : P → X) (j : Q → X) (hi : IsOpenEmbedding i) (hj : IsOpenEmbedding j)
+    (i : P → X) (j : Q → X) (hj : IsOpenEmbedding j)
     (hc : range i ∪ range j = univ) (U : TopologicalSpace.Opens Q)
     (hout : j '' (U : Set Q)ᶜ ⊆ range i) :
     IsOpenEmbedding (j ∘ (Subtype.val : U → Q)) ∧

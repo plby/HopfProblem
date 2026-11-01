@@ -123,9 +123,8 @@ private theorem base_nativeConventionBridge (m : Center.Native.MappingTorus) :
 def signedResidual (c : ℂ) (R s r : ℝ) : Center.Native.E 4 :=
   -Center.Native.Complex.nativeBoundaryDelta c R s r
 
-set_option linter.unusedVariables false in
 /-- The negative boundary defect is covariant: `E(s + 1, r) = M₀ E(s, r)`. -/
-theorem signedResidual_covariance (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c)
+theorem signedResidual_covariance (c : ℂ)
     (P : Center.Native.Complex.NativeAnnularParameters c) (s : ℝ) (r : Ioo P.inner P.outer) :
     signedResidual c P.R (s+1) r.val = (realMat M₀).mulVec (signedResidual c P.R s r.val) := by
   have h := sub_eq_zero.mp (Center.Native.Complex.nativeBoundaryDelta_defect P s r)
@@ -184,12 +183,11 @@ private theorem residualSection_continuous : Continuous (residualSection P) := b
   unfold residualSection signedResidual
   exact h.neg.neg
 
-include hc in
 private theorem residualSection_covariant (s : ℝ) (r : Ioo P.inner P.outer) :
     residualSection P (s+1,r) = Center.Native.Complex.nativePeripheralLinear (residualSection P (s,r)) := by
   change -signedResidual c P.R (s+1) r.val =
     Center.Native.Complex.nativePeripheralLinear (-signedResidual c P.R s r.val)
-  rw [signedResidual_covariance c hc P s r, map_neg]
+  rw [signedResidual_covariance c P s r, map_neg]
   rfl
 
 /-- The covariant translations of the boundary annulus, in the coordinates of the affine form. -/
@@ -198,7 +196,7 @@ private theorem residualSection_covariant (s : ℝ) (r : Ioo P.inner P.outer) :
       (_root_.MappingTorus.Torus affineForm.symm × Ioo P.inner P.outer) :=
   _root_.MappingTorus.covariantTranslation torusHom Center.Native.Complex.nativePeripheralLinear
     torusLinear paperData.cuspShift continuous_toTorus torusLinear_hom (residualSection P)
-    (residualSection_continuous hc P) (residualSection_covariant hc P) u
+    (residualSection_continuous hc P) (residualSection_covariant P) u
 
 private theorem formTranslation_spec :
     (∀ u s x r, formTranslation hc P u (_root_.MappingTorus.mk affineForm.symm (s,x), r) =
@@ -214,7 +212,7 @@ private theorem formTranslation_spec :
   obtain ⟨hI, hsymm, h0, -, hjoint, hjoint', hZ, -⟩ :=
     _root_.MappingTorus.covariantTranslation_spec torusHom Center.Native.Complex.nativePeripheralLinear
       torusLinear paperData.cuspShift continuous_toTorus torusLinear_hom (residualSection P)
-      (residualSection_continuous hc P) (residualSection_covariant hc P)
+      (residualSection_continuous hc P) (residualSection_covariant P)
   exact ⟨hI, hsymm, h0, hjoint, hjoint', hZ⟩
 
 /-- The boundary annulus in the coordinates of the affine form. -/

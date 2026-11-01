@@ -47,10 +47,12 @@ Branch `seat/stage6-complex-simplification-1` from `43734e97`. Frozen contracts 
 C5 ledger `393075f3…`, C6 ledger `8dc76059…`, K5 ledger `47ee57f6…`. Receipt section
 "Simplification packet 1 — 2026-11-01 (A, D, E)" in `COMPLEX-C6-STAGE6.md`.
 
-- Done: A — commit "refactor(Center): publish the C5 discrepancy and model helpers, reuse the public
-  crossing lemmas and one fan-generic dense-torus lemma".
-- In progress: D (seven binder drops).
-- Next: E (N15 via C5 `psi`, N16 via C5 model/atlas), receipt sections, finish gate.
+- Done: A — `2c9c0c1b` "refactor(Center): publish the C5 discrepancy and model helpers, reuse the
+  public crossing lemmas and one fan-generic dense-torus lemma".
+- Done: D — commit "refactor: drop seven unused hypotheses from six cover, base, residual and smooth
+  criteria" (all six signatures match the amended records textually).
+- In progress: E (N15 via C5 `psi`, N16 via C5 model/atlas).
+- Next: receipt sections, finish gate.
 - Blocked: nothing.
 
 ## Next

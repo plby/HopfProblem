@@ -415,17 +415,17 @@ private def capH : smallCap (capRadius C) ≃ₜ capOpen C where
 /-- The image `U = K(e(A_δ))` of the small native end. -/
 private def endOpen : TopologicalSpace.Opens OpenCenter :=
   ⟨exteriorK C '' range (smallEnd (capRadius C)), (exteriorK C).isOpenMap _
-    (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).1.isOpen_range⟩
+    (smallCover (capRadius C) (capRadius_pos C)).1.isOpen_range⟩
 
 /-- The image `V = H(f(A_δ))` of the small collar. -/
 private def collarOpen : TopologicalSpace.Opens (capOpen C) :=
   ⟨capH C '' range (smallCollar (capRadius C)), (capH C).isOpenMap _
-    (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).2.1.isOpen_range⟩
+    (smallCover (capRadius C) (capRadius_pos C)).2.1.isOpen_range⟩
 
 /-- `V` is the punctured corrected cap. -/
 private theorem mem_collarOpen (v : capOpen C) :
     v ∈ collarOpen C ↔ (C.attachment.filling.height v.val).val ≠ 0 := by
-  have hr := (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).2.2.2.2.2.1
+  have hr := (smallCover (capRadius C) (capRadius_pos C)).2.2.2.2.2.1
   change v ∈ capH C '' range (smallCollar (capRadius C)) ↔ _
   rw [(capH C).image_eq_preimage_symm, mem_preimage, hr, Set.mem_ofPred_eq]
   have h := C.height (C.comparison.symm v.val)

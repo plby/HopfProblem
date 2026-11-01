@@ -85,14 +85,12 @@ private theorem cusp_charts_agree (q q' : OpenPartialHomeomorph CompactBase ℂ)
   rw [← hx']
   exact ⟨hzs, hzs', hzq.trans hzq'.symm⟩
 
-set_option linter.unusedVariables false in
 /-- The complex structure of the compactified base is the unique one for which the inclusion of
 the coarse base is holomorphic and which has the prescribed cusp coordinate. -/
 theorem markedCompactBase_unique (c : Atlas ℂ CompactBase)
     (hι : Hol Center.Native.Complex.coarseBaseAtlas.charts c.charts (OnePoint.some : BaseOrbifold → CompactBase))
     (q : OpenPartialHomeomorph CompactBase ℂ) (h0 : cuspPoint ∈ q.source)
     (hq0 : q cuspPoint=0) (hq : HolOn c.charts complexCharts q q.source)
-    (hqi : HolOn complexCharts c.charts q.symm q.target)
     (hm : ∃ Y : ℝ, ∀ z : UpperHalfPlane, Y < (Center.Native.Complex.cuspParameter z).im →
       (baseMk z : CompactBase) ∈ q.source ∧ q (baseMk z)=Center.Native.Complex.cuspExponential z) :
     _root_.ComplexManifold.maxAtlas (contDiffGroupoid 1 𝓘(ℂ,ℂ)) markedCompactBaseAtlas.charts =

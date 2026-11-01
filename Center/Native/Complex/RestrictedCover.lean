@@ -47,10 +47,9 @@ def smallCollar (δ : ℝ) : smallOverlap δ → smallCap δ :=
 def smallInclusion (δ : ℝ) : smallCap δ → closedCenter.Space 0 :=
   fun n => toricCuspCap.capInclusion 0 n.val
 
-set_option linter.unusedVariables false in
 /-- The open center and the small cap cover the fixed carrier, with the exact mixed equality,
 punctured image and projection restriction. -/
-theorem smallCover (δ : ℝ) (hδ : 0 < δ) (hδone : δ < 1) :
+theorem smallCover (δ : ℝ) (hδ : 0 < δ) :
     IsOpenEmbedding (smallEnd δ) ∧ IsOpenEmbedding (smallCollar δ) ∧
     IsOpenEmbedding (smallInclusion δ) ∧
     range (toricCuspCap.inclusion 0) ∪ range (smallInclusion δ)=univ ∧
@@ -73,7 +72,7 @@ theorem smallCover (δ : ℝ) (hδ : 0 < δ) (hδone : δ < 1) :
       exact hδ
     obtain ⟨q, rfl⟩ : n ∈ range (toricCuspCap.shearedCollar 0) := by rw [hrange]; exact hn0
     exact ⟨toricCuspCap.cuspEnd q, (hmix _ _).2 ⟨q, rfl, rfl⟩⟩
-  obtain ⟨hres, hcov', -⟩ := Topology.restrict_openEmbedding_cover _ _ hinc hcap hcov
+  obtain ⟨hres, hcov', -⟩ := Topology.restrict_openEmbedding_cover _ _ hcap hcov
     (smallCap δ) hout
   refine ⟨toricCuspCap.cuspEnd_isOpenEmbedding.comp (smallOverlap δ).isOpen.isOpenEmbedding_subtypeVal,
     ?_, hres, hcov', ?_, ?_, fun n => hproj n.val, fun n hn => ?_⟩
