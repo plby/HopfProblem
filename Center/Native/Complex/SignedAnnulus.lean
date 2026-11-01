@@ -7,6 +7,7 @@ import Center.Native.Complex.MarkedAttachment
 import Lib.Topology.MappingTorus.CovariantTranslation
 import Center.Native.Complex.CuspFraming
 import Lib.Topology.Gluing.EndIsotopy
+import Center.Native.Complex.CompletedCuspComparison
 
 /-!
 # The signed annular comparison at common height
@@ -316,306 +317,19 @@ def initialCollar {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
 
 section Discrepancy
 
-open Center.Native.Complex.CuspFilling
-open Center.Native.ToricCap (collar capHeight norm_capHeight_collar exists_collar_eq
-  capHeight_collar_ne_zero capHeight_collar_mk collar_isOpenEmbedding continuous_collar)
-attribute [local instance] Center.Native.Complex.C5CorrectedFilling.topology
-
-variable {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
-
 /-- For `a < 1`, a radius `r ∈ (0, a)` regarded as a collar radius in `(0, 1)`. -/
 def toCollar {a : ℝ} (ha : a < 1) (r : Ioo (0:ℝ) a) : Center.Native.Collar :=
-  ⟨r.val, r.2.1, r.2.2.trans ha⟩
+  Center.Native.Complex.CuspFilling.toCollar ha r
 
 /-- The inclusion of radii `(0, a) ⊆ (0, 1)` is an open embedding. -/
-theorem toCollar_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (toCollar ha) := by
-  apply IsOpenEmbedding.of_continuous_injective_isOpenMap
-  · exact Continuous.subtype_mk continuous_subtype_val _
-  · intro x y h; exact Subtype.ext (congrArg (fun z : Center.Native.Collar => z.val) h)
-  · exact isOpen_Ioo.isOpenMap_subtype_val.codRestrict _
+theorem toCollar_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (toCollar ha) :=
+  Center.Native.Complex.CuspFilling.toCollar_isOpenEmbedding ha
 
 /-- The native end at a horocyclic boundary point is the orbit of the horocyclic point. -/
 theorem cuspEnd_boundaryMk (θ : ℝ) (x : Center.Native.E 4) (t : Center.Native.Collar) :
     toricCuspCap.cuspEnd (nativeBoundaryMk θ x, t) =
-      openCenterMk (horoPoint (1/2) (by norm_num) θ t, x) := by
-  have hR : (0:ℝ) < 1/2 := by norm_num
-  let p := horoCoordInv (1/2) hR ((x, θ), t)
-  have he : cuspEndHomeo (1/2) hR (cuspEndMk (1/2) p) = (nativeBoundaryMk θ x, t) := by
-    change torusProj (horoCoordFun (1/2) hR (horoCoordInv (1/2) hR ((x, θ), t))) = _
-    rw [horoCoordFun_horoCoordInv]
-    rfl
-  change Center.Native.cuspEnd (1/2) hR (nativeBoundaryMk θ x, t) = openCenterMk p.val
-  rw [← he]
-  exact cuspEnd_cuspEndHomeo (1/2) hR p
-
-/-- Equal cap heights on the collar have equal circle coordinates. -/
-private theorem mtProj_eq_of_capHeight (m m' : Center.Native.MappingTorus)
-    (t t' : Center.Native.Collar) (h : capHeight (collar (m, t)) = capHeight (collar (m', t'))) :
-    mtProj m = mtProj m' := by
-  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
-  obtain ⟨θ', x', rfl⟩ := nativeBoundaryMk_surjective m'
-  rw [nativeBoundaryMk, nativeBoundaryMk, capHeight_collar_mk, capHeight_collar_mk] at h
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
-  have him := congrArg Complex.im hn
-  simp only [Complex.add_im, ToricCap.logHeight_im, Complex.mul_im, Complex.intCast_re,
-    Complex.intCast_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
-    Complex.I_im, Complex.re_ofNat, Complex.im_ofNat] at him
-  have hθ : θ = θ' + n := by
-    have hpi : (2 * Real.pi) ≠ 0 := by positivity
-    apply mul_left_cancel₀ hpi
-    linarith
-  change ((θ : ℝ) : Circle₁) = ((θ' : ℝ) : Circle₁)
-  rw [hθ, circle₁_coe_add_int]
-
-/-- The filling height of the attaching map at the end point of radius `r` is the cap height of
-the collar at height radius `exp (-2π/r)`. -/
-private theorem height_map (A : NativeAttachment c hc)
-    (q : Center.Native.MappingTorus × Center.Native.Collar) (hq : (q.2 : ℝ) < A.radius) :
-    (A.filling.height (A.map ⟨toricCuspCap.cuspEnd q, q, hq, rfl⟩).val).val =
-      capHeight (collar (q.1, commonHeightCollarRadius q.2)) := by
-  obtain ⟨m, t⟩ := q
-  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
-  set z := horoPoint (1/2) (by norm_num) θ t with hz
-  have hpar : cuspParameter z = (θ : ℂ) + Complex.I * ((1 / t.val : ℝ) : ℂ) := by
-    rw [cuspParameter, hz, cuspCoord_horoPoint]
-    push_cast
-    ring
-  have hzim : 1 / A.radius < (cuspParameter z).im := by
-    rw [hpar]
-    simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im,
-      Complex.ofReal_re, zero_mul, one_mul, zero_add]
-    exact one_div_lt_one_div_of_lt t.2.1 hq
-  have hw : (⟨toricCuspCap.cuspEnd (nativeBoundaryMk θ x, t), (nativeBoundaryMk θ x, t),
-      hq, rfl⟩ : nativeEndOpen A.radius) =
-      ⟨openCenterMk (z, x), nativeEndOpen_mk_mem A.radius A.positive A.less_one z x hzim⟩ :=
-    Subtype.ext (cuspEnd_boundaryMk θ x t)
-  rw [hw, ← A.filling.punctured_over_disc, A.exponential z x hzim]
-  change cuspExponential z = _
-  rw [nativeBoundaryMk, capHeight_collar_mk, cuspExponential, hpar]
-  unfold ToricCap.logHeight commonHeightCollarRadius commonHeightRadius
-  change _ = Complex.exp ((Real.log (Real.exp (-2*Real.pi/t.val)) : ℂ) + _)
-  rw [Real.log_exp]
-  congr 1
-  push_cast
-  have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
-  have ht : (t.val : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr t.2.1.ne'
-  field_simp
-  ring_nf
-  simp [Complex.I_sq]
-  ring
-
-variable (C : NativeFilledComparison c hc)
-
-private theorem continuous_commonHeightCollarRadius : Continuous commonHeightCollarRadius :=
-  Continuous.subtype_mk (Real.continuous_exp.comp
-    (continuous_const.div continuous_subtype_val fun r => r.2.1.ne')) _
-
-private theorem continuous_initialEnd : Continuous (initialEnd C) :=
-  toricCuspCap.cuspEnd_isOpenEmbedding.continuous.comp
-    (continuous_fst.prodMk ((toCollar_isOpenEmbedding C.attachment.less_one).continuous.comp
-      continuous_snd))
-
-private theorem continuous_initialCollar : Continuous (initialCollar C) :=
-  Continuous.subtype_mk (continuous_collar.comp (continuous_fst.prodMk
-    (continuous_commonHeightCollarRadius.comp
-      ((toCollar_isOpenEmbedding C.attachment.less_one).continuous.comp continuous_snd)))) _
-
-private theorem initialCollar_ne (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (C.attachment.filling.height (C.comparison (initialCollar C z))).val ≠ 0 := by
-  rw [C.height]; exact capHeight_collar_ne_zero _
-
-/-- The end point attached to the comparison of the collar point. -/
-private def endPoint (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    nativeEndOpen C.attachment.radius :=
-  C.attachment.map.symm ⟨C.comparison (initialCollar C z), initialCollar_ne C z⟩
-
-private theorem continuous_endPoint : Continuous (endPoint C) :=
-  C.attachment.map.symm.continuous.comp (Continuous.subtype_mk
-    (C.comparison.continuous.comp (continuous_initialCollar C)) _)
-
-private theorem endPoint_mem (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (endPoint C z).val ∈ range toricCuspCap.cuspEnd :=
-  image_subset_range _ _ (endPoint C z).2
-
-/-- The end coordinates of the end point. -/
-private def endParam (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    Center.Native.MappingTorus × Center.Native.Collar :=
-  toricCuspCap.cuspEnd_isOpenEmbedding.isEmbedding.toHomeomorph.symm
-    ⟨(endPoint C z).val, endPoint_mem C z⟩
-
-private theorem continuous_endParam : Continuous (endParam C) :=
-  toricCuspCap.cuspEnd_isOpenEmbedding.isEmbedding.toHomeomorph.symm.continuous.comp
-    (Continuous.subtype_mk (continuous_subtype_val.comp (continuous_endPoint C)) _)
-
-private theorem cuspEnd_endParam (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    toricCuspCap.cuspEnd (endParam C z) = (endPoint C z).val :=
-  congrArg Subtype.val
-    (toricCuspCap.cuspEnd_isOpenEmbedding.isEmbedding.toHomeomorph.apply_symm_apply _)
-
-/-- The end coordinates keep the radius and the circle coordinate. -/
-private theorem endParam_spec (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    endParam C z = ((endParam C z).1, toCollar C.attachment.less_one z.2) ∧
-      mtProj (endParam C z).1 = mtProj z.1 := by
-  set q := endParam C z with hqdef
-  have hq : toricCuspCap.cuspEnd q = (endPoint C z).val := cuspEnd_endParam C z
-  have hqa : (q.2 : ℝ) < C.attachment.radius := by
-    obtain ⟨q', hq', heq⟩ := (endPoint C z).2
-    rw [← hq] at heq
-    rw [← toricCuspCap.cuspEnd_isOpenEmbedding.injective heq]
-    exact hq'
-  have hmap : C.attachment.map ⟨toricCuspCap.cuspEnd q, q, hqa, rfl⟩ =
-      ⟨C.comparison (initialCollar C z), initialCollar_ne C z⟩ := by
-    have : (⟨toricCuspCap.cuspEnd q, q, hqa, rfl⟩ : nativeEndOpen C.attachment.radius) =
-        endPoint C z := Subtype.ext hq
-    rw [this, endPoint, Homeomorph.apply_symm_apply]
-  have h1 := height_map C.attachment q hqa
-  rw [hmap, C.height] at h1
-  replace h1 : capHeight (collar (z.1, commonHeightCollarRadius (toCollar C.attachment.less_one z.2))) =
-      capHeight (collar (q.1, commonHeightCollarRadius q.2)) := h1
-  refine ⟨Prod.ext rfl ?_, (mtProj_eq_of_capHeight _ _ _ _ h1).symm⟩
-  have h2 := congrArg norm h1
-  rw [norm_capHeight_collar, norm_capHeight_collar] at h2
-  exact Subtype.ext (commonHeightRadius_strictMono.injOn q.2.2.1 z.2.2.1 h2.symm)
-
-private theorem endPoint_eq (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    initialEnd C ((endParam C z).1, z.2) = (endPoint C z).val := by
-  rw [← cuspEnd_endParam C z, (endParam_spec C z).1]
-  rfl
-
-/-- The comparison read back on the cap over the end point of radius `r`. -/
-private def backPoint (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    NativeFilledNeighborhood C.attachment.filling.radius :=
-  C.comparison.symm (C.attachment.map ⟨initialEnd C z,
-    (z.1, toCollar C.attachment.less_one z.2), z.2.2.2, rfl⟩).val
-
-private theorem continuous_backPoint : Continuous (backPoint C) :=
-  C.comparison.symm.continuous.comp (continuous_subtype_val.comp
-    (C.attachment.map.continuous.comp (Continuous.subtype_mk (continuous_initialEnd C) _)))
-
-private theorem height_backPoint (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    capHeight (backPoint C z).val =
-      capHeight (collar (z.1, commonHeightCollarRadius (toCollar C.attachment.less_one z.2))) := by
-  rw [← C.height, backPoint, Homeomorph.apply_symm_apply]
-  exact height_map C.attachment (z.1, toCollar C.attachment.less_one z.2) z.2.2.2
-
-private theorem backPoint_mem (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (backPoint C z).val ∈ range collar :=
-  exists_collar_eq (by rw [height_backPoint]; exact capHeight_collar_ne_zero _)
-
-/-- The collar coordinates of the read-back point. -/
-private def backParam (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    Center.Native.MappingTorus × Center.Native.Collar :=
-  collar_isOpenEmbedding.isEmbedding.toHomeomorph.symm ⟨(backPoint C z).val, backPoint_mem C z⟩
-
-private theorem continuous_backParam : Continuous (backParam C) :=
-  collar_isOpenEmbedding.isEmbedding.toHomeomorph.symm.continuous.comp
-    (Continuous.subtype_mk (continuous_subtype_val.comp (continuous_backPoint C)) _)
-
-private theorem collar_backParam (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    collar (backParam C z) = (backPoint C z).val :=
-  congrArg Subtype.val (collar_isOpenEmbedding.isEmbedding.toHomeomorph.apply_symm_apply _)
-
-private theorem backParam_snd (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (backParam C z).2 = commonHeightCollarRadius (toCollar C.attachment.less_one z.2) := by
-  apply Subtype.ext
-  rw [← norm_capHeight_collar (backParam C z), collar_backParam, height_backPoint,
-    norm_capHeight_collar]
-
-private theorem back_left (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (backParam C ((endParam C z).1, z.2)).1 = z.1 := by
-  have hb : backPoint C ((endParam C z).1, z.2) = initialCollar C z := by
-    rw [backPoint]
-    have : (⟨initialEnd C ((endParam C z).1, z.2), ((endParam C z).1,
-        toCollar C.attachment.less_one z.2), z.2.2.2, rfl⟩ : nativeEndOpen C.attachment.radius) =
-        endPoint C z := Subtype.ext (endPoint_eq C z)
-    rw [this, endPoint, Homeomorph.apply_symm_apply, Homeomorph.symm_apply_apply]
-  have h := collar_backParam C ((endParam C z).1, z.2)
-  rw [hb] at h
-  exact congrArg Prod.fst (collar_isOpenEmbedding.injective h)
-
-private theorem back_right (z : Center.Native.MappingTorus × Ioo (0:ℝ) C.attachment.radius) :
-    (endParam C ((backParam C z).1, z.2)).1 = z.1 := by
-  have hc : initialCollar C ((backParam C z).1, z.2) = backPoint C z := by
-    apply Subtype.ext
-    change collar ((backParam C z).1, _) = _
-    rw [← collar_backParam C z]
-    congr 1
-    exact Prod.ext rfl (backParam_snd C z).symm
-  have he : endPoint C ((backParam C z).1, z.2) = ⟨initialEnd C z,
-      (z.1, toCollar C.attachment.less_one z.2), z.2.2.2, rfl⟩ := by
-    rw [endPoint]
-    rw [Homeomorph.symm_apply_eq]
-    apply Subtype.ext
-    change C.comparison (initialCollar C _) = _
-    rw [hc, backPoint, Homeomorph.apply_symm_apply]
-  have h := cuspEnd_endParam C ((backParam C z).1, z.2)
-  rw [he] at h
-  exact congrArg Prod.fst (toricCuspCap.cuspEnd_isOpenEmbedding.injective h)
-
-/-- The discrepancy at the radius `r`. -/
-private def psi (r : Ioo (0:ℝ) C.attachment.radius) :
-    Center.Native.MappingTorus ≃ₜ Center.Native.MappingTorus where
-  toFun m := (endParam C (m, r)).1
-  invFun m := (backParam C (m, r)).1
-  left_inv m := back_left C (m, r)
-  right_inv m := back_right C (m, r)
-  continuous_toFun := continuous_fst.comp ((continuous_endParam C).comp
-    (continuous_id.prodMk continuous_const))
-  continuous_invFun := continuous_fst.comp ((continuous_backParam C).comp
-    (continuous_id.prodMk continuous_const))
-
-private theorem continuous_psi :
-    Continuous (fun z : Ioo (0:ℝ) C.attachment.radius × Center.Native.MappingTorus => psi C z.1 z.2) :=
-  continuous_fst.comp ((continuous_endParam C).comp (continuous_snd.prodMk continuous_fst))
-
-private theorem continuous_psi_symm :
-    Continuous (fun z : Ioo (0:ℝ) C.attachment.radius × Center.Native.MappingTorus =>
-      (psi C z.1).symm z.2) :=
-  continuous_fst.comp ((continuous_backParam C).comp (continuous_snd.prodMk continuous_fst))
-
-private theorem initialEnd_psi (r : Ioo (0:ℝ) C.attachment.radius) (m : Center.Native.MappingTorus) :
-    initialEnd C (psi C r m, r) = (endPoint C (m, r)).val :=
-  endPoint_eq C (m, r)
-
-private theorem annular_cuspEnd {P : NativeAnnularParameters c} (hP : P.R = 1/2)
-    (q : NativeBoundaryAnnulus P) :
-    nativeAnnularEmbedding P q = toricCuspCap.cuspEnd (q.1, ⟨q.2.val,
-      P.inner_positive.trans q.2.property.1, q.2.property.2.trans P.outer_less_one⟩) := by
-  have key : ∀ (R : ℝ) (hR : 0 < R), R = 1/2 → ∀ p,
-      Center.Native.cuspEnd R hR p = toricCuspCap.cuspEnd p := by
-    intro R hR h p; subst h; rfl
-  exact key _ _ hP _
-
-/-- On the annulus the discrepancy is the native boundary comparison. -/
-private theorem psi_annulus (r : Ioo C.annulus.inner C.annulus.outer)
-    (m : Center.Native.MappingTorus) :
-    psi C ⟨r.val, C.annulus.inner_positive.trans r.2.1, r.2.2.trans C.annulus_inside⟩ m =
-      (nativeBoundaryComparison C.annulus hc (m, r)).1 := by
-  set b : Ioo (0:ℝ) C.attachment.radius :=
-    ⟨r.val, C.annulus.inner_positive.trans r.2.1, r.2.2.trans C.annulus_inside⟩
-  have hz := native_zero_framing C (m, r)
-  have hc' : initialCollar C (m, b) = ⟨commonHeightAnnularCollar C.annulus (m, r), by
-      rw [C.attachment.common_radius]
-      exact commonHeightAnnularCollar_mem C.annulus C.attachment.radius C.annulus_inside (m, r)⟩ :=
-    rfl
-  have he : (endPoint C (m, b)).val = nativeAnnularEmbedding C.annulus
-      (nativeBoundaryComparison C.annulus hc (m, r)) := by
-    obtain ⟨w, hw, hwv⟩ : ∃ w : nativeEndOpen C.attachment.radius,
-        C.comparison ⟨commonHeightAnnularCollar C.annulus (m, r), by
-          rw [C.attachment.common_radius]
-          exact commonHeightAnnularCollar_mem C.annulus C.attachment.radius C.annulus_inside
-            (m, r)⟩ = (C.attachment.map w).val ∧
-        w.val = nativeAnnularEmbedding C.annulus (nativeBoundaryComparison C.annulus hc (m, r)) :=
-      ⟨_, hz, rfl⟩
-    have hew : endPoint C (m, b) = w := by
-      rw [endPoint, Homeomorph.symm_apply_eq]
-      apply Subtype.ext
-      change C.comparison (initialCollar C (m, b)) = _
-      rw [hc', hw]
-    rw [hew, hwv]
-  have h := cuspEnd_endParam C (m, b)
-  rw [he, annular_cuspEnd C.native_radius] at h
-  exact congrArg Prod.fst (toricCuspCap.cuspEnd_isOpenEmbedding.injective h)
+      openCenterMk (horoPoint (1/2) (by norm_num) θ t, x) :=
+  Center.Native.Complex.CuspFilling.cuspEnd_boundaryMk θ x t
 
 end Discrepancy
 
@@ -624,7 +338,8 @@ the comparison of the collar at height radius `exp (-2π/r)`. -/
 def initialDiscrepancy {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
     (C : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc) :
     Ioo (0:ℝ) C.attachment.radius → (Center.Native.MappingTorus ≃ₜ Center.Native.MappingTorus) :=
-  psi C
+  fun r => Center.Native.Complex.CuspFilling.psi C
+    (show ComplexGeometry.CuspFilling.Radius C.attachment.radius from r)
 
 /-- The discrepancy is jointly continuous with its inverse, lies over the circle, is read off from
 the comparison of the collar, and on the annulus is the translation at `u = 1`. -/
@@ -645,17 +360,24 @@ theorem initialDiscrepancy_spec {c : ℂ} {hc : Center.Native.Complex.Admissible
         r.2.2.trans C.annulus_inside⟩⟩ x =
         (directAnnularIsotopy hc C.annulus 1 (x,r)).1 := by
   let _ := C.attachment.filling.topology
-  refine ⟨continuous_psi C, continuous_psi_symm C, fun r x => ?_, fun r x => ?_, fun r x => ?_⟩
+  refine ⟨Center.Native.Complex.CuspFilling.continuous_psi C,
+    Center.Native.Complex.CuspFilling.continuous_psi_symm C, fun r x => ?_, fun r x => ?_,
+    fun r x => ?_⟩
   · rw [base_nativeConventionBridge, base_nativeConventionBridge]
-    exact (endParam_spec C (x, r)).2
-  · refine ⟨(initialEnd_psi C r x).symm ▸ (endPoint C (x, r)).2, ?_⟩
-    have : (⟨initialEnd C (initialDiscrepancy C r x, r),
-        (initialEnd_psi C r x).symm ▸ (endPoint C (x, r)).2⟩ :
-          Center.Native.Complex.CuspFilling.nativeEndOpen C.attachment.radius) = endPoint C (x, r) :=
-      Subtype.ext (initialEnd_psi C r x)
-    rw [this, endPoint, Homeomorph.apply_symm_apply]
+    exact Center.Native.Complex.CuspFilling.psi_over C r x
+  · have hne : (C.attachment.filling.height (C.comparison (initialCollar C (x, r)))).val ≠ 0 := by
+      rw [C.height]; exact ToricCap.capHeight_collar_ne_zero _
+    have he : initialEnd C (initialDiscrepancy C r x, r) =
+        (C.attachment.map.symm ⟨C.comparison (initialCollar C (x, r)), hne⟩).val :=
+      Center.Native.Complex.CuspFilling.endR_psi C r x
+    refine ⟨he.symm ▸ (C.attachment.map.symm ⟨_, hne⟩).2, ?_⟩
+    have : (⟨initialEnd C (initialDiscrepancy C r x, r), he.symm ▸ (C.attachment.map.symm ⟨_, hne⟩).2⟩ :
+          Center.Native.Complex.CuspFilling.nativeEndOpen C.attachment.radius) =
+        C.attachment.map.symm ⟨C.comparison (initialCollar C (x, r)), hne⟩ :=
+      Subtype.ext he
+    rw [this, Homeomorph.apply_symm_apply]
   · rw [(directAnnularIsotopy_spec hc C.annulus).2.2.2.1]
-    exact psi_annulus C r x
+    exact Center.Native.Complex.CuspFilling.psi_annulus C r x
 
 /-- At one radius inside the annulus the discrepancy is isotopic to the identity over the circle. -/
 theorem initialDiscrepancy_boundary {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
@@ -704,7 +426,7 @@ theorem initialDiscrepancy_boundary {c : ℂ} {hc : Center.Native.Complex.Admiss
   · refine Homeomorph.ext fun m => ?_
     change (I 1 (m, rb)).1 = _
     rw [h1]
-    exact (psi_annulus C rb m).symm
+    exact (Center.Native.Complex.CuspFilling.psi_annulus C rb m).symm
 
 end Center.Native.Complex.FixedCarrier
 end

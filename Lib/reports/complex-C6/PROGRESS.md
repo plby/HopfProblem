@@ -49,10 +49,11 @@ C5 ledger `393075f3…`, C6 ledger `8dc76059…`, K5 ledger `47ee57f6…`. Recei
 
 - Done: A — `2c9c0c1b` "refactor(Center): publish the C5 discrepancy and model helpers, reuse the
   public crossing lemmas and one fan-generic dense-torus lemma".
-- Done: D — commit "refactor: drop seven unused hypotheses from six cover, base, residual and smooth
-  criteria" (all six signatures match the amended records textually).
-- In progress: E (N15 via C5 `psi`, N16 via C5 model/atlas).
-- Next: receipt sections, finish gate.
+- Done: D — `44430fac` "refactor: drop seven unused hypotheses from six cover, base, residual and
+  smooth criteria" (all six signatures match the amended records textually).
+- Done: E — commit "refactor(Center): the signed-annulus discrepancy is the completed-comparison
+  discrepancy" (all 19 public N15/N16 `#check` types byte-identical before/after).
+- In progress: receipt sections, finish gate.
 - Blocked: nothing.
 
 ## Next
