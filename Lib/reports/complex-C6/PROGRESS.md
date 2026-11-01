@@ -91,3 +91,17 @@ section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md
 - In progress: nothing.
 - Next: nothing; for the coordinator, merge with seat 1 (append-only `Unused.lean`/PROGRESS edits).
 - Blocked: nothing.
+
+## Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-retirement` from `b918e4ed`. Frozen
+contracts verified before editing: C6 ledger `64f33598…2dda`, C5 ledger `0d76f218…8f`. Receipt
+section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `COMPLEX-C6-STAGE6.md`.
+
+- Done: item 1 — N22 `SphereApplication` moved verbatim (100% rename) to
+  `Unused/Center/Native/Complex/`; Center root and audit imports removed, its six audit lines in
+  `Unused.lean`; P11 register wording replaced; `Center/` imports nothing of `W4W1`
+  (commit "chore(Unused): archive the six-sphere wrappers of the native realization").
+- In progress: item 2 (C5 N28 visibility).
+- Next: items 3 (N16/N21 consume C5 N28), 4 (eight N15 names to Unused), 5 (receipt), finish gate.
+- Blocked: nothing.
