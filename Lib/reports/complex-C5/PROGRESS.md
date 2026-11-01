@@ -269,3 +269,9 @@ all earlier "Next" lists.
 ### Blocked
 
 - Nothing.
+
+### Simplification packet 1 — 2026-11-01
+
+- Done in `seat/stage6-complex-simplification-1`: amendment items A (C5 visibility, fan-generic dense
+  lemma, N30a crossing reuse) and E (C6 N15/N16 reuse of C5 `psi`/model/atlas); receipt in
+  `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`. Items C (N31 retirement) and F: second seat.

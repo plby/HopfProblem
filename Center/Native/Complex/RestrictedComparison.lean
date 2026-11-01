@@ -236,22 +236,8 @@ private theorem collar_inv (t : Center.Native.Collar) :
 
 /-- The sheared collar at framing zero is the collar. -/
 theorem shearedCollar_zero (q : Center.Native.MappingTorus × Center.Native.Collar) :
-    toricCuspCap.shearedCollar 0 q = ToricCap.collar q := by
-  change ToricCap.collar ((cuspShearHomeo 0).symm q.1, q.2) = _
-  have h : (cuspShearHomeo 0).symm q.1 = q.1 := by
-    rw [cuspShearHomeo_symm_apply, neg_zero]
-    induction q.1 using Quotient.inductionOn' with
-    | h p =>
-    rw [cuspShear_mk, shearHomeo_apply]
-    congr 1
-    refine Prod.ext ?_ rfl
-    have h0 : shearVector 0 p.2 = 0 := by
-      ext i; fin_cases i <;> simp [shearVector]
-    rw [h0]
-    have : toTorus (0 : Fin 4 → ℝ) = 0 := by
-      funext i; simp [toTorus]
-    rw [this, add_zero]
-  rw [h]
+    toricCuspCap.shearedCollar 0 q = ToricCap.collar q :=
+  Center.Native.Complex.CuspFilling.shearedCollar_zero q
 
 /-- The end point of radius `r < a` attached to the filling has height of modulus `F(r)`. -/
 private theorem norm_height_map (y : Center.Native.MappingTorus) (r : Ioo (0:ℝ) C.attachment.radius)
@@ -363,12 +349,9 @@ private def capOpen : TopologicalSpace.Opens C.attachment.filling.Space :=
 private def puncturedOpen : TopologicalSpace.Opens C.attachment.filling.Space :=
   ⟨{y | (C.attachment.filling.height y).val ≠ 0}, isOpen_ne.preimage (continuous_fillingHeight C)⟩
 
-/-- The model change `ℂ³ ≅ ℓ²(3)`. -/
-private def fillingModel : (Fin 3 → ℂ) ≃L[ℂ] E₃ := (EuclideanSpace.equiv (Fin 3) ℂ).symm
-
 /-- The complex structure of the filling in the model of the open center. -/
 private def fillingAtlas : Atlas E₃ C.attachment.filling.Space :=
-  ComplexGeometry.CuspFilling.changeModelAtlas fillingModel C.attachment.filling.atlas
+  attachmentFillingAtlas C.attachment
 
 /-- The complex structure of the corrected cap. -/
 private def capAtlasOf : Atlas E₃ (capOpen C) := restrictedAtlas (fillingAtlas C) (capOpen C)
@@ -415,17 +398,17 @@ private def capH : smallCap (capRadius C) ≃ₜ capOpen C where
 /-- The image `U = K(e(A_δ))` of the small native end. -/
 private def endOpen : TopologicalSpace.Opens OpenCenter :=
   ⟨exteriorK C '' range (smallEnd (capRadius C)), (exteriorK C).isOpenMap _
-    (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).1.isOpen_range⟩
+    (smallCover (capRadius C) (capRadius_pos C)).1.isOpen_range⟩
 
 /-- The image `V = H(f(A_δ))` of the small collar. -/
 private def collarOpen : TopologicalSpace.Opens (capOpen C) :=
   ⟨capH C '' range (smallCollar (capRadius C)), (capH C).isOpenMap _
-    (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).2.1.isOpen_range⟩
+    (smallCover (capRadius C) (capRadius_pos C)).2.1.isOpen_range⟩
 
 /-- `V` is the punctured corrected cap. -/
 private theorem mem_collarOpen (v : capOpen C) :
     v ∈ collarOpen C ↔ (C.attachment.filling.height v.val).val ≠ 0 := by
-  have hr := (smallCover (capRadius C) (capRadius_pos C) (capRadius_lt_one C)).2.2.2.2.2.1
+  have hr := (smallCover (capRadius C) (capRadius_pos C)).2.2.2.2.2.1
   change v ∈ capH C '' range (smallCollar (capRadius C)) ↔ _
   rw [(capH C).image_eq_preimage_symm, mem_preimage, hr, Set.mem_ofPred_eq]
   have h := C.height (C.comparison.symm v.val)
@@ -634,8 +617,8 @@ theorem restrictedComparison_exists {c : ℂ} {hc : Center.Native.Complex.Admiss
     fun u => ⟨_, rfl⟩, rfl, ?_, exteriorRadius C, exteriorSupport C, hm0, ?_, hmd, hda, hagree,
     hsupp⟩
   · have hw := restriction_holomorphic (fillingAtlas C) (capOpen C)
-    have hid := (ComplexGeometry.CuspFilling.changeModelAtlas_identity fillingModel
-      C.attachment.filling.atlas).2
+    have hid := (ComplexGeometry.CuspFilling.changeModelAtlas_identity
+      Center.Native.Complex.CuspFilling.fillingModel C.attachment.filling.atlas).2
     have h := hol_comp _ _ _ hw hid
     exact h
   · change exteriorK C '' range (smallEnd (capRadius C)) = range (smallEnd (-2*Real.pi/Real.log (capRadius C)))

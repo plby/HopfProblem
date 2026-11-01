@@ -663,3 +663,17 @@ Lean total over the four source files −73.
   `signed_det_comp`, `signed_det_comp._simp_1_1`; `ToricBlockShear.crossingAt_of_bihol` out. Net 0.
 
 Model and effort (hygiene seat): Claude Opus 5.5, effort low.
+
+## Simplification packet 1 — 2026-11-01 (§6.2 (i)-C5 half and (ii))
+
+Applied by seat `seat/stage6-complex-simplification-1` (Claude Opus 5.5, effort high) as item A of the
+2026-11-01 C5/C6 simplification amendment; full receipt in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`,
+section "Simplification packet 1 — 2026-11-01 (A, D, E)". K5 change: the private
+`nativeFanHomeomorph_dense` of `SmoothFillingGauge.lean` is deleted; `nativeFilledComparison_collar`
+calls the public fan-generic C5 lemma as `nativeFanHomeomorph_dense nativePeriodicFan
+nativePeriodicFan_fan` (signed fan, block −B₀ unchanged; the preceding `change`, which erased the `cast` by K-reduction for the
+cast-free private lemma, is removed because the generic lemma's left side carries the cast). The C5
+half of (i) (FilledCuspComparison's private crossing twins → N30a's public lemmas) is done in C5.
+Item B is not applied: both fans, `negBlock_nativePeriodicFan`, `filledCast` and its lemmas stay.
+Closure of `exact_native_smooth_receipt`: 77079 / 0 / 0 → 77079 / 0 / 0 (private copy out, public C5
+lemma in). No K5 public statement changed.

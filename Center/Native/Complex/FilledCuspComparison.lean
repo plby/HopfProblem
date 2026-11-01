@@ -7,6 +7,7 @@ import Center.Native.Complex.CuspAttachment
 import Center.Native.Complex.CommonHeightCollar
 import Lib.Geometry.Complex.Cusp.RelativeDeformation
 import Center.Native.Complex.CommonHeightRegluing
+import Lib.Geometry.Complex.Cusp.BlockSignReindex
 
 /-!
 # The native common-height cap comparison
@@ -29,11 +30,19 @@ namespace Center.Native.Complex.CuspFilling
 open ComplexGeometry ComplexGeometry.CuspFilling
 attribute [local instance] C5CorrectedFilling.topology
 
-/-- (κ) In the native toric threefold the dense-torus point with coordinates `(u, q)` is the
-torus point `(u₀, u₁, q)`. -/
-private theorem nativeFanHomeomorph_dense (ρ : ℝ) (t : ToricOpen 2 ρ) :
-    nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ t).val =
+/-- (κ) In the native toric threefold the dense-torus point with coordinates `(u, q)` of any
+periodic fan with the native underlying fan is the torus point `(u₀, u₁, q)`. -/
+theorem nativeFanHomeomorph_dense
+    (P : PeriodicFan 2 NativeFanIndex) (hP : P.fan = nativeSmoothFan)
+    (ρ : ℝ) (t : ToricOpen 2 ρ) :
+    nativeFanHomeomorph (cast (congrArg ToricFanSpace hP) (denseTorusPoint P ρ t).val) =
       Center.Native.ToricCap.torusMk ![t.val.1 0, t.val.1 1, t.val.2] := by
+  rcases P with ⟨hpos, fan, hheight, block, hunit, shears, hcomplete, hlocal, hpure, hfinite⟩
+  dsimp at hP
+  subst fan
+  let P : PeriodicFan 2 NativeFanIndex :=
+    ⟨hpos, nativeSmoothFan, hheight, block, hunit, shears, hcomplete, hlocal, hpure, hfinite⟩
+  change nativeFanHomeomorph (denseTorusPoint P ρ t).val = _
   open Center.Native.ToricCap in
   set u : Fin 3 → ℂ := ![t.val.1 0, t.val.1 1, t.val.2] with hu_def
   have hu : ∀ k, u k ≠ 0 := by
@@ -44,8 +53,8 @@ private theorem nativeFanHomeomorph_dense (ρ : ℝ) (t : ToricOpen 2 ρ) :
     · exact norm_pos_iff.mp t.property.2.1
   set z : Fin 3 → ℂ := fun i => monomial u (dual baseCone i)
   have hd : toricChartMap nativeSmoothFan (nativeConeIndex baseCone) (nativeChartCharacter baseCone z) =
-      (denseTorusPoint nativePeriodicFan ρ t).val := by
-    refine denseTorusPoint_of_characters nativePeriodicFan ρ t (nativeConeIndex baseCone) _ ?_
+      (denseTorusPoint P ρ t).val := by
+    refine denseTorusPoint_of_characters P ρ t (nativeConeIndex baseCone) _ ?_
     intro m
     change charValue (baseCone, z) m.val = _
     rw [charValue_eq_monomial baseCone hu]
@@ -358,100 +367,6 @@ structure NativeFilledComparison (c : ℂ) (hc : AdmissibleConstant c) where
           rw [attachment.common_radius]
           exact commonHeightAnnularComparison_mem hc annulus native_radius attachment.radius annulus_inside p⟩).val
 
-/-- Crossings are transported by a biholomorphism preserving the function. -/
-private theorem crossingAt_of_bihol {d : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (A : Atlas (Fin d → ℂ) X) (B : Atlas (Fin d → ℂ) Y) (h : X → ℂ) (h' : Y → ℂ)
-    (f : X ≃ₜ Y) (hf : Bihol A.charts B.charts f) (hh : ∀ x, h' (f x) = h x) (x : X) (k : ℕ)
-    (hx : CrossingAt B h' (f x) k) : CrossingAt A h x k := by
-  obtain ⟨hk, hkd, φ, hxφ, hφ, hφi, hz, hp⟩ := hx
-  let _ := A.charts
-  let _ := B.charts
-  refine ⟨hk, hkd, f.toOpenPartialHomeomorph.trans φ, ?_, ?_, ?_, ?_, ?_⟩
-  · exact ⟨trivial, hxφ⟩
-  · have h1 : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ φ.source := by
-      let _ := B.charts; exact hφ
-    have h2 := hf.1
-    unfold HolOn Hol at *
-    let _ := A.charts
-    let _ := B.charts
-    exact h1.comp h2.contMDiffOn fun y hy => hy.2
-  · have h1 := hφi
-    have h2 := hf.2
-    unfold HolOn Hol at *
-    let _ := A.charts
-    let _ := B.charts
-    intro w hw
-    exact (h2 (φ.symm w)).comp_contMDiffWithinAt w ((h1 w hw.1).mono fun v hv => hv.1)
-  · intro i hi
-    exact hz i hi
-  · intro y hy
-    rw [← hh y]
-    exact hp (f y) hy.2
-
-/-- Crossings are invariant under biholomorphisms preserving the function. -/
-private theorem crossingAt_bihol_iff {d : ℕ} {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (A : Atlas (Fin d → ℂ) X) (B : Atlas (Fin d → ℂ) Y) (h : X → ℂ) (h' : Y → ℂ)
-    (f : X ≃ₜ Y) (hf : Bihol A.charts B.charts f) (hh : ∀ x, h' (f x) = h x) (x : X) (k : ℕ) :
-    CrossingAt A h x k ↔ CrossingAt B h' (f x) k := by
-  refine ⟨fun hx => ?_, crossingAt_of_bihol A B h h' f hf hh x k⟩
-  have hf' : Bihol B.charts A.charts f.symm := ⟨hf.2, by simpa only [Homeomorph.symm_symm] using hf.1⟩
-  have hh' : ∀ y, h (f.symm y) = h' y := fun y => by rw [← hh (f.symm y), f.apply_symm_apply]
-  exact crossingAt_of_bihol B A h' h f.symm hf' hh' (f x) k (by simpa only [f.symm_apply_apply] using hx)
-
-/-- Crossings are local: they agree for a function and its restriction to an open subset. -/
-private theorem crossingAt_restricted_iff {d : ℕ} {X : Type*} [TopologicalSpace X]
-    (A : Atlas (Fin d → ℂ) X) (U : TopologicalSpace.Opens X) (h : X → ℂ) (x : U) (k : ℕ) :
-    CrossingAt (restrictedAtlas A U) (fun y => h y.val) x k ↔ CrossingAt A h x.val k := by
-  let _ := A.charts
-  have := A.manifold
-  have hU : Nonempty U := ⟨x⟩
-  have hemb : IsOpenEmbedding (Subtype.val : U → X) := U.isOpen.isOpenEmbedding_subtypeVal
-  constructor
-  · rintro ⟨hk, hkd, ψ, hxψ, hψ, hψi, hz, hp⟩
-    have hψ' : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ ψ.source := hψ
-    have hψi' : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 ψ.symm ψ.target := hψi
-    refine ⟨hk, hkd, ψ.lift_openEmbedding hemb, ⟨x, hxψ, rfl⟩, ?_, ?_, ?_, ?_⟩
-    · rintro _ ⟨u, hu, rfl⟩
-      refine ContMDiffAt.contMDiffWithinAt ?_
-      apply ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt
-        (ComplexManifold.open_inclusion U u)
-      refine (hψ'.contMDiffAt (ψ.open_source.mem_nhds hu)).congr_of_eventuallyEq ?_
-      filter_upwards [ψ.open_source.mem_nhds hu] with v _
-      exact OpenPartialHomeomorph.lift_openEmbedding_apply ψ hemb
-    · intro w hw
-      exact (contMDiff_subtype_val.contMDiffAt).comp_contMDiffWithinAt w (hψi' w hw)
-    · intro i hi
-      have := hz i hi
-      rwa [OpenPartialHomeomorph.lift_openEmbedding_apply]
-    · rintro _ ⟨u, hu, rfl⟩
-      rw [OpenPartialHomeomorph.lift_openEmbedding_apply]
-      exact hp u hu
-  · rintro ⟨hk, hkd, φ, hxφ, hφ, hφi, hz, hp⟩
-    have hφ' : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ φ.source := hφ
-    have hφi' : ContMDiffOn 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ.symm φ.target := hφi
-    let ψ := φ.subtypeRestr hU
-    have hψs : ψ.source = Subtype.val ⁻¹' φ.source := φ.subtypeRestr_source hU
-    refine ⟨hk, hkd, ψ, ?_, ?_, ?_, ?_, ?_⟩
-    · rw [hψs]; exact hxφ
-    · refine hφ'.comp (contMDiff_subtype_val (U := U)).contMDiffOn ?_
-      intro y hy; rw [hψs] at hy; exact hy
-    · intro w hw
-      refine ContMDiffAt.contMDiffWithinAt ?_
-      have hwφ : w ∈ φ.target := φ.subtypeRestr_target_subset hU hw
-      have h1 : ContMDiffAt 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 φ.symm w :=
-        hφi'.contMDiffAt (φ.open_target.mem_nhds hwφ)
-      have h2 : ContMDiffAt 𝓘(ℂ, Fin d → ℂ) 𝓘(ℂ, Fin d → ℂ) 1 (fun v => (ψ.symm v).val) w := by
-        refine h1.congr_of_eventuallyEq ?_
-        filter_upwards [ψ.open_target.mem_nhds hw] with w' hw'
-        exact φ.subtypeRestr_symm_apply hU hw'
-      exact ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp
-        (ComplexManifold.open_inclusion U (ψ.symm w)) (ψ.continuousAt_symm hw) h2
-    · intro i hi
-      exact hz i hi
-    · intro y hy
-      rw [hψs] at hy
-      exact hp y.val hy
-
 /-- The collar point of the natural cap at any radius, in the coordinates `param`. -/
 private theorem collar_period_formula (θ : ℝ) (r : Center.Native.Collar) (x : Center.Native.E 4) :
     Center.Native.ToricCap.collar (nativeBoundaryMk θ x, r) =
@@ -581,7 +496,7 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
       CrossingAt (A.atlas 1 (by norm_num))
         (fun y => (filledHeight nativePeriodicFan (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 1)
           ρ hρ y).val) (Dfm (Z.symm x)) k
-    have h1 := crossingAt_restricted_iff naturalCapAtlas
+    have h1 := BlockSignReindex.crossingAt_restricted_iff naturalCapAtlas
       ⟨{x | ‖Center.Native.ToricCap.capHeight x‖ < ρ},
         isOpen_lt Center.Native.ToricCap.continuous_capHeight.norm continuous_const⟩
       Center.Native.ToricCap.capHeight x k
@@ -593,7 +508,7 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
       refine (hZh _).symm.trans ?_
       exact congrArg (fun w : NativeFilledNeighborhood ρ => Center.Native.ToricCap.capHeight w.val)
         (Z.apply_symm_apply y)
-    have h2 := crossingAt_bihol_iff (naturalFilledAtlas ρ) (A.atlas 0 (by norm_num))
+    have h2 := BlockSignReindex.crossingAt_bihol_iff (naturalFilledAtlas ρ) (A.atlas 0 (by norm_num))
       (fun y => Center.Native.ToricCap.capHeight y.val)
       (fun y => (filledHeight nativePeriodicFan (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 0)
         ρ hρ y).val) Z.symm hZ' hh x k
@@ -634,11 +549,14 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
             (denseTorusPoint nativePeriodicFan ρ t))).val =
             Center.Native.ToricCap.capMk ⟨_, ht⟩ := by
         intro t ht
+        have hdense : nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ t).val =
+            Center.Native.ToricCap.torusMk ![t.val.1 0, t.val.1 1, t.val.2] :=
+          nativeFanHomeomorph_dense nativePeriodicFan rfl ρ t
         have hx : ‖Center.Native.ToricCap.height
             (nativeFanHomeomorph (denseTorusPoint nativePeriodicFan ρ t).val)‖ < 1 := by
-          rw [nativeFanHomeomorph_dense]; exact ht
+          rw [hdense]; exact ht
         rw [hZf _ hx]
-        exact congrArg Center.Native.ToricCap.capMk (Subtype.ext (nativeFanHomeomorph_dense ρ t))
+        exact congrArg Center.Native.ToricCap.capMk (Subtype.ext hdense)
       have hcoord : ∀ j : Fin 2, Complex.exp (2*Real.pi*Complex.I*
           nativeUncorrectedPeriod (nativeSigma θ (commonHeightRadius r.val)) (realForm.embed v) j) =
           Complex.exp (2*Real.pi*Complex.I*(((periodN v j : ℝ) : ℂ) +

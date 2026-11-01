@@ -65,7 +65,7 @@ theorem AnalyticCenterData.parameterizations (D : AnalyticCenterData) :
     range D.alpha ∪ range D.beta=univ ∧
     ∀ o n, D.alpha o=D.beta n ↔ ∃ u : D.U, u.val=o ∧ (D.G u).val=n := by
   obtain ⟨-, -, -, -, -, hinc, -, -, -, -, -, -, -⟩ := native_topology_projection
-  obtain ⟨-, -, hsinc, hcov, hmix, -, -, -⟩ := smallCover D.radius D.positive D.less_one
+  obtain ⟨-, -, hsinc, hcov, hmix, -, -, -⟩ := smallCover D.radius D.positive
   refine ⟨hinc.comp D.K.symm.isOpenEmbedding, hsinc.comp D.H.symm.isOpenEmbedding, ?_,
     fun o n => ?_⟩
   · have h1 : range D.alpha = range (toricCuspCap.inclusion 0) :=

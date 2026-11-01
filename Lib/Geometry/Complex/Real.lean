@@ -747,12 +747,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : Type*} [TopologicalSpace X]
 
 set_option linter.unusedSectionVars false in
-set_option linter.unusedVariables false in
 /-- For two real smooth structures on `X` and two covering local diffeomorphisms for the first,
 the identity is a diffeomorphism between the two structures exactly when both maps are local
 diffeomorphisms for the second. -/
 theorem smooth_identity_iff_on_two_parameterizations (c : ChartedSpace E X) (d : ChartedSpace F X)
-    (hc : letI := c; IsManifold 𝓘(ℝ,E) ∞ X) (hd : letI := d; IsManifold 𝓘(ℝ,F) ∞ X)
     (a : P → X) (b : Q → X) (hcover : range a ∪ range b=univ)
     (ha : letI := c; IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ a)
     (hb : letI := c; IsLocalDiffeomorph 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ b) :
