@@ -3414,3 +3414,8 @@ Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP
 - `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 / 0 (unchanged).
 
 Model: Claude Opus 5.5; effort: high.
+
+- 2026-11-01 (simplification packet 2, C): N31 `native_analytic_realization` is retired; the
+  module moved verbatim to `Unused/Geometry/Complex/Surface/CuspAnalyticRealization.lean` and the
+  endpoint applies N19. See `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Simplification packet 2 —
+  2026-11-01 (C, F)".

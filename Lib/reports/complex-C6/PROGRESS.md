@@ -67,6 +67,9 @@ section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md
 - Done: F — `FrameResidual` moved verbatim (100% rename) to `Unused/Geometry/Complex/Cusp/`;
   Lib root import and its `Lib/AxiomAudit.lean` lines removed, its four audit lines in `Unused.lean`
   (commit "chore(Unused): archive the frame residual lemmas").
-- In progress: receipt section and finish gate.
-- Next: nothing else.
+- Done: receipt section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md`
+  (cross-references in the C5 receipt and `Center/reports/native/P11-RECEIPT.md`); finish gate green
+  at `1bb79e34` (closures 103200 / 118956 / 118956, each 0 `Hopf`, 0 `Shared.Proof.LCP`).
+- In progress: nothing.
+- Next: nothing; for the coordinator, merge with seat 1 (append-only `Unused.lean`/PROGRESS edits).
 - Blocked: nothing.

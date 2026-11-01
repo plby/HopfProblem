@@ -188,3 +188,10 @@ no `sorry`, `axiom`, `opaque`, `native_decide` in any file touched.
 
 - The brief's wrapper pinned the build to cores `20-27` on a 20-core host; the coordinator
   corrected the pin to `0-7` before any build ran.
+
+## 2026-11-01 (simplification packet 2)
+
+`mathoverflow_1973_of_native_realization` now applies the canonical inhabitant
+`Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` (C6 N19; closure 118956 / 0 `Hopf` / 0
+`Shared.Proof.LCP`); C5 N31 moved verbatim to `Unused/`. See
+`Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Simplification packet 2 — 2026-11-01 (C, F)".
