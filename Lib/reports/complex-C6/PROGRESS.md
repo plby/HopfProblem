@@ -61,6 +61,9 @@ section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md
 - Done: C step 1 — `mathoverflow_1973_of_native_realization` applies N19
   (`nativeAnalyticRealization`); `CuspCompactness` imports `CompletedCuspComparison`; P11 register
   wording replaced (commit "refactor(W4W1): the native endpoint applies the native realization").
-- In progress: C step 2 (move of `CuspAnalyticRealization` to `Unused/`).
-- Next: F (move of `FrameResidual` to `Unused/`), receipt, finish gate.
+- Done: C step 2 — `CuspAnalyticRealization` moved verbatim (100% rename) to
+  `Unused/Geometry/Complex/Surface/`; Center root and Center audit imports removed, its four audit
+  lines in `Unused.lean` (commit "chore(Unused): archive the pullback analytic realization").
+- In progress: F (move of `FrameResidual` to `Unused/`).
+- Next: receipt, finish gate.
 - Blocked: nothing.
