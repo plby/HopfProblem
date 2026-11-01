@@ -17,8 +17,12 @@ such that every transition, multiplied by the two signs, has positive Jacobian d
 preserves orientations (`Preserving`) when its chart representations, multiplied by the signs, have
 positive Jacobian determinant.
 
-By the chain rule, at a point where `f` preserves orientations, `g` preserves them at `f x` exactly
-when `g ∘ f` preserves them at `x` (`preserving_comp_iff_at`). An orientation restricts to open
+By the chain rule and `s² = 1` for the middle sign, the signed Jacobian determinant of `g ∘ f` at
+`x` is the product of those of `g` at `f x` and of `f` at `x` (`signed_det_comp`). Hence, at a point
+where `f` preserves orientations, `g` preserves them at `f x` exactly when `g ∘ f` preserves them at
+`x` (`preserving_comp_iff_at`), and where `g` preserves them, `f` does as soon as `g ∘ f` does
+(`preserving_of_comp_left`); the sign condition at a point depends only on the germ of the map
+(`preservingAt_congr`). An orientation restricts to open
 subsets (`restrict`), a complex atlas carries the orientation with all signs `+1`
 (`complexOrientation`), since the real determinant of a complex-linear map is the squared modulus
 of its complex determinant, a biholomorphism preserves these orientations
@@ -356,21 +360,21 @@ theorem isClopen_preserving_points [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold 
 
 /-! ### Composition -/
 
-/-- At a point where `f` preserves orientations, `g` preserves orientations at `f x` exactly when
-`g ∘ f` preserves orientations at `x`: by the chain rule the signed Jacobian determinant of
-`g ∘ f` is the product of those of `g` and `f`. -/
-theorem preserving_comp_iff_at {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
+/-- The signed Jacobian determinant of a composition in the preferred charts is the product of those
+of the two factors: `sZ · det D(g ∘ f) · sX = (sZ · det Dg · sY) · (sY · det Df · sX)`, by the chain
+rule and `sY² = 1`. -/
+theorem signed_det_comp {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
     [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
     (oX : Data E X) (oY : Data E Y) (oZ : Data E Z) {f : X → Y} {g : Y → Z} {x : X}
-    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
-    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
-      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
-        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
-    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
-      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
-        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) ↔
-    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x)) :
+    oZ.sign (chartAt E (g (f x))) (g (f x)) *
       LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x =
+    (oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) *
+    (oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
         (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) := by
   set c := chartAt E x
   set d := chartAt E (f x)
@@ -403,20 +407,85 @@ theorem preserving_comp_iff_at {Z : Type*} [TopologicalSpace Z] [ChartedSpace E 
     rw [heq.fderiv_eq, fderiv_comp (c x) hG' hF, hpt]
   rw [hder, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp]
   have hu := oY.unit d (chart_mem_atlas E (f x)) (f x) hy
-  set a := LinearMap.det (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).toLinearMap
-  set b := LinearMap.det (fderiv ℝ (d ∘ f ∘ c.symm) (c x)).toLinearMap
-  set sZ := oZ.sign k (g (f x))
-  set sY := oY.sign d (f x)
-  set sX := oX.sign c x
-  have hprod : (sZ * a * sY) * (sY * b * sX) = sZ * (a * b) * sX := by
-    linear_combination (sZ * a * b * sX) * hu
-  constructor
-  · intro h
-    rw [← hprod]
-    exact mul_pos h hfx
-  · intro h
-    rw [← hprod] at h
-    exact pos_of_mul_pos_left h hfx.le
+  linear_combination (-(oZ.sign k (g (f x)) *
+    LinearMap.det (fderiv ℝ (k ∘ g ∘ d.symm) (d (f x))).toLinearMap *
+    LinearMap.det (fderiv ℝ (d ∘ f ∘ c.symm) (c x)).toLinearMap * oX.sign c x)) * hu
+
+/-- At a point where `f` preserves orientations, `g` preserves orientations at `f x` exactly when
+`g ∘ f` preserves orientations at `x`: by the chain rule the signed Jacobian determinant of
+`g ∘ f` is the product of those of `g` and `f`. -/
+theorem preserving_comp_iff_at {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : Data E X) (oY : Data E Y) (oZ : Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) ↔
+    (0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) := by
+  rw [signed_det_comp oX oY oZ hf hg]
+  exact ⟨fun h => mul_pos h hfx, fun h => pos_of_mul_pos_left h hfx.le⟩
+
+/-- The composition of maps preserving orientations at matching points. -/
+theorem preserving_comp_at {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : Data E X) (oY : Data E Y) (oZ : Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hfx : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x)
+    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x)) :
+    0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x :=
+  (preserving_comp_iff_at oX oY oZ hf hg hfx).mp hgx
+
+/-- At a point where `g` preserves orientations, `f` preserves orientations as soon as `g ∘ f`
+does. -/
+theorem preserving_of_comp_left {Z : Type*} [TopologicalSpace Z] [ChartedSpace E Z]
+    [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y] [IsManifold (𝓘(ℝ,E)) ∞ Z]
+    (oX : Data E X) (oY : Data E Y) (oZ : Data E Z) {f : X → Y} {g : Y → Z} {x : X}
+    (hf : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f x) (hg : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g (f x))
+    (hgx : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ g ∘ (chartAt E (f x)).symm)
+        (chartAt E (f x) (f x))).toLinearMap * oY.sign (chartAt E (f x)) (f x))
+    (hgf : 0 < oZ.sign (chartAt E (g (f x))) (g (f x)) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g (f x))) ∘ (g ∘ f) ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
+  rw [signed_det_comp oX oY oZ hf hg] at hgf
+  exact (pos_iff_pos_of_mul_pos hgf).mp hgx
+
+/-- The sign condition of orientation preservation at a point depends only on the germ of the
+map. -/
+theorem preservingAt_congr (oX : Data E X) (oY : Data E Y) {f g : X → Y} {x : X}
+    (h : f =ᶠ[𝓝 x] g)
+    (hf : 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x) :
+    0 < oY.sign (chartAt E (g x)) (g x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (g x)) ∘ g ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x := by
+  have hx : f x = g x := h.eq_of_nhds
+  have hcs : ContinuousAt (chartAt E x).symm (chartAt E x x) :=
+    (chartAt E x).continuousAt_symm (mem_chart_target E x)
+  have hc : ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm) =ᶠ[𝓝 (chartAt E x x)]
+      ((chartAt E (f x)) ∘ g ∘ (chartAt E x).symm) := by
+    have hpre : (chartAt E x).symm ⁻¹' {y | f y = g y} ∈ 𝓝 (chartAt E x x) :=
+      hcs.preimage_mem_nhds (by rw [(chartAt E x).left_inv (mem_chart_source E x)]; exact h)
+    filter_upwards [hpre] with w hw
+    simp only [Function.comp_apply]
+    rw [show f ((chartAt E x).symm w) = g ((chartAt E x).symm w) from hw]
+  rw [← hx, ← hc.fderiv_eq]
+  exact hf
 
 /-! ### Restriction to open subsets -/
 

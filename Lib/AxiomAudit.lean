@@ -17252,9 +17252,17 @@ is an evidence command rather than library content.
 #print axioms SmoothOrientation.preserving_comp_iff_at
 #check @SmoothOrientation.complexOrientation_preserving
 #print axioms SmoothOrientation.complexOrientation_preserving
-/-! ## `Lib.Geometry.Manifold.Orientation` (K5 helpers moved from `SmoothFillingGauge`) -/
+/-! ## `Lib.Geometry.Manifold.Orientation` (K5 helpers from `SmoothFillingGauge`; signed determinant of a composition) -/
 #check @SmoothOrientation.det_ne_zero_of_leftInverse
 #print axioms SmoothOrientation.det_ne_zero_of_leftInverse
+#check @SmoothOrientation.signed_det_comp
+#print axioms SmoothOrientation.signed_det_comp
+#check @SmoothOrientation.preserving_comp_at
+#print axioms SmoothOrientation.preserving_comp_at
+#check @SmoothOrientation.preserving_of_comp_left
+#print axioms SmoothOrientation.preserving_of_comp_left
+#check @SmoothOrientation.preservingAt_congr
+#print axioms SmoothOrientation.preservingAt_congr
 /-! ## `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (K5 helpers moved from `SmoothFillingGauge`) -/
 #check @Glue.isLocalDiffeomorph_of_isOpenEmbedding
 #print axioms Glue.isLocalDiffeomorph_of_isOpenEmbedding

@@ -72,12 +72,12 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B49 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the exact native smooth receipt"). K5 49/49 (+ B30a).
 
 - (hygiene seat, 2026-11-01, base `568648e9`, ledger `ad91f139…4b74`, branch `seat/stage6-algebra-K5-hygiene`,
-  ledger §6.2) item (v) docstrings — `af1a8540`; item (iv) generic helpers moved to Lib — this commit
-  ("move four generic smooth helpers").
+  ledger §6.2) item (v) docstrings — `af1a8540`; item (iv) generic helpers moved to Lib — `89fa8c4d`; item (iii) signed determinant of a
+  composition — this commit ("signed Jacobian determinant of a composition").
 
 ## In progress
 
-- hygiene seat: items (iii) signed determinant, (i) BlockShear crossing twin, receipt.
+- hygiene seat: item (i) BlockShear crossing twin, receipt.
 
 ## Next
 
