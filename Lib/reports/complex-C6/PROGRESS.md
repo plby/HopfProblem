@@ -64,6 +64,9 @@ section "Simplification packet 2 — 2026-11-01 (C, F)" in `COMPLEX-C6-STAGE6.md
 - Done: C step 2 — `CuspAnalyticRealization` moved verbatim (100% rename) to
   `Unused/Geometry/Complex/Surface/`; Center root and Center audit imports removed, its four audit
   lines in `Unused.lean` (commit "chore(Unused): archive the pullback analytic realization").
-- In progress: F (move of `FrameResidual` to `Unused/`).
-- Next: receipt, finish gate.
+- Done: F — `FrameResidual` moved verbatim (100% rename) to `Unused/Geometry/Complex/Cusp/`;
+  Lib root import and its `Lib/AxiomAudit.lean` lines removed, its four audit lines in `Unused.lean`
+  (commit "chore(Unused): archive the frame residual lemmas").
+- In progress: receipt section and finish gate.
+- Next: nothing else.
 - Blocked: nothing.
