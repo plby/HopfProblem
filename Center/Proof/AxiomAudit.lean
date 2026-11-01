@@ -5698,3 +5698,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+#check @Center.Native.Complex.FixedCarrier.toCollar
+#print axioms Center.Native.Complex.FixedCarrier.toCollar
+#check @Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
+#print axioms Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding

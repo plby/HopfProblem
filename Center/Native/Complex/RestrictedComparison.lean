@@ -101,16 +101,6 @@ attribute [local instance] Center.Native.Complex.C5CorrectedFilling.topology
 
 variable {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c} (C : NativeFilledComparison c hc)
 
-/-- The radius `r < a` as a collar radius. -/
-private def toCollar {a : ℝ} (ha : a < 1) (r : Ioo (0:ℝ) a) : Center.Native.Collar :=
-  ⟨r.val, r.2.1, r.2.2.trans ha⟩
-
-private theorem toCollar_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbedding (toCollar ha) := by
-  apply IsOpenEmbedding.of_continuous_injective_isOpenMap
-  · exact Continuous.subtype_mk continuous_subtype_val _
-  · intro x y h; exact Subtype.ext (congrArg (fun z : Center.Native.Collar => z.val) h)
-  · exact isOpen_Ioo.isOpenMap_subtype_val.codRestrict _
-
 private theorem initialEnd_isOpenEmbedding : IsOpenEmbedding (initialEnd C) :=
   toricCuspCap.cuspEnd_isOpenEmbedding.comp
     (IsOpenEmbedding.id.prodMap (toCollar_isOpenEmbedding C.attachment.less_one))

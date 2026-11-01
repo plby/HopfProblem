@@ -432,6 +432,10 @@ At the final head (each line: total constants, constants from `Hopf`, from `Shar
 
 - Unrecorded public helpers (consumer N21): `Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk`
   (N15 file) and `Center.Native.Complex.FixedCarrier.shearedCollar_zero` (N16 file).
+  Since the review fixes also `Center.Native.Complex.FixedCarrier.toCollar` and
+  `Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding` (N15 file; consumers N15 and N16, whose
+  private duplicate was deleted). C5's private copy in `CompletedCuspComparison.lean:37–45` is left
+  (C5 frozen; owner item).
 - Duplication with C5: N15's private discrepancy helpers restate the private construction of `psi` in
   C5's `CompletedCuspComparison.lean` (the C5 declarations are private, so not reusable); N16's
   private `fillingModel`/`fillingAtlas` restate C5's private ones in `CuspAttachment.lean`. Hoisting
