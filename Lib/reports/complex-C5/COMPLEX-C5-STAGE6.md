@@ -3437,3 +3437,11 @@ consume them, `psi` and its lemmas directly (frozen C5 ledger `0d76f218…`). Se
 `seat/stage6-complex-retirement` (Claude Opus 5.5, effort high); full receipt in
 `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section "Retirement packet — 2026-11-02 (N22, N15 layer,
 N28 visibility)".
+
+## Dead-annulus archive packet — 2026-11-02 (cross-reference)
+
+No C5 file changed. C6 N12/N13/N15 (the positive-generator presentation, the covariant translations
+and the signed annular comparison) moved verbatim to `Unused`; the C6 restricted comparison keeps
+consuming C5 N28 (`psi`, `psi_isotopy`, `endR`, `capPoint`, …) as frozen in the C5 ledger
+`ccd4510e…274a`. Seat `seat/stage6-complex-dead-annulus` (Claude Opus 5.5, effort high); full receipt
+in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section "Dead-annulus archive packet — 2026-11-02".
