@@ -33,6 +33,14 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
 - Simplification after the gate: commit "refactor(Center): conjugate the annular translations by the
   convention bridge" (N15 second bridge removed). Final gate re-run green; receipt section written.
 
+## Review fixes (fix seat, Claude Opus 5.5)
+
+Review `/home/goblin/s6-notes/review/stage6-complex-C6-2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES): F1
+`97204f08` (dead N14 import), F2 `d705d252` (shared public `toCollar` pair), F3 `c7329805` (Mathlib
+local-inverse route, same statement), F4 receipt (grep filter, dates, N14 has no consumer). Receipt
+section "Review fixes 2026-10-28". Final gate green; closures 85736 / 118956 / 103200, each 0 `Hopf`,
+0 `Shared.Proof.LCP` (−3 from F2, explained in the receipt).
+
 ## Next
 
 Nothing for this seat: all eight boundaries are committed, the final gate is green (receipt section

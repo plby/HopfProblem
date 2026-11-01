@@ -423,6 +423,9 @@ At the final head (each line: total constants, constants from `Hopf`, from `Shar
   list is a subset of `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, nothing outside).
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
 - Isolation greps (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf): 0, 0, 0.
+  File filter: `grep -rlE '^import (Shared|Hopf|Center|W4W1)' --include='*.lean' Lib` (and likewise for
+  the other two). Without `--include='*.lean'` the `Lib` grep finds 12 files, all archived probe logs
+  (`.txt`/`.md`) under `Lib/docs` and `Lib/reports`, not sources.
 - `git diff --check ebaca7bc HEAD`: clean. No `sorry`/`axiom`/`opaque`/`native_decide` in the changed
   files.
 - After the gate one simplification (commit `0de03f08`): the second bridge of N15 removed (the affine
@@ -451,6 +454,60 @@ At the final head (each line: total constants, constants from `Hopf`, from `Shar
 - N15's record names N14's outputs (`Lib.Geometry.Complex.Cusp.FrameResidual`) as dependencies, but
   the construction uses N13 (`covariantTranslation`) only; the import is removed. Strike N14 from N15's
   import and dependency fields at the next C6 amendment.
+
+- Dates: the sections of this file dated 2026-10-29 ("Review fixes 2026-10-29 (partial packet)" and
+  "Resumed 2026-10-29") were executed on 2026-10-28 by the system clock (the last commit of the second
+  seat, `e2bbb429`, is dated 2026-10-28 22:54 +0100).
+- N14 (`Lib.Geometry.Complex.Cusp.FrameResidual`: `ComplexManifold.squareZero_negativePolynomial`,
+  `ComplexManifold.covariantFrameResidual`) has no consumer anywhere in the tree after this packet
+  (reviewer's finding, confirmed): `grep -rn "FrameResidual\|covariantFrameResidual\|squareZero_negativePolynomial"
+  --include='*.lean' Lib Shared Center W4W1 Unused Hopf *.lean`, outside the module itself, prints only
+
+  ```
+  Lib/AxiomAudit.lean:17080:#check @ComplexManifold.squareZero_negativePolynomial
+  Lib/AxiomAudit.lean:17081:#print axioms ComplexManifold.squareZero_negativePolynomial
+  Lib/AxiomAudit.lean:17082:#check @ComplexManifold.covariantFrameResidual
+  Lib/AxiomAudit.lean:17083:#print axioms ComplexManifold.covariantFrameResidual
+  Lib.lean:984:import Lib.Geometry.Complex.Cusp.FrameResidual
+  ```
+
+  i.e. the audit probes and the `Lib` umbrella import. A dead-but-proved FREE module: `Unused/`
+  candidate for the next C6 amendment (not moved here).
+
+### Review fixes 2026-10-28
+
+Fixes from the zero-context review `/home/goblin/s6-notes/review/stage6-complex-C6-2-FABLE-REVIEW.md`
+(verdict MERGEABLE WITH FIXES; review dated 2026-10-28, fixes executed 2026-11-01 by the system clock).
+Fix seat: Claude Opus 5.5.
+
+1. F1 (`97204f08`): `import Lib.Geometry.Complex.Cusp.FrameResidual` removed from `SignedAnnulus.lean`;
+   ledger line on N15's N14 dependency added above.
+2. F2 (`d705d252`): `toCollar` / `toCollar_isOpenEmbedding` public in `SignedAnnulus.lean` (one
+   docstring each), the private duplicate in `RestrictedComparison.lean` deleted; both probed in
+   `Center/Proof/AxiomAudit.lean` and listed under "For the ledger". C5's copy in
+   `CompletedCuspComparison.lean:37–45` untouched (owner item).
+3. F3 (`c7329805`): `contMDiffAt_of_comp_localDiffeo` (`Lib/Geometry/Complex/Real.lean`, private, same
+   statement) now proved from Mathlib's `IsLocalDiffeomorphAt.localInverse_left_inv`,
+   `localInverse_mem_target`, `localInverse_contMDiffAt` and `localInverse_eventuallyEq_right`
+   (−15/+5 lines); green on the first focused build.
+4. F4 (this commit): isolation-grep filter, date note and the N14 no-consumer finding above.
+
+Checks after the fixes: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit
+W4W1` exit 0 (10215 jobs); chain `Solution S6Shortcuts S6 Challenge` exit 0 (9764 jobs), the only
+`sorry` is the sanctioned `Challenge.lean:42:8`; every `depends on axioms` list in the gate log (10101)
+within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; census `ratchet PASS: 38 <= baseline
+1648`; isolation (`--include='*.lean'`) 0/0/0; `git diff --check ebaca7bc HEAD` clean.
+
+Closure lines (`scripts/closure_count.lean`; total / `Hopf` / `Shared.Proof.LCP`):
+
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: **85736 / 0 / 0** (was 85739);
+- `Center.Native.Complex.FixedCarrier.nativeSphere`: **118956 / 0 / 0** (was 118959);
+- `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 (unchanged).
+
+The −3 in the first two is F2: the deleted private `toCollar`, its auxiliary `toCollar._proof_1` and
+`toCollar_isOpenEmbedding` of `RestrictedComparison.lean` (the shared public pair of `SignedAnnulus.lean`
+was already in the closure). F3 changes neither line (`Real.lean`'s lemma is used only by N21, which is
+in neither closure).
 
 ### For the owner
 
