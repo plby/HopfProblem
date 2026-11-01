@@ -128,4 +128,3 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
 - In progress: nothing.
 - Next: coordinator merges; successor check script replaces the two `nativeSphere` closure lines.
 - Blocked: nothing.
-- Blocked: nothing.
