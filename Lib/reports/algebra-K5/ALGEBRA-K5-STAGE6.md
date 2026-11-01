@@ -610,8 +610,10 @@ Moved / new public Lib names (each with a `#check`/`#print axioms` probe in `Lib
 - `Lib/Geometry/Manifold/Orientation.lean`: `SmoothOrientation.det_ne_zero_of_leftInverse` (:248, moved verbatim),
   `SmoothOrientation.signed_det_comp` (:366, new FREE: `sZ · det D(g ∘ f) · sX = (sZ · det Dg · sY) · (sY · det Df · sX)`,
   chain rule and `sY² = 1`; first attempt), `preserving_comp_iff_at` (:417, statement unchanged, proof now two lines),
-  `SmoothOrientation.preserving_comp_at` (:434, the former K5 wrapper, statement verbatim), `SmoothOrientation.preserving_of_comp_left`
-  (:451, verbatim, two lines from `signed_det_comp`), `SmoothOrientation.preservingAt_congr` (:469, germ invariance, verbatim).
+  `SmoothOrientation.preserving_comp_at` (:434, the former K5 wrapper), `SmoothOrientation.preserving_of_comp_left`
+  (:451, two lines from `signed_det_comp`), `SmoothOrientation.preservingAt_congr` (:469, germ invariance) — for these three
+  the hypotheses and conclusion are verbatim; the binders `{E} [..] {X} [..] {Y} [..] {Z}` now come from the section
+  `variable` lines instead of the K5 privates' own `{E X Y Z : Type*} [..]` (review fix 1, 2026-11-01).
 - `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean` (namespace `Glue`, new section `OpenSubsets`; chosen because it imports all of
   Mathlib and is not a `module` file, so the anonymous `PartialDiffeomorph`/`IsLocalDiffeomorphAt` constructors used by the
   proofs are available; `Lib.Geometry.Manifold.LocalDiffeomorph` is a `module` file and does not expose them):
