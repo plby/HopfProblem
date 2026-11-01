@@ -111,6 +111,13 @@ section "Retirement packet — 2026-11-02 (N22, N15 layer, N28 visibility)" in `
   `SignedAnnulus`; public N16/N21 types unchanged (`pp.all` listing; only the generated
   `toCollar.congr_simp` follows the C5 name)
   (commit "refactor(Center): the restricted comparison consumes the completed-comparison discrepancy").
-- In progress: item 4 (eight N15 names to Unused).
-- Next: item 5 (receipt), finish gate.
+- Done: item 4 — `initialEnd`, `initialCollar`, `toCollar`, `toCollar_isOpenEmbedding`,
+  `cuspEnd_boundaryMk`, `initialDiscrepancy`, `initialDiscrepancy_spec`,
+  `initialDiscrepancy_boundary` moved verbatim (the 129-line final section of `SignedAnnulus`,
+  with a verbatim copy of the private `base_nativeConventionBridge`) to
+  `Unused/Center/Native/Complex/InitialDiscrepancy.lean`; their sixteen audit lines in
+  `Unused.lean`; the seven remaining N15 outputs unchanged
+  (commit "chore(Unused): archive the initial discrepancy of a common-height comparison").
+- In progress: item 5 (receipt), finish gate.
+- Next: nothing further.
 - Blocked: nothing.

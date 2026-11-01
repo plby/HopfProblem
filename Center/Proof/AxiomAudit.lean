@@ -5692,16 +5692,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy
 #check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
 #print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
-#check @Center.Native.Complex.FixedCarrier.initialEnd
-#print axioms Center.Native.Complex.FixedCarrier.initialEnd
-#check @Center.Native.Complex.FixedCarrier.initialCollar
-#print axioms Center.Native.Complex.FixedCarrier.initialCollar
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
-#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
-#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
 /-! ## `Center.Native.Complex.RestrictedComparison` (C6-N16) -/
 #check @Center.Native.Complex.FixedCarrier.AnalyticCenterData
 #print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData
@@ -5821,11 +5811,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
 #check @Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
-#check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
-#print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
-#check @Center.Native.Complex.FixedCarrier.toCollar
-#print axioms Center.Native.Complex.FixedCarrier.toCollar
-#check @Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
-#print axioms Center.Native.Complex.FixedCarrier.toCollar_isOpenEmbedding
