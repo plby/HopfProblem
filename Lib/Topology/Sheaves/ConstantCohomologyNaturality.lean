@@ -979,13 +979,6 @@ def restrictionAdjunction :
 def inverseImageRestrictionIso : inverseImage (inclusion V) ≅ restriction V :=
   (inverseImageAdjunction (inclusion V)).leftAdjointUniq (restrictionAdjunction V)
 
-/-- The unit of the restriction adjunction is restriction of sections along the counit of the
-adjunction on opens. -/
-theorem restrictionAdjunction_unit_app (G : TopCat.Sheaf AddCommGrpCat.{u} X) (W : Opens X) :
-    ((restrictionAdjunction V).unit.app G).hom.app (op W) =
-      G.obj.map ((inclusion_isOpenEmbedding V).isOpenMap.adjunction.counit.app W).op := by
-  rfl
-
 /-- The identification `j⁻¹ ≅ (-)|_V` is compatible with the units. -/
 theorem unit_inverseImageRestrictionIso_hom (G : TopCat.Sheaf AddCommGrpCat.{u} X) :
     (inverseImageAdjunction (inclusion V)).unit.app G ≫
@@ -1977,45 +1970,6 @@ def resolutionInverseImageHom (hX : LocallyContractibleSpace X) (hY : LocallyCon
       rw [AcyclicResolution.map_d, resolution_d]
       exact cochainTranspose_d f A n)
     (cochainTranspose_augmentation f A)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- On global sections, the inverse image of a morphism out of `ℤ_Y` followed by the transpose
-is the morphism followed by the pullback of singular cochains. -/
-theorem unit_globalSections_transpose (i : ℕ)
-    (g' : (constantFunctor Y).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ sheaf Y A i) :
-    ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
-        (((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
-          (inverseImage f).map g') ≫ cochainTranspose f A i) :
-        AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) =
-      (constantAdjunction Y).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
-        (globalSections Y).map g' ≫ (globalSections Y).map (cochainPullback f A i) := by
-  have h₁ := unit_constantInverseImageIso_comp_map f (AddCommGrpCat.of (ULift ℤ)) g'
-  have h₂ : (globalSections Y).map ((inverseImageAdjunction f).unit.app (sheaf Y A i)) ≫
-      (globalSections X).map (cochainTranspose f A i) =
-      (globalSections Y).map (cochainPullback f A i) := by
-    change (globalSections Y).map _ ≫ (globalSections Y).map
-      ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} f).map (cochainTranspose f A i)) = _
-    rw [← Functor.map_comp]
-    congr 1
-    exact ((inverseImageAdjunction f).homEquiv_unit _ _ _).symm.trans
-      (Equiv.apply_symm_apply _ _)
-  calc ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
-        (((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
-          (inverseImage f).map g') ≫ cochainTranspose f A i) :
-        AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i))
-      = ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
-          ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
-            (inverseImage f).map g') ≫ (globalSections X).map (cochainTranspose f A i) :
- AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) := by
-        rw [Functor.map_comp]
-    _ = ((constantAdjunction Y).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
-          (globalSections Y).map g' ≫
-          (globalSections Y).map ((inverseImageAdjunction f).unit.app (sheaf Y A i)) ≫
-          (globalSections X).map (cochainTranspose f A i) :
-          AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) := by
-        rw [← Category.assoc, h₁]
-        simp only [Category.assoc]
-    _ = _ := by rw [h₂]
 
 /-- A degree-zero class of an arbitrary sheaf, as a global section: the morphism out of `ℤ_X`
 evaluated on the generator. -/
