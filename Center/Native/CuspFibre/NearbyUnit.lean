@@ -293,4 +293,242 @@ theorem nativeNearbyCoordinates_evaluation (ℓ : ℤ) (b : Fin 5) (ε r : ℝ)
   rw [nativePuncturedCoordinates_evaluation ℓ b ε r hε hr, TopCat.Presheaf.germ_res_apply,
     nativeNearbyFibreEvaluation_germ]
 
+/-! ### The unit at the cusp -/
+
+/-- A depth below the bound of the Clemens retraction. -/
+def clemensDepth : ℝ := _root_.Geometry.Toric.A2.clemensRetraction.bound / 2
+
+theorem clemensDepth_mem : 0 < clemensDepth ∧ clemensDepth < 1/2 := by
+  have h1 := _root_.Geometry.Toric.A2.clemensRetraction.bound_pos
+  have h2 := _root_.Geometry.Toric.A2.clemensRetraction_small
+  exact ⟨by unfold clemensDepth; linarith, by unfold clemensDepth; linarith⟩
+
+theorem clemensDepth_le :
+    0 < clemensDepth ∧ clemensDepth ≤ _root_.Geometry.Toric.A2.clemensRetraction.bound := by
+  have h1 := _root_.Geometry.Toric.A2.clemensRetraction.bound_pos
+  exact ⟨clemensDepth_mem.1, by unfold clemensDepth; linarith⟩
+
+/-- A nearby radius inside the Clemens depth. -/
+def clemensRadius : ℝ := clemensDepth / 2
+
+theorem clemensRadius_mem : 0 < clemensRadius ∧ clemensRadius < clemensDepth := by
+  have := clemensDepth_mem.1
+  exact ⟨by unfold clemensRadius; linarith, by unfold clemensRadius; linarith⟩
+
+/-- The model tube of depth `ε` is the native preimage of the cusp set of depth `ε`. -/
+def modelTubeHomeo (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
+    _root_.Geometry.Toric.A2.TubeAt ε ≃ₜ
+      (Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε) :=
+  (nativeCapEquiv.subtype fun p => by
+    show ‖_root_.Geometry.Toric.A2.q p‖ < ε ↔ ‖ToricCap.capHeight (nativeCapEquiv p)‖ < ε
+    rw [nativeCapEquiv_q]).trans (nativeTubeHomeo ℓ ε hε)
+
+theorem modelTubeHomeo_val (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) (p : _root_.Geometry.Toric.A2.TubeAt ε) :
+    (modelTubeHomeo ℓ ε hε p).1 = toricCuspCap.capInclusion ℓ (nativeCapEquiv p.1) :=
+  rfl
+
+instance nativeTube_metric (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
+    MetrizableSpace ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε)) :=
+  (nativeTubeHomeo_local_topology ℓ ε hε).1
+
+/-- The Clemens retraction of the native tube onto the central fibre. -/
+def nativeClemensToW (ℓ : ℤ) :
+    C((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen clemensDepth clemensDepth_mem),
+      _root_.Center.Native.CuspFibre.W) :=
+  (nativeFibreEquiv : C(_root_.Geometry.Toric.A2.W, _root_.Center.Native.CuspFibre.W)).comp
+    ((_root_.Geometry.Toric.A2.clemensToW clemensDepth clemensDepth_le).comp
+      ⟨(modelTubeHomeo ℓ _ clemensDepth_mem).symm, (modelTubeHomeo ℓ _ clemensDepth_mem).symm.continuous⟩)
+
+/-- The germ at the cusp of the pullback of a class of the central fibre along the Clemens
+retraction. -/
+def cuspClassGerm (ℓ : ℤ) (n : ℕ) (α : _root_.Center.Native.CuspFibre.Cohomology n) :
+    (TopCat.Presheaf.stalk (nativeDirectImage ℓ n).obj _root_.Center.Native.cuspPoint : AddCommGrpCat) :=
+  _root_.Geometry.Toric.A2.cofinalSingularGerm (toricCuspCap.projectionHom ℓ) _root_.Center.Native.cuspPoint
+    (toricCuspCap.Resolution ℓ) n (nativeCuspOpen clemensDepth clemensDepth_mem) (Or.inl rfl)
+    (nativeTubeHomeo_local_topology ℓ _ clemensDepth_mem).2
+    (_root_.Geometry.Toric.A2.Hpull (nativeClemensToW ℓ) n α)
+
+/-- The Clemens retraction restricted to the central fibre is the identity. -/
+theorem nativeClemensToW_fibre (ℓ : ℤ) :
+    (nativeClemensToW ℓ).comp ((induced (fibreInclusion (toricCuspCap.projectionHom ℓ)
+      _root_.Center.Native.cuspPoint)
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen clemensDepth clemensDepth_mem))
+      (fibre_mem_preimage _ _ _ (map_fibreInclusion _ _) _ (Or.inl rfl))).hom.comp
+        (projectionFibreHomeo ℓ).toHomotopyEquiv.toFun) = ContinuousMap.id _ := by
+  refine ContinuousMap.ext fun w => ?_
+  have h1 : (modelTubeHomeo ℓ _ clemensDepth_mem).symm
+      ((induced (fibreInclusion (toricCuspCap.projectionHom ℓ) _root_.Center.Native.cuspPoint)
+        ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen clemensDepth clemensDepth_mem))
+        (fibre_mem_preimage _ _ _ (map_fibreInclusion _ _) _ (Or.inl rfl))).hom
+          (projectionFibreHomeo ℓ w)) =
+      _root_.Geometry.Toric.A2.fibreIntoTube clemensDepth clemensDepth_mem.1 (nativeFibreEquiv.symm w) := by
+    rw [Homeomorph.symm_apply_eq]
+    refine Subtype.ext ?_
+    show toricCuspCap.capInclusion ℓ w.1 = toricCuspCap.capInclusion ℓ (nativeCapEquiv (nativeFibreEquiv.symm w).1)
+    rw [← nativeFibreEquiv_val, Homeomorph.apply_symm_apply]
+  have h2 := congrArg (fun g => g (nativeFibreEquiv.symm w))
+    (_root_.Geometry.Toric.A2.clemensToW_comp_fibreIntoTube clemensDepth clemensDepth_le)
+  simp only [ContinuousMap.comp_apply, ContinuousMap.id_apply] at h2
+  refine (congrArg (fun z => nativeFibreEquiv
+    (_root_.Geometry.Toric.A2.clemensToW clemensDepth clemensDepth_le z)) h1).trans ?_
+  show nativeFibreEquiv (_root_.Geometry.Toric.A2.clemensToW clemensDepth clemensDepth_le
+    (_root_.Geometry.Toric.A2.fibreIntoTube clemensDepth clemensDepth_mem.1 (nativeFibreEquiv.symm w))) = w
+  rw [h2, Homeomorph.apply_symm_apply]
+
+/-- The stalk coordinates of the Clemens germ of a class are the class. -/
+theorem nativeStalkEquivAll_cuspClassGerm (ℓ : ℤ) (n : ℕ) (α : _root_.Center.Native.CuspFibre.Cohomology n) :
+    nativeStalkEquivAll ℓ n (cuspClassGerm ℓ n α) = α := by
+  rw [nativeStalkEquivAll_evaluation]
+  unfold nativeStalkEvaluation cuspClassGerm
+  rw [CategoryTheory.comp_apply]
+  erw [_root_.Geometry.Toric.A2.canonicalFibreEvaluation_singular_germ]
+  rw [AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso_hom]
+  change _root_.Geometry.Toric.A2.Hpull _ n (_root_.Geometry.Toric.A2.Hpull _ n
+    (_root_.Geometry.Toric.A2.Hpull (nativeClemensToW ℓ) n α)) = α
+  rw [_root_.Geometry.Toric.A2.Hpull_comp_apply, _root_.Geometry.Toric.A2.Hpull_comp_apply]
+  refine (congrArg (fun g => _root_.Geometry.Toric.A2.Hpull g n α) (nativeClemensToW_fibre ℓ)).trans ?_
+  change (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback
+    _root_.Geometry.Toric.A2.Zcoeff (ContinuousMap.id _)) n).hom α = α
+  rw [AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
+  rfl
+
+theorem clemensRadius_spec :
+    0 < clemensRadius ∧ clemensRadius < clemensDepth ∧
+      clemensDepth ≤ _root_.Geometry.Toric.A2.clemensRetraction.bound :=
+  ⟨clemensRadius_mem.1, clemensRadius_mem.2, clemensDepth_le.2⟩
+
+theorem clemensRadius_one : 0 < clemensRadius ∧ clemensRadius < clemensDepth ∧ clemensDepth ≤ 1 :=
+  ⟨clemensRadius_mem.1, clemensRadius_mem.2, by linarith [clemensDepth_mem.2]⟩
+
+theorem nativeNearbyPoint_mem_clemens :
+    nativeNearbyPoint clemensRadius ⟨clemensRadius_mem.1, lt_trans clemensRadius_mem.2 clemensDepth_mem.2⟩ ∈
+      nativeCuspOpen clemensDepth clemensDepth_mem := by
+  have hn : ‖(clemensRadius : ℂ)‖ = clemensRadius := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos clemensRadius_mem.1]
+  rw [← discBase_real]
+  refine discBase_mem_nativeCuspSet ⟨?_, ?_⟩ (by rw [hn]; exact clemensRadius_mem.2)
+  · show ‖(clemensRadius : ℂ)‖ < 1/2
+    rw [hn]
+    exact lt_trans clemensRadius_mem.2 clemensDepth_mem.2
+  · show (clemensRadius : ℂ) ≠ 0
+    exact_mod_cast clemensRadius_mem.1.ne'
+
+/-- On the nearby fibre the Clemens retraction is the model specialization. -/
+theorem nativeClemensToW_nearby (ℓ : ℤ) :
+    (nativeClemensToW ℓ).comp ((induced (fibreInclusion (toricCuspCap.projectionHom ℓ)
+      (nativeNearbyPoint clemensRadius ⟨clemensRadius_mem.1, lt_trans clemensRadius_mem.2 clemensDepth_mem.2⟩))
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen clemensDepth clemensDepth_mem))
+      (fibre_mem_preimage _ _ _ (map_fibreInclusion _ _) _ nativeNearbyPoint_mem_clemens)).hom.comp
+        (nativeNearbyFibreHomeo ℓ clemensRadius
+          ⟨clemensRadius_mem.1, lt_trans clemensRadius_mem.2 clemensDepth_mem.2⟩).toHomotopyEquiv.toFun) =
+      (nativeFibreEquiv : C(_root_.Geometry.Toric.A2.W, _root_.Center.Native.CuspFibre.W)).comp
+        ((_root_.Geometry.Toric.A2.clemensToW clemensDepth clemensDepth_le).comp
+          (_root_.Geometry.Toric.A2.markingInto clemensDepth clemensRadius clemensRadius_one)) := by
+  refine ContinuousMap.ext fun x => ?_
+  have h1 : (modelTubeHomeo ℓ _ clemensDepth_mem).symm
+      ((induced (fibreInclusion (toricCuspCap.projectionHom ℓ)
+        (nativeNearbyPoint clemensRadius ⟨clemensRadius_mem.1, lt_trans clemensRadius_mem.2 clemensDepth_mem.2⟩))
+        ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen clemensDepth clemensDepth_mem))
+        (fibre_mem_preimage _ _ _ (map_fibreInclusion _ _) _ nativeNearbyPoint_mem_clemens)).hom
+          (nativeNearbyFibreHomeo ℓ clemensRadius
+            ⟨clemensRadius_mem.1, lt_trans clemensRadius_mem.2 clemensDepth_mem.2⟩ x)) =
+      _root_.Geometry.Toric.A2.markingInto clemensDepth clemensRadius clemensRadius_one x := by
+    rw [Homeomorph.symm_apply_eq]
+    refine Subtype.ext ?_
+    exact nativeNearbyFibreHomeo_model ℓ clemensRadius _ x
+  exact congrArg (fun z => nativeFibreEquiv
+    (_root_.Geometry.Toric.A2.clemensToW clemensDepth clemensDepth_le z)) h1
+
+/-- The nearby coordinates of the unit of the Clemens germ of a class are the coordinates of its
+pullback along the collapse. -/
+theorem nativeNearbyCoordinates_unit_cuspClassGerm (ℓ : ℤ) (b : Fin 5)
+    (α : _root_.Center.Native.CuspFibre.Cohomology b.1) :
+    (nativeNearbyCoordinates ℓ b ((nearbyStalkUnit nativePuncturedBase (nativeDirectImage ℓ b.1)
+      _root_.Center.Native.cuspPoint).hom (cuspClassGerm ℓ b.1 α))).1 =
+      _root_.Geometry.Toric.A2.torusExteriorCoordinates b
+        (_root_.Geometry.Toric.A2.Hpull nativeCollapse b.1 α) := by
+  set V := nativeCuspOpen clemensDepth clemensDepth_mem
+  set s := _root_.Geometry.Toric.A2.singularSection (toricCuspCap.projectionHom ℓ)
+    (toricCuspCap.Resolution ℓ) b.1 V (nativeTubeHomeo_local_topology ℓ _ clemensDepth_mem).2
+    (_root_.Geometry.Toric.A2.Hpull (nativeClemensToW ℓ) b.1 α)
+  have hg : cuspClassGerm ℓ b.1 α = (nativeDirectImage ℓ b.1).presheaf.germ V _ (Or.inl rfl) s :=
+    (_root_.Geometry.Toric.A2.germ_singularSection _ _ _ _ _ _ _ _).symm
+  have hu : (nearbyStalkUnit nativePuncturedBase (nativeDirectImage ℓ b.1)
+      _root_.Center.Native.cuspPoint).hom ((nativeDirectImage ℓ b.1).presheaf.germ V _ (Or.inl rfl) s) =
+      (nativePuncturedSectionGerm ℓ b.1 clemensDepth clemensDepth_mem).hom
+        ((nativeDirectImage ℓ b.1).obj.map (homOfLE inf_le_left).op s) := by
+    have h := ConcreteCategory.congr_hom (germ_nearbyStalkUnit nativePuncturedBase
+      (nativeDirectImage ℓ b.1) _root_.Center.Native.cuspPoint V (Or.inl rfl)) s
+    simp only [ConcreteCategory.comp_apply] at h
+    refine Eq.trans h ?_
+    unfold nativePuncturedSectionGerm
+    rw [ConcreteCategory.comp_apply]
+    congr 1
+    have h3 := nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app nativePuncturedBase
+      (nativeDirectImage ℓ b.1) V s
+    exact (Iso.hom_inv_id_apply _ _).symm.trans (congrArg _ h3)
+  rw [hg, hu, nativeNearbyCoordinates_evaluation ℓ b clemensDepth clemensRadius clemensDepth_mem
+    clemensRadius_mem]
+  congr 1
+  rw [TopCat.Presheaf.germ_res_apply]
+  unfold nativeNearbyFibreEvaluation
+  rw [CategoryTheory.comp_apply]
+  erw [_root_.Geometry.Toric.A2.canonicalFibreEvaluation_singularSection]
+  rw [AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso_hom]
+  change _root_.Geometry.Toric.A2.Hpull _ b.1 (_root_.Geometry.Toric.A2.Hpull _ b.1
+    (_root_.Geometry.Toric.A2.Hpull (nativeClemensToW ℓ) b.1 α)) = _
+  rw [_root_.Geometry.Toric.A2.Hpull_comp_apply, _root_.Geometry.Toric.A2.Hpull_comp_apply]
+  refine (congrArg (fun g => _root_.Geometry.Toric.A2.Hpull g b.1 α) (nativeClemensToW_nearby ℓ)).trans ?_
+  rw [← _root_.Geometry.Toric.A2.Hpull_comp_apply, ← _root_.Geometry.Toric.A2.Hpull_comp_apply]
+  have hsp := congrArg (fun G => G (_root_.Geometry.Toric.A2.Hpull
+      (nativeFibreEquiv : C(_root_.Geometry.Toric.A2.W, _root_.Center.Native.CuspFibre.W)) b.1 α))
+    (_root_.Geometry.Toric.A2.specialization_eq_collapse clemensDepth clemensRadius clemensRadius_spec b.1)
+  simp only [AddMonoidHom.comp_apply] at hsp
+  refine hsp.trans ?_
+  exact _root_.Geometry.Toric.A2.Hpull_comp_apply _ _ _ _
+
+theorem nativeNearbyUnit_eq_specialization (ℓ : ℤ) (b : Fin 5)
+  (a : (TopCat.Presheaf.stalk (nativeDirectImage ℓ b.1).obj _root_.Center.Native.cuspPoint : AddCommGrpCat)) :
+  nativeNearbyCoordinates ℓ b
+    ((nearbyStalkUnit nativePuncturedBase (nativeDirectImage ℓ b.1) _root_.Center.Native.cuspPoint).hom a) =
+  nativeSpecialization b (nativeStalkEquivAll ℓ b.1 a) := by
+  have ha : cuspClassGerm ℓ b.1 (nativeStalkEquivAll ℓ b.1 a) = a :=
+    (nativeStalkEquivAll ℓ b.1).injective (nativeStalkEquivAll_cuspClassGerm ℓ b.1 _)
+  generalize nativeStalkEquivAll ℓ b.1 a = α at ha
+  subst ha
+  refine Subtype.ext ?_
+  rw [nativeNearbyCoordinates_unit_cuspClassGerm, nativeSpecialization_pullback]
+
+/-- The complement of the punctured base is the cusp point. -/
+theorem nativePuncturedBase_compl :
+    ((nativePuncturedBase : Opens _root_.Center.Native.CompactBaseCat) : Set _)ᶜ =
+      {_root_.Center.Native.cuspPoint} := by
+  ext x
+  simp [nativePuncturedBase]
+
+/-- The unit is an isomorphism on the stalk at the cusp. -/
+theorem nativeNearbyStalkUnit_isIso (ℓ : ℤ) (b : Fin 5) :
+    IsIso (nearbyStalkUnit nativePuncturedBase (nativeDirectImage ℓ b.1) _root_.Center.Native.cuspPoint) := by
+  rw [ConcreteCategory.isIso_iff_bijective]
+  have h : ⇑(ConcreteCategory.hom (nearbyStalkUnit nativePuncturedBase (nativeDirectImage ℓ b.1)
+      _root_.Center.Native.cuspPoint)) =
+      (nativeNearbyCoordinates ℓ b).symm ∘ (nativeSpecialization b) ∘ (nativeStalkEquivAll ℓ b.1) := by
+    funext a
+    apply (nativeNearbyCoordinates ℓ b).injective
+    rw [Function.comp_apply, Function.comp_apply, AddEquiv.apply_symm_apply]
+    exact nativeNearbyUnit_eq_specialization ℓ b a
+  rw [h]
+  exact (nativeNearbyCoordinates ℓ b).symm.bijective.comp
+    ((nativeSpecialization b).bijective.comp (nativeStalkEquivAll ℓ b.1).bijective)
+
+def nativeNearbyUnitIso (ℓ : ℤ) (b : Fin 5) :
+  nativeDirectImage ℓ b.1 ≅ (nearbyExtension nativePuncturedBase).obj (nativeDirectImage ℓ b.1) :=
+  _root_.Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement nativePuncturedBase
+    _root_.Center.Native.cuspPoint nativePuncturedBase_compl (nativeDirectImage ℓ b.1)
+    (nativeNearbyStalkUnit_isIso ℓ b)
+
+theorem nativeNearbyUnitIso_hom (ℓ : ℤ) (b : Fin 5) :
+  (nativeNearbyUnitIso ℓ b).hom = (nearbyRestrictionUnit nativePuncturedBase).app (nativeDirectImage ℓ b.1) :=
+  _root_.Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement_hom _ _ _ _ _
+
 end Center.Native.CuspFibre

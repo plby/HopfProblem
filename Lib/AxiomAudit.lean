@@ -17547,3 +17547,63 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.Hpull_comp_apply
 #print axioms Geometry.Toric.A2.modelStalkEvaluation_isIso
 #print axioms Geometry.Toric.A2.clemensToW_comp_fibreIntoTube
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: charts of the base (N52 helpers) -/
+#check @Geometry.Toric.A2.singularSection
+#print axioms Geometry.Toric.A2.singularSection
+#check @Geometry.Toric.A2.germ_singularSection
+#print axioms Geometry.Toric.A2.germ_singularSection
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_singularSection
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_singularSection
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_point_congr
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_point_congr
+#check @Geometry.Toric.A2.BaseChart
+#print axioms Geometry.Toric.A2.BaseChart
+#check @Geometry.Toric.A2.BaseChart.image
+#print axioms Geometry.Toric.A2.BaseChart.image
+#check @Geometry.Toric.A2.BaseChart.base_mem_image
+#print axioms Geometry.Toric.A2.BaseChart.base_mem_image
+#check @Geometry.Toric.A2.BaseChart.mem_image_iff
+#print axioms Geometry.Toric.A2.BaseChart.mem_image_iff
+#check @Geometry.Toric.A2.BaseChart.image_mono
+#print axioms Geometry.Toric.A2.BaseChart.image_mono
+#check @Geometry.Toric.A2.BaseChart.image_subset_range
+#print axioms Geometry.Toric.A2.BaseChart.image_subset_range
+#check @Geometry.Toric.A2.BaseChart.toDomain
+#print axioms Geometry.Toric.A2.BaseChart.toDomain
+#check @Geometry.Toric.A2.BaseChart.toRange
+#print axioms Geometry.Toric.A2.BaseChart.toRange
+#check @Geometry.Toric.A2.BaseChart.total_symm_mem
+#print axioms Geometry.Toric.A2.BaseChart.total_symm_mem
+#check @Geometry.Toric.A2.BaseChart.isEmbedding_toRange
+#print axioms Geometry.Toric.A2.BaseChart.isEmbedding_toRange
+#check @Geometry.Toric.A2.BaseChart.image_metrizable
+#print axioms Geometry.Toric.A2.BaseChart.image_metrizable
+#check @Geometry.Toric.A2.BaseChart.total_symm_total
+#print axioms Geometry.Toric.A2.BaseChart.total_symm_total
+#check @Geometry.Toric.A2.BaseChart.total_total_symm
+#print axioms Geometry.Toric.A2.BaseChart.total_total_symm
+#check @Geometry.Toric.A2.BaseChart.total_mem
+#print axioms Geometry.Toric.A2.BaseChart.total_mem
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_val
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_val
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_symm_val
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_symm_val
+#check @Geometry.Toric.A2.BaseChart.fibre_mem_domain
+#print axioms Geometry.Toric.A2.BaseChart.fibre_mem_domain
+#check @Geometry.Toric.A2.BaseChart.fibre_mem_range
+#print axioms Geometry.Toric.A2.BaseChart.fibre_mem_range
+#check @Geometry.Toric.A2.BaseChart.fibre_total_mem
+#print axioms Geometry.Toric.A2.BaseChart.fibre_total_mem
+#check @Geometry.Toric.A2.BaseChart.fibre_total_symm_mem
+#print axioms Geometry.Toric.A2.BaseChart.fibre_total_symm_mem
+#check @Geometry.Toric.A2.BaseChart.fibreHomeo
+#print axioms Geometry.Toric.A2.BaseChart.fibreHomeo
+#check @Geometry.Toric.A2.BaseChart.fibreHomeo_val
+#print axioms Geometry.Toric.A2.BaseChart.fibreHomeo_val
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_induced
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_induced
+#check @Geometry.Toric.A2.BaseChart.cofinalRetractions
+#print axioms Geometry.Toric.A2.BaseChart.cofinalRetractions

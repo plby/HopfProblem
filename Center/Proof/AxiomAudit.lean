@@ -96,6 +96,7 @@ import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
 import Center.Native.CuspFibre.StalkEvaluation
+import Center.Native.CuspFibre.NearbyUnit
 import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
@@ -5811,3 +5812,68 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #check @Center.Native.CuspFibre.nativeStalkEquivAll_succ
 #print axioms Center.Native.CuspFibre.nativeStalkEquivAll_succ
 #print axioms Center.Native.CuspFibre.nativeStalkEvaluation_isIso
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: N52 (native sheaf unit) -/
+#check @Center.Native.CuspFibre.nativePuncturedBase
+#print axioms Center.Native.CuspFibre.nativePuncturedBase
+#check @Center.Native.CuspFibre.nativeNearbyCoordinates
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates
+#check @Center.Native.CuspFibre.nativeNearbyUnit_eq_specialization
+#print axioms Center.Native.CuspFibre.nativeNearbyUnit_eq_specialization
+#check @Center.Native.CuspFibre.nativeNearbyUnitIso
+#print axioms Center.Native.CuspFibre.nativeNearbyUnitIso
+#check @Center.Native.CuspFibre.nativeNearbyUnitIso_hom
+#print axioms Center.Native.CuspFibre.nativeNearbyUnitIso_hom
+#check @Center.Native.CuspFibre.nativeNearbyPoint
+#print axioms Center.Native.CuspFibre.nativeNearbyPoint
+#check @Center.Native.CuspFibre.nativeNearbyFibreHomeo
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreHomeo
+#check @Center.Native.CuspFibre.nativeNearbyFibreHomeo_val
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreHomeo_val
+#check @Center.Native.CuspFibre.nativeNearbyCofinalRetractions
+#print axioms Center.Native.CuspFibre.nativeNearbyCofinalRetractions
+#check @Center.Native.CuspFibre.nativeNearbyFibreEvaluation
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreEvaluation
+#check @Center.Native.CuspFibre.nativePuncturedSectionGerm
+#print axioms Center.Native.CuspFibre.nativePuncturedSectionGerm
+#check @Center.Native.CuspFibre.nativeNearbyCoordinates_evaluation
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates_evaluation
+-- helpers
+#print axioms Center.Native.CuspFibre.polarPoint
+#print axioms Center.Native.CuspFibre.discBase
+#print axioms Center.Native.CuspFibre.capProjection_eq_discBase
+#print axioms Center.Native.CuspFibre.discBase_injOn
+#print axioms Center.Native.CuspFibre.discBase_image
+#print axioms Center.Native.CuspFibre.cuspPreimageHomeo
+#print axioms Center.Native.CuspFibre.cuspBase_isOpenEmbedding
+#print axioms Center.Native.CuspFibre.cuspChart
+#print axioms Center.Native.CuspFibre.nativeSectorFibreHomeo
+#print axioms Center.Native.CuspFibre.nativeSectorCofinal
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_isIso
+#print axioms Center.Native.CuspFibre.nativeSectorSection
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_section
+#print axioms Center.Native.CuspFibre.nativeSectorValue_isLocallyConstant
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_overlap
+#print axioms Center.Native.CuspFibre.nativePuncturedValue_invariant
+#print axioms Center.Native.CuspFibre.nativePuncturedSection
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates_evaluation
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates_restrict
+#print axioms Center.Native.CuspFibre.nativeRealEvaluation
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_slit_real
+#print axioms Center.Native.CuspFibre.nativeCuspOpen_inf_eq
+#print axioms Center.Native.CuspFibre.discBase_real
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreEvaluation_germ
+#print axioms Center.Native.CuspFibre.nativeNearbyEvaluation
+#print axioms Center.Native.CuspFibre.modelTubeHomeo
+#print axioms Center.Native.CuspFibre.nativeClemensToW
+#print axioms Center.Native.CuspFibre.cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativeClemensToW_nearby
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates_unit_cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativePuncturedBase_compl
+#print axioms Center.Native.CuspFibre.nativeNearbyStalkUnit_isIso
+#print axioms Center.Native.CuspFibre.monodromy_eq
+#print axioms Center.Native.CuspFibre.invariantsTransfer
+#print axioms Center.Native.CuspFibre.nativeCapEquiv_marking
