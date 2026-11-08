@@ -17281,3 +17281,85 @@ is an evidence command rather than library content.
 #print axioms Topology.locallyPathConnectedSpace_of_locallyContractible
 #check @Topology.isPathConnected_preimage_open_of_proper_connectedFibres
 #print axioms Topology.isPathConnected_preimage_open_of_proper_connectedFibres
+/-! ## `Lib.Topology.Sheaves.ConstantCohomologyNaturality` (cone-points N42–N44) -/
+#check @ConstantCohomologyNaturality.constantCohomology
+#print axioms ConstantCohomologyNaturality.constantCohomology
+#check @ConstantCohomologyNaturality.pullback
+#print axioms ConstantCohomologyNaturality.pullback
+#check @ConstantCohomologyNaturality.pullback_comp
+#print axioms ConstantCohomologyNaturality.pullback_comp
+#check @ConstantCohomologyNaturality.pullback_id
+#print axioms ConstantCohomologyNaturality.pullback_id
+#check @ConstantCohomologyNaturality.zeroSections
+#print axioms ConstantCohomologyNaturality.zeroSections
+#check @ConstantCohomologyNaturality.pullback_zero
+#print axioms ConstantCohomologyNaturality.pullback_zero
+#check @ConstantCohomologyNaturality.preimageInclusion
+#print axioms ConstantCohomologyNaturality.preimageInclusion
+#check @ConstantCohomologyNaturality.intrinsicPresheaf
+#print axioms ConstantCohomologyNaturality.intrinsicPresheaf
+#check @ConstantCohomologyNaturality.intrinsicPresheaf_obj
+#print axioms ConstantCohomologyNaturality.intrinsicPresheaf_obj
+#check @ConstantCohomologyNaturality.derivedStalkIso
+#print axioms ConstantCohomologyNaturality.derivedStalkIso
+#check @ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive
+#print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive
+#check @ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
+#print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
+#check @ConstantCohomologyNaturality.zeroNeighborhoodGerm
+#print axioms ConstantCohomologyNaturality.zeroNeighborhoodGerm
+#check @ConstantCohomologyNaturality.derivedStalkIso_zero_germ
+#print axioms ConstantCohomologyNaturality.derivedStalkIso_zero_germ
+#check @ConstantCohomologyNaturality.fibreIntoPreimage
+#print axioms ConstantCohomologyNaturality.fibreIntoPreimage
+#check @ConstantCohomologyNaturality.fibreIntoPreimage_val
+#print axioms ConstantCohomologyNaturality.fibreIntoPreimage_val
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#check @ConstantCohomologyNaturality.evaluationData
+#print axioms ConstantCohomologyNaturality.evaluationData
+#check @ConstantCohomologyNaturality.canonicalEvaluation
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation
+#check @ConstantCohomologyNaturality.canonicalEvaluation_zero
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation_zero
+#check @ConstantCohomologyNaturality.canonicalEvaluation_positive
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation_positive
+#check @ConstantCohomologyNaturality.pullback_finiteClosed
+#print axioms ConstantCohomologyNaturality.pullback_finiteClosed
+#check @ConstantCohomologyNaturality.positiveComparison
+#print axioms ConstantCohomologyNaturality.positiveComparison
+#check @ConstantCohomologyNaturality.locallyConstantCocycle
+#print axioms ConstantCohomologyNaturality.locallyConstantCocycle
+#check @ConstantCohomologyNaturality.locallyConstantCocycle_value
+#print axioms ConstantCohomologyNaturality.locallyConstantCocycle_value
+#check @ConstantCohomologyNaturality.zeroComparison
+#print axioms ConstantCohomologyNaturality.zeroComparison
+#check @ConstantCohomologyNaturality.zeroComparison_value
+#print axioms ConstantCohomologyNaturality.zeroComparison_value
+#check @ConstantCohomologyNaturality.comparison
+#print axioms ConstantCohomologyNaturality.comparison
+#check @ConstantCohomologyNaturality.comparison_zero
+#print axioms ConstantCohomologyNaturality.comparison_zero
+#check @ConstantCohomologyNaturality.comparison_succ
+#print axioms ConstantCohomologyNaturality.comparison_succ
+#check @ConstantCohomologyNaturality.comparison_naturality
+#print axioms ConstantCohomologyNaturality.comparison_naturality
+#check @ConstantCohomologyNaturality.coefficientMap
+#print axioms ConstantCohomologyNaturality.coefficientMap
+#check @ConstantCohomologyNaturality.coefficientMap_apply
+#print axioms ConstantCohomologyNaturality.coefficientMap_apply
+#check @ConstantCohomologyNaturality.comparison_coefficient
+#print axioms ConstantCohomologyNaturality.comparison_coefficient
+#check @ConstantCohomologyNaturality.cofinalEvaluation_isIso
+#print axioms ConstantCohomologyNaturality.cofinalEvaluation_isIso
+#check @ConstantCohomologyNaturality.positiveCofinal_isIso
+#print axioms ConstantCohomologyNaturality.positiveCofinal_isIso
+/-! ## `Lib.Topology.Sheaves.EquivariantSliceComparison` (cone-points N46h) -/
+#check @EquivariantSliceComparison.centralSheafIso
+#print axioms EquivariantSliceComparison.centralSheafIso
+#check @EquivariantSliceComparison.centralSheafIso_hom
+#print axioms EquivariantSliceComparison.centralSheafIso_hom
+#check @EquivariantSliceComparison.sheaf_slice_comparison
+#print axioms EquivariantSliceComparison.sheaf_slice_comparison

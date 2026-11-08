@@ -990,6 +990,8 @@ import Lib.Geometry.Complex.Cusp.BlockSignReindex
 import Lib.Topology.Homotopy.Translation
 import Lib.GroupTheory.Characters.Integral
 import Lib.Topology.Connected.Preimage
+import Lib.Topology.Sheaves.ConstantCohomologyNaturality
+import Lib.Topology.Sheaves.EquivariantSliceComparison
 
 /-!
 # Reusable V10 Section 6 library

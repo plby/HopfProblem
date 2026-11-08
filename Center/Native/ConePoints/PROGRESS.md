@@ -218,3 +218,44 @@ fields signature / visibility / imports / dependencies / representation / destin
   blocked FinitePointCohomology; StabilizerNeighborhood imports FreeProduct/Centralizer and
   SpecialFunctions/Artanh; FinitePointPolyhedron imports only FinitePointLattices (PolytopeRadial does
   not exist yet).
+
+## Continuation: seat `stage6-cone-sheaf-naturality` (Claude Opus 5.5; branch `seat/stage6-cone-sheaf-naturality`, base `center/native@a3544ccf`)
+Scope: the seventeen FREE sheaf suppliers N42a–j, N43a–e, N44, N46h, in ledger order, one commit each.
+Destination `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` (N42a–N44) and
+`Lib/Topology/Sheaves/EquivariantSliceComparison.lean` (N46h); both registered in `Lib.lean`, probed in
+`Lib/AxiomAudit.lean`. Construction: `f^*` is the Ext comparison along the exact inverse-image functor
+`TopCat.Sheaf.pullback` with the adjoint-uniqueness identification `B_X ≅ f⁻¹B_Y`.
+Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality` + `#print axioms`.
+
+### Done
+- N42a — `constantCohomology`, `pullback` (commit `9dc157c2`).
+- N42b — `pullback_comp`, `pullback_id` (commit `d52159b2`).
+- N42c — `zeroSections`, `pullback_zero` (commit `c4b37e6b`).
+- N42d — `preimageInclusion`, `intrinsicPresheaf`, `intrinsicPresheaf_obj`, `derivedStalkIso`, `nativeDerivedStalkIsoPositive`, `nativeDerivedStalkIsoPositive_eq` (commit `bea928d7`).
+- N42e — `zeroNeighborhoodGerm`, `derivedStalkIso_zero_germ` (commit `e4bb9582`).
+- N42f — `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` (commit `2df8d8df`).
+- N42g — `neighborhoodEvaluation_restrict` (commit `a29b72fa`).
+- N42h — `evaluationData`, `canonicalEvaluation` (commit `4163912b`).
+- N42i — `canonicalEvaluation_zero` (commit `c09a93e0`).
+- N42j — `canonicalEvaluation_positive`, `pullback_finiteClosed` (commit `76bfd512`).
+- N43a — `positiveComparison` (commit `0f219f2f`).
+- N43b — `locallyConstantCocycle`, `locallyConstantCocycle_value`, `zeroComparison`, `zeroComparison_value` (commit `87c51ed4`).
+- N43c — `comparison`, `comparison_zero`, `comparison_succ` (commit `215ddb17`).
+- N43d — `comparison_naturality` (commit `ec9f3e64`).
+- N43e — `coefficientMap`, `coefficientMap_apply`, `comparison_coefficient` (commit `b145feff`).
+- N44 — `cofinalEvaluation_isIso`, `positiveCofinal_isIso` (commit `c7092d52`).
+- N46h — `centralSheafIso`, `centralSheafIso_hom`, `sheaf_slice_comparison` (commit `c999299c`).
+
+### Next
+- Nothing: all seventeen boundaries done, final gates green, receipt appended to `Center/reports/native/CONE-POINTS-STAGE6.md`.
+  The consumers N45a–c/e, N47a–h, N48a–f and the S1 Wang nodes can now be implemented on these outputs.
+- Queued (review fix 2): the equality lemma `zeroComparison = constantSheafCohomologyIsoSingularZero` (up to the
+  evident identifications). `zeroComparison` is a second degree-zero comparison beside the landed
+  `TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero`; the record's `zeroComparison_value` is `rfl`
+  for the direct construction; their equality is an open follow-up lemma.
+
+### Review fixes (2026-11-08)
+- Review §5 fixes 1–3 applied (`539f5e02`, `a0c95163`, `e686797e`); `lake.sh build Lib Lib.AxiomAudit` green; 40 recorded outputs and their axioms unchanged.
+
+### Blocked / returned
+- none so far.
