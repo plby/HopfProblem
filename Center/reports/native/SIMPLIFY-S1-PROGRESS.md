@@ -110,7 +110,7 @@ logs, `lean.sh`/`lake.sh` env wrappers, `mkprobe.py`, `mkax.py`, `addaudit.py`):
 `Center/Native/FinitePointSpecialization.lean` (registered in `Center.lean`, probes in
 `Center/Proof/AxiomAudit.lean`).
 
-Updated 2026-11-08T22:55+01:00.
+Updated 2026-11-08T23:20+01:00 (all nodes done).
 
 ### Done
 
@@ -129,7 +129,7 @@ Updated 2026-11-08T22:55+01:00.
 ### Next
 
 Nothing: all five nodes done; final gates green (receipt section "Final checks (seat
-`stage6-simplify-S1-2`, at the N19 commit)"). Updated 2026-11-08T23:40+01:00.
+`stage6-simplify-S1-2`, at the N19 commit)"). Updated 2026-11-08T23:20+01:00.
 
 ### Blocked
 
