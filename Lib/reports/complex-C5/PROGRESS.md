@@ -301,7 +301,7 @@ Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.m
   own witness (from N16 `nativeFilling_punctured`); `native_filled_comparison_puncture_exists`; the
   three weak corollaries forget the conjunct, statements unchanged (commit
   "feat(Center): puncture compatibility of the native common-height comparison").
-- In progress: boundary 2 (C6 N11 re-selection), then boundary 3 (consumer rebuild) — see the C6
-  PROGRESS block of the same date.
+- Boundaries 2 (C6 N11 re-selection) and 3 (consumer rebuild): see the C6 PROGRESS block of the
+  same date.
 - Next: final gate and closures.
 - Blocked: nothing.

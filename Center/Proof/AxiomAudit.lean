@@ -5674,8 +5674,15 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #check @Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
 #print axioms Center.Native.Algebra.SmoothFillingGauge.signed_minus_one_full_defect
 /-! ## `Center.Native.Complex.MarkedAttachment` (C6-N11) -/
+#check @Center.Native.Complex.FixedCarrier.initialPunctureComparison
+#print axioms Center.Native.Complex.FixedCarrier.initialPunctureComparison
 #check @Center.Native.Complex.FixedCarrier.initialComparison
 #print axioms Center.Native.Complex.FixedCarrier.initialComparison
+#check @Center.Native.Complex.FixedCarrier.initialComparison_punctureCompatible
+#print axioms Center.Native.Complex.FixedCarrier.initialComparison_punctureCompatible
+example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
+    Center.Native.Complex.FixedCarrier.initialComparison c hc =
+      (Center.Native.Complex.FixedCarrier.initialPunctureComparison c hc).val := rfl
 #check @Center.Native.Complex.FixedCarrier.initialAttachment
 #print axioms Center.Native.Complex.FixedCarrier.initialAttachment
 #check @Center.Native.Complex.FixedCarrier.initialAttachment_eq

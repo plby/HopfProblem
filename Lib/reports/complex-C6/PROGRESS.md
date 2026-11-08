@@ -157,9 +157,11 @@ Frozen contracts verified before editing: C5 ledger `fc226c86…365f`, C6 ledger
 Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`.
 
 - Done: boundary 1 (C5 N22), see the C5 PROGRESS block of the same date.
-- In progress: boundary 2 — C6 N11 `initialPunctureComparison`, `initialComparison := (…).val`,
-  `initialComparison_punctureCompatible := (…).property` in `MarkedAttachment.lean` (edited, not yet
-  committed).
-- Next: boundary 3 — rebuild `RestrictedComparison`, `AnalyticCenterData`, `NativeRealization`,
+- Done: boundary 2 (C6 N11) — `initialPunctureComparison` chosen once from
+  `native_filled_comparison_puncture_exists`, `initialComparison := (…).val`,
+  `initialComparison_punctureCompatible := (…).property`; `initialAttachment`, `initialAttachment_eq`
+  unchanged; forgetful equation by `rfl` in `Center/Proof/AxiomAudit.lean` (commit
+  "feat(Center): choose the initial comparison with its puncture compatibility").
+- In progress: boundary 3 — rebuild `RestrictedComparison`, `AnalyticCenterData`, `NativeRealization`,
   `Center.Proof.AxiomAudit`; final gate and closures.
 - Blocked: nothing.
