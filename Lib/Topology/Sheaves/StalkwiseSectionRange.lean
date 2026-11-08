@@ -9,6 +9,8 @@ module
 public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Stalks
 
 /-!
@@ -24,6 +26,9 @@ compatibility and uniqueness on overlaps.
 
 * `TopCat.Presheaf.app_exists_preimage_iff_stalkwise_exists_preimage`
 * `TopCat.Sheaf.isZero_of_stalks`: a sheaf of abelian groups whose stalks all vanish is zero.
+* `TopCat.Presheaf.globalSection_mem_range_iff_stalkwise`,
+  `TopCat.Presheaf.globalSection_mem_range_iff_cokernel`: a global section lies in the image of
+  a monomorphism exactly when its germs do, exactly when it is killed by the cokernel map.
 -/
 
 @[expose] public section
@@ -122,3 +127,64 @@ theorem isZero_of_stalks {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
   exact TopCat.Presheaf.section_ext F (unop U) _ _ fun x _ => (hzero x _).trans (hzero x _).symm
 
 end TopCat.Sheaf
+
+namespace TopCat.Presheaf
+
+universe u
+
+/-- A global section of the target of a monomorphism of sheaves of abelian groups lies in the
+image of the global sections of the source exactly when each of its germs lies in the image of
+the corresponding map of stalks (the top-open case of
+`app_exists_preimage_iff_stalkwise_exists_preimage`). -/
+theorem globalSection_mem_range_iff_stalkwise {X : TopCat.{u}}
+    {F G : TopCat.Sheaf AddCommGrpCat.{u} X} (f : F ⟶ G) [Mono f]
+    (t : G.presheaf.obj (op (⊤ : Opens X))) :
+    (∃ s : F.presheaf.obj (op (⊤ : Opens X)), f.hom.app (op ⊤) s = t) ↔
+      ∀ x : X, ∃ sx : F.presheaf.stalk x,
+        ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map f.hom) sx =
+          G.presheaf.germ ⊤ x (by trivial) t := by
+  rw [app_exists_preimage_iff_stalkwise_exists_preimage f ⊤ t]
+  exact ⟨fun h x => h x _root_.trivial, fun h x _ => h x⟩
+
+/-- A global section of the target of a monomorphism of sheaves of abelian groups lies in the
+image of the global sections of the source exactly when the quotient map to the cokernel kills
+it: the stalk functor is exact, so a germ killed by the cokernel map lies in the image of the
+stalk map, and a section of a sheaf vanishes once all its germs do (Hartshorne, *Algebraic
+Geometry*, II Ex. 1.2). -/
+theorem globalSection_mem_range_iff_cokernel {X : TopCat.{u}}
+    {F G : TopCat.Sheaf AddCommGrpCat.{u} X} (f : F ⟶ G) [Mono f]
+    (t : G.presheaf.obj (op (⊤ : Opens X))) :
+    (∃ s : F.presheaf.obj (op (⊤ : Opens X)), f.hom.app (op ⊤) s = t) ↔
+      (cokernel.π f).hom.app (op (⊤ : Opens X)) t = 0 := by
+  rw [globalSection_mem_range_iff_stalkwise f t]
+  let C : ShortComplex (TopCat.Sheaf AddCommGrpCat.{u} X) :=
+    ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
+  have hex : ∀ x : X, (C.map (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+      TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)).Exact := fun x =>
+    (TopCat.Sheaf.exact_iff_stalkFunctor_map_exact C).mp (ShortComplex.exact_cokernel f) x
+  constructor
+  · intro h
+    apply TopCat.Presheaf.section_ext (cokernel f) ⊤
+    intro x hx
+    obtain ⟨sx, hsx⟩ := h x
+    have hz : ∀ a, (C.map (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)).g
+          ((C.map (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+            TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)).f a) = 0 := fun a => by
+      rw [← ConcreteCategory.comp_apply, ShortComplex.zero]
+      rfl
+    have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x hx (cokernel.π f).hom t
+    rw [← hsx] at h1
+    rw [map_zero, ← h1]
+    exact hz sx
+  · intro h x
+    have hg : (C.map (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)).g
+          (G.presheaf.germ ⊤ x _root_.trivial t) = 0 := by
+      have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial (cokernel.π f).hom t
+      rw [h, map_zero] at h1
+      exact h1
+    obtain ⟨sx, hsx⟩ := (ShortComplex.ab_exact_iff _).mp (hex x) _ hg
+    exact ⟨sx, hsx⟩
+
+end TopCat.Presheaf

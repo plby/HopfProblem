@@ -17363,3 +17363,17 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+/-! ## `Lib.Topology.Sheaves.FiniteSupport.Cohomology`, `Lib.Topology.Sheaves.StalkwiseSectionRange`
+(forward-page N07) -/
+#check @TopCat.Sheaf.FiniteSupport.finiteSkyscraperIso
+#print axioms TopCat.Sheaf.FiniteSupport.finiteSkyscraperIso
+#check @TopCat.Sheaf.FiniteSupport.cohomology_subsingleton
+#print axioms TopCat.Sheaf.FiniteSupport.cohomology_subsingleton
+#check @TopCat.Sheaf.FiniteSupport.cohomologyTwo_map_bijective
+#print axioms TopCat.Sheaf.FiniteSupport.cohomologyTwo_map_bijective
+#check @TopCat.Sheaf.FiniteSupport.cohomologyOne_map_bijective
+#print axioms TopCat.Sheaf.FiniteSupport.cohomologyOne_map_bijective
+#check @TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
+#print axioms TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
+#check @TopCat.Presheaf.globalSection_mem_range_iff_cokernel
+#print axioms TopCat.Presheaf.globalSection_mem_range_iff_cokernel

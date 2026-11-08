@@ -40,3 +40,37 @@ under Done without a hash is the commit that carries that line.
   body of `degreeZeroUnit_isIso` is kept, with `have` in place of `letI`.
 - N06: `LatticeTableHigher.lean` has no `noncomputable section`, so the two quotient
   equivalences are declared `noncomputable def` (types and names as recorded).
+
+# Forward-page Stage 6 — batch 9 progress
+
+Branch `seat/stage6-forward-page-9`, base `a82f0aae` (center/native; `a3544ccf` is an ancestor).
+Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at start).
+Records: `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+
+Order: N07, N08, N08a, N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e (one commit per node). A
+node listed under Done without a hash is the commit that carries that line.
+
+## Done
+- N07: `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean`
+  (appended)
+
+## In progress
+- N08 (`Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` new,
+  `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` appended)
+
+## Next
+- N08a, N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
+
+## Blocked
+- none
+
+## Notes
+- The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.
+- N07: `finiteSkyscraperIso` is `asIso` of the comparison `toFiniteSkyscraper` (`biproduct.lift` of the
+  skyscraper adjoints of the identities of the stalks), an isomorphism on every stalk. Biproduct
+  preservation over a `Type u` index for an additive functor is obtained from finite-product
+  preservation (`preservesBiproductsOfShape_of_additive`, private). `cohomologyTwo_map_bijective`
+  factors `f` through `Abelian.image f`; the kernel window of the long exact sequence is the private
+  `hMap_bijective_of_subsingleton_kernel`, the cokernel window is Lib's
+  `Ext.postcomp_f_two_bijective_of_subsingleton_quotient` (elaborated before `exact`: unifying it
+  against the expected type first unfolds `Ext` and times out).

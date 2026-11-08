@@ -642,6 +642,7 @@ import Lib.Topology.Sheaves.CokernelStalk
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperGlobalSections
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperSupport
+import Lib.Topology.Sheaves.FiniteSupport.Cohomology
 import Lib.Topology.Sheaves.OpenRestriction
 import Lib.Topology.Sheaves.OpenRestriction.StalkUnit
 import Lib.Topology.Sheaves.FiniteComplementExtension
