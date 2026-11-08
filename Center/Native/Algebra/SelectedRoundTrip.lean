@@ -10,6 +10,12 @@ import Center.Native.Complex.GraphAlgebra
 import Center.Native.Algebra.ExteriorForm
 import Center.Native.Algebra.SmoothFillingGauge
 import Center.Native.Algebra.NoetherComplement.Coherence
+import Center.Native.Complex.Nondegeneracy
+import Center.Native.Complex.MarkedPeriods
+import Center.Native.Complex.CuspReceipt
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.PeriodPlane
+import Center.Native.Algebra.PeriodConvention
 
 /-!
 # The selected native round trip
@@ -32,7 +38,7 @@ set_option autoImplicit false
 
 namespace Center.Native.Algebra.SelectedRoundTrip
 open _root_.Center.Native _root_.Center.Native.Algebra _root_.Center.Native.Complex
-open _root_.ComplexGeometry
+open _root_.Center.Native.Complex.FixedCarrier _root_.ComplexGeometry
 
 /-- The two retained alternating forms are related by `Q_Λ = -6 Q₀⁻¹` after extension of scalars
 to `ℚ`; both forms are integral. -/
@@ -75,5 +81,95 @@ theorem canonicalNativeCoordinates :
     fin_cases j <;> simp [v₁, v₂, ε, ε']
   · funext j
     fin_cases j <;> simp [v₁, ε, eγ]
+
+/-! ### The selected period datum -/
+
+/-- The admissible parameters `𝒜 = {c : Im c > -d_min}`. -/
+def Datum : Type := {c : ℂ // AdmissibleConstant c}
+
+/-- The distinguished parameter `c_* = i(1 - d_min)`. -/
+def nativeDatum : Datum := ⟨selectedParameter, selectedParameter_admissible⟩
+
+/-- Every shifted second affine function `v_c = v₀ + c` solves the second affine problem. -/
+theorem shiftedSecond_condition (d : Datum) : SecondAffineCondition (shiftedSecond d.val) := by
+  refine (secondAffine_constant_freedom _).2 ⟨d.val, fun _ => rfl, fun c hc => ?_⟩
+  have h := hc UpperHalfPlane.I
+  simp only [shiftedSecond] at h
+  exact (add_left_cancel h).symm
+
+/-- The constructed equivariant period plane `L_c` of an admissible parameter. -/
+def datumPeriod (d : Datum) : PeriodInput := constructedPeriodInput d.val d.property
+
+/-- The open family atlas of an admissible parameter. -/
+def datumOpenAtlas (d : Datum) : Atlas E₃ OpenCenter := constructedOpenAtlas d.val d.property
+
+/-- The full marked cusp receipt of an admissible parameter. -/
+def datumCuspReceipt (d : Datum) : NativeMarkedCuspReceipt d.val d.property :=
+    nativeMarkedCuspReceipt d.val d.property
+
+/-- The cusp correction recovers the parameter: `c = C_c(0)₂₁ + C_c(0)₁₂`. -/
+theorem datumCuspCorrection_constant (d : Datum) :
+    nativeCuspCorrection d.val 0 1 0 + nativeCuspCorrection d.val 0 0 1 = d.val := by
+  simp [nativeCuspCorrection, (nativeCuspData d.val).normalized]
+
+/-- The fixed base point `z_* = i` of the parameter cover. -/
+def zStar : UpperHalfPlane := ⟨_root_.Complex.I, by simp⟩
+
+/-- The parameter read from a normalized graph matrix at `z_*`: `Z₂₁(z_*) - v₀(z_*)`. -/
+def recoveredParameter (Z : UpperHalfPlane → Matrix (Fin 2) (Fin 2) ℂ) : ℂ :=
+    Z zStar 1 0 - secondAffineFunction zStar
+
+/-- At every point the lower-left graph entry minus `v₀` is the parameter. -/
+theorem parameterRecovery (d : Datum) (z : UpperHalfPlane) :
+    graphMatrix (scalarLift z) (firstAffineFunction z) (shiftedSecond d.val z) 1 0 -
+      secondAffineFunction z = d.val := by
+  simp [graphMatrix, shiftedSecond]
+
+/-- The native graph plane determines its lower-left graph entry: the vector `(1, 0, -6u, -v)`
+lies in the kernel of `[Z(t,u,v), I]` and in no other kernel `[Z(t,u,v'), I]` with `v' ≠ v`. -/
+private theorem graphPlane_second_eq {t u v v' : ℂ}
+    (h : nativeGraphPlane t u v = nativeGraphPlane t u v') : v = v' := by
+  have hx : ![1, 0, -(6 * u), -v] ∈ nativeGraphPlane t u v := by
+    rw [nativeGraphPlane, LinearMap.mem_ker, ContinuousLinearMap.coe_coe, nativePeriodMap_apply]
+    funext i
+    fin_cases i <;> simp [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  rw [h, nativeGraphPlane, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
+    nativePeriodMap_apply] at hx
+  have h1 := congrFun hx 1
+  simp [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h1
+  linear_combination -h1
+
+/-- Equal selected planes at one point have equal parameters. -/
+theorem selectedPlane_injective (z : UpperHalfPlane) : Function.Injective
+    (fun d : Datum => (datumPeriod d).periods.plane z) := by
+  intro d d' h
+  have h' : nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond d.val z) =
+      nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond d'.val z) := by
+    simpa only [datumPeriod, constructedPeriodInput_kernel] using h
+  have hv := graphPlane_second_eq h'
+  simp only [shiftedSecond, add_right_inj] at hv
+  exact Subtype.ext hv
+
+/-- An intrinsic presentation satisfying all normalized conditions with positive discriminant is
+the selected plane of exactly one admissible parameter, recovered at `z_*`. -/
+theorem intrinsicSelectedPlane (t u v : UpperHalfPlane → ℂ)
+    (ht : ScalarLiftCondition t) (hu : FirstAffineCondition u) (hv : SecondAffineCondition v)
+    (hpos : ∀ z, 0 < discriminant (t z) (u z) (v z)) :
+    ∃! d : Datum, t = scalarLift ∧ u = firstAffineFunction ∧ v = shiftedSecond d.val ∧
+      recoveredParameter (fun z => graphMatrix (t z) (u z) (v z)) = d.val ∧
+      ∀ z, nativeGraphPlane (t z) (u z) (v z) = (datumPeriod d).periods.plane z := by
+  have htt : t = scalarLift := scalarLift_exists_unique.unique ht scalarLift_spec
+  have huu : u = firstAffineFunction := firstAffine_exists_unique.unique hu firstAffineFunction_spec
+  obtain ⟨c, hc, -⟩ := (secondAffine_constant_freedom v).1 hv
+  have hvv : v = shiftedSecond c := funext hc
+  subst htt huu hvv
+  have hadm : AdmissibleConstant c := (admissibleConstant_iff c).2 hpos
+  refine ⟨⟨c, hadm⟩, ⟨rfl, rfl, rfl, ?_, fun z => ?_⟩, ?_⟩
+  · simp [recoveredParameter, graphMatrix, shiftedSecond]
+  · rfl
+  · rintro d ⟨-, -, hd, -⟩
+    have h := congrFun hd zStar
+    simp only [shiftedSecond, add_right_inj] at h
+    exact Subtype.ext h.symm
 
 end Center.Native.Algebra.SelectedRoundTrip

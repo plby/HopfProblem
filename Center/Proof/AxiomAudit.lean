@@ -5899,3 +5899,29 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N04) -/
 #check @Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates
 #print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N11-N13) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.Datum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Datum
+#check @Center.Native.Algebra.SelectedRoundTrip.nativeDatum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nativeDatum
+#check @Center.Native.Algebra.SelectedRoundTrip.shiftedSecond_condition
+#print axioms Center.Native.Algebra.SelectedRoundTrip.shiftedSecond_condition
+#check @Center.Native.Algebra.SelectedRoundTrip.datumPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.datumOpenAtlas
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumOpenAtlas
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCuspReceipt
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCuspReceipt
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCuspCorrection_constant
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCuspCorrection_constant
+#check @Center.Native.Algebra.SelectedRoundTrip.zStar
+#print axioms Center.Native.Algebra.SelectedRoundTrip.zStar
+#check @Center.Native.Algebra.SelectedRoundTrip.recoveredParameter
+#print axioms Center.Native.Algebra.SelectedRoundTrip.recoveredParameter
+#check @Center.Native.Algebra.SelectedRoundTrip.parameterRecovery
+#print axioms Center.Native.Algebra.SelectedRoundTrip.parameterRecovery
+#check @Center.Native.Algebra.SelectedRoundTrip.selectedPlane_injective
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selectedPlane_injective
+#check @Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
+#print axioms Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
