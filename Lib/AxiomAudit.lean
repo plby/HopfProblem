@@ -17492,3 +17492,12 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup
 #check @CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
 #print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
+/-! ## `Lib.Algebra.Homology.DerivedCategory.KInjectiveCohomology`, `Lib.CategoryTheory.Sites.Leray.ResolutionAbutment` (additive comparisons) -/
+#check @DerivedCategory.homEquivCoyonedaHomologyOfIsKInjective_add
+#print axioms DerivedCategory.homEquivCoyonedaHomologyOfIsKInjective_add
+#check @DerivedCategory.homAddEquivCoyonedaHomologyOfIsKInjective
+#print axioms DerivedCategory.homAddEquivCoyonedaHomologyOfIsKInjective
+#check @CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv_add
+#print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv_add
+#check @CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv
+#print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv

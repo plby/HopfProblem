@@ -11,10 +11,11 @@ hash is the commit that carries that line.
 - H01 (N01, `Center/Native/HomologyTopology.lean`): 427db512
 - H02 (N01a, same file; helper `isConnected_fibre_zero`): 48c4e73d
 - H03 (N03, `Lib/AlgebraicTopology/SingularHomology/SimplyConnectedCohomology.lean`, `Lib/Topology/Sheaves/SingularCochainSheaf/SimplyConnected.lean`): 941a49b1
-- H04 (N04, `Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean`)
+- H04 (N04, `Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean`): 2912991d
+- H05 (N05, `Lib/Algebra/Homology/DerivedCategory/KInjectiveCohomology.lean`, `Lib/CategoryTheory/Sites/Leray/ResolutionAbutment.lean`)
 
 ## In progress
-- H05 (N05)
+- H06 (N06)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits
