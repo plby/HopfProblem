@@ -54,10 +54,11 @@ without a hash is the commit that carries that line.
 ## Done
 - N16: 07b05b97 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
 - N17: d1e3d07b (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
-- N18 (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
+- N18: eb2d85a9 (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
+- N18a (same file)
 
 ## In progress
-- N18a (same file)
+- N18b/N18c/N18d supplier check
 
 ## Next
 - N18b, N18c, N18d: supplier check (N08a/N08c batch 9, N14 batch 11)
@@ -79,3 +80,10 @@ without a hash is the commit that carries that line.
   The comparison theorem is proved once for an arbitrary exact augmented complex
   (`ExactAugmentedCochainComplex.injectiveDesc`, `…injectiveDescHomotopy`; Weibel 2.3.7, the
   Mathlib `InjectiveResolution.desc` construction with the source only exact).
+- N18a imports additionally `…SingularCochainSheaf.AllOpenComparison` (N17, flasqueness),
+  `Lib.Topology.Sheaves.ConstantCohomologyNaturality` (landed `homToExactAugmented`) and
+  `Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives` (`Ext.eq_zero_of_injective`).
+  Proof: degree 0 by left exactness of sections (`CochainComplex.isIso_homologyMap_zero_of_isKernel`);
+  positive degrees by `Ext.AcyclicResolution.Hom.extIsoHomology_naturality` with `P = ℤ_U`
+  (`freeOpen U`), both resolutions being `Ext(ℤ_U, -)`-acyclic (`cohomologyEquiv` and flasque
+  restriction; injectivity), and `Ext⁰(ℤ_U, -) = Γ(U, -)` (`evaluatedSectionsIso`).

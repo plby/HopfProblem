@@ -17446,3 +17446,38 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_augmentation
 #check @TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.InjectiveComparison` (forward-page N18a) -/
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#check @CochainComplex.isIso_homologyMap_zero_of_isKernel
+#print axioms CochainComplex.isIso_homologyMap_zero_of_isKernel
+#check @TopCat.SingularCochainSheaf.sectionsComplex
+#print axioms TopCat.SingularCochainSheaf.sectionsComplex
+#check @TopCat.SingularCochainSheaf.sectionsMap
+#print axioms TopCat.SingularCochainSheaf.sectionsMap
+#check @TopCat.SingularCochainSheaf.sectionsMap_restrict
+#print axioms TopCat.SingularCochainSheaf.sectionsMap_restrict
+#check @TopCat.SingularCochainSheaf.sectionsFunctor
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor
+#check @TopCat.SingularCochainSheaf.sectionsFunctor_preservesLimitsOfShape
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor_preservesLimitsOfShape
+#check @TopCat.SingularCochainSheaf.sectionsFunctor_preservesZeroMorphisms
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor_preservesZeroMorphisms
+#check @TopCat.SingularCochainSheaf.sectionsIsKernel
+#print axioms TopCat.SingularCochainSheaf.sectionsIsKernel
+#check @TopCat.SingularCochainSheaf.evaluatedSectionsIso
+#print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso
+#check @TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#check @TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
+#print axioms TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
+#check @TopCat.SingularCochainSheaf.isFlasque_restriction
+#print axioms TopCat.SingularCochainSheaf.isFlasque_restriction
+#check @TopCat.SingularCochainSheaf.resolution_isAcyclicFor_freeOpen
+#print axioms TopCat.SingularCochainSheaf.resolution_isAcyclicFor_freeOpen
+#check @TopCat.SingularCochainSheaf.injectiveResolution_isAcyclicFor
+#print axioms TopCat.SingularCochainSheaf.injectiveResolution_isAcyclicFor
+#check @TopCat.SingularCochainSheaf.toInjectiveResolutionHom
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
+#check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
+#print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
