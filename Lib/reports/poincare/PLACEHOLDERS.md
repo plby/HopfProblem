@@ -5,7 +5,7 @@ hypothesis, where it is consumed, what it says, and what is missing to discharge
 
 ## P-1 `PoincareDuality.IsPoincareDuality hn μ` — Poincaré duality for closed oriented manifolds
 
-**Status: DISCHARGED** (Stage 6, seat stage6-lib-poincare, commit recorded in `STAGE6.md`, B-N21).
+**Status: DISCHARGED** (Stage 6, seat stage6-lib-poincare, B-N21, commit `256a897a`).
 The structure stays as the interface; it is inhabited by
 `PoincareDuality.isPoincareDuality` (`Orientation/DualityUnions.lean`, closed oriented `M` with
 `[SecondCountableTopology M]`) and by `PoincareDuality.isPoincareDuality_of_compactSpace` (no
