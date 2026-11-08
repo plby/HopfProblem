@@ -2439,6 +2439,37 @@ theorem comparison_coefficient (X : TopCat.{0}) {A B : AddCommGrpCat.{0}} (e : A
 
 end SingularComparison
 
+section Cofinal
+
+/-- Cofinal lift-and-kill criterion: if every neighbourhood contains a smaller one on which the
+evaluation is bijective, the induced map out of the stalk is an isomorphism. -/
+theorem cofinalEvaluation_isIso {X : TopCat.{u}}
+    (F : TopCat.Presheaf AddCommGrpCat.{u} X) (x : X) (A : AddCommGrpCat.{u})
+    (D : CompatibleNeighborhoodEvaluation F x A)
+    (hlocal : ∀ (U : Opens X) (_hx : x ∈ U),
+      ∃ (V : Opens X) (_hVU : V ≤ U) (hxV : x ∈ V), Function.Bijective (D.app ⟨V, hxV⟩)) :
+    IsIso (CompatibleNeighborhoodEvaluation.stalkMap F x A D) :=
+  CompatibleNeighborhoodEvaluation.stalkMap_isIso_of_cofinal F x A D hlocal
+
+/-- In positive degree, a cofinal supply of neighbourhoods on which restriction to the fibre is
+bijective makes the canonical stalk-to-fibre map an isomorphism. -/
+theorem positiveCofinal_isIso {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    [T2Space X] [T1Space Y] (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A)) (n : ℕ)
+    (hlocal : ∀ (U : Opens Y) (_hy : y ∈ U),
+      ∃ (V : Opens Y) (_hVU : V ≤ U) (hyV : y ∈ V),
+        Function.Bijective
+          (cohomologyEvaluation (fibreInclusion f y)
+            (fibreInclusion_isClosedMap f y) (fibreInclusion_finite_fibres f y)
+            (TopCat.ConstantSheaf.pushforwardHom A (fibreInclusion f y))
+            ((Opens.map f).obj V)
+            (fibre_mem_preimage (fibreInclusion f y) f y
+              (map_fibreInclusion f y) V hyV) (n + 1))) :
+    IsIso (canonicalStalkToFibrePositive f y A I n) :=
+  canonicalStalkToFibrePositive_isIso_of_cofinal_bijective f y A I n hlocal
+
+end Cofinal
+
 end ConstantCohomologyNaturality
 
 end

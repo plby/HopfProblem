@@ -17334,3 +17334,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.coefficientMap_apply
 #check @ConstantCohomologyNaturality.comparison_coefficient
 #print axioms ConstantCohomologyNaturality.comparison_coefficient
+#check @ConstantCohomologyNaturality.cofinalEvaluation_isIso
+#print axioms ConstantCohomologyNaturality.cofinalEvaluation_isIso
+#check @ConstantCohomologyNaturality.positiveCofinal_isIso
+#print axioms ConstantCohomologyNaturality.positiveCofinal_isIso
