@@ -88,8 +88,11 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
 * **B-N08, B-N09 done** (`Orientation/Orientation.lean`, `8555edc6`).
 * **B-N19 done** (`Orientation/SimplexGenerator.lean`, `e63e57d5`).
 * **B-N03, B-N04 done** (`Relative/Excision.lean`, `SingularCochains/Relative.lean`, `Relative/MayerVietoris.lean`, `9295942c`).
-* **B-N31 done** (`Algebra/Homology/FiniteCyclicTotal.lean`).
-* **Gate at `4f0cf512`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9713
-  jobs)`, 7787 probes within the three axioms.
-* **Next.** B-N02 (carrier-controlled small-chain homotopy equivalence), B-N06 (Ext term), B-N29.
+* **B-N31 done** (`Algebra/Homology/FiniteCyclicTotal.lean`, `2a65c8b9`).
+* **Gate at `2a65c8b9`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9720
+  jobs)`, 7912 probes within the three axioms; `lake.sh build Shared Center Center.Proof.AxiomAudit
+  W4W1` → `Build completed successfully (10072 jobs)`, 2461 probes, none outside; `lake.sh build
+  Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9775 jobs)`; isolation grep
+  empty; `git diff --check a3544ccf HEAD` clean; census ratchet PASS 38 <= 1648.
+* **Not inhabited.** B-N02, B-N06, B-N29 (effort; see `STAGE6.md`). No returns.
 * **Blocked.** Nothing.
