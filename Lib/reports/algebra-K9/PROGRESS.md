@@ -1,0 +1,25 @@
+# K9 selected round trip — Stage 6 progress
+
+Model: Claude Opus 5.5 (effort: high). Branch `seat/stage6-algebra-K9`, worktree
+`/home/goblin/hopf-stage6-algebra-K9`, started at `a82f0aae` (center/native).
+Ledger `CENTER_NATIVE_SELECTED_ROUND_TRIP_LEDGER.md` SHA-256
+`e809ee7a70d170ba875baec4bba529e899f5c365d583bde66aec8363f1c54592` (verified 2026-11-08T23:28).
+
+Resume recipe: the frozen signatures and representation bodies are in ledger §2 (grep the
+`### ChallengeNode Nxx` heading; skip the `<details>` witness blocks) and, assembled with
+`sorry` bodies, in `/home/goblin/seats/align-algebra-K9/scratch/amendment/SelectedRoundTripProduction_InterfaceCheck.lean`
+(lines 250–1074, production namespaces). Order of boundaries: ledger §3.
+
+## Done
+
+| Boundary | Nodes | Commit |
+|---|---|---|
+| B01 | N01 | (this commit) |
+
+## Next
+
+B02 (N02, N03: existing suppliers, check only), B03 (N04).
+
+## Blocked / returned
+
+None.

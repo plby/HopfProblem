@@ -228,6 +228,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.Algebra.SelectedRoundTrip
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5890,3 +5891,7 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
 #check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
 #print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N01) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
+#print axioms Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
