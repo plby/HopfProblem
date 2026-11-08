@@ -17780,3 +17780,21 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.homology_finite
 #check PoincareDuality.cohomology_finite
 #print axioms PoincareDuality.cohomology_finite
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.SixManifold` -/
+
+#check PoincareDuality.sixManifold_homology_subsingleton_of_cohomology
+#print axioms PoincareDuality.sixManifold_homology_subsingleton_of_cohomology
+#check PoincareDuality.sixManifold_highHomology_of_lowHomology
+#print axioms PoincareDuality.sixManifold_highHomology_of_lowHomology
+#check PoincareDuality.sixManifold_middleHomology_of_lowCohomology
+#print axioms PoincareDuality.sixManifold_middleHomology_of_lowCohomology
+#check PoincareDuality.sixManifold_sphereHomology
+#print axioms PoincareDuality.sixManifold_sphereHomology
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.SheafConsequences` -/
+
+#check PoincareDuality.singularCohomology_subsingleton_of_integralSheaf
+#print axioms PoincareDuality.singularCohomology_subsingleton_of_integralSheaf

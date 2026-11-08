@@ -60,6 +60,8 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMayerVietoris
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
 import Lib.AlgebraicTopology.SingularHomology.Orientation.TopEvaluation
 import Lib.AlgebraicTopology.SingularHomology.Orientation.FiniteGeneration
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SixManifold
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SheafConsequences
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
 import Lib.AlgebraicTopology.SingularHomology.Coproduct

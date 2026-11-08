@@ -79,10 +79,11 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
 * **B-N21 done** (`Orientation/DualityUnions.lean`): Poincaré duality with compact supports for
   second countable oriented manifolds and `isPoincareDuality` for closed ones — **P-1 DISCHARGED**.
 * **B-N25 done** (`Orientation/TopEvaluation.lean`, `7a26e236`).
-* **B-N22 done** (`Orientation/FiniteGeneration.lean`): `homology_finite`, `cohomology_finite`.
+* **B-N22 done** (`Orientation/FiniteGeneration.lean`, `4f336076`): `homology_finite`, `cohomology_finite`.
+* **B-N33 done** (`Orientation/SixManifold.lean`, `Orientation/SheafConsequences.lean`).
 * **Gate at `4f0cf512`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9713
   jobs)`, 7787 probes within the three axioms.
 * **Next.** B-N02, B-N03, B-N04 (homotopy-equivalence strengthenings), B-N06 (Ext term), B-N08,
   B-N09 (orientation covering), B-N19 (identity simplex generator), then the consequences
-  B-N23, B-N24, B-N26, B-N28, B-N29, B-N31, B-N33.
+  B-N23, B-N24, B-N26, B-N28, B-N29, B-N31.
 * **Blocked.** Nothing.
