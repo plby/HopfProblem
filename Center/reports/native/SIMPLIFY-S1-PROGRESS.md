@@ -110,21 +110,29 @@ logs, `lean.sh`/`lake.sh` env wrappers, `mkprobe.py`, `mkax.py`, `addaudit.py`):
 `Center/Native/FinitePointSpecialization.lean` (registered in `Center.lean`, probes in
 `Center/Proof/AxiomAudit.lean`).
 
-Updated 2026-11-08T22:14+01:00.
+Updated 2026-11-08T22:55+01:00.
 
 ### Done
 
 - N14 (W14): `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`,
   `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`,
   `epsilon`, `epsilon_apply`. Commit: see git log `(S1-N14)`.
+- N15 (W15): the 17 outputs (`puncture` … `sliceEvaluation_change`). `nu` is evaluation at the
+  chosen punctured point `puncturedPoint` of `sliceEvaluation`; `sliceEvaluation_eq` (independence
+  of the point), bijectivity through `toLocalSystem` + `translateSection` (r ≥ 1) and
+  `zeroClass` + `constantClass` (r = 0); `specialization_square` through `sliceHomotopy`.
+  Commit: see git log `(S1-N15)`.
 
 ### Next
 
-N15 (nu, nearby stalk, specialization), N16, N18, N19, in that order. Plan for `nu`: define it as
-evaluation at a chosen punctured point `z₀` of the slice formula of `nu_fibre_evaluation`
-(`sliceEvaluation`), independent of the point by local constancy on the connected punctured disc;
-bijective onto `invariants i r` through `regularSheafIso` (r ≥ 1, via a cyclic-component argument
-on the punctured disc) and directly in degree 0 (`R⁰f_* = f_*`).
+N16 (injectivity from `coverPullback_injective_manifold` and `epsilon`; range directly), N18
+(`regularGenerator` = image of the generator of `TorusInvariants`, identified with γ, q, h;
+`regularRestriction` via `toLocalSystem`/`regularSheafIso` of the restriction of global regular
+sections), N19.
+
+Performance note for a resuming agent: in this file, state lemmas with a *variable* base point
+(`y : regularOpen`, `y : CompactBase`) and combine `have`s by `Eq.trans`/`congrArg`; rewriting
+or `rfl` across `regularMkOpen e` ↔ `baseMk z` forms times out.
 
 ### Blocked
 

@@ -5821,3 +5821,40 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Specialization.epsilon
 #check @Center.Native.FinitePoint.Specialization.epsilon_apply
 #print axioms Center.Native.FinitePoint.Specialization.epsilon_apply
+
+/-! ## `Center.Native.FinitePointSpecialization` (N15) -/
+
+#check @Center.Native.FinitePoint.Specialization.puncture
+#print axioms Center.Native.FinitePoint.Specialization.puncture
+#check @Center.Native.FinitePoint.Specialization.puncture_le
+#print axioms Center.Native.FinitePoint.Specialization.puncture_le
+#check @Center.Native.FinitePoint.Specialization.puncture_mono
+#print axioms Center.Native.FinitePoint.Specialization.puncture_mono
+#check @Center.Native.FinitePoint.Specialization.PuncturedSections
+#print axioms Center.Native.FinitePoint.Specialization.PuncturedSections
+#check @Center.Native.FinitePoint.Specialization.nu
+#print axioms Center.Native.FinitePoint.Specialization.nu
+#check @Center.Native.FinitePoint.Specialization.nu_fibre_evaluation
+#print axioms Center.Native.FinitePoint.Specialization.nu_fibre_evaluation
+#check @Center.Native.FinitePoint.Specialization.nu_restrict
+#print axioms Center.Native.FinitePoint.Specialization.nu_restrict
+#check @Center.Native.FinitePoint.Specialization.nearbyPresheaf
+#print axioms Center.Native.FinitePoint.Specialization.nearbyPresheaf
+#check @Center.Native.FinitePoint.Specialization.nearbyUnit
+#print axioms Center.Native.FinitePoint.Specialization.nearbyUnit
+#check @Center.Native.FinitePoint.Specialization.nearbyCoordinates
+#print axioms Center.Native.FinitePoint.Specialization.nearbyCoordinates
+#check @Center.Native.FinitePoint.Specialization.nearbyCoordinates_germ
+#print axioms Center.Native.FinitePoint.Specialization.nearbyCoordinates_germ
+#check @Center.Native.FinitePoint.Specialization.specialization
+#print axioms Center.Native.FinitePoint.Specialization.specialization
+#check @Center.Native.FinitePoint.Specialization.specialization_square
+#print axioms Center.Native.FinitePoint.Specialization.specialization_square
+#check @Center.Native.FinitePoint.Specialization.specialization_unique
+#print axioms Center.Native.FinitePoint.Specialization.specialization_unique
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation_nu
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_nu
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation_change
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_change
