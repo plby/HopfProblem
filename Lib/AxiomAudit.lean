@@ -17270,3 +17270,14 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.isZero_of_stalks
 #check @MonoidHom.intCharacter_eq_zero_of_isOfFinOrder
 #print axioms MonoidHom.intCharacter_eq_zero_of_isOfFinOrder
+/-! ## `Lib.Topology.Connected.Preimage` (forward-page N02) -/
+#check @Topology.connectedSpace_of_closed_surjective_connectedFibres
+#print axioms Topology.connectedSpace_of_closed_surjective_connectedFibres
+#check @Topology.isConnected_preimage_of_closed_connectedFibres
+#print axioms Topology.isConnected_preimage_of_closed_connectedFibres
+#check @Topology.pathConnectedSpace_of_closed_surjective_connectedFibres
+#print axioms Topology.pathConnectedSpace_of_closed_surjective_connectedFibres
+#check @Topology.locallyPathConnectedSpace_of_locallyContractible
+#print axioms Topology.locallyPathConnectedSpace_of_locallyContractible
+#check @Topology.isPathConnected_preimage_open_of_proper_connectedFibres
+#print axioms Topology.isPathConnected_preimage_open_of_proper_connectedFibres

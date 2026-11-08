@@ -989,6 +989,7 @@ import Lib.Topology.Collar.Scalar
 import Lib.Geometry.Complex.Cusp.BlockSignReindex
 import Lib.Topology.Homotopy.Translation
 import Lib.GroupTheory.Characters.Integral
+import Lib.Topology.Connected.Preimage
 
 /-!
 # Reusable V10 Section 6 library

@@ -9,13 +9,14 @@ Order: N01, N02, N03, N03a, N03b, N03c, N03d, N06, N06a (one commit per node).
 
 ## Done
 - N01 — `Lib/Topology/Homotopy/Translation.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean`
-  (appended), `Lib/GroupTheory/Characters/Integral.lean` (new); commit: see `git log` (subject "N01").
+  (appended), `Lib/GroupTheory/Characters/Integral.lean` (new); commit 4158dbde.
+- N02 — `Lib/Topology/Connected/Preimage.lean` (new); commit: the commit carrying this line.
 
 ## In progress
-- N02 — `Lib/Topology/Connected/Preimage.lean` (new).
+- N03 — `Center/Native/ForwardPageGeometry.lean` (new).
 
 ## Next
-- N03 … N06a in order.
+- N03a … N06a in order.
 
 ## Blocked
 - none.
