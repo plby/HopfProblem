@@ -17363,3 +17363,121 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+/-! ## `Lib.AlgebraicTopology.SingularCochains.H1Character` (forward-page N16) -/
+#check @AlgebraicTopology.SingularCochains.homologyZero_projective
+#print axioms AlgebraicTopology.SingularCochains.homologyZero_projective
+#check @AlgebraicTopology.SingularCochains.h1EvaluationIso
+#print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso
+#check @AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
+#print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_eval
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_eval
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_loop
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_loop
+#check @AlgebraicTopology.SingularCochains.h1_ext_loops
+#print axioms AlgebraicTopology.SingularCochains.h1_ext_loops
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.AllOpenComparison` (forward-page N17) -/
+#check @TopCat.SingularCochainSheaf.sectionsComplexOnOpen
+#print axioms TopCat.SingularCochainSheaf.sectionsComplexOnOpen
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_f
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_f
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_restrict
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_restrict
+#check @TopCat.SingularCochainSheaf.normalSpace_opens_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.normalSpace_opens_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.isFlasque_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.isFlasque_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.resolution_isAcyclic_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.resolution_isAcyclic_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenIso
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenIso
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenIso_unit
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenIso_unit
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenMap
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenMap
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenMap_isIso
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenMap_isIso
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_comp_sectionsOnOpenMap
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_comp_sectionsOnOpenMap
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.InjectiveComparison` (forward-page N18) -/
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDescFZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDescFZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne_zero_comm
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne_zero_comm
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDesc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDesc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDesc_f_zero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDesc_f_zero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopy
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopy
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution_augmentation
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_augmentation
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.InjectiveComparison` (forward-page N18a) -/
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#check @CochainComplex.isIso_homologyMap_zero_of_isKernel
+#print axioms CochainComplex.isIso_homologyMap_zero_of_isKernel
+#check @TopCat.SingularCochainSheaf.sectionsComplex
+#print axioms TopCat.SingularCochainSheaf.sectionsComplex
+#check @TopCat.SingularCochainSheaf.sectionsMap
+#print axioms TopCat.SingularCochainSheaf.sectionsMap
+#check @TopCat.SingularCochainSheaf.sectionsMap_restrict
+#print axioms TopCat.SingularCochainSheaf.sectionsMap_restrict
+#check @TopCat.SingularCochainSheaf.sectionsFunctor
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor
+#check @TopCat.SingularCochainSheaf.sectionsFunctor_preservesLimitsOfShape
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor_preservesLimitsOfShape
+#check @TopCat.SingularCochainSheaf.sectionsFunctor_preservesZeroMorphisms
+#print axioms TopCat.SingularCochainSheaf.sectionsFunctor_preservesZeroMorphisms
+#check @TopCat.SingularCochainSheaf.sectionsIsKernel
+#print axioms TopCat.SingularCochainSheaf.sectionsIsKernel
+#check @TopCat.SingularCochainSheaf.evaluatedSectionsIso
+#print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso
+#check @TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#check @TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
+#print axioms TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
+#check @TopCat.SingularCochainSheaf.isFlasque_restriction
+#print axioms TopCat.SingularCochainSheaf.isFlasque_restriction
+#check @TopCat.SingularCochainSheaf.resolution_isAcyclicFor_freeOpen
+#print axioms TopCat.SingularCochainSheaf.resolution_isAcyclicFor_freeOpen
+#check @TopCat.SingularCochainSheaf.injectiveResolution_isAcyclicFor
+#print axioms TopCat.SingularCochainSheaf.injectiveResolution_isAcyclicFor
+#check @TopCat.SingularCochainSheaf.toInjectiveResolutionHom
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
+#check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
+#print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
