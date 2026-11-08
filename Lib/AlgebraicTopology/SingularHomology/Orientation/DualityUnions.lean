@@ -591,4 +591,315 @@ theorem duality_of_increasingUnion {M : Type} [TopologicalSpace M] {n : ℕ}
 
 end Increasing
 
+/-! ### Duality for open subsets -/
+
+section OpenSubsets
+
+variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [T2Space M]
+
+/-- An open `U ⊆ M`, as an open subset of an open `W ⊇ U`. -/
+def subOpens (W U : TopologicalSpace.Opens M) : TopologicalSpace.Opens W :=
+  ⟨Subtype.val ⁻¹' (U : Set M), U.isOpen.preimage continuous_subtype_val⟩
+
+/-- The open subset `U` of `W` is homeomorphic to `U`. -/
+def subOpensHomeomorph (W U : TopologicalSpace.Opens M) (hUW : U ≤ W) : subOpens W U ≃ₜ U where
+  toFun x := ⟨x.val.val, x.prop⟩
+  invFun y := ⟨⟨y.val, hUW y.prop⟩, y.prop⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+
+/-- **Duality restricts along inclusions**: duality for `U` (with the orientation restricted from
+`M`) is duality for `U` as an open subset of `W ⊇ U` (with the orientation restricted from `W`). -/
+theorem duality_subOpens_of_le (hn : 2 ≤ n) (μ : Orientation M n)
+    {U W : TopologicalSpace.Opens M} (hUW : U ≤ W)
+    (hU : IsCompactSupportDuality hn (restrictOrientation μ U)) :
+    IsCompactSupportDuality hn (restrictOrientation (restrictOrientation μ W) (subOpens W U)) := by
+  refine (isCompactSupportDuality_iff_of_homeomorph hn (subOpensHomeomorph W U hUW) _ _ ?_).mpr hU
+  intro x
+  refine localPull_cancel (subOpensHomeomorph W U hUW : C(subOpens W U, U))
+    (subtypeInclusion (U : Set M)) (subOpensHomeomorph W U hUW).isOpenEmbedding
+    U.isOpen.isOpenEmbedding_subtypeVal _ _ μ (fun x => ?_) (localPull_restrictOrientation μ U) x
+  have h1 := localPull_restrictOrientation (restrictOrientation μ W) (subOpens W U) x
+  have h2 := localPull_restrictOrientation μ W x.val
+  refine (localPull_comp (subtypeInclusion ((subOpens W U : TopologicalSpace.Opens W) : Set W))
+    (subtypeInclusion (W : Set M)) (subOpens W U).isOpen.isOpenEmbedding_subtypeVal
+    W.isOpen.isOpenEmbedding_subtypeVal x n _).trans ?_
+  rw [h1]
+  exact h2
+
+/-- **Duality for the union of two open subsets.** -/
+theorem dualityOpens_union (hn : 2 ≤ n) (μ : Orientation M n) (U V : TopologicalSpace.Opens M)
+    (hU : IsCompactSupportDuality hn (restrictOrientation μ U))
+    (hV : IsCompactSupportDuality hn (restrictOrientation μ V))
+    (hUV : IsCompactSupportDuality hn (restrictOrientation μ (U ⊓ V))) :
+    IsCompactSupportDuality hn (restrictOrientation μ (U ⊔ V)) := by
+  have hcover : ((subOpens (U ⊔ V) U : TopologicalSpace.Opens ↥(U ⊔ V)) : Set ↥(U ⊔ V)) ∪
+      (subOpens (U ⊔ V) V : TopologicalSpace.Opens ↥(U ⊔ V)) = Set.univ := by
+    apply eq_univ_of_forall
+    intro x
+    exact x.prop
+  have hinf : subOpens (U ⊔ V) U ⊓ subOpens (U ⊔ V) V = subOpens (U ⊔ V) (U ⊓ V) := rfl
+  refine duality_of_union hn _ (subOpens (U ⊔ V) U) (subOpens (U ⊔ V) V) hcover
+    (duality_subOpens_of_le hn μ le_sup_left hU) (duality_subOpens_of_le hn μ le_sup_right hV) ?_
+  rw [hinf]
+  exact duality_subOpens_of_le hn μ (inf_le_left.trans le_sup_left) hUV
+
+/-- **Duality for an increasing union of open subsets.** -/
+theorem dualityOpens_iSup (hn : 2 ≤ n) (μ : Orientation M n) (U : ℕ → TopologicalSpace.Opens M)
+    (hmono : Monotone U) (hU : ∀ i, IsCompactSupportDuality hn (restrictOrientation μ (U i))) :
+    IsCompactSupportDuality hn (restrictOrientation μ (⨆ i, U i)) := by
+  refine duality_of_increasingUnion hn _ (fun i => subOpens (⨆ i, U i) (U i))
+    (fun i j hij => fun x hx => hmono hij hx) ?_
+    (fun i => duality_subOpens_of_le hn μ (le_iSup U i) (hU i))
+  apply eq_univ_of_forall
+  intro x
+  have hx := x.prop
+  change (x : M) ∈ ((⨆ i, U i : TopologicalSpace.Opens M) : Set M) at hx
+  rw [TopologicalSpace.Opens.coe_iSup, mem_iUnion] at hx
+  rw [mem_iUnion]
+  exact hx
+
+/-- Duality for an empty open subset. -/
+theorem dualityOpens_of_eq_empty (hn : 2 ≤ n) (μ : Orientation M n) (W : TopologicalSpace.Opens M)
+    (hW : (W : Set M) = ∅) : IsCompactSupportDuality hn (restrictOrientation μ W) := by
+  have : IsEmpty W := ⟨fun x => by
+    have hx := x.prop
+    change (x : M) ∈ (W : Set M) at hx
+    rw [hW] at hx
+    exact hx⟩
+  exact isCompactSupportDuality_of_isEmpty hn _
+
+/-- Duality for the whole manifold is duality for `⊤`. -/
+theorem duality_of_top (hn : 2 ≤ n) (μ : Orientation M n)
+    (h : IsCompactSupportDuality hn (restrictOrientation μ ⊤)) : IsCompactSupportDuality hn μ :=
+  (isCompactSupportDuality_iff_of_homeomorph (X := ↥(⊤ : TopologicalSpace.Opens M)) hn
+    (Homeomorph.Set.univ M : (⊤ : TopologicalSpace.Opens M) ≃ₜ M) _ μ
+    (fun x => localPull_restrictOrientation μ ⊤ x)).mp h
+
+end OpenSubsets
+
+/-! ### Acyclic manifolds and homology balls -/
+
+section Acyclic
+
+variable {X : Type} [TopologicalSpace X] {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
+  [T2Space X]
+
+theorem relativeHomology_ball_subsingleton (hn : 2 ≤ n) {C : Set X}
+    (hball : ∀ i, IsHomologyBall X i C) {c : X} (hc : c ∈ C) (k : ℕ) (hk : k ≠ n) :
+    Subsingleton (RelativeHomology X Cᶜ k) :=
+  haveI := localHomology_subsingleton hn c k hk
+  (hball k c hc).1.subsingleton
+
+/-- `H_n(X, X ∖ C) ≅ ℤ` for a homology ball `C ∋ c`. -/
+def relativeHomologyBallEquiv (hn : 2 ≤ n) {C : Set X} (hball : ∀ i, IsHomologyBall X i C)
+    {c : X} (hc : c ∈ C) : RelativeHomology X Cᶜ n ≃ₗ[ℤ] ℤ :=
+  (LinearEquiv.ofBijective _ (hball n c hc)).trans (Classical.choice (localHomology_equiv_int hn c))
+
+theorem relativeHomology_ball_projective (hn : 2 ≤ n) {C : Set X}
+    (hball : ∀ i, IsHomologyBall X i C) {c : X} (hc : c ∈ C) (k : ℕ) :
+    Module.Projective ℤ (RelativeHomology X Cᶜ k) := by
+  by_cases hk : k = n
+  · subst hk
+    exact projective_of_equiv_int (relativeHomologyBallEquiv hn hball hc)
+  · have := relativeHomology_ball_subsingleton hn hball hc k hk
+    exact projective_of_subsingleton
+
+theorem relativeCohomology_ball_subsingleton (hn : 2 ≤ n) {C : Set X}
+    (hball : ∀ i, IsHomologyBall X i C) {c : X} (hc : c ∈ C) (k : ℕ) (hk : k ≠ n) :
+    Subsingleton (RelativeCohomology X Cᶜ k) := by
+  cases k with
+  | zero =>
+    exact relativeCohomology_zero_subsingleton _ (relativeHomology_ball_subsingleton hn hball hc 0 hk)
+  | succ q =>
+    have := relativeHomology_ball_projective hn hball hc q
+    exact relativeCohomology_succ_subsingleton _ q
+      (relativeHomology_ball_subsingleton hn hball hc (q + 1) hk)
+
+/-- **The duality map of a homology ball in an acyclic manifold is bijective** (the degree count
+of Hatcher's case `M = ℝⁿ`, for a path-connected manifold with the homology of a point). -/
+theorem dualityMap_bijective_of_acyclic [PathConnectedSpace X] (hn : 2 ≤ n) (μ : Orientation X n)
+    (hacyc : ∀ l, l ≠ 0 → Subsingleton (SingularHomology X l)) {C : Set X} (hC : IsCompact C)
+    (hball : ∀ i, IsHomologyBall X i C) (hne : C.Nonempty) (k l : ℕ) (h : k + l = n) :
+    Function.Bijective (dualityMap hn μ hC k l h) := by
+  obtain ⟨c, hc⟩ := hne
+  cases l with
+  | zero =>
+    have hk : k = n := by omega
+    subst hk
+    obtain ⟨q, rfl⟩ : ∃ q, k = q + 1 := ⟨k - 1, by omega⟩
+    have hε := (SingularHomology.connectedHomologyZeroEquiv X).bijective
+    have := relativeHomology_ball_projective hn hball hc q
+    have huct : Function.Bijective (cohomologyEvaluation intCoeff (relativeComplex X Cᶜ) q) :=
+      (ConcreteCategory.isIso_iff_bijective _).mp (cohomologyEvaluation_relative_isIso _ q)
+    have hspan : Submodule.span ℤ {compactClass hn μ hC} = ⊤ := by
+      rw [← isGenerator_localRestriction_iff (hball (q + 1)) hc, ← pointRestriction_eq_localRestriction,
+        pointRestriction_compactClass]
+      exact μ.isGenerator c
+    have hunit : IsUnit (relativeHomologyBallEquiv hn hball hc (compactClass hn μ hC)) :=
+      Ideal.span_singleton_eq_top.mp
+        ((span_singleton_eq_top_iff_of_linearEquiv (relativeHomologyBallEquiv hn hball hc) _).mpr hspan)
+    have hev := evalAt_bijective (relativeHomologyBallEquiv hn hball hc) _ hunit
+    have hcomp : ∀ φ, SingularHomology.connectedHomologyZeroEquiv X
+        (dualityMap hn μ hC (q + 1) 0 h φ) =
+        (fun f : RelativeHomology X Cᶜ (q + 1) →+ ℤ => f (compactClass hn μ hC))
+          (cohomologyEvaluation intCoeff (relativeComplex X Cᶜ) q φ) := by
+      intro φ
+      obtain ⟨ψ, rfl⟩ := cocycleClass_surjective _ (q + 1) φ
+      obtain ⟨z, hz, hzc⟩ := relativeHomologyClass_surjective Cᶜ (q + 1) (compactClass hn μ hC)
+      rw [dualityMap_apply, ← hzc, augmentation_relativeCap_top]
+      change _ = cohomologyEvaluation intCoeff _ q (positiveCocycleClass _ q (ofCocycle _ (q + 1) ψ))
+        (HomologicalComplex.ChainCycleLift.cycleClass _ (q + 1) (relativeCycle _ (q + 1) z hz))
+      rw [cohomologyEvaluation_cocycle_cycle, positiveCocycleValue_eq_literal_val]
+      rfl
+    have hcomp' : (SingularHomology.connectedHomologyZeroEquiv X ∘ dualityMap hn μ hC (q + 1) 0 h) =
+        (fun f : RelativeHomology X Cᶜ (q + 1) →+ ℤ => f (compactClass hn μ hC)) ∘
+          cohomologyEvaluation intCoeff (relativeComplex X Cᶜ) q :=
+      funext hcomp
+    have hbij := hev.comp huct
+    rw [← hcomp'] at hbij
+    exact ⟨fun x y hxy => hbij.1 (by simp only [Function.comp_apply, hxy]),
+      fun y => by
+        obtain ⟨x, hx⟩ := hbij.2 (SingularHomology.connectedHomologyZeroEquiv _ y)
+        exact ⟨x, (SingularHomology.connectedHomologyZeroEquiv _).injective hx⟩⟩
+  | succ l =>
+    have hdom := relativeCohomology_ball_subsingleton hn hball hc k (by omega)
+    have hcod := hacyc (l + 1) (by omega)
+    exact ⟨fun x y _ => Subsingleton.elim x y, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
+
+end Acyclic
+
+/-! ### Chart-convex open sets -/
+
+section ChartConvexOpen
+
+/-- A compact subset of an open convex subset of a finite-dimensional space lies in the convex hull
+of a finite subset of it. -/
+theorem exists_finset_convexHull {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {W : Set E} (hW : IsOpen W) {S : Set E} (hS : IsCompact S)
+    (hSW : S ⊆ W) : ∃ F : Finset E, (F : Set E) ⊆ W ∧ S ⊆ convexHull ℝ (F : Set E) := by
+  classical
+  have hb : ∀ y : S, ∃ b : AffineBasis (Fin (Module.finrank ℝ E + 1)) ℝ E,
+      (y : E) ∈ interior (convexHull ℝ (range b)) ∧ convexHull ℝ (range b) ⊆ W :=
+    fun y => exists_mem_interior_convexHull_affineBasis (hW.mem_nhds (hSW y.2))
+  choose b hby hbW using hb
+  obtain ⟨t, ht⟩ := hS.elim_finite_subcover (fun y : S => interior (convexHull ℝ (range (b y))))
+    (fun _ => isOpen_interior) (fun y hy => mem_iUnion.mpr ⟨⟨y, hy⟩, hby ⟨y, hy⟩⟩)
+  refine ⟨t.biUnion fun y => Finset.univ.image (b y), ?_, ?_⟩
+  · intro x hx
+    simp only [Finset.coe_biUnion, Finset.coe_image, Finset.coe_univ, image_univ, mem_iUnion] at hx
+    obtain ⟨y, -, hxy⟩ := hx
+    exact hbW y (subset_convexHull ℝ _ hxy)
+  · intro x hx
+    obtain ⟨y, hyt, hxy⟩ := mem_iUnion₂.mp (ht hx)
+    refine convexHull_mono ?_ (interior_subset hxy)
+    intro z hz
+    simp only [Finset.coe_biUnion, Finset.coe_image, Finset.coe_univ, image_univ, mem_iUnion]
+    exact ⟨y, hyt, hz⟩
+
+variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [T2Space M]
+
+/-- An open `U ⊆ M` is **chart-convex** for a chart `e` if it is the inverse image of an open
+convex subset of `e.target`. -/
+def IsChartConvexOpen (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
+    (U : TopologicalSpace.Opens M) : Prop :=
+  ∃ W : Set (EuclideanSpace ℝ (Fin n)), Convex ℝ W ∧ IsOpen W ∧ W ⊆ e.target ∧
+    (U : Set M) = e.symm '' W
+
+omit [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] in
+theorem IsChartConvexOpen.inf {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    {U V : TopologicalSpace.Opens M} (hU : IsChartConvexOpen e U) (hV : IsChartConvexOpen e V) :
+    IsChartConvexOpen e (U ⊓ V) := by
+  obtain ⟨W₁, hc₁, ho₁, ht₁, h₁⟩ := hU
+  obtain ⟨W₂, hc₂, ho₂, ht₂, h₂⟩ := hV
+  refine ⟨W₁ ∩ W₂, hc₁.inter hc₂, ho₁.inter ho₂, inter_subset_left.trans ht₁, ?_⟩
+  change (U : Set M) ∩ V = _
+  rw [h₁, h₂, ← e.symm.injOn.image_inter (by rw [e.symm_source]; exact ht₁)
+    (by rw [e.symm_source]; exact ht₂)]
+
+/-- **The base case**: duality for a chart-convex open set (Hatcher, Theorem 3.35, the case of a
+convex open subset of `ℝⁿ`). -/
+theorem duality_of_isChartConvexOpen (hn : 2 ≤ n) (μ : Orientation M n)
+    {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {U : TopologicalSpace.Opens M}
+    (hU : IsChartConvexOpen e U) : IsCompactSupportDuality hn (restrictOrientation μ U) := by
+  obtain ⟨W, hconv, hopen, hWt, hUW⟩ := hU
+  rcases W.eq_empty_or_nonempty with hW0 | ⟨p, hp⟩
+  · exact dualityOpens_of_eq_empty hn μ U (by rw [hUW, hW0, image_empty])
+  -- the chart identifies `U` with the convex set `W`
+  have hmemU : ∀ x : U, ∃ w ∈ W, e.symm w = x := by
+    intro x
+    have hx := x.prop
+    change (x : M) ∈ (U : Set M) at hx
+    rw [hUW] at hx
+    exact hx
+  have hsource : ∀ x : U, (x : M) ∈ e.source := by
+    intro x
+    obtain ⟨w, hw, hwx⟩ := hmemU x
+    rw [← hwx]
+    exact e.map_target (hWt hw)
+  have hmapW : ∀ x : U, e x ∈ W := by
+    intro x
+    obtain ⟨w, hw, hwx⟩ := hmemU x
+    rw [← hwx, e.right_inv (hWt hw)]
+    exact hw
+  have hmemW : ∀ w : W, e.symm w ∈ (U : Set M) := fun w => by
+    rw [hUW]
+    exact ⟨w, w.2, rfl⟩
+  let φ : U ≃ₜ W :=
+    { toFun := fun x => ⟨e x, hmapW x⟩
+      invFun := fun w => ⟨e.symm w, hmemW w⟩
+      left_inv := fun x => Subtype.ext (e.left_inv (hsource x))
+      right_inv := fun w => Subtype.ext (e.right_inv (hWt w.2))
+      continuous_toFun := (e.continuousOn.comp_continuous continuous_subtype_val hsource).subtype_mk _
+      continuous_invFun := (e.continuousOn_symm.comp_continuous continuous_subtype_val
+        (fun w => hWt w.2)).subtype_mk _ }
+  have hcontr : ContractibleSpace W := hconv.contractibleSpace ⟨p, hp⟩
+  have hpath : PathConnectedSpace U := φ.symm.surjective.pathConnectedSpace φ.symm.continuous
+  have hacyc : ∀ l, l ≠ 0 → Subsingleton (SingularHomology U l) := fun l hl => by
+    have := SingularHomology.contractible_homology_subsingleton W l hl
+    exact (SingularHomology.homeomorphHomologyEquiv φ l).injective.subsingleton
+  -- cofinal chart-convex homology balls
+  let P : Compacts U → Prop := fun C => (∀ i, IsHomologyBall U i C) ∧ (C : Set U).Nonempty
+  have hcof : ∀ K : Compacts U, ∃ C, K ≤ C ∧ P C := by
+    intro K
+    have hKc : IsCompact (e '' (Subtype.val '' (K : Set U)) ∪ {e (e.symm p)}) :=
+      ((K.isCompact.image continuous_subtype_val).image_of_continuousOn
+        (e.continuousOn.mono (by rintro _ ⟨x, -, rfl⟩; exact hsource x))).union isCompact_singleton
+    have hKW : e '' (Subtype.val '' (K : Set U)) ∪ {e (e.symm p)} ⊆ W := by
+      rintro _ (⟨_, ⟨x, -, rfl⟩, rfl⟩ | h)
+      · exact hmapW x
+      · rw [mem_singleton_iff] at h
+        rw [h, e.right_inv (hWt hp)]
+        exact hp
+    obtain ⟨F, hFW, hKF⟩ := exists_finset_convexHull hopen hKc hKW
+    set Q := convexHull ℝ (F : Set (EuclideanSpace ℝ (Fin n)))
+    have hQW : Q ⊆ W := convexHull_min hFW hconv
+    have hQc : IsCompact Q := F.finite_toSet.isCompact_convexHull (𝕜 := ℝ)
+    have hcc : IsChartConvex e (e.symm '' Q) := ⟨Q, convex_convexHull ℝ _, hQc, hQW.trans hWt, rfl⟩
+    have hCU : e.symm '' Q ⊆ (U : Set M) := by
+      rw [hUW]
+      exact image_mono hQW
+    refine ⟨compactsIn U ⟨e.symm '' Q, hcc.isCompact⟩ hCU, ?_, ?_, ?_⟩
+    · intro x hx
+      change (x : M) ∈ e.symm '' Q
+      refine ⟨e x, hKF (Or.inl ⟨x, ⟨x, hx, rfl⟩, rfl⟩), e.left_inv (hsource x)⟩
+    · intro i
+      exact (isHomologyBall_trace_iff U.isOpen hcc.isCompact.isClosed.isOpen_compl hCU i).mpr
+        (hcc.isHomologyBall i)
+    · refine ⟨⟨e.symm p, hmemW ⟨p, hp⟩⟩, ?_⟩
+      change e.symm p ∈ e.symm '' Q
+      exact ⟨p, hKF (Or.inr (by rw [e.right_inv (hWt hp)]; rfl)), rfl⟩
+  refine ⟨fun k l h => limitDualityMap_bijective_of_cofinal hn _ k l h P hcof
+      (fun C hC => dualityMap_bijective_of_acyclic hn _ hacyc C.isCompact hC.1 hC.2 k l h),
+    fun q hq => compactSupport_subsingleton_of_cofinal q P hcof (fun C hC => ?_),
+    fun q hq => hacyc q (by omega)⟩
+  obtain ⟨c, hc⟩ := hC.2
+  exact relativeCohomology_ball_subsingleton hn hC.1 hc q (by omega)
+
+end ChartConvexOpen
+
 end PoincareDuality
