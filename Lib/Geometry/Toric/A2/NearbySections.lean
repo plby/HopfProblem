@@ -767,17 +767,3 @@ theorem nearbyTargetCoordinates_germ [ModelHypotheses] (b : Fin 5) (ε : ℝ) (h
   rfl
 
 end Geometry.Toric.A2
-
-
-
-
-
-
-
-
-
-
-
-
-
-

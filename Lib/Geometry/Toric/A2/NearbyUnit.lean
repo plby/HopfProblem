@@ -181,4 +181,3 @@ theorem fibreClassGerm_evaluation [ModelHypotheses] (n : ℕ) (ε : ℝ)
   exact (Hpull_comp_apply _ _ n _).trans (by rw [hk]; rfl)
 
 end Geometry.Toric.A2
-

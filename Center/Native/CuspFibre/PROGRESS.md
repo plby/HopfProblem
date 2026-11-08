@@ -75,10 +75,15 @@ census record extracts).
   `modelStalkCoordinates_evaluation`, `fibreClassGerm`, `fibreClassGerm_evaluation`.  The ninth,
   `nearbyUnit_eq_specialization`, is returned (see below).
 
-### In progress
-- B52 (N52, `Center/Native/CuspFibre/NearbyUnit.lean`, CHARGED): next.  The model statement of
-  the returned N50 output can be proved in that centre file (where `specializationIso` is
-  visible) and used for N52; record it in the receipt as available for Stage 5.
+  Commit c4c40dd0.
+- Receipt continuation and final checks: commits 2e6e12d9 and the following one.
+
+### Next (fresh seat)
+- B52 (N52, `Center/Native/CuspFibre/NearbyUnit.lean`, CHARGED, 0/12): plan in the receipt
+  section "Not done (deferred for size, no obstacle found)" of
+  `Center/reports/native/CUSP-FIBRE-STAGE6.md` (native family = model over `Φ`, `κ`; generic sector
+  machinery or open base change; N51 for `nativeNearbyUnitIso`).  The model statement of the
+  returned N50 output can be proved in that centre file (where `specializationIso` is visible).
 
 ### Returns (this seat)
 - N50 `nearbyUnit_eq_specialization` (Stage 5, dependency placement): its statement names N38's

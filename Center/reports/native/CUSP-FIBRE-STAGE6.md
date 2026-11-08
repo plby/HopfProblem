@@ -1182,3 +1182,52 @@ new public declaration (also appended to `Lib/AxiomAudit.lean` / `Center/Proof/A
   destination `Lib/Geometry/Toric/A2/NearbyUnit.lean` cannot import it.  Options for Stage 5: place
   this one output CHARGED in a centre file, or move the CF2 chain to `Lib`.  The other 8 outputs
   of N50 are in place.
+
+### Not done (deferred for size, no obstacle found)
+
+- **B52 (N52, 0/12).** No mathematical or interface obstacle; not started for lack of session
+  room.  Plan: the native family over the cusp neighbourhood is the model over the disc, uniformly
+  in the framing: `projection_capInclusion` gives `f_ℓ ∘ capInclusion ℓ = capProjection`, and
+  `capProjection = Φ ∘ capHeight` for `Φ(0) = cusp`, `Φ(t) = baseCuspEnd(1/2)(angle t, |t|)`, an open
+  embedding of the disc of radius `1/2` onto `nativeCuspOpen (1/2)`; with `nativeCapEquiv`
+  (`capHeight ∘ nativeCapEquiv = q`) the native tube is the model tube over `Φ`.  Either (a) state
+  the sector machinery of `LocalSystem.lean`/`NearbySections.lean` (`sectorSection`,
+  `sectorValue_isLocallyConstant`, overlap, gluing over the two slit discs, nearby evaluation)
+  for a family modelled on the cap through `(Φ, κ)` and instantiate it natively, using the generic
+  `comparison_stalkToFibre_germ`, `stalkToFibre_isIso_of_cofinalRetractions`,
+  `derivedNeighborhoodSection_germ`; or (b) prove that higher direct images commute with restriction
+  to opens of the base and transport along `(Φ, κ)`.  `nativeNearbyFibreHomeo` is the transported
+  `nearbyFibreHomeo` up to the translation `isotopy 0` of `native_marking` (homotopic to the
+  identity); `nativeNearbyUnitIso` follows from `nearbyRestrictionIsoOfSingletonComplement` (N51)
+  once the stalk unit at the cusp is an isomorphism, which is `nativeNearbyUnit_eq_specialization`
+  with `nativeSpecialization` and `nativeStalkEquivAll` isomorphisms.  The model statement of the
+  returned N50 output is provable in a centre file from `specialization_eq_collapse`
+  (`Center/Native/CuspFibre/InwardSpecialization.lean`), `fibreClassGerm_evaluation`,
+  `puncturedSectionsCoordinates_evaluation` and `nearbyTargetCoordinates_germ`.
+
+### Final check lines (seat `stage6-cusp-stalk`, head before this receipt commit `2e6e12d9` + EOF fix)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (10228 jobs).`; 10447 `#print axioms` lines, all within
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9771 jobs).`
+- Isolation greps (`--include='*.lean'`): `Lib/` imports nothing of Shared/Hopf/Center/W4W1/Unused;
+  `Shared/` nothing of Hopf/Center; `Center/` nothing of Hopf — all empty.  Forbidden-declaration
+  grep (`sorry`, `axiom`, `native_decide`, `maxHeartbeats`, `opaque`) over the changed `.lean` files:
+  empty.
+- `git diff --check c0242c33 HEAD` — clean (after removing two blank lines at end of file).
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`
+  — `closure of Center.Native.mathoverflow_1973_of_native_realization: 118940 constants, 0 from modules with prefix Hopf`.
+
+### Simpler mathematics
+
+The degree-zero comparison would be simpler if `allDegreeComparison` were defined as
+`ConstantCohomologyNaturality.comparison` (now proved equal): naturality in every degree is then
+available without the separate finite-closed degree-zero and positive-degree routes.  The local
+constancy of a section over a sector needs no constant-sheaf isomorphism: the sector section of
+its value has the same germ at one point, hence near it (`sectorValue_isLocallyConstant`); the
+N32 isomorphism `sectorLocalSystemIso` is a consequence, not an input, of the N49 computation.
+
+Summary: B32, B47, B48, B49 complete; B50 8/9 (one output returned to Stage 5); B52 not started.
+Model: Claude Opus 5.5, effort high.
