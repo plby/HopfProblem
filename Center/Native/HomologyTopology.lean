@@ -43,4 +43,47 @@ theorem nativeTopology_zero :
   ⟨inferInstance, inferInstance, inferInstance, toric_simplyConnectedSpace_zero,
     native_locallyContractibleSpace_zero, native_metrizableSpace_zero⟩
 
+/-- Every fibre of the projection of the zero member is connected: over a regular point it is
+the torus `T⁴`, over a translate of the cone point `pᵢ` the quotient `T⁴/Cᵢ`, and over the cusp
+the central fibre `W` of the cap. -/
+theorem isConnected_fibre_zero (y : CompactBase) :
+    IsConnected ((toricProjection 0) ⁻¹' {y}) := by
+  rw [isConnected_iff_connectedSpace]
+  induction y using OnePoint.rec with
+  | infty =>
+    have := CuspFibre.nativeModelHypotheses
+    have e := (CuspFibre.nativeFibreEquiv.trans (CuspFibre.projectionFibreHomeo 0))
+    exact e.surjective.connectedSpace e.continuous
+  | coe b =>
+    induction b using Quotient.inductionOn with
+    | h z =>
+      by_cases hz : z ∈ regularLocus
+      · obtain ⟨U, hU, hzU⟩ := exists_isFreeOpen_mem hz
+        have e := regularFibreHomeo 0 hU ⟨z, hzU⟩
+        exact e.surjective.connectedSpace e.continuous
+      · obtain ⟨i, g, rfl⟩ := CharacterSection.exists_eq_smul_point_of_notMem_regularLocus hz
+        have hb : ((Quotient.mk _ (g • FinitePoint.Charts.point i) : BaseOrbifold) :
+            CompactBase) = FinitePoint.Charts.basePoint i := by
+          show ((baseMk (g • FinitePoint.Charts.point i) : BaseOrbifold) : CompactBase) =
+            (baseMk (FinitePoint.Charts.point i) : CompactBase)
+          congr 1
+          exact Quotient.sound ⟨g, rfl⟩
+        rw [hb]
+        have e := FinitePoint.Charts.fibreHomeo 0 i
+        exact e.surjective.connectedSpace e.continuous
+
+/-- The topological input C1 at framing zero: the projection of the zero member is continuous,
+proper and surjective with connected fibres, and the zero member is locally contractible and
+Hausdorff with every open subspace paracompact. -/
+theorem projectionTopology_zero : ForwardPage.ProjectionTopology 0 := by
+  have hT2 : T2Space (ToricClosed 0) := closedCenter.t2Space 0
+  have hcpt : CompactSpace (ToricClosed 0) := closedCenter.compactSpace 0
+  have hmet : MetrizableSpace (ToricClosed 0) := native_metrizableSpace_zero
+  refine ⟨continuous_toricProjection 0, (continuous_toricProjection 0).isProperMap,
+    fun y => ?_, isConnected_fibre_zero, native_locallyContractibleSpace_zero, fun U => ?_, hT2⟩
+  · obtain ⟨x, hx⟩ := (isConnected_fibre_zero y).nonempty
+    exact ⟨x, hx⟩
+  · let _ := metrizableSpaceMetric U
+    infer_instance
+
 end Center.Native.Homology

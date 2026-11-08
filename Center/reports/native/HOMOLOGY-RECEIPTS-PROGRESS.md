@@ -8,10 +8,11 @@ Worklist: ledger §3 (boundaries H01…H27 in the §3 `order`). A boundary liste
 hash is the commit that carries that line.
 
 ## Done
-- H01 (N01, `Center/Native/HomologyTopology.lean`)
+- H01 (N01, `Center/Native/HomologyTopology.lean`): 427db512
+- H02 (N01a, same file; helper `isConnected_fibre_zero`)
 
 ## In progress
-- H02 (N01a)
+- H03 (N03)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

@@ -5984,3 +5984,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyTopology` (homology receipts N01) -/
 #check @Center.Native.Homology.nativeTopology_zero
 #print axioms Center.Native.Homology.nativeTopology_zero
+/-! ## `Center.Native.HomologyTopology` (homology receipts N01a) -/
+#check @Center.Native.Homology.isConnected_fibre_zero
+#print axioms Center.Native.Homology.isConnected_fibre_zero
+#check @Center.Native.Homology.projectionTopology_zero
+#print axioms Center.Native.Homology.projectionTopology_zero
