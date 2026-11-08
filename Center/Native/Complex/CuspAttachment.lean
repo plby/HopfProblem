@@ -1330,6 +1330,31 @@ end
 end
 
 noncomputable section
+open Set Function _root_.Topology Manifold
+open scoped ContDiff Matrix
+namespace Center.Native.Complex
+open ComplexGeometry ComplexGeometry.CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+/-- (PC) A corrected filling is puncture compatible when its punctured identification is the
+identity of dense-torus coordinates: the class of the dense-torus point `t` of the native periodic
+fan goes to the class of `t` in the corrected cusp quotient. -/
+def C5CorrectedFilling.PunctureCompatible
+    {c : ℂ} {hc : AdmissibleConstant c} (F : C5CorrectedFilling c hc) : Prop :=
+  letI := nativeFilledToricAction c hc F.radius (le_of_lt F.smaller)
+  ∀ (t : ToricOpen 2 F.radius)
+    (ht : (F.height (F.quotient
+      (Quotient.mk _ (denseTorusPoint Center.Native.Complex.CuspFilling.nativePeriodicFan F.radius t)))).val ≠ 0),
+    (F.punctured ⟨F.quotient
+      (Quotient.mk _ (denseTorusPoint Center.Native.Complex.CuspFilling.nativePeriodicFan F.radius t)), ht⟩).val =
+      cuspToricMk (nativeCuspPeriodData c hc)
+        ⟨t.val, ⟨t.property.1, t.property.2.1,
+          t.property.2.2.trans F.smaller⟩⟩
+
+end Center.Native.Complex
+end
+
+noncomputable section
 open Set Function Topology Manifold
 open scoped ContDiff Matrix
 namespace Center.Native.Complex.CuspFilling

@@ -23,10 +23,25 @@ namespace Center.Native.Complex.FixedCarrier
 open Center.Native
 open ComplexGeometry
 
+/-- The chosen common-height comparison of the natural cap with the corrected filling, together
+with the puncture compatibility of its filling. -/
+def initialPunctureComparison
+    (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
+    {D : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc //
+      D.attachment.filling.PunctureCompatible} :=
+  Classical.choice
+    (Center.Native.Complex.CuspFilling.native_filled_comparison_puncture_exists c hc)
+
 /-- The chosen common-height comparison of the natural cap with the corrected filling. -/
 def initialComparison (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
     Center.Native.Complex.CuspFilling.NativeFilledComparison c hc :=
-  Classical.choice (Center.Native.Complex.CuspFilling.native_filled_comparison_exists c hc)
+  (initialPunctureComparison c hc).val
+
+/-- The filling of the chosen comparison is puncture compatible. -/
+theorem initialComparison_punctureCompatible
+    (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
+    (initialComparison c hc).attachment.filling.PunctureCompatible :=
+  (initialPunctureComparison c hc).property
 
 /-- The attachment of the native end to the punctured filling carried by the chosen comparison. -/
 def initialAttachment (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :

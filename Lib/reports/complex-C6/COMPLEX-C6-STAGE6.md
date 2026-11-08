@@ -1007,3 +1007,80 @@ blank separator), all in `Unused`; 24 audit lines and 3 headings moved; 3 root/a
 
 Nothing for this packet. The owner items carried by the amendment (direct annular descent, all-+1
 chart signs, homology-only endpoint, one fan) are untouched.
+
+## Puncture-compatibility packet — 2026-11-09
+
+Seat `seat/stage6-complex-C5-C6-puncture` (Claude Opus 5.5, effort high) from `a3544ccf`. Contracts
+verified before editing (SHA-256): C6 ledger
+`3e818bed34ce97db60c3f5b716f5f800c33036c98b0903e58cad971cdb5a0bdf` (record N11), C5 ledger
+`fc226c86b6dabb074216e3573645f6bfe739a4119f55c379230edfa74909365f` (record N22); `git rev-parse HEAD`
+= `a3544ccf49db65ce1bef3a8e7f45737d5840d259`. Worklist: §5 of
+`~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`, in order. Boundary 1 (C5 N22,
+`3582aadb`) is receipted in `Lib/reports/complex-C5/COMPLEX-C5-STAGE6.md`, section of the same name.
+No edit under `Hopf/`, `Shared/`, `W4W1/`, `Lib/` (Lean); no ledger edit; no registered hypothesis.
+
+### Boundary 2 — C6 N11 (`21933f81`)
+
+- `Center/Native/Complex/MarkedAttachment.lean`: `initialPunctureComparison` is the one choice
+  `Classical.choice (native_filled_comparison_puncture_exists c hc)`; `initialComparison c hc :=
+  (initialPunctureComparison c hc).val`; `initialComparison_punctureCompatible :=
+  (initialPunctureComparison c hc).property`. `initialAttachment` and `initialAttachment_eq` are
+  byte-unchanged. The weak `native_filled_comparison_exists` is no longer consumed here.
+- Forgetful equation `initialComparison c hc = (initialPunctureComparison c hc).val := rfl` checked as
+  an `example` in `Center/Proof/AxiomAudit.lean` (C6-N11 block) and in a separate importer.
+- Audit: pairs for `initialPunctureComparison` and `initialComparison_punctureCompatible` added to the
+  C6-N11 block.
+- Focused check: `lake.sh build Center.Native.Complex.MarkedAttachment` — `Build completed
+  successfully (9154 jobs).`
+- `#check` agrees with the record's five certificates (`initialPunctureComparison : (c : ℂ) → (hc :
+  AdmissibleConstant c) → { D // D.attachment.filling.PunctureCompatible }`; the other four as
+  recorded, the three old ones with their old types).
+- Axioms: all five outputs `[propext, Classical.choice, Quot.sound]`.
+
+### Boundary 3 — consumer rebuild (no source change; this receipt commit)
+
+Fresh census `git grep -n -w initialComparison -- '*.lean'` agrees with the amendment receipt §4:
+`MarkedAttachment.lean` (provider, `initialAttachment`, `initialAttachment_eq`, and now
+`initialComparison_punctureCompatible`), `AnalyticCenterData.lean:40,46,47`
+(`constructedAnalyticCenterData`, `constructedAnalyticCenterData_atlases`), the audit. The rebuilt
+consumers keep their public types with no edit: `RestrictedComparisonSpec`, `restrictedComparison_exists`,
+`comparisonAnalyticCenterData`, `comparisonAnalyticCenterData_spec` (RestrictedComparison),
+`constructedAnalyticCenterData`, `constructedAnalyticCenterData_atlases`, `selectedAnalyticCenterData`
+(AnalyticCenterData), `constructedAnalyticRealization`, `nativeAnalyticRealization`
+(NativeRealization). `lake.sh build Center.Native.Complex.RestrictedComparison
+Center.Native.Complex.AnalyticCenterData Center.Native.Complex.NativeRealization` — `Build completed
+successfully (9164 jobs).` (rebuilt `CuspFraming`, `CompletedCuspComparison`, `RestrictedComparison`,
+`AnalyticCenterData`, `FixedCarrierAtlas`, `NativeRealization`). K9 N15 `datumComparison` is not
+landed at this head; nothing to recheck.
+
+### Final checks (head `21933f81`; the receipt commit changes no Lean file)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10219 jobs).`; 10206 `depends on axioms` reports (10202 + the four
+  new probes), each within `[propext, Classical.choice, Quot.sound]` (parsed across wrapped lines); no
+  `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9763 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation (`--include='*.lean'`): `Lib` → `Shared|Hopf|Center|W4W1` 0; `Shared` → `Hopf|Center` 0;
+  `Center` → `Hopf` 0; `Center` → `W4W1` 0; `Unused` imported only inside `Unused/` and `Unused.lean`.
+- No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added; `git diff --check a3544ccf HEAD`
+  clean.
+
+### Closure lines (`scripts/closure_count.lean` from `W4W1.NativeCircuit`; total / `Hopf` / `Shared.Proof.LCP` / `Unused`)
+
+- `Center.Native.mathoverflow_1973_of_native_realization`: **118944 / 0 / 0 / 0** (118940 before).
+- `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization`: **85725 / 0 / 0 / 0** (85721 before).
+
+The +4 is exact: the full closures were dumped at HEAD and, after temporarily restoring the four
+`a3544ccf` sources and rebuilding `W4W1.NativeCircuit`, at the old sources (then restored and
+rebuilt); the set difference, identical for both roots, is
+`+ C5CorrectedFilling.PunctureCompatible`, `+ PunctureCompatible._proof_1`, `+ PunctureCompatible._proof_2`,
+`+ C5CorrectedFilling.quotient` (the projection, first used by the predicate),
+`+ native_filled_comparison_puncture_exists`, `+ initialPunctureComparison`,
+`− native_filled_comparison_exists`, `− native_filled_comparison_at_radius` (the selection no longer
+goes through the weak existence). The selection changes a value, not a type.
+
+### Open
+
+Nothing for this packet. K10 removability, the derived biholomorphisms and gluing evaluation consume
+`initialComparison_punctureCompatible` in later packets.

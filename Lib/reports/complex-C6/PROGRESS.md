@@ -149,3 +149,25 @@ section "Dead-annulus archive packet — 2026-11-02" in `COMPLEX-C6-STAGE6.md`.
 - In progress: nothing.
 - Next: coordinator merges.
 - Blocked: nothing.
+
+## Puncture-compatibility packet 2026-11-09
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-C5-C6-puncture` from `a3544ccf`.
+Frozen contracts verified before editing: C5 ledger `fc226c86…365f`, C6 ledger `3e818bed…bdf`.
+Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`.
+
+- Done: boundary 1 (C5 N22), see the C5 PROGRESS block of the same date.
+- Done: boundary 2 (C6 N11) — `initialPunctureComparison` chosen once from
+  `native_filled_comparison_puncture_exists`, `initialComparison := (…).val`,
+  `initialComparison_punctureCompatible := (…).property`; `initialAttachment`, `initialAttachment_eq`
+  unchanged; forgetful equation by `rfl` in `Center/Proof/AxiomAudit.lean` (commit
+  "feat(Center): choose the initial comparison with its puncture compatibility").
+- Done: boundary 3 — consumer rebuild, no source change: `RestrictedComparison`, `AnalyticCenterData`,
+  `NativeRealization` green, public types unchanged (commit "docs(reports): receipt for the
+  puncture-compatible initial comparison").
+- Done: final gate at `21933f81` — 10219 / 9763 jobs, 10206 axiom reports in the allowed set, census 38,
+  isolation 0, diff-check clean; closures 118944 / 85725 (+4 each, explained in the receipt), each 0
+  `Hopf`, 0 `Shared.Proof.LCP`, 0 `Unused`.
+- In progress: nothing.
+- Next: coordinator merges; K10 Stage 6 consumes `initialComparison_punctureCompatible`.
+- Blocked: nothing.

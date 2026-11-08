@@ -3445,3 +3445,45 @@ and the signed annular comparison) moved verbatim to `Unused`; the C6 restricted
 consuming C5 N28 (`psi`, `psi_isotopy`, `endR`, `capPoint`, …) as frozen in the C5 ledger
 `ccd4510e…274a`. Seat `seat/stage6-complex-dead-annulus` (Claude Opus 5.5, effort high); full receipt
 in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section "Dead-annulus archive packet — 2026-11-02".
+
+## Puncture-compatibility packet — 2026-11-09
+
+Seat `seat/stage6-complex-C5-C6-puncture` (Claude Opus 5.5, effort high) from `a3544ccf`. Contracts
+verified before editing (SHA-256): C5 ledger
+`fc226c86b6dabb074216e3573645f6bfe739a4119f55c379230edfa74909365f` (record N22), C6 ledger
+`3e818bed34ce97db60c3f5b716f5f800c33036c98b0903e58cad971cdb5a0bdf` (record N11); `git rev-parse HEAD`
+= `a3544ccf49db65ce1bef3a8e7f45737d5840d259`. Worklist: §5 of
+`~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`. The C6 half and the shared final
+checks are in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, section of the same name.
+
+### Boundary 1 — C5 N22 (`3582aadb`)
+
+- `Center/Native/Complex/CuspAttachment.lean`: new section after `nativeFilling`/`nativeFilling_punctured`
+  (end of `FillingDef`) with the ledger's exact context (`open Set Function _root_.Topology Manifold`,
+  `open scoped ContDiff Matrix`, namespace `Center.Native.Complex`, `open ComplexGeometry
+  ComplexGeometry.CuspFilling`, local `C5CorrectedFilling.topology`) and the predicate
+  `C5CorrectedFilling.PunctureCompatible`, body verbatim from the record. `C5CorrectedFilling` and
+  `NativeFilledComparison` unchanged.
+- `Center/Native/Complex/FilledCuspComparison.lean`: the private `native_filled_comparison_core` has the
+  record's private signature (final conjunct `D.attachment.filling.PunctureCompatible`). Its witness is
+  unchanged; the conjunct is the one-line
+  `hPC := fun t ht => nativeFilling_punctured c hc r₀ hr₀ hr₀D ρ hρ hρ0 hρlt 1 A (by norm_num) t ht`
+  for the same `nativeAttachmentOf … A` — the two checked reductions (quotient is identity on
+  representatives; `(nativeAttachmentOf …).filling = nativeFilling … 1 A _`) and proof irrelevance
+  of the radius bounds hold definitionally. The annular radius choice `ε / 2` is kept.
+  `native_filled_comparison_small` forgets the new conjunct (`⟨D, -, hD, -⟩`);
+  `native_filled_comparison_at_radius` (`hD.1`) and `native_filled_comparison_exists` are untouched;
+  all three statements unchanged. New `native_filled_comparison_puncture_exists` (after
+  `native_filled_comparison_exists`), statement verbatim.
+- Audit: `Center/Proof/AxiomAudit.lean`, two `#check`/`#print axioms` pairs after
+  `native_filled_comparison_small`.
+- Focused check: `lake.sh build Center.Native.Complex.CuspAttachment
+  Center.Native.Complex.FilledCuspComparison` — `Build completed successfully (9147 jobs).`, no
+  warning in either file.
+- `#check` (separate importer) agrees with the record's certificates:
+  `PunctureCompatible : {c : ℂ} → {hc : AdmissibleConstant c} → C5CorrectedFilling c hc → Prop`;
+  `native_filled_comparison_puncture_exists : ∀ (c : ℂ) (hc : AdmissibleConstant c),
+  Nonempty { D // D.attachment.filling.PunctureCompatible }`.
+- Axioms: both new outputs and the three retained corollaries `[propext, Classical.choice, Quot.sound]`.
+
+N22 now has 20 public outputs (18 retained, 2 added). No return.
