@@ -6105,3 +6105,11 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip
 #check @Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton
 #print axioms Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N24-N25) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.roundTrip_classTransport
+#print axioms Center.Native.Algebra.SelectedRoundTrip.roundTrip_classTransport
+#check @Center.Native.Algebra.SelectedRoundTrip.roundTrip_transport
+#print axioms Center.Native.Algebra.SelectedRoundTrip.roundTrip_transport
+#check @Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition
+#print axioms Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition

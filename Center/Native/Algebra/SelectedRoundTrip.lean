@@ -273,11 +273,27 @@ theorem presentationEquivalent_iff {C : CarrierSystem.{u}} (p q : SelectedPresen
   ⟨fun h => h.1, fun hd => ⟨hd, p.identification.trans q.identification.symm,
     fun x => by rw [Homeomorph.trans_apply, Homeomorph.apply_symm_apply]⟩⟩
 
+/-- A homeomorphism onto a complex manifold is a biholomorphism for the pulled-back atlas. -/
+private theorem transport_diffeo {X : Type z} {P : Type v} [TopologicalSpace X]
+    [TopologicalSpace P] (A : ChartedSpace E₃ X) (hA : letI := A; IsManifold 𝓘(ℂ,E₃) 1 X)
+    (ep : P ≃ₜ X) :
+    letI := A
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
+    ∃ h : Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) P X 1, h.toHomeomorph = ep := by
+  let _ : ChartedSpace E₃ X := A
+  let _ : ChartedSpace E₃ P := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
+  obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := E₃) ep.symm
+  have h₁ : ∀ y, e y = ep.symm y := fun y => congrArg (fun φ => φ y) he
+  refine ⟨e.symm, ?_⟩
+  ext x
+  rw [Diffeomorph.coe_toHomeomorph, ← ep.symm_apply_apply x, ← h₁, e.symm_apply_apply, h₁,
+    ep.symm_apply_apply]
+
 /-- Two pullbacks of one complex atlas along homeomorphisms are biholomorphic by the composite
 homeomorphism. -/
-private theorem transport_comparison {X P Q : Type} [TopologicalSpace X] [TopologicalSpace P]
-    [TopologicalSpace Q] (A : ChartedSpace E₃ X) (hA : letI := A; IsManifold 𝓘(ℂ,E₃) 1 X)
-    (ep : P ≃ₜ X) (eq : Q ≃ₜ X) :
+private theorem transport_comparison {X : Type z} {P : Type v} {Q : Type w} [TopologicalSpace X]
+    [TopologicalSpace P] [TopologicalSpace Q] (A : ChartedSpace E₃ X)
+    (hA : letI := A; IsManifold 𝓘(ℂ,E₃) 1 X) (ep : P ≃ₜ X) (eq : Q ≃ₜ X) :
     letI := A
     letI := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
     letI := ManifoldAtlasTransport.chartedSpace (H := E₃) eq.symm
@@ -285,15 +301,15 @@ private theorem transport_comparison {X P Q : Type} [TopologicalSpace X] [Topolo
   let _ : ChartedSpace E₃ X := A
   let _ : ChartedSpace E₃ P := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
   let _ : ChartedSpace E₃ Q := ManifoldAtlasTransport.chartedSpace (H := E₃) eq.symm
-  obtain ⟨e₁, he₁⟩ := ComplexManifold.transport_biholomorph (E := E₃) ep.symm
-  obtain ⟨e₂, he₂⟩ := ComplexManifold.transport_biholomorph (E := E₃) eq.symm
-  have h₁ : ∀ y, e₁ y = ep.symm y := fun y => congrArg (fun φ => φ y) he₁
-  have h₂ : ∀ y, e₂ y = eq.symm y := fun y => congrArg (fun φ => φ y) he₂
-  have h₁' : ∀ x, e₁.symm x = ep x := fun x => by
-    rw [← ep.symm_apply_apply x, ← h₁, e₁.symm_apply_apply, h₁, ep.symm_apply_apply]
-  refine ⟨e₁.symm.trans e₂, ?_⟩
+  obtain ⟨e₁, he₁⟩ := transport_diffeo A hA ep
+  obtain ⟨e₂, he₂⟩ := transport_diffeo A hA eq
+  have h₁ : ∀ y, e₁ y = ep y := fun y => congrArg (fun φ => φ y) he₁
+  have h₂ : ∀ y, e₂ y = eq y := fun y => congrArg (fun φ => φ y) he₂
+  have h₂' : ∀ x, e₂.symm x = eq.symm x := fun x => by
+    rw [← eq.apply_symm_apply x, ← h₂, e₂.symm_apply_apply, h₂, eq.apply_symm_apply]
+  refine ⟨e₁.trans e₂.symm, ?_⟩
   ext x
-  rw [Diffeomorph.coe_toHomeomorph, Diffeomorph.coe_trans, Function.comp_apply, h₁', h₂]
+  rw [Diffeomorph.coe_toHomeomorph, Diffeomorph.coe_trans, Function.comp_apply, h₁, h₂']
   rfl
 
 /-- Between two presentations of the same parameter, `ε_q⁻¹ ε_p` is a biholomorphism of the
@@ -645,5 +661,41 @@ theorem selected_round_trip (C : CarrierSystem.{u}) :
 theorem selected_fibre_singleton (C : CarrierSystem.{u}) (i : Fin 4) (d : Datum) :
     {x : Selected C i | nu C i x = d} = {q C i d} :=
   Equiv.normalForm_fibre (nu C i) d
+
+/-! ### Transport along a comparison -/
+
+/-- Conjugating the round trip by an identification of class sets gives the identity. -/
+theorem roundTrip_classTransport (C : CarrierSystem.{u}) {X : Type v}
+    (h : X ≃ W4Selected C) :
+    h.symm ∘ (f54 C ∘ f65 C ∘ f76 C ∘ f67 C ∘ f56 C ∘ f45 C) ∘ h = id := by
+  rw [(selected_round_trip C).2.2.2.2.2.2.1]
+  funext x
+  simp
+
+/-- Along a homeomorphism `h : X ≃ X₀`, the pulled-back selected atlas makes `h` biholomorphic,
+and the transported round trip `h⁻¹ ∘ id ∘ h` is the identity. -/
+theorem roundTrip_transport (d : Datum) {X : Type v} [TopologicalSpace X]
+    (h : X ≃ₜ closedCenter.Space 0) :
+    letI := (datumCenterData d).atlas
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) h.symm
+    ∃ e : Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) X (closedCenter.Space 0) 1,
+      e.toHomeomorph = h ∧ (h.symm ∘ id ∘ h : X → X) = id := by
+  obtain ⟨e, he⟩ := transport_diffeo (datumCenterData d).atlas (datumCenterData d).manifold h
+  exact ⟨e, he, funext fun x => h.symm_apply_apply x⟩
+
+/-- Two comparisons landing in the same retained analytic certificate differ by a biholomorphism
+of the pulled-back atlases commuting with the identifications. -/
+theorem sameTarget_transition (d : Datum) {X : Type v} {Y : Type w}
+    [TopologicalSpace X] [TopologicalSpace Y]
+    (h₁ : X ≃ₜ closedCenter.Space 0) (h₂ : Y ≃ₜ closedCenter.Space 0) :
+    letI := (datumCenterData d).atlas
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) h₁.symm
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) h₂.symm
+    ∃ e : Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) X Y 1,
+      e.toHomeomorph = h₁.trans h₂.symm ∧ ∀ x, h₂ (e x) = h₁ x := by
+  obtain ⟨e, he⟩ := transport_comparison (datumCenterData d).atlas (datumCenterData d).manifold
+    h₁ h₂
+  refine ⟨e, he, fun x => ?_⟩
+  rw [show e x = h₂.symm (h₁ x) from congrArg (fun φ => φ x) he, Homeomorph.apply_symm_apply]
 
 end Center.Native.Algebra.SelectedRoundTrip
