@@ -254,5 +254,8 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
   `TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero`; the record's `zeroComparison_value` is `rfl`
   for the direct construction; their equality is an open follow-up lemma.
 
+### Review fixes (2026-11-08)
+- Review §5 fixes 1–3 applied (`539f5e02`, `a0c95163`, `e686797e`); `lake.sh build Lib Lib.AxiomAudit` green; 40 recorded outputs and their axioms unchanged.
+
 ### Blocked / returned
 - none so far.

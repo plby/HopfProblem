@@ -887,7 +887,7 @@ Parallel constructions kept (input for a later consolidation seat):
 - `inverseImageRestrictionIso` ∥ `TopCat.Sheaf.OpenRestriction.pullbackRestrictionIso`
   (`Lib/Topology/Sheaves/OpenRestriction/StalkUnit.lean`) — kept because the recorded imports cannot reach the
   landed one.
-- `pathSimplex` / `edgeFace` ∥ `Hurewicz.SimplexPaths.pathSimplex` / `simplexFace`
+- `pathSimplex` / `edgeFace` ∥ `AlgebraicTopology.Hurewicz.pathSimplex` / `simplexFace`
   (`Lib/AlgebraicTopology/Hurewicz/SimplexPaths.lean`) — kept because the recorded imports cannot reach the
   landed ones.
 - `valueCochain` ∥ `TopCat.SingularCochainSheaf.zeroCochainOfFunction`
@@ -908,4 +908,28 @@ None. No mismatch with the frozen records; no statement found false.
 - Isolation greps (`--include='*.lean'`): nothing in `Lib/` imports Shared/Hopf/Center/W4W1/Unused; nothing in
   `Shared/` imports Hopf/Center; nothing in `Center/` imports Hopf — all empty.
 - `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check a3544ccf HEAD` — clean.
+
+### Review fixes (zero-context review `stage6-cone-sheaf-naturality-FABLE-REVIEW.md` §5, 2026-11-08)
+
+Model: Claude Opus 5.5 (effort low). Three minor fixes, one commit each, on top of `c0242c33`:
+
+- `539f5e02` — deleted the dead public helpers `restrictionAdjunction_unit_app` and
+  `unit_globalSections_transpose` (with its `set_option … in`) from
+  `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean`: introduced on this branch, referenced nowhere in
+  `Lib/ Shared/ Center/ W4W1/ Unused/`, never probed in `Lib/AxiomAudit.lean` (so no probe removed).
+  Output count: the 40 recorded public outputs (37 in `ConstantCohomologyNaturality`, 3 in
+  `EquivariantSliceComparison`) are unchanged — the two deleted declarations were unrecorded extras, not
+  outputs; the module's public declarations shrink by two. Focused check
+  `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality Lib.AxiomAudit` — exit 0; the 40 `#print axioms`
+  lines of the outputs are byte-identical to `c0242c33` (all `[propext, Classical.choice, Quot.sound]`).
+- `a0c95163` — `zeroComparison` beside `constantSheafCohomologyIsoSingularZero` noted (N43b bullet); equality
+  lemma queued in PROGRESS.
+- `e686797e` — parallel constructions listed under "Simpler mathematics".
+
+Final check lines after the fixes:
+
+- `lake.sh build Lib Lib.AxiomAudit` — exit 0, `Build completed successfully (9710 jobs).`; axiom tally unchanged
+  (7281 full, 217 `[propext, Quot.sound]`, 45 `[propext]`, 5 `[Quot.sound]`, 43 none; 0 `sorryAx`).
+- Isolation greps — all empty. `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
 - `git diff --check a3544ccf HEAD` — clean.
