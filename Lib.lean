@@ -515,6 +515,7 @@ import Lib.CategoryTheory.Abelian.RightDerived.Connecting
 import Lib.CategoryTheory.Abelian.Injective.ShortExact
 import Lib.CategoryTheory.Abelian.Injective.CompatibleResolution
 import Lib.CategoryTheory.Abelian.Injective.Ext
+import Lib.CategoryTheory.Abelian.Injective.ExtZeroHom
 import Lib.CategoryTheory.Abelian.CohomologicalDeltaFunctor.Basic
 import Lib.CategoryTheory.Abelian.CohomologicalDeltaFunctor.Ext
 import Lib.CategoryTheory.Abelian.CohomologicalDeltaFunctor.RightDerived
@@ -723,6 +724,7 @@ import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantNormalization
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantEvaluationBijective
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalCriterion
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalSingular
+import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalComparison
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CanonicalPositiveCofinalExt
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Stalk
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Neighborhood
@@ -754,6 +756,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.LocalExactPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.OpenRestriction
 import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.ComparisonPositive
+import Lib.Topology.Sheaves.SingularCochainSheaf.ZeroComparison
 import Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing
 import Lib.Topology.Sheaves.SingularCochainSheaf.Pullback.FiniteClosedPositive
 import Lib.Topology.Sheaves.ConstantProductPositiveFibreIndependence
@@ -809,6 +812,7 @@ import Lib.Geometry.Toric.A2.Retraction
 import Lib.Topology.Compactification.OnePoint.EndBasis
 import Lib.Topology.Gluing.CompletePreimage
 import Lib.Topology.Homotopy.CofinalRetraction
+import Lib.Topology.Homotopy.LocallyContractibleConnected
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 import Lib.Geometry.Toric.A2.LocalSystem
 import Lib.Geometry.Toric.A2.Surface

@@ -15,6 +15,37 @@ the ledger; read only that record), write its signatures verbatim into the recor
 destination file, prove them, `lake.sh build <module>`, `#print axioms` of every output,
 commit, update this file and the receipt.
 
+## Continuation: seat `stage6-cusp-stalk` (2026-11-08T23:01+01:00, Claude Opus 5.5, effort high)
+
+Branch `seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`; ledger
+`e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` (verified). Scope: N32 (rest),
+N47, N48, N49, N50, N52, in this order. Signature probe generator:
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/gen.py <node> <module>` (builds
+`example : ∀ binders, type := @name` and `rfl` checks of verbatim definition bodies from the
+census record extracts).
+
+### Done
+- B32 (N32 complete, 16/16): `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap` in `Lib/Geometry/Toric/A2/LocalSystem.lean` (commit titled
+  "prove the sector local system and its circuit monodromy").  FREE helpers:
+  `Lib/CategoryTheory/Abelian/Injective/ExtZeroHom.lean` (Ext⁰ = Hom normalization),
+  `Lib/Topology/Sheaves/SingularCochainSheaf/ZeroComparison.lean` (degree-zero comparison is the
+  value-cocycle map; the two Ext⁰ normalizations agree),
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalComparison.lean` (stalkToFibre on
+  germs through singular cohomology, bijectivity under cofinal data / cofinal retractions, actual
+  sections representing germs), `Lib/Topology/Homotopy/LocallyContractibleConnected.lean`
+  (verbatim move of `locallyConnectedSpace_of_locallyContractible` out of `CofinalSingular`).
+
+### In progress
+- B47 (N47): next.
+
+### Next
+- N47: `allDegreeComparison_zero_value` from `allDegreeComparison_eq_comparison` +
+  `zeroComparison_value` + `extFunctorObjZeroIsoGlobalSections_hom_app_eq`; existence/uniqueness
+  from `comparison_stalkToFibre_germ`, `exists_neighborhoodGerm_eq`, `neighborhoodGerm_restrict`;
+  isIso from `stalkToFibre_isIso_of_cofinalRetractions`.
+- N48, N49, N50, N52.
+
 ## Done (node ids, files, commits)
 - N01 `Lib/Geometry/Toric/A2/Model.lean` — 1006a6f3
 - N02 `Center/Native/CuspFibre/Geometry.lean` — 4779ffe8

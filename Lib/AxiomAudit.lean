@@ -17346,3 +17346,58 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N32 (sector local system) -/
+#check @Geometry.Toric.A2.sectorLocalSystemIso
+#print axioms Geometry.Toric.A2.sectorLocalSystemIso
+#check @Geometry.Toric.A2.sectorLocalSystemIso_stalk
+#print axioms Geometry.Toric.A2.sectorLocalSystemIso_stalk
+#check @Geometry.Toric.A2.sectorStalkEvaluation_overlap
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_overlap
+#print axioms CategoryTheory.InjectiveResolution.extMk_augmentation_eq_mk₀_id
+#print axioms CategoryTheory.Abelian.extFunctorObjZeroIsoCoyoneda_hom_app_mk₀
+#print axioms TopCat.SingularCochainSheaf.constantCochain_simplexChain
+#print axioms TopCat.SingularCochainSheaf.sheafAugmentation_app_top
+#print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.iCycles_extIsoHomologyZero
+#print axioms TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero_eq
+#print axioms TopCat.SingularCochainSheaf.extFunctorObjZeroIsoGlobalSections_hom_app_eq
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreToPreimage
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.comparison_stalkToFibre_germ
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.exists_neighborhoodGerm_eq
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.neighborhoodGerm_restrict
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.CofinalSingularData
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.stalkToFibre_bijective_of_cofinal
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.cofinalSingularData_of_cofinalRetractions
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.stalkToFibre_isIso_of_cofinalRetractions
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.derivedNeighborhoodSection
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.derivedNeighborhoodSection_germ
+#print axioms Geometry.Toric.A2.exists_contractible_open_of_charts
+#print axioms Geometry.Toric.A2.cap_open_locallyContractible
+#print axioms Geometry.Toric.A2.cap_open_contractible_basis
+#print axioms Geometry.Toric.A2.sectorFibre_contractible_basis
+#print axioms Geometry.Toric.A2.paramBall
+#print axioms Geometry.Toric.A2.segment_mem_ball
+#print axioms Geometry.Toric.A2.sectorBallRetraction
+#print axioms Geometry.Toric.A2.sectorBallHomotopy
+#print axioms Geometry.Toric.A2.sectorBallEquiv
+#print axioms Geometry.Toric.A2.sectorCofinalRetractions
+#print axioms Geometry.Toric.A2.allDegreeComparison_eq_comparison
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_isIso
+#print axioms Geometry.Toric.A2.openIntrinsicEquiv
+#print axioms Geometry.Toric.A2.openIntrinsicEquiv_apply
+#print axioms Geometry.Toric.A2.sectorCap
+#print axioms Geometry.Toric.A2.sectorProjection
+#print axioms Geometry.Toric.A2.sectorCap_locallyConnected
+#print axioms Geometry.Toric.A2.sectorClass
+#print axioms Geometry.Toric.A2.sectorSectionMap
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_unit
+#print axioms Geometry.Toric.A2.sectorProjection_fibre
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_evaluation
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_eq
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_isIso
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_isIso
+#print axioms Geometry.Toric.A2.sectorMark_add_nat
+#print axioms Geometry.Toric.A2.sectorMark_sub_nat
+#print axioms Geometry.Toric.A2.sectorMark_add_int

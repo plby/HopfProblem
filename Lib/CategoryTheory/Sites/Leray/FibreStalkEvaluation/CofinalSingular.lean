@@ -11,6 +11,7 @@ import Mathlib.Topology.Homotopy.LocallyContractible
 import Lib.Geometry.Toric.A2.LocalSystem
 import Lib.Geometry.Toric.A2.Model
 import Lib.Topology.Homotopy.CofinalRetraction
+import Lib.Topology.Homotopy.LocallyContractibleConnected
 
 /-!
 # The canonical stalk evaluation through singular cohomology
@@ -32,38 +33,6 @@ namespace Geometry.Toric.A2
 open CategoryTheory.Sheaf.Leray.FibreStalkEvaluation
 open CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre
 attribute [local instance] HasDerivedCategory.standard
-
-/-! ### Local connectedness of locally contractible spaces -/
-
-/-- A locally contractible space is locally connected: the track of a null-homotopy of the
-inclusion of a small neighbourhood is a preconnected neighbourhood. -/
-theorem locallyConnectedSpace_of_locallyContractible {X : Type*} [TopologicalSpace X]
-    (h : LocallyContractibleSpace X) : LocallyConnectedSpace X := by
-  rw [locallyConnectedSpace_iff_connected_subsets]
-  intro x U hU
-  obtain ⟨V, hVU, hV, c, H⟩ := h x U hU
-  obtain ⟨H⟩ := H
-  let path : V → Set X := fun v => (fun t : unitInterval => ((H (t, v) : U) : X)) '' univ
-  refine ⟨⋃ v, path v, ?_, ?_, ?_⟩
-  · refine Filter.mem_of_superset hV ?_
-    intro v hv
-    refine mem_iUnion.mpr ⟨⟨v, hv⟩, ⟨0, mem_univ _, ?_⟩⟩
-    show ((H (0, ⟨v, hv⟩) : U) : X) = v
-    rw [H.apply_zero]
-    rfl
-  · refine isPreconnected_iUnion ⟨(c : X), ?_⟩ ?_
-    · refine mem_iInter.mpr fun v => ⟨1, mem_univ _, ?_⟩
-      show ((H (1, v) : U) : X) = c
-      rw [H.apply_one]
-      rfl
-    · intro v
-      exact isPreconnected_univ.image _
-        (continuous_subtype_val.comp (H.continuous.comp (Continuous.prodMk continuous_id
-          continuous_const))).continuousOn
-  · intro y hy
-    obtain ⟨v, hv⟩ := mem_iUnion.mp hy
-    obtain ⟨t, -, rfl⟩ := hv
-    exact (H (t, v)).2
 
 /-! ### Degree zero values and the singular comparison on an open -/
 
