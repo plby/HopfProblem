@@ -17377,3 +17377,17 @@ is an evidence command rather than library content.
 #print axioms TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
 #check @TopCat.Presheaf.globalSection_mem_range_iff_cokernel
 #print axioms TopCat.Presheaf.globalSection_mem_range_iff_cokernel
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison`,
+`Lib.Topology.Sheaves.OpenRestriction.Cohomology` (forward-page N08) -/
+#check @TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit_comp
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit_comp
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit_bijective
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit_bijective
+#check @TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv
+#print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv
+#check @TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural
+#print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural

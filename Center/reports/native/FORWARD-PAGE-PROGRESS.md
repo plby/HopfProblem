@@ -51,15 +51,16 @@ Order: N07, N08, N08a, N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e (one 
 node listed under Done without a hash is the commit that carries that line.
 
 ## Done
-- N07: `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean`
-  (appended)
+- N07: 9de57ae5 — `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new),
+  `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended)
+- N08: `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new),
+  `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended)
 
 ## In progress
-- N08 (`Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` new,
-  `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` appended)
+- N08a (`Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean`, both new)
 
 ## Next
-- N08a, N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
+- N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
 
 ## Blocked
 - none
@@ -74,3 +75,10 @@ node listed under Done without a hash is the commit that carries that line.
   `hMap_bijective_of_subsingleton_kernel`, the cokernel window is Lib's
   `Ext.postcomp_f_two_bijective_of_subsingleton_quotient` (elaborated before `exact`: unifying it
   against the expected type first unfolds `Ext` and times out).
+- N08: the presheaf comparison is proved directly on cochains (Godement II.5.10): a morphism whose
+  sheafification is an isomorphism is locally bijective (`GrothendieckTopology.W_iff`,
+  `W.isLocallyInjective`, `W.isLocallySurjective`), its sectionwise kernel and cokernel presheaves
+  are locally zero, and `exists_refinement_pullback_eq_zero_of_isLocallyZero_of_isZero_empty` kills
+  their cochains on refinements. Lib's long exact Čech sequence is for sheaf sequences and is not
+  used. `terminalCohomologyEquiv` follows the recorded body; the file now imports
+  `Lib.Topology.Sheaves.Cohomology.AddCommGroup` for the group structure on `Sheaf.H`.

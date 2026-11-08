@@ -607,6 +607,7 @@ import Lib.Topology.Sheaves.Cohomology.Cech.LocalLifting
 import Lib.Topology.Sheaves.Cohomology.Cech.MultiplicityVanishing
 import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
 import Lib.Topology.Sheaves.Cohomology.Cech.ColimitCoefficients
+import Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact
