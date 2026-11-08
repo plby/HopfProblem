@@ -1629,6 +1629,27 @@ theorem zeroComparison_value (X : TopCat.{0}) (A : AddCommGrpCat.{0})
         (locallyConstantCocycle X A (zeroSections X A s)) :=
   rfl
 
+/-- The comparison `Hʳ(X; A) ≅ Hʳ_sing(X; A)` in every degree: the degree-zero comparison at
+`r = 0` and the augmentation comparison in positive degree. -/
+def comparison (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X] (r : ℕ) :
+    constantCohomology X A r ≅ (SingularCochains.complex X A).homology r :=
+  match r with
+  | 0 => zeroComparison X A hLC
+  | n + 1 => positiveComparison X A hLC n
+
+/-- The comparison in degree zero. -/
+theorem comparison_zero (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X] :
+    comparison X A hLC 0 = zeroComparison X A hLC :=
+  rfl
+
+/-- The comparison in positive degree. -/
+theorem comparison_succ (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X] (n : ℕ) :
+    comparison X A hLC (n + 1) = positiveComparison X A hLC n :=
+  rfl
+
 end SingularComparison
 
 end ConstantCohomologyNaturality

@@ -17320,3 +17320,9 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.zeroComparison
 #check @ConstantCohomologyNaturality.zeroComparison_value
 #print axioms ConstantCohomologyNaturality.zeroComparison_value
+#check @ConstantCohomologyNaturality.comparison
+#print axioms ConstantCohomologyNaturality.comparison
+#check @ConstantCohomologyNaturality.comparison_zero
+#print axioms ConstantCohomologyNaturality.comparison_zero
+#check @ConstantCohomologyNaturality.comparison_succ
+#print axioms ConstantCohomologyNaturality.comparison_succ
