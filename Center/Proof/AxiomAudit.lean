@@ -227,6 +227,7 @@ import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
+import Center.Native.ForwardPageGeometry
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5808,3 +5809,84 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03) -/
+#check @Center.Native.ForwardPage.ProjectionTopology
+#print axioms Center.Native.ForwardPage.ProjectionTopology
+#check @Center.Native.ForwardPage.projection_topology
+#print axioms Center.Native.ForwardPage.projection_topology
+#check @Center.Native.ForwardPage.directImage
+#print axioms Center.Native.ForwardPage.directImage
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03a) -/
+#check @Center.Native.ForwardPage.piece
+#print axioms Center.Native.ForwardPage.piece
+#check @Center.Native.ForwardPage.pieceInclusion
+#print axioms Center.Native.ForwardPage.pieceInclusion
+#check @Center.Native.ForwardPage.literalInclusionSquares
+#print axioms Center.Native.ForwardPage.literalInclusionSquares
+#check @Center.Native.ForwardPage.pieceProjection
+#print axioms Center.Native.ForwardPage.pieceProjection
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03b) -/
+#check @Center.Native.ForwardPage.basedInclusionSquares
+#print axioms Center.Native.ForwardPage.basedInclusionSquares
+#check @Center.Native.ForwardPage.capLatticeRelations
+#print axioms Center.Native.ForwardPage.capLatticeRelations
+#check @Center.Native.ForwardPage.capLattice
+#print axioms Center.Native.ForwardPage.capLattice
+#check @Center.Native.ForwardPage.capLatticeQuotient
+#print axioms Center.Native.ForwardPage.capLatticeQuotient
+#check @Center.Native.ForwardPage.literalMarkedGroupValues
+#print axioms Center.Native.ForwardPage.literalMarkedGroupValues
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03c) -/
+#check @Center.Native.ForwardPage.inverseImage_pathConnected
+#print axioms Center.Native.ForwardPage.inverseImage_pathConnected
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03d) -/
+#check @Center.Native.ForwardPage.degreeZeroUnit
+#print axioms Center.Native.ForwardPage.degreeZeroUnit
+#check @Center.Native.ForwardPage.degreeZeroUnit_stalk_isIso
+#print axioms Center.Native.ForwardPage.degreeZeroUnit_stalk_isIso
+#check @Center.Native.ForwardPage.degreeZeroUnit_isIso
+#print axioms Center.Native.ForwardPage.degreeZeroUnit_isIso
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N06) -/
+#check @Center.Native.ForwardLattice.oneInvariants
+#print axioms Center.Native.ForwardLattice.oneInvariants
+#check @Center.Native.ForwardLattice.oneCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.oneCoefficient_bijective
+#check @Center.Native.ForwardLattice.oneCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.oneCoefficient_inverse
+#check @Center.Native.ForwardLattice.twoInvariants
+#print axioms Center.Native.ForwardLattice.twoInvariants
+#check @Center.Native.ForwardLattice.twoCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.twoCoefficient_bijective
+#check @Center.Native.ForwardLattice.twoCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.twoCoefficient_inverse
+#check @Center.Native.ForwardLattice.threeInvariants
+#print axioms Center.Native.ForwardLattice.threeInvariants
+#check @Center.Native.ForwardLattice.threeCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.threeCoefficient_bijective
+#check @Center.Native.ForwardLattice.threeCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.threeCoefficient_inverse
+#check @Center.Native.ForwardLattice.oneCoinvariantRelations
+#print axioms Center.Native.ForwardLattice.oneCoinvariantRelations
+#check @Center.Native.ForwardLattice.twoCoinvariantRelations
+#print axioms Center.Native.ForwardLattice.twoCoinvariantRelations
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv_symm
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_symm
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N06a) -/
+#check @Center.Native.ForwardLattice.volumeRelations
+#print axioms Center.Native.ForwardLattice.volumeRelations
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
