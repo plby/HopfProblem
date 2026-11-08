@@ -15,6 +15,33 @@ the ledger; read only that record), write its signatures verbatim into the recor
 destination file, prove them, `lake.sh build <module>`, `#print axioms` of every output,
 commit, update this file and the receipt.
 
+## Continuation: seat `stage6-cusp-stalk-2` (2026-11-09T00:50+01:00, Claude Opus 5.5, effort high)
+
+Branch `seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff`; ledger verified at
+`e09db2a4…` on start; during the seat the N50 placement amendment was frozen GO (ledger now
+`a342ef0d4f3191ee3755bebb8157b001fc3e9032b17dfab234f44ba0fa80e2ba`, review section "Final GO
+2026-11-09 - N50 placement after C1-C5").  Probe generator reused; probes and logs in
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/`.
+
+### Done
+- B52 (N52 complete, 12/12) in `Center/Native/CuspFibre/NearbyUnit.lean`, with the helper modules
+  `Center/Native/CuspFibre/NearbyChart.lean` (the base map `discBase`, the chart `cuspChart` of the
+  native family over the punctured disc of radius 1/2 by the model family) and
+  `Center/Native/CuspFibre/NearbySections.lean` (native sector evaluations and sections, local
+  constancy, overlaps, sections over the image of the punctured disc), and the FREE helper
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/BaseChart.lean` (`singularSection`,
+  `BaseChart` with preimage/fibre homeomorphisms and transported cofinal retractions,
+  `canonicalFibreEvaluation_point_congr`).  Commits 17199018, 23423504, 9d730829, 0e0b03ba.
+  Visibility edits (no statement changed): `monodromy_eq`, `invariantsTransfer`
+  (`IntegralSpecialization.lean`) and `nativeCapEquiv_marking` (`Collapse.lean`) are no longer
+  private.
+- N50 `nearbyUnit_eq_specialization` (the returned output, now placed by the amendment) in the new
+  file `Center/Native/CuspFibre/ModelNearbyUnit.lean`; N50 now 9/9.  Commit 47e06836.
+
+### Next
+- Nothing of this brief remains.  Receipt: section "Continuation: seat `stage6-cusp-stalk-2`" of
+  `Center/reports/native/CUSP-FIBRE-STAGE6.md`.
+
 ## Continuation: seat `stage6-cusp-stalk` (2026-11-08T23:01+01:00, Claude Opus 5.5, effort high)
 
 Branch `seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`; ledger
