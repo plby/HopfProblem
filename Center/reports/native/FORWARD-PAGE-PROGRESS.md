@@ -53,14 +53,15 @@ node listed under Done without a hash is the commit that carries that line.
 ## Done
 - N07: 9de57ae5 — `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new),
   `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended)
-- N08: `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new),
+- N08: d92515f1 — `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new),
   `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended)
+- N08a: `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean` (both new)
 
 ## In progress
-- N08a (`Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean`, both new)
+- N08b (`FullRefinement.lean`, `FullNormalization.lean` appended; `FullNerve.lean` new)
 
 ## Next
-- N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
+- N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
 
 ## Blocked
 - none
@@ -82,3 +83,10 @@ node listed under Done without a hash is the commit that carries that line.
   their cochains on refinements. Lib's long exact Čech sequence is for sheaf sequences and is not
   used. `terminalCohomologyEquiv` follows the recorded body; the file now imports
   `Lib.Topology.Sheaves.Cohomology.AddCommGroup` for the group structure on `Sheaf.H`.
+- N08a: the full complex is built pointwise on functions of index tuples; d² = 0 follows the pair
+  bijection of the ordered proof (`Fin.removeNth_removeNth_eq_swap`). Degree transports in the total
+  complex are a `subst`-defined `degreeCast` with commutation lemmas; the recorded
+  `totalDifferential_component` keeps its `cast (by congr 2 <;> omega)` (the `unnecessarySeqFocus`
+  linter is switched off for that statement only). Helper definitions used in exposed bodies
+  (`degreeCast`, `totalComponent`, `refineTotal`, `evaluate`) are public; private names cannot
+  appear in `@[expose]`d definitions.

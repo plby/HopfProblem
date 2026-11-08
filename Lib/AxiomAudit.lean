@@ -17391,3 +17391,37 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv
 #check @TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural
 #print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization` (forward-page N08a) -/
+#check @TopologicalSpace.OpenCover.FullCech.cochains
+#print axioms TopologicalSpace.OpenCover.FullCech.cochains
+#check @TopologicalSpace.OpenCover.FullCech.differential
+#print axioms TopologicalSpace.OpenCover.FullCech.differential
+#check @TopologicalSpace.OpenCover.FullCech.differential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.differential_apply
+#check @TopologicalSpace.OpenCover.FullCech.coefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.coefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.refine
+#print axioms TopologicalSpace.OpenCover.FullCech.refine
+#check @TopologicalSpace.OpenCover.FullCech.refine_differential
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_differential
+#check @TopologicalSpace.OpenCover.FullCech.refine_coefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_coefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.totalTerm
+#print axioms TopologicalSpace.OpenCover.FullCech.totalTerm
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential
+#check @TopologicalSpace.OpenCover.FullCech.totalComplex
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComplex
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_component
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_component
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_component
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_component
+#check @TopologicalSpace.OpenCover.FullCech.complex
+#print axioms TopologicalSpace.OpenCover.FullCech.complex
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_component
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_component
