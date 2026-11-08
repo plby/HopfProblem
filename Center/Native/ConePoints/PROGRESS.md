@@ -237,10 +237,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N42g — `neighborhoodEvaluation_restrict` (commit `a29b72fa`).
 - N42h — `evaluationData`, `canonicalEvaluation` (commit `4163912b`).
 - N42i — `canonicalEvaluation_zero` (commit `c09a93e0`).
-- N42j — `canonicalEvaluation_positive`, `pullback_finiteClosed` (commit: pending).
+- N42j — `canonicalEvaluation_positive`, `pullback_finiteClosed` (commit `76bfd512`).
+- N43a — `positiveComparison` (commit: pending).
 
 ### Next
-- N43a (`positiveComparison`), then N43b … in ledger order.
+- N43b (`locallyConstantCocycle`, `locallyConstantCocycle_value`, `zeroComparison`, `zeroComparison_value`), then N43c … in ledger order.
 
 ### Blocked / returned
 - none so far.

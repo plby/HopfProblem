@@ -1391,6 +1391,17 @@ theorem canonicalEvaluation_positive {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) [T
 
 end PositiveEvaluation
 
+section SingularComparison
+
+/-- `H^{n+1}(X; A) ≅ H^{n+1}_sing(X; A)` for a locally contractible metrizable space: the
+augmentation comparison through the sheafified singular-cochain resolution. -/
+def positiveComparison (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X] (n : ℕ) :
+    constantCohomology X A (n + 1) ≅ (SingularCochains.complex X A).homology (n + 1) :=
+  TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular X A hLC n
+
+end SingularComparison
+
 end ConstantCohomologyNaturality
 
 end
