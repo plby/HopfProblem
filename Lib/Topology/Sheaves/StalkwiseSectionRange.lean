@@ -23,6 +23,7 @@ compatibility and uniqueness on overlaps.
 ## Main results
 
 * `TopCat.Presheaf.app_exists_preimage_iff_stalkwise_exists_preimage`
+* `TopCat.Sheaf.isZero_of_stalks`: a sheaf of abelian groups whose stalks all vanish is zero.
 -/
 
 @[expose] public section
@@ -102,3 +103,22 @@ theorem app_exists_preimage_iff_stalkwise_exists_preimage
     rfl
 
 end TopCat.Presheaf
+
+namespace TopCat.Sheaf
+
+universe u
+
+/-- A sheaf of abelian groups whose stalks all vanish is zero: every section has zero germ at each
+point, hence agrees with the zero section by the uniqueness half of the sheaf axiom. -/
+theorem isZero_of_stalks {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    (h : ∀ x : X, IsZero (F.presheaf.stalk x)) : IsZero F := by
+  refine IsZero.of_full_of_faithful_of_isZero (TopCat.Sheaf.forget AddCommGrpCat.{u} X) F ?_
+  refine Functor.isZero _ fun U => ?_
+  have hzero : ∀ (x : X) (g : ToType (F.presheaf.stalk x)), g = 0 := fun x g => by
+    simpa using congrArg (fun φ : F.presheaf.stalk x ⟶ F.presheaf.stalk x => φ g)
+      ((h x).eq_of_src (𝟙 _) 0)
+  refine (IsZero.iff_id_eq_zero _).2 ?_
+  ext s
+  exact TopCat.Presheaf.section_ext F (unop U) _ _ fun x _ => (hzero x _).trans (hzero x _).symm
+
+end TopCat.Sheaf

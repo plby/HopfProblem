@@ -17262,3 +17262,11 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations
 #check @ComplexManifold.holomorphic_of_local_sections
 #print axioms ComplexManifold.holomorphic_of_local_sections
+/-! ## `Lib.Topology.Homotopy.Translation`, `Lib.Topology.Sheaves.StalkwiseSectionRange`,
+`Lib.GroupTheory.Characters.Integral` (forward-page N01) -/
+#check @ContinuousMap.homotopic_add_const
+#print axioms ContinuousMap.homotopic_add_const
+#check @TopCat.Sheaf.isZero_of_stalks
+#print axioms TopCat.Sheaf.isZero_of_stalks
+#check @MonoidHom.intCharacter_eq_zero_of_isOfFinOrder
+#print axioms MonoidHom.intCharacter_eq_zero_of_isOfFinOrder
