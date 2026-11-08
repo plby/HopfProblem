@@ -17338,3 +17338,11 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.cofinalEvaluation_isIso
 #check @ConstantCohomologyNaturality.positiveCofinal_isIso
 #print axioms ConstantCohomologyNaturality.positiveCofinal_isIso
+
+/-! ## `Lib.Topology.Sheaves.EquivariantSliceComparison` (cone-points N46h) -/
+#check @EquivariantSliceComparison.centralSheafIso
+#print axioms EquivariantSliceComparison.centralSheafIso
+#check @EquivariantSliceComparison.centralSheafIso_hom
+#print axioms EquivariantSliceComparison.centralSheafIso_hom
+#check @EquivariantSliceComparison.sheaf_slice_comparison
+#print axioms EquivariantSliceComparison.sheaf_slice_comparison

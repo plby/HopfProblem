@@ -243,10 +243,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N43c — `comparison`, `comparison_zero`, `comparison_succ` (commit `215ddb17`).
 - N43d — `comparison_naturality` (commit `ec9f3e64`).
 - N43e — `coefficientMap`, `coefficientMap_apply`, `comparison_coefficient` (commit `b145feff`).
-- N44 — `cofinalEvaluation_isIso`, `positiveCofinal_isIso` (commit: pending).
+- N44 — `cofinalEvaluation_isIso`, `positiveCofinal_isIso` (commit `c7092d52`).
+- N46h — `centralSheafIso`, `centralSheafIso_hom`, `sheaf_slice_comparison` (commit: pending).
 
 ### Next
-- N46h (`centralSheafIso`, `centralSheafIso_hom`, `sheaf_slice_comparison`) in the new file Lib/Topology/Sheaves/EquivariantSliceComparison.lean.
+- All seventeen boundaries done; final gates and receipt.
 
 ### Blocked / returned
 - none so far.

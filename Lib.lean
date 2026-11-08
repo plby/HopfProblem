@@ -988,6 +988,7 @@ import Lib.Geometry.Manifold.Toric.BlockShear
 import Lib.Topology.Collar.Scalar
 import Lib.Geometry.Complex.Cusp.BlockSignReindex
 import Lib.Topology.Sheaves.ConstantCohomologyNaturality
+import Lib.Topology.Sheaves.EquivariantSliceComparison
 
 /-!
 # Reusable V10 Section 6 library
