@@ -74,8 +74,9 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
   `limitDualityMap_extend` and its open-embedding form, `908b44b5`); B-N13 (the cap product on
   quotients by face-closed subcomplexes, `CapProduct/SmallRelative.lean`, `a628f5f9`); B-N17
   (representatives in the intersection, `Orientation/DualityRepresentatives.lean`, `4113823f`);
-  B-N18 (`duality_connecting`, sign `(-1)^(q+1)` proved).
-* **Next.** B-N20 (`euclidean_isCompactSupportDuality` in `EuclideanDuality.lean`), B-N21
+  B-N18 (`duality_connecting`, sign `(-1)^(q+1)` proved, `e829ecb2`); B-N20 (duality for
+  `ℝ^{m+2}` with compact supports).
+* **Next.** B-N21
   (`DualityUnions.lean`: union and increasing-union steps, chart-convex base case, countable chart
   induction, closed manifolds; discharges P-1);
   B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.

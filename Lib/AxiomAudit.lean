@@ -10729,6 +10729,14 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.augmentation_dualityMap
 #check PoincareDuality.dualityMap_closedBall_bijective
 #print axioms PoincareDuality.dualityMap_closedBall_bijective
+#check PoincareDuality.IsOriginBall
+#print axioms PoincareDuality.IsOriginBall
+#check PoincareDuality.exists_originBall_ge
+#print axioms PoincareDuality.exists_originBall_ge
+#check PoincareDuality.euclidean_limitDualityMap_bijective
+#print axioms PoincareDuality.euclidean_limitDualityMap_bijective
+#check PoincareDuality.euclidean_isCompactSupportDuality
+#print axioms PoincareDuality.euclidean_isCompactSupportDuality
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` -/
 
@@ -10753,6 +10761,10 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.limitDualityMap_of_univ
 #check PoincareDuality.IsCompactSupportDuality
 #print axioms PoincareDuality.IsCompactSupportDuality
+#check PoincareDuality.limitDualityMap_bijective_of_cofinal
+#print axioms PoincareDuality.limitDualityMap_bijective_of_cofinal
+#check PoincareDuality.compactSupport_subsingleton_of_cofinal
+#print axioms PoincareDuality.compactSupport_subsingleton_of_cofinal
 
 /-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup` -/
 

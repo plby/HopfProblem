@@ -8,6 +8,7 @@ module
 public import Mathlib
 public import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMap
 public import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.Free
+public import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupport
 
 /-!
 # The Euclidean base case of Poincaré duality
@@ -270,6 +271,40 @@ theorem dualityMap_closedBall_bijective (μ : Orientation (EuclideanSpace ℝ (F
     have hdom := relativeCohomology_closedBall_subsingleton m c hr k (by omega)
     have hcod := euclidean_homology_subsingleton m (l + 1) (by omega)
     exact ⟨fun x y _ => Subsingleton.elim x y, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
+
+/-! ### Duality with compact supports for `ℝ^{m+2}` -/
+
+/-- The closed balls about the origin, as compact sets. -/
+def IsOriginBall (K : TopologicalSpace.Compacts (EuclideanSpace ℝ (Fin (m + 2)))) : Prop :=
+  ∃ r : ℝ, 0 ≤ r ∧ K = ⟨Metric.closedBall 0 r, isCompact_closedBall 0 r⟩
+
+theorem exists_originBall_ge (K : TopologicalSpace.Compacts (EuclideanSpace ℝ (Fin (m + 2)))) :
+    ∃ K', K ≤ K' ∧ IsOriginBall m K' := by
+  obtain ⟨r, hr⟩ := K.isCompact.isBounded.subset_closedBall 0
+  refine ⟨⟨Metric.closedBall 0 (max r 0), isCompact_closedBall 0 _⟩, ?_, max r 0, le_max_right _ _, rfl⟩
+  exact hr.trans (Metric.closedBall_subset_closedBall (le_max_left _ _))
+
+/-- **Duality for `ℝ^{m+2}`**: the limit duality maps `H^k_c(ℝ^{m+2}) → H_l(ℝ^{m+2})` are
+bijective (the closed balls about the origin are cofinal, and `D_K` is bijective for them). -/
+theorem euclidean_limitDualityMap_bijective (m : ℕ)
+    (μ : Orientation (EuclideanSpace ℝ (Fin (m + 2))) (m + 2)) (k l : ℕ) (h : k + l = m + 2) :
+    Function.Bijective (limitDualityMap (by omega) μ k l h) :=
+  limitDualityMap_bijective_of_cofinal _ μ k l h (IsOriginBall m) (exists_originBall_ge m)
+    (fun K ⟨r, hr, hK⟩ => by
+      subst hK
+      exact dualityMap_closedBall_bijective m μ 0 hr k l h)
+
+/-- **Poincaré duality with compact supports for `ℝ^{m+2}`**, with the vanishing above the
+dimension. -/
+theorem euclidean_isCompactSupportDuality (m : ℕ)
+    (μ : Orientation (EuclideanSpace ℝ (Fin (m + 2))) (m + 2)) :
+    IsCompactSupportDuality (by omega) μ :=
+  ⟨fun k l h => euclidean_limitDualityMap_bijective m μ k l h,
+    fun q hq => compactSupport_subsingleton_of_cofinal q (IsOriginBall m) (exists_originBall_ge m)
+      (fun K ⟨r, hr, hK⟩ => by
+        subst hK
+        exact relativeCohomology_closedBall_subsingleton m 0 hr q (by omega)),
+    fun q hq => euclidean_homology_subsingleton m q (by omega)⟩
 
 end Euclidean
 

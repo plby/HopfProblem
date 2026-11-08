@@ -166,4 +166,47 @@ def IsCompactSupportDuality {M : Type} [TopologicalSpace M] {n : ℕ}
 
 end Duality
 
+/-! ### Cofinal families of supports -/
+
+section Cofinal
+
+variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [T2Space M]
+
+/-- If the duality maps `D_K` are bijective for a cofinal family of compact sets `K`, the limit
+duality map is bijective. -/
+theorem limitDualityMap_bijective_of_cofinal (hn : 2 ≤ n) (μ : Orientation M n) (k l : ℕ)
+    (h : k + l = n) (P : Compacts M → Prop) (hcof : ∀ K : Compacts M, ∃ K', K ≤ K' ∧ P K')
+    (hD : ∀ K, P K → Function.Bijective (dualityMap hn μ K.isCompact k l h)) :
+    Function.Bijective (limitDualityMap hn μ k l h) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨K, φ, rfl⟩ := exists_ofCompact_eq M k x
+    obtain ⟨K', hKK', hK'⟩ := hcof K
+    rw [← ofCompact_compactRestriction M k K K' hKK'] at hx ⊢
+    rw [limitDualityMap_ofCompact] at hx
+    rw [(hD K' hK').1 (hx.trans (map_zero _).symm), map_zero]
+  · intro y
+    obtain ⟨K, -, hK⟩ := hcof ⊥
+    obtain ⟨φ, hφ⟩ := (hD K hK).2 y
+    exact ⟨ofCompact M k K φ, by rw [limitDualityMap_ofCompact, hφ]⟩
+
+omit [T2Space M] in
+/-- If `H^q(M, M ∖ K) = 0` for a cofinal family of compact sets `K`, then `H^q_c(M) = 0`. -/
+theorem compactSupport_subsingleton_of_cofinal (q : ℕ) (P : Compacts M → Prop)
+    (hcof : ∀ K : Compacts M, ∃ K', K ≤ K' ∧ P K')
+    (hzero : ∀ K, P K → Subsingleton (RelativeCohomology M (K : Set M)ᶜ q)) :
+    Subsingleton (CompactlySupportedCohomology M q) := by
+  refine ⟨fun x y => ?_⟩
+  suffices ∀ z : CompactlySupportedCohomology M q, z = 0 by rw [this x, this y]
+  intro z
+  obtain ⟨K, φ, rfl⟩ := exists_ofCompact_eq M q z
+  obtain ⟨K', hKK', hK'⟩ := hcof K
+  have := hzero K' hK'
+  rw [← ofCompact_compactRestriction M q K K' hKK', Subsingleton.elim
+    (compactRestriction M q K K' hKK' φ) 0, map_zero]
+
+end Cofinal
+
 end PoincareDuality
