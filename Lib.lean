@@ -411,6 +411,7 @@ import Lib.AlgebraicTopology.SingularHomology.CirclePaths
 import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
 import Lib.AlgebraicTopology.SingularHomology.FirstHurewicz
 import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology
+import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.AlgebraicTopology.SingularHomology.LocalDegreeNeighborhoods
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient
@@ -755,6 +756,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.OpenRestriction
 import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.ComparisonPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing
+import Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected
 import Lib.Topology.Sheaves.SingularCochainSheaf.Pullback.FiniteClosedPositive
 import Lib.Topology.Sheaves.ConstantProductPositiveFibreIndependence
 import Lib.Topology.Sheaves.Cohomology.FlasqueAcyclic

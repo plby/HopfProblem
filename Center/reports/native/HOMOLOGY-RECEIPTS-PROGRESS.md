@@ -9,10 +9,11 @@ hash is the commit that carries that line.
 
 ## Done
 - H01 (N01, `Center/Native/HomologyTopology.lean`): 427db512
-- H02 (N01a, same file; helper `isConnected_fibre_zero`)
+- H02 (N01a, same file; helper `isConnected_fibre_zero`): 48c4e73d
+- H03 (N03, `Lib/AlgebraicTopology/SingularHomology/SimplyConnectedCohomology.lean`, `Lib/Topology/Sheaves/SingularCochainSheaf/SimplyConnected.lean`)
 
 ## In progress
-- H03 (N03)
+- H04 (N04)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits
