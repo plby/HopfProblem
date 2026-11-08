@@ -30,7 +30,13 @@ For the projection `f = f_ℓ : X_ℓ → S²` and a cone point `bᵢ = [pᵢ]` 
   neighbourhoods (`specialization`), is the covering pullback of `ε` (`specialization_square`): on a
   disc the slice through `z` and the central slice are homotopic by the radial contraction; it is
   injective, and its image is the image of the covering pullback (`specialization_injective`,
-  `specialization_range`).
+  `specialization_range`);
+* the generators of `Hᵇ(T⁴; ℤ)^Γ ≅ ℤ` (`b = 1, 2, 3`) are the marked classes `γ, q, h`
+  (`regularGenerator_one` … `_three`): the universal-coefficient evaluation of the native
+  generator agrees with the integral evaluation (`torusCohomologyDual_eq_evaluation`), and its
+  periods on the coordinate homology classes are those of `γ, q, h`; the restriction of a regular
+  section to a punctured disc has `ν`-coordinate its regular coordinate times the generator
+  (`regularRestriction_square`).
 -/
 
 noncomputable section
@@ -1432,5 +1438,262 @@ theorem specialization_range (ℓ : ℤ) (i : Fin 2) (r : ℕ) :
     exact ⟨x, specialization_square ℓ i r x⟩
   · rintro ⟨x, rfl⟩
     exact ⟨⟨specialization ℓ i r x, rfl⟩, ⟨epsilon ℓ i r x, (specialization_square ℓ i r x).symm⟩⟩
+
+/-! ## The regular marking -/
+
+section RegularMarking
+
+open PeriodTorusHigherHomology SingularMayerVietoris AlgebraicTopology.SingularCochains.DualEvaluation
+
+/-- The universal-coefficient evaluation of the fibre torus in `ULift ℤ` coefficients is the
+integral evaluation of the corresponding integral class. -/
+theorem torusCohomologyDual_eq_evaluation (n : ℕ) (m : TorusCohomology (n + 1))
+    (x : TorusHomology (n + 1)) :
+    torusCohomologyDual n m x =
+      evaluation (torus 4) (n + 1) (integerCohomology (TopCat.of (Torus 4)) (n + 1) m) x := by
+  obtain ⟨c, rfl⟩ := positiveCocycleClass_surjective _ n m
+  obtain ⟨z, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective _ (n + 1) x
+  refine Eq.trans ?_ (SingularCohomologyCoverTransfer.evaluation_positive (torus 4) n _ _).symm
+  rw [integerCohomology_apply, homologyMap_positiveCocycleClass]
+  erw [cohomologyEvaluation_cocycle_cycle]
+  rw [positiveCocycleValue_eq_literal_val, mapPositiveCocycles_val]
+  change (cohomologyEvaluation _ _ n (positiveCocycleClass _ n c) _).down = _
+  erw [cohomologyEvaluation_cocycle_cycle]
+  rw [positiveCocycleValue_eq_literal_val]
+  rfl
+
+/-- The dual coordinates of the class with given fixed coordinate vector. -/
+theorem torusInvariantsEquivVectors_symm_dual {r : ℕ} (n : ℕ)
+    (coords : TorusHomology (n + 1) ≃ₗ[ℤ] (Fin r → ℤ))
+    (E : Matrix (Fin 4) (Fin 4) ℤ → Matrix (Fin r) (Fin r) ℤ)
+    (hE : ∀ A a, coords (singularHomologyMap (torusMatrixMap A) (n + 1) a) = E A *ᵥ coords a)
+    (z : fixedVectors (E (A₁ ^ 2))ᵀ (E (A₂ ^ 3))ᵀ) :
+    dualCoords coords (torusCohomologyDual n ((torusInvariantsEquivVectors n coords E hE).symm z).val) = z.val := by
+  change ((torusCohomologyDual n).trans (dualCoords coords).toAddEquiv)
+    (((torusCohomologyDual n).trans (dualCoords coords).toAddEquiv).symm z.val) = z.val
+  exact AddEquiv.apply_symm_apply _ _
+
+/-- A cohomology class of the torus is determined by its periods on a basis of homology. -/
+theorem coh_eq_of_periods {r k : ℕ} (coords : TorusHomology r ≃ₗ[ℤ] (Fin k → ℤ))
+    (x y : Coh (torus 4) r)
+    (h : ∀ j, evaluation (torus 4) r x (coords.symm (Pi.single j 1)) =
+      evaluation (torus 4) r y (coords.symm (Pi.single j 1))) : x = y := by
+  have hf : (evaluation (torus 4) r x : TorusHomology r →ₗ[ℤ] ℤ) = evaluation (torus 4) r y :=
+    (Module.Basis.ofEquivFun coords).ext fun j => by
+      rw [Module.Basis.coe_ofEquivFun]
+      exact h j
+  apply (coordinateCohomologyBasis 4 r).ext_elem
+  intro I
+  rw [coordinateCohomologyBasis_repr, coordinateCohomologyBasis_repr]
+  exact LinearMap.congr_fun hf _
+
+theorem coordinateTorusH2Coordinates_symm_single' (i : Fin 6) :
+    coordinateTorusH2Coordinates.symm (Pi.single i 1) =
+      coordinateTorusWedgeTwo (exteriorPower.ιMulti ℤ 2
+        (PeriodTorusHigherHomologyExterior.latticeBasis ∘ LocalSystemMatrices.pairIndices i)) := by
+  apply coordinateTorusH2Coordinates.injective
+  rw [LinearEquiv.apply_symm_apply, ← PeriodTorusHigherHomologyExterior.squareBasis_apply]
+  show _ = PeriodTorusHigherHomologyExterior.squareCoordinates
+    (coordinateTorusH2ExteriorEquiv (coordinateTorusWedgeTwo _))
+  rw [coordinateTorusH2ExteriorEquiv_wedge]
+  funext j
+  rw [PeriodTorusHigherHomologyExterior.squareCoordinates, Module.Basis.equivFun_self,
+    Pi.single_apply]
+  simp only [eq_comm]
+
+theorem coordinateTorusH3Coordinates_symm_single' (i : Fin 4) :
+    coordinateTorusH3Coordinates.symm (Pi.single i 1) =
+      coordinateTorusWedgeThree (exteriorPower.ιMulti ℤ 3
+        (PeriodTorusHigherHomologyExterior.latticeBasis ∘ LocalSystemMatrices.tripleIndices i)) := by
+  apply coordinateTorusH3Coordinates.injective
+  rw [LinearEquiv.apply_symm_apply, ← PeriodTorusHigherHomologyExterior.cubeBasis_apply]
+  show _ = PeriodTorusHigherHomologyExterior.cubeCoordinates
+    (coordinateTorusH3ExteriorEquiv (coordinateTorusWedgeThree _))
+  rw [coordinateTorusH3ExteriorEquiv_wedge]
+  funext j
+  rw [PeriodTorusHigherHomologyExterior.cubeCoordinates, Module.Basis.equivFun_self,
+    Pi.single_apply]
+  simp only [eq_comm]
+
+theorem basisTwo4_period (k j : Fin 6) :
+    evaluation (torus 4) 2 (Center.Native.FinitePoint.Cohomology.basisTwo4 k)
+      (coordinateTorusH2Coordinates.symm (Pi.single j 1)) =
+      Matrix.det (Matrix.of fun a b => ∑ l,
+        (Pi.single (Center.Native.FinitePoint.Cohomology.squareIndex k a) 1 : Fin 4 → ℤ) l *
+          (PeriodTorusHigherHomologyExterior.latticeBasis (LocalSystemMatrices.pairIndices j b)) l) := by
+  rw [coordinateTorusH2Coordinates_symm_single', Center.Native.FinitePoint.Cohomology.basisTwo4,
+    Module.Basis.reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_apply]
+  exact wedgeTwo_period _ _
+
+theorem basisThree4_period (k j : Fin 4) :
+    evaluation (torus 4) 3 (Center.Native.FinitePoint.Cohomology.basisThree4 k)
+      (coordinateTorusH3Coordinates.symm (Pi.single j 1)) =
+      Matrix.det (Matrix.of fun a b => ∑ l,
+        (Pi.single (Center.Native.FinitePoint.Cohomology.cubeIndex4 k a) 1 : Fin 4 → ℤ) l *
+          (PeriodTorusHigherHomologyExterior.latticeBasis (LocalSystemMatrices.tripleIndices j b)) l) := by
+  rw [coordinateTorusH3Coordinates_symm_single', Center.Native.FinitePoint.Cohomology.basisThree4,
+    Module.Basis.reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_apply]
+  exact wedgeThree_period _ _
+
+/-- The periods of `γ` on the coordinate circles are the coordinates of `e₀`. -/
+theorem gamma_period (j : Fin 4) :
+    evaluation (torus 4) 1 Center.Native.FinitePoint.Cohomology.gamma
+      ((coordinateH1Equiv 4).symm.symm (Pi.single j 1)) = vγ j := by
+  rw [LinearEquiv.symm_symm, Center.Native.FinitePoint.Cohomology.gamma_eq]
+  change evaluation (torus 4) 1 (characterClass 4 (Pi.single 0 1)) (coordinateH1 4 (Pi.single j 1)) = _
+  rw [characterClass_period]
+  fin_cases j <;> simp [vγ, Pi.single_apply]
+
+/-- The periods of `q = u ∪ w + 6 γ ∪ δ` on the coordinate planes. -/
+theorem q_period (j : Fin 6) :
+    evaluation (torus 4) 2 Center.Native.FinitePoint.Cohomology.q
+      (coordinateTorusH2Coordinates.symm (Pi.single j 1)) = Center.Native.q j := by
+  have hsplit : evaluation (torus 4) 2 Center.Native.FinitePoint.Cohomology.q
+      (coordinateTorusH2Coordinates.symm (Pi.single j 1)) =
+      evaluation (torus 4) 2 (Center.Native.FinitePoint.Cohomology.basisTwo4 2)
+        (coordinateTorusH2Coordinates.symm (Pi.single j 1)) +
+      6 * evaluation (torus 4) 2 (Center.Native.FinitePoint.Cohomology.basisTwo4 3)
+        (coordinateTorusH2Coordinates.symm (Pi.single j 1)) := by
+    rw [Center.Native.FinitePoint.Cohomology.q_basisTwo4, map_add, map_zsmul]
+    rfl
+  rw [hsplit, basisTwo4_period, basisTwo4_period]
+  fin_cases j <;> simp [Matrix.det_fin_two, Center.Native.FinitePoint.Cohomology.squareIndex_val,
+    PeriodTorusHigherHomologyExterior.latticeBasis, LocalSystemMatrices.pairIndices, Pi.single_apply,
+    Center.Native.q]
+
+/-- The periods of `h = γ ∪ u ∪ w` on the coordinate hyperplanes. -/
+theorem h_period (j : Fin 4) :
+    evaluation (torus 4) 3 Center.Native.FinitePoint.Cohomology.h
+      (coordinateTorusH3Coordinates.symm (Pi.single j 1)) = γuw j := by
+  rw [Center.Native.FinitePoint.Cohomology.h_basisThree4, basisThree4_period]
+  fin_cases j <;> simp [Matrix.det_fin_three, Center.Native.FinitePoint.Cohomology.cubeIndex4_val,
+    PeriodTorusHigherHomologyExterior.latticeBasis, LocalSystemMatrices.tripleIndices, Pi.single_apply, γuw]
+
+/-- The integral class of the generator of `Hᵇ(T⁴; ℤ)^Γ ≅ ℤ`, `b = 1, 2, 3`. -/
+def regularGenerator (b : Fin 3) : Coh (torus 4) (b.val+1) :=
+  integerCohomology (TopCat.of (Torus 4)) (b.val + 1) ((torusInvariantsEquivInt b).symm 1).val
+
+theorem regularGenerator_one : regularGenerator 0 = Center.Native.FinitePoint.Cohomology.gamma := by
+  apply coh_eq_of_periods (coordinateH1Equiv 4).symm
+  intro j
+  rw [gamma_period]
+  refine (torusCohomologyDual_eq_evaluation 0 ((torusInvariantsEquivInt 0).symm 1).val _).symm.trans ?_
+  have hF := torusInvariantsEquivVectors_symm_dual 0 (coordinateH1Equiv 4).symm (fun A => A) (by
+    intro A a
+    obtain ⟨v, rfl⟩ := (coordinateH1Equiv 4).surjective a
+    rw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_eq, singularHomologyMap_one]
+    exact coordinateH1_matrix_natural A v)
+    ((AddEquiv.addSubgroupCongr fixedVectors_one_eq).symm
+      ((fixedVectorsEquivInt T₁ T₂ vγ 0 vγ_zero fun z => by
+        rw [← fixed_iff_sub_mulVec, ← fixed_iff_sub_mulVec]; exact invariant_iff z).symm 1))
+  have hj := congrFun hF j
+  rw [dualCoords_apply] at hj
+  refine hj.trans ?_
+  change ((1 : ℤ) • vγ) j = _
+  rw [one_smul]
+
+theorem regularGenerator_two : regularGenerator 1 = Center.Native.FinitePoint.Cohomology.q := by
+  apply coh_eq_of_periods coordinateTorusH2Coordinates
+  intro j
+  rw [q_period]
+  refine (torusCohomologyDual_eq_evaluation 1 ((torusInvariantsEquivInt 1).symm 1).val _).symm.trans ?_
+  have hF := torusInvariantsEquivVectors_symm_dual 1 coordinateTorusH2Coordinates
+    LocalSystemMatrices.exteriorSquare (fun A a => coordinateTorusH2Coordinates_matrix A a)
+    ((AddEquiv.addSubgroupCongr fixedVectors_two_eq).symm
+      ((fixedVectorsEquivInt (wedge2 T₁) (wedge2 T₂) Center.Native.q 3 q_three wedge2_invariant_iff).symm 1))
+  have hj := congrFun hF j
+  rw [dualCoords_apply] at hj
+  refine hj.trans ?_
+  change ((1 : ℤ) • Center.Native.q) j = _
+  rw [one_smul]
+
+theorem regularGenerator_three : regularGenerator 2 = Center.Native.FinitePoint.Cohomology.h := by
+  apply coh_eq_of_periods coordinateTorusH3Coordinates
+  intro j
+  rw [h_period]
+  refine (torusCohomologyDual_eq_evaluation 2 ((torusInvariantsEquivInt 2).symm 1).val _).symm.trans ?_
+  have hF := torusInvariantsEquivVectors_symm_dual 2 coordinateTorusH3Coordinates
+    LocalSystemMatrices.exteriorCube (fun A a => coordinateTorusH3Coordinates_matrix A a)
+    ((AddEquiv.addSubgroupCongr fixedVectors_three_eq).symm
+      ((fixedVectorsEquivInt (wedge3 T₁) (wedge3 T₂) γuw 0 γuw_zero wedge3_invariant_iff).symm 1))
+  have hj := congrFun hF j
+  rw [dualCoords_apply] at hj
+  refine hj.trans ?_
+  change ((1 : ℤ) • γuw) j = _
+  rw [one_smul]
+
+end RegularMarking
+
+/-! ## Regular sections and their restrictions to the punctured discs -/
+
+/-- The regular coordinate `Γ(B°, Rᵇf_*ℤ) ≃ ℤ` followed by the marked generator. -/
+def tau (ℓ : ℤ) (b : Fin 3) : RegularSections ℓ b →ₗ[ℤ] Coh (torus 4) (b.val+1) :=
+  LinearMap.toSpanSingleton ℤ _ (regularGenerator b) ∘ₗ (regularSectionsEquivInt ℓ b).toIntLinearEquiv.toLinearMap
+
+theorem tau_regularEvaluation (ℓ : ℤ) (b : Fin 3) (s : RegularSections ℓ b) :
+    tau ℓ b s = integerCohomology (torus 4) (b.val+1) ((regularSectionsEquivInvariants ℓ b s).val) := by
+  set x := regularSectionsEquivInvariants ℓ b s
+  have hx : x = (regularSectionsEquivInt ℓ b s) • (torusInvariantsEquivInt b).symm 1 := by
+    rw [← map_zsmul, smul_eq_mul, mul_one]
+    exact ((torusInvariantsEquivInt b).symm_apply_apply x).symm
+  change (regularSectionsEquivInt ℓ b s) • regularGenerator b = _
+  rw [hx, AddSubgroup.coe_zsmul, map_zsmul]
+  rfl
+
+/-- The `i`-th finite extension condition: the regular sections whose image lies in the image of
+the specialization at `bᵢ`. -/
+def extensionSubgroup (ℓ : ℤ) (i : Fin 2) (b : Fin 3) : Submodule ℤ (RegularSections ℓ b) :=
+  Submodule.comap (tau ℓ b) (LinearMap.range ((Center.Native.FinitePoint.Cohomology.invariants i (b.val+1)).subtype.comp (specialization ℓ i (b.val+1)).toIntLinearMap))
+
+/-- The regular locus, as an open of the compactified base, contains the punctured discs. -/
+theorem puncture_le_openImage_top (i : Fin 2) (d : Radius i) :
+    puncture i (baseDisc i d) ≤ (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj ⊤ := fun y hy =>
+  ⟨⟨y, puncture_le_regularOpen i d hy⟩, trivial, rfl⟩
+
+/-- Restriction of a regular section to the punctured disc. -/
+def regularRestriction (ℓ : ℤ) (i : Fin 2) (b : Fin 3) (d : Radius i) : RegularSections ℓ b →+ PuncturedSections ℓ i (b.val+1) d :=
+  ((directImage ℓ (b.val + 1)).obj.map (homOfLE (puncture_le_openImage_top i d)).op).hom
+
+/-- The invariant coordinate of a regular section is its stalk map at any point of the regular
+locus. -/
+theorem regularSectionsEquivInvariants_val (ℓ : ℤ) (n : ℕ) (s : RegularSections ℓ n) (e : regularLocus) :
+    (regularSectionsEquivInvariants ℓ n s).val =
+      stalkMapAt ℓ n (regularMkOpen e) (fibreAtMap ℓ e.1)
+        ((RegularSheaf ℓ n).presheaf.germ ⊤ (regularMkOpen e) trivial s) := by
+  have h0 : (regularSectionsEquivInvariants ℓ n s).val =
+      (PrincipalCoverLocalSystem.globalSectionsEquivInvariantCoefficients regularMkOpen
+        isQuotientCoveringMap_regularMkOpen ((regularSectionsIso ℓ n).hom s) : TorusCohomology (n + 1)) := rfl
+  have h1 := PrincipalCoverLocalSystem.globalSectionsEquivInvariantCoefficients_apply regularMkOpen
+    isQuotientCoveringMap_regularMkOpen ((regularSectionsIso ℓ n).hom s) e
+  have h2a : (regularSectionsIso ℓ n).hom = (regularComparisonData ℓ n).sectionMap ⊤ := rfl
+  have h2 : ((regularSectionsIso ℓ n).hom s).1 ⟨e, trivial⟩ =
+      stalkMap ℓ n e ((RegularSheaf ℓ n).presheaf.germ ⊤ (regularMkOpen e) trivial s) := by
+    rw [h2a]
+    rfl
+  exact h0.trans (h1.trans h2)
+
+theorem regularRestriction_square (ℓ : ℤ) (i : Fin 2) (b : Fin 3) (d : Radius i) (s : RegularSections ℓ b) :
+    (nu ℓ i (b.val+1) d (regularRestriction ℓ i b d s)).val = tau ℓ b s := by
+  rw [tau_regularEvaluation, nu_val]
+  let e : regularLocus := ⟨(puncturedPoint i d).1.val, punctured_regular i d _ (puncturedPoint i d).2⟩
+  have h1 := pointEvaluation_eq_stalkMapAt ℓ b.val (regularMkOpen e) (fibreAtMap ℓ e.1)
+    ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj ⊤) ⊤ le_rfl trivial
+    (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen ⊤ (regularMkOpen e) trivial) s
+  have h2 : sliceEvaluation ℓ i (b.val + 1) d (puncturedPoint i d).1 (puncturedPoint i d).2 (regularRestriction ℓ i b d s) =
+      pointEvaluation ℓ (b.val + 1) ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj ⊤)
+        (regularMkOpen e).1
+        (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen ⊤ (regularMkOpen e) trivial)
+        (fibreOver_locallyContractible ℓ (regularMkOpen e))
+        (fibreAtMap ℓ e.1) s := by
+    refine Eq.trans ?_ (pointEvaluation_restrict ℓ (b.val + 1) (puncture_le_openImage_top i d) _
+      (mem_puncture i d _ (puncturedPoint i d).2) _ _ s)
+    exact congrFun (congrArg DFunLike.coe (pointEvaluation_congr ℓ (b.val + 1) _ rfl _ _ _ _ _ _
+      fun _ => rfl)) _
+  rw [h2, h1, regularSectionsEquivInvariants_val ℓ b.val s e]
+  have h3 : (directImage ℓ (b.val + 1)).obj.map (homOfLE (le_refl ((TopCat.Sheaf.OpenRestriction.openImage
+      regularOpen).obj ⊤))).op s = s :=
+    (congrArg (fun k => (directImage ℓ (b.val + 1)).obj.map k s) (Subsingleton.elim _ (𝟙 _))).trans
+      (by rw [CategoryTheory.Functor.map_id]; rfl)
+  rw [h3]
 
 end Center.Native.FinitePoint.Specialization

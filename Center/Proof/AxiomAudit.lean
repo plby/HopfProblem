@@ -5865,3 +5865,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Specialization.specialization_injective
 #check @Center.Native.FinitePoint.Specialization.specialization_range
 #print axioms Center.Native.FinitePoint.Specialization.specialization_range
+
+/-! ## `Center.Native.FinitePointSpecialization` (N18) -/
+
+#check @Center.Native.FinitePoint.Specialization.regularGenerator
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_one
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_one
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_two
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_two
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_three
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_three
+#check @Center.Native.FinitePoint.Specialization.tau
+#print axioms Center.Native.FinitePoint.Specialization.tau
+#check @Center.Native.FinitePoint.Specialization.tau_regularEvaluation
+#print axioms Center.Native.FinitePoint.Specialization.tau_regularEvaluation
+#check @Center.Native.FinitePoint.Specialization.extensionSubgroup
+#print axioms Center.Native.FinitePoint.Specialization.extensionSubgroup
+#check @Center.Native.FinitePoint.Specialization.regularRestriction
+#print axioms Center.Native.FinitePoint.Specialization.regularRestriction
+#check @Center.Native.FinitePoint.Specialization.regularRestriction_square
+#print axioms Center.Native.FinitePoint.Specialization.regularRestriction_square

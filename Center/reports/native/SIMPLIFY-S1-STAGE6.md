@@ -523,6 +523,7 @@ of recorded bodies, in the recorded openings), and `#print axioms` of every outp
 
 | N15 | see git log `(S1-N15)` | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation`, `nu_restrict`, `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization`, `specialization_square`, `specialization_unique`, `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | build ✔ (9206 jobs), probe ✔ (22 checks, including `rfl` against the recorded bodies of `puncture`, `PuncturedSections`, `nearbyPresheaf`, `nearbyUnit`, `specialization`; the recorded `by sorry` proof fields of `nearbyPresheaf`/`nearbyUnit` are filled by proofs) | within `[propext, Classical.choice, Quot.sound]` |
 | N16 | see git log `(S1-N16)` | `specialization_injective`, `specialization_range` | build ✔ (9206 jobs), probe ✔ (2 checks) | within `[propext, Classical.choice, Quot.sound]` |
+| N18 | see git log `(S1-N18)` | `regularGenerator`, `regularGenerator_one`, `regularGenerator_two`, `regularGenerator_three`, `tau`, `tau_regularEvaluation`, `extensionSubgroup`, `regularRestriction`, `regularRestriction_square` | build ✔ (9206 jobs), probe ✔ (11 checks, `rfl` against the recorded bodies of `tau`, `extensionSubgroup`) | within `[propext, Classical.choice, Quot.sound]` |
 
 N14 notes: the inclusion of the central fibre into the preimage of a disc is a homotopy equivalence
 with inverse the retraction (`fibreHomotopyEquiv`, from the landed `contraction`,
@@ -561,3 +562,17 @@ of the disc (`sliceHomotopy`). This uses neither the cellular comparison nor the
 N16 notes: injectivity from `specialization_square`, the manifold-route injectivity
 `Cohomology.coverPullback_injective_manifold` (P066) and `epsilon`; the range equality from
 `specialization_square` and surjectivity of `epsilon`.
+
+N18 notes (the period identity of P075c). `regularGenerator b` is the integral class of the
+generator `(torusInvariantsEquivInt b).symm 1` of `Hᵇ(T⁴; ℤ)^Γ`. The universal-coefficient
+evaluation `torusCohomologyDual` of a `ULift ℤ` class is the integral evaluation of its integral
+class (`torusCohomologyDual_eq_evaluation`, on representatives, with the retained N17 input
+`SingularCohomologyCoverTransfer.evaluation_positive`); the dual coordinates of the generator are
+the fixed vectors `vγ`, `q`, `γuw` (`torusInvariantsEquivVectors_symm_dual`); the periods of `γ`, `q`,
+`h` on the coordinate homology classes are the same vectors (`gamma_period`, `q_period`,
+`h_period`, from `characterClass_period`, `wedgeTwo_period`, `wedgeThree_period`); a class of the
+torus is determined by its periods (`coh_eq_of_periods`). `tau_regularEvaluation` is the
+expansion of an invariant in the generator. `regularRestriction` is the restriction from the regular
+open; `regularRestriction_square` evaluates the restricted section at the chosen punctured point as
+the stalk map of the regular comparison data there, which is the invariant coordinate of the
+global regular section (`regularSectionsEquivInvariants_val`).

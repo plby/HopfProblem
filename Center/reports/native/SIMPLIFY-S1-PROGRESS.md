@@ -123,13 +123,17 @@ Updated 2026-11-08T22:55+01:00.
   `zeroClass` + `constantClass` (r = 0); `specialization_square` through `sliceHomotopy`.
   Commit: see git log `(S1-N15)`.
 - N16 (W16): `specialization_injective`, `specialization_range`. Commit: see git log `(S1-N16)`.
+- N18 (W18): the nine outputs. Commit: see git log `(S1-N18)`.
 
 ### Next
 
-N18
+N19: `extends_iff` from `specialization_germ`, `regularRestriction_square` and injectivity of
+`nu`; `both_finite_conditions_*` from `Submodule.map_comap_eq`, `specialization_range`,
+`common_lines`, `line_intersection_N18e/f/g` and an intersection of two lines in a torsion-free
+direction. (Old note on N18 kept for reference:
 (`regularGenerator` = image of the generator of `TorusInvariants`, identified with γ, q, h;
 `regularRestriction` via `toLocalSystem`/`regularSheafIso` of the restriction of global regular
-sections), N19.
+sections).)
 
 Performance note for a resuming agent: in this file, state lemmas with a *variable* base point
 (`y : regularOpen`, `y : CompactBase`) and combine `have`s by `Eq.trans`/`congrArg`; rewriting
