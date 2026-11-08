@@ -14,13 +14,14 @@ under Done without a hash is the commit that carries that line.
 - N03 — Center/Native/ForwardPageGeometry.lean (new): 34bc5fd2
 - N03a — pieces, inclusions, projection (ForwardPageGeometry): 35f020ad
 - N03b — based squares, cap lattice, marked group values (ForwardPageGeometry): 02426461
-- N03c — inverseImage_pathConnected (ForwardPageGeometry)
+- N03c — inverseImage_pathConnected (ForwardPageGeometry): 7f7b7c36
+- N03d — degree-zero unit and its invertibility (ForwardPageGeometry)
 
 ## In progress
-- N03d — the degree-zero unit Z_B -> R^0 f_* Z and its stalkwise invertibility
+- N06 — invariants and coinvariants in Center/Native/LatticeTableHigher.lean
 
 ## Next
-- N06, N06a
+- N06a
 
 ## Blocked
 - none
@@ -30,3 +31,7 @@ under Done without a hash is the commit that carries that line.
   `maxHeartbeats` in committed files, so it is omitted (no declaration needs it).
 - `Topology.isConnected_preimage_of_closed_connectedFibres` does not use continuity; the binder is
   kept as recorded, with `linter.unusedVariables` disabled for that declaration only.
+- N03d: the stalk statement is derived from the sheaf-level isomorphism, which is proved by
+  `TopCat.ConstantSheaf.pushforwardHom_isIso` (connected open basis with connected inverse
+  images, `inverseImage_pathConnected`) on the base, locally connected as `S²`; the recorded
+  body of `degreeZeroUnit_isIso` is kept, with `have` in place of `letI`.

@@ -5828,3 +5828,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.ForwardPageGeometry` (forward-page N03c) -/
 #check @Center.Native.ForwardPage.inverseImage_pathConnected
 #print axioms Center.Native.ForwardPage.inverseImage_pathConnected
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03d) -/
+#check @Center.Native.ForwardPage.degreeZeroUnit
+#print axioms Center.Native.ForwardPage.degreeZeroUnit
+#check @Center.Native.ForwardPage.degreeZeroUnit_stalk_isIso
+#print axioms Center.Native.ForwardPage.degreeZeroUnit_stalk_isIso
+#check @Center.Native.ForwardPage.degreeZeroUnit_isIso
+#print axioms Center.Native.ForwardPage.degreeZeroUnit_isIso

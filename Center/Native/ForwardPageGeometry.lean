@@ -27,6 +27,9 @@ below that need it take it as an explicit argument.
   and the winding character takes the value `1` on the meridian with kernel the translations.
 * `inverseImage_pathConnected`: under C1 the inverse image of a connected open set of the base is
   path connected (textbook P034b).
+* `degreeZeroUnit ℓ : ℤ_B → R⁰ f_* ℤ` is the unit of the degree-zero direct image; under C1 it is
+  an isomorphism on every stalk and hence an isomorphism (textbook P022: `F₀ = ℤ_B`), because
+  small connected open sets of the base `B ≅ S²` have connected inverse images.
 -/
 
 noncomputable section
@@ -177,5 +180,50 @@ theorem inverseImage_pathConnected (ℓ : ℤ)
     Topology.locallyPathConnectedSpace_of_locallyContractible C1.2.2.2.2.1
   exact Topology.isPathConnected_preimage_open_of_proper_connectedFibres
     (toricProjection ℓ) C1.2.1 C1.2.2.1 C1.2.2.2.1 U U.isOpen hU
+
+/-! ## The degree-zero direct image -/
+
+/-- The unit `ℤ_B → R⁰ f_* ℤ`: the canonical map from the constant sheaf on the base to the
+pushforward of the constant sheaf, followed by the comparison of a functor with its zeroth right
+derived functor. -/
+def degreeZeroUnit (ℓ : ℤ) : baseUnitSheaf ⟶ directImage ℓ 0 :=
+  TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients (toricCuspCap.projectionHom ℓ) ≫
+    (CategoryTheory.Sheaf.Leray.pushforward (toricCuspCap.projectionHom ℓ)).toRightDerivedZero.app
+      (toricCuspCap.Coefficients ℓ)
+
+/-- The compactified base is locally connected, being homeomorphic to the two-sphere. -/
+private theorem locallyConnectedSpace_compactBase : LocallyConnectedSpace CompactBase :=
+  have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+  have : LocallyConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) _
+  compactBaseHomeomorphSphere.locallyConnectedSpace
+
+/-- Under C1 the degree-zero unit is an isomorphism: the inverse image of every connected open
+set of the locally connected base is connected. -/
+private theorem degreeZeroUnit_isIso_of_connected (ℓ : ℤ) (C1 : ProjectionTopology ℓ) :
+    IsIso (degreeZeroUnit ℓ) := by
+  have : LocallyConnectedSpace CompactBaseCat := locallyConnectedSpace_compactBase
+  have : IsIso (TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients
+      (toricCuspCap.projectionHom ℓ)) :=
+    TopCat.ConstantSheaf.pushforwardHom_isIso _ _ fun U hU =>
+      (inverseImage_pathConnected ℓ C1 U hU).isConnected
+  unfold degreeZeroUnit
+  infer_instance
+
+/-- Under C1 the degree-zero unit is an isomorphism on the stalk at every point of the base. -/
+theorem degreeZeroUnit_stalk_isIso (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) :
+    IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map (degreeZeroUnit ℓ).hom) := by
+  have := degreeZeroUnit_isIso_of_connected ℓ C1
+  have : IsIso (degreeZeroUnit ℓ).hom :=
+    (TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).map_isIso (degreeZeroUnit ℓ)
+  infer_instance
+
+/-- Under C1 the degree-zero unit `ℤ_B → R⁰ f_* ℤ` is an isomorphism. -/
+theorem degreeZeroUnit_isIso (ℓ : ℤ) (C1 : ProjectionTopology ℓ) :
+    IsIso (degreeZeroUnit ℓ) := by
+  have : ∀ y : CompactBase, IsIso
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map (degreeZeroUnit ℓ).hom) :=
+    degreeZeroUnit_stalk_isIso ℓ C1
+  exact TopCat.Presheaf.isIso_of_stalkFunctor_map_iso (degreeZeroUnit ℓ)
 
 end Center.Native.ForwardPage
