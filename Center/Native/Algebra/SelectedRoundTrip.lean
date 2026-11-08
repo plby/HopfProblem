@@ -34,8 +34,37 @@ are sets of classes of identified presentations of one retained construction. Ea
 with the admissible parameter set `𝒜 = {c : Im c > -d_min}`, and the six interpretation maps
 between adjacent certificates are defined through these bijections.
 
-* The integral context: `Q_Λ = -6 Q₀⁻¹` over `ℚ`, and the canonical splitting `s = v₁` with its
-  native coordinates `η_{a₁} = 0`, `η_{a₂} = (0,2,0,-1)`, `k₂ = (0,-1,-1,0)`.
+* The integral context: `Q_Λ = -6 Q₀⁻¹` over `ℚ` (`rationalFormInverse`), and the canonical
+  splitting `s = v₁` with its native coordinates `η_{a₁} = 0`, `η_{a₂} = (0,2,0,-1)`,
+  `k₂ = (0,-1,-1,0)` (`canonicalNativeCoordinates`).
+* The selected datum: the admissible parameters `Datum`, the shifted second affine functions
+  `v_c = v₀ + c`, the plane `L_c`, the open atlas and the full cusp receipt; the parameter is read
+  from the normalized graph matrix at the fixed point `z_* = i` (`parameterRecovery`,
+  `intrinsicSelectedPlane`), and the cusp correction recovers it as `C_c(0)₂₁ + C_c(0)₁₂`.
+* The retained comparison `𝒞_c` with zero full boundary defect, the analytic center data `D_c` on
+  the fixed closed carrier `X₀` and their base equations `p_D α = q_O`, `p_D β = q_N`.
+* Identified presentations: carriers identified with `X₀` carry the pulled-back atlas; two
+  presentations of the same parameter are compared by the unique biholomorphism commuting with the
+  identifications (`presentation_comparison`).
+* The class sets `Wᵢ^sel` (`Selected C i`), with equivalence characterized by equality of the
+  parameter (`representativeEquivalent_iff`), and the normal forms `νᵢ : Wᵢ^sel ≃ 𝒜` with inverse
+  `qᵢ` (`nu`, `q`).
+* The six maps `f₄₅, f₅₄, f₅₆, f₆₅, f₆₇, f₇₆` through the normal form, their evaluation as
+  reconstruction, extraction at `v₁`, period selection, forgetting, graph realization and kernel,
+  and the round trip (`selected_round_trip`); every fibre of `νᵢ` is a singleton.
+* Transport of the round trip along comparisons, comparisons into the same retained analytic
+  certificate (`sameTarget_transition`), the forgetful map to the fixed-carrier analytic
+  realization (`forgetSelected_canonical`), the upper-half-plane convention
+  (`selected_round_trip_upper`) and admissibility of the integer shears `c ↦ c + z`.
+
+The parameter is read in the fixed zero-residue frame. The bijections do not classify unmarked
+analytic centers: distinct parameters are not asserted to give nonisomorphic spaces after the
+marks are forgotten. The integer shears act on the parameter together with the finite residues;
+`e^{2πic}` is invariant under them (`ComplexGeometry.exp_two_pi_I_add_int`) but determines neither
+the residue frame nor an analytic comparison. The projection is the analytic projection `p_D`, not
+the original smooth projection. Larger quotients — arbitrary analytic sources, arbitrary smooth
+fillings beyond the annular translation attachments, forgotten comparison choices — need
+recognition and comparison theorems which are not asserted here.
 -/
 
 noncomputable section

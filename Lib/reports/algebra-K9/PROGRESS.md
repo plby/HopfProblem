@@ -30,11 +30,14 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 | B15 | N26 | 9723cec6 |
 | B16 | N27 | 0e52e2b5 |
 | B17 | N28 | 0d29451e |
-| B21 | N36 | (this commit) |
+| B21 | N36 | e81a9988 |
+| B22 | N29, N30 | existing suppliers only (no commit) |
+| B19 | N34 | existing suppliers only (no commit) |
+| B20 | N35 | (this commit; module documentation of the scope, no declaration) |
 
 ## Next
 
-B22/B19/B20 (existing/documentation only), the receipt and the final gate.
+Supplier witness check, signature check, receipt `ALGEBRA-K9-STAGE6.md` and the final gate.
 
 ## Blocked / returned
 
