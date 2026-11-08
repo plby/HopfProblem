@@ -9,21 +9,22 @@ Order: N01, N02, N03, N03a, N03b, N03c, N03d, N06, N06a (one commit per node). A
 under Done without a hash is the commit that carries that line.
 
 ## Done
-- N01 — Lib/Topology/Homotopy/Translation.lean (new), Lib/Topology/Sheaves/StalkwiseSectionRange.lean (appended), Lib/GroupTheory/Characters/Integral.lean (new): 4158dbde
-- N02 — Lib/Topology/Connected/Preimage.lean (new): 7a1040ef
-- N03 — Center/Native/ForwardPageGeometry.lean (new): 34bc5fd2
-- N03a — pieces, inclusions, projection (ForwardPageGeometry): 35f020ad
-- N03b — based squares, cap lattice, marked group values (ForwardPageGeometry): 02426461
-- N03c — inverseImage_pathConnected (ForwardPageGeometry): 7f7b7c36
-- N03d — degree-zero unit and its invertibility (ForwardPageGeometry): 88342def
-- N06 — invariant and coinvariant coordinates (LatticeTableHigher): 928a1973
-- N06a — volume coinvariants (LatticeTableHigher)
+- N01: 4158dbde
+- N02: 7a1040ef
+- N03: 34bc5fd2
+- N03a: 35f020ad
+- N03b: 02426461
+- N03c: 7f7b7c36
+- N03d: 88342def
+- N06: 928a1973
+- N06a: ed5bdef6
+- final gate green, receipt Center/reports/native/FORWARD-PAGE-STAGE6.md
 
 ## In progress
-- final gate (full builds, chain, closure line) and receipt FORWARD-PAGE-STAGE6.md
+- nothing — batch 1 complete
 
 ## Next
-- none in this batch
+- later forward-page batches (outside this seat)
 
 ## Blocked
 - none
