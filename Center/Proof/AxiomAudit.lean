@@ -5895,3 +5895,7 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N01) -/
 #check @Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
 #print axioms Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N04) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates

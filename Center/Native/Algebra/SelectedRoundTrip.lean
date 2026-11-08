@@ -9,6 +9,7 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Complex.GraphAlgebra
 import Center.Native.Algebra.ExteriorForm
 import Center.Native.Algebra.SmoothFillingGauge
+import Center.Native.Algebra.NoetherComplement.Coherence
 
 /-!
 # The selected native round trip
@@ -47,5 +48,32 @@ theorem rationalFormInverse :
   rw [hinv]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [nativeQLambda]
+
+/-- The canonical splitting `s = v₁` of the native marked extension: the first finite vector has
+zero kernel part and zero cocycle, the second cocycle is `η_{a₂} = (0,2,0,-1)`, the kernel part of
+the second finite vector is `k₂ = (0,-1,-1,0)`, and the transition from the displayed section `e_γ`
+is `t = v₁ - e_γ = (0,2,-4,0)`. -/
+theorem canonicalNativeCoordinates :
+    let P := nativePresentation v₁ γ_v₁
+    P.mark 0 = 0 ∧ P.eta a₁ = 0 ∧
+    ((P.eta a₂ : LinearMap.ker γ) : Λ) = ![0,2,0,-1] ∧
+    ((P.mark 1 : LinearMap.ker γ) : Λ) = ![0,-1,-1,0] ∧
+    v₁-eγ = ![0,2,-4,0] := by
+  intro P
+  obtain ⟨-, h0, h1, -, -⟩ := native_normalized_view
+  have eS := MarkedLatticeExtension.extract_equations nativeExtension v₁ γ_v₁
+  refine ⟨h0, h1, ?_, ?_, ?_⟩
+  · have := eS.1 a₂
+    change ((P.eta a₂ : LinearMap.ker γ) : Λ) = nativeAction a₂ v₁ - v₁ at this
+    rw [this, nativeAction_apply, homologyRep_a₂, A₂gl_val]
+    funext j
+    fin_cases j <;> simp [A₂, v₁, ε]
+  · have := eS.2.1 1
+    change ((P.mark 1 : LinearMap.ker γ) : Λ) = v₂ - γ v₂ • v₁ at this
+    rw [this, γ_v₂]
+    funext j
+    fin_cases j <;> simp [v₁, v₂, ε, ε']
+  · funext j
+    fin_cases j <;> simp [v₁, ε, eγ]
 
 end Center.Native.Algebra.SelectedRoundTrip

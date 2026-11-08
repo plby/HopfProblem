@@ -14,11 +14,13 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 
 | Boundary | Nodes | Commit |
 |---|---|---|
-| B01 | N01 | (this commit) |
+| B01 | N01 | dce7cfc2 |
+| B02 | N02, N03 | existing suppliers only (no commit); all 138 reused names of §3 resolve at HEAD |
+| B03 | N04 | (this commit) |
 
 ## Next
 
-B02 (N02, N03: existing suppliers, check only), B03 (N04).
+B04 (N05), B05 (N06, N07), B06 (N08, N09: new Topology.secondCountable_of_two_openEmbeddings).
 
 ## Blocked / returned
 
