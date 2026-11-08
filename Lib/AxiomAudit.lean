@@ -17822,3 +17822,57 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.fourManifold_rank_two
 #check PoincareDuality.fourManifold_cohomology_ranks
 #print axioms PoincareDuality.fourManifold_cohomology_ranks
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.UnimodularIntersection` -/
+
+#check PoincareDuality.dual_apply_eq_zero_of_mem_torsion
+#print axioms PoincareDuality.dual_apply_eq_zero_of_mem_torsion
+#check PoincareDuality.dualMap_mkQ_torsion_bijective
+#print axioms PoincareDuality.dualMap_mkQ_torsion_bijective
+#check PoincareDuality.mem_torsion_of_forall_dual
+#print axioms PoincareDuality.mem_torsion_of_forall_dual
+#check PoincareDuality.exists_eq_eval
+#print axioms PoincareDuality.exists_eq_eval
+#check PoincareDuality.finrank_torsion
+#print axioms PoincareDuality.finrank_torsion
+#check PoincareDuality.finrank_dual
+#print axioms PoincareDuality.finrank_dual
+#check PoincareDuality.ker_le_torsion_of_surjective
+#print axioms PoincareDuality.ker_le_torsion_of_surjective
+#check PoincareDuality.exists_zsmul_eq_zero_of_forall_eval
+#print axioms PoincareDuality.exists_zsmul_eq_zero_of_forall_eval
+#check PoincareDuality.exists_eq_eval_of_surjective
+#print axioms PoincareDuality.exists_eq_eval_of_surjective
+#check PoincareDuality.intersectionPairingHom
+#print axioms PoincareDuality.intersectionPairingHom
+#check PoincareDuality.intersectionPairing
+#print axioms PoincareDuality.intersectionPairing
+#check PoincareDuality.intersectionPairing_apply
+#print axioms PoincareDuality.intersectionPairing_apply
+#check PoincareDuality.intersectionPairing_eq_evaluation
+#print axioms PoincareDuality.intersectionPairing_eq_evaluation
+#check PoincareDuality.intersectionPairing_symmetric
+#print axioms PoincareDuality.intersectionPairing_symmetric
+#check PoincareDuality.intersectionPairing_eq_zero_of_mem_torsion_right
+#print axioms PoincareDuality.intersectionPairing_eq_zero_of_mem_torsion_right
+#check PoincareDuality.intersectionPairing_eq_zero_of_mem_torsion_left
+#print axioms PoincareDuality.intersectionPairing_eq_zero_of_mem_torsion_left
+#check PoincareDuality.intersectionPairingFreeHom
+#print axioms PoincareDuality.intersectionPairingFreeHom
+#check PoincareDuality.intersectionPairingFree
+#print axioms PoincareDuality.intersectionPairingFree
+#check PoincareDuality.intersectionPairingFree_mk
+#print axioms PoincareDuality.intersectionPairingFree_mk
+#check PoincareDuality.evaluation_two_surjective
+#print axioms PoincareDuality.evaluation_two_surjective
+#check PoincareDuality.pairing_hypotheses
+#print axioms PoincareDuality.pairing_hypotheses
+#check PoincareDuality.exists_zsmul_eq_zero_of_intersectionPairing
+#print axioms PoincareDuality.exists_zsmul_eq_zero_of_intersectionPairing
+#check PoincareDuality.exists_intersectionPairing_eq
+#print axioms PoincareDuality.exists_intersectionPairing_eq
+#check PoincareDuality.intersectionPairingFree_bijective
+#print axioms PoincareDuality.intersectionPairingFree_bijective
+#check PoincareDuality.intersectionPairing_bijective
+#print axioms PoincareDuality.intersectionPairing_bijective

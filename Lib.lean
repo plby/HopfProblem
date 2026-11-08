@@ -63,6 +63,7 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.FiniteGeneration
 import Lib.AlgebraicTopology.SingularHomology.Orientation.FourManifold
 import Lib.AlgebraicTopology.SingularHomology.Orientation.SixManifold
 import Lib.AlgebraicTopology.SingularHomology.Orientation.SheafConsequences
+import Lib.AlgebraicTopology.SingularHomology.Orientation.UnimodularIntersection
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
 import Lib.AlgebraicTopology.SingularHomology.Coproduct
