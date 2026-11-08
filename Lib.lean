@@ -54,6 +54,7 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMap
 import Lib.AlgebraicTopology.SingularHomology.Orientation.EuclideanDuality
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences
 import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupport
+import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
 import Lib.AlgebraicTopology.SingularHomology.Coproduct

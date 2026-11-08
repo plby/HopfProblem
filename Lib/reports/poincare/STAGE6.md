@@ -14,7 +14,8 @@ Branch `seat/stage6-lib-poincare`, worktree `/home/goblin/hopf-stage6-lib-poinca
 
 | Boundary | Commit | Outputs | Focused check | Axioms |
 |---|---|---|---|---|
-| B-N05 | (this commit) | `RelativeSingularHomology.mvSignChange`, `RelativeSingularHomology.mv_sign_conjugacy` (representation bodies as recorded) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.Relative.MayerVietoris` → `Build completed successfully (8727 jobs)` | 2 probes ⊆ `[propext, Quot.sound]` |
+| B-N05 | `f6e4a986` | `RelativeSingularHomology.mvSignChange`, `RelativeSingularHomology.mv_sign_conjugacy` (representation bodies as recorded) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.Relative.MayerVietoris` → `Build completed successfully (8727 jobs)` | 2 probes ⊆ `[propext, Quot.sound]` |
+| B-N15 | (this commit) | the 16 recorded outputs of `Orientation/CompactSupportMayerVietoris.lean` (`compactSupportMap`, `compactSupportMap_ofCompact`, `restrictOrientation`, `restrictOrientation_cls`, `extendCompactSupport`, `intersectionLeft/Right(_isOpenEmbedding)`, `compactSupportMVLeft/Right`, `compactSupportConnecting`, `compactSupportConnecting_ofCompact`, `compactSupport_exact_at_pair/ambient/intersection`), with helpers (open-embedding excision, `pullbackOrientation`, functoriality of extensions, the product form of the relative Mayer–Vietoris sequence, naturality of its connecting map, `compactSupportMVLeft_zero_injective`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris` → `Build completed successfully (8784 jobs)`; ledger type certificates: 16/16 `isDefEq` OK | 106 probes ⊆ `[propext, Classical.choice, Quot.sound]` |
 
 ## Returns
 

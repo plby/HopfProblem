@@ -68,8 +68,12 @@ closed oriented manifolds; the Mayer–Vietoris induction of Hatcher 3.35/3.36).
 Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a3544ccf`; frozen ledger
 `LIB_POINCARE_DUALITY_LEDGER.md` (sha256 `aa6850c2…62d7b`, verified). Receipt: `STAGE6.md`.
 
-* **Done.** B-N05 (`mvSignChange`, `mv_sign_conjugacy`).
-* **Next.** B-N15 (`Orientation/CompactSupportMayerVietoris.lean`: open-embedding extension maps,
-  restricted orientations, the compact-support Mayer–Vietoris sequence), then B-N16, B-N13, B-N17,
+* **Done.** B-N05 (`f6e4a986`: `mvSignChange`, `mv_sign_conjugacy`); B-N15 (compact-support
+  extension maps, restricted orientations, the exact compact-support Mayer–Vietoris sequence,
+  `Orientation/CompactSupportMayerVietoris.lean`).
+* **Next.** B-N16 (`IsCompactSupportDuality` in `CompactSupport.lean`; `limitDualityMap_extend` in
+  the new `DualityMayerVietoris.lean`, via cap naturality for open embeddings), then B-N13, B-N17,
   B-N18, B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.
+* **Tools.** Signature certificates: scratch script compares each ledger declaration (elaborated
+  with `sorry`) with the built constant by `isDefEq` (not committed).
 * **Blocked.** Nothing.

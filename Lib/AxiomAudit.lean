@@ -17266,3 +17266,219 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations
 #check @ComplexManifold.holomorphic_of_local_sections
 #print axioms ComplexManifold.holomorphic_of_local_sections
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris` -/
+
+#check PoincareDuality.relCohomologyMap_congr
+#print axioms PoincareDuality.relCohomologyMap_congr
+#check PoincareDuality.relCohomologyMap_comp
+#print axioms PoincareDuality.relCohomologyMap_comp
+#check PoincareDuality.relCohomologyMap_comp_apply
+#print axioms PoincareDuality.relCohomologyMap_comp_apply
+#check PoincareDuality.relCohomologyMap_id
+#print axioms PoincareDuality.relCohomologyMap_id
+#check PoincareDuality.cohomologyRestriction_eq_map
+#print axioms PoincareDuality.cohomologyRestriction_eq_map
+#check PoincareDuality.cohomologyRestriction_relCohomologyMap
+#print axioms PoincareDuality.cohomologyRestriction_relCohomologyMap
+#check PoincareDuality.relCohomologyMap_bijective_of_homeomorph
+#print axioms PoincareDuality.relCohomologyMap_bijective_of_homeomorph
+#check PoincareDuality.mapsTo_compl_image
+#print axioms PoincareDuality.mapsTo_compl_image
+#check PoincareDuality.subtypeInclusion_comp_toHomeomorph
+#print axioms PoincareDuality.subtypeInclusion_comp_toHomeomorph
+#check PoincareDuality.mem_compl_iff_toHomeomorph_mem_trace
+#print axioms PoincareDuality.mem_compl_iff_toHomeomorph_mem_trace
+#check PoincareDuality.relCohomologyMap_bijective_of_isOpenEmbedding
+#print axioms PoincareDuality.relCohomologyMap_bijective_of_isOpenEmbedding
+#check PoincareDuality.relHomologyMap_bijective_of_isOpenEmbedding
+#print axioms PoincareDuality.relHomologyMap_bijective_of_isOpenEmbedding
+#check PoincareDuality.compactPull
+#print axioms PoincareDuality.compactPull
+#check PoincareDuality.compactPull_apply
+#print axioms PoincareDuality.compactPull_apply
+#check PoincareDuality.compactSupportComponent
+#print axioms PoincareDuality.compactSupportComponent
+#check PoincareDuality.compactSupportComponent_compat
+#print axioms PoincareDuality.compactSupportComponent_compat
+#check PoincareDuality.compactSupportMap
+#print axioms PoincareDuality.compactSupportMap
+#check PoincareDuality.compactSupportMap_ofCompact_eq
+#print axioms PoincareDuality.compactSupportMap_ofCompact_eq
+#check PoincareDuality.compactSupportMap_ofCompact
+#print axioms PoincareDuality.compactSupportMap_ofCompact
+#check PoincareDuality.compactSupportMap_congr
+#print axioms PoincareDuality.compactSupportMap_congr
+#check PoincareDuality.compactSupportMap_comp
+#print axioms PoincareDuality.compactSupportMap_comp
+#check PoincareDuality.compactSupportMap_id
+#print axioms PoincareDuality.compactSupportMap_id
+#check PoincareDuality.compactSupportMap_bijective_of_homeomorph
+#print axioms PoincareDuality.compactSupportMap_bijective_of_homeomorph
+#check PoincareDuality.mapsTo_compl_singleton_of_injective
+#print axioms PoincareDuality.mapsTo_compl_singleton_of_injective
+#check PoincareDuality.localPull
+#print axioms PoincareDuality.localPull
+#check PoincareDuality.localPull_apply
+#print axioms PoincareDuality.localPull_apply
+#check PoincareDuality.isLocallyConsistent_pullback
+#print axioms PoincareDuality.isLocallyConsistent_pullback
+#check PoincareDuality.pullbackOrientation
+#print axioms PoincareDuality.pullbackOrientation
+#check PoincareDuality.pullbackOrientation_cls
+#print axioms PoincareDuality.pullbackOrientation_cls
+#check PoincareDuality.eq_pullbackOrientation
+#print axioms PoincareDuality.eq_pullbackOrientation
+#check PoincareDuality.restrictOrientation
+#print axioms PoincareDuality.restrictOrientation
+#check PoincareDuality.restrictOrientation_cls
+#print axioms PoincareDuality.restrictOrientation_cls
+#check PoincareDuality.dualMap_add
+#print axioms PoincareDuality.dualMap_add
+#check PoincareDuality.dualMap_zero
+#print axioms PoincareDuality.dualMap_zero
+#check PoincareDuality.dualMap_neg
+#print axioms PoincareDuality.dualMap_neg
+#check PoincareDuality.cohomologyHom_add
+#print axioms PoincareDuality.cohomologyHom_add
+#check PoincareDuality.cohomologyHom_zero
+#print axioms PoincareDuality.cohomologyHom_zero
+#check PoincareDuality.cohomologyHom_neg
+#print axioms PoincareDuality.cohomologyHom_neg
+#check PoincareDuality.cohomologyHom_id
+#print axioms PoincareDuality.cohomologyHom_id
+#check PoincareDuality.cohomologyHom_comp_apply
+#print axioms PoincareDuality.cohomologyHom_comp_apply
+#check PoincareDuality.pairFst
+#print axioms PoincareDuality.pairFst
+#check PoincareDuality.pairSnd
+#print axioms PoincareDuality.pairSnd
+#check PoincareDuality.pairInl
+#print axioms PoincareDuality.pairInl
+#check PoincareDuality.pairInr
+#print axioms PoincareDuality.pairInr
+#check PoincareDuality.cohomologyHom_comp₃_apply
+#print axioms PoincareDuality.cohomologyHom_comp₃_apply
+#check PoincareDuality.pairFst_pairInl
+#print axioms PoincareDuality.pairFst_pairInl
+#check PoincareDuality.pairFst_pairInr
+#print axioms PoincareDuality.pairFst_pairInr
+#check PoincareDuality.pairSnd_pairInl
+#print axioms PoincareDuality.pairSnd_pairInl
+#check PoincareDuality.pairSnd_pairInr
+#print axioms PoincareDuality.pairSnd_pairInr
+#check PoincareDuality.pairInl_add_pairInr
+#print axioms PoincareDuality.pairInl_add_pairInr
+#check PoincareDuality.pair_ext
+#print axioms PoincareDuality.pair_ext
+#check PoincareDuality.pairFst_cohomologyMVLeft
+#print axioms PoincareDuality.pairFst_cohomologyMVLeft
+#check PoincareDuality.pairSnd_cohomologyMVLeft
+#print axioms PoincareDuality.pairSnd_cohomologyMVLeft
+#check PoincareDuality.cohomologyMVRight_pairInl
+#print axioms PoincareDuality.cohomologyMVRight_pairInl
+#check PoincareDuality.cohomologyMVRight_pairInr
+#print axioms PoincareDuality.cohomologyMVRight_pairInr
+#check PoincareDuality.exists_of_restriction_eq
+#print axioms PoincareDuality.exists_of_restriction_eq
+#check PoincareDuality.cohomologyMVConnecting_eq_zero_iff
+#print axioms PoincareDuality.cohomologyMVConnecting_eq_zero_iff
+#check PoincareDuality.mem_range_cohomologyMVConnecting_iff
+#print axioms PoincareDuality.mem_range_cohomologyMVConnecting_iff
+#check PoincareDuality.eq_zero_of_restrictions_eq_zero
+#print axioms PoincareDuality.eq_zero_of_restrictions_eq_zero
+#check PoincareDuality.supportedSubmodule_sup_mono
+#print axioms PoincareDuality.supportedSubmodule_sup_mono
+#check PoincareDuality.relativeChainSequenceMap
+#print axioms PoincareDuality.relativeChainSequenceMap
+#check PoincareDuality.cohomologyMVConnecting_restriction
+#print axioms PoincareDuality.cohomologyMVConnecting_restriction
+#check PoincareDuality.extendCompactSupport
+#print axioms PoincareDuality.extendCompactSupport
+#check PoincareDuality.intersectionLeft
+#print axioms PoincareDuality.intersectionLeft
+#check PoincareDuality.intersectionRight
+#print axioms PoincareDuality.intersectionRight
+#check PoincareDuality.intersectionLeft_isOpenEmbedding
+#print axioms PoincareDuality.intersectionLeft_isOpenEmbedding
+#check PoincareDuality.intersectionRight_isOpenEmbedding
+#print axioms PoincareDuality.intersectionRight_isOpenEmbedding
+#check PoincareDuality.compactSupportMVLeft
+#print axioms PoincareDuality.compactSupportMVLeft
+#check PoincareDuality.compactSupportMVRight
+#print axioms PoincareDuality.compactSupportMVRight
+#check PoincareDuality.ofCompact_eq_zero_iff
+#print axioms PoincareDuality.ofCompact_eq_zero_iff
+#check PoincareDuality.compactsIn
+#print axioms PoincareDuality.compactsIn
+#check PoincareDuality.coe_compactsIn
+#print axioms PoincareDuality.coe_compactsIn
+#check PoincareDuality.image_compactsIn
+#print axioms PoincareDuality.image_compactsIn
+#check PoincareDuality.mapsTo_compactsIn
+#print axioms PoincareDuality.mapsTo_compactsIn
+#check PoincareDuality.pullIn
+#print axioms PoincareDuality.pullIn
+#check PoincareDuality.ofCompactIn
+#print axioms PoincareDuality.ofCompactIn
+#check PoincareDuality.ofCompactIn_apply
+#print axioms PoincareDuality.ofCompactIn_apply
+#check PoincareDuality.exists_ofCompactIn_eq
+#print axioms PoincareDuality.exists_ofCompactIn_eq
+#check PoincareDuality.extendCompactSupport_ofCompactIn
+#print axioms PoincareDuality.extendCompactSupport_ofCompactIn
+#check PoincareDuality.compactSupportMap_ofCompactIn
+#print axioms PoincareDuality.compactSupportMap_ofCompactIn
+#check PoincareDuality.ofCompactIn_restriction
+#print axioms PoincareDuality.ofCompactIn_restriction
+#check PoincareDuality.ofCompactIn_eq_zero_iff
+#print axioms PoincareDuality.ofCompactIn_eq_zero_iff
+#check PoincareDuality.exists_compacts_decomposition
+#print axioms PoincareDuality.exists_compacts_decomposition
+#check PoincareDuality.inf_subset_inf_opens
+#print axioms PoincareDuality.inf_subset_inf_opens
+#check PoincareDuality.connectingComponent
+#print axioms PoincareDuality.connectingComponent
+#check PoincareDuality.connectingComponent_apply
+#print axioms PoincareDuality.connectingComponent_apply
+#check PoincareDuality.connectingComponent_mono
+#print axioms PoincareDuality.connectingComponent_mono
+#check PoincareDuality.decomposition_spec
+#print axioms PoincareDuality.decomposition_spec
+#check PoincareDuality.compl_inter_subset_of_sup_eq
+#print axioms PoincareDuality.compl_inter_subset_of_sup_eq
+#check PoincareDuality.connectingAt
+#print axioms PoincareDuality.connectingAt
+#check PoincareDuality.connectingAt_eq
+#print axioms PoincareDuality.connectingAt_eq
+#check PoincareDuality.connectingAt_compat
+#print axioms PoincareDuality.connectingAt_compat
+#check PoincareDuality.compactSupportConnecting
+#print axioms PoincareDuality.compactSupportConnecting
+#check PoincareDuality.compactSupportConnecting_ofCompact_eq
+#print axioms PoincareDuality.compactSupportConnecting_ofCompact_eq
+#check PoincareDuality.compactSupportConnecting_ofCompact
+#print axioms PoincareDuality.compactSupportConnecting_ofCompact
+#check PoincareDuality.extendCompactSupport_intersectionLeft
+#print axioms PoincareDuality.extendCompactSupport_intersectionLeft
+#check PoincareDuality.extendCompactSupport_intersectionRight
+#print axioms PoincareDuality.extendCompactSupport_intersectionRight
+#check PoincareDuality.intersectionLeft_ofCompactIn
+#print axioms PoincareDuality.intersectionLeft_ofCompactIn
+#check PoincareDuality.intersectionRight_ofCompactIn
+#print axioms PoincareDuality.intersectionRight_ofCompactIn
+#check PoincareDuality.compactRestriction_eq
+#print axioms PoincareDuality.compactRestriction_eq
+#check PoincareDuality.ofCompact_sub_ofCompact
+#print axioms PoincareDuality.ofCompact_sub_ofCompact
+#check PoincareDuality.compactSupport_exact_at_pair
+#print axioms PoincareDuality.compactSupport_exact_at_pair
+#check PoincareDuality.compactSupport_exact_at_ambient
+#print axioms PoincareDuality.compactSupport_exact_at_ambient
+#check PoincareDuality.exists_supports_of_compactSupportMVLeft_eq_zero
+#print axioms PoincareDuality.exists_supports_of_compactSupportMVLeft_eq_zero
+#check PoincareDuality.compactSupport_exact_at_intersection
+#print axioms PoincareDuality.compactSupport_exact_at_intersection
+#check PoincareDuality.compactSupportMVLeft_zero_injective
+#print axioms PoincareDuality.compactSupportMVLeft_zero_injective
