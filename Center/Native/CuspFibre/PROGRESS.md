@@ -60,11 +60,17 @@ census record extracts).
   `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` cite the new FREE copies
   `LocalSystemMatrices.exteriorSquare_transpose`/`exteriorCube_transpose` (same statements).
 
+  Commit 0ff8f78e.
+- B49 (N49 complete, 13/13) in the new file `Lib/Geometry/Toric/A2/NearbySections.lean` (commit
+  titled "compute the sections over the punctured disc and the nearby stalk"): two slit-disc
+  sectors; values of sections are locally constant (a sector section of every class,
+  `sectorSection`, plus germ comparison); upper half k = 0, lower half k = 1; gluing over the
+  cover; coordinates through `torusExteriorCoordinates_monodromy`; nearby stalk by a compatible
+  neighbourhood evaluation through discs of chosen radius.
+
 ### In progress
-- B49 (N49, `Lib/Geometry/Toric/A2/NearbySections.lean`): next.  Plan: two sectors (slit
-  discs along the negative / positive reals), constant on each by `sectorLocalSystemIso`, glued
-  along the upper (k = 0) and lower (k = 1) half discs by `sectorStalkEvaluation_overlap`; the
-  invariance in coordinates is `torusExteriorCoordinates_monodromy`.
+- B50 (N50, `Lib/Geometry/Toric/A2/NearbyUnit.lean`): next, all outputs except
+  `nearbyUnit_eq_specialization` (returned, see below).
 
 ### Returns (this seat)
 - N50 `nearbyUnit_eq_specialization` (Stage 5, dependency placement): its statement names N38's

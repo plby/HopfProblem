@@ -815,6 +815,7 @@ import Lib.Topology.Homotopy.CofinalRetraction
 import Lib.Topology.Homotopy.LocallyContractibleConnected
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 import Lib.Geometry.Toric.A2.LocalSystem
+import Lib.Geometry.Toric.A2.NearbySections
 import Lib.Geometry.Toric.A2.Surface
 import Lib.Topology.Covering.FiniteQuotientGeometry
 import Lib.GroupTheory.FreeProduct.Centralizer
