@@ -5858,3 +5858,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_nu
 #check @Center.Native.FinitePoint.Specialization.sliceEvaluation_change
 #print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_change
+
+/-! ## `Center.Native.FinitePointSpecialization` (N16) -/
+
+#check @Center.Native.FinitePoint.Specialization.specialization_injective
+#print axioms Center.Native.FinitePoint.Specialization.specialization_injective
+#check @Center.Native.FinitePoint.Specialization.specialization_range
+#print axioms Center.Native.FinitePoint.Specialization.specialization_range

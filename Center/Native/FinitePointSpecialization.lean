@@ -28,7 +28,9 @@ For the projection `f = f_ℓ : X_ℓ → S²` and a cone point `bᵢ = [pᵢ]` 
   the elliptic generator) and by `R⁰f_* = f_*` in degree zero;
 * the specialization `(Rʳf_*ℤ)_{bᵢ} → Hʳ(T⁴)^{Cᵢ}`, the stalk of the restriction to punctured
   neighbourhoods (`specialization`), is the covering pullback of `ε` (`specialization_square`): on a
-  disc the slice through `z` and the central slice are homotopic by the radial contraction.
+  disc the slice through `z` and the central slice are homotopic by the radial contraction; it is
+  injective, and its image is the image of the covering pullback (`specialization_injective`,
+  `specialization_range`).
 -/
 
 noncomputable section
@@ -1406,5 +1408,29 @@ theorem specialization_square (ℓ : ℤ) (i : Fin 2) (r : ℕ) (x : Stalk ℓ i
 theorem specialization_unique (ℓ : ℤ) (i : Fin 2) (r : ℕ) (f : Stalk ℓ i r →+ Center.Native.FinitePoint.Cohomology.invariants i r)
     (hf : ∀ x, (f x).val=Center.Native.FinitePoint.Cohomology.coverPullback i r (epsilon ℓ i r x)) : f = specialization ℓ i r :=
   AddMonoidHom.ext fun x => Subtype.ext ((hf x).trans (specialization_square ℓ i r x).symm)
+
+/-! ## Injectivity and image of the specialization -/
+
+theorem specialization_injective (ℓ : ℤ) (i : Fin 2) (r : ℕ) : Function.Injective (specialization ℓ i r) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  have h : Center.Native.FinitePoint.Cohomology.coverPullback i r (epsilon ℓ i r x) = 0 := by
+    rw [← specialization_square, hx]
+    rfl
+  have h' : epsilon ℓ i r x = 0 :=
+    Center.Native.FinitePoint.Cohomology.coverPullback_injective_manifold i r (h.trans (map_zero _).symm)
+  exact (epsilon ℓ i r).injective (h'.trans (map_zero _).symm)
+
+theorem specialization_range (ℓ : ℤ) (i : Fin 2) (r : ℕ) :
+    (Center.Native.FinitePoint.Cohomology.invariants i r).subtype.range ⊓ LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback i r) =
+      LinearMap.range (((Center.Native.FinitePoint.Cohomology.invariants i r).subtype).comp (specialization ℓ i r).toIntLinearMap) := by
+  ext v
+  rw [Submodule.mem_inf]
+  constructor
+  · rintro ⟨_, c, rfl⟩
+    obtain ⟨x, rfl⟩ := (epsilon ℓ i r).surjective c
+    exact ⟨x, specialization_square ℓ i r x⟩
+  · rintro ⟨x, rfl⟩
+    exact ⟨⟨specialization ℓ i r x, rfl⟩, ⟨epsilon ℓ i r x, (specialization_square ℓ i r x).symm⟩⟩
 
 end Center.Native.FinitePoint.Specialization

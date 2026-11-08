@@ -522,6 +522,7 @@ of recorded bodies, in the recorded openings), and `#print axioms` of every outp
 | N14 | see git log `(S1-N14)` | `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`, `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`, `epsilon`, `epsilon_apply` | build ✔ (9206 jobs), probe ✔ (12 checks; the recorded body of `integerCoefficients` copied verbatim) | within `[propext, Classical.choice, Quot.sound]` (`integerCoefficients`: `[propext, Quot.sound]`) |
 
 | N15 | see git log `(S1-N15)` | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation`, `nu_restrict`, `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization`, `specialization_square`, `specialization_unique`, `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | build ✔ (9206 jobs), probe ✔ (22 checks, including `rfl` against the recorded bodies of `puncture`, `PuncturedSections`, `nearbyPresheaf`, `nearbyUnit`, `specialization`; the recorded `by sorry` proof fields of `nearbyPresheaf`/`nearbyUnit` are filled by proofs) | within `[propext, Classical.choice, Quot.sound]` |
+| N16 | see git log `(S1-N16)` | `specialization_injective`, `specialization_range` | build ✔ (9206 jobs), probe ✔ (2 checks) | within `[propext, Classical.choice, Quot.sound]` |
 
 N14 notes: the inclusion of the central fibre into the preimage of a disc is a homotopy equivalence
 with inverse the retraction (`fibreHomotopyEquiv`, from the landed `contraction`,
@@ -556,3 +557,7 @@ the preimage of a disc; the slice through the chosen punctured point and the cen
 `x ↦ [(pᵢ, x)] = fibreHomeo (orbitMap x)` are homotopic in that preimage by the radial contraction
 of the disc (`sliceHomotopy`). This uses neither the cellular comparison nor the sheaf-level
 `EquivariantSliceComparison.sheaf_slice_comparison` (the direct homotopy is shorter).
+
+N16 notes: injectivity from `specialization_square`, the manifold-route injectivity
+`Cohomology.coverPullback_injective_manifold` (P066) and `epsilon`; the range equality from
+`specialization_square` and surjectivity of `epsilon`.

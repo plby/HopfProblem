@@ -122,10 +122,11 @@ Updated 2026-11-08T22:55+01:00.
   of the point), bijectivity through `toLocalSystem` + `translateSection` (r ≥ 1) and
   `zeroClass` + `constantClass` (r = 0); `specialization_square` through `sliceHomotopy`.
   Commit: see git log `(S1-N15)`.
+- N16 (W16): `specialization_injective`, `specialization_range`. Commit: see git log `(S1-N16)`.
 
 ### Next
 
-N16 (injectivity from `coverPullback_injective_manifold` and `epsilon`; range directly), N18
+N18
 (`regularGenerator` = image of the generator of `TorusInvariants`, identified with γ, q, h;
 `regularRestriction` via `toLocalSystem`/`regularSheafIso` of the restriction of global regular
 sections), N19.
