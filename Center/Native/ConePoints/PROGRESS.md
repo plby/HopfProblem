@@ -229,10 +229,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 
 ### Done
 - N42a — `constantCohomology`, `pullback` (commit `9dc157c2`).
-- N42b — `pullback_comp`, `pullback_id` (commit: pending).
+- N42b — `pullback_comp`, `pullback_id` (commit `d52159b2`).
+- N42c — `zeroSections`, `pullback_zero` (commit: pending).
 
 ### Next
-- N42c (`zeroSections`, `pullback_zero`), then N42d … in ledger order.
+- N42d (`preimageInclusion`, `intrinsicPresheaf`, `intrinsicPresheaf_obj`, `derivedStalkIso`, `nativeDerivedStalkIsoPositive`, `nativeDerivedStalkIsoPositive_eq`), then N42e … in ledger order.
 
 ### Blocked / returned
 - none so far.

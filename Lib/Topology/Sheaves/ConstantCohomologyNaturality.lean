@@ -325,6 +325,268 @@ theorem pullback_id (X : TopCat.{u}) (A : AddCommGrpCat.{u}) (r : ℕ) : pullbac
   exact comparison_id (inverseImage (𝟙 X)) (inverseImageIdIso X) _
     (constantInverseImageIso_id X _) e
 
+section Unit
+
+variable {X Y : TopCat.{u}} (f : X ⟶ Y)
+
+/-- The unit of the constant-sheaf adjunction is the constant global section. -/
+theorem constantAdjunction_unit_app (X : TopCat.{u}) (A : AddCommGrpCat.{u}) :
+    (constantAdjunction X).unit.app A = (TopCat.ConstantSheaf.unit X A).app (op ⊤) := by
+  simp [constantAdjunction, constantSheafAdj, Adjunction.comp_unit_app]
+  rfl
+
+/-- The adjoint transpose of `f⁻¹A_Y ≅ A_X` is the canonical map `A_Y ⟶ f_*A_X`. -/
+theorem unit_pushforward_constantInverseImageIso_inv (A : AddCommGrpCat.{u}) :
+    (inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A) ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map ((constantInverseImageIso f).inv.app A) =
+      TopCat.ConstantSheaf.pushforwardHom A f := by
+  apply constant_hom_ext
+  have h1 : ((constantAdjunction Y).unit.app A ≫ (globalSections Y).map
+      ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A) ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map
+          ((constantInverseImageIso f).inv.app A)) :
+        A ⟶ (globalSections X).obj ((constantFunctor X).obj A)) =
+      (constantAdjunction X).unit.app A := by
+    calc ((constantAdjunction Y).unit.app A ≫ (globalSections Y).map
+          ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A) ≫
+            (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map
+              ((constantInverseImageIso f).inv.app A)) :
+            A ⟶ (globalSections X).obj ((constantFunctor X).obj A))
+        = (constantAdjunction Y).unit.app A ≫ (globalSections Y).map
+            ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A)) ≫
+            (globalSections X).map ((constantInverseImageIso f).inv.app A) := by
+          rw [Functor.map_comp]
+          rfl
+      _ = (constantAdjunction X).unit.app A ≫
+            (globalSections X).map ((constantInverseImageIso f).hom.app A) ≫
+            (globalSections X).map ((constantInverseImageIso f).inv.app A) :=
+          (comp_comp_eq (unit_constantInverseImageIso_hom f A) _).symm
+      _ = (constantAdjunction X).unit.app A := by
+          rw [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
+          exact Category.comp_id _
+  have h2 : (constantAdjunction Y).unit.app A ≫
+      (globalSections Y).map (TopCat.ConstantSheaf.pushforwardHom A f) =
+      (constantAdjunction X).unit.app A := by
+    rw [constantAdjunction_unit_app, constantAdjunction_unit_app]
+    ext a
+    exact TopCat.ConstantSheaf.pushforwardHom_app_unit A f ⊤ a
+  exact h1.trans h2.symm
+
+end Unit
+
+section DegreeZero
+
+variable (X : TopCat.{u}) (A : AddCommGrpCat.{u})
+
+/-- A global section of the constant sheaf `A_X` as a locally constant function. -/
+def globalValue (s : (TopCat.ConstantSheaf.sheaf X A).obj.obj (op ⊤)) : LocallyConstant X A where
+  toFun x := TopCat.ConstantSheaf.sectionValue ⊤ s ⟨x, trivial⟩
+  isLocallyConstant := (TopCat.ConstantSheaf.sectionValue_isLocallyConstant ⊤ s).comp_continuous
+    (continuous_id.subtype_mk _)
+
+/-- The value of a global section at a point. -/
+theorem globalValue_apply (s : (TopCat.ConstantSheaf.sheaf X A).obj.obj (op ⊤)) (x : X) :
+    globalValue X A s x = TopCat.ConstantSheaf.sectionValue ⊤ s ⟨x, trivial⟩ := rfl
+
+/-- Values of global sections are additive. -/
+theorem globalValue_add (s t : (TopCat.ConstantSheaf.sheaf X A).obj.obj (op ⊤)) :
+    globalValue X A (s + t) = globalValue X A s + globalValue X A t := by
+  ext x
+  simp [globalValue_apply, TopCat.ConstantSheaf.sectionValue, map_add]
+
+/-- A global section of `A_X` is determined by its values. -/
+theorem globalValue_injective : Function.Injective (globalValue X A) := by
+  intro s t h
+  apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) ⊤ s t
+  intro x hx
+  exact (TopCat.ConstantSheaf.stalkEquiv X A x).injective (DFunLike.congr_fun h x)
+
+private theorem germ_unit_eq {U : Opens X} {a b : A} (x : X) (hx : x ∈ U) (hab : a = b) :
+    TopCat.Presheaf.germ (TopCat.ConstantSheaf.sheaf X A).obj U x hx
+        ((TopCat.ConstantSheaf.unit X A).app (op U) a) =
+      TopCat.Presheaf.germ (TopCat.ConstantSheaf.sheaf X A).obj U x hx
+        ((TopCat.ConstantSheaf.unit X A).app (op U) b) := by
+  rw [hab]
+
+private theorem map_unit {U V : Opens X} (i : V ⟶ U) (a : A) :
+    (TopCat.ConstantSheaf.sheaf X A).obj.map i.op ((TopCat.ConstantSheaf.unit X A).app (op U) a) =
+      (TopCat.ConstantSheaf.unit X A).app (op V) a :=
+  (ConcreteCategory.congr_hom ((TopCat.ConstantSheaf.unit X A).naturality i.op) a).symm
+
+/-- Every locally constant function is the value function of a global section: the constant
+sections on its fibres glue. -/
+theorem globalValue_surjective : Function.Surjective (globalValue X A) := by
+  intro c
+  let U : X → Opens X := fun x => ⟨c ⁻¹' {c x}, c.isLocallyConstant.isOpen_fiber _⟩
+  let sf : ∀ x : X, (TopCat.ConstantSheaf.sheaf X A).obj.obj (op (U x)) :=
+    fun x => (TopCat.ConstantSheaf.unit X A).app (op (U x)) (c x)
+  have hcompat : TopCat.Presheaf.IsCompatible (TopCat.ConstantSheaf.sheaf X A).obj U sf := by
+    intro x y
+    dsimp only [sf]
+    rw [map_unit, map_unit]
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A)
+    intro z hz
+    apply germ_unit_eq
+    exact hz.1.symm.trans hz.2
+  obtain ⟨s, hs, -⟩ := (TopCat.ConstantSheaf.sheaf X A).existsUnique_gluing' U ⊤
+    (fun x => homOfLE le_top) (fun x _ => Opens.mem_iSup.mpr ⟨x, rfl⟩) sf hcompat
+  refine ⟨s, ?_⟩
+  ext x
+  rw [globalValue_apply]
+  have h := TopCat.ConstantSheaf.sectionValue_restrict (homOfLE (le_top : U x ≤ ⊤)) s
+    ⟨x, (rfl : c x = c x)⟩
+  rw [hs x] at h
+  exact h.symm.trans (TopCat.ConstantSheaf.sectionValue_unit _ _ _)
+
+/-- Global sections of `A_X` are the locally constant functions `X → A`. -/
+def globalSectionsEquiv :
+    (TopCat.ConstantSheaf.sheaf X A).obj.obj (op ⊤) ≃+ LocallyConstant X A :=
+  AddEquiv.ofBijective (AddMonoidHom.mk' (globalValue X A) (globalValue_add X A))
+    ⟨globalValue_injective X A, globalValue_surjective X A⟩
+
+/-- `H⁰(X; A) ≅ LocallyConstant X A`: degree-zero cohomology of `A_X` is its group of global
+sections, i.e. of locally constant functions. -/
+def zeroSections : constantCohomology X A 0 ≃+ LocallyConstant X A :=
+  (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf X A)
+    (show IsTerminal (⊤ : Opens X) from isTerminalTop)).trans (globalSectionsEquiv X A)
+
+/-- Degree-zero cohomology classes are evaluated on the constant global section `1` of `ℤ_X`. -/
+theorem equiv₀_mk₀ {F : TopCat.Sheaf AddCommGrpCat.{u} X}
+    (ψ : (constantFunctor X).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ F) :
+    CategoryTheory.Sheaf.H.equiv₀ F (show IsTerminal (⊤ : Opens X) from isTerminalTop)
+        (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X) ψ) =
+      ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+        (globalSections X).map ψ) (ULift.up 1) := by
+  have h : Ext.addEquiv₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X) (Ext.mk₀ ψ : Ext.{u} _ _ 0) = ψ :=
+    Ext.addEquiv₀.apply_symm_apply ψ
+  exact congrArg (fun φ => ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+    (globalSections X).map φ) (ULift.up 1)) h
+
+/-- Every section of a constant sheaf is constant near each point of its domain. -/
+theorem exists_unit_restriction {U : Opens X} (s : (TopCat.ConstantSheaf.sheaf X A).obj.obj (op U))
+    (x : X) (hx : x ∈ U) :
+    ∃ (V : Opens X) (hVU : V ≤ U) (a : A), x ∈ V ∧
+      (TopCat.ConstantSheaf.unit X A).app (op V) a =
+        (TopCat.ConstantSheaf.sheaf X A).obj.map (homOfLE hVU).op s := by
+  have hloc : TopCat.Presheaf.IsLocallySurjective (TopCat.ConstantSheaf.unit X A) := by
+    change CategoryTheory.Presheaf.IsLocallySurjective
+      (Opens.grothendieckTopology X)
+      (CategoryTheory.toSheafify (Opens.grothendieckTopology X)
+        (TopCat.ConstantSheaf.presheaf X A))
+    infer_instance
+  obtain ⟨V, hVU, ⟨a, ha⟩, hxV⟩ :=
+    (TopCat.Presheaf.isLocallySurjective_iff (TopCat.ConstantSheaf.unit X A)).mp hloc U s x hx
+  exact ⟨V, hVU, a, hxV, ha⟩
+
+end DegreeZero
+
+/-- The canonical map `A_Y ⟶ f_*A_X` sends a section to its composite with `f`, pointwise. -/
+theorem sectionValue_pushforwardHom {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u})
+    (U : Opens Y) (s : (TopCat.ConstantSheaf.sheaf Y A).obj.obj (op U))
+    (x : (Opens.map f).obj U) :
+    TopCat.ConstantSheaf.sectionValue ((Opens.map f).obj U)
+        ((TopCat.ConstantSheaf.pushforwardHom A f).hom.app (op U) s) x =
+      TopCat.ConstantSheaf.sectionValue U s ⟨f x.1, x.2⟩ := by
+  obtain ⟨V, hVU, a, hxV, ha⟩ := exists_unit_restriction Y A s (f x.1) x.2
+  have hY : TopCat.ConstantSheaf.sectionValue U s ⟨f x.1, x.2⟩ = a := by
+    rw [← TopCat.ConstantSheaf.sectionValue_unit V a ⟨f x.1, hxV⟩, ha,
+      TopCat.ConstantSheaf.sectionValue_restrict]
+  have hnat := ConcreteCategory.congr_hom
+    ((TopCat.ConstantSheaf.pushforwardHom A f).hom.naturality (homOfLE hVU).op) s
+  have hX : TopCat.ConstantSheaf.sectionValue ((Opens.map f).obj V)
+      ((TopCat.ConstantSheaf.pushforwardHom A f).hom.app (op V)
+        ((TopCat.ConstantSheaf.sheaf Y A).obj.map (homOfLE hVU).op s)) ⟨x.1, hxV⟩ = a := by
+    rw [← ha, TopCat.ConstantSheaf.pushforwardHom_app_unit, TopCat.ConstantSheaf.sectionValue_unit]
+  rw [hY, ← hX]
+  change _ = TopCat.ConstantSheaf.sectionValue ((Opens.map f).obj V)
+    ((CategoryTheory.ConcreteCategory.hom
+      ((TopCat.ConstantSheaf.sheaf Y A).obj.map (homOfLE hVU).op ≫
+        (TopCat.ConstantSheaf.pushforwardHom A f).hom.app (op V))) s) ⟨x.1, hxV⟩
+  rw [hnat]
+  exact (TopCat.ConstantSheaf.sectionValue_restrict ((Opens.map f).map (homOfLE hVU)) _
+    ⟨x.1, hxV⟩).symm
+
+
+/-- In degree zero, `f^*` is the image of a sheaf morphism under inverse image. -/
+theorem pullback_mk₀ {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u})
+    (φ : (constantFunctor Y).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ (constantFunctor Y).obj A) :
+    pullback f A 0 (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} Y) φ) =
+      Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X)
+        ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+          (inverseImage f).map φ ≫ (constantInverseImageIso f).inv.app A) := by
+  have h1 := Ext.ExactFunctorComparison.map_mk₀ (inverseImage f)
+    ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) φ
+  have h2 := Ext.mk₀_comp_mk₀
+    ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫ (inverseImage f).map φ)
+    ((constantInverseImageIso f).inv.app A)
+  exact (congrArg (fun e => e.comp (Ext.mk₀ ((constantInverseImageIso f).inv.app A)) (add_zero 0))
+    h1).trans (h2.trans (congrArg Ext.mk₀ (Category.assoc _ _ _)))
+
+/-- On global sections, the inverse image of a morphism of constant sheaves is the morphism
+followed by the canonical map `A_Y ⟶ f_*A_X`. -/
+theorem globalSections_inverseImage_map {X Y : TopCat.{u}} (f : X ⟶ Y) (B A : AddCommGrpCat.{u})
+    (φ : (constantFunctor Y).obj B ⟶ (constantFunctor Y).obj A) :
+    ((constantAdjunction X).unit.app B ≫ (globalSections X).map
+        ((constantInverseImageIso f).hom.app B ≫ (inverseImage f).map φ ≫
+          (constantInverseImageIso f).inv.app A) :
+        B ⟶ (globalSections X).obj ((constantFunctor X).obj A)) =
+      (constantAdjunction Y).unit.app B ≫ (globalSections Y).map φ ≫
+        (globalSections Y).map (TopCat.ConstantSheaf.pushforwardHom A f) := by
+  have hnat : (globalSections Y).map
+      ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj B)) ≫
+      (globalSections X).map ((inverseImage f).map φ) =
+      (globalSections Y).map φ ≫ (globalSections Y).map
+        ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A)) := by
+    change (globalSections Y).map _ ≫ (globalSections Y).map
+        ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map ((inverseImage f).map φ)) = _
+    rw [← Functor.map_comp, ← Functor.map_comp]
+    congr 1
+    exact ((inverseImageAdjunction f).unit.naturality _).symm
+  have hpf : (globalSections Y).map
+      ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A)) ≫
+      (globalSections X).map ((constantInverseImageIso f).inv.app A) =
+      (globalSections Y).map (TopCat.ConstantSheaf.pushforwardHom A f) := by
+    rw [← unit_pushforward_constantInverseImageIso_inv f A, Functor.map_comp]
+    rfl
+  calc ((constantAdjunction X).unit.app B ≫ (globalSections X).map
+        ((constantInverseImageIso f).hom.app B ≫ (inverseImage f).map φ ≫
+          (constantInverseImageIso f).inv.app A) :
+        B ⟶ (globalSections X).obj ((constantFunctor X).obj A))
+      = ((constantAdjunction X).unit.app B ≫
+          (globalSections X).map ((constantInverseImageIso f).hom.app B) ≫
+          (globalSections X).map ((inverseImage f).map φ) ≫
+          (globalSections X).map ((constantInverseImageIso f).inv.app A) : (B ⟶ (globalSections X).obj ((constantFunctor X).obj A))) := by
+        simp only [Functor.map_comp]
+    _ = ((constantAdjunction Y).unit.app B ≫ (globalSections Y).map
+          ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj B)) ≫
+          (globalSections X).map ((inverseImage f).map φ) ≫
+          (globalSections X).map ((constantInverseImageIso f).inv.app A) : (B ⟶ (globalSections X).obj ((constantFunctor X).obj A))) :=
+        comp_comp_eq (unit_constantInverseImageIso_hom f B) _
+    _ = ((constantAdjunction Y).unit.app B ≫ (globalSections Y).map φ ≫
+          (globalSections Y).map
+            ((inverseImageAdjunction f).unit.app ((constantFunctor Y).obj A)) ≫
+          (globalSections X).map ((constantInverseImageIso f).inv.app A) : (B ⟶ (globalSections X).obj ((constantFunctor X).obj A))) :=
+        congrArg (fun k => (constantAdjunction Y).unit.app B ≫ k) (comp_comp_eq hnat _)
+    _ = ((constantAdjunction Y).unit.app B ≫ (globalSections Y).map φ ≫
+          (globalSections Y).map (TopCat.ConstantSheaf.pushforwardHom A f) : (B ⟶ (globalSections X).obj ((constantFunctor X).obj A))) := by
+        rw [hpf]
+
+/-- In degree zero, `f^*` is composition of locally constant functions with `f`. -/
+theorem pullback_zero {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u})
+    (s : constantCohomology Y A 0) :
+    zeroSections X A (pullback f A 0 s) = LocallyConstant.comap f.hom (zeroSections Y A s) := by
+  obtain ⟨φ, rfl⟩ := (Ext.mk₀_bijective (C := TopCat.Sheaf AddCommGrpCat.{u} Y) _ _).2 s
+  ext x
+  change globalValue X A (CategoryTheory.Sheaf.H.equiv₀ _ _
+      (pullback f A 0 (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} Y) φ))) x =
+    globalValue Y A (CategoryTheory.Sheaf.H.equiv₀ _ _
+      (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} Y) φ)) (f x)
+  rw [pullback_mk₀, equiv₀_mk₀, equiv₀_mk₀]
+  refine (congrArg (fun k : AddCommGrpCat.of (ULift ℤ) ⟶
+      (globalSections X).obj ((constantFunctor X).obj A) => globalValue X A (k (ULift.up 1)) x)
+    (globalSections_inverseImage_map f _ A φ)).trans ?_
+  exact sectionValue_pushforwardHom f A ⊤ _ ⟨x, trivial⟩
+
 end ConstantCohomologyNaturality
 
 end

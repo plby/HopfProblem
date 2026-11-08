@@ -17272,3 +17272,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.pullback_comp
 #check @ConstantCohomologyNaturality.pullback_id
 #print axioms ConstantCohomologyNaturality.pullback_id
+#check @ConstantCohomologyNaturality.zeroSections
+#print axioms ConstantCohomologyNaturality.zeroSections
+#check @ConstantCohomologyNaturality.pullback_zero
+#print axioms ConstantCohomologyNaturality.pullback_zero
