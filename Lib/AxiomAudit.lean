@@ -17387,3 +17387,11 @@ is an evidence command rather than library content.
 #print axioms Equiv.normalFormTransition_unique
 #check @Equiv.normalForm_fibre
 #print axioms Equiv.normalForm_fibre
+
+/-! ## Selected round trip, `Lib.LinearAlgebra.SquareZero.AffinePolynomial` (K9 N14) -/
+#check @LinearMap.squareZeroAffinePolynomial
+#print axioms LinearMap.squareZeroAffinePolynomial
+#check @LinearMap.squareZeroAffinePolynomial_recurrence
+#print axioms LinearMap.squareZeroAffinePolynomial_recurrence
+#check @LinearMap.squareZeroAffinePolynomial_quotient
+#print axioms LinearMap.squareZeroAffinePolynomial_quotient

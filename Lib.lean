@@ -894,6 +894,7 @@ import Lib.GroupTheory.AffineLatticeExtension.Basic
 import Lib.GroupTheory.AffineLatticeExtension.Classification
 import Lib.Algebra.MarkedLatticeExtensions.Quotients
 import Lib.LinearAlgebra.SquareZero.Quotient
+import Lib.LinearAlgebra.SquareZero.AffinePolynomial
 import Lib.LinearAlgebra.ExteriorPower.VolumeDuality
 import Lib.RepresentationTheory.MarkedExtensionCohomology
 

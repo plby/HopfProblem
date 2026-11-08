@@ -21,11 +21,12 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 | B05 | N06, N07 | existing suppliers only (no commit); the two N07 representation tests are run in the final supplier check |
 | B06 | N08, N09 | 8ae7bb0d |
 | B07 | N10 | 4b7c07f0 |
-| B08 | N11, N12, N13 | (this commit) |
+| B08 | N11, N12, N13 | 53815f90 |
+| B09 | N14 | (this commit) |
 
 ## Next
 
-B09 (N14, new Lib/LinearAlgebra/SquareZero/AffinePolynomial.lean), B10 (N15, N16).
+B10 (N15, N16), then B12 (N18, N19).
 
 ## Blocked / returned
 
