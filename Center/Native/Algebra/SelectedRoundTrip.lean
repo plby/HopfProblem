@@ -717,4 +717,35 @@ theorem forgetSelected_canonical (C : CarrierSystem.{u}) (i : Fin 4) :
 theorem forgetDatum_atlas (d : Datum) :
     (forgetDatum d).chartedSpace = (datumCenterData d).atlas := rfl
 
+/-! ### The upper-half-plane convention -/
+
+/-- A selected class together with its upper-convention triple `𝓘(t, u, v_c)`. -/
+def UpperSelected (C : CarrierSystem.{u}) (i : Fin 4) : Type u :=
+    {x : Selected C i × (UpperHalfPlane → ℂ × ℂ × ℂ) |
+      x.2 = _root_.Center.Native.PeriodConvention.upperTriple (nu C i x.1).val}
+
+/-- The convention dictionary on selected classes. -/
+def conventionEquiv (C : CarrierSystem.{u}) (i : Fin 4) : Selected C i ≃ UpperSelected C i :=
+    { toFun := fun x => ⟨(x, _root_.Center.Native.PeriodConvention.upperTriple (nu C i x).val), rfl⟩
+      invFun := fun y => y.val.1
+      left_inv := fun _ => rfl
+      right_inv := fun y => Subtype.ext (Prod.ext rfl y.property.symm) }
+
+/-- The interpretations conjugated into the upper convention. -/
+def upperInterpretation (C : CarrierSystem.{u}) (i j : Fin 4) : UpperSelected C i ≃ UpperSelected C j :=
+    ((conventionEquiv C i).symm.trans (interpretation C i j)).trans (conventionEquiv C j)
+
+/-- The round trip transports across the convention dictionary. -/
+theorem selected_round_trip_upper (C : CarrierSystem.{u}) (i j : Fin 4) :
+    (upperInterpretation C i j).trans (upperInterpretation C j i) = _root_.Equiv.refl _ := by
+  ext y : 1
+  change conventionEquiv C i (interpretation C j i (interpretation C i j
+    ((conventionEquiv C i).symm y))) = y
+  rw [interpretation_comp, interpretation_self, Equiv.apply_symm_apply]
+
+/-- Every selected class carries the full native period convention dictionary. -/
+theorem selected_convention_dictionary (C : CarrierSystem.{u}) (i : Fin 4) (x : Selected C i) :
+    _root_.Center.Native.PeriodConvention.Dictionary (nu C i x).val (nu C i x).property :=
+  _root_.Center.Native.PeriodConvention.nativePeriodConventionDictionary _ _
+
 end Center.Native.Algebra.SelectedRoundTrip

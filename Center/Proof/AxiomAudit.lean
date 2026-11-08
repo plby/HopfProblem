@@ -6123,3 +6123,15 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.forgetSelected_canonical
 #check @Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
 #print axioms Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N27) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.UpperSelected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.UpperSelected
+#check @Center.Native.Algebra.SelectedRoundTrip.conventionEquiv
+#print axioms Center.Native.Algebra.SelectedRoundTrip.conventionEquiv
+#check @Center.Native.Algebra.SelectedRoundTrip.upperInterpretation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.upperInterpretation
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_round_trip_upper
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip_upper
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
