@@ -162,6 +162,12 @@ Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.m
   `initialComparison_punctureCompatible := (…).property`; `initialAttachment`, `initialAttachment_eq`
   unchanged; forgetful equation by `rfl` in `Center/Proof/AxiomAudit.lean` (commit
   "feat(Center): choose the initial comparison with its puncture compatibility").
-- In progress: boundary 3 — rebuild `RestrictedComparison`, `AnalyticCenterData`, `NativeRealization`,
-  `Center.Proof.AxiomAudit`; final gate and closures.
+- Done: boundary 3 — consumer rebuild, no source change: `RestrictedComparison`, `AnalyticCenterData`,
+  `NativeRealization` green, public types unchanged (commit "docs(reports): receipt for the
+  puncture-compatible initial comparison").
+- Done: final gate at `21933f81` — 10219 / 9763 jobs, 10206 axiom reports in the allowed set, census 38,
+  isolation 0, diff-check clean; closures 118944 / 85725 (+4 each, explained in the receipt), each 0
+  `Hopf`, 0 `Shared.Proof.LCP`, 0 `Unused`.
+- In progress: nothing.
+- Next: coordinator merges; K10 Stage 6 consumes `initialComparison_punctureCompatible`.
 - Blocked: nothing.

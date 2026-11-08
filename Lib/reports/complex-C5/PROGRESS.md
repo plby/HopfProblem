@@ -303,5 +303,7 @@ Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.m
   "feat(Center): puncture compatibility of the native common-height comparison").
 - Boundaries 2 (C6 N11 re-selection) and 3 (consumer rebuild): see the C6 PROGRESS block of the
   same date.
-- Next: final gate and closures.
+- Done: final gate and closures (see the C6 block).
+- In progress: nothing.
+- Next: coordinator merges.
 - Blocked: nothing.
