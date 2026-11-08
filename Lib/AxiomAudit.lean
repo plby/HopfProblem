@@ -17764,3 +17764,19 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.topEvaluation_apply
 #check PoincareDuality.topEvaluation_bijective
 #print axioms PoincareDuality.topEvaluation_bijective
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.FiniteGeneration` -/
+
+#check PoincareDuality.backFaceSpan
+#print axioms PoincareDuality.backFaceSpan
+#check PoincareDuality.backFaceSpan_fg
+#print axioms PoincareDuality.backFaceSpan_fg
+#check PoincareDuality.capChain_mem_backFaceSpan
+#print axioms PoincareDuality.capChain_mem_backFaceSpan
+#check PoincareDuality.module_finite_of_subsingleton
+#print axioms PoincareDuality.module_finite_of_subsingleton
+#check PoincareDuality.homology_finite
+#print axioms PoincareDuality.homology_finite
+#check PoincareDuality.cohomology_finite
+#print axioms PoincareDuality.cohomology_finite
