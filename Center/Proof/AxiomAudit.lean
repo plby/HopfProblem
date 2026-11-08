@@ -5805,3 +5805,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ForwardPage.projection_topology
 #check @Center.Native.ForwardPage.directImage
 #print axioms Center.Native.ForwardPage.directImage
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03a) -/
+#check @Center.Native.ForwardPage.piece
+#print axioms Center.Native.ForwardPage.piece
+#check @Center.Native.ForwardPage.pieceInclusion
+#print axioms Center.Native.ForwardPage.pieceInclusion
+#check @Center.Native.ForwardPage.literalInclusionSquares
+#print axioms Center.Native.ForwardPage.literalInclusionSquares
+#check @Center.Native.ForwardPage.pieceProjection
+#print axioms Center.Native.ForwardPage.pieceProjection
