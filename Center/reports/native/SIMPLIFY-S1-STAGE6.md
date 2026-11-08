@@ -586,3 +586,93 @@ comap τ L₁) = range τ ⊓ L₀ ⊓ L₁` with `range τ` the generator line 
 invariant lattices (`common_lines`), so the result is the intersection of the two line images
 (`line_intersection_N18e/f/g`: `3ℤγ ∩ 4ℤγ`, `ℤq ∩ 2ℤq`, `ℤh ∩ 2ℤh`), computed by
 `span_smul_inf_span_smul` in the torsion-free directions `γ, q, h`.
+
+### Returns
+
+None. No type, visibility, API or dependency mismatch with the frozen records; no statement found
+false. The only deviations from the recorded text are permitted fills: the `by sorry` proof fields
+of the recorded bodies of `nearbyPresheaf` (`map_id`, `map_comp`) and `nearbyUnit` (`naturality`)
+are proved; the bodies' data are verbatim.
+
+### Mirror-record aliasing (cone-points ledger, SHA-256 `a00e0110…6717121`)
+
+Every signature of the eighteen cone-points mirror records was elaborated, in that record's own
+`open`/namespace header, as `example : ∀ <binders>, <type> := @<name>` against the declarations of
+this file (`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/cpmirror.lean`, generated
+by `mkcpprobe.py`; 42 checks, exit 0). Each mirror record is therefore realised by the same-named
+declaration with the same statement:
+
+| Mirror record | Realising declarations (`Center.Native.FinitePoint.Specialization.*`) | S1 node |
+|---|---|---|
+| N45a | `directImage`, `Stalk`, `cofinal_evaluation` | N14 |
+| N45b | `positive_evaluation_isIso` | N14 |
+| N45c | `zero_evaluation_isIso` | N14 |
+| N45e | `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`, `epsilon`, `epsilon_apply` | N14 |
+| N47a | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation` | N15 |
+| N47b | `nu_restrict` | N15 |
+| N47c | `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization` | N15 |
+| N47d | `specialization_square` | N15 |
+| N47e | `specialization_unique` | N15 |
+| N47f | `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | N15 |
+| N47g | `specialization_injective` | N16 |
+| N47h | `specialization_range` | N16 |
+| N48a | `regularGenerator`, `regularGenerator_one`, `regularGenerator_two`, `regularGenerator_three`, `tau`, `tau_regularEvaluation`, `extensionSubgroup` | N18 |
+| N48f | `regularRestriction`, `regularRestriction_square` | N18 |
+| N48b | `extends_iff` | N19 |
+| N48c | `both_finite_conditions_1` | N19 |
+| N48d | `both_finite_conditions_2` | N19 |
+| N48e | `both_finite_conditions_3` | N19 |
+
+The predecessor lists differ from the mirror records as the Wang textbook says (P075a): N47d does not
+use the cellular N26h, N47g uses P066 (`coverPullback_injective_manifold`), N47h uses the Wang image
+tables; in addition this realisation of N47d uses neither N46h nor N41a/N41c but the direct radial
+homotopy of slices (`sliceHomotopy`).
+
+### Final checks (seat `stage6-simplify-S1-2`, at the N19 commit)
+
+All through `/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple exported.
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (10222 jobs).`; 10284 `#print axioms` lists in the build output,
+  every one within `[propext, Classical.choice, Quot.sound]` (9956 full, 266 `[propext, Quot.sound]`,
+  57 `[propext]`, 5 `[Quot.sound]`; 44 declarations without axioms; no `sorryAx`); the 42 new
+  outputs among them.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9765 jobs).`
+- Isolation greps (`--include='*.lean'`): nothing in `Lib/` imports Shared/Hopf/Center/W4W1/Unused;
+  nothing in `Shared/` imports Hopf/Center; nothing in `Center/` imports Hopf — all empty. No new
+  FREE file. No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in the new file.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check c0242c33 HEAD` — clean.
+- Closure (`lake.sh env lean --run scripts/closure_count.lean Center.Native.FinitePointSpecialization <c> <prefix>`;
+  the module is the one holding the outputs — `Center.Native.FinitePointWang` does not contain them):
+  - `both_finite_conditions_1`: 79002 constants, 0 from `Shared.Proof.LCP`, 0 from `Hopf`;
+  - `both_finite_conditions_2`: 79075 constants, 0 / 0;
+  - `both_finite_conditions_3`: 79095 constants, 0 / 0;
+  - `specialization_square`: 71491 constants, 0 / 0;
+  - `extends_iff`: 76426 constants, 0 / 0.
+
+### Simpler mathematics
+
+1. **Positive degrees only for `nu` and the specialization** (best). The consumers N18/N19 use
+   `nu`, `specialization` and `sliceEvaluation` only in degrees `b + 1 = 1, 2, 3`. The frozen
+   signatures quantify over every `r`, which forces a separate degree-zero argument
+   (`zeroClass`, `liftMap`, `constantClass`, `sliceEvaluation_zero_eq`, about 180 lines) because the
+   landed local-system comparison `regularComparisonData` exists only in positive degree. Restating
+   N15–N16 for `r + 1` (or for `b : Fin 3`) deletes that branch with no loss downstream.
+2. **Cyclic components by the landed Lib lemma.** `section_eq_zero` and `translateSection` (about
+   120 lines) are the special case of `PrincipalCoverLocalSystem.CyclicComponentData.sectionsEquiv`
+   (`Lib/Topology/Sheaves/PrincipalCoverLocalSystem/CyclicComponentSections.lean`, landed); it is
+   not in the recorded import closure of this file. A Stage-5 import amendment would let `nu` be
+   `toLocalSystem ≫ sectionsEquiv` directly.
+3. **No sheaf-level slice comparison.** The specialization equality needs only that the slice through
+   a punctured point and the central slice are homotopic inside the preimage of the disc (radial
+   contraction) and singular-cohomology homotopy invariance, combined with a local representative of
+   the germ; the sheaf-level `EquivariantSliceComparison` (N46h) and the central-slice homotopy
+   equivalence are not needed for S1. They remain correct landed inputs; for this packet they could
+   be dropped from the dependency list.
+4. **Period identity from `TorusCohomologyRing`.** `regularGenerator_one/two/three` (the P004a period
+   identity, about 150 lines with `torusCohomologyDual_eq_evaluation`) would be a few lines from the
+   landed `Center/Native/TorusCohomologyRing.lean` (`paperGradedMarking_dual_two/three`,
+   `coefficientNormalization_evaluation`), again outside the recorded import closure.
+
+Model and effort: Claude Opus 5.5, effort high (stated also in the final message).

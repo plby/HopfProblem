@@ -128,18 +128,8 @@ Updated 2026-11-08T22:55+01:00.
 
 ### Next
 
-Final gates (full build, chain, audits, greps, closure) and the receipt's final section. (Old N19
-plan, done: `extends_iff` from `specialization_germ`, `regularRestriction_square` and injectivity of
-`nu`; `both_finite_conditions_*` from `Submodule.map_comap_eq`, `specialization_range`,
-`common_lines`, `line_intersection_N18e/f/g` and an intersection of two lines in a torsion-free
-direction.) (Old note on N18 kept for reference:
-(`regularGenerator` = image of the generator of `TorusInvariants`, identified with γ, q, h;
-`regularRestriction` via `toLocalSystem`/`regularSheafIso` of the restriction of global regular
-sections).)
-
-Performance note for a resuming agent: in this file, state lemmas with a *variable* base point
-(`y : regularOpen`, `y : CompactBase`) and combine `have`s by `Eq.trans`/`congrArg`; rewriting
-or `rfl` across `regularMkOpen e` ↔ `baseMk z` forms times out.
+Nothing: all five nodes done; final gates green (receipt section "Final checks (seat
+`stage6-simplify-S1-2`, at the N19 commit)"). Updated 2026-11-08T23:40+01:00.
 
 ### Blocked
 
