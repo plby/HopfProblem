@@ -76,7 +76,11 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
   (representatives in the intersection, `Orientation/DualityRepresentatives.lean`, `4113823f`);
   B-N18 (`duality_connecting`, sign `(-1)^(q+1)` proved, `e829ecb2`); B-N20 (duality for
   `ℝ^{m+2}` with compact supports).
-* **Next.** B-N21
+* **In progress.** B-N21 in `Orientation/DualityUnions.lean` (several green commits): done so far
+  — transport along homeomorphisms, the empty manifold, inclusions of opens, `duality_of_union`
+  (five lemma). Remaining: `duality_of_increasingUnion`, Opens forms, chart-convex base case,
+  chart induction, closed manifolds, P-1 register update.
+* **Next after B-N21.** B-N21
   (`DualityUnions.lean`: union and increasing-union steps, chart-convex base case, countable chart
   induction, closed manifolds; discharges P-1);
   B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.
