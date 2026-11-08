@@ -36,7 +36,10 @@ For the projection `f = f_ℓ : X_ℓ → S²` and a cone point `bᵢ = [pᵢ]` 
   generator agrees with the integral evaluation (`torusCohomologyDual_eq_evaluation`), and its
   periods on the coordinate homology classes are those of `γ, q, h`; the restriction of a regular
   section to a punctured disc has `ν`-coordinate its regular coordinate times the generator
-  (`regularRestriction_square`).
+  (`regularRestriction_square`);
+* a regular section extends over the disc about `bᵢ` exactly when its invariant coordinate lies in
+  the image of the specialization (`extends_iff`), and the two finite conditions together cut out
+  `12ℤγ`, `2ℤq`, `2ℤh` in degrees `1, 2, 3` (`both_finite_conditions_1` … `_3`).
 -/
 
 noncomputable section
@@ -1695,5 +1698,135 @@ theorem regularRestriction_square (ℓ : ℤ) (i : Fin 2) (b : Fin 3) (d : Radiu
     (congrArg (fun k => (directImage ℓ (b.val + 1)).obj.map k s) (Subsingleton.elim _ (𝟙 _))).trans
       (by rw [CategoryTheory.Functor.map_id]; rfl)
   rw [h3]
+
+/-! ## The finite extension criterion and the simultaneous conditions -/
+
+theorem extends_iff (ℓ : ℤ) (i : Fin 2) (b : Fin 3) (s : RegularSections ℓ b) :
+    s ∈ extensionSubgroup ℓ i b ↔ ∃ d : Radius i,
+      ∃ t : (directImage ℓ (b.val+1)).obj.obj (op (baseDisc i d)),
+        (directImage ℓ (b.val+1)).obj.map (homOfLE (puncture_le i (baseDisc i d))).op t = regularRestriction ℓ i b d s := by
+  constructor
+  · intro hs
+    obtain ⟨x, hx⟩ := LinearMap.mem_range.mp (Submodule.mem_comap.mp hs)
+    obtain ⟨U, hbU, t₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq (X := CompactBaseCat) (directImage ℓ (b.val + 1)).obj x
+    obtain ⟨d, hd⟩ := radius_cofinal i U hbU
+    refine ⟨d, (directImage ℓ (b.val + 1)).obj.map (homOfLE hd).op t₀, ?_⟩
+    apply (nu ℓ i (b.val + 1) d).injective
+    apply Subtype.ext
+    rw [regularRestriction_square, ← hx, ← specialization_germ,
+      TopCat.Presheaf.germ_res_apply]
+    rfl
+  · rintro ⟨d, t, ht⟩
+    refine Submodule.mem_comap.mpr (LinearMap.mem_range.mpr ⟨TopCat.Presheaf.germ (X := CompactBaseCat)
+      (directImage ℓ (b.val + 1)).obj (baseDisc i d) (basePoint i) (baseDisc_center i d) t, ?_⟩)
+    change (specialization ℓ i (b.val + 1) _).val = tau ℓ b s
+    rw [specialization_germ, ht, regularRestriction_square]
+
+/-- The image of `τ` is the line of the generator. -/
+theorem range_tau (ℓ : ℤ) (b : Fin 3) : LinearMap.range (tau ℓ b) = Submodule.span ℤ {regularGenerator b} := by
+  rw [tau, LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _), LinearMap.range_toSpanSingleton]
+
+/-- Two lines in a torsion-free direction meet in the line of a common multiple. -/
+theorem span_smul_inf_span_smul {M : Type*} [AddCommGroup M] (v : M) (hv : ∀ n : ℤ, n • v = 0 → n = 0)
+    (a b c : ℤ) (ha : a ∣ c) (hb : b ∣ c) (hc : ∀ x y : ℤ, x * a = y * b → c ∣ x * a) :
+    Submodule.span ℤ {a • v} ⊓ Submodule.span ℤ {b • v} = Submodule.span ℤ {c • v} := by
+  ext w
+  simp only [Submodule.mem_inf, Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨⟨x, rfl⟩, ⟨y, hy⟩⟩
+    have hxy : x * a = y * b := by
+      apply sub_eq_zero.mp
+      apply hv
+      rw [sub_smul, mul_smul, mul_smul, hy, sub_self]
+    obtain ⟨k, hk⟩ := hc x y hxy
+    exact ⟨k, by rw [smul_smul, ← mul_smul, mul_comm, ← hk]⟩
+  · rintro ⟨z, rfl⟩
+    obtain ⟨p, rfl⟩ := ha
+    obtain ⟨q, hq⟩ := hb
+    refine ⟨⟨z * p, by rw [smul_smul, smul_smul]; congr 1; ring⟩, ⟨z * q, ?_⟩⟩
+    rw [hq, smul_smul, smul_smul]
+    congr 1
+    ring
+
+/-- The intersection of the two extension conditions, mapped by `τ`: the generator line meets the
+images of both covering pullbacks. -/
+theorem map_tau_inf (ℓ : ℤ) (b : Fin 3) :
+    (extensionSubgroup ℓ 0 b ⊓ extensionSubgroup ℓ 1 b).map (tau ℓ b) =
+      Submodule.span ℤ {regularGenerator b} ⊓
+        ((Center.Native.FinitePoint.Cohomology.invariants 0 (b.val+1) ⊓
+          LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 0 (b.val+1))) ⊓
+        (Center.Native.FinitePoint.Cohomology.invariants 1 (b.val+1) ⊓
+          LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 1 (b.val+1)))) := by
+  rw [extensionSubgroup, extensionSubgroup, ← Submodule.comap_inf, Submodule.map_comap_eq, range_tau,
+    ← specialization_range, ← specialization_range, Submodule.range_subtype, Submodule.range_subtype]
+
+/-- If the generator line lies in both invariant lattices, the simultaneous image is the
+intersection of the two line images. -/
+theorem simultaneous_lines {M : Type*} [AddCommGroup M] (L I₀ I₁ R₀ R₁ : Submodule ℤ M)
+    (h : L ≤ I₀ ⊓ I₁) : L ⊓ ((I₀ ⊓ R₀) ⊓ (I₁ ⊓ R₁)) = (R₀ ⊓ L) ⊓ (R₁ ⊓ L) := by
+  apply le_antisymm
+  · intro x ⟨hL, ⟨_, h₀⟩, ⟨_, h₁⟩⟩
+    exact ⟨⟨h₀, hL⟩, ⟨h₁, hL⟩⟩
+  · rintro x ⟨⟨h₀, hL⟩, ⟨h₁, _⟩⟩
+    exact ⟨hL, ⟨(h hL).1, h₀⟩, ⟨(h hL).2, h₁⟩⟩
+
+theorem gamma_torsionFree (n : ℤ) (h : n • Center.Native.FinitePoint.Cohomology.gamma = 0) : n = 0 := by
+  rw [Center.Native.FinitePoint.Cohomology.gamma_eq, ← map_zsmul] at h
+  have h' := congrFun ((characterClass_bijective 4).1 (h.trans (map_zero _).symm)) 0
+  simpa using h'
+
+theorem q_torsionFree (n : ℤ) (h : n • Center.Native.FinitePoint.Cohomology.q = 0) : n = 0 := by
+  have h' := congrArg (fun x => Center.Native.FinitePoint.Cohomology.basisTwo4.repr x 2) h
+  simp only [Center.Native.FinitePoint.Cohomology.q_basisTwo4, map_zsmul, map_add, map_zero,
+    Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply] at h'
+  simpa [Finsupp.single_apply] using h'
+
+theorem h_torsionFree (n : ℤ) (h : n • Center.Native.FinitePoint.Cohomology.h = 0) : n = 0 := by
+  have h' := congrArg (fun x => Center.Native.FinitePoint.Cohomology.basisThree4.repr x 3) h
+  simp only [Center.Native.FinitePoint.Cohomology.h_basisThree4, map_zsmul, map_zero,
+    Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply] at h'
+  simpa using h'
+
+theorem both_finite_conditions_1 (ℓ : ℤ) :
+    (extensionSubgroup ℓ 0 0 ⊓ extensionSubgroup ℓ 1 0).map (tau ℓ 0) = Submodule.span ℤ {(12 : ℤ) • Center.Native.FinitePoint.Cohomology.gamma} := by
+  rw [map_tau_inf, regularGenerator_one]
+  change Submodule.span ℤ {Center.Native.FinitePoint.Cohomology.gamma} ⊓
+      ((Center.Native.FinitePoint.Cohomology.invariants 0 1 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 0 1)) ⊓
+      (Center.Native.FinitePoint.Cohomology.invariants 1 1 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 1 1))) = _
+  rw [simultaneous_lines _ _ _ _ _ Center.Native.FinitePoint.Cohomology.common_lines.1.ge,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18e,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18e]
+  exact span_smul_inf_span_smul _ gamma_torsionFree _ _ _ (by decide) (by decide)
+    (fun x y h => by simp [Center.Native.FinitePoint.order] at h ⊢; omega)
+
+theorem both_finite_conditions_2 (ℓ : ℤ) :
+    (extensionSubgroup ℓ 0 1 ⊓ extensionSubgroup ℓ 1 1).map (tau ℓ 1) = Submodule.span ℤ {(2 : ℤ) • Center.Native.FinitePoint.Cohomology.q} := by
+  rw [map_tau_inf, regularGenerator_two]
+  change Submodule.span ℤ {Center.Native.FinitePoint.Cohomology.q} ⊓
+      ((Center.Native.FinitePoint.Cohomology.invariants 0 2 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 0 2)) ⊓
+      (Center.Native.FinitePoint.Cohomology.invariants 1 2 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 1 2))) = _
+  rw [simultaneous_lines _ _ _ _ _ Center.Native.FinitePoint.Cohomology.common_lines.2.1.ge,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18f,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18f]
+  exact span_smul_inf_span_smul _ q_torsionFree _ _ _ (by decide) (by decide)
+    (fun x y h => by simp at h ⊢; omega)
+
+theorem both_finite_conditions_3 (ℓ : ℤ) :
+    (extensionSubgroup ℓ 0 2 ⊓ extensionSubgroup ℓ 1 2).map (tau ℓ 2) = Submodule.span ℤ {(2 : ℤ) • Center.Native.FinitePoint.Cohomology.h} := by
+  rw [map_tau_inf, regularGenerator_three]
+  change Submodule.span ℤ {Center.Native.FinitePoint.Cohomology.h} ⊓
+      ((Center.Native.FinitePoint.Cohomology.invariants 0 3 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 0 3)) ⊓
+      (Center.Native.FinitePoint.Cohomology.invariants 1 3 ⊓
+        LinearMap.range (Center.Native.FinitePoint.Cohomology.coverPullback 1 3))) = _
+  rw [simultaneous_lines _ _ _ _ _ Center.Native.FinitePoint.Cohomology.common_lines.2.2.1.ge,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18g,
+    Center.Native.FinitePoint.Cohomology.line_intersection_N18g]
+  exact span_smul_inf_span_smul _ h_torsionFree _ _ _ (by decide) (by decide)
+    (fun x y h => by simp at h ⊢; omega)
 
 end Center.Native.FinitePoint.Specialization

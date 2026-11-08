@@ -524,6 +524,7 @@ of recorded bodies, in the recorded openings), and `#print axioms` of every outp
 | N15 | see git log `(S1-N15)` | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation`, `nu_restrict`, `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization`, `specialization_square`, `specialization_unique`, `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | build ✔ (9206 jobs), probe ✔ (22 checks, including `rfl` against the recorded bodies of `puncture`, `PuncturedSections`, `nearbyPresheaf`, `nearbyUnit`, `specialization`; the recorded `by sorry` proof fields of `nearbyPresheaf`/`nearbyUnit` are filled by proofs) | within `[propext, Classical.choice, Quot.sound]` |
 | N16 | see git log `(S1-N16)` | `specialization_injective`, `specialization_range` | build ✔ (9206 jobs), probe ✔ (2 checks) | within `[propext, Classical.choice, Quot.sound]` |
 | N18 | see git log `(S1-N18)` | `regularGenerator`, `regularGenerator_one`, `regularGenerator_two`, `regularGenerator_three`, `tau`, `tau_regularEvaluation`, `extensionSubgroup`, `regularRestriction`, `regularRestriction_square` | build ✔ (9206 jobs), probe ✔ (11 checks, `rfl` against the recorded bodies of `tau`, `extensionSubgroup`) | within `[propext, Classical.choice, Quot.sound]` |
+| N19 | see git log `(S1-N19)` | `extends_iff`, `both_finite_conditions_1`, `both_finite_conditions_2`, `both_finite_conditions_3` | build ✔ (9206 jobs), probe ✔ (4 checks) | within `[propext, Classical.choice, Quot.sound]` |
 
 N14 notes: the inclusion of the central fibre into the preimage of a disc is a homotopy equivalence
 with inverse the retraction (`fibreHomotopyEquiv`, from the landed `contraction`,
@@ -576,3 +577,12 @@ expansion of an invariant in the generator. `regularRestriction` is the restrict
 open; `regularRestriction_square` evaluates the restricted section at the chosen punctured point as
 the stalk map of the regular comparison data there, which is the invariant coordinate of the
 global regular section (`regularSectionsEquivInvariants_val`).
+
+N19 notes. `extends_iff`: a germ at `bᵢ` is the germ of a section over a disc
+(`exists_germ_eq`, `radius_cofinal`); by `specialization_germ` and `regularRestriction_square` the
+two `ν`-coordinates agree, and `ν` is injective. `both_finite_conditions_*`: `map τ (comap τ L₀ ⊓
+comap τ L₁) = range τ ⊓ L₀ ⊓ L₁` with `range τ` the generator line (`range_tau`) and
+`Lᵢ = invariantsᵢ ⊓ range coverPullbackᵢ` (`specialization_range`); the generator line lies in both
+invariant lattices (`common_lines`), so the result is the intersection of the two line images
+(`line_intersection_N18e/f/g`: `3ℤγ ∩ 4ℤγ`, `ℤq ∩ 2ℤq`, `ℤh ∩ 2ℤh`), computed by
+`span_smul_inf_span_smul` in the torsion-free directions `γ, q, h`.

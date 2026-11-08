@@ -5886,3 +5886,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Specialization.regularRestriction
 #check @Center.Native.FinitePoint.Specialization.regularRestriction_square
 #print axioms Center.Native.FinitePoint.Specialization.regularRestriction_square
+
+/-! ## `Center.Native.FinitePointSpecialization` (N19) -/
+
+#check @Center.Native.FinitePoint.Specialization.extends_iff
+#print axioms Center.Native.FinitePoint.Specialization.extends_iff
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_1
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_1
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_2
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3

@@ -124,13 +124,15 @@ Updated 2026-11-08T22:55+01:00.
   Commit: see git log `(S1-N15)`.
 - N16 (W16): `specialization_injective`, `specialization_range`. Commit: see git log `(S1-N16)`.
 - N18 (W18): the nine outputs. Commit: see git log `(S1-N18)`.
+- N19 (W19): `extends_iff`, `both_finite_conditions_1/2/3`. Commit: see git log `(S1-N19)`.
 
 ### Next
 
-N19: `extends_iff` from `specialization_germ`, `regularRestriction_square` and injectivity of
+Final gates (full build, chain, audits, greps, closure) and the receipt's final section. (Old N19
+plan, done: `extends_iff` from `specialization_germ`, `regularRestriction_square` and injectivity of
 `nu`; `both_finite_conditions_*` from `Submodule.map_comap_eq`, `specialization_range`,
 `common_lines`, `line_intersection_N18e/f/g` and an intersection of two lines in a torsion-free
-direction. (Old note on N18 kept for reference:
+direction.) (Old note on N18 kept for reference:
 (`regularGenerator` = image of the generator of `TorusInvariants`, identified with γ, q, h;
 `regularRestriction` via `toLocalSystem`/`regularSheafIso` of the restriction of global regular
 sections).)
