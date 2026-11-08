@@ -441,4 +441,154 @@ theorem duality_of_union {M : Type} [TopologicalSpace M] {n : ℕ}
 
 end Union
 
+/-! ### Increasing unions -/
+
+section Increasing
+
+variable {M : Type} [TopologicalSpace M]
+
+theorem exists_index_of_isCompact (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ) {K : Set M} (hK : IsCompact K) :
+    ∃ i, K ⊆ U i :=
+  hK.elim_directed_cover (fun i => (U i : Set M)) (fun i => (U i).isOpen)
+    (by rw [hcover]; exact subset_univ _)
+    (fun i j => ⟨max i j, hmono (le_max_left i j), hmono (le_max_right i j)⟩)
+
+theorem cycle_boundary_inducedChain {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (l : ℕ) (c : Chains X l) :
+    ((singularComplex Y).d l (l - 1)).hom (inducedChain f l c) =
+      inducedChain f (l - 1) (((singularComplex X).d l (l - 1)).hom c) :=
+  congrArg (fun g : Chains X l ⟶ Chains Y (l - 1) => g.hom c) ((singularChainMap f).comm l (l - 1))
+
+/-- Every homology class of an increasing union of open sets comes from a stage. -/
+theorem exists_homology_stage (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ) (l : ℕ) (y : SingularHomology M l) :
+    ∃ i, ∃ w : SingularHomology (U i : Set M) l,
+      singularHomologyMap (subtypeInclusion (U i : Set M)) l w = y := by
+  obtain ⟨z, rfl⟩ := ModuleHomology.cycleClass_surjective _ l y
+  obtain ⟨i, hi⟩ := exists_index_of_isCompact U hmono hcover (isCompact_chainSupport z.1)
+  have hz : z.1 ∈ LinearMap.range (inducedChain (subtypeInclusion (U i : Set M)) l) := by
+    rw [subtypeInclusion_chain_range, mem_supportedChainSubmodule_iff]
+    exact hi
+  obtain ⟨z', hz'⟩ := hz
+  have hcyc : ((singularComplex ↥(U i : Set M)).d l (l - 1)).hom z' = 0 := by
+    apply subtypeInclusion_chain_injective (U i : Set M) (l - 1)
+    rw [← cycle_boundary_inducedChain, hz', map_zero]
+    exact ModuleHomology.cycle_condition _ l z
+  refine ⟨i, ModuleHomology.cycleClass _ l (ModuleHomology.mkCycle _ l z' hcyc), ?_⟩
+  change (HomologicalComplex.homologyMap (singularChainMap (subtypeInclusion (U i : Set M))) l).hom
+    _ = _
+  rw [ModuleHomology.homologyMap_cycleClass]
+  congr 1
+  apply Subtype.ext
+  rw [ModuleHomology.mapCycles_val]
+  exact hz'
+
+/-- A homology class of a stage dying in the union dies in a later stage. -/
+theorem exists_homology_stage_eq_zero (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ) (l i : ℕ) (w : SingularHomology (U i : Set M) l)
+    (hw : singularHomologyMap (subtypeInclusion (U i : Set M)) l w = 0) :
+    ∃ j, ∃ hij : i ≤ j, singularHomologyMap (ContinuousMap.inclusion (hmono hij)) l w = 0 := by
+  obtain ⟨z, rfl⟩ := ModuleHomology.cycleClass_surjective _ l w
+  change (HomologicalComplex.homologyMap (singularChainMap (subtypeInclusion (U i : Set M))) l).hom
+    _ = 0 at hw
+  rw [ModuleHomology.homologyMap_cycleClass, ModuleHomology.cycleClass_eq_zero_iff] at hw
+  obtain ⟨e, he⟩ := hw
+  obtain ⟨j₀, hj₀⟩ := exists_index_of_isCompact U hmono hcover (isCompact_chainSupport e)
+  refine ⟨max i j₀, le_max_left i j₀, ?_⟩
+  have hej : e ∈ LinearMap.range (inducedChain (subtypeInclusion (U (max i j₀) : Set M)) (l + 1)) := by
+    rw [subtypeInclusion_chain_range, mem_supportedChainSubmodule_iff]
+    exact hj₀.trans (hmono (le_max_right i j₀))
+  obtain ⟨e', he'⟩ := hej
+  have hcomp : (subtypeInclusion (U (max i j₀) : Set M)).comp
+      (ContinuousMap.inclusion (hmono (le_max_left i j₀))) = subtypeInclusion (U i : Set M) := by
+    ext; rfl
+  change (HomologicalComplex.homologyMap
+    (singularChainMap (ContinuousMap.inclusion (hmono (le_max_left i j₀)))) l).hom _ = 0
+  rw [ModuleHomology.homologyMap_cycleClass, ModuleHomology.cycleClass_eq_zero_iff]
+  refine ⟨e', ?_⟩
+  apply subtypeInclusion_chain_injective (U (max i j₀) : Set M) l
+  rw [ModuleHomology.mapCycles_val, ← boundary_inducedChain, he', he, ModuleHomology.mapCycles_val]
+  change _ = (inducedChain (subtypeInclusion (U (max i j₀) : Set M)) l).comp
+    (inducedChain (ContinuousMap.inclusion (hmono (le_max_left i j₀))) l) z.1
+  rw [← inducedChain_comp, hcomp]
+
+variable [T2Space M]
+
+theorem extendCompactSupport_inclusion {W₁ W₂ : TopologicalSpace.Opens M} (h : (W₁ : Set M) ⊆ W₂)
+    (k : ℕ) (x : CompactlySupportedCohomology W₁ k) :
+    extendCompactSupport W₂ k (compactSupportMap (ContinuousMap.inclusion h)
+      (inclusion_isOpenEmbedding h) k x) = extendCompactSupport W₁ k x :=
+  (compactSupportMap_comp (ContinuousMap.inclusion h) (subtypeInclusion (W₂ : Set M))
+    (inclusion_isOpenEmbedding h) W₂.isOpen.isOpenEmbedding_subtypeVal k x).symm.trans
+    (DFunLike.congr_fun (compactSupportMap_congr (by ext; rfl) _ _ k) x)
+
+/-- Every compactly supported class of an increasing union comes from a stage. -/
+theorem exists_compactSupport_stage (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ) (k : ℕ) (x : CompactlySupportedCohomology M k) :
+    ∃ i, ∃ α : CompactlySupportedCohomology (U i) k, extendCompactSupport (U i) k α = x := by
+  obtain ⟨K, φ, rfl⟩ := exists_ofCompact_eq M k x
+  obtain ⟨i, hi⟩ := exists_index_of_isCompact U hmono hcover K.isCompact
+  exact ⟨i, ofCompactIn (U i) K hi k φ, extendCompactSupport_ofCompactIn _ _ _ k φ⟩
+
+/-- A compactly supported class of a stage vanishing in the union vanishes in a later stage. -/
+theorem exists_compactSupport_stage_eq_zero (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ) (k i : ℕ) (α : CompactlySupportedCohomology (U i) k)
+    (hα : extendCompactSupport (U i) k α = 0) :
+    ∃ j, ∃ hij : i ≤ j, compactSupportMap (ContinuousMap.inclusion (hmono hij))
+      (inclusion_isOpenEmbedding (hmono hij)) k α = 0 := by
+  obtain ⟨C, hC, φ, rfl⟩ := exists_ofCompactIn_eq (U i) k α
+  rw [extendCompactSupport_ofCompactIn, ofCompact_eq_zero_iff] at hα
+  obtain ⟨C', hCC', h0⟩ := hα
+  obtain ⟨j₀, hj₀⟩ := exists_index_of_isCompact U hmono hcover C'.isCompact
+  refine ⟨max i j₀, le_max_left i j₀, ?_⟩
+  have hC'j : (C' : Set M) ⊆ U (max i j₀) := hj₀.trans (hmono (le_max_right i j₀))
+  rw [compactSupportMap_ofCompactIn _ _ (fun _ => rfl) C hC (Set.Subset.trans hCC' hC'j),
+    ← ofCompactIn_restriction (U (max i j₀)) hCC' _ hC'j]
+  rw [compactRestriction_eq] at h0
+  rw [h0, map_zero]
+
+variable {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+
+/-- **Duality for an increasing union** (Hatcher, Theorem 3.35, step (3); the accepted textbook
+P32). -/
+theorem duality_of_increasingUnion {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] (hn : 2 ≤ n) (μ : Orientation M n)
+    (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
+    (hcover : (⋃ i, (U i : Set M)) = Set.univ)
+    (hU : ∀ i, IsCompactSupportDuality hn (restrictOrientation μ (U i))) :
+    IsCompactSupportDuality hn μ := by
+  have hnat : ∀ {i j : ℕ} (hij : i ≤ j) k l (h : k + l = n) (α : CompactlySupportedCohomology (U i) k),
+      limitDualityMap hn (restrictOrientation μ (U j)) k l h
+        (compactSupportMap (ContinuousMap.inclusion (hmono hij))
+          (inclusion_isOpenEmbedding (hmono hij)) k α) =
+      singularHomologyMap (ContinuousMap.inclusion (hmono hij)) l
+        (limitDualityMap hn (restrictOrientation μ (U i)) k l h α) :=
+    fun hij k l h α => limitDualityMap_compactSupportMap (X := ↥(U _)) (Y := ↥(U _)) hn _ _ _ _
+      (localPull_inclusion_restrictOrientation μ (hmono hij)) k l h α
+  refine ⟨fun k l h => ⟨?_, fun y => ?_⟩, fun q hq => ⟨fun x y => ?_⟩, fun q hq => ⟨fun x y => ?_⟩⟩
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨i, α, rfl⟩ := exists_compactSupport_stage U hmono hcover k x
+    rw [limitDualityMap_extend] at hx
+    obtain ⟨j, hij, hj⟩ := exists_homology_stage_eq_zero U hmono hcover l i _ hx
+    rw [← hnat hij] at hj
+    have h0 := (hU j).1 k l h |>.1 (hj.trans (map_zero _).symm)
+    rw [← extendCompactSupport_inclusion (hmono hij), h0, map_zero]
+  · obtain ⟨i, w, rfl⟩ := exists_homology_stage U hmono hcover l y
+    obtain ⟨α, rfl⟩ := ((hU i).1 k l h).2 w
+    exact ⟨extendCompactSupport (U i) k α, limitDualityMap_extend hn μ (U i) k l h α⟩
+  · suffices hz : ∀ z : CompactlySupportedCohomology M q, z = 0 by rw [hz x, hz y]
+    intro z
+    obtain ⟨i, α, rfl⟩ := exists_compactSupport_stage U hmono hcover q z
+    have := (hU i).2.1 q hq
+    rw [Subsingleton.elim α 0, map_zero]
+  · suffices hz : ∀ z : SingularHomology M q, z = 0 by rw [hz x, hz y]
+    intro z
+    obtain ⟨i, w, rfl⟩ := exists_homology_stage U hmono hcover q z
+    have := (hU i).2.2 q hq
+    rw [Subsingleton.elim w 0, map_zero]
+
+end Increasing
+
 end PoincareDuality
