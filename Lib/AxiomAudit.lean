@@ -17502,3 +17502,69 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.localPull_restrictOrientation
 #check PoincareDuality.limitDualityMap_extend
 #print axioms PoincareDuality.limitDualityMap_extend
+
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.SmallRelative` -/
+
+#check SingularCapProduct.front_of_faceClosed
+#print axioms SingularCapProduct.front_of_faceClosed
+#check SingularCapProduct.capChain_eq_zero_of_mem_faceClosed
+#print axioms SingularCapProduct.capChain_eq_zero_of_mem_faceClosed
+#check SingularCapProduct.capChain_isCycle_faceClosed
+#print axioms SingularCapProduct.capChain_isCycle_faceClosed
+#check SingularCapProduct.quotientLiftedCochain
+#print axioms SingularCapProduct.quotientLiftedCochain
+#check SingularCapProduct.quotientComplex_d_mk
+#print axioms SingularCapProduct.quotientComplex_d_mk
+#check SingularCapProduct.quotientLiftedCochain_apply
+#print axioms SingularCapProduct.quotientLiftedCochain_apply
+#check SingularCapProduct.quotientLiftedCochain_zero
+#print axioms SingularCapProduct.quotientLiftedCochain_zero
+#check SingularCapProduct.quotientLiftedCochain_add
+#print axioms SingularCapProduct.quotientLiftedCochain_add
+#check SingularCapProduct.quotientLiftedCochain_eq_zero_of_mem
+#print axioms SingularCapProduct.quotientLiftedCochain_eq_zero_of_mem
+#check SingularCapProduct.quotientLiftedCochain_d
+#print axioms SingularCapProduct.quotientLiftedCochain_d
+#check SingularCapProduct.coboundary_quotientLiftedCochain
+#print axioms SingularCapProduct.coboundary_quotientLiftedCochain
+#check SingularCapProduct.capQuot
+#print axioms SingularCapProduct.capQuot
+#check SingularCapProduct.capQuot_mk
+#print axioms SingularCapProduct.capQuot_mk
+#check SingularCapProduct.boundary_mem_of_quotientCycle
+#print axioms SingularCapProduct.boundary_mem_of_quotientCycle
+#check SingularCapProduct.quotientCycleModule
+#print axioms SingularCapProduct.quotientCycleModule
+#check SingularCapProduct.capCycleQuot
+#print axioms SingularCapProduct.capCycleQuot
+#check SingularCapProduct.capCycleQuot_val
+#print axioms SingularCapProduct.capCycleQuot_val
+#check SingularCapProduct.cycleClass_capCycleQuot_boundaryCycle
+#print axioms SingularCapProduct.cycleClass_capCycleQuot_boundaryCycle
+#check SingularCapProduct.capHomologyQuot
+#print axioms SingularCapProduct.capHomologyQuot
+#check SingularCapProduct.capHomologyQuot_cycleClass
+#print axioms SingularCapProduct.capHomologyQuot_cycleClass
+#check SingularCapProduct.capHomologyQuot_add
+#print axioms SingularCapProduct.capHomologyQuot_add
+#check SingularCapProduct.capHomologyQuot_coboundary
+#print axioms SingularCapProduct.capHomologyQuot_coboundary
+#check SingularCapProduct.faceClosedCap
+#print axioms SingularCapProduct.faceClosedCap
+#check SingularCapProduct.faceClosedCap_cocycleClass
+#print axioms SingularCapProduct.faceClosedCap_cocycleClass
+#check SingularCapProduct.twoCover_faceClosed
+#print axioms SingularCapProduct.twoCover_faceClosed
+#check SingularCapProduct.relativeClass_sup_d
+#print axioms SingularCapProduct.relativeClass_sup_d
+#check SingularCapProduct.smallRelativeHomologyClass
+#print axioms SingularCapProduct.smallRelativeHomologyClass
+#check SingularCapProduct.smallRelativeHomologyClass_comparison
+#print axioms SingularCapProduct.smallRelativeHomologyClass_comparison
+#check SingularCapProduct.smallRelativeCap
+#print axioms SingularCapProduct.smallRelativeCap
+#check SingularCapProduct.smallRelativeCap_apply
+#print axioms SingularCapProduct.smallRelativeCap_apply
+#check SingularCapProduct.smallRelativeCap_comparison
+#print axioms SingularCapProduct.smallRelativeCap_comparison

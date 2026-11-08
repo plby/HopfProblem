@@ -745,6 +745,7 @@ import Lib.AlgebraicTopology.SingularCochains.CapProduct.Chain
 import Lib.AlgebraicTopology.SingularCochains.Relative
 import Lib.AlgebraicTopology.SingularCochains.RelativeMayerVietoris
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Relative
+import Lib.AlgebraicTopology.SingularCochains.CapProduct.SmallRelative
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
