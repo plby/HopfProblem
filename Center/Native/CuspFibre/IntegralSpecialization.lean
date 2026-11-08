@@ -206,7 +206,8 @@ end Geometry.Toric.A2
 namespace Center.Native.CuspFibre
 open _root_.Center.Native.CuspFibre
 
-private theorem monodromy_eq (b : Fin 5) :
+/-- The model and native monodromy matrices coincide. -/
+theorem monodromy_eq (b : Fin 5) :
     (Geometry.Toric.A2.monodromy b : Matrix (Fin (exteriorRank b)) (Fin (exteriorRank b)) ℤ) =
       monodromy b := by
   have hT : Geometry.Toric.A2.T0 = T₀ := by
@@ -222,7 +223,7 @@ private theorem monodromy_eq (b : Fin 5) :
     rw [hT]
 
 /-- The model and native monodromy-invariant lattices coincide. -/
-private def invariantsTransfer (b : Fin 5) : Geometry.Toric.A2.Invariants b ≃+ Invariants b where
+def invariantsTransfer (b : Fin 5) : Geometry.Toric.A2.Invariants b ≃+ Invariants b where
   toFun x := ⟨x.val, (mem_Invariants_iff b _).mpr (by rw [← monodromy_eq]; exact x.2)⟩
   invFun x := ⟨x.val, by
     show Geometry.Toric.A2.monodromy b *ᵥ _ = _
