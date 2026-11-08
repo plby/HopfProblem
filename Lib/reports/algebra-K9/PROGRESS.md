@@ -18,11 +18,13 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 | B02 | N02, N03 | existing suppliers only (no commit); all 138 reused names of §3 resolve at HEAD |
 | B03 | N04 | 072ae544 |
 | B04 | N05 | existing suppliers only (no commit) |
-| B06 | N08, N09 | (this commit) |
+| B05 | N06, N07 | existing suppliers only (no commit); the two N07 representation tests are run in the final supplier check |
+| B06 | N08, N09 | 8ae7bb0d |
+| B07 | N10 | (this commit) |
 
 ## Next
 
-B05 (N06, N07: the two N07 representation tests as `example`s in the CHARGED file), then B07 (N10, new Lib/Logic/Equiv/NormalForm.lean).
+B08 (N11, N12, N13) in the CHARGED file.
 
 ## Blocked / returned
 
