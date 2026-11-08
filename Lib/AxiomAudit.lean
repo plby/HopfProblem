@@ -17914,3 +17914,47 @@ is an evidence command rather than library content.
 #print axioms OrientedManifoldCohomology.linearPath_preserves_orientation
 #check OrientedManifoldCohomology.orientationFromLegacy
 #print axioms OrientedManifoldCohomology.orientationFromLegacy
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator` -/
+
+#check SimplexGenerator.simplexBoundary
+#print axioms SimplexGenerator.simplexBoundary
+#check SimplexGenerator.simplexFace_mem_simplexBoundary
+#print axioms SimplexGenerator.simplexFace_mem_simplexBoundary
+#check SimplexGenerator.identitySimplex_boundary
+#print axioms SimplexGenerator.identitySimplex_boundary
+#check SimplexGenerator.identitySimplexClass
+#print axioms SimplexGenerator.identitySimplexClass
+#check SimplexGenerator.simplexBoundary_mapsTo_std
+#print axioms SimplexGenerator.simplexBoundary_mapsTo_std
+#check SimplexGenerator.identitySimplexClass_to_stdClass
+#print axioms SimplexGenerator.identitySimplexClass_to_stdClass
+#check SimplexGenerator.singularHomologyMap_bijective_of_contractible
+#print axioms SimplexGenerator.singularHomologyMap_bijective_of_contractible
+#check SimplexGenerator.simplex_contractibleSpace
+#print axioms SimplexGenerator.simplex_contractibleSpace
+#check SimplexGenerator.isClosed_simplexBoundary
+#print axioms SimplexGenerator.isClosed_simplexBoundary
+#check SimplexGenerator.simplexBoundary_compactSpace
+#print axioms SimplexGenerator.simplexBoundary_compactSpace
+#check SimplexGenerator.boundaryRadial
+#print axioms SimplexGenerator.boundaryRadial
+#check SimplexGenerator.stdMap_sub_bary_apply
+#print axioms SimplexGenerator.stdMap_sub_bary_apply
+#check SimplexGenerator.boundaryRadial_apply
+#print axioms SimplexGenerator.boundaryRadial_apply
+#check SimplexGenerator.sum_sub_bary_coord
+#print axioms SimplexGenerator.sum_sub_bary_coord
+#check SimplexGenerator.coord_sub_bary_of_succ
+#print axioms SimplexGenerator.coord_sub_bary_of_succ
+#check SimplexGenerator.boundaryRadial_injective
+#print axioms SimplexGenerator.boundaryRadial_injective
+#check SimplexGenerator.boundaryRadial_surjective
+#print axioms SimplexGenerator.boundaryRadial_surjective
+#check SimplexGenerator.boundaryRadial_homology_bijective
+#print axioms SimplexGenerator.boundaryRadial_homology_bijective
+#check SimplexGenerator.simplexLocalComparison_bijective
+#print axioms SimplexGenerator.simplexLocalComparison_bijective
+#check SimplexGenerator.span_identitySimplexClass
+#print axioms SimplexGenerator.span_identitySimplexClass
