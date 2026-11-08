@@ -213,7 +213,8 @@ theorem fourManifold_rank_two [PathConnectedSpace M] (μ : Orientation M 4)
 theorem fourManifold_cohomology_ranks [PathConnectedSpace M] (μ : Orientation M 4)
     (h1 : Nonempty (SingularHomology M 1 ≃ₗ[ℤ] (Fin 2 → ℤ)))
     (hχ : (∑ j : Fin 5, (-1 : ℤ) ^ j.val * (Module.finrank ℤ (SingularHomology M j.val) : ℤ)) = 0) :
-    ∀ j : Fin 5, Module.finrank ℤ (SingularCohomology M j.val) = (![1, 2, 2, 2, 1] : Fin 5 → ℕ) j := by
+    ∀ j : Fin 5,
+      Module.finrank ℤ (SingularCohomology M j.val) = (![1, 2, 2, 2, 1] : Fin 5 → ℕ) j := by
   obtain ⟨e⟩ := h1
   have hfree : Module.Free ℤ (SingularHomology M 1) := Module.Free.of_equiv e.symm
   have hb1 : Module.finrank ℤ (SingularHomology M 1) = 2 := by

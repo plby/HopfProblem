@@ -45,6 +45,7 @@ theorem singularCohomology_subsingleton_of_integralSheaf (M : Type) [Topological
   have hL : Subsingleton (SingularIntegralCohomology.LiftedCoh (TopCat.of M) (r + 1)) :=
     (TopCat.SingularCochainSheaf.constantSheafCohomology_subsingleton_iff_singular (TopCat.of M)
       (AddCommGrpCat.of (ULift.{0} ℤ)) hLC r).mp h
-  exact (SingularIntegralCohomology.coefficientNormalization (TopCat.of M) (r + 1)).symm.injective.subsingleton
+  exact (SingularIntegralCohomology.coefficientNormalization (TopCat.of M) (r + 1)).symm.injective
+    |>.subsingleton
 
 end PoincareDuality

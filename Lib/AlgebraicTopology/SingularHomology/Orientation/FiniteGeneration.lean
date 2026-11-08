@@ -97,7 +97,8 @@ theorem homology_finite {M : Type} [TopologicalSpace M] {n : ℕ}
   have hS : Module.Finite ℤ S := Module.Finite.iff_fg.mpr
     ((backFaceSpan_fg (n - q) q n h w.1).of_le (inf_le_left : S ≤ F))
   refine Module.Finite.of_surjective ((ModuleHomology.cycleClass (singularComplex M) q).comp
-    (Submodule.inclusion (inf_le_right : S ≤ ModuleHomology.Cycle (singularComplex M) q))) fun y => ?_
+    (Submodule.inclusion (inf_le_right : S ≤ ModuleHomology.Cycle (singularComplex M) q)))
+    fun y => ?_
   obtain ⟨φ, rfl⟩ := ((isPoincareDuality hn μ).bijective (n - q) q h).2 y
   obtain ⟨ψ, hψ⟩ := cocycleClass_surjective _ (n - q) (cohomologyEquivOfEmpty M (n - q) φ)
   rw [absoluteDualityMap_apply, ← hψ, ← hw, relativeHomologyEquivOfEmpty_apply,
