@@ -129,4 +129,22 @@ theorem isZero_total_of_isZero_stableE (n : ℕ)
   have := X.subsingleton_total_of_isZero_stableE n h
   exact AddCommGrpCat.isZero_of_subsingleton _
 
+/-- The bottom stable endpoint of a first-quadrant spectral object is the first level of the
+total filtration: since the level `0` vanishes, the projection of the level `1` onto
+`X.stableE n 0` is injective. -/
+def finalGradedPieceAddEquivSubgroup (n : ℕ) :
+    X.stableE n 0 ≃+ X.totalFiltration n (1 : EInt) :=
+  (AddEquiv.ofBijective (X.totalFiltrationToStableE n 0)
+    ⟨by
+      rw [← AddMonoidHom.ker_eq_bot_iff, X.totalFiltrationToStableE_ker,
+        X.totalFiltration_eq_bot_of_le_zero n _ le_rfl]
+      exact AddSubgroup.bot_addSubgroupOf _,
+     X.totalFiltrationToStableE_surjective n 0⟩).symm
+
+/-- `finalGradedPieceAddEquivSubgroup` inverts the projection of the first filtration level
+onto the bottom stable endpoint. -/
+theorem finalGradedPieceAddEquivSubgroup_apply (n : ℕ) (x : X.totalFiltration n (1 : EInt)) :
+    finalGradedPieceAddEquivSubgroup X n (X.totalFiltrationToStableE n 0 x) = x :=
+  AddEquiv.symm_apply_apply _ x
+
 end CategoryTheory.Abelian.SpectralObject

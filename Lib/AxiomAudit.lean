@@ -17487,3 +17487,8 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected` -/
 #check @TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
 #print axioms TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
+/-! ## `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal` (bottom stable endpoint) -/
+#check @CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup
+#print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup
+#check @CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
+#print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
