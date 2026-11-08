@@ -17298,3 +17298,5 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.fibreIntoPreimage_val
 #check @ConstantCohomologyNaturality.neighborhoodEvaluation
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_restrict

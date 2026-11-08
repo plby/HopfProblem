@@ -1161,6 +1161,14 @@ def neighborhoodEvaluation {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddComm
     (intrinsicPresheaf f A r).obj (op U) ⟶ constantCohomology (TopCat.of (Fibre f y)) A r :=
   pullback (fibreIntoPreimage f y U hy) A r
 
+/-- Fibre evaluation is compatible with shrinking the neighbourhood. -/
+theorem neighborhoodEvaluation_restrict {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    (A : AddCommGrpCat.{u}) (r : ℕ)
+    (U V : Opens Y) (hVU : V ≤ U) (hy : y ∈ V) :
+    (intrinsicPresheaf f A r).map (homOfLE hVU).op ≫ neighborhoodEvaluation f y A r V hy =
+      neighborhoodEvaluation f y A r U (hVU hy) :=
+  (pullback_comp (fibreIntoPreimage f y V hy) (preimageInclusion f hVU) A r).symm
+
 end FibreEvaluation
 
 end ConstantCohomologyNaturality

@@ -233,10 +233,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N42c — `zeroSections`, `pullback_zero` (commit `c4b37e6b`).
 - N42d — `preimageInclusion`, `intrinsicPresheaf`, `intrinsicPresheaf_obj`, `derivedStalkIso`, `nativeDerivedStalkIsoPositive`, `nativeDerivedStalkIsoPositive_eq` (commit `bea928d7`).
 - N42e — `zeroNeighborhoodGerm`, `derivedStalkIso_zero_germ` (commit `e4bb9582`).
-- N42f — `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` (commit: pending).
+- N42f — `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` (commit `2df8d8df`).
+- N42g — `neighborhoodEvaluation_restrict` (commit: pending).
 
 ### Next
-- N42g (`neighborhoodEvaluation_restrict`), then N42h … in ledger order.
+- N42h (`evaluationData`, `canonicalEvaluation`), then N42i … in ledger order.
 
 ### Blocked / returned
 - none so far.
