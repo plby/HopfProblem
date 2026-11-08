@@ -249,6 +249,10 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 ### Next
 - Nothing: all seventeen boundaries done, final gates green, receipt appended to `Center/reports/native/CONE-POINTS-STAGE6.md`.
   The consumers N45a–c/e, N47a–h, N48a–f and the S1 Wang nodes can now be implemented on these outputs.
+- Queued (review fix 2): the equality lemma `zeroComparison = constantSheafCohomologyIsoSingularZero` (up to the
+  evident identifications). `zeroComparison` is a second degree-zero comparison beside the landed
+  `TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero`; the record's `zeroComparison_value` is `rfl`
+  for the direct construction; their equality is an open follow-up lemma.
 
 ### Blocked / returned
 - none so far.

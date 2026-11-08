@@ -855,7 +855,11 @@ registered hypothesis, no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeat
   is postcomposition with the adjoint transpose.
 - N43b: direct construction: value cocycle of a locally constant function (cocycle since a 1-simplex is
   connected); every 0-cocycle is constant along paths and, on a (classically) locally contractible space,
-  locally constant.
+  locally constant. `zeroComparison` is a second degree-zero comparison beside the landed
+  `TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero` (in the import closure, via
+  `Pullback/FiniteClosedPositive.lean`); the record's `zeroComparison_value` is `rfl` for the direct
+  construction; their equality is an open follow-up lemma (no equality lemma yet; queued in
+  `Center/Native/ConePoints/PROGRESS.md`).
 - N43d: degree zero by `pullback_zero` and singular pullback of value cocycles. Positive degree by
   `constantSheafCohomologyIsoSingular_naturality_of_global`, whose hypothesis is a *cross* naturality of the
   acyclic-resolution comparison: Ext comparison along `f⁻¹` followed by a map `f⁻¹𝒮_Y ⟶ 𝒮_X` of resolutions
