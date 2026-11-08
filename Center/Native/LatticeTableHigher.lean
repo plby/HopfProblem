@@ -382,4 +382,31 @@ theorem twoCoinvariantEquiv_symm (n : ℤ) :
   rw [AddEquiv.symm_apply_eq, twoCoinvariantEquiv_mk]
   simp [coinvariantFunctional]
 
+/-- The relations `(det T₁ - 1) ℤ + (det T₂ - 1) ℤ` defining the coinvariants of the volume
+line `∧⁴ V = ℤ`, on which `T_i` acts by its determinant. -/
+def volumeRelations : AddSubgroup ℤ :=
+  AddSubgroup.closure {z | ∃ a b : ℤ, z = (T₁.det - 1) * a + (T₂.det - 1) * b}
+
+private theorem volumeRelations_eq_bot : volumeRelations = ⊥ := by
+  have h₁ : T₁.det = 1 := by decide
+  have h₂ : T₂.det = 1 := by decide
+  rw [volumeRelations, AddSubgroup.closure_eq_bot_iff]
+  rintro z ⟨a, b, rfl⟩
+  simp [h₁, h₂]
+
+/-- The volume coinvariants are `ℤ`: both monodromies have determinant one. -/
+noncomputable def volumeCoinvariantEquiv : ℤ ⧸ volumeRelations ≃+ ℤ :=
+  (QuotientAddGroup.quotientAddEquivOfEq volumeRelations_eq_bot).trans
+    (QuotientAddGroup.quotientBot)
+
+/-- The class of `n` has coordinate `n`. -/
+theorem volumeCoinvariantEquiv_mk (n : ℤ) :
+    volumeCoinvariantEquiv (QuotientAddGroup.mk n) = n :=
+  rfl
+
+/-- The coordinate `n` is the class of `n`. -/
+theorem volumeCoinvariantEquiv_symm (n : ℤ) :
+    volumeCoinvariantEquiv.symm n = QuotientAddGroup.mk n := by
+  rw [AddEquiv.symm_apply_eq, volumeCoinvariantEquiv_mk]
+
 end Center.Native.ForwardLattice

@@ -5870,3 +5870,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_mk
 #check @Center.Native.ForwardLattice.twoCoinvariantEquiv_symm
 #print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_symm
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N06a) -/
+#check @Center.Native.ForwardLattice.volumeRelations
+#print axioms Center.Native.ForwardLattice.volumeRelations
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm

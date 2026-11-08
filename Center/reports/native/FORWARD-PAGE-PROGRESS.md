@@ -16,13 +16,14 @@ under Done without a hash is the commit that carries that line.
 - N03b — based squares, cap lattice, marked group values (ForwardPageGeometry): 02426461
 - N03c — inverseImage_pathConnected (ForwardPageGeometry): 7f7b7c36
 - N03d — degree-zero unit and its invertibility (ForwardPageGeometry): 88342def
-- N06 — invariant and coinvariant coordinates (LatticeTableHigher)
-
-## In progress
+- N06 — invariant and coinvariant coordinates (LatticeTableHigher): 928a1973
 - N06a — volume coinvariants (LatticeTableHigher)
 
+## In progress
+- final gate (full builds, chain, closure line) and receipt FORWARD-PAGE-STAGE6.md
+
 ## Next
-- final gate and receipt
+- none in this batch
 
 ## Blocked
 - none
