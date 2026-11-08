@@ -787,3 +787,109 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `Center/Native/FinitePointLattices.lean`, `Center/Native/FinitePointMappingTori.lean`, `Lib.lean`).
 - Every `#print axioms` line of every public output of this seat is within `[propext, Classical.choice, Quot.sound]`
   (scratch outputs `ax_n05.out` … `ax_n27.out` in the seat directory).
+
+## Continuation: seat `stage6-cone-sheaf-naturality` (2026-11-08)
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cone-sheaf-naturality`, branch
+`seat/stage6-cone-sheaf-naturality`, from `center/native@a3544ccf`.
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `a3544ccf49db65ce1bef3a8e7f45737d5840d259` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` (the frozen hash).
+
+Builds through `/home/goblin/seats/stage6-cone-sheaf-naturality/lake.sh` with the git environment triple
+exported. Per boundary: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality` (resp.
+`…EquivariantSliceComparison`), `#print axioms` of every new public output, and a signature probe generated
+from the seventeen verbatim record extracts (`/home/goblin/seats/p7-census/scratch/CP-*-record.txt`): in the
+recorded `open`/namespace context, `example : ∀ <recorded binders>, <recorded type> := @<name>` for every
+output, cumulatively over all boundaries done so far (`lake.sh env lean`, exit 0 at every boundary).
+
+| Node | Commit | Public outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| N42a | `9dc157c2` | `constantCohomology`, `pullback` | build ✔, probe ✔ | within bounds |
+| N42b | `d52159b2` | `pullback_comp`, `pullback_id` | build ✔, probe ✔ | within bounds |
+| N42c | `c4b37e6b` | `zeroSections`, `pullback_zero` | build ✔, probe ✔ | within bounds |
+| N42d | `bea928d7` | `preimageInclusion`, `intrinsicPresheaf`, `intrinsicPresheaf_obj`, `derivedStalkIso`, `nativeDerivedStalkIsoPositive`, `nativeDerivedStalkIsoPositive_eq` | build ✔, probe ✔ | within bounds |
+| N42e | `e4bb9582` | `zeroNeighborhoodGerm`, `derivedStalkIso_zero_germ` | build ✔, probe ✔ | within bounds |
+| N42f | `2df8d8df` | `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` | build ✔, probe ✔ | within bounds |
+| N42g | `a29b72fa` | `neighborhoodEvaluation_restrict` | build ✔, probe ✔ | within bounds |
+| N42h | `4163912b` | `evaluationData`, `canonicalEvaluation` | build ✔, probe ✔ | within bounds |
+| N42i | `c09a93e0` | `canonicalEvaluation_zero` | build ✔, probe ✔ | within bounds |
+| N42j | `76bfd512` | `canonicalEvaluation_positive`, `pullback_finiteClosed` | build ✔, probe ✔ | within bounds |
+| N43a | `0f219f2f` | `positiveComparison` | build ✔, probe ✔ | within bounds |
+| N43b | `87c51ed4` | `locallyConstantCocycle`, `locallyConstantCocycle_value`, `zeroComparison`, `zeroComparison_value` | build ✔, probe ✔ | within bounds |
+| N43c | `215ddb17` | `comparison`, `comparison_zero`, `comparison_succ` | build ✔, probe ✔ | within bounds |
+| N43d | `ec9f3e64` | `comparison_naturality` | build ✔, probe ✔ | within bounds |
+| N43e | `b145feff` | `coefficientMap`, `coefficientMap_apply`, `comparison_coefficient` | build ✔, probe ✔ | within bounds |
+| N44 | `c7092d52` | `cofinalEvaluation_isIso`, `positiveCofinal_isIso` | build ✔, probe ✔ | within bounds |
+| N46h | `c999299c` | `EquivariantSliceComparison.{centralSheafIso, centralSheafIso_hom, sheaf_slice_comparison}` | build ✔, probe ✔ | within bounds |
+
+All names are in namespace `ConstantCohomologyNaturality` (file `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean`,
+`module`, the five recorded `public import`s, `@[expose] public section`) except N46h (file
+`Lib/Topology/Sheaves/EquivariantSliceComparison.lean`, legacy header, the two recorded imports). Both files are
+registered in `Lib.lean` and every output is probed in `Lib/AxiomAudit.lean`. No import deviation, no new
+registered hypothesis, no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats`.
+
+### Implementation notes
+
+- N42a–b: `f^*` is the Ext comparison along the exact inverse image `TopCat.Sheaf.pullback` (left exact as
+  a sheafified Kan extension along the representably flat `Opens.map f`, right exact as a left adjoint),
+  precomposed with `ℤ_X ≅ f⁻¹ℤ_Y` and postcomposed with `f⁻¹A_Y ≅ A_X`; the identification `B_X ≅ f⁻¹B_Y` is
+  `leftAdjointUniq` of the constant-sheaf adjunction and the composite `const_Y ⋙ f⁻¹ ⊣ f_* ⋙ Γ_Y = Γ_X`.
+  Functoriality: `(g ∘ f)⁻¹ ≅ f⁻¹ ∘ g⁻¹` and `(𝟙)⁻¹ ≅ 𝟭` by adjoint uniqueness, the coherence of the constant
+  identifications checked on global sections through the units; two abstract Ext lemmas
+  (`comparison_comp_comparison`, `comparison_id`) on top of `Ext.ExactFunctorComparison`.
+- N42c: global sections of `A_X` are the locally constant functions (`globalSectionsEquiv`, surjectivity by gluing
+  constant sections on the fibres); the adjoint transpose of `f⁻¹A_Y ≅ A_X` is `pushforwardHom` (L1), which
+  gives `pullback_zero`.
+- N42d: the presheaf iso `sourceCohomologyPresheaf ≅ intrinsicPresheaf` is the Ext comparison along inverse
+  image to an open subspace (`openComparison`); bijective because `j⁻¹ ≅ (-)|_V` (both left adjoint to `j_*`,
+  the restriction adjunction built from `IsOpenMap.adjunction`), natural by the composition law of the
+  canonical maps `ℤ_T ⟶ g⁻¹(ℤ_V^X)` (`inverseImageUnit`, `unitSection`). `derivedStalkIso` in degree zero is
+  `R⁰f_* = f_*` (`rightDerivedZeroIsoSelf`) followed by `H'⁰ = sections` and the same presheaf iso, and does not
+  use the resolution `I`; in positive degree it is `canonicalDerivedStalkIsoPositive` followed by the presheaf
+  iso. `zeroNeighborhoodGerm` is the germ followed by the inverse stalk comparison.
+- N42j: `pullback_finiteClosed` and the fibre identity behind `canonicalEvaluation_positive` both follow from
+  one adjunction lemma (`comparison_adjunction`): the pushforward comparison of the inverse-image comparison
+  is postcomposition with the adjoint transpose.
+- N43b: direct construction: value cocycle of a locally constant function (cocycle since a 1-simplex is
+  connected); every 0-cocycle is constant along paths and, on a (classically) locally contractible space,
+  locally constant.
+- N43d: degree zero by `pullback_zero` and singular pullback of value cocycles. Positive degree by
+  `constantSheafCohomologyIsoSingular_naturality_of_global`, whose hypothesis is a *cross* naturality of the
+  acyclic-resolution comparison: Ext comparison along `f⁻¹` followed by a map `f⁻¹𝒮_Y ⟶ 𝒮_X` of resolutions
+  (the transposes of `cochainPullback`); the image resolution need not be acyclic, so the cross versions of
+  the dimension shift and of the degree-one step are proved (`crossShiftIso_naturality`,
+  `crossExtOneIso_naturality`, `crossExtIsoHomology_naturality`, `homToExactAugmented`).
+- N43e: coefficient postcomposition on cochains, presheaves, sheaves and augmentations; same-category
+  `Hom.extIsoGlobalHomology_naturality` for the induced map of resolutions; degree zero pointwise.
+- N46h: `centralSheafIso` is comparison ≫ `centralSliceCohomologyIso` ≫ comparison⁻¹ (binder `hF` unused
+  there, kept as recorded with the unused-variables linter off for that declaration); both theorems by
+  `comparison_naturality` and `slice_cohomology`.
+- The six drifted N46a/b/N36f/N39* records were not consumed (N46h uses only `centralSlice`, `slice`,
+  `centralSliceCohomologyIso`, `slice_cohomology` at HEAD).
+
+### Simpler mathematics
+
+The positive-degree naturality (N43d) would shorten if `Ext.ExactFunctorComparison` and the indexed
+acyclic-resolution comparison were stated once in the cross form (exact functor followed by a map of
+resolutions out of the image): the existing same-category and exact-functor naturalities are its special
+cases, and the finite-closed proof in `Pullback/FiniteClosedPositive.lean` becomes a corollary of
+`pullback_finiteClosed` and `comparison_naturality`. Not done here (it would edit landed files outside scope).
+
+### Returns
+
+None. No mismatch with the frozen records; no statement found false.
+
+### Final check lines (seat `stage6-cone-sheaf-naturality`)
+
+- `lake.sh build Lib Lib.AxiomAudit` — exit 0, `Build completed successfully (9710 jobs).`; every `#print axioms`
+  line within `[propext, Classical.choice, Quot.sound]` (7281 full, 217 `[propext, Quot.sound]`, 45 `[propext]`,
+  5 `[Quot.sound]`, 43 none; 0 `sorryAx`).
+- `lake.sh build Shared Center Center.Proof.AxiomAudit W4W1` — exit 0, `Build completed successfully (10072 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9765 jobs).`
+- Isolation greps (`--include='*.lean'`): nothing in `Lib/` imports Shared/Hopf/Center/W4W1/Unused; nothing in
+  `Shared/` imports Hopf/Center; nothing in `Center/` imports Hopf — all empty.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check a3544ccf HEAD` — clean.

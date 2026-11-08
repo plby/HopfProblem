@@ -244,10 +244,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N43d — `comparison_naturality` (commit `ec9f3e64`).
 - N43e — `coefficientMap`, `coefficientMap_apply`, `comparison_coefficient` (commit `b145feff`).
 - N44 — `cofinalEvaluation_isIso`, `positiveCofinal_isIso` (commit `c7092d52`).
-- N46h — `centralSheafIso`, `centralSheafIso_hom`, `sheaf_slice_comparison` (commit: pending).
+- N46h — `centralSheafIso`, `centralSheafIso_hom`, `sheaf_slice_comparison` (commit `c999299c`).
 
 ### Next
-- All seventeen boundaries done; final gates and receipt.
+- Nothing: all seventeen boundaries done, final gates green, receipt appended to `Center/reports/native/CONE-POINTS-STAGE6.md`.
+  The consumers N45a–c/e, N47a–h, N48a–f and the S1 Wang nodes can now be implemented on these outputs.
 
 ### Blocked / returned
 - none so far.
