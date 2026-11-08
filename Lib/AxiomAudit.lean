@@ -17328,3 +17328,9 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.comparison_succ
 #check @ConstantCohomologyNaturality.comparison_naturality
 #print axioms ConstantCohomologyNaturality.comparison_naturality
+#check @ConstantCohomologyNaturality.coefficientMap
+#print axioms ConstantCohomologyNaturality.coefficientMap
+#check @ConstantCohomologyNaturality.coefficientMap_apply
+#print axioms ConstantCohomologyNaturality.coefficientMap_apply
+#check @ConstantCohomologyNaturality.comparison_coefficient
+#print axioms ConstantCohomologyNaturality.comparison_coefficient

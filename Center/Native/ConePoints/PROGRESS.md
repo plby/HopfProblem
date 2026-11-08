@@ -241,10 +241,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N43a — `positiveComparison` (commit `0f219f2f`).
 - N43b — `locallyConstantCocycle`, `locallyConstantCocycle_value`, `zeroComparison`, `zeroComparison_value` (commit `87c51ed4`).
 - N43c — `comparison`, `comparison_zero`, `comparison_succ` (commit `215ddb17`).
-- N43d — `comparison_naturality` (commit: pending).
+- N43d — `comparison_naturality` (commit `ec9f3e64`).
+- N43e — `coefficientMap`, `coefficientMap_apply`, `comparison_coefficient` (commit: pending).
 
 ### Next
-- N43e (`coefficientMap`, `coefficientMap_apply`, `comparison_coefficient`), then N44, N46h.
+- N44 (`cofinalEvaluation_isIso`, `positiveCofinal_isIso`), then N46h.
 
 ### Blocked / returned
 - none so far.

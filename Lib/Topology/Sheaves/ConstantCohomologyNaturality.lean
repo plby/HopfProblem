@@ -181,6 +181,14 @@ theorem square_three {C : Type*} [Category C] {H₀ H₁ G₀ G₁ K₀ K₁ L�
   simp only [Category.assoc]
   rw [reassoc_of% h₁, h₂]
 
+/-- Composing a naturality square with a two-step identification. -/
+theorem square_two {C : Type*} [Category C] {H₀ H₁ G₀ G₁ L₀ L₁ : C}
+    (p : H₀ ⟶ H₁) (e : H₁ ⟶ G₁) (e' : H₀ ⟶ G₀) (q : G₀ ⟶ G₁)
+    (r : G₁ ⟶ L₁) (r' : G₀ ⟶ L₀) (g : L₀ ⟶ L₁)
+    (h₁ : p ≫ e = e' ≫ q) (h₂ : q ≫ r = r' ≫ g) :
+    p ≫ (e ≫ r) = (e' ≫ r') ≫ g := by
+  rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
+
 /-- Postcomposing an equation of two-fold composites. -/
 theorem comp_comp_eq {C : Type*} [Category C] {P Q Q' R S : C} {a : P ⟶ Q} {b : Q ⟶ R}
     {a' : P ⟶ Q'} {b' : Q' ⟶ R} (h : a ≫ b = a' ≫ b') (k : R ⟶ S) :
@@ -2184,6 +2192,250 @@ theorem comparison_naturality {X Y : TopCat.{0}} (f : X ⟶ Y) (A : AddCommGrpCa
       exact TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular_naturality_of_global
         f A hX hY n (pullback f A (n + 1))
         (pullback_constantSheafGlobalIso f A hX hY n)
+
+section Coefficients
+
+open TopCat.SingularCochainSheaf
+
+variable {A B : AddCommGrpCat.{0}} (e : A ⟶ B)
+
+/-- Postcomposition of singular cochains with a coefficient homomorphism, in one degree. -/
+def cochainCoefficient (Z : Type) [TopologicalSpace Z] (n : ℕ) :
+    (SingularCochains.complex Z A).X n ⟶ (SingularCochains.complex Z B).X n :=
+  AddCommGrpCat.ofHom
+    { toFun := fun c => e.hom.comp (show SingularCochains.Cochains Z A n from c)
+      map_zero' := by ext; simp
+      map_add' := fun c c' => by ext; simp }
+
+/-- Postcomposition with a coefficient homomorphism, as a map of singular cochain complexes. -/
+def coefficientComplexMap (Z : Type) [TopologicalSpace Z] :
+    SingularCochains.complex Z A ⟶ SingularCochains.complex Z B where
+  f n := cochainCoefficient e Z n
+  comm' i j _ := by
+    ext c
+    rfl
+
+/-- Coefficient postcomposition commutes with singular pullback. -/
+theorem pullback_coefficient {Z W : Type} [TopologicalSpace Z] [TopologicalSpace W] (g : C(Z, W))
+    (n : ℕ) :
+    (SingularCochains.pullback A g).f n ≫ cochainCoefficient e Z n =
+      cochainCoefficient e W n ≫ (SingularCochains.pullback B g).f n := by
+  ext c
+  rfl
+
+/-- Coefficient postcomposition on the singular-cochain presheaf in degree `n`. -/
+def presheafCoefficient (X : TopCat.{0}) (n : ℕ) : presheaf X A n ⟶ presheaf X B n where
+  app U := cochainCoefficient e U.unop n
+  naturality _ _ _ := (pullback_coefficient e _ n).symm
+
+theorem presheafCoefficient_d (X : TopCat.{0}) (i j : ℕ) :
+    presheafCoefficient e X i ≫ differential X B i j =
+      differential X A i j ≫ presheafCoefficient e X j := by
+  ext U c
+  rfl
+
+theorem presheafAugmentation_coefficient (X : TopCat.{0}) :
+    presheafAugmentation X A ≫ presheafCoefficient e X 0 =
+      (Functor.const _).map e ≫ presheafAugmentation X B := by
+  ext U a
+  apply AddMonoidHom.ext
+  intro c
+  change e ((((TopCat.SingularCochainSheaf.chainAugmentation U).hom c : ℤ)) • a) =
+    ((TopCat.SingularCochainSheaf.chainAugmentation U).hom c : ℤ) • e a
+  exact map_zsmul e.hom _ a
+
+/-- Coefficient postcomposition on the singular-cochain sheaf in degree `n`. -/
+def sheafCoefficient (X : TopCat.{0}) (n : ℕ) : sheaf X A n ⟶ sheaf X B n :=
+  (TopCat.Sheaf.sheafification X).map (presheafCoefficient e X n)
+
+theorem sheafCoefficient_d (X : TopCat.{0}) (i j : ℕ) :
+    sheafCoefficient e X i ≫ sheafDifferential X B i j =
+      sheafDifferential X A i j ≫ sheafCoefficient e X j := by
+  simp only [sheafCoefficient, sheafDifferential, ← Functor.map_comp, presheafCoefficient_d]
+
+theorem sheafAugmentation_coefficient (X : TopCat.{0}) :
+    sheafAugmentation X A ≫ sheafCoefficient e X 0 =
+      (constantFunctor X).map e ≫ sheafAugmentation X B := by
+  exact ((TopCat.Sheaf.sheafification X).map_comp _ _).symm.trans
+    ((congrArg (TopCat.Sheaf.sheafification X).map (presheafAugmentation_coefficient e X)).trans
+      ((TopCat.Sheaf.sheafification X).map_comp _ _))
+
+/-- Coefficient postcomposition as a map of singular-cochain resolutions. -/
+def resolutionCoefficientHom (X : TopCat.{0}) (hX : LocallyContractibleSpace X) :
+    CategoryTheory.Abelian.Ext.AcyclicResolution.Hom (resolution X A hX) (resolution X B hX) :=
+  homToExactAugmented (resolution X A hX) (exactAugmentedComplex X B hX) (sheafCoefficient e X)
+    ((constantFunctor X).map e)
+    (fun n => by
+      rw [resolution_d]
+      exact sheafCoefficient_d e X n (n + 1))
+    (sheafAugmentation_coefficient e X).symm
+
+/-- Coefficient postcomposition on global sections of singular-cochain sheaves. -/
+def globalCoefficient (X : TopCat.{0}) : globalCochainComplex X A ⟶ globalCochainComplex X B where
+  f n := (sheafCoefficient e X n).hom.app (op ⊤)
+  comm' i j _ := NatTrans.congr_app
+    (congrArg (fun θ : sheaf X A i ⟶ sheaf X B j => θ.hom) (sheafCoefficient_d e X i j)) (op ⊤)
+
+/-- The identification of sheaf cohomology with the cohomology of global singular-cochain sections
+is natural in the coefficients. -/
+theorem constantSheafGlobalIso_coefficient (X : TopCat.{0}) (hX : LocallyContractibleSpace X)
+    [MetrizableSpace X] (n : ℕ) :
+    AddCommGrpCat.ofHom (CategoryTheory.Sheaf.H.map ((constantFunctor X).map e) (n + 1)) ≫
+        (constantSheafGlobalIso X B hX n).hom =
+      (constantSheafGlobalIso X A hX n).hom ≫
+        HomologicalComplex.homologyMap (globalCoefficient e X) (n + 1) := by
+  have h₁ := TopCat.SheafCohomology.AcyclicResolution.Hom.extIsoGlobalHomology_naturality
+    (resolutionCoefficientHom e X hX) (resolution_isAcyclic X A hX) (resolution_isAcyclic X B hX) n
+  have hcomplex : TopCat.SheafCohomology.AcyclicResolution.Hom.globalComplexMap
+        (resolutionCoefficientHom e X hX) ≫ (resolutionGlobalComplexIso X B hX).hom =
+      (resolutionGlobalComplexIso X A hX).hom ≫ globalCoefficient e X := by
+    apply HomologicalComplex.hom_ext
+    intro i
+    have hrA : (resolutionGlobalComplexIso X A hX).hom.f i = 𝟙 _ :=
+      (TopCat.Sheaf.globalSectionsFunctor X).map_id _
+    have hrB : (resolutionGlobalComplexIso X B hX).hom.f i = 𝟙 _ :=
+      (TopCat.Sheaf.globalSectionsFunctor X).map_id _
+    rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, hrA, hrB]
+    exact (Category.comp_id _).trans (Category.id_comp _).symm
+  have h₂ := congrArg (fun k => HomologicalComplex.homologyMap k (n + 1)) hcomplex
+  simp only [HomologicalComplex.homologyMap_comp] at h₂
+  exact square_two _ _ _ _ _ _ _ h₁ h₂
+
+/-- The comparison from singular cochains to global sections of their sheafification is natural in
+the coefficients. -/
+theorem globalCochainComparison_coefficient (X : TopCat.{0}) :
+    coefficientComplexMap e X ≫ globalCochainComparison X B =
+      globalCochainComparison X A ≫ globalCoefficient e X := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  change cochainCoefficient e X n ≫ globalCochainUnit X B n =
+    globalCochainUnit X A n ≫ (sheafCoefficient e X n).hom.app (op ⊤)
+  have hu := NatTrans.congr_app (toSheafify_naturality (Opens.grothendieckTopology X)
+    (presheafCoefficient e X n)) (op ⊤)
+  change cochainCoefficient e X n ≫
+      (SingularCochains.pullback B (⟨Subtype.val, continuous_subtype_val⟩ : C((⊤ : Opens X), X))).f n ≫
+        (unit X B n).app (op ⊤) =
+    ((SingularCochains.pullback A (⟨Subtype.val, continuous_subtype_val⟩ : C((⊤ : Opens X), X))).f n ≫
+      (unit X A n).app (op ⊤)) ≫ (sheafCoefficient e X n).hom.app (op ⊤)
+  have hp := pullback_coefficient e
+    (⟨Subtype.val, continuous_subtype_val⟩ : C((⊤ : Opens X), X)) n
+  exact (Category.assoc _ _ _).symm.trans
+    ((congrArg (fun k => k ≫ (unit X B n).app (op ⊤)) hp.symm).trans
+      ((Category.assoc _ _ _).trans
+        ((congrArg (fun k => (SingularCochains.pullback A
+          (⟨Subtype.val, continuous_subtype_val⟩ : C((⊤ : Opens X), X))).f n ≫ k) hu).trans
+          (Category.assoc _ _ _).symm)))
+
+/-- In positive degree, the comparison with singular cohomology is natural in the coefficients. -/
+theorem constantSheafCohomologyIsoSingular_coefficient (X : TopCat.{0})
+    (hX : LocallyContractibleSpace X) [MetrizableSpace X] (n : ℕ) :
+    AddCommGrpCat.ofHom (CategoryTheory.Sheaf.H.map ((constantFunctor X).map e) (n + 1)) ≫
+        (constantSheafCohomologyIsoSingular X B hX n).hom =
+      (constantSheafCohomologyIsoSingular X A hX n).hom ≫
+        HomologicalComplex.homologyMap (coefficientComplexMap e X) (n + 1) := by
+  have : IsIso (HomologicalComplex.homologyMap (globalCochainComparison X B) (n + 1)) :=
+    globalCochainComparison_homology_isIso_succ_of_metrizable X B n
+  apply (cancel_mono (HomologicalComplex.homologyMap (globalCochainComparison X B) (n + 1))).mp
+  rw [Category.assoc, constantSheafCohomologyIsoSingular_global, constantSheafGlobalIso_coefficient,
+    Category.assoc, ← HomologicalComplex.homologyMap_comp, globalCochainComparison_coefficient,
+    HomologicalComplex.homologyMap_comp, ← Category.assoc, constantSheafCohomologyIsoSingular_global]
+
+/-- A coefficient homomorphism acts pointwise on sections of constant sheaves. -/
+theorem sectionValue_constantMap {X : TopCat.{0}} (U : Opens X)
+    (t : (TopCat.ConstantSheaf.sheaf X A).obj.obj (op U)) (x : U) :
+    TopCat.ConstantSheaf.sectionValue U (((constantFunctor X).map e).hom.app (op U) t) x =
+      e (TopCat.ConstantSheaf.sectionValue U t x) := by
+  obtain ⟨V, hVU, a, hxV, ha⟩ := exists_unit_restriction X A t x.1 x.2
+  have hunit : ((constantFunctor X).map e).hom.app (op V)
+      ((TopCat.ConstantSheaf.unit X A).app (op V) a) = (TopCat.ConstantSheaf.unit X B).app (op V) (e a) :=
+    (ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_naturality
+      (Opens.grothendieckTopology X) ((Functor.const _).map e)) (op V)) a).symm
+  have hnat := ConcreteCategory.congr_hom
+    (((constantFunctor X).map e).hom.naturality (homOfLE hVU).op) t
+  have h₁ : TopCat.ConstantSheaf.sectionValue U t x = a := by
+    rw [← TopCat.ConstantSheaf.sectionValue_restrict (homOfLE hVU) t ⟨x.1, hxV⟩, ← ha,
+      TopCat.ConstantSheaf.sectionValue_unit]
+  rw [h₁, ← TopCat.ConstantSheaf.sectionValue_restrict (homOfLE hVU) _ ⟨x.1, hxV⟩]
+  refine (congrArg (fun z => TopCat.ConstantSheaf.sectionValue V z ⟨x.1, hxV⟩) hnat.symm).trans ?_
+  change TopCat.ConstantSheaf.sectionValue V (((constantFunctor X).map e).hom.app (op V)
+    ((TopCat.ConstantSheaf.sheaf X A).obj.map (homOfLE hVU).op t)) ⟨x.1, hxV⟩ = _
+  rw [← ha, hunit, TopCat.ConstantSheaf.sectionValue_unit]
+
+/-- In degree zero, a coefficient homomorphism acts on locally constant functions by
+postcomposition. -/
+theorem zeroSections_coefficient (X : TopCat.{0}) (s : constantCohomology X A 0) :
+    zeroSections X B ((AddCommGrpCat.ofHom (CategoryTheory.Sheaf.H.map
+        ((constantFunctor X).map e) 0)) s) =
+      (zeroSections X A s).map e.hom := by
+  ext x
+  have h := CategoryTheory.Sheaf.H.equiv₀_naturality
+    (show IsTerminal (⊤ : Opens X) from isTerminalTop) ((constantFunctor X).map e) s
+  change globalValue X B (CategoryTheory.Sheaf.H.equiv₀ _ _
+    (CategoryTheory.Sheaf.H.map ((constantFunctor X).map e) 0 s)) x =
+      e (globalValue X A (CategoryTheory.Sheaf.H.equiv₀ _ _ s) x)
+  rw [← h]
+  exact sectionValue_constantMap e ⊤ _ ⟨x, trivial⟩
+
+/-- Coefficient postcomposition of the value cocycle of a locally constant function. -/
+theorem cyclesMap_coefficient_locallyConstantCocycle (X : TopCat.{0}) (c : LocallyConstant X A) :
+    HomologicalComplex.cyclesMap (coefficientComplexMap e X) 0 (locallyConstantCocycle X A c) =
+      locallyConstantCocycle X B (c.map e.hom) := by
+  apply (AddCommGrpCat.mono_iff_injective ((SingularCochains.complex X B).iCycles 0)).mp
+    inferInstance
+  have h₁ := ConcreteCategory.congr_hom
+    (HomologicalComplex.cyclesMap_i (coefficientComplexMap e X) 0) (locallyConstantCocycle X A c)
+  refine h₁.trans ?_
+  have hA := ConcreteCategory.congr_hom
+    ((SingularCochains.complex X A).liftCycles_i (valueHom X A) 1 (by simp) (by
+      ext c
+      exact valueCochain_cocycle X A c)) c
+  have hB := ConcreteCategory.congr_hom
+    ((SingularCochains.complex X B).liftCycles_i (valueHom X B) 1 (by simp) (by
+      ext c
+      exact valueCochain_cocycle X B c)) (c.map e.hom)
+  refine (congrArg (cochainCoefficient e X 0) hA).trans (Eq.trans ?_ hB.symm)
+  apply SingularCochains.cochain_ext B 0
+  intro σ
+  change e (valueCochain X A c _) = valueCochain X B (c.map e.hom) _
+  simp only [valueCochain, SingularCochains.cochainFromValues_simplex]
+  rfl
+
+end Coefficients
+
+/-- Postcomposition of singular cochains with a coefficient isomorphism. -/
+def coefficientMap (X : TopCat.{0}) {A B : AddCommGrpCat.{0}} (e : A ≅ B) :
+    SingularCochains.complex X A ⟶ SingularCochains.complex X B :=
+  coefficientComplexMap e.hom X
+
+/-- The coefficient map postcomposes cochains with the coefficient isomorphism. -/
+theorem coefficientMap_apply (X : TopCat.{0}) {A B : AddCommGrpCat.{0}} (e : A ≅ B)
+    (n : ℕ) (c : (SingularCochains.complex X A).X n)
+    (z : (SingularCochains.chains X).X n) :
+    (show SingularCochains.Cochains X B n from (coefficientMap X e).f n c) z =
+      e.hom ((show SingularCochains.Cochains X A n from c) z) :=
+  rfl
+
+/-- The comparison with singular cohomology is natural in the coefficient group. -/
+theorem comparison_coefficient (X : TopCat.{0}) {A B : AddCommGrpCat.{0}} (e : A ≅ B)
+    (hX : LocallyContractibleSpace X) [MetrizableSpace X] (r : ℕ) :
+    AddCommGrpCat.ofHom (CategoryTheory.Sheaf.H.map
+      ((CategoryTheory.constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0}).map e.hom) r) ≫
+      (comparison X B hX r).hom =
+      (comparison X A hX r).hom ≫ HomologicalComplex.homologyMap (coefficientMap X e) r := by
+  cases r with
+  | zero =>
+      ext s
+      change (zeroComparison X B hX).hom _ = HomologicalComplex.homologyMap
+        (coefficientMap X e) 0 ((zeroComparison X A hX).hom s)
+      rw [zeroComparison_value, zeroComparison_value]
+      refine (congrArg (fun c => (SingularCochains.complex X B).homologyπ 0
+        (locallyConstantCocycle X B c)) (zeroSections_coefficient e.hom X s)).trans ?_
+      rw [← cyclesMap_coefficient_locallyConstantCocycle]
+      exact (ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
+        (coefficientMap X e) 0) _).symm
+  | succ n =>
+      exact constantSheafCohomologyIsoSingular_coefficient e.hom X hX n
+
 
 end SingularComparison
 
