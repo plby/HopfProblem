@@ -698,4 +698,23 @@ theorem sameTarget_transition (d : Datum) {X : Type v} {Y : Type w}
   refine ⟨e, he, fun x => ?_⟩
   rw [show e x = h₂.symm (h₁ x) from congrArg (fun φ => φ x) he, Homeomorph.apply_symm_apply]
 
+/-! ### Forgetting to an analytic realization -/
+
+/-- The analytic realization `(X₀, 𝒥_c)` of a parameter. -/
+def forgetDatum (d : Datum) : AnalyticRealization closedCenter :=
+    constructedAnalyticRealization d.val d.property
+
+/-- The analytic realization of a selected class: recover the parameter, then take its
+fixed-carrier realization. -/
+def forgetSelected (C : CarrierSystem.{u}) (i : Fin 4) (x : Selected C i) :
+    AnalyticRealization closedCenter := forgetDatum (nu C i x)
+
+/-- At `c_* = i(1 - d_min)` the forgetful image is the native analytic realization. -/
+theorem forgetSelected_canonical (C : CarrierSystem.{u}) (i : Fin 4) :
+    forgetSelected C i (q C i nativeDatum) = nativeAnalyticRealization := rfl
+
+/-- The forgotten realization carries exactly the atlas `𝒥_c`. -/
+theorem forgetDatum_atlas (d : Datum) :
+    (forgetDatum d).chartedSpace = (datumCenterData d).atlas := rfl
+
 end Center.Native.Algebra.SelectedRoundTrip

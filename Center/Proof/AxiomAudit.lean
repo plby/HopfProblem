@@ -6113,3 +6113,13 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.roundTrip_transport
 #check @Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition
 #print axioms Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N26) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetDatum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetDatum
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetSelected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetSelected
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetSelected_canonical
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetSelected_canonical
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
