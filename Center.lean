@@ -102,6 +102,7 @@ import Center.Native.FinitePointManifolds
 import Center.Native.FinitePointCharts
 import Center.Native.FinitePointPolyhedron
 import Center.Native.FinitePointWang
+import Center.Native.FinitePointSpecialization
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter

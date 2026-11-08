@@ -491,3 +491,42 @@ signatures, 0 errors (`spotcheck.lean` in scratch). No file containing an active
 Order note: the brief's "build the Unused file, then delete the Lib text" cannot be run literally
 (the same names in both modules collide once `Unused.<module>` imports the Lib module), so per
 module the Unused file was written, the Lib text deleted, and then both built.
+
+## Continuation: seat `stage6-simplify-S1-2` (2026-11-08)
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-simplify-S1-2`, branch
+`seat/stage6-simplify-S1-2`, from `seat/stage6-cone-sheaf-naturality @ c0242c33` (whose base is
+`center/native @ a3544ccf`).
+
+Verified before editing: `git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4`;
+`sha256sum CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md` =
+`6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b` (the frozen GO hash). The
+cone-points supplier records are quoted in the S1 records at the cone-points ledger's old hash
+`eb598e20…`; that ledger is now at `a00e01106754e843d1703bf96b0ceafdca45cad6690df92d6c73ab2db6717121`
+(the 2026-11-08 signature synchronisation, which did not touch N42–N46h). The landed supplier
+declarations at `c0242c33` are consumed as they are (ruling (f)).
+
+Destination of all five nodes: the new legacy-header CHARGED file
+`Center/Native/FinitePointSpecialization.lean` with exactly the recorded imports
+(`Center.Native.FinitePointCharts`, `Center.Native.FinitePointWang`,
+`Lib.Topology.Sheaves.ConstantCohomologyNaturality`, `Lib.Topology.Sheaves.EquivariantSliceComparison`)
+and openings; registered in `Center.lean`; every output probed in `Center/Proof/AxiomAudit.lean`.
+Focused check per boundary: `lake.sh build Center.Native.FinitePointSpecialization`, the signature
+probe generated from the ledger record (`example : ∀ <binders>, <type> := @<name>` and `rfl` checks
+of recorded bodies, in the recorded openings), and `#print axioms` of every output.
+
+### Boundaries
+
+| Node | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| N14 | see git log `(S1-N14)` | `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`, `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`, `epsilon`, `epsilon_apply` | build ✔ (9206 jobs), probe ✔ (12 checks; the recorded body of `integerCoefficients` copied verbatim) | within `[propext, Classical.choice, Quot.sound]` (`integerCoefficients`: `[propext, Quot.sound]`) |
+
+N14 notes: the inclusion of the central fibre into the preimage of a disc is a homotopy equivalence
+with inverse the retraction (`fibreHomotopyEquiv`, from the landed `contraction`,
+`retraction_inclusion`); with `comparison_naturality` the neighbourhood evaluation is an isomorphism
+over every disc (`neighborhoodEvaluation_isIso`), and `cofinalEvaluation_isIso` makes the canonical
+evaluation an isomorphism in every degree (`canonicalEvaluation_isIso`); the positive-degree
+statement follows by `canonicalEvaluation_positive`. `integerCohomology` is the homology of the
+coefficient isomorphism of cochain complexes (`coefficientIso`), `epsilon` the composite of
+evaluation, comparison, `integerCohomology` and pullback along `fibreHomeo`; both `_apply` lemmas
+are `rfl`.

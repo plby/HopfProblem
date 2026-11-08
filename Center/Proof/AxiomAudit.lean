@@ -103,6 +103,7 @@ import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
 import Center.Native.FinitePointWang
+import Center.Native.FinitePointSpecialization
 import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
@@ -5797,3 +5798,26 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+
+/-! ## `Center.Native.FinitePointSpecialization` (N14) -/
+
+#check @Center.Native.FinitePoint.Specialization.directImage
+#print axioms Center.Native.FinitePoint.Specialization.directImage
+#check @Center.Native.FinitePoint.Specialization.Stalk
+#print axioms Center.Native.FinitePoint.Specialization.Stalk
+#check @Center.Native.FinitePoint.Specialization.cofinal_evaluation
+#print axioms Center.Native.FinitePoint.Specialization.cofinal_evaluation
+#check @Center.Native.FinitePoint.Specialization.positive_evaluation_isIso
+#print axioms Center.Native.FinitePoint.Specialization.positive_evaluation_isIso
+#check @Center.Native.FinitePoint.Specialization.zero_evaluation_isIso
+#print axioms Center.Native.FinitePoint.Specialization.zero_evaluation_isIso
+#check @Center.Native.FinitePoint.Specialization.integerCoefficients
+#print axioms Center.Native.FinitePoint.Specialization.integerCoefficients
+#check @Center.Native.FinitePoint.Specialization.integerCohomology
+#print axioms Center.Native.FinitePoint.Specialization.integerCohomology
+#check @Center.Native.FinitePoint.Specialization.integerCohomology_apply
+#print axioms Center.Native.FinitePoint.Specialization.integerCohomology_apply
+#check @Center.Native.FinitePoint.Specialization.epsilon
+#print axioms Center.Native.FinitePoint.Specialization.epsilon
+#check @Center.Native.FinitePoint.Specialization.epsilon_apply
+#print axioms Center.Native.FinitePoint.Specialization.epsilon_apply

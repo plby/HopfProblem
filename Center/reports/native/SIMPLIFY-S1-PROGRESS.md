@@ -97,3 +97,35 @@ Steps (status, commit):
 3. Environment diff after, final checks, receipt commit: done (receipt section "B1 move
    (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`, commit "docs(Center): receipt of the B1 move"). Nothing
    left of the B1 move.
+
+## Continuation: seat `stage6-simplify-S1-2` (started 2026-11-08T21:59+01:00)
+
+Branch `seat/stage6-simplify-S1-2` from `seat/stage6-cone-sheaf-naturality @ c0242c33` (verified
+`git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4`). Wang ledger SHA-256
+`6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b` (verified). Brief
+`/home/goblin/seats/stage6-simplify-S1-2/SEAT.md`; Lake only through
+`/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple. Scratch (probes,
+logs, `lean.sh`/`lake.sh` env wrappers, `mkprobe.py`, `mkax.py`, `addaudit.py`):
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/`. All five nodes go to the new file
+`Center/Native/FinitePointSpecialization.lean` (registered in `Center.lean`, probes in
+`Center/Proof/AxiomAudit.lean`).
+
+Updated 2026-11-08T22:14+01:00.
+
+### Done
+
+- N14 (W14): `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`,
+  `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`,
+  `epsilon`, `epsilon_apply`. Commit: see git log `(S1-N14)`.
+
+### Next
+
+N15 (nu, nearby stalk, specialization), N16, N18, N19, in that order. Plan for `nu`: define it as
+evaluation at a chosen punctured point `z₀` of the slice formula of `nu_fibre_evaluation`
+(`sliceEvaluation`), independent of the point by local constancy on the connected punctured disc;
+bijective onto `invariants i r` through `regularSheafIso` (r ≥ 1, via a cyclic-component argument
+on the punctured disc) and directly in degree 0 (`R⁰f_* = f_*`).
+
+### Blocked
+
+Nothing.
