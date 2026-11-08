@@ -124,6 +124,7 @@ import Center.Native.CuspFibre.InwardPush
 import Center.Native.CuspFibre.InwardSpecialization
 import Center.Native.CuspFibre.NearbyChart
 import Center.Native.CuspFibre.NearbySections
+import Center.Native.CuspFibre.NearbyUnit
 import Center.Native.CuspFibre.LowDegrees
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization

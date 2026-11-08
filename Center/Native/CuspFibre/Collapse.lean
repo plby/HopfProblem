@@ -62,7 +62,7 @@ private def nativeTubeMap (ε : ℝ) :
     Continuous.subtype_mk (nativeCapEquiv.continuous.comp continuous_subtype_val) _⟩
 
 /-- The model marking, read in the native cap, is the native collar at angle zero. -/
-private theorem nativeCapEquiv_marking (r : ℝ) (hr : 0 < r ∧ r < 1) (x : _root_.Geometry.Toric.A2.F) :
+theorem nativeCapEquiv_marking (r : ℝ) (hr : 0 < r ∧ r < 1) (x : _root_.Geometry.Toric.A2.F) :
     letI := nativeModelHypotheses
     nativeCapEquiv (_root_.Geometry.Toric.A2.marking r hr x) =
       _root_.Center.Native.ToricCap.collarTorus x 0 (⟨r, hr⟩ : _root_.Center.Native.Collar) := by

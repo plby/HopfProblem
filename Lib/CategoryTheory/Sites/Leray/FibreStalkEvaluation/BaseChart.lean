@@ -72,6 +72,31 @@ theorem canonicalFibreEvaluation_singularSection {X Y : TopCat.{0}} [T2Space X] 
   rw [germ_singularSection]
   exact canonicalFibreEvaluation_singular_germ f p I H n V hp hLC a
 
+/-- The marked canonical evaluation at a point depends only on the point: transporting the
+marking along an equality of points does not change the evaluation of a germ. -/
+theorem canonicalFibreEvaluation_point_congr {X Y : TopCat.{0}} [T2Space X] [T1Space Y]
+    (f : X ⟶ Y) (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X Zcoeff)) {T : Type}
+    [TopologicalSpace T] {y y' : Y} (h : y = y') (H : CofinalRetractions f y)
+    (H' : CofinalRetractions f y') (e : T ≃ₜ Fibre f y) (n : ℕ) (U : Opens Y) (hy : y ∈ U)
+    (hy' : y' ∈ U)
+    (s : (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f
+      (TopCat.ConstantSheaf.sheaf X Zcoeff) n).obj.obj (Opposite.op U)) :
+    (canonicalFibreEvaluation f y' I H' n ≫
+      (AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso Zcoeff
+        (e.trans (Homeomorph.setCongr (by rw [h]))).toHomotopyEquiv n).hom).hom
+        ((CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f
+          (TopCat.ConstantSheaf.sheaf X Zcoeff) n).presheaf.germ U y' hy' s) =
+    (canonicalFibreEvaluation f y I H n ≫
+      (AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso Zcoeff
+        e.toHomotopyEquiv n).hom).hom
+        ((CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f
+          (TopCat.ConstantSheaf.sheaf X Zcoeff) n).presheaf.germ U y hy s) := by
+  subst h
+  have he : (e.trans (Homeomorph.setCongr rfl)).toHomotopyEquiv.toFun = e.toHomotopyEquiv.toFun :=
+    ContinuousMap.ext fun _ => rfl
+  rw [AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso_hom,
+    AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso_hom, he]
+
 /-! ### Charts of the base -/
 
 /-- An identification of `f` over an open `D` of its base with `f'` over the image of an open
