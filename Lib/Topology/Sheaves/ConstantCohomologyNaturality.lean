@@ -1400,6 +1400,235 @@ def positiveComparison (X : TopCat.{0}) (A : AddCommGrpCat.{0})
     constantCohomology X A (n + 1) ≅ (SingularCochains.complex X A).homology (n + 1) :=
   TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular X A hLC n
 
+section DegreeZeroSingular
+
+open TopCat.SingularSmallChains
+
+variable {Z : Type} [TopologicalSpace Z]
+
+/-- The `i`-th face inclusion of the standard `1`-simplex. -/
+def edgeFace (i : Fin 2) : C(stdSimplex ℝ (Fin 1), stdSimplex ℝ (Fin 2)) :=
+  ⟨stdSimplex.map (SimplexCategory.δ (n := 0) i), by continuity⟩
+
+/-- The standard `0`-simplex is a point. -/
+theorem stdSimplex_zero_eq (p : stdSimplex ℝ (Fin 1)) : p = stdSimplex.vertex 0 := by
+  ext j
+  fin_cases j
+  simp
+
+/-- A singular `0`-simplex is the constant simplex at its point. -/
+theorem zeroSimplex_eq_const (σ : SingularSimplex Z 0) :
+    σ = ContinuousMap.const _ (σ (stdSimplex.vertex 0)) := by
+  ext p
+  rw [stdSimplex_zero_eq p]
+  rfl
+
+/-- The faces of a singular `1`-simplex are the constant simplices at its vertices. -/
+theorem edge_comp_face (τ : SingularSimplex Z 1) (i : Fin 2) :
+    τ.comp (edgeFace i) =
+      ContinuousMap.const _ (τ (stdSimplex.vertex (SimplexCategory.δ (n := 0) i 0))) := by
+  rw [zeroSimplex_eq_const (τ.comp (edgeFace i))]
+  congr 1
+  change τ (stdSimplex.map _ (stdSimplex.vertex 0)) = _
+  rw [stdSimplex.map_vertex]
+
+/-- The singular boundary of a `1`-simplex is the difference of its two faces. -/
+theorem chains_d_simplexChain_one (τ : SingularSimplex Z 1) :
+    ((AlgebraicTopology.SingularCochains.chains Z).d 1 0).hom (simplexChain Z 1 τ) =
+      simplexChain Z 0 (τ.comp (edgeFace 0)) - simplexChain Z 0 (τ.comp (edgeFace 1)) := by
+  have h := (singularSet Z).ιChainComplex_d (R := ModuleCat.of ℤ ℤ) (n := 0) (simplexIndex Z 1 τ)
+  let ev : (ModuleCat.of ℤ ℤ ⟶ ((singularSet Z).chainComplex (ModuleCat.of ℤ ℤ)).X 0) →+
+      ((singularSet Z).chainComplex (ModuleCat.of ℤ ℤ)).X 0 :=
+    { toFun := fun f => f.hom 1
+      map_zero' := rfl
+      map_add' := fun _ _ => rfl }
+  have he := congrArg ev h
+  rw [map_sum] at he
+  simp only [map_zsmul] at he
+  refine he.trans ?_
+  change (∑ i : Fin 2, _) = _
+  rw [Fin.sum_univ_two]
+  simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_one_zsmul,
+    ← sub_eq_add_neg]
+  rfl
+
+variable (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+
+/-- The singular `0`-cochain whose value on a `0`-simplex is the value of `c` at its point. -/
+def valueCochain (c : X → A) : SingularCochains.Cochains X A 0 :=
+  SingularCochains.cochainFromValues A 0 (fun σ => c (σ (stdSimplex.vertex 0)))
+
+/-- The value cochain at the constant simplex at `x` is `c x`. -/
+theorem valueCochain_const (c : X → A) (x : X) :
+    valueCochain X A c (simplexChain X 0 (ContinuousMap.const _ x)) = c x :=
+  SingularCochains.cochainFromValues_simplex A 0 _ _
+
+/-- The singular coboundary of a `0`-cochain on a `1`-simplex is the difference of its values on
+the two faces. -/
+theorem complex_d_zero_apply (w : SingularCochains.Cochains X A 0) (τ : SingularSimplex X 1) :
+    (show SingularCochains.Cochains X A 1 from (SingularCochains.complex X A).d 0 1 w)
+        (simplexChain X 1 τ) =
+      w (simplexChain X 0 (τ.comp (edgeFace 0))) - w (simplexChain X 0 (τ.comp (edgeFace 1))) := by
+  change w (((SingularCochains.chains X).d 1 0).hom (simplexChain X 1 τ)) = _
+  rw [chains_d_simplexChain_one, map_sub]
+
+/-- The value cochain of a locally constant function is a cocycle. -/
+theorem valueCochain_cocycle (c : LocallyConstant X A) :
+    (SingularCochains.complex X A).d 0 1 (valueCochain X A c) = 0 := by
+  apply SingularCochains.cochain_ext A 1
+  intro τ
+  rw [complex_d_zero_apply, edge_comp_face, edge_comp_face, valueCochain_const,
+    valueCochain_const]
+  have : PreconnectedSpace (stdSimplex ℝ (Fin 2)) :=
+    isPreconnected_iff_preconnectedSpace.mp (convex_stdSimplex ℝ (Fin 2)).isPreconnected
+  have hc := (c.isLocallyConstant.comp_continuous τ.continuous).apply_eq_of_preconnectedSpace
+    (stdSimplex.vertex (SimplexCategory.δ (n := 0) 0 0))
+    (stdSimplex.vertex (SimplexCategory.δ (n := 0) 1 0))
+  exact (sub_eq_zero.mpr hc).trans rfl
+
+/-- The singular `1`-simplex traced by a path. -/
+def pathSimplex {a b : X} (γ : Path a b) : SingularSimplex X 1 :=
+  γ.toContinuousMap.comp
+    ⟨fun p => ⟨p.1 1, stdSimplex.zero_le p 1, stdSimplex.le_one p 1⟩,
+      ((continuous_apply 1).comp continuous_subtype_val).subtype_mk _⟩
+
+/-- The two faces of the simplex of a path are its endpoints. -/
+theorem pathSimplex_face_zero {a b : X} (γ : Path a b) :
+    (pathSimplex X γ).comp (edgeFace 0) = ContinuousMap.const _ b := by
+  rw [edge_comp_face]
+  congr 1
+  have h : SimplexCategory.δ (n := 0) 0 0 = 1 := rfl
+  have hp : (⟨(stdSimplex.vertex (S := ℝ) (SimplexCategory.δ (n := 0) 0 0) : Fin 2 → ℝ) 1,
+      stdSimplex.zero_le _ 1, stdSimplex.le_one _ 1⟩ : unitInterval) = 1 := by
+    apply Subtype.ext
+    simp [h]
+  exact (congrArg γ hp).trans γ.target
+
+/-- The second face of the simplex of a path is its starting point. -/
+theorem pathSimplex_face_one {a b : X} (γ : Path a b) :
+    (pathSimplex X γ).comp (edgeFace 1) = ContinuousMap.const _ a := by
+  rw [edge_comp_face]
+  congr 1
+  have h : SimplexCategory.δ (n := 0) 1 0 = 0 := rfl
+  have hp : (⟨(stdSimplex.vertex (S := ℝ) (SimplexCategory.δ (n := 0) 1 0) : Fin 2 → ℝ) 1,
+      stdSimplex.zero_le _ 1, stdSimplex.le_one _ 1⟩ : unitInterval) = 0 := by
+    apply Subtype.ext
+    simp [h]
+  exact (congrArg γ hp).trans γ.source
+
+/-- A `0`-cocycle takes the same value at the two endpoints of a path. -/
+theorem cocycle_path (w : SingularCochains.Cochains X A 0)
+    (hw : (SingularCochains.complex X A).d 0 1 w = 0) {a b : X} (γ : Path a b) :
+    w (simplexChain X 0 (ContinuousMap.const _ a)) =
+      w (simplexChain X 0 (ContinuousMap.const _ b)) := by
+  have h := congrArg (fun z : SingularCochains.Cochains X A 1 => z (simplexChain X 1 (pathSimplex X γ)))
+    hw
+  simp only at h
+  rw [complex_d_zero_apply, pathSimplex_face_zero, pathSimplex_face_one] at h
+  exact (sub_eq_zero.mp h).symm
+
+/-- On a locally contractible space the values of a `0`-cocycle at points form a locally constant
+function. -/
+theorem cocycle_isLocallyConstant (hLC : LocallyContractibleSpace X)
+    (w : SingularCochains.Cochains X A 0) (hw : (SingularCochains.complex X A).d 0 1 w = 0) :
+    IsLocallyConstant (fun x : X => w (simplexChain X 0 (ContinuousMap.const _ x))) := by
+  rw [IsLocallyConstant.iff_eventually_eq]
+  intro x
+  obtain ⟨V, hVU, hV, y, ⟨H⟩⟩ := hLC x Set.univ Filter.univ_mem
+  filter_upwards [hV] with v hv
+  have hv' := cocycle_path X A w hw ((H.evalAt ⟨v, hv⟩).map continuous_subtype_val)
+  have hx' := cocycle_path X A w hw ((H.evalAt ⟨x, mem_of_mem_nhds hV⟩).map continuous_subtype_val)
+  exact hv'.trans hx'.symm
+
+/-- The value cochain as a homomorphism of abelian groups out of the locally constant functions. -/
+def valueHom : AddCommGrpCat.of (LocallyConstant X A) ⟶ (SingularCochains.complex X A).X 0 :=
+  AddCommGrpCat.ofHom (AddMonoidHom.mk' (fun c => valueCochain X A c) (fun c c' => by
+    apply SingularCochains.cochain_ext A 0
+    intro σ
+    show valueCochain X A (c + c') (simplexChain X 0 σ) =
+      valueCochain X A c (simplexChain X 0 σ) + valueCochain X A c' (simplexChain X 0 σ)
+    simp only [valueCochain, SingularCochains.cochainFromValues_simplex, Pi.add_apply]))
+
+/-- The value cochains of locally constant functions, as degree-zero singular cocycles. -/
+def valueCycles : AddCommGrpCat.of (LocallyConstant X A) ⟶ (SingularCochains.complex X A).cycles 0 :=
+  (SingularCochains.complex X A).liftCycles (valueHom X A) 1 (by simp) (by
+    ext c
+    exact valueCochain_cocycle X A c)
+
+end DegreeZeroSingular
+
+/-- The singular zero-cocycle of a locally constant function: its value on the `0`-simplex at a
+point is the value of the function there. -/
+def locallyConstantCocycle (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (c : LocallyConstant X A) : (SingularCochains.complex X A).cycles 0 :=
+  valueCycles X A c
+
+/-- The value cocycle takes the value `c x` on the `0`-simplex at `x`. -/
+theorem locallyConstantCocycle_value (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (c : LocallyConstant X A) (x : X) :
+    (show SingularCochains.Cochains X A 0 from
+      (SingularCochains.complex X A).iCycles 0 (locallyConstantCocycle X A c))
+      (TopCat.SingularSmallChains.simplexChain X 0 (ContinuousMap.const _ x)) = c x := by
+  have h := ConcreteCategory.congr_hom
+    ((SingularCochains.complex X A).liftCycles_i (valueHom X A) 1 (by simp) (by
+      ext c
+      exact valueCochain_cocycle X A c)) c
+  exact (congrArg (fun w : SingularCochains.Cochains X A 0 =>
+    w (TopCat.SingularSmallChains.simplexChain X 0 (ContinuousMap.const _ x))) h).trans
+    (valueCochain_const X A c x)
+
+
+/-- On a locally contractible space, the locally constant functions are exactly the singular
+zero-cocycles. -/
+theorem valueCycles_bijective (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) : Function.Bijective (valueCycles X A) := by
+  constructor
+  · intro c c' h
+    ext x
+    rw [← locallyConstantCocycle_value X A c x, ← locallyConstantCocycle_value X A c' x]
+    exact congrArg (fun z => (show SingularCochains.Cochains X A 0 from
+      (SingularCochains.complex X A).iCycles 0 z)
+        (TopCat.SingularSmallChains.simplexChain X 0 (ContinuousMap.const _ x))) h
+  · intro z
+    let w : SingularCochains.Cochains X A 0 := (SingularCochains.complex X A).iCycles 0 z
+    have hw : (SingularCochains.complex X A).d 0 1 w = 0 :=
+      ConcreteCategory.congr_hom ((SingularCochains.complex X A).iCycles_d 0 1) z
+    let g : LocallyConstant X A := ⟨fun x => w (TopCat.SingularSmallChains.simplexChain X 0
+      (ContinuousMap.const _ x)), cocycle_isLocallyConstant X A hLC w hw⟩
+    refine ⟨g, ?_⟩
+    apply (AddCommGrpCat.mono_iff_injective ((SingularCochains.complex X A).iCycles 0)).mp
+      inferInstance
+    apply SingularCochains.cochain_ext A 0
+    intro σ
+    refine (congrArg (fun v : SingularCochains.Cochains X A 0 =>
+      v (TopCat.SingularSmallChains.simplexChain X 0 σ)) (ConcreteCategory.congr_hom
+        ((SingularCochains.complex X A).liftCycles_i (valueHom X A) 1 (by simp) (by
+          ext c
+          exact valueCochain_cocycle X A c)) g)).trans ?_
+    change valueCochain X A g (TopCat.SingularSmallChains.simplexChain X 0 σ) =
+      w (TopCat.SingularSmallChains.simplexChain X 0 σ)
+    rw [zeroSimplex_eq_const σ, valueCochain_const]
+    rfl
+
+/-- `H⁰(X; A) ≅ H⁰_sing(X; A)` for a locally contractible space: a locally constant function goes
+to its value cocycle. -/
+def zeroComparison (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X] :
+    constantCohomology X A 0 ≅ (SingularCochains.complex X A).homology 0 :=
+  (zeroSections X A).toAddCommGrpIso ≪≫
+    (AddEquiv.ofBijective (valueCycles X A).hom (valueCycles_bijective X A hLC)).toAddCommGrpIso ≪≫
+      (SingularCochains.complex X A).isoHomologyπ₀
+
+/-- The degree-zero comparison sends a class to the cohomology class of the value cocycle of its
+locally constant function. -/
+theorem zeroComparison_value (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (hLC : LocallyContractibleSpace X) [MetrizableSpace X]
+    (s : constantCohomology X A 0) :
+    (zeroComparison X A hLC).hom s =
+      (SingularCochains.complex X A).homologyπ 0
+        (locallyConstantCocycle X A (zeroSections X A s)) :=
+  rfl
+
 end SingularComparison
 
 end ConstantCohomologyNaturality

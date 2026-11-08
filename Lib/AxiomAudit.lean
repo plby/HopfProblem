@@ -17312,3 +17312,11 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.pullback_finiteClosed
 #check @ConstantCohomologyNaturality.positiveComparison
 #print axioms ConstantCohomologyNaturality.positiveComparison
+#check @ConstantCohomologyNaturality.locallyConstantCocycle
+#print axioms ConstantCohomologyNaturality.locallyConstantCocycle
+#check @ConstantCohomologyNaturality.locallyConstantCocycle_value
+#print axioms ConstantCohomologyNaturality.locallyConstantCocycle_value
+#check @ConstantCohomologyNaturality.zeroComparison
+#print axioms ConstantCohomologyNaturality.zeroComparison
+#check @ConstantCohomologyNaturality.zeroComparison_value
+#print axioms ConstantCohomologyNaturality.zeroComparison_value
