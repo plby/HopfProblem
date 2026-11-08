@@ -17506,6 +17506,44 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.localPull_restrictOrientation
 #check PoincareDuality.limitDualityMap_extend
 #print axioms PoincareDuality.limitDualityMap_extend
+#check PoincareDuality.abSelfForget
+#print axioms PoincareDuality.abSelfForget
+#check PoincareDuality.abSelfForget_additive
+#print axioms PoincareDuality.abSelfForget_additive
+#check PoincareDuality.abSelfForget_preservesHomology
+#print axioms PoincareDuality.abSelfForget_preservesHomology
+#check PoincareDuality.cocycleClass_eq_homologyπ'
+#print axioms PoincareDuality.cocycleClass_eq_homologyπ'
+#check PoincareDuality.connectingHom_cocycleClass'
+#print axioms PoincareDuality.connectingHom_cocycleClass'
+#check PoincareDuality.exists_connecting_representative
+#print axioms PoincareDuality.exists_connecting_representative
+#check PoincareDuality.supQuotientMap
+#print axioms PoincareDuality.supQuotientMap
+#check PoincareDuality.unionComparisonCohomologyEquiv_relCohomologyMap
+#print axioms PoincareDuality.unionComparisonCohomologyEquiv_relCohomologyMap
+#check PoincareDuality.mem_submodule_const_iff
+#print axioms PoincareDuality.mem_submodule_const_iff
+#check PoincareDuality.exists_decomposition_of_mem_small
+#print axioms PoincareDuality.exists_decomposition_of_mem_small
+#check PoincareDuality.exists_small_relative_representative
+#print axioms PoincareDuality.exists_small_relative_representative
+#check PoincareDuality.boundary_inducedChain
+#print axioms PoincareDuality.boundary_inducedChain
+#check PoincareDuality.pullback_coboundary
+#print axioms PoincareDuality.pullback_coboundary
+#check PoincareDuality.coboundary_coboundary
+#print axioms PoincareDuality.coboundary_coboundary
+#check PoincareDuality.capChain_mem_supported
+#print axioms PoincareDuality.capChain_mem_supported
+#check PoincareDuality.capChain_sub
+#print axioms PoincareDuality.capChain_sub
+#check PoincareDuality.boundary_capChain_piece
+#print axioms PoincareDuality.boundary_capChain_piece
+#check PoincareDuality.cycleClass_capChain_coboundary
+#print axioms PoincareDuality.cycleClass_capChain_coboundary
+#check PoincareDuality.duality_connecting
+#print axioms PoincareDuality.duality_connecting
 
 
 /-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.SmallRelative` -/
