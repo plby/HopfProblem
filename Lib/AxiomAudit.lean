@@ -17876,3 +17876,9 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.intersectionPairingFree_bijective
 #check PoincareDuality.intersectionPairing_bijective
 #print axioms PoincareDuality.intersectionPairing_bijective
+
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.CoverTransfer` -/
+
+#check SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree
+#print axioms SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree
