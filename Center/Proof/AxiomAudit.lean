@@ -6067,3 +6067,41 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.nu6
 #check @Center.Native.Algebra.SelectedRoundTrip.nu7
 #print axioms Center.Native.Algebra.SelectedRoundTrip.nu7
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N20-N23) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.interpretation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.interpretation
+#check @Center.Native.Algebra.SelectedRoundTrip.f45
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f45
+#check @Center.Native.Algebra.SelectedRoundTrip.f54
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f54
+#check @Center.Native.Algebra.SelectedRoundTrip.f56
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f56
+#check @Center.Native.Algebra.SelectedRoundTrip.f65
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f65
+#check @Center.Native.Algebra.SelectedRoundTrip.f67
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f67
+#check @Center.Native.Algebra.SelectedRoundTrip.f76
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f76
+#check @Center.Native.Algebra.SelectedRoundTrip.f45_reconstruct
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f45_reconstruct
+#check @Center.Native.Algebra.SelectedRoundTrip.f54_extract_canonical
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f54_extract_canonical
+#check @Center.Native.Algebra.SelectedRoundTrip.extraction_anySplitting
+#print axioms Center.Native.Algebra.SelectedRoundTrip.extraction_anySplitting
+#check @Center.Native.Algebra.SelectedRoundTrip.f56_selectPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f56_selectPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.f65_forgetPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f65_forgetPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.f67_graphRealize
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f67_graphRealize
+#check @Center.Native.Algebra.SelectedRoundTrip.f76_kernel
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f76_kernel
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_parameter_preserved
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_parameter_preserved
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_retainedData_preserved
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_retainedData_preserved
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_round_trip
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton

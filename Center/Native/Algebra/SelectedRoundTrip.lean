@@ -23,6 +23,7 @@ import Center.Native.Complex.NativeRealization
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 import Lib.Geometry.Complex.Atlas
 import Mathlib.Data.Setoid.Basic
+import Lib.Logic.Equiv.NormalForm
 
 /-!
 # The selected native round trip
@@ -518,5 +519,131 @@ def nu5 (C : CarrierSystem.{u}) : W5Selected C ≃ Datum := nu C 1
 def nu6 (C : CarrierSystem.{u}) : W6Selected C ≃ Datum := nu C 2
 /-- `ν₇ : W₇^sel ≃ 𝒜`. -/
 def nu7 (C : CarrierSystem.{u}) : W7Selected C ≃ Datum := nu C 3
+
+/-! ### The six interpretation maps -/
+
+/-- The interpretation `f_{ij} = qⱼ νᵢ` through the common normal form. -/
+def interpretation (C : CarrierSystem.{u}) (i j : Fin 4) : Selected C i ≃ Selected C j :=
+    Equiv.normalFormTransition (nu C i) (nu C j)
+
+/-- Reconstruction `f₄₅ : W₄^sel → W₅^sel`. -/
+def f45 (C : CarrierSystem.{u}) : W4Selected C → W5Selected C := interpretation C 0 1
+/-- Extraction `f₅₄ : W₅^sel → W₄^sel`. -/
+def f54 (C : CarrierSystem.{u}) : W5Selected C → W4Selected C := interpretation C 1 0
+/-- Period selection `f₅₆ : W₅^sel → W₆^sel`. -/
+def f56 (C : CarrierSystem.{u}) : W5Selected C → W6Selected C := interpretation C 1 2
+/-- Forgetting the period `f₆₅ : W₆^sel → W₅^sel`. -/
+def f65 (C : CarrierSystem.{u}) : W6Selected C → W5Selected C := interpretation C 2 1
+/-- Graph realization `f₆₇ : W₆^sel → W₇^sel`. -/
+def f67 (C : CarrierSystem.{u}) : W6Selected C → W7Selected C := interpretation C 2 3
+/-- The kernel `f₇₆ : W₇^sel → W₆^sel`. -/
+def f76 (C : CarrierSystem.{u}) : W7Selected C → W6Selected C := interpretation C 3 2
+
+/-- Reconstruction evaluation: on a Noether representative with splitting `s`, `f₄₅` gives the
+class `q₅(c)`, the reconstruction `r_s(k,n) = k + n s` and the reconstructed toric comparison over
+the base. -/
+theorem f45_reconstruct (C : CarrierSystem.{u}) (r : Representative C 0) :
+    let s : Splitting := r.splitting
+    f45 C (Quotient.mk (representativeSetoid C 0) r) = q C 1 r.datum ∧
+    (∀ k n, (nativeReconstruction s.val s.property).totalEquiv (k,n) = (k : Λ) + n • s.val) ∧
+    (∀ x, toricProjection 0 (NoetherComplement.reconstructionHomeomorph s.val s.property 0 x) =
+      NoetherComplement.reconstructedProjection s.val s.property 0 x) := by
+  intro s
+  exact ⟨rfl, (native_reconstruction_equations s.val s.property).1,
+    (NoetherComplement.reconstruction_values s.val s.property 0).2.2⟩
+
+/-- Extraction evaluation: `f₅₄` gives the class `q₄(c)`, extracted at the canonical splitting
+`v₁`. -/
+theorem f54_extract_canonical (C : CarrierSystem.{u}) (x : W5Selected C) :
+    f54 C x = q C 0 (nu5 C x) ∧
+    (canonicalRepresentative C 0 (nu5 C x)).splitting = canonicalSplitting := by
+  refine ⟨rfl, ?_⟩
+  simp [canonicalRepresentative]
+
+/-- Extraction at any other splitting gives the same class. -/
+theorem extraction_anySplitting (C : CarrierSystem.{u}) (d : Datum) (s : Splitting) :
+    Quotient.mk (representativeSetoid C 0)
+      { canonicalRepresentative C 0 d with splitting := s } = q C 0 d :=
+  Quotient.sound ((representativeEquivalent_iff _ _).2 rfl)
+
+/-- Period selection evaluation: `f₅₆` gives `q₆(c)`, with the constructed plane `L_c`. -/
+theorem f56_selectPeriod (C : CarrierSystem.{u}) (x : W5Selected C) :
+    f56 C x = q C 2 (nu5 C x) ∧
+    ∀ z, (datumPeriod (nu5 C x)).periods.plane z =
+      nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond (nu5 C x).val z) :=
+  ⟨rfl, fun _ => rfl⟩
+
+/-- Forgetting evaluation: `f₆₅` forgets the period display. -/
+theorem f65_forgetPeriod (C : CarrierSystem.{u}) (r : Representative C 2) :
+    f65 C (Quotient.mk (representativeSetoid C 2) r) =
+      Quotient.mk (representativeSetoid C 1) ⟨r.presentation, PUnit.unit, PUnit.unit⟩ :=
+  Quotient.sound ((representativeEquivalent_iff _ _).2 rfl)
+
+/-- Graph realization evaluation: graph inversion reads the triple `(t, u, v_c)`, recovers `c` at
+`z_*`, and `f₆₇` gives `q₇(c)` with the retained analytic realization. -/
+theorem f67_graphRealize (C : CarrierSystem.{u}) (r : Representative C 2) :
+    let P : PeriodDisplay r.datum := r.period
+    f67 C (Quotient.mk (representativeSetoid C 2) r) = q C 3 r.datum ∧
+    P.t = scalarLift ∧ P.u = firstAffineFunction ∧ P.v = shiftedSecond r.datum.val ∧
+    recoveredParameter (fun z => graphMatrix (P.t z) (P.u z) (P.v z)) = r.datum.val ∧
+    (datumCenterData r.datum).analyticRealization =
+      constructedAnalyticRealization r.datum.val r.datum.property := by
+  intro P
+  have hP : P = canonicalPeriodDisplay r.datum := periodDisplay_unique r.datum P
+  rw [hP]
+  exact ⟨rfl, rfl, rfl, rfl, parameterRecovery r.datum zStar, rfl⟩
+
+/-- Kernel evaluation: `f₇₆` gives `q₆(c)`, and the kernel of the normalized quotient is the
+selected plane. -/
+theorem f76_kernel (C : CarrierSystem.{u}) (r : Representative C 3) :
+    let P : PeriodDisplay r.datum := r.period
+    f76 C (Quotient.mk (representativeSetoid C 3) r) = q C 2 r.datum ∧
+    ∀ z, (nativePeriodMap (P.t z) (P.u z) (P.v z)).toLinearMap.ker =
+      (datumPeriod r.datum).periods.plane z := by
+  intro P
+  have hP : P = canonicalPeriodDisplay r.datum := periodDisplay_unique r.datum P
+  rw [hP]
+  exact ⟨rfl, fun _ => rfl⟩
+
+/-- The interpretations compose through the normal form. -/
+private theorem interpretation_comp (C : CarrierSystem.{u}) (i j k : Fin 4) (x : Selected C i) :
+    interpretation C j k (interpretation C i j x) = interpretation C i k x := by
+  rw [interpretation, interpretation, interpretation, ← Equiv.normalFormTransition_comp (nu C i)
+    (nu C j) (nu C k)]
+  rfl
+
+/-- The interpretation of a class set in itself is the identity. -/
+private theorem interpretation_self (C : CarrierSystem.{u}) (i : Fin 4) (x : Selected C i) :
+    interpretation C i i x = x := by
+  rw [interpretation, Equiv.normalFormTransition_self]
+  rfl
+
+/-- Every interpretation preserves the parameter: `νⱼ f_{ij} = νᵢ`. -/
+theorem selected_parameter_preserved (C : CarrierSystem.{u}) (i j : Fin 4) (x : Selected C i) :
+    nu C j (interpretation C i j x) = nu C i x :=
+  Equiv.normalFormTransition_parameter (nu C i) (nu C j) x
+
+/-- Every datum that is a function of the parameter is preserved. -/
+theorem selected_retainedData_preserved (C : CarrierSystem.{u}) (i j : Fin 4)
+    (x : Selected C i) {T : Type v} (F : Datum → T) :
+    F (nu C j (interpretation C i j x)) = F (nu C i x) := by
+  rw [selected_parameter_preserved]
+
+/-- The selected native round trip: the adjacent maps are mutually inverse, and both six-fold
+composites are the identity. -/
+theorem selected_round_trip (C : CarrierSystem.{u}) :
+    (f54 C ∘ f45 C = id) ∧ (f45 C ∘ f54 C = id) ∧
+    (f65 C ∘ f56 C = id) ∧ (f56 C ∘ f65 C = id) ∧
+    (f76 C ∘ f67 C = id) ∧ (f67 C ∘ f76 C = id) ∧
+    (f54 C ∘ f65 C ∘ f76 C ∘ f67 C ∘ f56 C ∘ f45 C = id) ∧
+    (f67 C ∘ f56 C ∘ f45 C ∘ f54 C ∘ f65 C ∘ f76 C = id) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> funext x <;>
+    simp only [Function.comp_apply, id, f45, f54, f56, f65, f67, f76, interpretation_comp,
+      interpretation_self]
+
+/-- Every fibre of `νᵢ` is the singleton `{qᵢ(c)}`. -/
+theorem selected_fibre_singleton (C : CarrierSystem.{u}) (i : Fin 4) (d : Datum) :
+    {x : Selected C i | nu C i x = d} = {q C i d} :=
+  Equiv.normalForm_fibre (nu C i) d
 
 end Center.Native.Algebra.SelectedRoundTrip
