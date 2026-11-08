@@ -87,8 +87,9 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
 * **B-N28 done** (`SingularHomology/OrientedManifold.lean`, `2134806c`).
 * **B-N08, B-N09 done** (`Orientation/Orientation.lean`, `8555edc6`).
 * **B-N19 done** (`Orientation/SimplexGenerator.lean`, `e63e57d5`).
-* **B-N03, B-N04 done** (`Relative/Excision.lean`, `SingularCochains/Relative.lean`, `Relative/MayerVietoris.lean`).
+* **B-N03, B-N04 done** (`Relative/Excision.lean`, `SingularCochains/Relative.lean`, `Relative/MayerVietoris.lean`, `9295942c`).
+* **B-N31 done** (`Algebra/Homology/FiniteCyclicTotal.lean`).
 * **Gate at `4f0cf512`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9713
   jobs)`, 7787 probes within the three axioms.
-* **Next.** B-N02 (carrier-controlled small-chain homotopy equivalence), B-N06 (Ext term), B-N29, B-N31.
+* **Next.** B-N02 (carrier-controlled small-chain homotopy equivalence), B-N06 (Ext term), B-N29.
 * **Blocked.** Nothing.

@@ -2,6 +2,7 @@ import Lib.Algebra.Group.Prod
 import Lib.Algebra.Group.DeterminingFamily
 import Lib.Algebra.Group.Ker
 import Lib.Algebra.Group.Opposite
+import Lib.Algebra.Homology.FiniteCyclicTotal
 import Lib.Algebra.Homology.MayerVietorisShortExact
 import Lib.Algebra.Homology.ChainSubmodule
 import Lib.Algebra.Homology.QuasiIsoTauOne

@@ -17980,3 +17980,67 @@ is an evidence command rather than library content.
 #print axioms SimplexGenerator.simplexLocalComparison_bijective
 #check SimplexGenerator.span_identitySimplexClass
 #print axioms SimplexGenerator.span_identitySimplexClass
+
+
+/-! ## `Lib.Algebra.Homology.FiniteCyclicTotal` -/
+
+#check FiniteCyclicTotal.natTensorSigns
+#print axioms FiniteCyclicTotal.natTensorSigns
+#check FiniteCyclicTotal.natTotal_sign
+#print axioms FiniteCyclicTotal.natTotal_sign
+#check FiniteCyclicTotal.cyclicResolutionBicomplex
+#print axioms FiniteCyclicTotal.cyclicResolutionBicomplex
+#check FiniteCyclicTotal.cyclicResolutionTermIso
+#print axioms FiniteCyclicTotal.cyclicResolutionTermIso
+#check FiniteCyclicTotal.cyclicResolution_horizontal
+#print axioms FiniteCyclicTotal.cyclicResolution_horizontal
+#check FiniteCyclicTotal.cyclicResolution_vertical
+#print axioms FiniteCyclicTotal.cyclicResolution_vertical
+#check FiniteCyclicTotal.finite_int_congr
+#print axioms FiniteCyclicTotal.finite_int_congr
+#check FiniteCyclicTotal.free_int_congr
+#print axioms FiniteCyclicTotal.free_int_congr
+#check FiniteCyclicTotal.cyclicResolutionTermEquiv
+#print axioms FiniteCyclicTotal.cyclicResolutionTermEquiv
+#check FiniteCyclicTotal.TotalIndex
+#print axioms FiniteCyclicTotal.TotalIndex
+#check FiniteCyclicTotal.finite_totalIndex
+#print axioms FiniteCyclicTotal.finite_totalIndex
+#check FiniteCyclicTotal.totalXEquiv
+#print axioms FiniteCyclicTotal.totalXEquiv
+#check FiniteCyclicTotal.cyclicResolution_total_finite
+#print axioms FiniteCyclicTotal.cyclicResolution_total_finite
+#check FiniteCyclicTotal.cyclicResolution_total_free
+#print axioms FiniteCyclicTotal.cyclicResolution_total_free
+#check FiniteCyclicTotal.truncKilled
+#print axioms FiniteCyclicTotal.truncKilled
+#check FiniteCyclicTotal.truncKilled_le
+#print axioms FiniteCyclicTotal.truncKilled_le
+#check FiniteCyclicTotal.truncKilled_eq_bot
+#print axioms FiniteCyclicTotal.truncKilled_eq_bot
+#check FiniteCyclicTotal.truncKilled_eq_top
+#print axioms FiniteCyclicTotal.truncKilled_eq_top
+#check FiniteCyclicTotal.truncObj
+#print axioms FiniteCyclicTotal.truncObj
+#check FiniteCyclicTotal.truncD
+#print axioms FiniteCyclicTotal.truncD
+#check FiniteCyclicTotal.truncD_mk
+#print axioms FiniteCyclicTotal.truncD_mk
+#check FiniteCyclicTotal.trunc
+#print axioms FiniteCyclicTotal.trunc
+#check FiniteCyclicTotal.trunc_d
+#print axioms FiniteCyclicTotal.trunc_d
+#check FiniteCyclicTotal.truncπf
+#print axioms FiniteCyclicTotal.truncπf
+#check FiniteCyclicTotal.truncπ
+#print axioms FiniteCyclicTotal.truncπ
+#check FiniteCyclicTotal.truncπ_surjective
+#print axioms FiniteCyclicTotal.truncπ_surjective
+#check FiniteCyclicTotal.truncπ_bijective
+#print axioms FiniteCyclicTotal.truncπ_bijective
+#check FiniteCyclicTotal.truncIso
+#print axioms FiniteCyclicTotal.truncIso
+#check FiniteCyclicTotal.truncIso_inv
+#print axioms FiniteCyclicTotal.truncIso_inv
+#check FiniteCyclicTotal.exists_finite_truncation
+#print axioms FiniteCyclicTotal.exists_finite_truncation
