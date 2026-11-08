@@ -83,10 +83,11 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
 * **B-N33 done** (`Orientation/SixManifold.lean`, `Orientation/SheafConsequences.lean`, `87546085`).
 * **B-N23 done** (`Orientation/FourManifold.lean`, `e4675170`).
 * **B-N24 done** (`Orientation/UnimodularIntersection.lean`, `0c1e975c`).
-* **B-N26 done** (`SingularCochains/CoverTransfer.lean`).
+* **B-N26 done** (`SingularCochains/CoverTransfer.lean`, `17275b37`).
+* **B-N28 done** (`SingularHomology/OrientedManifold.lean`).
 * **Gate at `4f0cf512`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9713
   jobs)`, 7787 probes within the three axioms.
 * **Next.** B-N02, B-N03, B-N04 (homotopy-equivalence strengthenings), B-N06 (Ext term), B-N08,
   B-N09 (orientation covering), B-N19 (identity simplex generator), then the consequences
-  B-N28 (general `n`: needs N08 or a homotopy-of-pairs argument; the landed inputs are for `ℝ^4`), B-N29, B-N31.
+  B-N29, B-N31.
 * **Blocked.** Nothing.

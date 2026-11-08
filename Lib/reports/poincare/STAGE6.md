@@ -27,7 +27,8 @@ Branch `seat/stage6-lib-poincare`, worktree `/home/goblin/hopf-stage6-lib-poinca
 | B-N33 | `87546085` | `sixManifold_highHomology_of_lowHomology`, `sixManifold_middleHomology_of_lowCohomology`, `sixManifold_sphereHomology` (`Orientation/SixManifold.lean`, with `sixManifold_homology_subsingleton_of_cohomology`), `singularCohomology_subsingleton_of_integralSheaf` (`Orientation/SheafConsequences.lean`, legacy header as recorded) | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9717 jobs)`; certificates 4/4 OK | 5 probes ⊆ the three axioms |
 | B-N23 | `e4675170` | `fourManifold_cohomology_free`, `fourManifold_homology_free`, `fourManifold_rank_two`, `fourManifold_cohomology_ranks` (`Orientation/FourManifold.lean`), with `cohomology_one_isTorsionFree` (every space), `fourManifold_homology_isTorsionFree`, `finrank_eq_of_addEquiv`, `fourManifold_finrank_cohomology`, `fourManifold_finrank_three`, `fourManifold_finrank_zero_four` | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9718 jobs)`; certificates 4/4 OK | 10 probes ⊆ the three axioms |
 | B-N24 | `0c1e975c` | the 7 recorded outputs `intersectionPairing`, `intersectionPairing_apply`, `intersectionPairing_symmetric`, `intersectionPairingFree`, `intersectionPairingFree_mk`, `intersectionPairingFree_bijective`, `intersectionPairing_bijective` (`Orientation/UnimodularIntersection.lean`, legacy header as recorded), with duals over a principal ideal domain (torsion, reflexivity, rank of the dual, torsion kernel of a surjection onto a dual of equal rank), `intersectionPairing_eq_evaluation`, `evaluation_two_surjective` | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9719 jobs)`; certificates 7/7 OK | 25 probes ⊆ the three axioms |
-| B-N26 | (this commit) | `SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree` (`SingularCochains/CoverTransfer.lean`): transfer ∘ pullback = degree | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9719 jobs)`; certificate 1/1 OK | 1 probe ⊆ the three axioms |
+| B-N26 | `17275b37` | `SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree` (`SingularCochains/CoverTransfer.lean`): transfer ∘ pullback = degree | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9719 jobs)`; certificate 1/1 OK | 1 probe ⊆ the three axioms |
+| B-N28 | (this commit) | `translation_preserves_orientation`, `linearPath_preserves_orientation`, `orientationFromLegacy` (recorded body) (`SingularHomology/OrientedManifold.lean`), with `relativeHomologyMap_eq_of_homotopy` (homotopic restrictions and an injective connecting map) and `homeomorph_cls_of_homotopy` (isotopies of `ℝⁿ` through maps of pairs preserve every orientation) | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9719 jobs)`; certificates 3/3 OK | 5 probes ⊆ the three axioms |
 
 Commit note (B-N21): the boundary was committed in four green steps (finite unions; increasing
 unions; base case and Opens forms; chart induction and closed manifolds) so that no work could be
@@ -50,6 +51,13 @@ Proof note (B-N23): the landed input `cohomology_isTorsionFree_of_dim_four` assu
 which replaces the use of `H_0 ≅ ℤ`. `FourManifold.lean` imports, beyond the recorded
 `Orientation.FiniteGeneration`, the landed `SingularCochains.Generators` (cochains from simplex
 values).
+
+Proof note (B-N28): the landed inputs `euclideanOrientation_translation` and
+`euclideanOrientation_affine` concern `ℝ⁴` and its standard orientation, while the recorded
+statements are for every orientation of `ℝⁿ`, `n ≥ 2`. They are proved directly: an isotopy
+from the identity that carries the complement of a large ball into the complement of a smaller
+one induces the restriction on `H_n(ℝⁿ, ℝⁿ ∖ K)`, because the connecting map into
+`H_{n-1}(ℝⁿ ∖ K)` is injective and the restricted maps are homotopic. No signature changes.
 
 ## Returns
 

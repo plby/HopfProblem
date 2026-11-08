@@ -17882,3 +17882,17 @@ is an evidence command rather than library content.
 
 #check SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree
 #print axioms SingularCohomologyCoverTransfer.pullback_injective_of_isTorsionFree
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.OrientedManifold` -/
+
+#check OrientedManifoldCohomology.relativeHomologyMap_eq_of_homotopy
+#print axioms OrientedManifoldCohomology.relativeHomologyMap_eq_of_homotopy
+#check OrientedManifoldCohomology.homeomorph_cls_of_homotopy
+#print axioms OrientedManifoldCohomology.homeomorph_cls_of_homotopy
+#check OrientedManifoldCohomology.translation_preserves_orientation
+#print axioms OrientedManifoldCohomology.translation_preserves_orientation
+#check OrientedManifoldCohomology.linearPath_preserves_orientation
+#print axioms OrientedManifoldCohomology.linearPath_preserves_orientation
+#check OrientedManifoldCohomology.orientationFromLegacy
+#print axioms OrientedManifoldCohomology.orientationFromLegacy
