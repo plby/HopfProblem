@@ -17268,3 +17268,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.constantCohomology
 #check @ConstantCohomologyNaturality.pullback
 #print axioms ConstantCohomologyNaturality.pullback
+#check @ConstantCohomologyNaturality.pullback_comp
+#print axioms ConstantCohomologyNaturality.pullback_comp
+#check @ConstantCohomologyNaturality.pullback_id
+#print axioms ConstantCohomologyNaturality.pullback_id

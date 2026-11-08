@@ -228,10 +228,11 @@ Destination `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` (N42a–N44
 Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality` + `#print axioms`.
 
 ### Done
-- N42a — `constantCohomology`, `pullback` (see git log for the commit).
+- N42a — `constantCohomology`, `pullback` (commit `9dc157c2`).
+- N42b — `pullback_comp`, `pullback_id` (commit: pending).
 
 ### Next
-- N42b (`pullback_comp`, `pullback_id`), then N42c … in ledger order.
+- N42c (`zeroSections`, `pullback_zero`), then N42d … in ledger order.
 
 ### Blocked / returned
 - none so far.
