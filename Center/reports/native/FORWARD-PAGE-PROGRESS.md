@@ -13,13 +13,14 @@ under Done without a hash is the commit that carries that line.
 - N02 — Lib/Topology/Connected/Preimage.lean (new): 7a1040ef
 - N03 — Center/Native/ForwardPageGeometry.lean (new): 34bc5fd2
 - N03a — pieces, inclusions, projection (ForwardPageGeometry): 35f020ad
-- N03b — based squares, cap lattice, marked group values (ForwardPageGeometry)
+- N03b — based squares, cap lattice, marked group values (ForwardPageGeometry): 02426461
+- N03c — inverseImage_pathConnected (ForwardPageGeometry)
 
 ## In progress
-- N03c — inverse images of connected opens are path connected
+- N03d — the degree-zero unit Z_B -> R^0 f_* Z and its stalkwise invertibility
 
 ## Next
-- N03d, N06, N06a
+- N06, N06a
 
 ## Blocked
 - none

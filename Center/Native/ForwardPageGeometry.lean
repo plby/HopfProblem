@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.ToricClosed
+import Center.Native.FinitePointCharts
+import Lib.Topology.Connected.Preimage
 
 /-!
 # The projection `X_ℓ → ℍ/Γ ∪ {cusp}`: topology, pieces and the degree-zero direct image
@@ -23,6 +25,8 @@ below that need it take it as an explicit argument.
   the collar group, the translation loops `t_λ` go to the deck translations in the open center
   and to their classes in the cap lattice, the meridian goes to the meridian relator and to `1`,
   and the winding character takes the value `1` on the meridian with kernel the translations.
+* `inverseImage_pathConnected`: under C1 the inverse image of a connected open set of the base is
+  path connected (textbook P034b).
 -/
 
 noncomputable section
@@ -159,5 +163,19 @@ theorem literalMarkedGroupValues (ℓ : ℤ) (A D : Opens CompactBase) (x : piec
   · simpa using DFunLike.congr_fun RB_left (φM.symm g)
   · simpa using DFunLike.congr_fun RB_right (φM.symm g)
   · simpa using DFunLike.congr_fun RB_winding (φM.symm g)
+
+/-! ## Connected inverse images -/
+
+/-- Under the topological input C1, the inverse image of a connected open set of the base is path
+connected: `f` is a proper surjection with connected fibres and `X_ℓ` is locally path connected,
+being locally contractible. -/
+theorem inverseImage_pathConnected (ℓ : ℤ)
+    (C1 : ProjectionTopology ℓ) (U : Opens CompactBase) (hU : IsConnected (U : Set CompactBase)) :
+    IsPathConnected ((toricProjection ℓ) ⁻¹' (U : Set CompactBase)) := by
+  have : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  have : LocallyPathConnectedSpace (ToricClosed ℓ) :=
+    Topology.locallyPathConnectedSpace_of_locallyContractible C1.2.2.2.2.1
+  exact Topology.isPathConnected_preimage_open_of_proper_connectedFibres
+    (toricProjection ℓ) C1.2.1 C1.2.2.1 C1.2.2.2.1 U U.isOpen hU
 
 end Center.Native.ForwardPage
