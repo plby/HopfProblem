@@ -17288,3 +17288,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive
 #check @ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
 #print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
+#check @ConstantCohomologyNaturality.zeroNeighborhoodGerm
+#print axioms ConstantCohomologyNaturality.zeroNeighborhoodGerm
+#check @ConstantCohomologyNaturality.derivedStalkIso_zero_germ
+#print axioms ConstantCohomologyNaturality.derivedStalkIso_zero_germ

@@ -1114,6 +1114,28 @@ theorem nativeDerivedStalkIsoPositive_eq {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y
     nativeDerivedStalkIsoPositive f y F I n = canonicalDerivedStalkIsoPositive f y I n :=
   rfl
 
+/-- The germ at `y` of a degree-zero neighbourhood class, as an element of the stalk of
+`R⁰f_*A_X`. -/
+def zeroNeighborhoodGerm {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A))
+    (U : Opens Y) (hy : y ∈ U) :
+    constantCohomology (TopCat.of ((Opens.map f).obj U)) A 0 ⟶
+      TopCat.Presheaf.stalk (higherDirectImageSheaf f (TopCat.ConstantSheaf.sheaf X A) 0).obj y :=
+  (intrinsicPresheaf f A 0).germ U y hy ≫ (derivedStalkIso f y A I 0).inv
+
+/-- The stalk comparison sends a degree-zero neighbourhood germ to the germ of the same
+neighbourhood class. -/
+theorem derivedStalkIso_zero_germ {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A))
+    (U : Opens Y) (hy : y ∈ U)
+    (s : constantCohomology (TopCat.of ((Opens.map f).obj U)) A 0) :
+    (derivedStalkIso f y A I 0).hom (zeroNeighborhoodGerm f y A I U hy s) =
+      (intrinsicPresheaf f A 0).germ U y hy s := by
+  have h : ((intrinsicPresheaf f A 0).germ U y hy ≫ (derivedStalkIso f y A I 0).inv) ≫
+      (derivedStalkIso f y A I 0).hom = (intrinsicPresheaf f A 0).germ U y hy := by
+    rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  exact ConcreteCategory.congr_hom h s
+
 end StalkColimit
 
 end ConstantCohomologyNaturality
