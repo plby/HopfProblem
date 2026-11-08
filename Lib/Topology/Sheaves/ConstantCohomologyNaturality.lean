@@ -1186,6 +1186,27 @@ def canonicalEvaluation {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrp
     CompatibleNeighborhoodEvaluation.stalkMap (intrinsicPresheaf f A r) y
       (constantCohomology (TopCat.of (Fibre f y)) A r) (evaluationData f y A r)
 
+/-- In degree zero the canonical evaluation restricts a locally constant neighbourhood
+representative to the fibre. -/
+theorem canonicalEvaluation_zero {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A))
+    (U : Opens Y) (hy : y ∈ U)
+    (s : constantCohomology (TopCat.of ((Opens.map f).obj U)) A 0) :
+    zeroSections (TopCat.of (Fibre f y)) A
+      (canonicalEvaluation f y A I 0 (zeroNeighborhoodGerm f y A I U hy s)) =
+      LocallyConstant.comap (fibreIntoPreimage f y U hy).hom
+        (zeroSections (TopCat.of ((Opens.map f).obj U)) A s) := by
+  have h : canonicalEvaluation f y A I 0 (zeroNeighborhoodGerm f y A I U hy s) =
+      neighborhoodEvaluation f y A 0 U hy s := by
+    change CompatibleNeighborhoodEvaluation.stalkMap (intrinsicPresheaf f A 0) y _
+      (evaluationData f y A 0) ((derivedStalkIso f y A I 0).hom
+        (zeroNeighborhoodGerm f y A I U hy s)) = _
+    rw [derivedStalkIso_zero_germ]
+    exact CompatibleNeighborhoodEvaluation.stalkMap_germ (intrinsicPresheaf f A 0) y _
+      (evaluationData f y A 0) U hy s
+  rw [h]
+  exact pullback_zero (fibreIntoPreimage f y U hy) A s
+
 end FibreEvaluation
 
 end ConstantCohomologyNaturality

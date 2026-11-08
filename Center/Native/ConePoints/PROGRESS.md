@@ -235,10 +235,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N42e — `zeroNeighborhoodGerm`, `derivedStalkIso_zero_germ` (commit `e4bb9582`).
 - N42f — `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` (commit `2df8d8df`).
 - N42g — `neighborhoodEvaluation_restrict` (commit `a29b72fa`).
-- N42h — `evaluationData`, `canonicalEvaluation` (commit: pending).
+- N42h — `evaluationData`, `canonicalEvaluation` (commit `4163912b`).
+- N42i — `canonicalEvaluation_zero` (commit: pending).
 
 ### Next
-- N42i (`canonicalEvaluation_zero`), then N42j … in ledger order.
+- N42j (`canonicalEvaluation_positive`, `pullback_finiteClosed`), then N43a … in ledger order.
 
 ### Blocked / returned
 - none so far.

@@ -17304,3 +17304,5 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.evaluationData
 #check @ConstantCohomologyNaturality.canonicalEvaluation
 #print axioms ConstantCohomologyNaturality.canonicalEvaluation
+#check @ConstantCohomologyNaturality.canonicalEvaluation_zero
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation_zero
