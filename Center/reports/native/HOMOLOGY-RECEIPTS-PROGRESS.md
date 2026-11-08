@@ -1,0 +1,24 @@
+# Homology receipts Stage 6 — progress
+
+Branch `seat/stage6-homology-receipts`, base `83efa81164fdc91a848c6bd41be0b10e0bdbfc8a` (center/native,
+verified at start). Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md`,
+SHA-256 `8890f1156a24d1ad23da5f63c4a40d7c35ed7f6ae630fe76f0cd3191c320c3e2` (verified at start,
+2026-11-09T00:44+01:00). Signature skeletons: `/home/goblin/seats/align-homology-receipts-2/scratch/*_InterfaceCheck.lean.txt`.
+Worklist: ledger §3 (boundaries H01…H27 in the §3 `order`). A boundary listed under Done without a
+hash is the commit that carries that line.
+
+## Done
+- H01 (N01, `Center/Native/HomologyTopology.lean`)
+
+## In progress
+- H02 (N01a)
+
+## Next
+- H03 … in §3 order, skipping supplier waits
+
+## Blocked (supplier waits)
+- (computed at start; to be listed per boundary)
+
+## Notes
+- The recorded preludes carry `set_option maxHeartbeats 4000000`; the seat rules forbid
+  `maxHeartbeats` in committed files, so it is omitted.

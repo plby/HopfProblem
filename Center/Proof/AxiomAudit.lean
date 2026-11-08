@@ -229,6 +229,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.HomologyTopology
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5980,3 +5981,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
 #check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+/-! ## `Center.Native.HomologyTopology` (homology receipts N01) -/
+#check @Center.Native.Homology.nativeTopology_zero
+#print axioms Center.Native.Homology.nativeTopology_zero
