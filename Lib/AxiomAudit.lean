@@ -17363,3 +17363,22 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+/-! ## `Lib.AlgebraicTopology.SingularCochains.H1Character` (forward-page N16) -/
+#check @AlgebraicTopology.SingularCochains.homologyZero_projective
+#print axioms AlgebraicTopology.SingularCochains.homologyZero_projective
+#check @AlgebraicTopology.SingularCochains.h1EvaluationIso
+#print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso
+#check @AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
+#print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_eval
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_eval
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_loop
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_loop
+#check @AlgebraicTopology.SingularCochains.h1_ext_loops
+#print axioms AlgebraicTopology.SingularCochains.h1_ext_loops
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality
+#check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase
+#print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase

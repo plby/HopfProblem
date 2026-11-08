@@ -40,3 +40,31 @@ under Done without a hash is the commit that carries that line.
   body of `degreeZeroUnit_isIso` is kept, with `have` in place of `letI`.
 - N06: `LatticeTableHigher.lean` has no `noncomputable section`, so the two quotient
   equivalences are declared `noncomputable def` (types and names as recorded).
+
+# Forward-page Stage 6 — batch 12 progress
+
+Branch `seat/stage6-forward-page-12`, base `a82f0aae` (center/native; the brief names `a3544ccf`,
+the seat prompt and the green-dependency field name `a82f0aae`, which is the actual HEAD at start).
+Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at
+start). Records: `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+
+Order: N16, N17, N18, N18a, N18b, N18c, N18d (one commit per node). A node listed under Done
+without a hash is the commit that carries that line.
+
+## Done
+- N16 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
+
+## In progress
+- N17 (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
+
+## Next
+- N18, N18a (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
+- N18b, N18c, N18d: supplier check (N08a/N08c batch 9, N14 batch 11)
+
+## Blocked
+- none yet
+
+## Notes
+- `set_option maxHeartbeats 4000000` of the recorded preludes is omitted (seat rule).
+- N16 imports additionally `Mathlib.AlgebraicTopology.SingularHomology.HomologyZero` (listed among
+  the record's aggregate provider modules) for `H₀ ≅ ℤ` of a path-connected space.

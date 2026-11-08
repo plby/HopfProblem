@@ -992,6 +992,7 @@ import Lib.GroupTheory.Characters.Integral
 import Lib.Topology.Connected.Preimage
 import Lib.Topology.Sheaves.ConstantCohomologyNaturality
 import Lib.Topology.Sheaves.EquivariantSliceComparison
+import Lib.AlgebraicTopology.SingularCochains.H1Character
 
 /-!
 # Reusable V10 Section 6 library
