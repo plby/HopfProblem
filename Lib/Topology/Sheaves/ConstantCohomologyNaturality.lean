@@ -172,11 +172,292 @@ theorem chain_eq_id {C : Type*} [Category C] {A B₁ B₂ C₁ D₁ : C}
     u ≫ pr ≫ eT ≫ E = 𝟙 A := by
   rw [← h₃, ← h₂, reassoc_of% h₁, Category.assoc]
 
+/-- Composing a naturality square with a three-step identification. -/
+theorem square_three {C : Type*} [Category C] {H₀ H₁ G₀ G₁ K₀ K₁ L₀ L₁ : C}
+    (p : H₀ ⟶ H₁) (eR : H₁ ⟶ G₁) (eS : H₀ ⟶ G₀) (hE : G₀ ⟶ G₁)
+    (zR : G₁ ⟶ K₁) (rX : K₁ ⟶ L₁) (zS : G₀ ⟶ K₀) (rY : K₀ ⟶ L₀) (g : L₀ ⟶ L₁)
+    (h₁ : p ≫ eR = eS ≫ hE) (h₂ : hE ≫ zR ≫ rX = zS ≫ rY ≫ g) :
+    p ≫ ((eR ≫ zR) ≫ rX) = ((eS ≫ zS) ≫ rY) ≫ g := by
+  simp only [Category.assoc]
+  rw [reassoc_of% h₁, h₂]
+
 /-- Postcomposing an equation of two-fold composites. -/
 theorem comp_comp_eq {C : Type*} [Category C] {P Q Q' R S : C} {a : P ⟶ Q} {b : Q ⟶ R}
     {a' : P ⟶ Q'} {b' : Q' ⟶ R} (h : a ≫ b = a' ≫ b') (k : R ⟶ S) :
     a ≫ b ≫ k = a' ≫ b' ≫ k := by
   rw [← Category.assoc, h, Category.assoc]
+
+section CrossNaturality
+
+open CategoryTheory.Abelian.Ext
+
+universe u₁ v₁ u₂ v₂
+
+variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasExt.{w} C]
+  {D : Type u₂} [Category.{v₂} D] [Abelian D] [HasExt.{w} D]
+  (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
+  {V : C} {P : D} (η : P ⟶ G.obj V)
+
+/-- The map of first short exact sequences from the image of a length-two resolution to a
+resolution receiving a map from that image. -/
+def crossFirstMap (R : AcyclicResolutionH1 (C := C)) (R' : AcyclicResolutionH1 (C := D))
+    (ψ : AcyclicResolutionH1.Hom (R.map G) R') : R.first.map G ⟶ R'.first where
+  τ₁ := ψ.augmentation
+  τ₂ := ψ.complex.τ₁
+  τ₃ := kernelComparison R.complex.g G ≫ ψ.cyclesMap
+  comm₁₂ := ψ.comm
+  comm₂₃ := by
+    have h₁ : G.map R.toCycles ≫ kernelComparison R.complex.g G = (R.map G).toCycles := by
+      apply (cancel_mono (kernel.ι (R.map G).complex.g)).mp
+      refine (Category.assoc _ _ _).trans ?_
+      refine (congrArg (fun k => G.map R.toCycles ≫ k)
+        (kernelComparison_comp_ι R.complex.g G)).trans ?_
+      refine (G.map_comp _ _).symm.trans ?_
+      refine (congrArg G.map R.toCycles_ι).trans ?_
+      exact ((R.map G).toCycles_ι).symm
+    have h₂ := ψ.toCycles_naturality
+    change ψ.complex.τ₁ ≫ R'.toCycles =
+      G.map R.toCycles ≫ kernelComparison R.complex.g G ≫ ψ.cyclesMap
+    rw [← h₂, ← h₁]
+    exact Category.assoc _ _ _
+
+/-- Cross naturality of the degree-one acyclic-resolution comparison: an endpoint comparison
+along an exact functor followed by a map of resolutions out of the image. -/
+theorem crossExtOneIso_naturality (R : AcyclicResolutionH1 (C := C))
+    (R' : AcyclicResolutionH1 (C := D)) (ψ : AcyclicResolutionH1.Hom (R.map G) R')
+    [Subsingleton (Ext V R.complex.X₁ 1)] [Subsingleton (Ext P R'.complex.X₁ 1)] :
+    (AcyclicResolutionH1.comparisonHom G η R.F 1 ≫ (extFunctorObj P 1).map ψ.augmentation) ≫
+        (R'.extOneIso P).hom =
+      (R.extOneIso V).hom ≫
+        ShortComplex.homologyMap (AcyclicResolutionH1.extZeroMap G η R ≫ ψ.extZeroMap P) := by
+  have : Epi (AddCommGrpCat.ofHom (connecting V R.first_shortExact 0)) :=
+    (AddCommGrpCat.epi_iff_surjective _).mpr (connecting_surjective V R.first_shortExact 0)
+  let k : AddCommGrpCat.of (Ext V R.cycles 0) ⟶ AddCommGrpCat.of (Ext P R'.cycles 0) :=
+    AcyclicResolutionH1.comparisonHom G η R.cycles 0 ≫
+      (extFunctorObj P 0).map (kernelComparison R.complex.g G ≫ ψ.cyclesMap)
+  have hmap : (R.first.map G).ShortExact := R.first_shortExact.map_of_exact G
+  have hc : k ≫ AddCommGrpCat.ofHom (connecting P R'.first_shortExact 0) =
+      AddCommGrpCat.ofHom (connecting V R.first_shortExact 0) ≫
+        (AcyclicResolutionH1.comparisonHom G η R.F 1 ≫
+          (extFunctorObj P 1).map ψ.augmentation) := by
+    ext x
+    have h₁ := connecting_naturality P hmap R'.first_shortExact (crossFirstMap G R R' ψ) 0
+      (ExactFunctorComparison.map G η R.cycles 0 x)
+    have h₂ := ExactFunctorComparison.map_connecting G η R.first_shortExact x
+    change connecting P R'.first_shortExact 0
+        ((ExactFunctorComparison.map G η R.cycles 0 x).comp
+          (mk₀ (kernelComparison R.complex.g G ≫ ψ.cyclesMap)) (add_zero 0)) =
+      (ExactFunctorComparison.map G η R.F 1 (x.comp R.first_shortExact.extClass rfl)).comp
+        (mk₀ ψ.augmentation) (add_zero 1)
+    rw [h₂]
+    exact h₁
+  have hk : k ≫ R'.extCycleMap P =
+      R.extCycleMap V ≫
+        ShortComplex.cyclesMap (AcyclicResolutionH1.extZeroMap G η R ≫ ψ.extZeroMap P) := by
+    apply (cancel_mono (R'.extZeroComplex P).iCycles).mp
+    rw [Category.assoc, R'.extCycleMap_i, Category.assoc, ShortComplex.cyclesMap_i,
+      AcyclicResolutionH1.extCycleMap_i_assoc]
+    ext x
+    change ((ExactFunctorComparison.map G η R.cycles 0 x).comp
+        (mk₀ (kernelComparison R.complex.g G ≫ ψ.cyclesMap)) (add_zero 0)).comp
+          (mk₀ (kernel.ι R'.complex.g)) (add_zero 0) =
+      (ExactFunctorComparison.map G η R.complex.X₂ 0
+        (x.comp (mk₀ (kernel.ι R.complex.g)) (add_zero 0))).comp
+          (mk₀ ψ.complex.τ₂) (add_zero 0)
+    rw [ExactFunctorComparison.map_naturality, Ext.comp_assoc_of_third_deg_zero,
+      Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
+    have hmor : (kernelComparison R.complex.g G ≫ ψ.cyclesMap) ≫ kernel.ι R'.complex.g =
+        G.map (kernel.ι R.complex.g) ≫ ψ.complex.τ₂ := by
+      refine (Category.assoc _ _ _).trans ?_
+      refine (congrArg (fun k => kernelComparison R.complex.g G ≫ k) ψ.cyclesMap_ι).trans ?_
+      refine (Category.assoc _ _ _).symm.trans ?_
+      exact congrArg (fun k => k ≫ ψ.complex.τ₂) (kernelComparison_comp_ι R.complex.g G)
+    exact congrArg (fun e => (ExactFunctorComparison.map G η R.cycles 0 x).comp e (add_zero 0))
+      ((congrArg mk₀ hmor).trans (Ext.mk₀_comp_mk₀ _ _).symm)
+  refine AcyclicResolutionH1.comparison_naturality_of_epi
+    (AddCommGrpCat.ofHom (connecting V R.first_shortExact 0))
+    (AddCommGrpCat.ofHom (connecting P R'.first_shortExact 0))
+    (R.extOneIso V).hom (R'.extOneIso P).hom
+    (R.extCycleMap V ≫ (R.extZeroComplex V).homologyπ)
+    (R'.extCycleMap P ≫ (R'.extZeroComplex P).homologyπ) k _ _ hc
+    (R.extOneIso_connecting_cycle V) (R'.extOneIso_connecting_cycle P) ?_
+  rw [reassoc_of% hk, Category.assoc, ShortComplex.homologyπ_naturality]
+
+/-- The cross comparison `Extⁿ(V, S.Z j) ⟶ Extⁿ(P, R.Z j)` attached to an exact functor and a map
+of indexed resolutions out of the image. -/
+abbrev crossHom (S : AcyclicResolution (C := C)) (R : AcyclicResolution (C := D))
+    (φ : AcyclicResolution.Hom (S.map G) R) (j n : ℕ) :
+    (extFunctorObj V n).obj (S.Z j) ⟶ (extFunctorObj P n).obj (R.Z j) :=
+  AcyclicResolutionH1.comparisonHom G η (S.Z j) n ≫ (extFunctorObj P n).map (φ.z j)
+
+/-- The cross comparison commutes with the connecting maps of the first steps. -/
+theorem crossHom_connecting (S : AcyclicResolution (C := C)) (R : AcyclicResolution (C := D))
+    (φ : AcyclicResolution.Hom (S.map G) R) (n : ℕ) :
+    crossHom G η S R φ 1 n ≫ AddCommGrpCat.ofHom (connecting P (R.shortExact 0) n) =
+      AddCommGrpCat.ofHom (connecting V (S.shortExact 0) n) ≫ crossHom G η S R φ 0 (n + 1) := by
+  ext x
+  have h₁ := connecting_naturality P ((S.shortExact 0).map_of_exact G) (R.shortExact 0)
+    (φ.stepMap 0) n (ExactFunctorComparison.map G η (S.Z 1) n x)
+  have h₂ := ExactFunctorComparison.map_connecting G η (S.shortExact 0) x
+  change connecting P (R.shortExact 0) n
+      ((ExactFunctorComparison.map G η (S.Z 1) n x).comp (mk₀ (φ.z 1)) (add_zero n)) =
+    (ExactFunctorComparison.map G η (S.Z 0) (n + 1) (x.comp (S.shortExact 0).extClass rfl)).comp
+      (mk₀ (φ.z 0)) (add_zero (n + 1))
+  rw [h₂]
+  exact h₁
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Cross naturality of the iterated dimension shifts. -/
+theorem crossShiftIso_naturality (S : AcyclicResolution (C := C))
+    (R : AcyclicResolution (C := D)) (φ : AcyclicResolution.Hom (S.map G) R)
+    (hS : S.IsAcyclicFor V) (hR : R.IsAcyclicFor P) (n : ℕ) :
+    crossHom G η S R φ 0 (n + 1) ≫ (R.shiftIso P hR n).hom =
+      (S.shiftIso V hS n).hom ≫ crossHom G η S R φ n 1 := by
+  induction n generalizing S R with
+  | zero =>
+      rw [S.shiftIso_zero, R.shiftIso_zero]
+      exact (Category.comp_id _).trans (Category.id_comp _).symm
+  | succ n ih =>
+      let _ : Subsingleton (Ext V (S.X 0) (n + 1)) := hS 0 (n + 1) (Nat.succ_pos n)
+      let _ : Subsingleton (Ext V (S.X 0) ((n + 1) + 1)) := hS 0 ((n + 1) + 1) (Nat.succ_pos _)
+      let _ : Subsingleton (Ext P (R.X 0) (n + 1)) := hR 0 (n + 1) (Nat.succ_pos n)
+      let _ : Subsingleton (Ext P (R.X 0) ((n + 1) + 1)) := hR 0 ((n + 1) + 1) (Nat.succ_pos _)
+      let a := crossHom G η S R φ 0 ((n + 1) + 1)
+      let b := crossHom G η S R φ 1 (n + 1)
+      let dS := connectingIso V (S.shortExact 0) (n + 1)
+      let dR := connectingIso P (R.shortExact 0) (n + 1)
+      have hd : a ≫ dR.inv = dS.inv ≫ b := by
+        have hhom : b ≫ dR.hom = dS.hom ≫ a := crossHom_connecting G η S R φ (n + 1)
+        apply (cancel_mono dR.hom).mp
+        rw [Category.assoc, Iso.inv_hom_id, Category.comp_id, Category.assoc, hhom,
+          ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
+      have ht := ih S.tail R.tail φ.tail (S.isAcyclicFor_tail V hS) (R.isAcyclicFor_tail P hR)
+      change a ≫ (dR.inv ≫ (R.tail.shiftIso P (R.isAcyclicFor_tail P hR) n).hom) =
+        (dS.inv ≫ (S.tail.shiftIso V (S.isAcyclicFor_tail V hS) n).hom) ≫
+          crossHom G η S R φ (n + 1) 1
+      rw [← Category.assoc, hd, Category.assoc]
+      exact congrArg (fun k => dS.inv ≫ k) ht
+
+/-- A map of indexed resolutions out of the image restricts to a map of degree-one truncations. -/
+def truncHom (S : AcyclicResolution (C := C)) (R : AcyclicResolution (C := D))
+    (φ : AcyclicResolution.Hom (S.map G) R) (n : ℕ) :
+    AcyclicResolutionH1.Hom ((S.trunc n).map G) (R.trunc n) where
+  augmentation := φ.z n
+  complex :=
+    { τ₁ := φ.x n
+      τ₂ := φ.x (n + 1)
+      τ₃ := φ.x (n + 2)
+      comm₁₂ := by
+        have h := φ.d_naturality n
+        rw [AcyclicResolution.map_d] at h
+        exact h
+      comm₂₃ := by
+        have h := φ.d_naturality (n + 1)
+        rw [AcyclicResolution.map_d] at h
+        exact h }
+  comm := φ.comm_i n
+
+/-- The termwise comparison of evaluated complexes attached to a map of resolutions out of the
+image. -/
+abbrev crossEvaluatedMap (S : AcyclicResolution (C := C)) (R : AcyclicResolution (C := D))
+    (φ : AcyclicResolution.Hom (S.map G) R) :
+    S.evaluatedComplex V ⟶ R.evaluatedComplex P :=
+  AcyclicResolution.evaluatedComplexMap G η S ≫ φ.evaluatedComplexMap P
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Cross naturality of the local all-degree comparison. -/
+theorem crossLocalExtIso_naturality (S : AcyclicResolution (C := C))
+    (R : AcyclicResolution (C := D)) (φ : AcyclicResolution.Hom (S.map G) R)
+    (hS : S.IsAcyclicFor V) (hR : R.IsAcyclicFor P) (n : ℕ) :
+    crossHom G η S R φ 0 (n + 1) ≫ (R.localExtIso P hR n).hom =
+      (S.localExtIso V hS n).hom ≫
+        ShortComplex.homologyMap (AcyclicResolutionH1.extZeroMap G η (S.trunc n) ≫
+          (truncHom G S R φ n).extZeroMap P) := by
+  let _ : Subsingleton (Ext V (S.trunc n).complex.X₁ 1) := hS n 1 Nat.zero_lt_one
+  let _ : Subsingleton (Ext P (R.trunc n).complex.X₁ 1) := hR n 1 Nat.zero_lt_one
+  have hs := crossShiftIso_naturality G η S R φ hS hR n
+  have ho := crossExtOneIso_naturality G η (S.trunc n) (R.trunc n) (truncHom G S R φ n)
+  change crossHom G η S R φ 0 (n + 1) ≫
+      ((R.shiftIso P hR n).hom ≫ ((R.trunc n).extOneIso P).hom) =
+    ((S.shiftIso V hS n).hom ≫ ((S.trunc n).extOneIso V).hom) ≫ _
+  rw [← Category.assoc, hs, Category.assoc, Category.assoc]
+  exact congrArg (fun k => (S.shiftIso V hS n).hom ≫ k) ho
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The truncated window map is the window of the termwise evaluated comparison. -/
+theorem crossWindow (S : AcyclicResolution (C := C)) (R : AcyclicResolution (C := D))
+    (φ : AcyclicResolution.Hom (S.map G) R) (n : ℕ) :
+    (AcyclicResolutionH1.extZeroMap G η (S.trunc n) ≫ (truncHom G S R φ n).extZeroMap P) ≫
+        (R.evaluatedLocalIso P n).hom =
+      (S.evaluatedLocalIso V n).hom ≫
+        (HomologicalComplex.shortComplexFunctor' AddCommGrpCat (ComplexShape.up ℕ)
+          n (n + 1) ((n + 1) + 1)).map (crossEvaluatedMap G η S R φ) := by
+  ext <;> rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Cross naturality of the all-positive-degree acyclic-resolution comparison. -/
+theorem crossExtIsoHomology_naturality (S : AcyclicResolution (C := C))
+    (R : AcyclicResolution (C := D)) (φ : AcyclicResolution.Hom (S.map G) R)
+    (hS : S.IsAcyclicFor V) (hR : R.IsAcyclicFor P) (n : ℕ) :
+    crossHom G η S R φ 0 (n + 1) ≫ (R.extIsoHomology P hR n).hom =
+      (S.extIsoHomology V hS n).hom ≫
+        HomologicalComplex.homologyMap (crossEvaluatedMap G η S R φ) (n + 1) := by
+  let m := AcyclicResolutionH1.extZeroMap G η (S.trunc n) ≫ (truncHom G S R φ n).extZeroMap P
+  let E := crossEvaluatedMap G η S R φ
+  have h₁ := crossLocalExtIso_naturality G η S R φ hS hR n
+  have h₂ : ShortComplex.homologyMap m ≫
+        (ShortComplex.homologyMapIso (R.evaluatedLocalIso P n)).hom =
+      (ShortComplex.homologyMapIso (S.evaluatedLocalIso V n)).hom ≫
+        ShortComplex.homologyMap
+          ((HomologicalComplex.shortComplexFunctor' AddCommGrpCat (ComplexShape.up ℕ)
+            n (n + 1) ((n + 1) + 1)).map E) := by
+    let H := ShortComplex.homologyFunctor AddCommGrpCat
+    change H.map m ≫ H.map (R.evaluatedLocalIso P n).hom =
+      H.map (S.evaluatedLocalIso V n).hom ≫ H.map _
+    rw [← H.map_comp, ← H.map_comp, crossWindow]
+  have h₃ : ShortComplex.homologyMap
+        ((HomologicalComplex.shortComplexFunctor' AddCommGrpCat (ComplexShape.up ℕ)
+          n (n + 1) ((n + 1) + 1)).map E) ≫
+        ((R.evaluatedComplex P).homologyIsoSc' n (n + 1) ((n + 1) + 1)
+          (by simp) (by simp)).inv =
+      ((S.evaluatedComplex V).homologyIsoSc' n (n + 1) ((n + 1) + 1) (by simp) (by simp)).inv ≫
+        HomologicalComplex.homologyMap E (n + 1) := by
+    have hh := HomologicalComplex.homologyIsoSc'_hom_naturality E n (n + 1) ((n + 1) + 1)
+      (by simp) (by simp)
+    rw [Iso.comp_inv_eq, Category.assoc, hh, Iso.inv_hom_id_assoc]
+  change crossHom G η S R φ 0 (n + 1) ≫ ((R.localExtIso P hR n).hom ≫
+      (ShortComplex.homologyMapIso (R.evaluatedLocalIso P n)).hom ≫
+      ((R.evaluatedComplex P).homologyIsoSc' n (n + 1) ((n + 1) + 1) (by simp) (by simp)).inv) =
+    ((S.localExtIso V hS n).hom ≫ (ShortComplex.homologyMapIso (S.evaluatedLocalIso V n)).hom ≫
+      ((S.evaluatedComplex V).homologyIsoSc' n (n + 1) ((n + 1) + 1)
+        (by simp) (by simp)).inv) ≫ HomologicalComplex.homologyMap E (n + 1)
+  rw [← Category.assoc, h₁, Category.assoc, reassoc_of% h₂, h₃]
+  simp only [Category.assoc]
+
+omit [HasExt.{w} D] in
+set_option backward.isDefEq.respectTransparency false in
+/-- A map of indexed resolutions into the resolution of an exact augmented complex is determined
+by a chain map and its augmentation: the maps of cycle objects are the induced kernel lifts. -/
+def homToExactAugmented (S : AcyclicResolution (C := D))
+    (E : ExactAugmentedCochainComplex (C := D)) (x : ∀ n, S.X n ⟶ E.complex.X n)
+    (z₀ : S.Z 0 ⟶ E.F) (hx : ∀ n, x n ≫ E.complex.d n (n + 1) = S.d n ≫ x (n + 1))
+    (h₀ : z₀ ≫ E.ι = S.i 0 ≫ x 0) : AcyclicResolution.Hom S E.toAcyclicResolution where
+  z n := match n with
+    | 0 => z₀
+    | n + 1 => kernel.lift (E.complex.d (n + 1) (n + 2)) (S.i (n + 1) ≫ x (n + 1)) (by
+        rw [Category.assoc, hx (n + 1), ← Category.assoc, S.i_d, Limits.zero_comp])
+  x := x
+  comm_i n := match n with
+    | 0 => h₀
+    | n + 1 => kernel.lift_ι _ _ _
+  comm_p n := by
+    have := E.mono_i (n + 1)
+    apply (cancel_mono (E.i (n + 1))).mp
+    change (x n ≫ E.p n) ≫ E.i (n + 1) = (S.p n ≫ kernel.lift _ _ _) ≫ kernel.ι _
+    rw [Category.assoc, E.p_i, hx n, Category.assoc, kernel.lift_ι, AcyclicResolution.d,
+      Category.assoc]
+
+end CrossNaturality
 
 section ConstantComparison
 
@@ -1649,6 +1930,260 @@ theorem comparison_succ (X : TopCat.{0}) (A : AddCommGrpCat.{0})
     (hLC : LocallyContractibleSpace X) [MetrizableSpace X] (n : ℕ) :
     comparison X A hLC (n + 1) = positiveComparison X A hLC n :=
   rfl
+
+section PositiveNaturality
+
+open CategoryTheory.Abelian.Ext TopCat.SingularCochainSheaf
+
+variable {X Y : TopCat.{0}} (f : X ⟶ Y) (A : AddCommGrpCat.{0})
+
+/-- The adjoint transpose `f⁻¹𝒮ⁿ_Y ⟶ 𝒮ⁿ_X` of the pullback of singular-cochain sheaves. -/
+def cochainTranspose (n : ℕ) : (inverseImage f).obj (sheaf Y A n) ⟶ sheaf X A n :=
+  ((inverseImageAdjunction f).homEquiv _ _).symm (cochainPullback f A n)
+
+/-- The transposes commute with the coboundaries. -/
+theorem cochainTranspose_d (n : ℕ) :
+    cochainTranspose f A n ≫ sheafDifferential X A n (n + 1) =
+      (inverseImage f).map (sheafDifferential Y A n (n + 1)) ≫ cochainTranspose f A (n + 1) := by
+  apply ((inverseImageAdjunction f).homEquiv _ _).injective
+  rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_left, cochainTranspose,
+    cochainTranspose, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  exact cochainPullback_d f A n (n + 1)
+
+/-- The transposes commute with the augmentations, under `f⁻¹A_Y ≅ A_X`. -/
+theorem cochainTranspose_augmentation :
+    (constantInverseImageIso f).inv.app A ≫ sheafAugmentation X A =
+      (inverseImage f).map (sheafAugmentation Y A) ≫ cochainTranspose f A 0 := by
+  apply ((inverseImageAdjunction f).homEquiv _ _).injective
+  rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_left, cochainTranspose,
+    Equiv.apply_symm_apply, Adjunction.homEquiv_unit, unit_pushforward_constantInverseImageIso_inv]
+  exact (cochainPullback_augmentation f A).symm
+
+/-- The map from the inverse image of the singular-cochain resolution on `Y` to the
+singular-cochain resolution on `X`. -/
+def resolutionInverseImageHom (hX : LocallyContractibleSpace X) (hY : LocallyContractibleSpace Y) :
+    AcyclicResolution.Hom ((resolution Y A hY).map (inverseImage f)) (resolution X A hX) :=
+  homToExactAugmented ((resolution Y A hY).map (inverseImage f)) (exactAugmentedComplex X A hX)
+    (cochainTranspose f A) ((constantInverseImageIso f).inv.app A)
+    (fun n => by
+      rw [AcyclicResolution.map_d, resolution_d]
+      exact cochainTranspose_d f A n)
+    (cochainTranspose_augmentation f A)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- On global sections, the inverse image of a morphism out of `ℤ_Y` followed by the transpose
+is the morphism followed by the pullback of singular cochains. -/
+theorem unit_globalSections_transpose (i : ℕ)
+    (g' : (constantFunctor Y).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ sheaf Y A i) :
+    ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
+        (((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+          (inverseImage f).map g') ≫ cochainTranspose f A i) :
+        AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) =
+      (constantAdjunction Y).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+        (globalSections Y).map g' ≫ (globalSections Y).map (cochainPullback f A i) := by
+  have h₁ := unit_constantInverseImageIso_comp_map f (AddCommGrpCat.of (ULift ℤ)) g'
+  have h₂ : (globalSections Y).map ((inverseImageAdjunction f).unit.app (sheaf Y A i)) ≫
+      (globalSections X).map (cochainTranspose f A i) =
+      (globalSections Y).map (cochainPullback f A i) := by
+    change (globalSections Y).map _ ≫ (globalSections Y).map
+      ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} f).map (cochainTranspose f A i)) = _
+    rw [← Functor.map_comp]
+    congr 1
+    exact ((inverseImageAdjunction f).homEquiv_unit _ _ _).symm.trans
+      (Equiv.apply_symm_apply _ _)
+  calc ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
+        (((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+          (inverseImage f).map g') ≫ cochainTranspose f A i) :
+        AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i))
+      = ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫ (globalSections X).map
+          ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+            (inverseImage f).map g') ≫ (globalSections X).map (cochainTranspose f A i) :
+ AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) := by
+        rw [Functor.map_comp]
+    _ = ((constantAdjunction Y).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+          (globalSections Y).map g' ≫
+          (globalSections Y).map ((inverseImageAdjunction f).unit.app (sheaf Y A i)) ≫
+          (globalSections X).map (cochainTranspose f A i) :
+          AddCommGrpCat.of (ULift ℤ) ⟶ (globalSections X).obj (sheaf X A i)) := by
+        rw [← Category.assoc, h₁]
+        simp only [Category.assoc]
+    _ = _ := by rw [h₂]
+
+/-- A degree-zero class of an arbitrary sheaf, as a global section: the morphism out of `ℤ_X`
+evaluated on the generator. -/
+theorem h0GlobalIso_mk₀ {Z : TopCat.{0}} (N : TopCat.Sheaf AddCommGrpCat.{0} Z)
+    (ψ : (constantFunctor Z).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ N) :
+    (TopCat.SheafH1.h0GlobalIso N).hom (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{0} Z) ψ) =
+      ((constantAdjunction Z).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+        (globalSections Z).map ψ) (ULift.up 1) := by
+  have h := ConcreteCategory.congr_hom (TopCat.SheafH1.h0GlobalIso_naturality ψ)
+    (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{0} Z) (𝟙 _))
+  have h₁ : (extFunctorObj (TopCat.ConstantSheaf.integralSheaf Z) 0).map ψ
+      (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{0} Z) (𝟙 _)) =
+      Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{0} Z) ψ :=
+    (Ext.mk₀_comp_mk₀ _ _).trans (congrArg _ (Category.id_comp ψ))
+  have h₂ := equiv₀_mk₀ Z (F := TopCat.ConstantSheaf.integralSheaf Z) (𝟙 _)
+  refine (congrArg (TopCat.SheafH1.h0GlobalIso N).hom h₁).symm.trans (h.trans ?_)
+  have h₃ : (constantAdjunction Z).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+      (globalSections Z).map (𝟙 ((constantFunctor Z).obj (AddCommGrpCat.of (ULift ℤ)))) =
+      (constantAdjunction Z).unit.app (AddCommGrpCat.of (ULift ℤ)) := by
+    rw [CategoryTheory.Functor.map_id]
+    exact Category.comp_id _
+  exact congrArg (fun z => ((globalSections Z).map ψ) z)
+    (h₂.trans (congrArg (fun k => k (ULift.up 1)) h₃))
+
+/-- In degree zero, the comparison along inverse image is, on global sections, the unit of
+`f⁻¹ ⊣ f_*`. -/
+theorem h0GlobalIso_comparison (M : TopCat.Sheaf AddCommGrpCat.{0} Y) :
+    AcyclicResolutionH1.comparisonHom (inverseImage f)
+        ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) M 0 ≫
+        (TopCat.SheafH1.h0GlobalIso ((inverseImage f).obj M)).hom =
+      (TopCat.SheafH1.h0GlobalIso M).hom ≫
+        (globalSections Y).map ((inverseImageAdjunction f).unit.app M) := by
+  ext g
+  obtain ⟨g', rfl⟩ := (Ext.mk₀_bijective (C := TopCat.Sheaf AddCommGrpCat.{0} Y) _ _).2 g
+  have e₁ := Ext.ExactFunctorComparison.map_mk₀ (inverseImage f)
+    ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) g'
+  change (TopCat.SheafH1.h0GlobalIso ((inverseImage f).obj M)).hom
+      (Ext.ExactFunctorComparison.map (inverseImage f)
+        ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) M 0 (Ext.mk₀ g')) =
+    ((inverseImageAdjunction f).unit.app M).hom.app (op ⊤)
+      ((TopCat.SheafH1.h0GlobalIso M).hom (Ext.mk₀ g'))
+  have t₁ := congrArg (TopCat.SheafH1.h0GlobalIso ((inverseImage f).obj M)).hom e₁
+  have t₂ := h0GlobalIso_mk₀ ((inverseImage f).obj M)
+    ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫ (inverseImage f).map g')
+  have t₃ := ConcreteCategory.congr_hom (unit_constantInverseImageIso_comp_map f _ g') (ULift.up 1)
+  have t₄ := congrArg (fun z => ((inverseImageAdjunction f).unit.app M).hom.app (op ⊤) z)
+    (h0GlobalIso_mk₀ M g').symm
+  exact t₁.trans (t₂.trans (t₃.trans t₄))
+
+/-- On global sections, the comparison induced by the resolution map is the pullback of
+singular cochains. -/
+theorem resolutionInverseImageHom_global (hX : LocallyContractibleSpace X)
+    (hY : LocallyContractibleSpace Y) (i : ℕ) :
+    (crossEvaluatedMap (inverseImage f)
+        ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)))
+        (resolution Y A hY) (resolution X A hX) (resolutionInverseImageHom f A hX hY)).f i ≫
+        (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso (resolution X A hX)).hom.f i =
+      (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso (resolution Y A hY)).hom.f i ≫
+        (globalSheafPullback f A).f i := by
+  have hn := TopCat.SheafH1.h0GlobalIso_naturality (cochainTranspose f A i)
+  have hc := h0GlobalIso_comparison f (sheaf Y A i)
+  have h₂ : (globalSections Y).map ((inverseImageAdjunction f).unit.app (sheaf Y A i)) ≫
+      (globalSections X).map (cochainTranspose f A i) =
+      (globalSections Y).map (cochainPullback f A i) := by
+    change (globalSections Y).map _ ≫ (globalSections Y).map
+      ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} f).map (cochainTranspose f A i)) = _
+    rw [← Functor.map_comp]
+    congr 1
+    exact ((inverseImageAdjunction f).homEquiv_unit _ _ _).symm.trans
+      (Equiv.apply_symm_apply _ _)
+  change (AcyclicResolutionH1.comparisonHom (inverseImage f)
+      ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) (sheaf Y A i) 0 ≫
+      (extFunctorObj (TopCat.ConstantSheaf.integralSheaf X) 0).map (cochainTranspose f A i)) ≫
+      (TopCat.SheafH1.h0GlobalIso (sheaf X A i)).hom =
+    (TopCat.SheafH1.h0GlobalIso (sheaf Y A i)).hom ≫ (globalSections Y).map (cochainPullback f A i)
+  exact (Category.assoc _ _ _).trans ((congrArg (fun k => AcyclicResolutionH1.comparisonHom
+    (inverseImage f) ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ)))
+      (sheaf Y A i) 0 ≫ k) hn).trans ((Category.assoc _ _ _).symm.trans
+        ((congrArg (fun k => k ≫ (globalSections X).map (cochainTranspose f A i)) hc).trans
+          ((Category.assoc _ _ _).trans
+            (congrArg (fun k => (TopCat.SheafH1.h0GlobalIso (sheaf Y A i)).hom ≫ k) h₂)))))
+
+/-- In positive degree, pullback on constant-sheaf cohomology commutes with the identification
+with the cohomology of global singular-cochain sections. -/
+theorem pullback_constantSheafGlobalIso (hX : LocallyContractibleSpace X)
+    (hY : LocallyContractibleSpace Y) [MetrizableSpace X] [MetrizableSpace Y] (n : ℕ) :
+    pullback f A (n + 1) ≫ (constantSheafGlobalIso X A hX n).hom =
+      (constantSheafGlobalIso Y A hY n).hom ≫
+        HomologicalComplex.homologyMap (globalSheafPullback f A) (n + 1) := by
+  let S := resolution Y A hY
+  let R := resolution X A hX
+  let φ := resolutionInverseImageHom f A hX hY
+  let η := (constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))
+  let E := crossEvaluatedMap (inverseImage f) η S R φ
+  have hc := crossExtIsoHomology_naturality (inverseImage f) η S R φ
+    (TopCat.SheafCohomology.AcyclicResolution.isAcyclicFor S (resolution_isAcyclic Y A hY))
+    (TopCat.SheafCohomology.AcyclicResolution.isAcyclicFor R (resolution_isAcyclic X A hX)) n
+  have hcomplex : E ≫ (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso R).hom ≫
+        (resolutionGlobalComplexIso X A hX).hom =
+      (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso S).hom ≫
+        (resolutionGlobalComplexIso Y A hY).hom ≫ globalSheafPullback f A := by
+    apply HomologicalComplex.hom_ext
+    intro i
+    have h := resolutionInverseImageHom_global f A hX hY i
+    have hrX : (resolutionGlobalComplexIso X A hX).hom.f i = 𝟙 _ :=
+      (TopCat.Sheaf.globalSectionsFunctor X).map_id _
+    have hrY : (resolutionGlobalComplexIso Y A hY).hom.f i = 𝟙 _ :=
+      (TopCat.Sheaf.globalSectionsFunctor Y).map_id _
+    change E.f i ≫ (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso R).hom.f i ≫
+        (resolutionGlobalComplexIso X A hX).hom.f i =
+      (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso S).hom.f i ≫
+        (resolutionGlobalComplexIso Y A hY).hom.f i ≫ (globalSheafPullback f A).f i
+    rw [hrX, hrY]
+    exact (congrArg (fun k => E.f i ≫ k) (Category.comp_id _)).trans (h.trans
+      (congrArg (fun k => (TopCat.SheafCohomology.AcyclicResolution.extZeroGlobalIso S).hom.f i ≫ k)
+        (Category.id_comp _)).symm)
+  have h₂ := congrArg (fun k => HomologicalComplex.homologyMap k (n + 1)) hcomplex
+  simp only [HomologicalComplex.homologyMap_comp] at h₂
+  exact square_three _ _ _ _ _ _ _ _ _ hc h₂
+
+end PositiveNaturality
+
+/-- Singular pullback of the value cocycle of a locally constant function is the value cocycle of
+its composite. -/
+theorem cyclesMap_locallyConstantCocycle {X Y : TopCat.{0}} (f : X ⟶ Y) (A : AddCommGrpCat.{0})
+    (c : LocallyConstant Y A) :
+    HomologicalComplex.cyclesMap (SingularCochains.pullback A f.hom) 0
+        (locallyConstantCocycle Y A c) =
+      locallyConstantCocycle X A (LocallyConstant.comap f.hom c) := by
+  apply (AddCommGrpCat.mono_iff_injective ((SingularCochains.complex X A).iCycles 0)).mp
+    inferInstance
+  have h₁ := ConcreteCategory.congr_hom
+    (HomologicalComplex.cyclesMap_i (SingularCochains.pullback A f.hom) 0)
+    (locallyConstantCocycle Y A c)
+  refine h₁.trans ?_
+  apply SingularCochains.cochain_ext A 0
+  intro σ
+  refine (SingularCochains.pullback_simplex A f.hom 0 _ σ).trans ?_
+  have hY := ConcreteCategory.congr_hom
+    ((SingularCochains.complex Y A).liftCycles_i (valueHom Y A) 1 (by simp) (by
+      ext c
+      exact valueCochain_cocycle Y A c)) c
+  have hX := ConcreteCategory.congr_hom
+    ((SingularCochains.complex X A).liftCycles_i (valueHom X A) 1 (by simp) (by
+      ext c
+      exact valueCochain_cocycle X A c)) (LocallyConstant.comap f.hom c)
+  refine (congrArg (fun w : SingularCochains.Cochains Y A 0 =>
+    w (TopCat.SingularSmallChains.simplexChain Y 0 (f.hom.comp σ))) hY).trans ?_
+  refine Eq.trans ?_ (congrArg (fun w : SingularCochains.Cochains X A 0 =>
+    w (TopCat.SingularSmallChains.simplexChain X 0 σ)) hX).symm
+  change valueCochain Y A c _ = valueCochain X A (LocallyConstant.comap f.hom c) _
+  simp only [valueCochain, SingularCochains.cochainFromValues_simplex]
+  rfl
+
+/-- The comparison with singular cohomology is natural for arbitrary continuous maps between
+locally contractible metrizable spaces. -/
+theorem comparison_naturality {X Y : TopCat.{0}} (f : X ⟶ Y) (A : AddCommGrpCat.{0})
+    (hX : LocallyContractibleSpace X) (hY : LocallyContractibleSpace Y)
+    [MetrizableSpace X] [MetrizableSpace Y] (r : ℕ) :
+    pullback f A r ≫ (comparison X A hX r).hom =
+      (comparison Y A hY r).hom ≫
+        HomologicalComplex.homologyMap (SingularCochains.pullback A f.hom) r := by
+  cases r with
+  | zero =>
+      ext s
+      change (zeroComparison X A hX).hom (pullback f A 0 s) =
+        HomologicalComplex.homologyMap (SingularCochains.pullback A f.hom) 0
+          ((zeroComparison Y A hY).hom s)
+      rw [zeroComparison_value, zeroComparison_value, pullback_zero,
+        ← cyclesMap_locallyConstantCocycle]
+      exact (ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
+        (SingularCochains.pullback A f.hom) 0) _).symm
+  | succ n =>
+      exact TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular_naturality_of_global
+        f A hX hY n (pullback f A (n + 1))
+        (pullback_constantSheafGlobalIso f A hX hY n)
 
 end SingularComparison
 
