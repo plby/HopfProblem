@@ -17395,3 +17395,7 @@ is an evidence command rather than library content.
 #print axioms LinearMap.squareZeroAffinePolynomial_recurrence
 #check @LinearMap.squareZeroAffinePolynomial_quotient
 #print axioms LinearMap.squareZeroAffinePolynomial_quotient
+
+/-! ## Selected round trip, `Lib.Analysis.Complex.ExponentialCover` (K9 N36) -/
+#check @ComplexGeometry.exp_two_pi_I_add_int
+#print axioms ComplexGeometry.exp_two_pi_I_add_int
