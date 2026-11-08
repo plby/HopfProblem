@@ -215,3 +215,171 @@ theorem coinvariantFunctional_uw : coinvariantFunctional ![0, 0, 0, 1, 0, 0] = 6
 theorem coinvariantFunctional_γδ : coinvariantFunctional ![0, 0, 1, 0, 0, 0] = 1 := by decide
 
 end Center.Native
+
+/-! ## Invariant and coinvariant coordinates (textbook P015)
+
+The lattice computations above, packaged as coordinates on the invariant subgroups and the
+coinvariant quotients of `G = ⟨T₁, T₂⟩` acting on `∧ᵇ V`:
+`V^G = ℤ γ`, `(∧² V)^G = ℤ q`, `(∧³ V)^G = ℤ γuw`, `V_G = ℤ [δ]` and `(∧² V)_G = ℤ [γδ]`. -/
+
+namespace Center.Native.ForwardLattice
+
+open Center.Native
+
+/-- The invariants `V^G` of `G = ⟨T₁, T₂⟩` on `V`. -/
+abbrev oneInvariants : Type :=
+  {x : V // (T₁).mulVec x = x ∧ (T₂).mulVec x = x}
+
+/-- Every invariant of `V` is a multiple of `γ`, namely its `γ`-coefficient times `γ`. -/
+theorem oneCoefficient_inverse (x : oneInvariants) :
+    x.val = (x.val 0) • vγ := by
+  obtain ⟨a, ha⟩ := (invariant_iff x.val).1 x.property
+  rw [ha]
+  simp [vγ]
+
+/-- The `γ`-coefficient identifies `V^G` with `ℤ`. -/
+theorem oneCoefficient_bijective :
+    Function.Bijective (fun x : oneInvariants => x.val 0) := by
+  refine ⟨fun x y h => Subtype.ext ?_, fun n => ?_⟩
+  · rw [oneCoefficient_inverse x, oneCoefficient_inverse y]
+    exact congrArg (· • vγ) h
+  · exact ⟨⟨n • vγ, (invariant_iff _).2 ⟨n, rfl⟩⟩, by simp [vγ]⟩
+
+/-- Invariance under `M` as the vanishing of `(M - 1) z`. -/
+private theorem mulVec_eq_self_iff {n : Type} [Fintype n] [DecidableEq n]
+    (M : Matrix n n ℤ) (z : n → ℤ) : M.mulVec z = z ↔ (M - 1).mulVec z = 0 := by
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero]
+
+/-- The invariants `(∧² V)^G`. -/
+abbrev twoInvariants : Type :=
+  {x : Fin 6 → ℤ // (wedge2 T₁).mulVec x = x ∧ (wedge2 T₂).mulVec x = x}
+
+/-- Every invariant of `∧² V` is its `uw`-coefficient times `q = uw + 6 γδ`. -/
+theorem twoCoefficient_inverse (x : twoInvariants) :
+    x.val = (x.val 3) • q := by
+  obtain ⟨a, ha⟩ := (wedge2_invariant_iff x.val).1
+    ⟨(mulVec_eq_self_iff _ _).1 x.property.1, (mulVec_eq_self_iff _ _).1 x.property.2⟩
+  rw [ha]
+  simp [q]
+
+/-- The `uw`-coefficient identifies `(∧² V)^G` with `ℤ`. -/
+theorem twoCoefficient_bijective :
+    Function.Bijective (fun x : twoInvariants => x.val 3) := by
+  refine ⟨fun x y h => Subtype.ext ?_, fun n => ?_⟩
+  · rw [twoCoefficient_inverse x, twoCoefficient_inverse y]
+    exact congrArg (· • q) h
+  · obtain ⟨h₁, h₂⟩ := (wedge2_invariant_iff (n • q)).2 ⟨n, rfl⟩
+    exact ⟨⟨n • q, (mulVec_eq_self_iff _ _).2 h₁, (mulVec_eq_self_iff _ _).2 h₂⟩, by simp [q]⟩
+
+/-- The invariants `(∧³ V)^G`. -/
+abbrev threeInvariants : Type :=
+  {x : Fin 4 → ℤ // (wedge3 T₁).mulVec x = x ∧ (wedge3 T₂).mulVec x = x}
+
+/-- Every invariant of `∧³ V` is its `γuw`-coefficient times `γuw`. -/
+theorem threeCoefficient_inverse (x : threeInvariants) :
+    x.val = (x.val 0) • γuw := by
+  obtain ⟨a, ha⟩ := (wedge3_invariant_iff x.val).1
+    ⟨(mulVec_eq_self_iff _ _).1 x.property.1, (mulVec_eq_self_iff _ _).1 x.property.2⟩
+  rw [ha]
+  simp [γuw]
+
+/-- The `γuw`-coefficient identifies `(∧³ V)^G` with `ℤ`. -/
+theorem threeCoefficient_bijective :
+    Function.Bijective (fun x : threeInvariants => x.val 0) := by
+  refine ⟨fun x y h => Subtype.ext ?_, fun n => ?_⟩
+  · rw [threeCoefficient_inverse x, threeCoefficient_inverse y]
+    exact congrArg (· • γuw) h
+  · obtain ⟨h₁, h₂⟩ := (wedge3_invariant_iff (n • γuw)).2 ⟨n, rfl⟩
+    exact ⟨⟨n • γuw, (mulVec_eq_self_iff _ _).2 h₁, (mulVec_eq_self_iff _ _).2 h₂⟩,
+      by simp [γuw]⟩
+
+/-- The relations `(T₁ - I) V + (T₂ - I) V` defining the coinvariants `V_G`. -/
+def oneCoinvariantRelations : AddSubgroup V :=
+  { carrier := {x | CoinvariantRelation x}
+    zero_mem' := by exact ⟨0, 0, by simp⟩
+    add_mem' := by
+      intro a b ha hb
+      simp only [Set.mem_ofPred_eq, mem_coinvariantRelations_iff] at ha hb ⊢
+      simp [ha, hb]
+    neg_mem' := by
+      intro a ha
+      simp only [Set.mem_ofPred_eq, mem_coinvariantRelations_iff] at ha ⊢
+      simp [ha] }
+
+/-- The relations `(∧²T₁ - I) ∧² V + (∧²T₂ - I) ∧² V` defining the coinvariants `(∧² V)_G`. -/
+def twoCoinvariantRelations : AddSubgroup (Fin 6 → ℤ) :=
+  { carrier := {x | Wedge2CoinvariantRelation x}
+    zero_mem' := by exact ⟨0, 0, by simp⟩
+    add_mem' := by
+      intro a b ha hb
+      simp only [Set.mem_ofPred_eq, mem_wedge2CoinvariantRelations_iff,
+        coinvariantFunctional] at ha hb ⊢
+      simp only [Pi.add_apply]
+      omega
+    neg_mem' := by
+      intro a ha
+      simp only [Set.mem_ofPred_eq, mem_wedge2CoinvariantRelations_iff,
+        coinvariantFunctional] at ha ⊢
+      simp only [Pi.neg_apply]
+      omega }
+
+/-- The `δ`-coordinate `V → ℤ` as an additive map. -/
+private def deltaCoordinate : V →+ ℤ := Pi.evalAddMonoidHom (fun _ : Fin 4 => ℤ) 3
+
+private theorem oneCoinvariantRelations_eq_ker : oneCoinvariantRelations = deltaCoordinate.ker := by
+  ext x
+  exact mem_coinvariantRelations_iff x
+
+private theorem deltaCoordinate_surjective : Function.Surjective deltaCoordinate :=
+  fun n => ⟨n • vδ, by simp [deltaCoordinate, vδ]⟩
+
+/-- `V_G = ℤ`, by the `δ`-coordinate. -/
+noncomputable def oneCoinvariantEquiv : (V) ⧸ oneCoinvariantRelations ≃+ ℤ :=
+  (QuotientAddGroup.quotientAddEquivOfEq oneCoinvariantRelations_eq_ker).trans
+    (QuotientAddGroup.quotientKerEquivOfSurjective deltaCoordinate deltaCoordinate_surjective)
+
+/-- The coinvariant class of `x` has coordinate `x_δ`. -/
+theorem oneCoinvariantEquiv_mk (x : V) :
+    oneCoinvariantEquiv (QuotientAddGroup.mk x) = x 3 :=
+  rfl
+
+/-- The coordinate `n` is the class of `n δ`. -/
+theorem oneCoinvariantEquiv_symm (n : ℤ) :
+    oneCoinvariantEquiv.symm n = QuotientAddGroup.mk (n • (vδ : V)) := by
+  rw [AddEquiv.symm_apply_eq, oneCoinvariantEquiv_mk]
+  simp [vδ]
+
+/-- The coinvariant functional `φ(z) = z_{γδ} + 6 z_{uw}` as an additive map. -/
+private def coinvariantFunctionalHom : (Fin 6 → ℤ) →+ ℤ :=
+  AddMonoidHom.mk' coinvariantFunctional fun a b => by
+    simp only [coinvariantFunctional, Pi.add_apply]
+    ring
+
+private theorem twoCoinvariantRelations_eq_ker :
+    twoCoinvariantRelations = coinvariantFunctionalHom.ker := by
+  ext x
+  exact mem_wedge2CoinvariantRelations_iff x
+
+private theorem coinvariantFunctionalHom_surjective :
+    Function.Surjective coinvariantFunctionalHom :=
+  fun n => ⟨n • ![0, 0, 1, 0, 0, 0], by
+    simp [coinvariantFunctionalHom, coinvariantFunctional]⟩
+
+/-- `(∧² V)_G = ℤ`, by the coinvariant functional `φ`. -/
+noncomputable def twoCoinvariantEquiv : (Fin 6 → ℤ) ⧸ twoCoinvariantRelations ≃+ ℤ :=
+  (QuotientAddGroup.quotientAddEquivOfEq twoCoinvariantRelations_eq_ker).trans
+    (QuotientAddGroup.quotientKerEquivOfSurjective coinvariantFunctionalHom
+      coinvariantFunctionalHom_surjective)
+
+/-- The coinvariant class of `x` has coordinate `φ(x)`. -/
+theorem twoCoinvariantEquiv_mk (x : Fin 6 → ℤ) :
+    twoCoinvariantEquiv (QuotientAddGroup.mk x) = coinvariantFunctional x :=
+  rfl
+
+/-- The coordinate `n` is the class of `n γδ`. -/
+theorem twoCoinvariantEquiv_symm (n : ℤ) :
+    twoCoinvariantEquiv.symm n = QuotientAddGroup.mk (n • (![0, 0, 1, 0, 0, 0] : Fin 6 → ℤ)) := by
+  rw [AddEquiv.symm_apply_eq, twoCoinvariantEquiv_mk]
+  simp [coinvariantFunctional]
+
+end Center.Native.ForwardLattice

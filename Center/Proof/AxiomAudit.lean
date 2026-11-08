@@ -5835,3 +5835,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ForwardPage.degreeZeroUnit_stalk_isIso
 #check @Center.Native.ForwardPage.degreeZeroUnit_isIso
 #print axioms Center.Native.ForwardPage.degreeZeroUnit_isIso
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N06) -/
+#check @Center.Native.ForwardLattice.oneInvariants
+#print axioms Center.Native.ForwardLattice.oneInvariants
+#check @Center.Native.ForwardLattice.oneCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.oneCoefficient_bijective
+#check @Center.Native.ForwardLattice.oneCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.oneCoefficient_inverse
+#check @Center.Native.ForwardLattice.twoInvariants
+#print axioms Center.Native.ForwardLattice.twoInvariants
+#check @Center.Native.ForwardLattice.twoCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.twoCoefficient_bijective
+#check @Center.Native.ForwardLattice.twoCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.twoCoefficient_inverse
+#check @Center.Native.ForwardLattice.threeInvariants
+#print axioms Center.Native.ForwardLattice.threeInvariants
+#check @Center.Native.ForwardLattice.threeCoefficient_bijective
+#print axioms Center.Native.ForwardLattice.threeCoefficient_bijective
+#check @Center.Native.ForwardLattice.threeCoefficient_inverse
+#print axioms Center.Native.ForwardLattice.threeCoefficient_inverse
+#check @Center.Native.ForwardLattice.oneCoinvariantRelations
+#print axioms Center.Native.ForwardLattice.oneCoinvariantRelations
+#check @Center.Native.ForwardLattice.twoCoinvariantRelations
+#print axioms Center.Native.ForwardLattice.twoCoinvariantRelations
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.oneCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.oneCoinvariantEquiv_symm
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv_mk
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_mk
+#check @Center.Native.ForwardLattice.twoCoinvariantEquiv_symm
+#print axioms Center.Native.ForwardLattice.twoCoinvariantEquiv_symm

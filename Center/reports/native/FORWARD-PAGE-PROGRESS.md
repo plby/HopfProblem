@@ -15,13 +15,14 @@ under Done without a hash is the commit that carries that line.
 - N03a — pieces, inclusions, projection (ForwardPageGeometry): 35f020ad
 - N03b — based squares, cap lattice, marked group values (ForwardPageGeometry): 02426461
 - N03c — inverseImage_pathConnected (ForwardPageGeometry): 7f7b7c36
-- N03d — degree-zero unit and its invertibility (ForwardPageGeometry)
+- N03d — degree-zero unit and its invertibility (ForwardPageGeometry): 88342def
+- N06 — invariant and coinvariant coordinates (LatticeTableHigher)
 
 ## In progress
-- N06 — invariants and coinvariants in Center/Native/LatticeTableHigher.lean
+- N06a — volume coinvariants (LatticeTableHigher)
 
 ## Next
-- N06a
+- final gate and receipt
 
 ## Blocked
 - none
@@ -35,3 +36,5 @@ under Done without a hash is the commit that carries that line.
   `TopCat.ConstantSheaf.pushforwardHom_isIso` (connected open basis with connected inverse
   images, `inverseImage_pathConnected`) on the base, locally connected as `S²`; the recorded
   body of `degreeZeroUnit_isIso` is kept, with `have` in place of `letI`.
+- N06: `LatticeTableHigher.lean` has no `noncomputable section`, so the two quotient
+  equivalences are declared `noncomputable def` (types and names as recorded).
