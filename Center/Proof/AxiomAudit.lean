@@ -95,6 +95,7 @@ import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
+import Center.Native.CuspFibre.StalkEvaluation
 import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
@@ -5797,3 +5798,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N48 (native cusp stalk) -/
+#check @Center.Native.CuspFibre.nativeDirectImage
+#print axioms Center.Native.CuspFibre.nativeDirectImage
+#check @Center.Native.CuspFibre.nativeStalkEvaluation
+#print axioms Center.Native.CuspFibre.nativeStalkEvaluation
+#check @Center.Native.CuspFibre.nativeStalkEquivAll
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll
+#check @Center.Native.CuspFibre.nativeStalkEquivAll_evaluation
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_evaluation
+#check @Center.Native.CuspFibre.nativeStalkEquivAll_succ
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_succ
+#print axioms Center.Native.CuspFibre.nativeStalkEvaluation_isIso

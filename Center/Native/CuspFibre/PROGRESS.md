@@ -44,11 +44,17 @@ census record extracts).
   `stalkToFibre_cofinalSingularGerm`.  The earlier proposed T2/T1 return is moot: the re-frozen
   record carries `[T2Space X] [T1Space Y]`.
 
+  Commit e6355a56.
+- B48 (N48 complete, 5/5): `nativeDirectImage`, `nativeStalkEvaluation`, `nativeStalkEquivAll`,
+  `nativeStalkEquivAll_evaluation`, `nativeStalkEquivAll_succ` in the new file
+  `Center/Native/CuspFibre/StalkEvaluation.lean` (commit titled "identify the native cusp stalk
+  in every degree"); instance `nativeStalkEvaluation_isIso`.
+
 ### In progress
-- B48 (N48): next.
+- B49 (N49, `Lib/Geometry/Toric/A2/NearbySections.lean`): next.
 
 ### Next
-- N48 (`Center/Native/CuspFibre/StalkEvaluation.lean`), N49, N50, N52.
+- N49, N50, N52.
 
 ## Done (node ids, files, commits)
 - N01 `Lib/Geometry/Toric/A2/Model.lean` — 1006a6f3
