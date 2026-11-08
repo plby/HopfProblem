@@ -97,3 +97,40 @@ Steps (status, commit):
 3. Environment diff after, final checks, receipt commit: done (receipt section "B1 move
    (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`, commit "docs(Center): receipt of the B1 move"). Nothing
    left of the B1 move.
+
+## Continuation: seat `stage6-simplify-S1-2` (started 2026-11-08T21:59+01:00)
+
+Branch `seat/stage6-simplify-S1-2` from `seat/stage6-cone-sheaf-naturality @ c0242c33` (verified
+`git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4`). Wang ledger SHA-256
+`6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b` (verified). Brief
+`/home/goblin/seats/stage6-simplify-S1-2/SEAT.md`; Lake only through
+`/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple. Scratch (probes,
+logs, `lean.sh`/`lake.sh` env wrappers, `mkprobe.py`, `mkax.py`, `addaudit.py`):
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/`. All five nodes go to the new file
+`Center/Native/FinitePointSpecialization.lean` (registered in `Center.lean`, probes in
+`Center/Proof/AxiomAudit.lean`).
+
+Updated 2026-11-08T23:20+01:00 (all nodes done).
+
+### Done
+
+- N14 (W14): `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`,
+  `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`,
+  `epsilon`, `epsilon_apply`. Commit: `3909ab30`.
+- N15 (W15): the 17 outputs (`puncture` … `sliceEvaluation_change`). `nu` is evaluation at the
+  chosen punctured point `puncturedPoint` of `sliceEvaluation`; `sliceEvaluation_eq` (independence
+  of the point), bijectivity through `toLocalSystem` + `translateSection` (r ≥ 1) and
+  `zeroClass` + `constantClass` (r = 0); `specialization_square` through `sliceHomotopy`.
+  Commit: `70ea9fc4`.
+- N16 (W16): `specialization_injective`, `specialization_range`. Commit: `29843f5f`.
+- N18 (W18): the nine outputs. Commit: `9683396b`.
+- N19 (W19): `extends_iff`, `both_finite_conditions_1/2/3`. Commit: `b30655b8`.
+
+### Next
+
+Nothing: all five nodes done; final gates green (receipt section "Final checks (seat
+`stage6-simplify-S1-2`, at the N19 commit)"). Updated 2026-11-08T23:20+01:00.
+
+### Blocked
+
+Nothing.

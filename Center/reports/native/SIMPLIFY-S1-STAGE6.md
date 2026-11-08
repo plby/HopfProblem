@@ -491,3 +491,188 @@ signatures, 0 errors (`spotcheck.lean` in scratch). No file containing an active
 Order note: the brief's "build the Unused file, then delete the Lib text" cannot be run literally
 (the same names in both modules collide once `Unused.<module>` imports the Lib module), so per
 module the Unused file was written, the Lib text deleted, and then both built.
+
+## Continuation: seat `stage6-simplify-S1-2` (2026-11-08)
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-simplify-S1-2`, branch
+`seat/stage6-simplify-S1-2`, from `seat/stage6-cone-sheaf-naturality @ c0242c33` (whose base is
+`center/native @ a3544ccf`).
+
+Verified before editing: `git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4`;
+`sha256sum CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md` =
+`6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b` (the frozen GO hash). The
+cone-points supplier records are quoted in the S1 records at the cone-points ledger's old hash
+`eb598e20…`; that ledger is now at `a00e01106754e843d1703bf96b0ceafdca45cad6690df92d6c73ab2db6717121`
+(the 2026-11-08 signature synchronisation, which did not touch N42–N46h). The landed supplier
+declarations at `c0242c33` are consumed as they are (ruling (f)).
+
+Destination of all five nodes: the new legacy-header CHARGED file
+`Center/Native/FinitePointSpecialization.lean` with exactly the recorded imports
+(`Center.Native.FinitePointCharts`, `Center.Native.FinitePointWang`,
+`Lib.Topology.Sheaves.ConstantCohomologyNaturality`, `Lib.Topology.Sheaves.EquivariantSliceComparison`)
+and openings; registered in `Center.lean`; every output probed in `Center/Proof/AxiomAudit.lean`.
+Focused check per boundary: `lake.sh build Center.Native.FinitePointSpecialization`, the signature
+probe generated from the ledger record (`example : ∀ <binders>, <type> := @<name>` and `rfl` checks
+of recorded bodies, in the recorded openings), and `#print axioms` of every output.
+
+### Boundaries
+
+| Node | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| N14 | `3909ab30` | `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`, `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`, `epsilon`, `epsilon_apply` | build ✔ (9206 jobs), probe ✔ (12 checks; the recorded body of `integerCoefficients` copied verbatim) | within `[propext, Classical.choice, Quot.sound]` (`integerCoefficients`: `[propext, Quot.sound]`) |
+
+| N15 | `70ea9fc4` | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation`, `nu_restrict`, `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization`, `specialization_square`, `specialization_unique`, `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | build ✔ (9206 jobs), probe ✔ (22 checks, including `rfl` against the recorded bodies of `puncture`, `PuncturedSections`, `nearbyPresheaf`, `nearbyUnit`, `specialization`; the recorded `by sorry` proof fields of `nearbyPresheaf`/`nearbyUnit` are filled by proofs) | within `[propext, Classical.choice, Quot.sound]` |
+| N16 | `29843f5f` | `specialization_injective`, `specialization_range` | build ✔ (9206 jobs), probe ✔ (2 checks) | within `[propext, Classical.choice, Quot.sound]` |
+| N18 | `9683396b` | `regularGenerator`, `regularGenerator_one`, `regularGenerator_two`, `regularGenerator_three`, `tau`, `tau_regularEvaluation`, `extensionSubgroup`, `regularRestriction`, `regularRestriction_square` | build ✔ (9206 jobs), probe ✔ (11 checks, `rfl` against the recorded bodies of `tau`, `extensionSubgroup`) | within `[propext, Classical.choice, Quot.sound]` |
+| N19 | `b30655b8` | `extends_iff`, `both_finite_conditions_1`, `both_finite_conditions_2`, `both_finite_conditions_3` | build ✔ (9206 jobs), probe ✔ (4 checks) | within `[propext, Classical.choice, Quot.sound]` |
+
+N14 notes: the inclusion of the central fibre into the preimage of a disc is a homotopy equivalence
+with inverse the retraction (`fibreHomotopyEquiv`, from the landed `contraction`,
+`retraction_inclusion`); with `comparison_naturality` the neighbourhood evaluation is an isomorphism
+over every disc (`neighborhoodEvaluation_isIso`), and `cofinalEvaluation_isIso` makes the canonical
+evaluation an isomorphism in every degree (`canonicalEvaluation_isIso`); the positive-degree
+statement follows by `canonicalEvaluation_positive`. `integerCohomology` is the homology of the
+coefficient isomorphism of cochain complexes (`coefficientIso`), `epsilon` the composite of
+evaluation, comparison, `integerCohomology` and pullback along `fibreHomeo`; both `_apply` lemmas
+are `rfl`.
+
+N15 notes. `sliceEvaluation z` is the slice formula of `nu_fibre_evaluation` (germ at `[z]`,
+canonical evaluation, comparison, pullback along `fibreAtMap z`). Near any point a section of
+`Rʳf_*ℤ` is represented by a class on a preimage (`exists_localClass`: degree zero by
+`R⁰f_* = f_*`, `zeroClass`; positive degree by `exists_localRepresentative` and
+`neighborhoodEvaluation_openComparison`), and at such points the evaluation is the singular
+pullback of the comparison of that class along the slice (`pointEvaluation_eq_of_class`). Slices
+over a small free disc are homotopic (`sliceMap_homotopic`), so the evaluation is locally constant
+in `z`; the punctured disc is connected (image of `ℂ ∖ {0}` under a radial map and the hyperbolic
+exponential, `isPreconnected_punctured`), so it is independent of `z` (`sliceEvaluation_eq`).
+Translating `z` by the stabiliser pulls back along the cyclic action (`sliceEvaluation_change`,
+from `fibreAt_smul`), so the value is invariant. `nu` is the evaluation at a chosen punctured point;
+bijective onto the invariants: positive degree through the landed local-system isomorphism
+`regularComparisonData`/`comparisonHom_isIso` restricted to the trace of the punctured disc on the
+regular locus (`toLocalSystem`) and a cyclic-component argument (evaluation on the lifted disc,
+whose stabiliser is generated by `gen i`: `section_eq_zero`, `translateSection`); degree zero
+through `zeroClass` and the constancy of locally constant functions on the connected preimage
+(`liftMap_surjective`, `constantClass`). `nearbyCoordinates` is the stalk map of the compatible
+evaluations `nearbyEvaluation` (through any disc inside the neighbourhood, `nu_res_eq`), an
+isomorphism by `cofinalEvaluation_isIso`. `specialization_square`: represent the germ by a class on
+the preimage of a disc; the slice through the chosen punctured point and the central slice
+`x ↦ [(pᵢ, x)] = fibreHomeo (orbitMap x)` are homotopic in that preimage by the radial contraction
+of the disc (`sliceHomotopy`). This uses neither the cellular comparison nor the sheaf-level
+`EquivariantSliceComparison.sheaf_slice_comparison` (the direct homotopy is shorter).
+
+N16 notes: injectivity from `specialization_square`, the manifold-route injectivity
+`Cohomology.coverPullback_injective_manifold` (P066) and `epsilon`; the range equality from
+`specialization_square` and surjectivity of `epsilon`.
+
+N18 notes (the period identity of P075c). `regularGenerator b` is the integral class of the
+generator `(torusInvariantsEquivInt b).symm 1` of `Hᵇ(T⁴; ℤ)^Γ`. The universal-coefficient
+evaluation `torusCohomologyDual` of a `ULift ℤ` class is the integral evaluation of its integral
+class (`torusCohomologyDual_eq_evaluation`, on representatives, with the retained N17 input
+`SingularCohomologyCoverTransfer.evaluation_positive`); the dual coordinates of the generator are
+the fixed vectors `vγ`, `q`, `γuw` (`torusInvariantsEquivVectors_symm_dual`); the periods of `γ`, `q`,
+`h` on the coordinate homology classes are the same vectors (`gamma_period`, `q_period`,
+`h_period`, from `characterClass_period`, `wedgeTwo_period`, `wedgeThree_period`); a class of the
+torus is determined by its periods (`coh_eq_of_periods`). `tau_regularEvaluation` is the
+expansion of an invariant in the generator. `regularRestriction` is the restriction from the regular
+open; `regularRestriction_square` evaluates the restricted section at the chosen punctured point as
+the stalk map of the regular comparison data there, which is the invariant coordinate of the
+global regular section (`regularSectionsEquivInvariants_val`).
+
+N19 notes. `extends_iff`: a germ at `bᵢ` is the germ of a section over a disc
+(`exists_germ_eq`, `radius_cofinal`); by `specialization_germ` and `regularRestriction_square` the
+two `ν`-coordinates agree, and `ν` is injective. `both_finite_conditions_*`: `map τ (comap τ L₀ ⊓
+comap τ L₁) = range τ ⊓ L₀ ⊓ L₁` with `range τ` the generator line (`range_tau`) and
+`Lᵢ = invariantsᵢ ⊓ range coverPullbackᵢ` (`specialization_range`); the generator line lies in both
+invariant lattices (`common_lines`), so the result is the intersection of the two line images
+(`line_intersection_N18e/f/g`: `3ℤγ ∩ 4ℤγ`, `ℤq ∩ 2ℤq`, `ℤh ∩ 2ℤh`), computed by
+`span_smul_inf_span_smul` in the torsion-free directions `γ, q, h`.
+
+### Returns
+
+None. No type, visibility, API or dependency mismatch with the frozen records; no statement found
+false. The only deviations from the recorded text are permitted fills: the `by sorry` proof fields
+of the recorded bodies of `nearbyPresheaf` (`map_id`, `map_comp`) and `nearbyUnit` (`naturality`)
+are proved; the bodies' data are verbatim.
+
+### Mirror-record aliasing (cone-points ledger, SHA-256 `a00e0110…6717121`)
+
+Every signature of the eighteen cone-points mirror records was elaborated, in that record's own
+`open`/namespace header, as `example : ∀ <binders>, <type> := @<name>` against the declarations of
+this file (`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/cpmirror.lean`, generated
+by `mkcpprobe.py`; 42 checks, exit 0). Each mirror record is therefore realised by the same-named
+declaration with the same statement:
+
+| Mirror record | Realising declarations (`Center.Native.FinitePoint.Specialization.*`) | S1 node |
+|---|---|---|
+| N45a | `directImage`, `Stalk`, `cofinal_evaluation` | N14 |
+| N45b | `positive_evaluation_isIso` | N14 |
+| N45c | `zero_evaluation_isIso` | N14 |
+| N45e | `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`, `epsilon`, `epsilon_apply` | N14 |
+| N47a | `puncture`, `puncture_le`, `puncture_mono`, `PuncturedSections`, `nu`, `nu_fibre_evaluation` | N15 |
+| N47b | `nu_restrict` | N15 |
+| N47c | `nearbyPresheaf`, `nearbyUnit`, `nearbyCoordinates`, `nearbyCoordinates_germ`, `specialization` | N15 |
+| N47d | `specialization_square` | N15 |
+| N47e | `specialization_unique` | N15 |
+| N47f | `sliceEvaluation`, `sliceEvaluation_nu`, `sliceEvaluation_change` | N15 |
+| N47g | `specialization_injective` | N16 |
+| N47h | `specialization_range` | N16 |
+| N48a | `regularGenerator`, `regularGenerator_one`, `regularGenerator_two`, `regularGenerator_three`, `tau`, `tau_regularEvaluation`, `extensionSubgroup` | N18 |
+| N48f | `regularRestriction`, `regularRestriction_square` | N18 |
+| N48b | `extends_iff` | N19 |
+| N48c | `both_finite_conditions_1` | N19 |
+| N48d | `both_finite_conditions_2` | N19 |
+| N48e | `both_finite_conditions_3` | N19 |
+
+The predecessor lists differ from the mirror records as the Wang textbook says (P075a): N47d does not
+use the cellular N26h, N47g uses P066 (`coverPullback_injective_manifold`), N47h uses the Wang image
+tables; in addition this realisation of N47d uses neither N46h nor N41a/N41c but the direct radial
+homotopy of slices (`sliceHomotopy`).
+
+### Final checks (seat `stage6-simplify-S1-2`, at the N19 commit)
+
+All through `/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple exported.
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (10222 jobs).`; 10284 `#print axioms` lists in the build output,
+  every one within `[propext, Classical.choice, Quot.sound]` (9956 full, 266 `[propext, Quot.sound]`,
+  57 `[propext]`, 5 `[Quot.sound]`; 44 declarations without axioms; no `sorryAx`); the 42 new
+  outputs among them.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9765 jobs).`
+- Isolation greps (`--include='*.lean'`): nothing in `Lib/` imports Shared/Hopf/Center/W4W1/Unused;
+  nothing in `Shared/` imports Hopf/Center; nothing in `Center/` imports Hopf — all empty. No new
+  FREE file. No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in the new file.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check c0242c33 HEAD` — clean.
+- Closure (`lake.sh env lean --run scripts/closure_count.lean Center.Native.FinitePointSpecialization <c> <prefix>`;
+  the module is the one holding the outputs — `Center.Native.FinitePointWang` does not contain them):
+  - `both_finite_conditions_1`: 79002 constants, 0 from `Shared.Proof.LCP`, 0 from `Hopf`;
+  - `both_finite_conditions_2`: 79075 constants, 0 / 0;
+  - `both_finite_conditions_3`: 79095 constants, 0 / 0;
+  - `specialization_square`: 71491 constants, 0 / 0;
+  - `extends_iff`: 76426 constants, 0 / 0.
+
+### Simpler mathematics
+
+1. **Positive degrees only for `nu` and the specialization** (best). The consumers N18/N19 use
+   `nu`, `specialization` and `sliceEvaluation` only in degrees `b + 1 = 1, 2, 3`. The frozen
+   signatures quantify over every `r`, which forces a separate degree-zero argument
+   (`zeroClass`, `liftMap`, `constantClass`, `sliceEvaluation_zero_eq`, about 180 lines) because the
+   landed local-system comparison `regularComparisonData` exists only in positive degree. Restating
+   N15–N16 for `r + 1` (or for `b : Fin 3`) deletes that branch with no loss downstream.
+2. **Cyclic components by the landed Lib lemma.** `section_eq_zero` and `translateSection` (about
+   120 lines) are the special case of `PrincipalCoverLocalSystem.CyclicComponentData.sectionsEquiv`
+   (`Lib/Topology/Sheaves/PrincipalCoverLocalSystem/CyclicComponentSections.lean`, landed); it is
+   not in the recorded import closure of this file. A Stage-5 import amendment would let `nu` be
+   `toLocalSystem ≫ sectionsEquiv` directly.
+3. **No sheaf-level slice comparison.** The specialization equality needs only that the slice through
+   a punctured point and the central slice are homotopic inside the preimage of the disc (radial
+   contraction) and singular-cohomology homotopy invariance, combined with a local representative of
+   the germ; the sheaf-level `EquivariantSliceComparison` (N46h) and the central-slice homotopy
+   equivalence are not needed for S1. They remain correct landed inputs; for this packet they could
+   be dropped from the dependency list.
+4. **Period identity from `TorusCohomologyRing`.** `regularGenerator_one/two/three` (the P004a period
+   identity, about 150 lines with `torusCohomologyDual_eq_evaluation`) would be a few lines from the
+   landed `Center/Native/TorusCohomologyRing.lean` (`paperGradedMarking_dual_two/three`,
+   `coefficientNormalization_evaluation`), again outside the recorded import closure.
+
+Model and effort: Claude Opus 5.5, effort high (stated also in the final message).

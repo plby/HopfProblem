@@ -103,6 +103,7 @@ import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
 import Center.Native.FinitePointWang
+import Center.Native.FinitePointSpecialization
 import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
@@ -5890,3 +5891,92 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk
 #check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
 #print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv_symm
+/-! ## `Center.Native.FinitePointSpecialization` (N14) -/
+#check @Center.Native.FinitePoint.Specialization.directImage
+#print axioms Center.Native.FinitePoint.Specialization.directImage
+#check @Center.Native.FinitePoint.Specialization.Stalk
+#print axioms Center.Native.FinitePoint.Specialization.Stalk
+#check @Center.Native.FinitePoint.Specialization.cofinal_evaluation
+#print axioms Center.Native.FinitePoint.Specialization.cofinal_evaluation
+#check @Center.Native.FinitePoint.Specialization.positive_evaluation_isIso
+#print axioms Center.Native.FinitePoint.Specialization.positive_evaluation_isIso
+#check @Center.Native.FinitePoint.Specialization.zero_evaluation_isIso
+#print axioms Center.Native.FinitePoint.Specialization.zero_evaluation_isIso
+#check @Center.Native.FinitePoint.Specialization.integerCoefficients
+#print axioms Center.Native.FinitePoint.Specialization.integerCoefficients
+#check @Center.Native.FinitePoint.Specialization.integerCohomology
+#print axioms Center.Native.FinitePoint.Specialization.integerCohomology
+#check @Center.Native.FinitePoint.Specialization.integerCohomology_apply
+#print axioms Center.Native.FinitePoint.Specialization.integerCohomology_apply
+#check @Center.Native.FinitePoint.Specialization.epsilon
+#print axioms Center.Native.FinitePoint.Specialization.epsilon
+#check @Center.Native.FinitePoint.Specialization.epsilon_apply
+#print axioms Center.Native.FinitePoint.Specialization.epsilon_apply
+/-! ## `Center.Native.FinitePointSpecialization` (N15) -/
+#check @Center.Native.FinitePoint.Specialization.puncture
+#print axioms Center.Native.FinitePoint.Specialization.puncture
+#check @Center.Native.FinitePoint.Specialization.puncture_le
+#print axioms Center.Native.FinitePoint.Specialization.puncture_le
+#check @Center.Native.FinitePoint.Specialization.puncture_mono
+#print axioms Center.Native.FinitePoint.Specialization.puncture_mono
+#check @Center.Native.FinitePoint.Specialization.PuncturedSections
+#print axioms Center.Native.FinitePoint.Specialization.PuncturedSections
+#check @Center.Native.FinitePoint.Specialization.nu
+#print axioms Center.Native.FinitePoint.Specialization.nu
+#check @Center.Native.FinitePoint.Specialization.nu_fibre_evaluation
+#print axioms Center.Native.FinitePoint.Specialization.nu_fibre_evaluation
+#check @Center.Native.FinitePoint.Specialization.nu_restrict
+#print axioms Center.Native.FinitePoint.Specialization.nu_restrict
+#check @Center.Native.FinitePoint.Specialization.nearbyPresheaf
+#print axioms Center.Native.FinitePoint.Specialization.nearbyPresheaf
+#check @Center.Native.FinitePoint.Specialization.nearbyUnit
+#print axioms Center.Native.FinitePoint.Specialization.nearbyUnit
+#check @Center.Native.FinitePoint.Specialization.nearbyCoordinates
+#print axioms Center.Native.FinitePoint.Specialization.nearbyCoordinates
+#check @Center.Native.FinitePoint.Specialization.nearbyCoordinates_germ
+#print axioms Center.Native.FinitePoint.Specialization.nearbyCoordinates_germ
+#check @Center.Native.FinitePoint.Specialization.specialization
+#print axioms Center.Native.FinitePoint.Specialization.specialization
+#check @Center.Native.FinitePoint.Specialization.specialization_square
+#print axioms Center.Native.FinitePoint.Specialization.specialization_square
+#check @Center.Native.FinitePoint.Specialization.specialization_unique
+#print axioms Center.Native.FinitePoint.Specialization.specialization_unique
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation_nu
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_nu
+#check @Center.Native.FinitePoint.Specialization.sliceEvaluation_change
+#print axioms Center.Native.FinitePoint.Specialization.sliceEvaluation_change
+/-! ## `Center.Native.FinitePointSpecialization` (N16) -/
+#check @Center.Native.FinitePoint.Specialization.specialization_injective
+#print axioms Center.Native.FinitePoint.Specialization.specialization_injective
+#check @Center.Native.FinitePoint.Specialization.specialization_range
+#print axioms Center.Native.FinitePoint.Specialization.specialization_range
+/-! ## `Center.Native.FinitePointSpecialization` (N18) -/
+#check @Center.Native.FinitePoint.Specialization.regularGenerator
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_one
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_one
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_two
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_two
+#check @Center.Native.FinitePoint.Specialization.regularGenerator_three
+#print axioms Center.Native.FinitePoint.Specialization.regularGenerator_three
+#check @Center.Native.FinitePoint.Specialization.tau
+#print axioms Center.Native.FinitePoint.Specialization.tau
+#check @Center.Native.FinitePoint.Specialization.tau_regularEvaluation
+#print axioms Center.Native.FinitePoint.Specialization.tau_regularEvaluation
+#check @Center.Native.FinitePoint.Specialization.extensionSubgroup
+#print axioms Center.Native.FinitePoint.Specialization.extensionSubgroup
+#check @Center.Native.FinitePoint.Specialization.regularRestriction
+#print axioms Center.Native.FinitePoint.Specialization.regularRestriction
+#check @Center.Native.FinitePoint.Specialization.regularRestriction_square
+#print axioms Center.Native.FinitePoint.Specialization.regularRestriction_square
+/-! ## `Center.Native.FinitePointSpecialization` (N19) -/
+#check @Center.Native.FinitePoint.Specialization.extends_iff
+#print axioms Center.Native.FinitePoint.Specialization.extends_iff
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_1
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_1
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_2
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
+#check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+#print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
