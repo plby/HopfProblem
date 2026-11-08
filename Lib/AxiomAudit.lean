@@ -17632,3 +17632,125 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.intersection_fundamental_representative
 #check PoincareDuality.intersection_cap_representative
 #print axioms PoincareDuality.intersection_cap_representative
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions` -/
+
+#check PoincareDuality.localPull_comp
+#print axioms PoincareDuality.localPull_comp
+#check PoincareDuality.localPull_cancel
+#print axioms PoincareDuality.localPull_cancel
+#check PoincareDuality.singularHomologyMap_bijective_of_homeomorph
+#print axioms PoincareDuality.singularHomologyMap_bijective_of_homeomorph
+#check PoincareDuality.isCompactSupportDuality_iff_of_homeomorph
+#print axioms PoincareDuality.isCompactSupportDuality_iff_of_homeomorph
+#check PoincareDuality.relativeCohomology_univ_subsingleton
+#print axioms PoincareDuality.relativeCohomology_univ_subsingleton
+#check PoincareDuality.chains_subsingleton_of_isEmpty
+#print axioms PoincareDuality.chains_subsingleton_of_isEmpty
+#check PoincareDuality.homology_subsingleton_of_isEmpty
+#print axioms PoincareDuality.homology_subsingleton_of_isEmpty
+#check PoincareDuality.compactSupport_subsingleton_of_isEmpty
+#print axioms PoincareDuality.compactSupport_subsingleton_of_isEmpty
+#check PoincareDuality.isCompactSupportDuality_of_isEmpty
+#print axioms PoincareDuality.isCompactSupportDuality_of_isEmpty
+#check PoincareDuality.inclusion_isOpenEmbedding
+#print axioms PoincareDuality.inclusion_isOpenEmbedding
+#check PoincareDuality.localPull_inclusion_restrictOrientation
+#print axioms PoincareDuality.localPull_inclusion_restrictOrientation
+#check PoincareDuality.intersectionLeft_eq
+#print axioms PoincareDuality.intersectionLeft_eq
+#check PoincareDuality.intersectionRight_eq
+#print axioms PoincareDuality.intersectionRight_eq
+#check PoincareDuality.limitDualityMap_intersectionLeft
+#print axioms PoincareDuality.limitDualityMap_intersectionLeft
+#check PoincareDuality.limitDualityMap_intersectionRight
+#print axioms PoincareDuality.limitDualityMap_intersectionRight
+#check PoincareDuality.zsmul_negOnePow_bijective
+#print axioms PoincareDuality.zsmul_negOnePow_bijective
+#check PoincareDuality.zsmul_negOnePow_injective
+#print axioms PoincareDuality.zsmul_negOnePow_injective
+#check PoincareDuality.neg_bijective_addMonoidHom
+#print axioms PoincareDuality.neg_bijective_addMonoidHom
+#check PoincareDuality.leftHomologyMap_limitDualityMap
+#print axioms PoincareDuality.leftHomologyMap_limitDualityMap
+#check PoincareDuality.rightHomologyMap_limitDualityMap
+#print axioms PoincareDuality.rightHomologyMap_limitDualityMap
+#check PoincareDuality.union_limitDualityMap_bijective_succ
+#print axioms PoincareDuality.union_limitDualityMap_bijective_succ
+#check PoincareDuality.union_limitDualityMap_bijective_zero
+#print axioms PoincareDuality.union_limitDualityMap_bijective_zero
+#check PoincareDuality.duality_of_union
+#print axioms PoincareDuality.duality_of_union
+#check PoincareDuality.exists_index_of_isCompact
+#print axioms PoincareDuality.exists_index_of_isCompact
+#check PoincareDuality.cycle_boundary_inducedChain
+#print axioms PoincareDuality.cycle_boundary_inducedChain
+#check PoincareDuality.exists_homology_stage
+#print axioms PoincareDuality.exists_homology_stage
+#check PoincareDuality.exists_homology_stage_eq_zero
+#print axioms PoincareDuality.exists_homology_stage_eq_zero
+#check PoincareDuality.extendCompactSupport_inclusion
+#print axioms PoincareDuality.extendCompactSupport_inclusion
+#check PoincareDuality.exists_compactSupport_stage
+#print axioms PoincareDuality.exists_compactSupport_stage
+#check PoincareDuality.exists_compactSupport_stage_eq_zero
+#print axioms PoincareDuality.exists_compactSupport_stage_eq_zero
+#check PoincareDuality.duality_of_increasingUnion
+#print axioms PoincareDuality.duality_of_increasingUnion
+#check PoincareDuality.subOpens
+#print axioms PoincareDuality.subOpens
+#check PoincareDuality.subOpensHomeomorph
+#print axioms PoincareDuality.subOpensHomeomorph
+#check PoincareDuality.duality_subOpens_of_le
+#print axioms PoincareDuality.duality_subOpens_of_le
+#check PoincareDuality.dualityOpens_union
+#print axioms PoincareDuality.dualityOpens_union
+#check PoincareDuality.dualityOpens_iSup
+#print axioms PoincareDuality.dualityOpens_iSup
+#check PoincareDuality.dualityOpens_of_eq_empty
+#print axioms PoincareDuality.dualityOpens_of_eq_empty
+#check PoincareDuality.duality_of_top
+#print axioms PoincareDuality.duality_of_top
+#check PoincareDuality.relativeHomology_ball_subsingleton
+#print axioms PoincareDuality.relativeHomology_ball_subsingleton
+#check PoincareDuality.relativeHomologyBallEquiv
+#print axioms PoincareDuality.relativeHomologyBallEquiv
+#check PoincareDuality.relativeHomology_ball_projective
+#print axioms PoincareDuality.relativeHomology_ball_projective
+#check PoincareDuality.relativeCohomology_ball_subsingleton
+#print axioms PoincareDuality.relativeCohomology_ball_subsingleton
+#check PoincareDuality.dualityMap_bijective_of_acyclic
+#print axioms PoincareDuality.dualityMap_bijective_of_acyclic
+#check PoincareDuality.exists_finset_convexHull
+#print axioms PoincareDuality.exists_finset_convexHull
+#check PoincareDuality.IsChartConvexOpen
+#print axioms PoincareDuality.IsChartConvexOpen
+#check PoincareDuality.IsChartConvexOpen.inf
+#print axioms PoincareDuality.IsChartConvexOpen.inf
+#check PoincareDuality.duality_of_isChartConvexOpen
+#print axioms PoincareDuality.duality_of_isChartConvexOpen
+#check PoincareDuality.partialSups_inf_right
+#print axioms PoincareDuality.partialSups_inf_right
+#check PoincareDuality.duality_partialSups_chartConvex
+#print axioms PoincareDuality.duality_partialSups_chartConvex
+#check PoincareDuality.eq_iSup_partialSups_of_iUnion
+#print axioms PoincareDuality.eq_iSup_partialSups_of_iUnion
+#check PoincareDuality.duality_of_subset_source
+#print axioms PoincareDuality.duality_of_subset_source
+#check PoincareDuality.isCompactSupportDuality
+#print axioms PoincareDuality.isCompactSupportDuality
+#check PoincareDuality.limitDualityMap_bijective
+#print axioms PoincareDuality.limitDualityMap_bijective
+#check PoincareDuality.compactSupport_subsingleton_of_lt
+#print axioms PoincareDuality.compactSupport_subsingleton_of_lt
+#check PoincareDuality.poincare_structure_constructor
+#print axioms PoincareDuality.poincare_structure_constructor
+#check PoincareDuality.ofCompact_top_bijective
+#print axioms PoincareDuality.ofCompact_top_bijective
+#check PoincareDuality.cohomologyRestriction_bijective_of_eq
+#print axioms PoincareDuality.cohomologyRestriction_bijective_of_eq
+#check PoincareDuality.isPoincareDuality
+#print axioms PoincareDuality.isPoincareDuality
+#check PoincareDuality.isPoincareDuality_of_compactSpace
+#print axioms PoincareDuality.isPoincareDuality_of_compactSpace

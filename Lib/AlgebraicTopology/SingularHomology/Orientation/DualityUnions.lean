@@ -36,7 +36,8 @@ product with the fundamental class `H^k(M) → H_{n-k}(M)` is bijective (Theorem
 * `PoincareDuality.duality_of_union`, `PoincareDuality.duality_of_increasingUnion`.
 * `PoincareDuality.isCompactSupportDuality`, `PoincareDuality.limitDualityMap_bijective`,
   `PoincareDuality.compactSupport_subsingleton_of_lt`.
-* `PoincareDuality.isPoincareDuality`, `PoincareDuality.poincare_structure_constructor`.
+* `PoincareDuality.isPoincareDuality`, `isPoincareDuality_of_compactSpace`,
+  `PoincareDuality.poincare_structure_constructor`.
 
 ## References
 
@@ -901,5 +902,202 @@ theorem duality_of_isChartConvexOpen (hn : 2 ≤ n) (μ : Orientation M n)
   exact relativeCohomology_ball_subsingleton hn hC.1 hc q (by omega)
 
 end ChartConvexOpen
+
+/-! ### Chart domains and second countable manifolds -/
+
+section Charts
+
+theorem partialSups_inf_right {α : Type} [Order.Frame α] (f : ℕ → α) (b : α) (k : ℕ) :
+    partialSups f k ⊓ b = partialSups (fun i => f i ⊓ b) k := by
+  induction k with
+  | zero => rw [partialSups_zero, partialSups_zero]
+  | succ k ih =>
+    rw [← Order.succ_eq_add_one, partialSups_succ, partialSups_succ, inf_sup_right, ih]
+
+variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [T2Space M]
+
+/-- Duality for finite unions of chart-convex open sets of one chart. -/
+theorem duality_partialSups_chartConvex (hn : 2 ≤ n) (μ : Orientation M n)
+    (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (k : ℕ) :
+    ∀ G : ℕ → TopologicalSpace.Opens M, (∀ i, IsChartConvexOpen e (G i)) →
+      IsCompactSupportDuality hn (restrictOrientation μ (partialSups G k)) := by
+  induction k with
+  | zero =>
+    intro G hG
+    rw [partialSups_zero]
+    exact duality_of_isChartConvexOpen hn μ (hG 0)
+  | succ k ih =>
+    intro G hG
+    rw [← Order.succ_eq_add_one, partialSups_succ]
+    refine dualityOpens_union hn μ _ _ (ih G hG) (duality_of_isChartConvexOpen hn μ (hG _)) ?_
+    rw [partialSups_inf_right]
+    exact ih _ (fun i => (hG i).inf (hG _))
+
+omit [T2Space M] in
+theorem eq_iSup_partialSups_of_iUnion {W : TopologicalSpace.Opens M}
+    (G : ℕ → TopologicalSpace.Opens M) (hG : (⋃ i, (G i : Set M)) = W) :
+    W = ⨆ k, partialSups G k := by
+  rw [iSup_partialSups_eq]
+  apply TopologicalSpace.Opens.ext
+  rw [TopologicalSpace.Opens.coe_iSup, hG]
+
+/-- **Duality for open subsets of a chart domain** (the accepted textbook P34). -/
+theorem duality_of_subset_source [SecondCountableTopology M] (hn : 2 ≤ n) (μ : Orientation M n)
+    (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (W : TopologicalSpace.Opens M)
+    (hW : (W : Set M) ⊆ e.source) : IsCompactSupportDuality hn (restrictOrientation μ W) := by
+  rcases (W : Set M).eq_empty_or_nonempty with h0 | hne
+  · exact dualityOpens_of_eq_empty hn μ W h0
+  have himg : IsOpen (e '' (W : Set M)) := e.isOpen_image_of_subset_source W.isOpen hW
+  have himgt : e '' (W : Set M) ⊆ e.target := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact e.map_source (hW hx)
+  have hball : ∀ x : W, ∃ r > 0, Metric.ball (e x) r ⊆ e '' (W : Set M) :=
+    fun x => Metric.isOpen_iff.mp himg (e x) ⟨x, x.2, rfl⟩
+  choose r hr hrW using hball
+  let B : W → TopologicalSpace.Opens M := fun x =>
+    ⟨e.symm '' Metric.ball (e x) (r x), e.symm.isOpen_image_of_subset_source Metric.isOpen_ball
+      (by rw [e.symm_source]; exact (hrW x).trans himgt)⟩
+  have hB : ∀ x, IsChartConvexOpen e (B x) := fun x =>
+    ⟨_, convex_ball _ _, Metric.isOpen_ball, (hrW x).trans himgt, rfl⟩
+  have hBW : ∀ x, ((B x : TopologicalSpace.Opens M) : Set M) ⊆ W := by
+    intro x
+    rintro _ ⟨y, hy, rfl⟩
+    obtain ⟨z, hz, rfl⟩ := hrW x hy
+    rw [e.left_inv (hW hz)]
+    exact hz
+  have hxB : ∀ x : W, (x : M) ∈ ((B x : TopologicalSpace.Opens M) : Set M) :=
+    fun x => ⟨e x, Metric.mem_ball_self (hr x), e.left_inv (hW x.2)⟩
+  have hunion : (⋃ x, ((B x : TopologicalSpace.Opens M) : Set M)) = W :=
+    Subset.antisymm (iUnion_subset hBW) (fun y hy => mem_iUnion.mpr ⟨⟨y, hy⟩, hxB ⟨y, hy⟩⟩)
+  obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
+    (fun x : W => ((B x : TopologicalSpace.Opens M) : Set M)) (fun x => (B x).isOpen)
+  have hTne : T.Nonempty := by
+    by_contra hT
+    rw [not_nonempty_iff_eq_empty] at hT
+    rw [hT, hunion] at hTU
+    simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at hTU
+    exact hne.ne_empty hTU.symm
+  obtain ⟨f, hf⟩ := hTc.exists_eq_range hTne
+  have hG : (⋃ i, ((B (f i) : TopologicalSpace.Opens M) : Set M)) = W := by
+    rw [← hunion, ← hTU, hf, biUnion_range]
+  rw [eq_iSup_partialSups_of_iUnion _ hG]
+  exact dualityOpens_iSup hn μ (partialSups fun i => B (f i)) (partialSups _).monotone
+    (fun k => duality_partialSups_chartConvex hn μ e k _ (fun i => hB _))
+
+end Charts
+
+/-! ### Poincaré duality -/
+
+/-- **Poincaré duality with compact supports** (Hatcher, Theorem 3.35): for a second countable
+oriented `n`-manifold, `n ≥ 2`, the limit duality maps `H^k_c(M) → H_{n-k}(M)` are bijective and
+`H^q_c(M)`, `H_q(M)` vanish for `q > n`. -/
+theorem isCompactSupportDuality {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [SecondCountableTopology M]
+    (hn : 2 ≤ n) (μ : Orientation M n) : IsCompactSupportDuality hn μ := by
+  rcases isEmpty_or_nonempty M with hM | hM
+  · exact isCompactSupportDuality_of_isEmpty hn μ
+  let S : M → TopologicalSpace.Opens M := fun x =>
+    ⟨(chartAt (EuclideanSpace ℝ (Fin n)) x).source, (chartAt (EuclideanSpace ℝ (Fin n)) x).open_source⟩
+  have hSU : (⋃ x, ((S x : TopologicalSpace.Opens M) : Set M)) = Set.univ :=
+    eq_univ_of_forall fun x => mem_iUnion.mpr ⟨x, mem_chart_source _ x⟩
+  obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
+    (fun x => ((S x : TopologicalSpace.Opens M) : Set M)) (fun x => (S x).isOpen)
+  have hTne : T.Nonempty := by
+    by_contra hT
+    rw [not_nonempty_iff_eq_empty] at hT
+    rw [hT, hSU] at hTU
+    simp only [mem_empty_iff_false, iUnion_of_empty, iUnion_empty] at hTU
+    obtain ⟨x⟩ := hM
+    exact (hTU.symm ▸ mem_univ x : x ∈ (∅ : Set M))
+  obtain ⟨f, hf⟩ := hTc.exists_eq_range hTne
+  set G : ℕ → TopologicalSpace.Opens M := fun i => S (f i) with hGdef
+  have hG : (⋃ i, ((G i : TopologicalSpace.Opens M) : Set M)) = (⊤ : TopologicalSpace.Opens M) := by
+    rw [TopologicalSpace.Opens.coe_top, ← hSU, ← hTU, hf, biUnion_range]
+  have hstage : ∀ k, IsCompactSupportDuality hn (restrictOrientation μ (partialSups G k)) := by
+    intro k
+    induction k with
+    | zero =>
+      rw [partialSups_zero]
+      exact duality_of_subset_source hn μ (chartAt _ (f 0)) (G 0) subset_rfl
+    | succ k ih =>
+      rw [← Order.succ_eq_add_one, partialSups_succ]
+      exact dualityOpens_union hn μ _ _ ih
+        (duality_of_subset_source hn μ (chartAt _ (f (Order.succ k))) _ subset_rfl)
+        (duality_of_subset_source hn μ (chartAt _ (f (Order.succ k))) _ inter_subset_right)
+  apply duality_of_top hn μ
+  rw [eq_iSup_partialSups_of_iUnion _ hG]
+  exact dualityOpens_iSup hn μ (partialSups G) (partialSups G).monotone hstage
+
+/-- The limit duality maps of a second countable oriented manifold are bijective. -/
+theorem limitDualityMap_bijective {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [SecondCountableTopology M]
+    (hn : 2 ≤ n) (μ : Orientation M n) (k l : ℕ) (h : k + l = n) :
+    Function.Bijective (limitDualityMap hn μ k l h) :=
+  (isCompactSupportDuality hn μ).1 k l h
+
+/-- Compactly supported cohomology vanishes above the dimension. -/
+theorem compactSupport_subsingleton_of_lt {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [SecondCountableTopology M]
+    (hn : 2 ≤ n) (μ : Orientation M n) (q : ℕ) (hq : n < q) :
+    Subsingleton (CompactlySupportedCohomology M q) :=
+  (isCompactSupportDuality hn μ).2.1 q hq
+
+set_option linter.defProp false in
+/-- The structure `IsPoincareDuality` from bijectivity of the absolute duality maps. -/
+def poincare_structure_constructor {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [CompactSpace M] (hn : 2 ≤ n)
+    (μ : Orientation M n)
+    (h : ∀ k l (hkl : k + l = n), Function.Bijective (absoluteDualityMap hn μ k l hkl)) :
+    IsPoincareDuality hn μ :=
+  ⟨h⟩
+
+/-- For a compact space, the canonical map `H^k(M, M ∖ M) → H^k_c(M)` is bijective. -/
+theorem ofCompact_top_bijective {M : Type} [TopologicalSpace M] [CompactSpace M] (k : ℕ) :
+    Function.Bijective (ofCompact M k ⊤) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro φ hφ
+    rw [ofCompact_eq_zero_iff] at hφ
+    obtain ⟨K', hK', h0⟩ := hφ
+    have hK'top : K' = ⊤ := top_le_iff.mp hK'
+    subst hK'top
+    rw [compactRestriction_eq, cohomologyRestriction_refl] at h0
+    exact h0
+  · intro x
+    obtain ⟨K, φ, rfl⟩ := exists_ofCompact_eq M k x
+    exact ⟨compactRestriction M k K ⊤ le_top φ, ofCompact_compactRestriction M k K ⊤ le_top φ⟩
+
+/-- Restriction along an equality of subsets is bijective in cohomology. -/
+theorem cohomologyRestriction_bijective_of_eq {X : Type} [TopologicalSpace X] {A A' : Set X}
+    (h : A = A') (q : ℕ) : Function.Bijective (cohomologyRestriction (le_of_eq h) q) := by
+  subst h
+  rw [cohomologyRestriction_refl]
+  exact Function.bijective_id
+
+/-- **Poincaré duality for closed oriented manifolds** (Hatcher, Theorem 3.30): for a closed
+second countable oriented `n`-manifold, `n ≥ 2`, the cap product with the fundamental class
+`H^k(M) → H_{n-k}(M)` is bijective.  This inhabits the hypothesis structure `IsPoincareDuality`. -/
+theorem isPoincareDuality {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [CompactSpace M]
+    [SecondCountableTopology M] (hn : 2 ≤ n) (μ : Orientation M n) : IsPoincareDuality hn μ := by
+  refine poincare_structure_constructor hn μ fun k l h => ?_
+  have hfun : ⇑(absoluteDualityMap hn μ k l h) = ⇑(limitDualityMap hn μ k l h) ∘
+      ⇑(ofCompact M k ⊤) ∘
+      ⇑(cohomologyRestriction (A := (univ : Set M)ᶜ) (A' := ∅) (compl_univ (α := M)).subset k) ∘
+      ⇑(cohomologyEquivOfEmpty M k) :=
+    funext fun φ => (limitDualityMap_of_univ hn μ k l h φ).symm
+  rw [hfun]
+  exact (limitDualityMap_bijective hn μ k l h).comp ((ofCompact_top_bijective k).comp
+    ((cohomologyRestriction_bijective_of_eq compl_univ k).comp
+      (cohomologyEquivOfEmpty M k).bijective))
+
+/-- **Poincaré duality for closed oriented manifolds**, without a separate countability
+hypothesis: a compact manifold modelled on `ℝⁿ` is second countable. -/
+theorem isPoincareDuality_of_compactSpace {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [CompactSpace M] (hn : 2 ≤ n)
+    (μ : Orientation M n) : IsPoincareDuality hn μ :=
+  have := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin n)) M
+  isPoincareDuality hn μ
 
 end PoincareDuality

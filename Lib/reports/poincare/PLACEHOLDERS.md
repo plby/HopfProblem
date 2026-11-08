@@ -5,6 +5,18 @@ hypothesis, where it is consumed, what it says, and what is missing to discharge
 
 ## P-1 `PoincareDuality.IsPoincareDuality hn μ` — Poincaré duality for closed oriented manifolds
 
+**Status: DISCHARGED** (Stage 6, seat stage6-lib-poincare, commit recorded in `STAGE6.md`, B-N21).
+The structure stays as the interface; it is inhabited by
+`PoincareDuality.isPoincareDuality` (`Orientation/DualityUnions.lean`, closed oriented `M` with
+`[SecondCountableTopology M]`) and by `PoincareDuality.isPoincareDuality_of_compactSpace` (no
+countability hypothesis: a compact manifold modelled on `ℝⁿ` is second countable). No consumer
+changed. The proof is Hatcher's: `duality_of_union` (five lemma on the compact-support and
+homology Mayer–Vietoris ladder, sign `(-1)^(q+1)` of `duality_connecting`),
+`duality_of_increasingUnion`, the chart-convex base case, open subsets of chart domains, the
+countable chart induction (`isCompactSupportDuality`), and the identification of the absolute
+duality map with the limit duality map at the support `K = M`. The original register text
+follows for the record.
+
 * **Where.** `Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean`.
 * **Statement.** For a closed oriented `n`-manifold (`[ChartedSpace (EuclideanSpace ℝ (Fin n)) M]`,
   `[T2Space M]`, `[CompactSpace M]`, `hn : 2 ≤ n`, `μ : Orientation M n`):
