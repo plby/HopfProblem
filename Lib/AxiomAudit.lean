@@ -17501,3 +17501,6 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv_add
 #check @CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv
 #print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv
+/-! ## `Lib.Algebra.Homology.SpectralSequence.UnitFirstDifferential` -/
+#check @CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
+#print axioms CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
