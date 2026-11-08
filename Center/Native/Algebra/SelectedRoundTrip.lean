@@ -748,4 +748,11 @@ theorem selected_convention_dictionary (C : CarrierSystem.{u}) (i : Fin 4) (x : 
     _root_.Center.Native.PeriodConvention.Dictionary (nu C i x).val (nu C i x).property :=
   _root_.Center.Native.PeriodConvention.nativePeriodConventionDictionary _ _
 
+/-! ### The coupled smooth gauge -/
+
+/-- An integer shear `c ↦ c + z` keeps the parameter admissible. -/
+theorem datumShear_admissible (d : Datum) (z : ℤ) : AdmissibleConstant (d.val + z) :=
+  ((SmoothFillingGauge.period_lift_admissibility d.val z nativeDiscriminantMinimum).2.1).2
+    d.property
+
 end Center.Native.Algebra.SelectedRoundTrip

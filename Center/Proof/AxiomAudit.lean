@@ -6135,3 +6135,7 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip_upper
 #check @Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
 #print axioms Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N28) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.datumShear_admissible
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumShear_admissible

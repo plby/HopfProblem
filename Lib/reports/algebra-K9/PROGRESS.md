@@ -28,11 +28,12 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 | B13 | N20, N21, N22, N23 | b328fa58 |
 | B14 | N24, N25 | d2fde477 |
 | B15 | N26 | 9723cec6 |
-| B16 | N27 | (this commit) |
+| B16 | N27 | 0e52e2b5 |
+| B17 | N28 | (this commit) |
 
 ## Next
 
-B17 (N28), B21 (N36).
+B21 (N36) in Lib/Analysis/Complex/ExponentialCover.lean; then B22/B19/B20 (existing/documentation only), the receipt and the final gate.
 
 ## Blocked / returned
 
