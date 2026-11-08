@@ -50,8 +50,27 @@ census record extracts).
   `Center/Native/CuspFibre/StalkEvaluation.lean` (commit titled "identify the native cusp stalk
   in every degree"); instance `nativeStalkEvaluation_isIso`.
 
+  Commit 224d11c0.
+- Placement repair for N49 (commit titled "move the monodromy coordinates of the nearby torus
+  to their library file"): N38's FREE outputs `torusExteriorCoordinates_zero`,
+  `torusExteriorCoordinates_monodromy` and their helpers moved from
+  `Center/Native/CuspFibre/IntegralSpecialization.lean` to the recorded N38 destination
+  `Lib/Geometry/Toric/A2/IntegralSpecialization.lean`; edits: `value_pullback`,
+  `evaluation_pointClass` no longer private (used by the remaining centre proofs); the two uses of
+  `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` cite the new FREE copies
+  `LocalSystemMatrices.exteriorSquare_transpose`/`exteriorCube_transpose` (same statements).
+
 ### In progress
-- B49 (N49, `Lib/Geometry/Toric/A2/NearbySections.lean`): next.
+- B49 (N49, `Lib/Geometry/Toric/A2/NearbySections.lean`): next.  Plan: two sectors (slit
+  discs along the negative / positive reals), constant on each by `sectorLocalSystemIso`, glued
+  along the upper (k = 0) and lower (k = 1) half discs by `sectorStalkEvaluation_overlap`; the
+  invariance in coordinates is `torusExteriorCoordinates_monodromy`.
+
+### Returns (this seat)
+- N50 `nearbyUnit_eq_specialization` (Stage 5, dependency placement): its statement names N38's
+  `specializationIso`, which landed in `Center/Native/CuspFibre/IntegralSpecialization.lean`
+  with a CHARGED import closure (collapse formula, `Center.Native.CuspFibre.Geometry`); the
+  recorded FREE destination `Lib/Geometry/Toric/A2/NearbyUnit.lean` cannot import it.
 
 ### Next
 - N49, N50, N52.

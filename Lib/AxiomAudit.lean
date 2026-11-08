@@ -17416,3 +17416,11 @@ is an evidence command rather than library content.
 #check @Geometry.Toric.A2.canonicalFibreEvaluation_closed
 #print axioms Geometry.Toric.A2.canonicalFibreEvaluation_closed
 #print axioms Geometry.Toric.A2.stalkToFibre_cofinalSingularGerm
+
+/-! ## `Lib.Geometry.Toric.A2.IntegralSpecialization`: monodromy coordinates (moved from the centre file) -/
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_zero
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#print axioms Geometry.Toric.A2.value_pullback
+#print axioms Geometry.Toric.A2.evaluation_pointClass
+#print axioms LocalSystemMatrices.exteriorSquare_transpose
+#print axioms LocalSystemMatrices.exteriorCube_transpose
