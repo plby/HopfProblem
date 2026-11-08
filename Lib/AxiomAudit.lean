@@ -17401,3 +17401,18 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.sectorMark_add_nat
 #print axioms Geometry.Toric.A2.sectorMark_sub_nat
 #print axioms Geometry.Toric.A2.sectorMark_add_int
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N47 (canonical stalk evaluation) -/
+#check @Geometry.Toric.A2.allDegreeComparison_zero_value
+#print axioms Geometry.Toric.A2.allDegreeComparison_zero_value
+#check @Geometry.Toric.A2.cofinalEvaluation_existsUnique
+#print axioms Geometry.Toric.A2.cofinalEvaluation_existsUnique
+#check @Geometry.Toric.A2.canonicalFibreEvaluation
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_isIso
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_isIso
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_singular_germ
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_singular_germ
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_closed
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_closed
+#print axioms Geometry.Toric.A2.stalkToFibre_cofinalSingularGerm

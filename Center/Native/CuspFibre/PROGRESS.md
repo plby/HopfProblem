@@ -35,16 +35,20 @@ census record extracts).
   germs through singular cohomology, bijectivity under cofinal data / cofinal retractions, actual
   sections representing germs), `Lib/Topology/Homotopy/LocallyContractibleConnected.lean`
   (verbatim move of `locallyConnectedSpace_of_locallyContractible` out of `CofinalSingular`).
+  Commit 3ac7cb91.
+- B47 (N47 complete, 10/10): `allDegreeComparison_zero_value`, `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso`,
+  `canonicalFibreEvaluation_singular_germ`, `canonicalFibreEvaluation_closed` in
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalSingular.lean` (commit titled
+  "prove the canonical stalk evaluation in every degree"); helper
+  `stalkToFibre_cofinalSingularGerm`.  The earlier proposed T2/T1 return is moot: the re-frozen
+  record carries `[T2Space X] [T1Space Y]`.
 
 ### In progress
-- B47 (N47): next.
+- B48 (N48): next.
 
 ### Next
-- N47: `allDegreeComparison_zero_value` from `allDegreeComparison_eq_comparison` +
-  `zeroComparison_value` + `extFunctorObjZeroIsoGlobalSections_hom_app_eq`; existence/uniqueness
-  from `comparison_stalkToFibre_germ`, `exists_neighborhoodGerm_eq`, `neighborhoodGerm_restrict`;
-  isIso from `stalkToFibre_isIso_of_cofinalRetractions`.
-- N48, N49, N50, N52.
+- N48 (`Center/Native/CuspFibre/StalkEvaluation.lean`), N49, N50, N52.
 
 ## Done (node ids, files, commits)
 - N01 `Lib/Geometry/Toric/A2/Model.lean` — 1006a6f3
