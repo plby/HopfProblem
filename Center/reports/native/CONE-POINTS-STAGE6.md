@@ -882,6 +882,18 @@ resolutions out of the image): the existing same-category and exact-functor natu
 cases, and the finite-closed proof in `Pullback/FiniteClosedPositive.lean` becomes a corollary of
 `pullback_finiteClosed` and `comparison_naturality`. Not done here (it would edit landed files outside scope).
 
+Parallel constructions kept (input for a later consolidation seat):
+
+- `inverseImageRestrictionIso` ∥ `TopCat.Sheaf.OpenRestriction.pullbackRestrictionIso`
+  (`Lib/Topology/Sheaves/OpenRestriction/StalkUnit.lean`) — kept because the recorded imports cannot reach the
+  landed one.
+- `pathSimplex` / `edgeFace` ∥ `Hurewicz.SimplexPaths.pathSimplex` / `simplexFace`
+  (`Lib/AlgebraicTopology/Hurewicz/SimplexPaths.lean`) — kept because the recorded imports cannot reach the
+  landed ones.
+- `valueCochain` ∥ `TopCat.SingularCochainSheaf.zeroCochainOfFunction`
+  (`Lib/Topology/Sheaves/SingularCochainSheaf/DegreeZeroFunctions.lean`) — an in-closure overlap; to be merged by
+  the consolidation seat.
+
 ### Returns
 
 None. No mismatch with the frozen records; no statement found false.
