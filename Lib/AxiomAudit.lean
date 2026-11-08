@@ -10548,6 +10548,20 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularHomology.excision_quasiIso
 #check RelativeSingularHomology.excisionEquiv
 #print axioms RelativeSingularHomology.excisionEquiv
+#check RelativeSingularHomology.smallInclusion_quasiIso_of_interior
+#print axioms RelativeSingularHomology.smallInclusion_quasiIso_of_interior
+#check RelativeSingularHomology.excision_quasiIso_of_interior
+#print axioms RelativeSingularHomology.excision_quasiIso_of_interior
+#check RelativeSingularHomology.killSupported
+#print axioms RelativeSingularHomology.killSupported
+#check RelativeSingularHomology.killSupported_eq_zero
+#print axioms RelativeSingularHomology.killSupported_eq_zero
+#check RelativeSingularHomology.sub_killSupported_mem
+#print axioms RelativeSingularHomology.sub_killSupported_mem
+#check RelativeSingularHomology.relativeComplex_projective
+#print axioms RelativeSingularHomology.relativeComplex_projective
+#check RelativeSingularHomology.excisionChainHomotopyEquiv
+#print axioms RelativeSingularHomology.excisionChainHomotopyEquiv
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Relative.MayerVietoris` -/
 
@@ -10563,6 +10577,10 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularHomology.mvSignChange
 #check RelativeSingularHomology.mv_sign_conjugacy
 #print axioms RelativeSingularHomology.mv_sign_conjugacy
+#check RelativeSingularHomology.quotientComplex_projective
+#print axioms RelativeSingularHomology.quotientComplex_projective
+#check RelativeSingularHomology.unionComparisonHomotopyEquiv
+#print axioms RelativeSingularHomology.unionComparisonHomotopyEquiv
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.ConvexComplement` -/
 
@@ -10696,6 +10714,10 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularCohomology.dualMap_ι_sup_quasiIso
 #check RelativeSingularCohomology.cohomology_excision_bijective
 #print axioms RelativeSingularCohomology.cohomology_excision_bijective
+#check RelativeSingularCohomology.dualHomotopyEquiv
+#print axioms RelativeSingularCohomology.dualHomotopyEquiv
+#check RelativeSingularCohomology.excisionCochainHomotopyEquiv
+#print axioms RelativeSingularCohomology.excisionCochainHomotopyEquiv
 
 /-! ## `Lib.AlgebraicTopology.SingularCochains.RelativeMayerVietoris` -/
 
