@@ -120,6 +120,38 @@ structure Orientation (M : Type) [TopologicalSpace M] (n : ℕ) where
 /-- `M` is orientable in degree `n` if it has an orientation. -/
 def IsOrientable (M : Type) [TopologicalSpace M] (n : ℕ) : Prop := Nonempty (Orientation M n)
 
+/-! ### The orientation double covering -/
+
+/-- The generators of the local homology groups, as a subspace of the local homology covering:
+the orientation double covering. -/
+abbrev GeneratorCover (M : Type) [TopologicalSpace M] (n : ℕ) : Type :=
+  {p : LocalHomologyCover M n // IsGenerator p.2}
+
+/-- The projection of the orientation double covering. -/
+def generatorCoverProjection (M : Type) [TopologicalSpace M] (n : ℕ) :
+    GeneratorCover M n → M :=
+  fun p => p.val.1
+
+/-- The negative of an orientation. -/
+def Orientation.neg (μ : Orientation M n) : Orientation M n where
+  cls x := -μ.cls x
+  isGenerator x := by
+    have h := μ.isGenerator x
+    unfold IsGenerator at h ⊢
+    rw [← Set.neg_singleton, Submodule.span_neg, h]
+  isLocallyConsistent x := by
+    obtain ⟨K, hK, hKb, hxK, β, hβ⟩ := μ.isLocallyConsistent x
+    exact ⟨K, hK, hKb, hxK, -β, fun y hy => by
+      show -μ.cls y = _
+      rw [map_neg, hβ y hy]⟩
+
+theorem Orientation.ext' {μ ν : Orientation M n} (h : ∀ x, μ.cls x = ν.cls x) : μ = ν := by
+  cases μ
+  cases ν
+  congr
+  funext x
+  exact h x
+
 /-! ### Sections of the local homology covering -/
 
 /-- A point of the total space over `x` is `⟨x, μ⟩` for a unique `μ`. -/
@@ -196,6 +228,138 @@ theorem isOrientable_of_simplyConnectedSpace [SimplyConnectedSpace M] (hn : 2 �
     have : x ∈ {x | IsGenerator (sectionClass F hF x)} := by rw [huniv]; trivial
     exact this
   exact ⟨⟨sectionClass F hF, hgen, hcons⟩⟩
+
+/-! ### Uniqueness of orientations and the orientation double covering -/
+
+/-- The section `x ↦ (x, μ_x)` of the local homology covering defined by an orientation. -/
+def Orientation.toSection (μ : Orientation M n) : C(M, LocalHomologyCover M n) where
+  toFun x := LocalHomologyCover.mk x (μ.cls x)
+  continuous_toFun := by
+    rw [continuous_iff_continuousAt]
+    intro x
+    obtain ⟨K, _, _, hxK, β, hβ⟩ := μ.isLocallyConsistent x
+    refine ((continuousOn_sectionMap K β).continuousAt (isOpen_interior.mem_nhds hxK)).congr ?_
+    filter_upwards [isOpen_interior.mem_nhds hxK] with y hy
+    rw [sectionMap_of_mem β (interior_subset hy), ← hβ y (interior_subset hy)]
+
+/-- **Uniqueness of orientations**: on a connected manifold two orientations agreeing at one
+point agree (unique lifting through the local homology covering). -/
+theorem orientation_eq_of_cls_eq [ConnectedSpace M] (_hn : 2 ≤ n) (μ ν : Orientation M n) (x : M)
+    (h : μ.cls x = ν.cls x) : μ = ν := by
+  have hs := (isCoveringMap_proj (M := M) (n := n)).eq_of_comp_eq μ.toSection.continuous
+    ν.toSection.continuous rfl x (by
+      change LocalHomologyCover.mk x (μ.cls x) = LocalHomologyCover.mk x (ν.cls x)
+      rw [h])
+  refine Orientation.ext' fun y => ?_
+  have hy := congrFun hs y
+  change (⟨y, μ.cls y⟩ : LocalHomologyCover M n) = ⟨y, ν.cls y⟩ at hy
+  exact eq_of_heq (Sigma.mk.inj_iff.mp hy).2
+
+/-- **Orientations of a simply connected manifold** are determined by, and exist for, every
+generator at a point. -/
+theorem orientation_extending_localGenerator [SimplyConnectedSpace M] (hn : 2 ≤ n) (x : M)
+    (g : localHomology M x n) (hg : IsGenerator g) : ∃! μ : Orientation M n, μ.cls x = g := by
+  obtain ⟨μ⟩ := isOrientable_of_simplyConnectedSpace (M := M) hn
+  obtain ⟨e⟩ := localHomology_equiv_int hn x
+  -- `g = ± μ_x`
+  have hgen : ∀ a : localHomology M x n, IsGenerator a → IsUnit (e a) := by
+    intro a ha
+    have h := (span_singleton_eq_top_iff_of_linearEquiv e a).mpr ha
+    rw [← Ideal.span, Ideal.span_singleton_eq_top] at h
+    exact h
+  have hpm : g = μ.cls x ∨ g = -μ.cls x := by
+    rcases Int.isUnit_iff.mp (hgen g hg) with h1 | h1 <;>
+    rcases Int.isUnit_iff.mp (hgen _ (μ.isGenerator x)) with h2 | h2
+    · left; exact e.injective (h1.trans h2.symm)
+    · right; apply e.injective; rw [map_neg, h1, h2]; norm_num
+    · right; apply e.injective; rw [map_neg, h1, h2]
+    · left; exact e.injective (h1.trans h2.symm)
+  have huniq : ∀ ν : Orientation M n, ν.cls x = g → ∀ ν' : Orientation M n, ν'.cls x = g →
+      ν = ν' := fun ν hν ν' hν' => orientation_eq_of_cls_eq hn ν ν' x (hν.trans hν'.symm)
+  rcases hpm with h | h
+  · exact ⟨μ, h.symm, fun ν hν => huniq ν hν μ h.symm⟩
+  · exact ⟨μ.neg, h.symm, fun ν hν => huniq ν hν μ.neg h.symm⟩
+
+/-- **The orientation double covering is a covering space**: over the interior of a compact
+homology ball `K` it is the product with the generators of `H_n(M, M ∖ K)`. -/
+theorem generatorCover_isCoveringMap (_hn : 2 ≤ n) :
+    IsCoveringMap (generatorCoverProjection M n) := by
+  intro x
+  obtain ⟨K, hK, -, hxK, hKb⟩ := exists_isHomologyBall (n := n) x Filter.univ_mem n
+  set t := trivialization hK hKb with ht
+  let G := {β : Fibre M n K // Submodule.span ℤ {(@id (RelativeHomology M Kᶜ n) β)} = ⊤}
+  have hcont : Continuous (generatorCoverProjection M n) :=
+    continuous_proj.comp continuous_subtype_val
+  let A : generatorCoverProjection M n ⁻¹' interior K ≃ₜ
+      {p : proj M n ⁻¹' interior K // IsGenerator p.1.2} :=
+    { toFun := fun e => ⟨⟨e.1.1, e.2⟩, e.1.2⟩
+      invFun := fun p => ⟨⟨p.1.1, p.2⟩, p.1.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      continuous_toFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk
+        _).subtype_mk _
+      continuous_invFun := ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk
+        _).subtype_mk _ }
+  have hb : interior K ⊆ t.baseSet := fun _ h => h
+  have hiff : ∀ p : proj M n ⁻¹' interior K, IsGenerator p.1.2 ↔
+      Submodule.span ℤ {@id (RelativeHomology M Kᶜ n) (t.preimageHomeomorph hb p).2} = ⊤ := by
+    intro p
+    have hpK : p.1.1 ∈ K := interior_subset p.2
+    have h2 : (t.preimageHomeomorph hb p).2 = (t p.1).2 :=
+      congrArg Prod.snd (Bundle.Trivialization.preimageHomeomorph_apply t hb p)
+    have h3 : (t p.1).2 = classOf hKb p.1 hpK := by
+      change (trivToFun hKb p.1).2 = _
+      rw [trivToFun_of_mem hKb p.1 hpK]
+    refine (congrArg (IsGenerator (M := M) (n := n) (x := p.1.1))
+      (localRestriction_classOf hKb p.1 hpK).symm).to_iff.trans
+      ((isGenerator_localRestriction_iff hKb hpK _).trans ?_)
+    rw [h2, h3]
+    rfl
+  let B := (t.preimageHomeomorph hb).subtype
+    (p := fun p => IsGenerator p.1.2)
+    (q := fun z => Submodule.span ℤ {@id (RelativeHomology M Kᶜ n) z.2} = ⊤) hiff
+  let C : {z : interior K × Fibre M n K //
+      Submodule.span ℤ {(@id (RelativeHomology M Kᶜ n) z.2)} = ⊤} ≃ₜ interior K × G :=
+    { toFun := fun z => (z.1.1, ⟨z.1.2, z.2⟩)
+      invFun := fun w => ⟨(w.1, w.2.1), w.2.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      continuous_toFun := (continuous_fst.comp continuous_subtype_val).prodMk
+        ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+      continuous_invFun := (continuous_fst.prodMk
+        (continuous_subtype_val.comp continuous_snd)).subtype_mk _ }
+  refine IsEvenlyCovered.to_isEvenlyCovered_preimage (I := G)
+    ⟨inferInstance, interior K, hxK, isOpen_interior, isOpen_interior.preimage hcont,
+      A.trans (B.trans C), fun e => ?_⟩
+  exact congrArg (fun z => (z.1 : M))
+    (Bundle.Trivialization.preimageHomeomorph_apply t hb ⟨e.1.1, e.2⟩)
+
+/-- **The orientation double covering has two sheets.** -/
+theorem generatorCover_fiber_card (hn : 2 ≤ n) (x : M) :
+    Nat.card {p : GeneratorCover M n // generatorCoverProjection M n p = x} = 2 := by
+  obtain ⟨e⟩ := localHomology_equiv_int hn x
+  let f : {g : localHomology M x n // IsGenerator g} →
+      {p : GeneratorCover M n // generatorCoverProjection M n p = x} :=
+    fun g => ⟨⟨⟨x, g.1⟩, g.2⟩, rfl⟩
+  have hf : Bijective f := by
+    constructor
+    · intro g g' h
+      have h' := congrArg (fun p => p.1.1) h
+      change (⟨x, g.1⟩ : LocalHomologyCover M n) = ⟨x, g'.1⟩ at h'
+      exact Subtype.ext (eq_of_heq (Sigma.mk.inj_iff.mp h').2)
+    · rintro ⟨⟨⟨y, g⟩, hg⟩, rfl⟩
+      exact ⟨⟨g, hg⟩, rfl⟩
+  rw [← Nat.card_congr (Equiv.ofBijective f hf)]
+  have e2 : {g : localHomology M x n // IsGenerator g} ≃ {a : ℤ // IsUnit a} :=
+    e.toEquiv.subtypeEquiv fun g => by
+      change IsGenerator g ↔ IsUnit (e g)
+      rw [IsGenerator, ← span_singleton_eq_top_iff_of_linearEquiv e, ← Ideal.span,
+        Ideal.span_singleton_eq_top]
+  rw [Nat.card_congr e2, Nat.card_eq_two_iff]
+  refine ⟨⟨1, isUnit_one⟩, ⟨-1, isUnit_one.neg⟩, by simp, ?_⟩
+  ext ⟨a, ha⟩
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_univ, iff_true, Subtype.mk.injEq]
+  exact Int.isUnit_iff.mp ha
 
 end Manifold
 

@@ -10606,6 +10606,24 @@ is an evidence command rather than library content.
 #print axioms ManifoldOrientation.isLocallyConsistent_sectionClass
 #check ManifoldOrientation.isOrientable_of_simplyConnectedSpace
 #print axioms ManifoldOrientation.isOrientable_of_simplyConnectedSpace
+#check ManifoldOrientation.GeneratorCover
+#print axioms ManifoldOrientation.GeneratorCover
+#check ManifoldOrientation.generatorCoverProjection
+#print axioms ManifoldOrientation.generatorCoverProjection
+#check ManifoldOrientation.Orientation.neg
+#print axioms ManifoldOrientation.Orientation.neg
+#check ManifoldOrientation.Orientation.ext'
+#print axioms ManifoldOrientation.Orientation.ext'
+#check ManifoldOrientation.Orientation.toSection
+#print axioms ManifoldOrientation.Orientation.toSection
+#check ManifoldOrientation.orientation_eq_of_cls_eq
+#print axioms ManifoldOrientation.orientation_eq_of_cls_eq
+#check ManifoldOrientation.orientation_extending_localGenerator
+#print axioms ManifoldOrientation.orientation_extending_localGenerator
+#check ManifoldOrientation.generatorCover_isCoveringMap
+#print axioms ManifoldOrientation.generatorCover_isCoveringMap
+#check ManifoldOrientation.generatorCover_fiber_card
+#print axioms ManifoldOrientation.generatorCover_fiber_card
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.LocalToGlobal` -/
 
