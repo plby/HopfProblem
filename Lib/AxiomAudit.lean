@@ -17262,3 +17262,9 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations
 #check @ComplexManifold.holomorphic_of_local_sections
 #print axioms ComplexManifold.holomorphic_of_local_sections
+
+/-! ## `Lib.Topology.Sheaves.ConstantCohomologyNaturality` (cone-points N42–N44) -/
+#check @ConstantCohomologyNaturality.constantCohomology
+#print axioms ConstantCohomologyNaturality.constantCohomology
+#check @ConstantCohomologyNaturality.pullback
+#print axioms ConstantCohomologyNaturality.pullback

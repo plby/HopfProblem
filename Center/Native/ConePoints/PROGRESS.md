@@ -218,3 +218,20 @@ fields signature / visibility / imports / dependencies / representation / destin
   blocked FinitePointCohomology; StabilizerNeighborhood imports FreeProduct/Centralizer and
   SpecialFunctions/Artanh; FinitePointPolyhedron imports only FinitePointLattices (PolytopeRadial does
   not exist yet).
+
+## Continuation: seat `stage6-cone-sheaf-naturality` (Claude Opus 5.5; branch `seat/stage6-cone-sheaf-naturality`, base `center/native@a3544ccf`)
+Scope: the seventeen FREE sheaf suppliers N42a–j, N43a–e, N44, N46h, in ledger order, one commit each.
+Destination `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` (N42a–N44) and
+`Lib/Topology/Sheaves/EquivariantSliceComparison.lean` (N46h); both registered in `Lib.lean`, probed in
+`Lib/AxiomAudit.lean`. Construction: `f^*` is the Ext comparison along the exact inverse-image functor
+`TopCat.Sheaf.pullback` with the adjoint-uniqueness identification `B_X ≅ f⁻¹B_Y`.
+Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality` + `#print axioms`.
+
+### Done
+- N42a — `constantCohomology`, `pullback` (see git log for the commit).
+
+### Next
+- N42b (`pullback_comp`, `pullback_id`), then N42c … in ledger order.
+
+### Blocked / returned
+- none so far.
