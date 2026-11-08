@@ -116,15 +116,15 @@ Updated 2026-11-08T23:20+01:00 (all nodes done).
 
 - N14 (W14): `directImage`, `Stalk`, `cofinal_evaluation`, `positive_evaluation_isIso`,
   `zero_evaluation_isIso`, `integerCoefficients`, `integerCohomology`, `integerCohomology_apply`,
-  `epsilon`, `epsilon_apply`. Commit: see git log `(S1-N14)`.
+  `epsilon`, `epsilon_apply`. Commit: `3909ab30`.
 - N15 (W15): the 17 outputs (`puncture` … `sliceEvaluation_change`). `nu` is evaluation at the
   chosen punctured point `puncturedPoint` of `sliceEvaluation`; `sliceEvaluation_eq` (independence
   of the point), bijectivity through `toLocalSystem` + `translateSection` (r ≥ 1) and
   `zeroClass` + `constantClass` (r = 0); `specialization_square` through `sliceHomotopy`.
-  Commit: see git log `(S1-N15)`.
-- N16 (W16): `specialization_injective`, `specialization_range`. Commit: see git log `(S1-N16)`.
-- N18 (W18): the nine outputs. Commit: see git log `(S1-N18)`.
-- N19 (W19): `extends_iff`, `both_finite_conditions_1/2/3`. Commit: see git log `(S1-N19)`.
+  Commit: `70ea9fc4`.
+- N16 (W16): `specialization_injective`, `specialization_range`. Commit: `29843f5f`.
+- N18 (W18): the nine outputs. Commit: `9683396b`.
+- N19 (W19): `extends_iff`, `both_finite_conditions_1/2/3`. Commit: `b30655b8`.
 
 ### Next
 
