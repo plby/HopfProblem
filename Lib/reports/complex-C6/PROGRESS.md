@@ -149,3 +149,17 @@ section "Dead-annulus archive packet — 2026-11-02" in `COMPLEX-C6-STAGE6.md`.
 - In progress: nothing.
 - Next: coordinator merges.
 - Blocked: nothing.
+
+## Puncture-compatibility packet 2026-11-09
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-C5-C6-puncture` from `a3544ccf`.
+Frozen contracts verified before editing: C5 ledger `fc226c86…365f`, C6 ledger `3e818bed…bdf`.
+Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`.
+
+- Done: boundary 1 (C5 N22), see the C5 PROGRESS block of the same date.
+- In progress: boundary 2 — C6 N11 `initialPunctureComparison`, `initialComparison := (…).val`,
+  `initialComparison_punctureCompatible := (…).property` in `MarkedAttachment.lean` (edited, not yet
+  committed).
+- Next: boundary 3 — rebuild `RestrictedComparison`, `AnalyticCenterData`, `NativeRealization`,
+  `Center.Proof.AxiomAudit`; final gate and closures.
+- Blocked: nothing.

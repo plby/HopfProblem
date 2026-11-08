@@ -5502,6 +5502,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_exists
 #check @Center.Native.Complex.CuspFilling.native_filled_comparison_small
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_small
+#check @Center.Native.Complex.C5CorrectedFilling.PunctureCompatible
+#print axioms Center.Native.Complex.C5CorrectedFilling.PunctureCompatible
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_puncture_exists
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_puncture_exists
 #check @Center.Native.Complex.CuspFilling.zeroHomeomorph
 #print axioms Center.Native.Complex.CuspFilling.zeroHomeomorph
 #check @Center.Native.Complex.CuspFilling.nativeZeroFilled

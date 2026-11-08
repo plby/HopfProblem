@@ -288,3 +288,20 @@ all earlier "Next" lists.
 - Nothing in C5 changed (seat `seat/stage6-complex-dead-annulus`); C6 N12/N13/N15 archived to
   `Unused`. Receipt in `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Dead-annulus archive packet —
   2026-11-02".
+
+## Puncture-compatibility packet 2026-11-09
+
+Seat: Claude Opus 5.5, effort high, branch `seat/stage6-complex-C5-C6-puncture` from `a3544ccf`.
+Frozen contracts verified before editing: C5 ledger `fc226c86…365f`, C6 ledger `3e818bed…bdf`.
+Worklist: §5 of `~/s6-notes/S6-W1-W4/COMPLEX_C5_C6_PUNCTURE_AMENDMENT_RECEIPT.md`. Receipt section
+"Puncture-compatibility packet — 2026-11-09" in `COMPLEX-C5-STAGE6.md` and `COMPLEX-C6-STAGE6.md`.
+
+- Done: boundary 1 (C5 N22) — `C5CorrectedFilling.PunctureCompatible` in `CuspAttachment.lean` after
+  `nativeFilling`; the private `native_filled_comparison_core` returns the puncture conjunct for its
+  own witness (from N16 `nativeFilling_punctured`); `native_filled_comparison_puncture_exists`; the
+  three weak corollaries forget the conjunct, statements unchanged (commit
+  "feat(Center): puncture compatibility of the native common-height comparison").
+- In progress: boundary 2 (C6 N11 re-selection), then boundary 3 (consumer rebuild) — see the C6
+  PROGRESS block of the same date.
+- Next: final gate and closures.
+- Blocked: nothing.

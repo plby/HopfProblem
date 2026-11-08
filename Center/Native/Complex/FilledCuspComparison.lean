@@ -407,12 +407,14 @@ private theorem periodMatrix_one_coords (c : ℂ) (hc : AdmissibleConstant c) {r
     Fin.sum_univ_two, Fin.sum_univ_four] <;> ring
 
 /-- For every bound `s > 0` and every sufficiently small physical radius there is a
-common-height comparison of height radius below `s` whose prescribed annulus contains it. -/
-private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ)
-    (hs : 0 < s) :
+common-height comparison of height radius below `s` whose prescribed annulus contains it and
+whose filling is puncture compatible. -/
+private theorem native_filled_comparison_core
+    (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ) (hs : 0 < s) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r_b : ℝ, 0 < r_b → r_b < ε →
       ∃ D : NativeFilledComparison c hc,
-        (D.annulus.inner < r_b ∧ r_b < D.annulus.outer) ∧ D.attachment.filling.radius < s := by
+        (D.annulus.inner < r_b ∧ r_b < D.annulus.outer) ∧
+          D.attachment.filling.radius < s ∧ D.attachment.filling.PunctureCompatible := by
   let r₀ := min (min (nativeCuspPeriodData c hc).radius
     (Real.exp (-2*Real.pi*cuspChartHeight)/2)) s
   have hr₀ : 0 < r₀ := lt_min (lt_min (nativeCuspPeriodData c hc).positive (by positivity)) hs
@@ -453,6 +455,8 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
   have hρ1 : ρ ≤ 1 := (hρlt.trans_le hr₀D).le.trans (nativeCuspPeriodData c hc).less_one.le
   obtain ⟨Z, hZh, hZb, hZf⟩ := nativeZeroFilled (nativeCorrection c hc r₀ hr₀ hr₀D) ρ hρ hρ1 1 A
     (by norm_num)
+  have hPC : (nativeAttachmentOf c hc hr₀ hr₀D hρ hρ0 hρlt hρY A).filling.PunctureCompatible :=
+    fun t ht => nativeFilling_punctured c hc r₀ hr₀ hr₀D ρ hρ hρ0 hρlt 1 A (by norm_num) t ht
   refine ⟨{ attachment := nativeAttachmentOf c hc hr₀ hr₀D hρ hρ0 hρlt hρY A
             annulus := P
             native_radius := rfl
@@ -463,7 +467,7 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
             smooth_symm := ?_
             strata := ?_
             annular_formula := ?_ }, ⟨half_lt_self hb0, show r_b < (r_b + attachmentRadius ρ)/2 by linarith⟩,
-    hρs⟩
+    hρs, hPC⟩
   · intro x
     change (filledHeight nativePeriodicFan (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 1) ρ hρ
       (Dfm (Z.symm x))).val = _
@@ -643,7 +647,7 @@ theorem native_filled_comparison_at_radius (c : ℂ) (hc : AdmissibleConstant c)
 theorem native_filled_comparison_small (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ) (hs : 0 < s) :
     ∃ D : NativeFilledComparison c hc, D.attachment.filling.radius < s := by
   obtain ⟨ε, hε, h⟩ := native_filled_comparison_core c hc s hs
-  obtain ⟨D, -, hD⟩ := h (ε/2) (half_pos hε) (half_lt_self hε)
+  obtain ⟨D, -, hD, -⟩ := h (ε/2) (half_pos hε) (half_lt_self hε)
   exact ⟨D, hD⟩
 
 /-- A common-height comparison exists. -/
@@ -652,6 +656,15 @@ theorem native_filled_comparison_exists (c : ℂ) (hc : AdmissibleConstant c) :
   obtain ⟨ε, hε, h⟩ := native_filled_comparison_at_radius c hc
   obtain ⟨D, -⟩ := h (ε/2) (half_pos hε) (half_lt_self hε)
   exact ⟨D⟩
+
+/-- A common-height comparison whose filling is puncture compatible exists. -/
+theorem native_filled_comparison_puncture_exists
+    (c : ℂ) (hc : AdmissibleConstant c) :
+    Nonempty {D : NativeFilledComparison c hc //
+      D.attachment.filling.PunctureCompatible} := by
+  obtain ⟨ε, hε, h⟩ := native_filled_comparison_core c hc 1 one_pos
+  obtain ⟨D, -, -, hD⟩ := h (ε/2) (half_pos hε) (half_lt_self hε)
+  exact ⟨⟨D, hD⟩⟩
 
 end Center.Native.Complex.CuspFilling
 end
