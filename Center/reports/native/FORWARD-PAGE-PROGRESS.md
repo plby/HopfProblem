@@ -55,16 +55,21 @@ without a hash is the commit that carries that line.
 - N16: 07b05b97 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
 - N17: d1e3d07b (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
 - N18: eb2d85a9 (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
-- N18a (same file)
+- N18a: a0d869e2 (same file)
+- final gate green, receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` § Batch 12
 
 ## In progress
-- N18b/N18c/N18d supplier check
+- nothing — N16, N17, N18, N18a complete
 
 ## Next
-- N18b, N18c, N18d: supplier check (N08a/N08c batch 9, N14 batch 11)
+- N18b, N18c, N18d once their suppliers land (re-check: `git grep FullCech -- '*.lean'`,
+  `git grep refinedLift -- '*.lean'`); destinations per records FP-N18b/c/d
 
 ## Blocked
-- none yet
+- N18b: waiting on supplier Stage 6 (forward-page N08a: `TopologicalSpace.OpenCover.FullCech.*`,
+  batch 9, seat/stage6-forward-page-9) — absent at HEAD
+- N18c: waiting on supplier Stage 6 (forward-page N08c, batch 9; and N18b)
+- N18d: waiting on supplier Stage 6 (forward-page N14, batch 11; and N18b, N18c); N14b present
 
 ## Notes
 - `set_option maxHeartbeats 4000000` of the recorded preludes is omitted (seat rule).
