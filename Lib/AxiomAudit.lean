@@ -17363,3 +17363,7 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+
+/-! ## Selected round trip, `Lib.Topology.Gluing.OpenEmbedding` (K9 N08) -/
+#check @Topology.secondCountable_of_two_openEmbeddings
+#print axioms Topology.secondCountable_of_two_openEmbeddings
