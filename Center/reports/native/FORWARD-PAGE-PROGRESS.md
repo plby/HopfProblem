@@ -5,22 +5,25 @@ Branch `seat/stage6-forward-page-1`, base `a3544ccf` (center/native). Ledger
 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at start).
 Records: `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
 
-Order: N01, N02, N03, N03a, N03b, N03c, N03d, N06, N06a (one commit per node).
+Order: N01, N02, N03, N03a, N03b, N03c, N03d, N06, N06a (one commit per node). A node listed
+under Done without a hash is the commit that carries that line.
 
 ## Done
-- N01 — `Lib/Topology/Homotopy/Translation.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean`
-  (appended), `Lib/GroupTheory/Characters/Integral.lean` (new); commit 4158dbde.
-- N02 — `Lib/Topology/Connected/Preimage.lean` (new); commit: the commit carrying this line.
+- N01 — Lib/Topology/Homotopy/Translation.lean (new), Lib/Topology/Sheaves/StalkwiseSectionRange.lean (appended), Lib/GroupTheory/Characters/Integral.lean (new): 4158dbde
+- N02 — Lib/Topology/Connected/Preimage.lean (new): 7a1040ef
+- N03 — Center/Native/ForwardPageGeometry.lean (new)
 
 ## In progress
-- N03 — `Center/Native/ForwardPageGeometry.lean` (new).
+- N03a — pieces, inclusions, projection (same file)
 
 ## Next
-- N03a … N06a in order.
+- N03b, N03c, N03d, N06, N06a
 
 ## Blocked
-- none.
+- none
 
 ## Notes
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; the seat rules forbid
   `maxHeartbeats` in committed files, so it is omitted (no declaration needs it).
+- `Topology.isConnected_preimage_of_closed_connectedFibres` does not use continuity; the binder is
+  kept as recorded, with `linter.unusedVariables` disabled for that declaration only.

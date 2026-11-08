@@ -227,6 +227,7 @@ import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
+import Center.Native.ForwardPageGeometry
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5797,3 +5798,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
 #check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
 #print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03) -/
+#check @Center.Native.ForwardPage.ProjectionTopology
+#print axioms Center.Native.ForwardPage.ProjectionTopology
+#check @Center.Native.ForwardPage.projection_topology
+#print axioms Center.Native.ForwardPage.projection_topology
+#check @Center.Native.ForwardPage.directImage
+#print axioms Center.Native.ForwardPage.directImage
