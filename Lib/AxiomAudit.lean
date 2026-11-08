@@ -10537,6 +10537,10 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularHomology.mem_supportedChainSubmodule_iff
 #check RelativeSingularHomology.restriction_relativeHomologyClass
 #print axioms RelativeSingularHomology.restriction_relativeHomologyClass
+#check RelativeSingularHomology.supported_sup_inter
+#print axioms RelativeSingularHomology.supported_sup_inter
+#check RelativeSingularHomology.relativeHomologyClass_eq_of_sub_mem
+#print axioms RelativeSingularHomology.relativeHomologyClass_eq_of_sub_mem
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Relative.Excision` -/
 
@@ -17568,3 +17572,13 @@ is an evidence command rather than library content.
 #print axioms SingularCapProduct.smallRelativeCap_apply
 #check SingularCapProduct.smallRelativeCap_comparison
 #print axioms SingularCapProduct.smallRelativeCap_comparison
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityRepresentatives` -/
+
+#check PoincareDuality.intersection_boundary_support
+#print axioms PoincareDuality.intersection_boundary_support
+#check PoincareDuality.intersection_fundamental_representative
+#print axioms PoincareDuality.intersection_fundamental_representative
+#check PoincareDuality.intersection_cap_representative
+#print axioms PoincareDuality.intersection_cap_representative

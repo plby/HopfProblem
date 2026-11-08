@@ -204,4 +204,45 @@ theorem relativeProjectionHomologyMap_cycleClass (A : Set X) (n : ℕ)
   rw [ModuleHomology.mapCycles_val, relativeCycle_val]
   rfl
 
+/-! ### Supports of small chains -/
+
+/-- A chain made of simplices lying in `A` or in `B`, all of which lie in `Y`, is made of
+simplices lying in `A ∩ Y` or in `B ∩ Y` (comparison of coefficients in the simplex basis). -/
+theorem supported_sup_inter {X : Type} [TopologicalSpace X] (A B Y : Set X) (q : ℕ) :
+    (supportedChainSubmodule A q ⊔ supportedChainSubmodule B q) ⊓ supportedChainSubmodule Y q =
+      supportedChainSubmodule (A ∩ Y) q ⊔ supportedChainSubmodule (B ∩ Y) q := by
+  have hAB := smallChainSubmodule_eq_span A B q
+  have hABY := smallChainSubmodule_eq_span (A ∩ Y) (B ∩ Y) q
+  rw [smallChainSubmodule] at hAB hABY
+  ext c
+  rw [Submodule.mem_inf, hAB, hABY, supportedChainSubmodule,
+    mem_simplex_span_iff, mem_simplex_span_iff, mem_simplex_span_iff]
+  constructor
+  · rintro ⟨h₁, h₂⟩ σ hσ
+    rcases h₁ hσ with h | h
+    · exact Or.inl (subset_inter h (h₂ hσ))
+    · exact Or.inr (subset_inter h (h₂ hσ))
+  · intro h
+    refine ⟨fun σ hσ => ?_, fun σ hσ => ?_⟩
+    · rcases h hσ with h' | h'
+      · exact Or.inl (h'.trans inter_subset_left)
+      · exact Or.inr (h'.trans inter_subset_left)
+    · rcases h hσ with h' | h'
+      · exact h'.trans inter_subset_right
+      · exact h'.trans inter_subset_right
+
+/-- Two chains whose difference is supported in `A` have the same relative class. -/
+theorem relativeHomologyClass_eq_of_sub_mem (A : Set X) (n : ℕ) (c c' : Chains X n)
+    (hc : ((singularComplex X).d n (n - 1)).hom c ∈ supportedChainSubmodule A (n - 1))
+    (hc' : ((singularComplex X).d n (n - 1)).hom c' ∈ supportedChainSubmodule A (n - 1))
+    (h : c - c' ∈ supportedChainSubmodule A n) :
+    relativeHomologyClass A n c hc = relativeHomologyClass A n c' hc' := by
+  have heq : relativeClass A n c = relativeClass A n c' := by
+    change Submodule.Quotient.mk c = Submodule.Quotient.mk c'
+    rw [Submodule.Quotient.eq]
+    exact h
+  rw [relativeHomologyClass, relativeHomologyClass]
+  congr 1
+  exact Subtype.ext heq
+
 end RelativeSingularHomology
