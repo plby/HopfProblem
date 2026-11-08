@@ -5925,3 +5925,15 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Algebra.SelectedRoundTrip.selectedPlane_injective
 #check @Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
 #print axioms Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
+
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N15-N16) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.datumComparison
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumComparison
+#check @Center.Native.Algebra.SelectedRoundTrip.datumComparison_zeroDefect
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumComparison_zeroDefect
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCenterData
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCenterData
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCenterData_spec
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCenterData_spec
+#check @Center.Native.Algebra.SelectedRoundTrip.datumProjection_equations
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumProjection_equations

@@ -16,6 +16,10 @@ import Center.Native.Complex.CuspReceipt
 import Center.Native.Complex.PeriodOpenCenter
 import Center.Native.Complex.PeriodPlane
 import Center.Native.Algebra.PeriodConvention
+import Center.Native.Complex.FilledCuspBoundary
+import Center.Native.Complex.MarkedAttachment
+import Center.Native.Complex.FiniteFillings
+import Center.Native.Complex.NativeRealization
 
 /-!
 # The selected native round trip
@@ -171,5 +175,36 @@ theorem intrinsicSelectedPlane (t u v : UpperHalfPlane → ℂ)
     have h := congrFun hd zStar
     simp only [shiftedSecond, add_right_inj] at h
     exact Subtype.ext h.symm
+
+/-! ### The selected comparison and the analytic carrier -/
+
+/-- The filled cusp comparison `𝒞_c` chosen in the analytic center construction. -/
+def datumComparison (d : Datum) : CuspFilling.NativeFilledComparison d.val d.property :=
+    initialComparison d.val d.property
+
+/-- The chosen comparison has zero full boundary defect on its own annulus: `σ = (0,0)`. -/
+theorem datumComparison_zeroDefect (d : Datum)
+    (r : Set.Ioo (datumComparison d).annulus.inner (datumComparison d).annulus.outer) :
+    nativeRealCoinvariantEquiv
+      (translationClass nativeFullLattice nativePeripheralLinear nativePeripheralLattice
+        (nativeBoundaryTranslation (datumComparison d).annulus d.property r)) = ![0,0] :=
+  ((CuspFilling.native_filled_boundary_defect (datumComparison d)).2.1 r).2
+
+/-- The analytic center data `D_c` chosen from the comparison `𝒞_c`. -/
+def datumCenterData (d : Datum) : AnalyticCenterData :=
+    constructedAnalyticCenterData d.val d.property
+
+/-- The data `D_c` are the restriction of the retained comparison `𝒞_c`. -/
+theorem datumCenterData_spec (d : Datum) :
+    RestrictedComparisonSpec (datumComparison d) (datumCenterData d) :=
+  comparisonAnalyticCenterData_spec (datumComparison d)
+
+/-- The base equations of the analytic comparison: `p_D α = q_O` and `p_D β = q_N`. -/
+theorem datumProjection_equations (d : Datum) :
+    (datumCenterData d).centerProjection ∘ (datumCenterData d).alpha =
+      (fun o => (baseProjection o : CompactBase)) ∧
+    (datumCenterData d).centerProjection ∘ (datumCenterData d).beta =
+      (datumCenterData d).projection :=
+  (datumCenterData d).projection_equations
 
 end Center.Native.Algebra.SelectedRoundTrip
