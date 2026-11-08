@@ -62,3 +62,14 @@ Seat: Claude Fable 5.1 (`claude-fable-5-1`). Branch `lib/poincare`, worktree `/h
 
 `PLACEHOLDERS.md`: one entry, **P-1** `PoincareDuality.IsPoincareDuality hn μ` (Poincaré duality for
 closed oriented manifolds; the Mayer–Vietoris induction of Hatcher 3.35/3.36).
+
+## Stage 6 (2026-11-09, seat stage6-lib-poincare)
+
+Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a3544ccf`; frozen ledger
+`LIB_POINCARE_DUALITY_LEDGER.md` (sha256 `aa6850c2…62d7b`, verified). Receipt: `STAGE6.md`.
+
+* **Done.** B-N05 (`mvSignChange`, `mv_sign_conjugacy`).
+* **Next.** B-N15 (`Orientation/CompactSupportMayerVietoris.lean`: open-embedding extension maps,
+  restricted orientations, the compact-support Mayer–Vietoris sequence), then B-N16, B-N13, B-N17,
+  B-N18, B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.
+* **Blocked.** Nothing.

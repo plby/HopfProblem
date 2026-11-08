@@ -10555,6 +10555,10 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularHomology.relative_exact_at_pair
 #check RelativeSingularHomology.relative_exact_at_union
 #print axioms RelativeSingularHomology.relative_exact_at_union
+#check RelativeSingularHomology.mvSignChange
+#print axioms RelativeSingularHomology.mvSignChange
+#check RelativeSingularHomology.mv_sign_conjugacy
+#print axioms RelativeSingularHomology.mv_sign_conjugacy
 
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.ConvexComplement` -/
 

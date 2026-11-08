@@ -39,6 +39,8 @@ is a quasi-isomorphism for open `A`, `B` (the small simplices theorem for the co
 * `RelativeSingularHomology.relativeConnecting A B hA hB n : H_{n+1}(X, A ∪ B) → H_n(X, A ∩ B)`;
 * `RelativeSingularHomology.relative_exact_at_inter`, `relative_exact_at_pair`,
   `relative_exact_at_union` : exactness; `relativeRightMap_zero_surjective`.
+* `RelativeSingularHomology.mvSignChange`, `mv_sign_conjugacy` : the passage to the
+  diagonal/difference convention.
 
 ## References
 
@@ -334,5 +336,24 @@ theorem relativeRightMap_zero_surjective (A B : Set X) (hA : IsOpen A) (hB : IsO
   rw [relativeRightMap_eq A B hA hB]
   exact rightTransport_second_surjective (unionComparisonEquiv A B hA hB 0) (relativeRightMapSup A B 0)
     (biprodSequence_second_zero_surjective (relativeChainSequence_shortExact A B))
+
+/-! ### The diagonal/difference convention -/
+
+/-- The automorphism `(x, y) ↦ (x, -y)` of `B × C`.  Conjugating the middle term of a
+Mayer–Vietoris sequence by it exchanges the anti-diagonal/sum convention (used here and in the
+absolute sequence) with the diagonal/difference convention, and fixes the two outer terms. -/
+def mvSignChange (B C : Type) [AddCommGroup B] [AddCommGroup C] : (B × C) ≃+ (B × C) :=
+  (AddEquiv.refl B).prodCongr (AddEquiv.neg C)
+
+/-- The sign change carries the diagonal `(f a, g a)` to the anti-diagonal `(f a, -g a)`, and the
+sum `p b + q c` after it is the difference `p b - q c`. -/
+theorem mv_sign_conjugacy {A B C D : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    [AddCommGroup D] (f : A →+ B) (g : A →+ C) (p : B →+ D) (q : C →+ D) (a : A) (b : B) (c : C) :
+    mvSignChange B C (f a, g a) = (f a, -(g a)) ∧
+      (p.coprod q) (mvSignChange B C (b, c)) = p b - q c := by
+  constructor
+  · rfl
+  · change p b + q (-c) = p b - q c
+    simp [sub_eq_add_neg]
 
 end RelativeSingularHomology
