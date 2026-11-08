@@ -17363,3 +17363,85 @@ is an evidence command rather than library content.
 #print axioms EquivariantSliceComparison.centralSheafIso_hom
 #check @EquivariantSliceComparison.sheaf_slice_comparison
 #print axioms EquivariantSliceComparison.sheaf_slice_comparison
+
+/-! ## `Lib.Topology.Covering.AffineRealization`, `AffineSmoothNaturality`, `OrbitComparison` (realization functor B01) -/
+#check @RealizationFunctor.AffineQuotient.finiteAffine_factor_free
+#print axioms RealizationFunctor.AffineQuotient.finiteAffine_factor_free
+#check @RealizationFunctor.AffineQuotient.affine_quotient_manifold
+#print axioms RealizationFunctor.AffineQuotient.affine_quotient_manifold
+#check @RealizationFunctor.AffineQuotient.quotientInStages
+#print axioms RealizationFunctor.AffineQuotient.quotientInStages
+#check @RealizationFunctor.AffineQuotient.quotientInStages_mk
+#print axioms RealizationFunctor.AffineQuotient.quotientInStages_mk
+#check @RealizationFunctor.AffineQuotient.quotientInStages_over
+#print axioms RealizationFunctor.AffineQuotient.quotientInStages_over
+#check @RealizationFunctor.AffineQuotient.smooth_quotient_comparison
+#print axioms RealizationFunctor.AffineQuotient.smooth_quotient_comparison
+#check @RealizationFunctor.AffineQuotient.quotientInStages_smooth
+#print axioms RealizationFunctor.AffineQuotient.quotientInStages_smooth
+#check @RealizationFunctor.AffineQuotient.local_quotient_comparison
+#print axioms RealizationFunctor.AffineQuotient.local_quotient_comparison
+#check @RealizationFunctor.AffineQuotient.Orbit
+#print axioms RealizationFunctor.AffineQuotient.Orbit
+#check @RealizationFunctor.AffineQuotient.orbitMk
+#print axioms RealizationFunctor.AffineQuotient.orbitMk
+#check @RealizationFunctor.AffineQuotient.orbitMap
+#print axioms RealizationFunctor.AffineQuotient.orbitMap
+#check @RealizationFunctor.AffineQuotient.orbitMap_mk
+#print axioms RealizationFunctor.AffineQuotient.orbitMap_mk
+#check @RealizationFunctor.AffineQuotient.orbitMap_identity
+#print axioms RealizationFunctor.AffineQuotient.orbitMap_identity
+#check @RealizationFunctor.AffineQuotient.deckOrbitMap
+#print axioms RealizationFunctor.AffineQuotient.deckOrbitMap
+#check @RealizationFunctor.AffineQuotient.deckOrbitMap_mk
+#print axioms RealizationFunctor.AffineQuotient.deckOrbitMap_mk
+#check @RealizationFunctor.AffineQuotient.quotientInStages_natural
+#print axioms RealizationFunctor.AffineQuotient.quotientInStages_natural
+#check @RealizationFunctor.AffineQuotient.orbitMap_composition
+#print axioms RealizationFunctor.AffineQuotient.orbitMap_composition
+#check @RealizationFunctor.AffineQuotient.diagonalFibreMap
+#print axioms RealizationFunctor.AffineQuotient.diagonalFibreMap
+#check @RealizationFunctor.AffineQuotient.diagonalFibreMap_mk
+#print axioms RealizationFunctor.AffineQuotient.diagonalFibreMap_mk
+#check @RealizationFunctor.AffineQuotient.finiteChart_natural
+#print axioms RealizationFunctor.AffineQuotient.finiteChart_natural
+#check @RealizationFunctor.AffineQuotient.realCoordinatesOfBasis
+#print axioms RealizationFunctor.AffineQuotient.realCoordinatesOfBasis
+#check @RealizationFunctor.AffineQuotient.realCoordinatesOfBasis_apply
+#print axioms RealizationFunctor.AffineQuotient.realCoordinatesOfBasis_apply
+#check @RealizationFunctor.AffineQuotient.realCharts
+#print axioms RealizationFunctor.AffineQuotient.realCharts
+#check @RealizationFunctor.AffineQuotient.realCharts_chart
+#print axioms RealizationFunctor.AffineQuotient.realCharts_chart
+#check @RealizationFunctor.AffineQuotient.torusCharts
+#print axioms RealizationFunctor.AffineQuotient.torusCharts
+#check @RealizationFunctor.AffineQuotient.torusCharts_local
+#print axioms RealizationFunctor.AffineQuotient.torusCharts_local
+#check @RealizationFunctor.AffineQuotient.SmoothBase
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase
+#check @RealizationFunctor.AffineQuotient.SmoothBase.mk
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase.mk
+#check @RealizationFunctor.AffineQuotient.SmoothBase.manifold
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase.manifold
+#check @RealizationFunctor.AffineQuotient.SmoothBase.smooth
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase.smooth
+#check @RealizationFunctor.AffineQuotient.SmoothBase.proper
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase.proper
+#check @RealizationFunctor.AffineQuotient.SmoothBase.free
+#print axioms RealizationFunctor.AffineQuotient.SmoothBase.free
+#check @RealizationFunctor.AffineQuotient.orbitCharts
+#print axioms RealizationFunctor.AffineQuotient.orbitCharts
+#check @RealizationFunctor.AffineQuotient.orbitCharts_local
+#print axioms RealizationFunctor.AffineQuotient.orbitCharts_local
+#check @RealizationFunctor.AffineQuotient.orbitMap_smooth
+#print axioms RealizationFunctor.AffineQuotient.orbitMap_smooth
+#check @RealizationFunctor.AffineQuotient.DeckOrbit
+#print axioms RealizationFunctor.AffineQuotient.DeckOrbit
+#check @RealizationFunctor.AffineQuotient.deckCharts
+#print axioms RealizationFunctor.AffineQuotient.deckCharts
+#check @RealizationFunctor.AffineQuotient.twoStage_smooth_actual
+#print axioms RealizationFunctor.AffineQuotient.twoStage_smooth_actual
+#check @RealizationFunctor.AffineQuotient.deckOrbitMap_smooth
+#print axioms RealizationFunctor.AffineQuotient.deckOrbitMap_smooth
+#check @RealizationFunctor.AffineQuotient.finiteChart_smooth_specialization
+#print axioms RealizationFunctor.AffineQuotient.finiteChart_smooth_specialization

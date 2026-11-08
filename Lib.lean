@@ -992,6 +992,8 @@ import Lib.GroupTheory.Characters.Integral
 import Lib.Topology.Connected.Preimage
 import Lib.Topology.Sheaves.ConstantCohomologyNaturality
 import Lib.Topology.Sheaves.EquivariantSliceComparison
+import Lib.Topology.Covering.AffineRealization
+import Lib.Topology.Covering.AffineSmoothNaturality
 
 /-!
 # Reusable V10 Section 6 library
