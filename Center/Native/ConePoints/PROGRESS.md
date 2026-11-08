@@ -236,10 +236,11 @@ Focused check: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality`
 - N42f — `fibreIntoPreimage`, `fibreIntoPreimage_val`, `neighborhoodEvaluation` (commit `2df8d8df`).
 - N42g — `neighborhoodEvaluation_restrict` (commit `a29b72fa`).
 - N42h — `evaluationData`, `canonicalEvaluation` (commit `4163912b`).
-- N42i — `canonicalEvaluation_zero` (commit: pending).
+- N42i — `canonicalEvaluation_zero` (commit `c09a93e0`).
+- N42j — `canonicalEvaluation_positive`, `pullback_finiteClosed` (commit: pending).
 
 ### Next
-- N42j (`canonicalEvaluation_positive`, `pullback_finiteClosed`), then N43a … in ledger order.
+- N43a (`positiveComparison`), then N43b … in ledger order.
 
 ### Blocked / returned
 - none so far.

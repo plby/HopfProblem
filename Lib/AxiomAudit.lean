@@ -17306,3 +17306,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.canonicalEvaluation
 #check @ConstantCohomologyNaturality.canonicalEvaluation_zero
 #print axioms ConstantCohomologyNaturality.canonicalEvaluation_zero
+#check @ConstantCohomologyNaturality.canonicalEvaluation_positive
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation_positive
+#check @ConstantCohomologyNaturality.pullback_finiteClosed
+#print axioms ConstantCohomologyNaturality.pullback_finiteClosed

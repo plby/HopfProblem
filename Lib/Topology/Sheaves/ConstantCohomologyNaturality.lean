@@ -134,6 +134,23 @@ theorem comp_mk₀_iso_bijective {P F G : D} (c : F ≅ G) (n : ℕ) :
   · dsimp only
     rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.inv_hom_id, Ext.comp_mk₀_id]
 
+/-- An endpoint comparison along a left adjoint `L`, followed by the comparison along its exact
+right adjoint `R`, is postcomposition with the adjoint transpose of the coefficient morphism. -/
+theorem comparison_adjunction (L : C ⥤ D) (R : D ⥤ C)
+    [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
+    [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
+    (adj : L ⊣ R) [EnoughInjectives C] {P F Q' : C} {Q G : D}
+    (η : Q ⟶ L.obj P) (ν : Q' ⟶ R.obj Q) (μ : Q' ⟶ P) (hν : ν ≫ R.map η = μ ≫ adj.unit.app P)
+    (a : L.obj F ⟶ G) {n : ℕ} (α : Ext.{w} P F n) :
+    Ext.ExactFunctorComparison.map R ν G n
+        ((Ext.ExactFunctorComparison.map L η F n α).comp (Ext.mk₀ a) (add_zero n)) =
+      (Ext.mk₀ μ).comp (α.comp (Ext.mk₀ (adj.unit.app F ≫ R.map a)) (add_zero n)) (zero_add n) := by
+  rw [Ext.ExactFunctorComparison.map_naturality, Ext.ExactFunctorComparison.comp, hν,
+    ← Ext.ExactFunctorComparison.natTrans (𝟭 C) (L ⋙ R) adj.unit μ α,
+    Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
+  change ((Ext.mk₀ μ).comp (α.mapExactFunctor (𝟭 C)) (zero_add n)).comp _ _ = _
+  rw [Ext.mapExactFunctor_id, Ext.comp_assoc_of_third_deg_zero]
+
 end ExtComparison
 
 /-- A five-step diagram chase used for composing unit sections. -/
@@ -1208,6 +1225,171 @@ theorem canonicalEvaluation_zero {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : A
   exact pullback_zero (fibreIntoPreimage f y U hy) A s
 
 end FibreEvaluation
+
+section FiniteClosed
+
+/-- `pushforwardHom` followed by `f_*` of `ℤ_X ≅ f⁻¹ℤ_Y` is the unit of `f⁻¹ ⊣ f_*`. -/
+theorem pushforwardHom_comp_constantInverseImageIso_hom {X Y : TopCat.{u}} (f : X ⟶ Y)
+    (B : AddCommGrpCat.{u}) :
+    TopCat.ConstantSheaf.pushforwardHom B f ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map ((constantInverseImageIso f).hom.app B) =
+      (inverseImageAdjunction f).unit.app ((constantFunctor Y).obj B) := by
+  rw [← unit_pushforward_constantInverseImageIso_inv, Category.assoc, ← Functor.map_comp,
+    Iso.inv_hom_id_app]
+  exact (congrArg _ ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map_id _)).trans
+    (Category.comp_id _)
+
+/-- For a closed map with finite fibres, the pullback along inverse images is the pullback through
+the exact pushforward. -/
+theorem pullback_finiteClosed {X Y : TopCat.{u}} (f : X ⟶ Y) [T2Space X]
+    (hf : IsClosedMap f) (hfinite : ∀ y : Y, (f ⁻¹' ({y} : Set Y)).Finite)
+    (A : AddCommGrpCat.{u}) (r : ℕ) :
+    pullback f A r = TopCat.ConstantSheafCohomology.pullback f hf hfinite A r := by
+  let _ := (TopCat.FiniteClosedPushforward.pushforward_preservesFiniteLimitsAndColimits
+    f hf hfinite).1
+  let _ := TopCat.FiniteClosedPushforward.pushforward_preservesFiniteColimits f hf hfinite
+  ext e
+  apply (TopCat.FiniteClosedPushforward.cohomologyForward_bijective f hf hfinite _ r).injective
+  have h2 := ConcreteCategory.congr_hom
+    (TopCat.ConstantSheafCohomology.pullback_forward f hf hfinite A r) e
+  refine Eq.trans ?_ h2.symm
+  have hν : TopCat.ConstantSheaf.pushforwardHom (AddCommGrpCat.of (ULift ℤ)) f ≫
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).map
+        ((constantInverseImageIso f).hom.app (AddCommGrpCat.of (ULift ℤ))) =
+      𝟙 _ ≫ (inverseImageAdjunction f).unit.app
+        ((constantFunctor Y).obj (AddCommGrpCat.of (ULift ℤ))) := by
+    rw [Category.id_comp]
+    exact pushforwardHom_comp_constantInverseImageIso_hom f _
+  refine (comparison_adjunction (inverseImage f) (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f)
+    (inverseImageAdjunction f) _ _ _ hν ((constantInverseImageIso f).inv.app A) e).trans ?_
+  rw [unit_pushforward_constantInverseImageIso_inv]
+  exact Ext.mk₀_id_comp _
+
+open TopCat.Sheaf.OpenRestriction in
+/-- The neighbourhood endpoint `ℤ_V^X ⟶ i_*ℤ_T` followed by `i_*` of the unit into the inverse
+image is the unit of `i⁻¹ ⊣ i_*` on the free sheaf. -/
+theorem neighborhoodUnit_comp_inverseImageUnit {T X : TopCat.{u}} (i : T ⟶ X) (V : Opens X)
+    (hV : ∀ t, i t ∈ V) :
+    neighborhoodUnit i V hV ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i).map (inverseImageUnit i V hV) =
+      (inverseImageAdjunction i).unit.app (freeOpen V) := by
+  apply (freeHomEquiv V _).injective
+  refine Eq.trans ?_ ((congrArg (freeHomEquiv V _) (Category.id_comp _)).symm.trans
+    (freeHomEquiv_naturality V (𝟙 _) ((inverseImageAdjunction i).unit.app (freeOpen V)))).symm
+  change (inverseImageUnit i V hV).hom.app (op ((Opens.map i).obj V))
+      (freeHomEquiv V _ (neighborhoodUnit i V hV)) =
+    ((inverseImageAdjunction i).unit.app (freeOpen V)).hom.app (op V) (tautSection V)
+  let e : op ((Opens.map i).obj V) ⟶ op (⊤ : Opens T) :=
+    eqToHom (congrArg op (inverseImage_eq_top i V hV))
+  let P := ((inverseImage i).obj (freeOpen V)).obj
+  have hinj : Function.Injective (P.map e) := by
+    have : IsIso (P.map e) := inferInstance
+    exact ((ConcreteCategory.isIso_iff_bijective _).mp this).1
+  apply hinj
+  have hs : (TopCat.ConstantSheaf.integralSheaf T).obj.map e
+      (freeHomEquiv V _ (neighborhoodUnit i V hV)) =
+      TopCat.ConstantSheaf.integralHomGlobalEquiv T _ (𝟙 _) :=
+    neighborhoodHomEquiv_sections i V hV _ (𝟙 _)
+  have hn := ConcreteCategory.congr_hom ((inverseImageUnit i V hV).hom.naturality e)
+    (freeHomEquiv V _ (neighborhoodUnit i V hV))
+  refine hn.symm.trans ?_
+  refine (congrArg (fun z => (inverseImageUnit i V hV).hom.app (op ⊤) z) hs).trans ?_
+  refine (TopCat.ConstantSheaf.integralHomGlobalEquiv_naturality T (𝟙 _)
+    (inverseImageUnit i V hV)).symm.trans ?_
+  refine (congrArg (TopCat.ConstantSheaf.integralHomGlobalEquiv T _)
+    (Category.id_comp (inverseImageUnit i V hV))).trans ?_
+  refine (AddEquiv.apply_symm_apply _ _).trans ?_
+  change P.map (homOfLE (top_le_map i V hV)).op
+      (((inverseImageAdjunction i).unit.app (freeOpen V)).hom.app (op V) (tautSection V)) = _
+  exact congrArg (fun k => P.map k
+    (((inverseImageAdjunction i).unit.app (freeOpen V)).hom.app (op V) (tautSection V)))
+    (Subsingleton.elim _ _)
+
+end FiniteClosed
+
+section PositiveEvaluation
+
+open TopCat.Sheaf.OpenRestriction TopCat.FiniteClosedPushforward
+
+/-- On a neighbourhood class, the fibre evaluation of its open comparison is the literal
+finite-closed restriction of the class to the fibre. -/
+theorem neighborhoodEvaluation_openComparison {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    [T2Space X] [T1Space Y] (A : AddCommGrpCat.{u}) (n : ℕ) (U : Opens Y) (hy : y ∈ U)
+    (α : Ext.{u} (C := TopCat.Sheaf AddCommGrpCat.{u} X)
+      ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).obj ((Opens.map f).obj U))
+      (TopCat.ConstantSheaf.sheaf X A) n) :
+    neighborhoodEvaluation f y A n U hy (openComparison A n ((Opens.map f).obj U) α) =
+      cohomologyEvaluation (fibreInclusion f y)
+        (fibreInclusion_isClosedMap f y) (fibreInclusion_finite_fibres f y)
+        (TopCat.ConstantSheaf.pushforwardHom A (fibreInclusion f y))
+        ((Opens.map f).obj U)
+        (fibre_mem_preimage (fibreInclusion f y) f y (map_fibreInclusion f y) U hy) n α := by
+  let i := fibreInclusion f y
+  let hi := fibreInclusion_isClosedMap f y
+  let hfin := fibreInclusion_finite_fibres f y
+  let V := (Opens.map f).obj U
+  let hV := fibre_mem_preimage (fibreInclusion f y) f y (map_fibreInclusion f y) U hy
+  let _ := (pushforward_preservesFiniteLimitsAndColimits i hi hfin).1
+  let _ := pushforward_preservesFiniteColimits i hi hfin
+  -- the left side is the comparison along the fibre inclusion
+  have hL : neighborhoodEvaluation f y A n U hy (openComparison A n V α) =
+      (Ext.ExactFunctorComparison.map (inverseImage i) (inverseImageUnit i V hV)
+        (TopCat.ConstantSheaf.sheaf X A) n α).comp
+        (Ext.mk₀ ((constantInverseImageIso i).inv.app A)) (add_zero n) := by
+    refine (congrArg (fun e => pullback (fibreIntoPreimage f y U hy) A n e)
+      (openComparison_apply A n V α)).trans ?_
+    rw [pullback_comparison, ← inverseImageUnit_comp]
+    rfl
+  rw [hL]
+  have hν : neighborhoodUnit i V hV ≫
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i).map (inverseImageUnit i V hV) =
+      𝟙 _ ≫ (inverseImageAdjunction i).unit.app (freeOpen V) := by
+    rw [Category.id_comp]
+    exact neighborhoodUnit_comp_inverseImageUnit i V hV
+  have hF : neighborhoodCohomologyForward i V hV hi hfin
+      (TopCat.ConstantSheaf.sheaf (TopCat.of (Fibre f y)) A) n
+      ((Ext.ExactFunctorComparison.map (inverseImage i) (inverseImageUnit i V hV)
+        (TopCat.ConstantSheaf.sheaf X A) n α).comp
+        (Ext.mk₀ ((constantInverseImageIso i).inv.app A)) (add_zero n)) =
+      (coefficientMap i (TopCat.ConstantSheaf.pushforwardHom A i) n).app (op V) α := by
+    refine (comparison_adjunction (inverseImage i) (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i)
+      (inverseImageAdjunction i) _ _ _ hν ((constantInverseImageIso i).inv.app A) α).trans ?_
+    rw [unit_pushforward_constantInverseImageIso_inv]
+    exact Ext.mk₀_id_comp _
+  refine Eq.trans ?_ (cohomologyEvaluation_apply i hi hfin _ V hV n α).symm
+  exact ((neighborhoodCohomologyEquiv i V hV hi hfin
+      (TopCat.ConstantSheaf.sheaf (TopCat.of (Fibre f y)) A) n).apply_symm_apply _).symm.trans
+    (congrArg (neighborhoodCohomologyEquiv i V hV hi hfin
+      (TopCat.ConstantSheaf.sheaf (TopCat.of (Fibre f y)) A) n) hF)
+
+/-- In positive degree the canonical evaluation is the positive-degree finite-closed fibre
+evaluation, under the same resolution normalization. -/
+theorem canonicalEvaluation_positive {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) [T2Space X] [T1Space Y]
+    (A : AddCommGrpCat.{u}) (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A)) (n : ℕ) :
+    canonicalEvaluation f y A I (n + 1) = canonicalStalkToFibrePositive f y A I n := by
+  have hstalk : (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map
+        (sourceCohomologyIntrinsicIso f A (n + 1)).hom ≫
+      CompatibleNeighborhoodEvaluation.stalkMap (intrinsicPresheaf f A (n + 1)) y
+        (constantCohomology (TopCat.of (Fibre f y)) A (n + 1)) (evaluationData f y A (n + 1)) =
+      presheafStalkEvaluation (fibreInclusion f y)
+        (fibreInclusion_isClosedMap f y) (fibreInclusion_finite_fibres f y)
+        (TopCat.ConstantSheaf.pushforwardHom A (fibreInclusion f y))
+        f y (map_fibreInclusion f y) (n + 1) := by
+    apply TopCat.Presheaf.stalk_hom_ext
+    intro U hy
+    refine (TopCat.Presheaf.stalkFunctor_map_germ_assoc U y hy _ _).trans ?_
+    refine Eq.trans ?_ (presheafStalkEvaluation_germ (fibreInclusion f y)
+      (fibreInclusion_isClosedMap f y) (fibreInclusion_finite_fibres f y)
+      (TopCat.ConstantSheaf.pushforwardHom A (fibreInclusion f y))
+      f y (map_fibreInclusion f y) (n + 1) U hy).symm
+    ext α
+    refine (CompatibleNeighborhoodEvaluation.stalkMap_germ (intrinsicPresheaf f A (n + 1)) y _
+      (evaluationData f y A (n + 1)) U hy _).trans ?_
+    exact neighborhoodEvaluation_openComparison f y A (n + 1) U hy α
+  exact (Category.assoc _ _ _).trans
+    (congrArg (fun k => (canonicalDerivedStalkIsoPositive f y I n).hom ≫ k) hstalk)
+
+end PositiveEvaluation
 
 end ConstantCohomologyNaturality
 
