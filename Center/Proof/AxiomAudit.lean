@@ -5814,3 +5814,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ForwardPage.literalInclusionSquares
 #check @Center.Native.ForwardPage.pieceProjection
 #print axioms Center.Native.ForwardPage.pieceProjection
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03b) -/
+#check @Center.Native.ForwardPage.basedInclusionSquares
+#print axioms Center.Native.ForwardPage.basedInclusionSquares
+#check @Center.Native.ForwardPage.capLatticeRelations
+#print axioms Center.Native.ForwardPage.capLatticeRelations
+#check @Center.Native.ForwardPage.capLattice
+#print axioms Center.Native.ForwardPage.capLattice
+#check @Center.Native.ForwardPage.capLatticeQuotient
+#print axioms Center.Native.ForwardPage.capLatticeQuotient
+#check @Center.Native.ForwardPage.literalMarkedGroupValues
+#print axioms Center.Native.ForwardPage.literalMarkedGroupValues

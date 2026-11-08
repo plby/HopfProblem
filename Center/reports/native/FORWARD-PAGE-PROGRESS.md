@@ -12,13 +12,14 @@ under Done without a hash is the commit that carries that line.
 - N01 — Lib/Topology/Homotopy/Translation.lean (new), Lib/Topology/Sheaves/StalkwiseSectionRange.lean (appended), Lib/GroupTheory/Characters/Integral.lean (new): 4158dbde
 - N02 — Lib/Topology/Connected/Preimage.lean (new): 7a1040ef
 - N03 — Center/Native/ForwardPageGeometry.lean (new): 34bc5fd2
-- N03a — pieces, inclusions, projection (ForwardPageGeometry)
+- N03a — pieces, inclusions, projection (ForwardPageGeometry): 35f020ad
+- N03b — based squares, cap lattice, marked group values (ForwardPageGeometry)
 
 ## In progress
-- N03b — based squares, cap lattice, marked group values
+- N03c — inverse images of connected opens are path connected
 
 ## Next
-- N03c, N03d, N06, N06a
+- N03d, N06, N06a
 
 ## Blocked
 - none

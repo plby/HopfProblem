@@ -18,6 +18,11 @@ below that need it take it as an explicit argument.
 * `piece ℓ U` is the inverse image `f⁻¹ U` of an open set of the base, with its inclusions
   `pieceInclusion` and its projection `pieceProjection` to `U` (textbook P007: the open center
   `O = f⁻¹ A`, the cusp neighbourhood `N = f⁻¹ D` and the collar `M = f⁻¹ (A ∩ D)`).
+* `capLattice` is the cap lattice `Λ / ⟨e_w, e_δ⟩`, the target of the cap's fundamental group.
+* `literalMarkedGroupValues` records the marked values on fundamental groups (textbook P007): on
+  the collar group, the translation loops `t_λ` go to the deck translations in the open center
+  and to their classes in the cap lattice, the meridian goes to the meridian relator and to `1`,
+  and the winding character takes the value `1` on the meridian with kernel the translations.
 -/
 
 noncomputable section
@@ -82,5 +87,77 @@ theorem literalInclusionSquares (ℓ : ℤ) (A D : Opens CompactBase)
 def pieceProjection (ℓ : ℤ) (U : Opens CompactBase) : C(piece ℓ U, U) :=
   { toFun := fun x => ⟨toricProjection ℓ x.val, x.property⟩
     continuous_toFun := ((continuous_toricProjection ℓ).comp continuous_subtype_val).subtype_mk _ }
+
+/-! ## Marked fundamental-group values -/
+
+/-- The inclusion squares on fundamental groups, read through identifications of the three
+fundamental groups with given groups. -/
+theorem basedInclusionSquares (ℓ : ℤ) (A D : Opens CompactBase)
+    (x : piece ℓ (A ⊓ D)) (GO GN GM : Type) [Group GO] [Group GN] [Group GM]
+    (φO : FundamentalGroup (piece ℓ A) (pieceInclusion ℓ inf_le_left x) ≃* GO)
+    (φN : FundamentalGroup (piece ℓ D) (pieceInclusion ℓ inf_le_right x) ≃* GN)
+    (φM : FundamentalGroup (piece ℓ (A ⊓ D)) x ≃* GM)
+    (a : GM →* GO) (b : GM →* GN)
+    (RB_left : φO.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_left) x) =
+      a.comp φM.toMonoidHom)
+    (RB_right : φN.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_right) x) =
+      b.comp φM.toMonoidHom) :
+    φO.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_left) x) =
+        a.comp φM.toMonoidHom ∧
+      φN.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_right) x) =
+        b.comp φM.toMonoidHom :=
+  ⟨RB_left, RB_right⟩
+
+/-- The relations `⟨e_w, e_δ⟩ ≤ Λ` of the cap lattice. -/
+def capLatticeRelations : AddSubgroup Λ :=
+  AddSubgroup.closure {ew, eδ}
+
+/-- The cap lattice `Λ / ⟨e_w, e_δ⟩`. -/
+abbrev capLattice : Type :=
+  Λ ⧸ capLatticeRelations
+
+/-- The quotient map `Λ → Λ / ⟨e_w, e_δ⟩`, written multiplicatively. -/
+def capLatticeQuotient : Multiplicative Λ →* Multiplicative capLattice :=
+  (QuotientAddGroup.mk' capLatticeRelations).toMultiplicative
+
+/-- The marked values on fundamental groups of the open center, the cusp neighbourhood and the
+collar (textbook P007): through identifications of the open-center group with the deck group, of
+the cap group with the cap lattice, of the punctured disc group with `ℤ`, and of the collar group
+with a group `G_M`, the inclusions and the projection become `a`, `b` and the winding character
+`w`, the translation loops `t_λ` go to the deck translations and to their cap classes, and the
+meridian `μ` goes to the meridian relator, to `1` and to the winding generator, with the kernel
+of `w` the translations. -/
+theorem literalMarkedGroupValues (ℓ : ℤ) (A D : Opens CompactBase) (x : piece ℓ (A ⊓ D))
+    (GM : Type) [Group GM]
+    (φO : FundamentalGroup (piece ℓ A) (pieceInclusion ℓ inf_le_left x) ≃* DeckGroup)
+    (φN : FundamentalGroup (piece ℓ D) (pieceInclusion ℓ inf_le_right x) ≃*
+      Multiplicative capLattice)
+    (φM : FundamentalGroup (piece ℓ (A ⊓ D)) x ≃* GM)
+    (φC : FundamentalGroup ↥(A ⊓ D) (pieceProjection ℓ (A ⊓ D) x) ≃* Multiplicative ℤ)
+    (a : GM →* DeckGroup) (b : GM →* Multiplicative capLattice)
+    (w : GM →* Multiplicative ℤ) (t : Multiplicative Λ →* GM) (μ : GM)
+    (RB_left : φO.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_left) x) =
+      a.comp φM.toMonoidHom)
+    (RB_right : φN.toMonoidHom.comp (FundamentalGroup.map (pieceInclusion ℓ inf_le_right) x) =
+      b.comp φM.toMonoidHom)
+    (RB_winding : φC.toMonoidHom.comp (FundamentalGroup.map (pieceProjection ℓ (A ⊓ D)) x) =
+      w.comp φM.toMonoidHom)
+    (RB_kernel : w.ker = t.range)
+    (RB_meridian : w μ = Multiplicative.ofAdd 1)
+    (RB_translation_left : ∀ l : Λ, a (t (Multiplicative.ofAdd l)) = dTrans l)
+    (RB_translation_right : ∀ l : Λ,
+      b (t (Multiplicative.ofAdd l)) = capLatticeQuotient (Multiplicative.ofAdd l))
+    (RB_meridian_left : a μ = meridianRelator ℓ) (RB_meridian_right : b μ = 1) :
+    (∀ g : GM, φO ((FundamentalGroup.map (pieceInclusion ℓ inf_le_left) x) (φM.symm g)) = a g ∧
+      φN ((FundamentalGroup.map (pieceInclusion ℓ inf_le_right) x) (φM.symm g)) = b g ∧
+      φC ((FundamentalGroup.map (pieceProjection ℓ (A ⊓ D)) x) (φM.symm g)) = w g) ∧
+    (∀ l : Λ, a (t (Multiplicative.ofAdd l)) = dTrans l ∧
+      b (t (Multiplicative.ofAdd l)) = capLatticeQuotient (Multiplicative.ofAdd l)) ∧
+    a μ = meridianRelator ℓ ∧ b μ = 1 ∧ w μ = Multiplicative.ofAdd 1 ∧ w.ker = t.range := by
+  refine ⟨fun g => ⟨?_, ?_, ?_⟩, fun l => ⟨RB_translation_left l, RB_translation_right l⟩,
+    RB_meridian_left, RB_meridian_right, RB_meridian, RB_kernel⟩
+  · simpa using DFunLike.congr_fun RB_left (φM.symm g)
+  · simpa using DFunLike.congr_fun RB_right (φM.symm g)
+  · simpa using DFunLike.congr_fun RB_winding (φM.symm g)
 
 end Center.Native.ForwardPage
