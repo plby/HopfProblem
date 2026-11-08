@@ -24,7 +24,8 @@ Branch `seat/stage6-lib-poincare`, worktree `/home/goblin/hopf-stage6-lib-poinca
 | B-N21 | `6d186eaa`, `86f99294`, `1d7fe76f`, `256a897a` | the 7 recorded outputs `duality_of_union`, `duality_of_increasingUnion`, `isCompactSupportDuality`, `limitDualityMap_bijective`, `isPoincareDuality`, `poincare_structure_constructor` (body `⟨h⟩`), `compactSupport_subsingleton_of_lt` (`Orientation/DualityUnions.lean`), with the transport along homeomorphisms, the empty manifold, the Opens forms, the acyclic homology-ball theorem, the chart-convex base case, open subsets of chart domains, and `isPoincareDuality_of_compactSpace`. **P-1 DISCHARGED** (`PLACEHOLDERS.md`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions` → `Build completed successfully (8802 jobs)`; certificates 7/7 OK | 59 probes ⊆ the three axioms |
 | B-N25 | `7a26e236` | `topEvaluation` (recorded body), `topEvaluation_apply`, `topEvaluation_bijective` (`Orientation/TopEvaluation.lean`); docstring of `DualityConsequences.lean` updated (P-1 inhabited) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.Orientation.TopEvaluation` → `Build completed successfully (8803 jobs)`; certificates 3/3 OK | 3 probes ⊆ the three axioms |
 | B-N22 | `4f336076` | `homology_finite`, `cohomology_finite` (`Orientation/FiniteGeneration.lean`), with `backFaceSpan`, `backFaceSpan_fg`, `capChain_mem_backFaceSpan`, `module_finite_of_subsingleton`: every `[c] ⌢ φ` lies in the finitely generated span of the back faces of a fixed fundamental cycle `c`; cohomology by duality, vanishing above `n` and the universal coefficient theorem | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9715 jobs)`; certificates 2/2 OK | 6 probes ⊆ the three axioms |
-| B-N33 | (this commit) | `sixManifold_highHomology_of_lowHomology`, `sixManifold_middleHomology_of_lowCohomology`, `sixManifold_sphereHomology` (`Orientation/SixManifold.lean`, with `sixManifold_homology_subsingleton_of_cohomology`), `singularCohomology_subsingleton_of_integralSheaf` (`Orientation/SheafConsequences.lean`, legacy header as recorded) | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9717 jobs)`; certificates 4/4 OK | 5 probes ⊆ the three axioms |
+| B-N33 | `87546085` | `sixManifold_highHomology_of_lowHomology`, `sixManifold_middleHomology_of_lowCohomology`, `sixManifold_sphereHomology` (`Orientation/SixManifold.lean`, with `sixManifold_homology_subsingleton_of_cohomology`), `singularCohomology_subsingleton_of_integralSheaf` (`Orientation/SheafConsequences.lean`, legacy header as recorded) | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9717 jobs)`; certificates 4/4 OK | 5 probes ⊆ the three axioms |
+| B-N23 | (this commit) | `fourManifold_cohomology_free`, `fourManifold_homology_free`, `fourManifold_rank_two`, `fourManifold_cohomology_ranks` (`Orientation/FourManifold.lean`), with `cohomology_one_isTorsionFree` (every space), `fourManifold_homology_isTorsionFree`, `finrank_eq_of_addEquiv`, `fourManifold_finrank_cohomology`, `fourManifold_finrank_three`, `fourManifold_finrank_zero_four` | `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9718 jobs)`; certificates 4/4 OK | 10 probes ⊆ the three axioms |
 
 Commit note (B-N21): the boundary was committed in four green steps (finite unions; increasing
 unions; base case and Opens forms; chart induction and closed manifolds) so that no work could be
@@ -39,6 +40,14 @@ Import note (B-N18): `DualityMayerVietoris.lean` imports, beyond the recorded
 chain-level Mayer–Vietoris connecting formula `connectingHomomorphism_twoChain`) and
 `SingularSmallChains.Barycentric` (iterated subdivision). No signature or visibility of a
 promised output changes; both are `Lib` modules (isolation unaffected).
+
+Proof note (B-N23): the landed input `cohomology_isTorsionFree_of_dim_four` assumes
+`PathConnectedSpace M`, which the recorded `fourManifold_cohomology_free` and
+`fourManifold_homology_free` do not. The gap is closed without changing any signature by
+`cohomology_one_isTorsionFree` (`H^1(X; ℤ)` is torsion-free for every space, proved on cochains),
+which replaces the use of `H_0 ≅ ℤ`. `FourManifold.lean` imports, beyond the recorded
+`Orientation.FiniteGeneration`, the landed `SingularCochains.Generators` (cochains from simplex
+values).
 
 ## Returns
 

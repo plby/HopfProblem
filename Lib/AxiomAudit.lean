@@ -17798,3 +17798,27 @@ is an evidence command rather than library content.
 
 #check PoincareDuality.singularCohomology_subsingleton_of_integralSheaf
 #print axioms PoincareDuality.singularCohomology_subsingleton_of_integralSheaf
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.FourManifold` -/
+
+#check PoincareDuality.cohomology_one_isTorsionFree
+#print axioms PoincareDuality.cohomology_one_isTorsionFree
+#check PoincareDuality.fourManifold_homology_isTorsionFree
+#print axioms PoincareDuality.fourManifold_homology_isTorsionFree
+#check PoincareDuality.fourManifold_homology_free
+#print axioms PoincareDuality.fourManifold_homology_free
+#check PoincareDuality.fourManifold_cohomology_free
+#print axioms PoincareDuality.fourManifold_cohomology_free
+#check PoincareDuality.finrank_eq_of_addEquiv
+#print axioms PoincareDuality.finrank_eq_of_addEquiv
+#check PoincareDuality.fourManifold_finrank_cohomology
+#print axioms PoincareDuality.fourManifold_finrank_cohomology
+#check PoincareDuality.fourManifold_finrank_three
+#print axioms PoincareDuality.fourManifold_finrank_three
+#check PoincareDuality.fourManifold_finrank_zero_four
+#print axioms PoincareDuality.fourManifold_finrank_zero_four
+#check PoincareDuality.fourManifold_rank_two
+#print axioms PoincareDuality.fourManifold_rank_two
+#check PoincareDuality.fourManifold_cohomology_ranks
+#print axioms PoincareDuality.fourManifold_cohomology_ranks
