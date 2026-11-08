@@ -19,14 +19,15 @@ from the duality maps `D_K` of `DualityMap.lean`, which are compatible with the 
 (`dualityMap_cohomologyRestriction`).  For closed `M` the component at `K = M` is the absolute
 duality map (`limitDualityMap_of_univ`).
 
-This is the object on which the Mayer–Vietoris induction of Theorem 3.35 runs (placeholder P-1 of
-`Lib/reports/poincare/PLACEHOLDERS.md`); the induction itself is not formalized.
+This is the object on which the Mayer–Vietoris induction of Theorem 3.35 runs
+(`DualityUnions.lean`).
 
 ## Main definitions and results
 
 * `PoincareDuality.compactRestriction`, the directed system of relative cohomology groups.
 * `PoincareDuality.CompactlySupportedCohomology M k`, `PoincareDuality.ofCompact`.
 * `PoincareDuality.limitDualityMap`, `limitDualityMap_ofCompact`, `limitDualityMap_of_univ`.
+* `PoincareDuality.IsCompactSupportDuality`: the statement of Theorem 3.35 for `M`.
 
 ## References
 
@@ -152,6 +153,16 @@ theorem limitDualityMap_of_univ [CompactSpace M] (hn : 2 ≤ n) (μ : Orientatio
           (cohomologyEquivOfEmpty M k φ))) =
       absoluteDualityMap hn μ k l h φ := by
   rw [limitDualityMap_ofCompact, absoluteDualityMap_eq]
+
+/-- **Poincaré duality with compact supports** for an oriented `n`-manifold (Hatcher, Theorem
+3.35): the limit duality maps `H^k_c(M) → H_l(M)`, `k + l = n`, are bijective, and both
+`H^q_c(M)` and `H_q(M)` vanish for `q > n`. -/
+def IsCompactSupportDuality {M : Type} [TopologicalSpace M] {n : ℕ}
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] (hn : 2 ≤ n) (μ : Orientation M n) :
+    Prop :=
+  (∀ k l (h : k + l = n), Function.Bijective (limitDualityMap hn μ k l h)) ∧
+    (∀ q : ℕ, n < q → Subsingleton (CompactlySupportedCohomology M q)) ∧
+    (∀ q : ℕ, n < q → Subsingleton (SingularHomology M q))
 
 end Duality
 

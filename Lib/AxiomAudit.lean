@@ -10747,6 +10747,8 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.limitDualityMap_ofCompact
 #check PoincareDuality.limitDualityMap_of_univ
 #print axioms PoincareDuality.limitDualityMap_of_univ
+#check PoincareDuality.IsCompactSupportDuality
+#print axioms PoincareDuality.IsCompactSupportDuality
 
 /-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup` -/
 
@@ -17482,3 +17484,21 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.compactSupport_exact_at_intersection
 #check PoincareDuality.compactSupportMVLeft_zero_injective
 #print axioms PoincareDuality.compactSupportMVLeft_zero_injective
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMayerVietoris` -/
+
+#check PoincareDuality.liftedCochain_relativeCochainMap
+#print axioms PoincareDuality.liftedCochain_relativeCochainMap
+#check PoincareDuality.relativeCap_relativeCohomologyMap
+#print axioms PoincareDuality.relativeCap_relativeCohomologyMap
+#check PoincareDuality.relativeHomologyMap_compactClass
+#print axioms PoincareDuality.relativeHomologyMap_compactClass
+#check PoincareDuality.dualityMap_relativeCohomologyMap
+#print axioms PoincareDuality.dualityMap_relativeCohomologyMap
+#check PoincareDuality.limitDualityMap_compactSupportMap
+#print axioms PoincareDuality.limitDualityMap_compactSupportMap
+#check PoincareDuality.localPull_restrictOrientation
+#print axioms PoincareDuality.localPull_restrictOrientation
+#check PoincareDuality.limitDualityMap_extend
+#print axioms PoincareDuality.limitDualityMap_extend

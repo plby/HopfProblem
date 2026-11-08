@@ -70,10 +70,10 @@ Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a354
 
 * **Done.** B-N05 (`f6e4a986`: `mvSignChange`, `mv_sign_conjugacy`); B-N15 (compact-support
   extension maps, restricted orientations, the exact compact-support Mayer–Vietoris sequence,
-  `Orientation/CompactSupportMayerVietoris.lean`).
-* **Next.** B-N16 (`IsCompactSupportDuality` in `CompactSupport.lean`; `limitDualityMap_extend` in
-  the new `DualityMayerVietoris.lean`, via cap naturality for open embeddings), then B-N13, B-N17,
-  B-N18, B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.
+  `Orientation/CompactSupportMayerVietoris.lean`, `4dfa04f3`); B-N16 (`IsCompactSupportDuality`,
+  `limitDualityMap_extend` and its open-embedding form).
+* **Next.** B-N13 (`CapProduct/SmallRelative.lean`), B-N17, B-N18 (sign of the connecting square),
+  B-N20, B-N21 (discharges P-1); afterwards B-N02–N04, N06, N08, N09, N19 and N22–N33.
 * **Tools.** Signature certificates: scratch script compares each ledger declaration (elaborated
   with `sorry`) with the built constant by `isDefEq` (not committed).
 * **Blocked.** Nothing.
