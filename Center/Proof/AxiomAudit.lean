@@ -97,6 +97,7 @@ import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
 import Center.Native.CuspFibre.StalkEvaluation
 import Center.Native.CuspFibre.NearbyUnit
+import Center.Native.CuspFibre.ModelNearbyUnit
 import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
@@ -5877,3 +5878,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.monodromy_eq
 #print axioms Center.Native.CuspFibre.invariantsTransfer
 #print axioms Center.Native.CuspFibre.nativeCapEquiv_marking
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: N50 (model unit, amended placement) -/
+#check @Geometry.Toric.A2.nearbyUnit_eq_specialization
+#print axioms Geometry.Toric.A2.nearbyUnit_eq_specialization
+#print axioms Geometry.Toric.A2.clemensToW_nearby
