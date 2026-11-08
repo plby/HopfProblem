@@ -17292,3 +17292,9 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.zeroNeighborhoodGerm
 #check @ConstantCohomologyNaturality.derivedStalkIso_zero_germ
 #print axioms ConstantCohomologyNaturality.derivedStalkIso_zero_germ
+#check @ConstantCohomologyNaturality.fibreIntoPreimage
+#print axioms ConstantCohomologyNaturality.fibreIntoPreimage
+#check @ConstantCohomologyNaturality.fibreIntoPreimage_val
+#print axioms ConstantCohomologyNaturality.fibreIntoPreimage_val
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation

@@ -1138,6 +1138,31 @@ theorem derivedStalkIso_zero_germ {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : 
 
 end StalkColimit
 
+section FibreEvaluation
+
+/-- The inclusion of the fibre `f⁻¹{y}` into the inverse image of a neighbourhood of `y`. -/
+def fibreIntoPreimage {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (U : Opens Y) (hy : y ∈ U) :
+    TopCat.of (Fibre f y) ⟶ TopCat.of ((Opens.map f).obj U) :=
+  TopCat.ofHom ⟨fun x => ⟨x.val, by
+      change f x.val ∈ U
+      rw [Set.mem_singleton_iff.mp x.property]
+      exact hy⟩,
+    continuous_subtype_val.subtype_mk _⟩
+
+/-- The fibre inclusion is the literal inclusion of points. -/
+theorem fibreIntoPreimage_val {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (U : Opens Y) (hy : y ∈ U)
+    (x : Fibre f y) : (fibreIntoPreimage f y U hy x).val = x.val :=
+  rfl
+
+/-- Evaluation of a neighbourhood class on the fibre: pullback along the literal fibre
+inclusion. -/
+def neighborhoodEvaluation {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u}) (r : ℕ)
+    (U : Opens Y) (hy : y ∈ U) :
+    (intrinsicPresheaf f A r).obj (op U) ⟶ constantCohomology (TopCat.of (Fibre f y)) A r :=
+  pullback (fibreIntoPreimage f y U hy) A r
+
+end FibreEvaluation
+
 end ConstantCohomologyNaturality
 
 end
