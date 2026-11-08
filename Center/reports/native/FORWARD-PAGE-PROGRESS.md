@@ -53,13 +53,13 @@ without a hash is the commit that carries that line.
 
 ## Done
 - N16: 07b05b97 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
-- N17 (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
-
-## In progress
+- N17: d1e3d07b (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
 - N18 (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
 
-## Next
+## In progress
 - N18a (same file)
+
+## Next
 - N18b, N18c, N18d: supplier check (N08a/N08c batch 9, N14 batch 11)
 
 ## Blocked
@@ -73,3 +73,9 @@ without a hash is the commit that carries that line.
   `…SingularCochainSheaf.BarycentricSmallChains` (landed; the global comparison and small chains)
   for the proof of `comparisonOnOpen_homology_isIso`, whose `hLC` binder is unused (kept as
   recorded, `linter.unusedVariables` off for that declaration).
+- N18 imports `…SingularCochainSheaf.ResolutionPositive` (the exact augmented complex of the
+  recorded `hLC` binder) in place of `…Augmentation`, and
+  `Mathlib.CategoryTheory.Abelian.Injective.Resolution` (`ShortComplex.Exact.descToInjective`).
+  The comparison theorem is proved once for an arbitrary exact augmented complex
+  (`ExactAugmentedCochainComplex.injectiveDesc`, `…injectiveDescHomotopy`; Weibel 2.3.7, the
+  Mathlib `InjectiveResolution.desc` construction with the source only exact).

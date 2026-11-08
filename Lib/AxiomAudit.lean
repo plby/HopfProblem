@@ -17409,3 +17409,40 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_comp_sectionsOnOpenMap
 #check @TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso
 #print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.InjectiveComparison` (forward-page N18) -/
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDescFZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDescFZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne_zero_comm
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFOne_zero_comm
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescFSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDesc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDesc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDesc_f_zero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ι_injectiveDesc_f_zero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroOne
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroOne
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZeroSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroSucc
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.comp_injectiveDescHomotopyZeroSucc
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZero
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopyZero
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopy
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.injectiveDescHomotopy
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution_augmentation
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_augmentation
+#check @TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
+#print axioms TopCat.SingularCochainSheaf.toInjectiveResolution_homotopy
