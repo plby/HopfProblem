@@ -23,11 +23,12 @@ Resume recipe: the frozen signatures and representation bodies are in ledger §2
 | B07 | N10 | 4b7c07f0 |
 | B08 | N11, N12, N13 | 53815f90 |
 | B09 | N14 | 4e85c5d7 |
-| B10 | N15, N16 | (this commit) |
+| B10 | N15, N16 | fb817f86 |
+| B12 | N18, N19 | (this commit) |
 
 ## Next
 
-B12 (N18, N19), then B13 (N20–N23).
+B13 (N20–N23), then B14 (N24, N25).
 
 ## Blocked / returned
 

@@ -20,6 +20,9 @@ import Center.Native.Complex.FilledCuspBoundary
 import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Complex.NativeRealization
+import Lib.Geometry.Manifold.ChartedSpace.Transport
+import Lib.Geometry.Complex.Atlas
+import Mathlib.Data.Setoid.Basic
 
 /-!
 # The selected native round trip
@@ -206,5 +209,314 @@ theorem datumProjection_equations (d : Datum) :
     (datumCenterData d).centerProjection ∘ (datumCenterData d).beta =
       (datumCenterData d).projection :=
   (datumCenterData d).projection_equations
+
+/-! ### Identified presentations of the retained diagram -/
+
+/-- A fixed set-indexed family of admitted carriers, with a canonical carrier identified with the
+closed native carrier `X₀`. -/
+structure CarrierSystem : Type (u+1) where
+    Index : Type u
+    carrier : Index → Type
+    topology : ∀ i, TopologicalSpace (carrier i)
+    canonicalIndex : Index
+    canonicalIdentification : @Homeomorph (carrier canonicalIndex) (closedCenter.Space 0)
+      (topology canonicalIndex) inferInstance
+
+attribute [instance] CarrierSystem.topology
+
+/-- The carrier system consisting of `X₀` alone. -/
+def nativeCarrierSystem : CarrierSystem.{0} :=
+    { Index := PUnit
+      carrier := fun _ => closedCenter.Space 0
+      topology := fun _ => inferInstance
+      canonicalIndex := PUnit.unit
+      canonicalIdentification := Homeomorph.refl (closedCenter.Space 0) }
+
+/-- An identified presentation of the retained diagram of a parameter: an admitted carrier with its
+identification with `X₀`. -/
+structure SelectedPresentation (C : CarrierSystem.{u}) : Type u where
+    datum : Datum
+    index : C.Index
+    identification : C.carrier index ≃ₜ closedCenter.Space 0
+
+set_option warn.classDefReducibility false in
+/-- The analytic atlas `𝒥_c` pulled back along the identification. -/
+def SelectedPresentation.charts {C : CarrierSystem.{u}} (p : SelectedPresentation C) :
+    ChartedSpace E₃ (C.carrier p.index) :=
+    letI := (datumCenterData p.datum).atlas
+    ManifoldAtlasTransport.chartedSpace (H := E₃) p.identification.symm
+
+/-- The open parameterization `α` transported to the presentation. -/
+def SelectedPresentation.alpha {C : CarrierSystem.{u}} (p : SelectedPresentation C) :
+    OpenCenter → C.carrier p.index := p.identification.symm ∘ (datumCenterData p.datum).alpha
+
+/-- The cap parameterization `β` transported to the presentation. -/
+def SelectedPresentation.beta {C : CarrierSystem.{u}} (p : SelectedPresentation C) :
+    (datumCenterData p.datum).Cap → C.carrier p.index :=
+    p.identification.symm ∘ (datumCenterData p.datum).beta
+
+/-- The analytic projection `p_D` transported to the presentation. -/
+def SelectedPresentation.projection {C : CarrierSystem.{u}} (p : SelectedPresentation C) :
+    C.carrier p.index → CompactBase := (datumCenterData p.datum).centerProjection ∘ p.identification
+
+/-- Two presentations are equivalent when they have the same parameter and a comparison
+commuting with their identifications. -/
+def PresentationEquivalent {C : CarrierSystem.{u}} (p q : SelectedPresentation C) : Prop :=
+    p.datum = q.datum ∧ ∃ h : C.carrier p.index ≃ₜ C.carrier q.index,
+      ∀ x, q.identification (h x) = p.identification x
+
+/-- Presentations are equivalent exactly when they have the same parameter: the comparison is
+`ε_q⁻¹ ε_p`. -/
+theorem presentationEquivalent_iff {C : CarrierSystem.{u}} (p q : SelectedPresentation C) :
+    PresentationEquivalent p q ↔ p.datum = q.datum :=
+  ⟨fun h => h.1, fun hd => ⟨hd, p.identification.trans q.identification.symm,
+    fun x => by rw [Homeomorph.trans_apply, Homeomorph.apply_symm_apply]⟩⟩
+
+/-- Two pullbacks of one complex atlas along homeomorphisms are biholomorphic by the composite
+homeomorphism. -/
+private theorem transport_comparison {X P Q : Type} [TopologicalSpace X] [TopologicalSpace P]
+    [TopologicalSpace Q] (A : ChartedSpace E₃ X) (hA : letI := A; IsManifold 𝓘(ℂ,E₃) 1 X)
+    (ep : P ≃ₜ X) (eq : Q ≃ₜ X) :
+    letI := A
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
+    letI := ManifoldAtlasTransport.chartedSpace (H := E₃) eq.symm
+    ∃ h : Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) P Q 1, h.toHomeomorph = ep.trans eq.symm := by
+  let _ : ChartedSpace E₃ X := A
+  let _ : ChartedSpace E₃ P := ManifoldAtlasTransport.chartedSpace (H := E₃) ep.symm
+  let _ : ChartedSpace E₃ Q := ManifoldAtlasTransport.chartedSpace (H := E₃) eq.symm
+  obtain ⟨e₁, he₁⟩ := ComplexManifold.transport_biholomorph (E := E₃) ep.symm
+  obtain ⟨e₂, he₂⟩ := ComplexManifold.transport_biholomorph (E := E₃) eq.symm
+  have h₁ : ∀ y, e₁ y = ep.symm y := fun y => congrArg (fun φ => φ y) he₁
+  have h₂ : ∀ y, e₂ y = eq.symm y := fun y => congrArg (fun φ => φ y) he₂
+  have h₁' : ∀ x, e₁.symm x = ep x := fun x => by
+    rw [← ep.symm_apply_apply x, ← h₁, e₁.symm_apply_apply, h₁, ep.symm_apply_apply]
+  refine ⟨e₁.symm.trans e₂, ?_⟩
+  ext x
+  rw [Diffeomorph.coe_toHomeomorph, Diffeomorph.coe_trans, Function.comp_apply, h₁', h₂]
+  rfl
+
+/-- Between two presentations of the same parameter, `ε_q⁻¹ ε_p` is a biholomorphism of the
+pulled-back atlases commuting with the identifications, the projections and the open
+parameterizations. -/
+theorem presentation_comparison {C : CarrierSystem.{u}} (p q : SelectedPresentation C)
+    (hd : p.datum = q.datum) :
+    letI := p.charts; letI := q.charts
+    ∃ h : Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) (C.carrier p.index) (C.carrier q.index) 1,
+      h.toHomeomorph = p.identification.trans q.identification.symm ∧
+      (∀ x, q.identification (h x) = p.identification x) ∧
+      (∀ x, q.projection (h x) = p.projection x) ∧
+      (∀ o, h (p.alpha o) = q.alpha o) := by
+  obtain ⟨d, i, ep⟩ := p
+  obtain ⟨d', j, eq⟩ := q
+  obtain rfl : d = d' := hd
+  obtain ⟨h, hh⟩ := transport_comparison (datumCenterData d).atlas (datumCenterData d).manifold
+    ep eq
+  have hx : ∀ x, h x = eq.symm (ep x) := fun x => congrArg (fun φ => φ x) hh
+  refine ⟨h, hh, fun x => ?_, fun x => ?_, fun o => ?_⟩
+  · change eq (h x) = ep x
+    rw [hx x, Homeomorph.apply_symm_apply]
+  · change (datumCenterData d).centerProjection (eq (h x)) = (datumCenterData d).centerProjection (ep x)
+    rw [hx x, Homeomorph.apply_symm_apply]
+  · change h (ep.symm ((datumCenterData d).alpha o)) = eq.symm ((datumCenterData d).alpha o)
+    rw [hx, Homeomorph.apply_symm_apply]
+
+/-- The comparison carries the cap parameterization to the cap parameterization. -/
+theorem presentation_comparison_cap {C : CarrierSystem.{u}} (p q : SelectedPresentation C)
+    (hd : p.datum = q.datum) (n : (datumCenterData p.datum).Cap) :
+    (p.identification.trans q.identification.symm) (p.beta n) =
+      q.beta (cast (congrArg (fun d : Datum => (datumCenterData d).Cap) hd) n) := by
+  obtain ⟨d, i, ep⟩ := p
+  obtain ⟨d', j, eq⟩ := q
+  obtain rfl : d = d' := hd
+  simp only [SelectedPresentation.beta, cast_eq, Homeomorph.trans_apply, Function.comp_apply,
+    Homeomorph.apply_symm_apply]
+
+/-- A comparison commuting with the identifications is `ε_q⁻¹ ε_p`. -/
+theorem presentation_comparison_unique {C : CarrierSystem.{u}} (p q : SelectedPresentation C)
+    (h : C.carrier p.index ≃ₜ C.carrier q.index)
+    (ht : ∀ x, q.identification (h x) = p.identification x) :
+    h = p.identification.trans q.identification.symm := by
+  ext x
+  rw [Homeomorph.trans_apply, ← ht x, Homeomorph.symm_apply_apply]
+
+/-- The canonical presentation of a parameter on the canonical carrier. -/
+def canonicalPresentation (C : CarrierSystem.{u}) (d : Datum) : SelectedPresentation C :=
+    ⟨d, C.canonicalIndex, C.canonicalIdentification⟩
+
+/-! ### The four selected class sets and their normal form -/
+
+/-- A normalized period display: functions satisfying all conditions of the scalar lift, the
+first affine function and the second affine function, with constant `d` read at `z_*`. -/
+structure PeriodDisplay (d : Datum) : Type where
+    t : UpperHalfPlane → ℂ
+    u : UpperHalfPlane → ℂ
+    v : UpperHalfPlane → ℂ
+    scalar : ScalarLiftCondition t
+    first : FirstAffineCondition u
+    second : SecondAffineCondition v
+    parameter : v zStar - secondAffineFunction zStar = d.val
+
+/-- The canonical display `(t, u, v_c)`. -/
+def canonicalPeriodDisplay (d : Datum) : PeriodDisplay d :=
+    ⟨scalarLift, firstAffineFunction, shiftedSecond d.val,
+      scalarLift_spec, firstAffineFunction_spec, shiftedSecond_condition d,
+      show shiftedSecond d.val zStar - secondAffineFunction zStar = d.val from parameterRecovery d zStar⟩
+
+/-- A normalized period display is the canonical one, by the three uniqueness theorems. -/
+theorem periodDisplay_unique (d : Datum) (p : PeriodDisplay d) :
+    p = canonicalPeriodDisplay d := by
+  obtain ⟨t, u, v, ht, hu, hv, hp⟩ := p
+  obtain rfl : t = scalarLift := scalarLift_exists_unique.unique ht scalarLift_spec
+  obtain rfl : u = firstAffineFunction := firstAffine_exists_unique.unique hu firstAffineFunction_spec
+  obtain ⟨c, hc, -⟩ := (secondAffine_constant_freedom v).1 hv
+  have hcd : c = d.val := by
+    rw [hc zStar] at hp
+    simpa using hp
+  obtain rfl : v = shiftedSecond d.val := funext fun z => by rw [hc z, hcd]; rfl
+  rfl
+
+/-- Splittings `s` of the marked extension, `γ(s) = 1`. -/
+def Splitting : Type := {s : Λ // γ s = 1}
+
+/-- The canonical splitting `s = v₁`. -/
+def canonicalSplitting : Splitting := ⟨v₁, γ_v₁⟩
+
+/-- A representative of `W₄, W₅, W₆, W₇` (`i = 0, 1, 2, 3`): an identified presentation, with a
+splitting for `W₄` and a normalized period display for `W₆` and `W₇`. -/
+structure Representative (C : CarrierSystem.{u}) (i : Fin 4) : Type u where
+    presentation : SelectedPresentation C
+    splitting : if i = 0 then Splitting else PUnit
+    period : if i = 2 ∨ i = 3 then PeriodDisplay presentation.datum else PUnit
+
+/-- The parameter of a representative. -/
+def Representative.datum {C : CarrierSystem.{u}} {i : Fin 4} (r : Representative C i) : Datum :=
+    r.presentation.datum
+
+/-- Equivalence of representatives: a comparison of presentations, a simultaneous change of
+splitting for `W₄`, and equal normalized functions for `W₆` and `W₇`. -/
+def RepresentativeEquivalent {C : CarrierSystem.{u}} {i : Fin 4}
+    (r s : Representative C i) : Prop :=
+    PresentationEquivalent r.presentation s.presentation ∧
+    (∀ (hi : i = 0),
+      let rS : Splitting := cast (by rw [if_pos hi]) r.splitting
+      let sS : Splitting := cast (by rw [if_pos hi]) s.splitting
+      ∃ t : LinearMap.ker γ, sS.val = rS.val + t ∧
+        nativePresentation sS.val sS.property =
+          MarkedLatticeExtension.gauge (nativePresentation rS.val rS.property) t) ∧
+    (∀ (hi : i = 2 ∨ i = 3),
+      let rP : PeriodDisplay r.datum := cast (by simp only [if_pos hi, Representative.datum]) r.period
+      let sP : PeriodDisplay s.datum := cast (by simp only [if_pos hi, Representative.datum]) s.period
+      rP.t = sP.t ∧ rP.u = sP.u ∧ rP.v = sP.v)
+
+/-- The presentation depends only on the splitting vector. -/
+private theorem nativePresentation_congr {s s' : Λ} (h : s = s') (hs : γ s = 1) (hs' : γ s' = 1) :
+    nativePresentation s hs = nativePresentation s' hs' := by
+  subst h
+  rfl
+
+/-- Any two splittings are related by the simultaneous splitting change `t = s' - s`. -/
+private theorem splitting_gauge (a b : Splitting) :
+    ∃ t : LinearMap.ker γ, b.val = a.val + t ∧
+      nativePresentation b.val b.property =
+        MarkedLatticeExtension.gauge (nativePresentation a.val a.property) t := by
+  have ht : b.val - a.val ∈ LinearMap.ker γ := by
+    rw [LinearMap.mem_ker, map_sub, a.property, b.property, sub_self]
+  have hab : b.val = a.val + (⟨b.val - a.val, ht⟩ : LinearMap.ker γ) := by
+    simp
+  refine ⟨⟨b.val - a.val, ht⟩, hab, ?_⟩
+  have hs' : γ (a.val + (⟨b.val - a.val, ht⟩ : LinearMap.ker γ)) = 1 := hab ▸ b.property
+  rw [← (native_gauge_comparison a.val a.property _ hs').1]
+  exact nativePresentation_congr hab _ _
+
+/-- Normalized displays of equal parameters have equal functions. -/
+private theorem periodDisplay_fields {d d' : Datum} (h : d = d') (P : PeriodDisplay d)
+    (P' : PeriodDisplay d') : P.t = P'.t ∧ P.u = P'.u ∧ P.v = P'.v := by
+  subst h
+  rw [periodDisplay_unique d P, periodDisplay_unique d P']
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- Equivalence of representatives is equality of parameters. -/
+theorem representativeEquivalent_iff {C : CarrierSystem.{u}} {i : Fin 4}
+    (r s : Representative C i) : RepresentativeEquivalent r s ↔ r.datum = s.datum := by
+  refine ⟨fun h => h.1.1, fun hd => ⟨(presentationEquivalent_iff _ _).2 hd,
+    fun hi => splitting_gauge _ _, fun hi => periodDisplay_fields hd _ _⟩⟩
+
+/-- Equivalence of representatives is an equivalence relation. -/
+theorem representativeEquivalent_equivalence (C : CarrierSystem.{u}) (i : Fin 4) :
+    Equivalence (@RepresentativeEquivalent C i) where
+  refl r := (representativeEquivalent_iff r r).2 rfl
+  symm h := (representativeEquivalent_iff _ _).2 ((representativeEquivalent_iff _ _).1 h).symm
+  trans h h' := (representativeEquivalent_iff _ _).2
+    (((representativeEquivalent_iff _ _).1 h).trans ((representativeEquivalent_iff _ _).1 h'))
+
+/-- The setoid of equivalent representatives. -/
+def representativeSetoid (C : CarrierSystem.{u}) (i : Fin 4) : Setoid (Representative C i) :=
+    ⟨RepresentativeEquivalent, representativeEquivalent_equivalence C i⟩
+
+/-- The selected class set `Wᵢ^sel`. -/
+def Selected (C : CarrierSystem.{u}) (i : Fin 4) : Type u := Quotient (representativeSetoid C i)
+
+/-- The canonical representative of a parameter: the canonical presentation, the splitting `v₁`
+and the canonical display. -/
+def canonicalRepresentative (C : CarrierSystem.{u}) (i : Fin 4) (d : Datum) : Representative C i :=
+    ⟨canonicalPresentation C d, (if h : i = 0 then by simpa [h] using canonicalSplitting else by simp [h]; exact PUnit.unit),
+      (if h : i = 2 ∨ i = 3 then by simpa [h, canonicalPresentation] using canonicalPeriodDisplay d else by simp [h]; exact PUnit.unit)⟩
+
+/-- The canonical class `qᵢ(c)`. -/
+def q (C : CarrierSystem.{u}) (i : Fin 4) (d : Datum) : Selected C i :=
+    Quotient.mk (representativeSetoid C i) (canonicalRepresentative C i d)
+
+/-- Equivalent representatives have the same parameter. -/
+theorem parameter_wellDefined (C : CarrierSystem.{u}) (i : Fin 4)
+    (r s : Representative C i) (h : (representativeSetoid C i).r r s) : r.datum = s.datum :=
+  (representativeEquivalent_iff r s).1 h
+
+/-- The parameter `νᵢ` of a class. -/
+def parameter (C : CarrierSystem.{u}) (i : Fin 4) : Selected C i → Datum :=
+    Quotient.lift Representative.datum (parameter_wellDefined C i)
+
+/-- Every class is the canonical class of its parameter. -/
+theorem q_parameter (C : CarrierSystem.{u}) (i : Fin 4) (x : Selected C i) :
+    q C i (parameter C i x) = x := by
+  induction x using Quotient.inductionOn with
+  | h r => exact Quotient.sound ((representativeEquivalent_iff _ r).2 rfl)
+
+/-- The parameter of the canonical class `qᵢ(c)` is `c`. -/
+theorem parameter_q (C : CarrierSystem.{u}) (i : Fin 4) (d : Datum) :
+    parameter C i (q C i d) = d := rfl
+
+/-- The normal form `νᵢ : Wᵢ^sel ≃ 𝒜`, with inverse `qᵢ`. -/
+def nu (C : CarrierSystem.{u}) (i : Fin 4) : Selected C i ≃ Datum :=
+    { toFun := parameter C i
+      invFun := q C i
+      left_inv := q_parameter C i
+      right_inv := parameter_q C i }
+
+/-- The normal form of a class is the parameter of any representative. -/
+theorem nu_mk (C : CarrierSystem.{u}) (i : Fin 4) (r : Representative C i) :
+    nu C i (Quotient.mk (representativeSetoid C i) r) = r.datum := rfl
+
+/-- `qᵢ νᵢ = id`. -/
+theorem selectedNormalForm (C : CarrierSystem.{u}) (i : Fin 4) (x : Selected C i) :
+    q C i (nu C i x) = x :=
+  q_parameter C i x
+
+/-- The selected Noether certificates `W₄^sel`. -/
+abbrev W4Selected (C : CarrierSystem.{u}) : Type u := Selected C 0
+/-- The selected filling certificates `W₅^sel`. -/
+abbrev W5Selected (C : CarrierSystem.{u}) : Type u := Selected C 1
+/-- The selected period certificates `W₆^sel`. -/
+abbrev W6Selected (C : CarrierSystem.{u}) : Type u := Selected C 2
+/-- The selected analytic certificates `W₇^sel`. -/
+abbrev W7Selected (C : CarrierSystem.{u}) : Type u := Selected C 3
+
+/-- `ν₄ : W₄^sel ≃ 𝒜`. -/
+def nu4 (C : CarrierSystem.{u}) : W4Selected C ≃ Datum := nu C 0
+/-- `ν₅ : W₅^sel ≃ 𝒜`. -/
+def nu5 (C : CarrierSystem.{u}) : W5Selected C ≃ Datum := nu C 1
+/-- `ν₆ : W₆^sel ≃ 𝒜`. -/
+def nu6 (C : CarrierSystem.{u}) : W6Selected C ≃ Datum := nu C 2
+/-- `ν₇ : W₇^sel ≃ 𝒜`. -/
+def nu7 (C : CarrierSystem.{u}) : W7Selected C ≃ Datum := nu C 3
 
 end Center.Native.Algebra.SelectedRoundTrip
