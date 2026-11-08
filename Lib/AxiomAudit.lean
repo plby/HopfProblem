@@ -17300,3 +17300,7 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation
 #check @ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#check @ConstantCohomologyNaturality.evaluationData
+#print axioms ConstantCohomologyNaturality.evaluationData
+#check @ConstantCohomologyNaturality.canonicalEvaluation
+#print axioms ConstantCohomologyNaturality.canonicalEvaluation

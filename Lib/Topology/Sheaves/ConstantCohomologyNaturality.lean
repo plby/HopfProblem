@@ -1169,6 +1169,23 @@ theorem neighborhoodEvaluation_restrict {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
       neighborhoodEvaluation f y A r U (hVU hy) :=
   (pullback_comp (fibreIntoPreimage f y V hy) (preimageInclusion f hVU) A r).symm
 
+/-- The fibre evaluations on all neighbourhoods of `y` form a compatible family. -/
+def evaluationData {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u}) (r : ℕ) :
+    CompatibleNeighborhoodEvaluation (intrinsicPresheaf f A r) y
+      (constantCohomology (TopCat.of (Fibre f y)) A r) where
+  app U := neighborhoodEvaluation f y A r U.1 U.2
+  naturality {U V} i := neighborhoodEvaluation_restrict f y A r V.1 U.1 (leOfHom i) U.2
+
+/-- The canonical evaluation `(Rʳf_*A_X)_y ⟶ Hʳ(f⁻¹{y}; A)` in every degree: the stalk
+comparison followed by the colimit of the fibre evaluations. -/
+def canonicalEvaluation {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A)) (r : ℕ) :
+    TopCat.Presheaf.stalk (higherDirectImageSheaf f (TopCat.ConstantSheaf.sheaf X A) r).obj y ⟶
+      constantCohomology (TopCat.of (Fibre f y)) A r :=
+  (derivedStalkIso f y A I r).hom ≫
+    CompatibleNeighborhoodEvaluation.stalkMap (intrinsicPresheaf f A r) y
+      (constantCohomology (TopCat.of (Fibre f y)) A r) (evaluationData f y A r)
+
 end FibreEvaluation
 
 end ConstantCohomologyNaturality
