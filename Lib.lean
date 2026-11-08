@@ -58,6 +58,7 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVie
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityRepresentatives
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMayerVietoris
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
+import Lib.AlgebraicTopology.SingularHomology.Orientation.TopEvaluation
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
 import Lib.AlgebraicTopology.SingularHomology.Coproduct

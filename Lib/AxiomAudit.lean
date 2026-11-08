@@ -17754,3 +17754,13 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.isPoincareDuality
 #check PoincareDuality.isPoincareDuality_of_compactSpace
 #print axioms PoincareDuality.isPoincareDuality_of_compactSpace
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.TopEvaluation` -/
+
+#check PoincareDuality.topEvaluation
+#print axioms PoincareDuality.topEvaluation
+#check PoincareDuality.topEvaluation_apply
+#print axioms PoincareDuality.topEvaluation_apply
+#check PoincareDuality.topEvaluation_bijective
+#print axioms PoincareDuality.topEvaluation_bijective
