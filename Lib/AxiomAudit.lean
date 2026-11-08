@@ -17382,3 +17382,30 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality
 #check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase
 #print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.AllOpenComparison` (forward-page N17) -/
+#check @TopCat.SingularCochainSheaf.sectionsComplexOnOpen
+#print axioms TopCat.SingularCochainSheaf.sectionsComplexOnOpen
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_f
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_f
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_restrict
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_restrict
+#check @TopCat.SingularCochainSheaf.normalSpace_opens_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.normalSpace_opens_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.isFlasque_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.isFlasque_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.resolution_isAcyclic_of_hereditarily_paracompact
+#print axioms TopCat.SingularCochainSheaf.resolution_isAcyclic_of_hereditarily_paracompact
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenIso
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenIso
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenIso_unit
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenIso_unit
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenMap
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenMap
+#check @TopCat.SingularCochainSheaf.sectionsOnOpenMap_isIso
+#print axioms TopCat.SingularCochainSheaf.sectionsOnOpenMap_isIso
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_comp_sectionsOnOpenMap
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_comp_sectionsOnOpenMap
+#check @TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso
+#print axioms TopCat.SingularCochainSheaf.comparisonOnOpen_homology_isIso

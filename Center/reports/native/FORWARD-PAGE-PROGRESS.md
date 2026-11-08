@@ -52,13 +52,14 @@ Order: N16, N17, N18, N18a, N18b, N18c, N18d (one commit per node). A node liste
 without a hash is the commit that carries that line.
 
 ## Done
-- N16 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
-
-## In progress
+- N16: 07b05b97 (`Lib/AlgebraicTopology/SingularCochains/H1Character.lean`)
 - N17 (`Lib/Topology/Sheaves/SingularCochainSheaf/AllOpenComparison.lean`)
 
+## In progress
+- N18 (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
+
 ## Next
-- N18, N18a (`Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean`)
+- N18a (same file)
 - N18b, N18c, N18d: supplier check (N08a/N08c batch 9, N14 batch 11)
 
 ## Blocked
@@ -68,3 +69,7 @@ without a hash is the commit that carries that line.
 - `set_option maxHeartbeats 4000000` of the recorded preludes is omitted (seat rule).
 - N16 imports additionally `Mathlib.AlgebraicTopology.SingularHomology.HomologyZero` (listed among
   the record's aggregate provider modules) for `H₀ ≅ ℤ` of a path-connected space.
+- N17 imports additionally `…SingularCochainSheaf.GlobalUnitPositive` and
+  `…SingularCochainSheaf.BarycentricSmallChains` (landed; the global comparison and small chains)
+  for the proof of `comparisonOnOpen_homology_isIso`, whose `hLC` binder is unused (kept as
+  recorded, `linter.unusedVariables` off for that declaration).
