@@ -113,7 +113,47 @@ theorem comparison_id (R : C ⥤ C) [R.Additive] [PreservesFiniteLimits R]
     (Ext.ExactFunctorComparison.map R η F n α).comp (Ext.mk₀ (ρ.hom.app F)) (add_zero n) = α :=
   Ext.ExactFunctorComparison.natTrans_id R ρ.hom η hη α
 
+/-- Transport of an endpoint comparison along an isomorphism of exact functors. -/
+theorem comparison_natIso (R S : C ⥤ D)
+    [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
+    [S.Additive] [PreservesFiniteLimits S] [PreservesFiniteColimits S]
+    (e : R ≅ S) [EnoughInjectives C] {V F : C} {P G : D} (η : P ⟶ R.obj V) (η' : P ⟶ S.obj V)
+    (hη : η ≫ e.hom.app V = η') (c : R.obj F ⟶ G) {n : ℕ} (α : Ext.{w} V F n) :
+    (Ext.ExactFunctorComparison.map R η F n α).comp (Ext.mk₀ c) (add_zero n) =
+      (Ext.ExactFunctorComparison.map S η' F n α).comp (Ext.mk₀ (e.inv.app F ≫ c)) (add_zero n) := by
+  rw [← hη, ← Ext.ExactFunctorComparison.natTrans R S e.hom η α, Ext.comp_assoc_of_third_deg_zero,
+    Ext.mk₀_comp_mk₀, Iso.hom_inv_id_app_assoc]
+
+/-- Postcomposition with an isomorphism is bijective on Ext groups. -/
+theorem comp_mk₀_iso_bijective {P F G : D} (c : F ≅ G) (n : ℕ) :
+    Function.Bijective (fun x : Ext.{w} P F n => x.comp (Ext.mk₀ c.hom) (add_zero n)) := by
+  refine Function.bijective_iff_has_inverse.mpr
+    ⟨fun y => y.comp (Ext.mk₀ c.inv) (add_zero n), fun x => ?_, fun y => ?_⟩
+  · dsimp only
+    rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.hom_inv_id, Ext.comp_mk₀_id]
+  · dsimp only
+    rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.inv_hom_id, Ext.comp_mk₀_id]
+
 end ExtComparison
+
+/-- A five-step diagram chase used for composing unit sections. -/
+theorem chain_eq {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄ A₅ B₃ B₄ : C}
+    (ug : A₀ ⟶ A₁) (a : A₁ ⟶ A₂) (uh : A₂ ⟶ A₃) (b : A₃ ⟶ A₄) (ρ : A₄ ⟶ A₅)
+    (uh' : A₁ ⟶ B₃) (a' : B₃ ⟶ A₃) (d : B₃ ⟶ A₄) (ρ' : B₃ ⟶ B₄) (e : B₄ ⟶ A₅)
+    (U : A₀ ⟶ B₄) (c : B₄ ⟶ A₅)
+    (h₁ : a ≫ uh = uh' ≫ a') (h₂ : a' ≫ b = d) (h₃ : d ≫ ρ = ρ' ≫ e)
+    (h₄ : ug ≫ uh' ≫ ρ' = U) (h₅ : e = c) :
+    (ug ≫ a) ≫ ((uh ≫ b) ≫ ρ) = U ≫ c := by
+  subst h₂ h₅ h₄
+  simp only [Category.assoc] at h₃ ⊢
+  rw [reassoc_of% h₁, h₃]
+
+/-- A four-step diagram chase used for open restrictions. -/
+theorem chain_eq_id {C : Type*} [Category C] {A B₁ B₂ C₁ D₁ : C}
+    (u : A ⟶ B₁) (pr : B₁ ⟶ C₁) (eT : C₁ ⟶ D₁) (E : D₁ ⟶ A) (eV : B₁ ⟶ B₂) (qr : B₂ ⟶ D₁)
+    (cm : A ⟶ B₂) (h₁ : pr ≫ eT = eV ≫ qr) (h₂ : u ≫ eV = cm) (h₃ : cm ≫ qr ≫ E = 𝟙 A) :
+    u ≫ pr ≫ eT ≫ E = 𝟙 A := by
+  rw [← h₃, ← h₂, reassoc_of% h₁, Category.assoc]
 
 /-- Postcomposing an equation of two-fold composites. -/
 theorem comp_comp_eq {C : Type*} [Category C] {P Q Q' R S : C} {a : P ⟶ Q} {b : Q ⟶ R}
@@ -269,6 +309,16 @@ theorem constantInverseImageIso_comp (B : AddCommGrpCat.{u}) :
         exact (comp_comp_eq (unit_constantInverseImageIso_hom f B) _).symm
     _ = _ := by simp only [Functor.map_comp]
 
+/-- The inverse form of `constantInverseImageIso_comp` on coefficients. -/
+theorem constantInverseImageIso_comp_inv (A : AddCommGrpCat.{u}) :
+    (inverseImageCompIso f g).hom.app ((constantFunctor Z).obj A) ≫
+        (constantInverseImageIso (f ≫ g)).inv.app A =
+      (inverseImage f).map ((constantInverseImageIso g).inv.app A) ≫
+        (constantInverseImageIso f).inv.app A := by
+  rw [← Iso.app_inv, Iso.comp_inv_eq, Iso.app_hom, constantInverseImageIso_comp]
+  simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
+  rw [← Functor.map_comp_assoc, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
+
 end Composition
 
 section Identity
@@ -303,13 +353,7 @@ theorem pullback_comp {X Y Z : TopCat.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   ext e
   change pullback (f ≫ g) A r e = pullback f A r (pullback g A r e)
   have hμ := (constantInverseImageIso_comp f g (AddCommGrpCat.of (ULift ℤ))).symm
-  have hc : (inverseImageCompIso f g).hom.app ((constantFunctor Z).obj A) ≫
-      (constantInverseImageIso (f ≫ g)).inv.app A =
-      (inverseImage f).map ((constantInverseImageIso g).inv.app A) ≫
-        (constantInverseImageIso f).inv.app A := by
-    rw [← Iso.app_inv, Iso.comp_inv_eq, Iso.app_hom, constantInverseImageIso_comp]
-    simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-    rw [← Functor.map_comp_assoc, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
+  have hc := constantInverseImageIso_comp_inv f g A
   exact (comparison_comp_comparison (inverseImage g) (inverseImage f) (inverseImage (f ≫ g))
     (inverseImageCompIso f g) _ _ _ hμ _ _ _ hc e).symm
 
@@ -586,6 +630,491 @@ theorem pullback_zero {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u})
       (globalSections X).obj ((constantFunctor X).obj A) => globalValue X A (k (ULift.up 1)) x)
     (globalSections_inverseImage_map f _ A φ)).trans ?_
   exact sectionValue_pushforwardHom f A ⊤ _ ⟨x, trivial⟩
+
+/-- Pulling back the Ext comparison along `g` (with constant coefficients) along a further map
+`h` is the Ext comparison along `h ≫ g`. -/
+theorem pullback_comparison {S T X : TopCat.{u}} (h : S ⟶ T) (g : T ⟶ X) (A : AddCommGrpCat.{u})
+    {P : TopCat.Sheaf AddCommGrpCat.{u} X}
+    (η : TopCat.ConstantSheaf.integralSheaf T ⟶ (inverseImage g).obj P) {n : ℕ}
+    (α : Ext.{u} P (TopCat.ConstantSheaf.sheaf X A) n) :
+    pullback h A n ((Ext.ExactFunctorComparison.map (inverseImage g) η
+        (TopCat.ConstantSheaf.sheaf X A) n α).comp
+          (Ext.mk₀ ((constantInverseImageIso g).inv.app A)) (add_zero n)) =
+      (Ext.ExactFunctorComparison.map (inverseImage (h ≫ g))
+        ((constantInverseImageIso h).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+          (inverseImage h).map η ≫ (inverseImageCompIso h g).hom.app P)
+        (TopCat.ConstantSheaf.sheaf X A) n α).comp
+          (Ext.mk₀ ((constantInverseImageIso (h ≫ g)).inv.app A)) (add_zero n) :=
+  comparison_comp_comparison (inverseImage g) (inverseImage h) (inverseImage (h ≫ g))
+    (inverseImageCompIso h g) η _ _ rfl _ _ _ (constantInverseImageIso_comp_inv h g A) α
+
+section OpenRestriction
+
+open TopCat.Sheaf.OpenRestriction
+
+variable {X : TopCat.{u}} (V : Opens X)
+
+/-- Restriction of presheaves to an open subspace is left adjoint to pushforward along its
+inclusion, by precomposition with the adjunction `openImage ⊣ Opens.map` on opens. -/
+def presheafRestrictionAdjunction :
+    (Functor.whiskeringLeft _ _ AddCommGrpCat.{u}).obj (openImage V).op ⊣
+      (Functor.whiskeringLeft _ _ AddCommGrpCat.{u}).obj (Opens.map (inclusion V)).op :=
+  Adjunction.whiskerLeft _ (inclusion_isOpenEmbedding V).isOpenMap.adjunction.op
+
+/-- Restriction of sheaves to an open subspace is left adjoint to pushforward along its
+inclusion. -/
+def restrictionAdjunction :
+    restriction V ⊣ TopCat.Sheaf.pushforward AddCommGrpCat.{u} (inclusion V) :=
+  (presheafRestrictionAdjunction V).restrictFullyFaithful
+    (fullyFaithfulSheafToPresheaf _ _) (fullyFaithfulSheafToPresheaf _ _)
+    (Iso.refl _) (Iso.refl _)
+
+/-- The inverse image along the inclusion of an open subspace is restriction to it. -/
+def inverseImageRestrictionIso : inverseImage (inclusion V) ≅ restriction V :=
+  (inverseImageAdjunction (inclusion V)).leftAdjointUniq (restrictionAdjunction V)
+
+/-- The unit of the restriction adjunction is restriction of sections along the counit of the
+adjunction on opens. -/
+theorem restrictionAdjunction_unit_app (G : TopCat.Sheaf AddCommGrpCat.{u} X) (W : Opens X) :
+    ((restrictionAdjunction V).unit.app G).hom.app (op W) =
+      G.obj.map ((inclusion_isOpenEmbedding V).isOpenMap.adjunction.counit.app W).op := by
+  rfl
+
+/-- The identification `j⁻¹ ≅ (-)|_V` is compatible with the units. -/
+theorem unit_inverseImageRestrictionIso_hom (G : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    (inverseImageAdjunction (inclusion V)).unit.app G ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{u} (inclusion V)).map
+          ((inverseImageRestrictionIso V).hom.app G) =
+      (restrictionAdjunction V).unit.app G :=
+  Adjunction.unit_leftAdjointUniq_hom_app _ _ G
+
+end OpenRestriction
+
+section UnitSection
+
+open TopCat.Sheaf.OpenRestriction
+
+/-- Morphisms out of `ℤ_X` are represented by the image of the generator in global sections. -/
+theorem integralHomGlobalEquiv_eq {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    (h : TopCat.ConstantSheaf.integralSheaf X ⟶ F) :
+    TopCat.ConstantSheaf.integralHomGlobalEquiv X F h =
+      ((constantAdjunction X).unit.app (AddCommGrpCat.of (ULift ℤ)) ≫
+        (globalSections X).map h) (ULift.up 1) := rfl
+
+variable {T X : TopCat.{u}} (g : T ⟶ X)
+
+/-- If `g` maps into `W`, the preimage of `W` is the whole space. -/
+theorem top_le_map (W : Opens X) (hW : ∀ t, g t ∈ W) : (⊤ : Opens T) ≤ (Opens.map g).obj W :=
+  fun t _ => hW t
+
+/-- The unit of `g⁻¹ ⊣ g_*` on a section over an open `W` containing the image of `g`, as a
+global section of the inverse image. -/
+def unitSection (W : Opens X) (hW : ∀ t, g t ∈ W) (M : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    M.obj.obj (op W) ⟶ (globalSections T).obj ((inverseImage g).obj M) :=
+  ((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+    ((inverseImage g).obj M).obj.map (homOfLE (top_le_map g W hW)).op
+
+/-- Unit sections are natural in the sheaf. -/
+@[reassoc]
+theorem unitSection_naturality (W : Opens X) (hW : ∀ t, g t ∈ W)
+    {M N : TopCat.Sheaf AddCommGrpCat.{u} X} (h : M ⟶ N) :
+    unitSection g W hW M ≫ (globalSections T).map ((inverseImage g).map h) =
+      h.hom.app (op W) ≫ unitSection g W hW N := by
+  have hu : ((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+      ((inverseImage g).map h).hom.app (op ((Opens.map g).obj W)) =
+      h.hom.app (op W) ≫ ((inverseImageAdjunction g).unit.app N).hom.app (op W) :=
+    (congrArg (fun k => k.hom.app (op W)) ((inverseImageAdjunction g).unit.naturality h)).symm
+  have hn := ((inverseImage g).map h).hom.naturality (homOfLE (top_le_map g W hW)).op
+  dsimp only [unitSection]
+  calc (((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+        ((inverseImage g).obj M).obj.map (homOfLE (top_le_map g W hW)).op) ≫
+        (globalSections T).map ((inverseImage g).map h)
+      = ((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+        ((inverseImage g).map h).hom.app (op ((Opens.map g).obj W)) ≫
+        ((inverseImage g).obj N).obj.map (homOfLE (top_le_map g W hW)).op :=
+        (Category.assoc _ _ _).trans (congrArg (fun k => _ ≫ k) hn)
+    _ = _ := comp_comp_eq hu _
+
+/-- Unit sections are compatible with restriction to a smaller open containing the image. -/
+@[reassoc]
+theorem unitSection_restrict {W W' : Opens X} (hle : W' ≤ W) (hW : ∀ t, g t ∈ W)
+    (hW' : ∀ t, g t ∈ W') (M : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    M.obj.map (homOfLE hle).op ≫ unitSection g W' hW' M = unitSection g W hW M := by
+  have hn := ((inverseImageAdjunction g).unit.app M).hom.naturality (homOfLE hle).op
+  dsimp only [unitSection]
+  calc M.obj.map (homOfLE hle).op ≫ ((inverseImageAdjunction g).unit.app M).hom.app (op W') ≫
+        ((inverseImage g).obj M).obj.map (homOfLE (top_le_map g W' hW')).op
+      = (((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+          ((inverseImage g).obj M).obj.map ((Opens.map g).map (homOfLE hle)).op) ≫
+        ((inverseImage g).obj M).obj.map (homOfLE (top_le_map g W' hW')).op :=
+        (Category.assoc _ _ _).symm.trans (congrArg (fun k => k ≫ _) hn)
+    _ = ((inverseImageAdjunction g).unit.app M).hom.app (op W) ≫
+          ((inverseImage g).obj M).obj.map (homOfLE (top_le_map g W hW)).op :=
+        (Category.assoc _ _ _).trans (congrArg (fun k => _ ≫ k)
+          ((CategoryTheory.Functor.map_comp _ _ _).symm.trans (congrArg _ (Subsingleton.elim _ _))))
+
+/-- Over the whole space, unit sections are the global sections of the unit. -/
+theorem unitSection_top (M : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    unitSection g ⊤ (fun _ => trivial) M =
+      (globalSections X).map ((inverseImageAdjunction g).unit.app M) := by
+  dsimp only [unitSection]
+  have h1 : (homOfLE (top_le_map g ⊤ fun _ => trivial)).op = 𝟙 (op (⊤ : Opens T)) :=
+    Subsingleton.elim _ _
+  rw [h1]
+  exact (congrArg (fun k => _ ≫ k) (((inverseImage g).obj M).obj.map_id _)).trans
+    (Category.comp_id _)
+
+/-- Unit sections compose along composite maps. -/
+theorem unitSection_comp {S : TopCat.{u}} (h : S ⟶ T) (W : Opens X) (hW : ∀ t, g t ∈ W)
+    (M : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    unitSection g W hW M ≫ unitSection h ⊤ (fun _ => trivial) ((inverseImage g).obj M) ≫
+        (globalSections S).map ((inverseImageCompIso h g).hom.app M) =
+      unitSection (h ≫ g) W (fun s => hW (h s)) M := by
+  have hcomp := congrArg (fun k => k.hom.app (op W)) (unit_inverseImageCompIso_hom h g M)
+  have hn₁ := ((inverseImageAdjunction h).unit.app ((inverseImage g).obj M)).hom.naturality
+    (homOfLE (top_le_map g W hW)).op
+  have hn₂ := ((inverseImageCompIso h g).hom.app M).hom.naturality
+    (homOfLE (top_le_map h ⊤ fun _ => trivial) ≫ (Opens.map h).map (homOfLE (top_le_map g W hW))).op
+  dsimp only [unitSection]
+  exact chain_eq _ _ _ _ _ _ _ _ _ _ _ _ hn₁
+    ((((inverseImage h).obj ((inverseImage g).obj M)).obj.map_comp
+      ((Opens.map h).map (homOfLE (top_le_map g W hW))).op
+      (homOfLE (top_le_map h ⊤ fun _ => trivial)).op).symm) hn₂ hcomp
+    (congrArg _ (Subsingleton.elim _ _))
+
+end UnitSection
+
+
+section Representing
+
+/-- The inclusion of an open subspace lands in it. -/
+theorem inclusion_mem {X : TopCat.{u}} (V : Opens X) :
+    ∀ t, TopCat.Sheaf.OpenRestriction.inclusion V t ∈ V := fun x => x.2
+
+open TopCat.Sheaf.OpenRestriction
+
+variable {T X : TopCat.{u}} (g : T ⟶ X)
+
+/-- The tautological section of the free sheaf on `V` over `V`. -/
+def tautSection (V : Opens X) : (freeOpen V).obj.obj (op V) :=
+  freeHomEquiv V (freeOpen V) (𝟙 _)
+
+/-- For a map `g` into an open `V`, the canonical morphism `ℤ_T ⟶ g⁻¹(ℤ_V^X)` from the constant
+sheaf to the inverse image of the free sheaf on `V`: its global section is the unit image of the
+tautological section. -/
+def inverseImageUnit (V : Opens X) (hV : ∀ t, g t ∈ V) :
+    TopCat.ConstantSheaf.integralSheaf T ⟶ (inverseImage g).obj (freeOpen V) :=
+  (TopCat.ConstantSheaf.integralHomGlobalEquiv T _).symm
+    (unitSection g V hV (freeOpen V) (tautSection V))
+
+/-- The section represented by `inverseImageUnit` followed by the inverse image of a map out of the
+free sheaf. -/
+theorem integralHomGlobalEquiv_inverseImageUnit_comp (V : Opens X) (hV : ∀ t, g t ∈ V)
+    {G : TopCat.Sheaf AddCommGrpCat.{u} X} (h : freeOpen V ⟶ G) :
+    TopCat.ConstantSheaf.integralHomGlobalEquiv T _ (inverseImageUnit g V hV ≫ (inverseImage g).map h) =
+      unitSection g V hV G (freeHomEquiv V G h) := by
+  rw [TopCat.ConstantSheaf.integralHomGlobalEquiv_naturality, inverseImageUnit,
+    AddEquiv.apply_symm_apply]
+  have hn := ConcreteCategory.congr_hom (unitSection_naturality g V hV h) (tautSection V)
+  refine hn.trans (congrArg (unitSection g V hV G) ?_)
+  exact ((freeHomEquiv_naturality V (𝟙 _) h).symm.trans
+    (congrArg (freeHomEquiv V G) (Category.id_comp h)))
+
+/-- On global sections, `B_T ≅ g⁻¹B_X` followed by the inverse image of a morphism out of `B_X`
+is the morphism followed by the unit of `g⁻¹ ⊣ g_*`. -/
+theorem unit_constantInverseImageIso_comp_map (B : AddCommGrpCat.{u})
+    {M : TopCat.Sheaf AddCommGrpCat.{u} X} (φ : (constantFunctor X).obj B ⟶ M) :
+    ((constantAdjunction T).unit.app B ≫ (globalSections T).map
+        ((constantInverseImageIso g).hom.app B ≫ (inverseImage g).map φ) :
+        B ⟶ (globalSections T).obj ((inverseImage g).obj M)) =
+      (constantAdjunction X).unit.app B ≫ (globalSections X).map φ ≫
+        (globalSections X).map ((inverseImageAdjunction g).unit.app M) := by
+  have hnat : (globalSections X).map
+      ((inverseImageAdjunction g).unit.app ((constantFunctor X).obj B)) ≫
+      (globalSections T).map ((inverseImage g).map φ) =
+      (globalSections X).map φ ≫ (globalSections X).map
+        ((inverseImageAdjunction g).unit.app M) := by
+    change (globalSections X).map _ ≫ (globalSections X).map
+        ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} g).map ((inverseImage g).map φ)) = _
+    rw [← Functor.map_comp, ← Functor.map_comp]
+    congr 1
+    exact ((inverseImageAdjunction g).unit.naturality _).symm
+  calc ((constantAdjunction T).unit.app B ≫ (globalSections T).map
+        ((constantInverseImageIso g).hom.app B ≫ (inverseImage g).map φ) :
+        B ⟶ (globalSections T).obj ((inverseImage g).obj M))
+      = ((constantAdjunction T).unit.app B ≫
+          (globalSections T).map ((constantInverseImageIso g).hom.app B) ≫
+          (globalSections T).map ((inverseImage g).map φ) :
+          B ⟶ (globalSections T).obj ((inverseImage g).obj M)) := by
+        rw [Functor.map_comp]
+    _ = ((constantAdjunction X).unit.app B ≫ (globalSections X).map
+          ((inverseImageAdjunction g).unit.app ((constantFunctor X).obj B)) ≫
+          (globalSections T).map ((inverseImage g).map φ) :
+          B ⟶ (globalSections T).obj ((inverseImage g).obj M)) :=
+        comp_comp_eq (unit_constantInverseImageIso_hom g B) _
+    _ = _ := congrArg (fun k => (constantAdjunction X).unit.app B ≫ k) hnat
+
+/-- The section represented by `ℤ_T ≅ g⁻¹ℤ_X` followed by the inverse image of a morphism out of
+`ℤ_X` is the unit image of the represented section. -/
+theorem integralHomGlobalEquiv_constantInverseImageIso_comp {M : TopCat.Sheaf AddCommGrpCat.{u} X}
+    (φ : TopCat.ConstantSheaf.integralSheaf X ⟶ M) :
+    TopCat.ConstantSheaf.integralHomGlobalEquiv T _
+        ((constantInverseImageIso g).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫ (inverseImage g).map φ) =
+      unitSection g ⊤ (fun _ => trivial) M (TopCat.ConstantSheaf.integralHomGlobalEquiv X M φ) := by
+  have h := ConcreteCategory.congr_hom
+    (unit_constantInverseImageIso_comp_map g (AddCommGrpCat.of (ULift ℤ)) φ) (ULift.up 1)
+  rw [integralHomGlobalEquiv_eq, h, unitSection_top, integralHomGlobalEquiv_eq]
+  rfl
+
+/-- Composition law for the units into inverse images of free sheaves. -/
+theorem inverseImageUnit_comp {S : TopCat.{u}} (h : S ⟶ T) (V : Opens X) (hV : ∀ t, g t ∈ V) :
+    inverseImageUnit (h ≫ g) V (fun s => hV (h s)) =
+      (constantInverseImageIso h).hom.app (AddCommGrpCat.of (ULift ℤ)) ≫
+        (inverseImage h).map (inverseImageUnit g V hV) ≫
+          (inverseImageCompIso h g).hom.app (freeOpen V) := by
+  apply (TopCat.ConstantSheaf.integralHomGlobalEquiv S _).injective
+  rw [inverseImageUnit, AddEquiv.apply_symm_apply, ← Category.assoc,
+    TopCat.ConstantSheaf.integralHomGlobalEquiv_naturality,
+    integralHomGlobalEquiv_constantInverseImageIso_comp, inverseImageUnit,
+    AddEquiv.apply_symm_apply, ← unitSection_comp]
+  rfl
+
+/-- For the inclusion of an open subspace, the unit into the inverse image of the free sheaf is
+the representing unit of open restriction. -/
+theorem inverseImageUnit_inclusion (V : Opens X) :
+    inverseImageUnit (inclusion V) V (inclusion_mem V) ≫
+        (inverseImageRestrictionIso V).hom.app (freeOpen V) = representingUnit V := by
+  apply (TopCat.ConstantSheaf.integralHomGlobalEquiv (TopCat.of V)
+    ((restriction V).obj (freeOpen V))).injective
+  apply (restrictionGlobalEquiv V (freeOpen V)).injective
+  have hη : TopCat.ConstantSheaf.integralHomGlobalEquiv (TopCat.of V) _
+      (inverseImageUnit (inclusion V) V (inclusion_mem V)) =
+      unitSection (inclusion V) V (inclusion_mem V) (freeOpen V) (tautSection V) :=
+    AddEquiv.apply_symm_apply _ _
+  rw [representingUnit, homRestrictionEquiv_sections,
+    TopCat.ConstantSheaf.integralHomGlobalEquiv_naturality, hη]
+  have hn := ((inverseImageRestrictionIso V).hom.app (freeOpen V)).hom.naturality
+    (homOfLE (top_le_map (inclusion V) V fun x => x.2)).op
+  have hu := congrArg (fun k => k.hom.app (op V)) (unit_inverseImageRestrictionIso_hom V (freeOpen V))
+  refine congrArg (fun k => (ConcreteCategory.hom k) (tautSection V))
+    (chain_eq_id _ _ _ _ _ _ _ hn hu ?_)
+  show (freeOpen V).obj.map _ ≫ (freeOpen V).obj.map _ ≫ (freeOpen V).obj.map _ = _
+  rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
+  exact (congrArg _ (Subsingleton.elim _ _)).trans (CategoryTheory.Functor.map_id _ _)
+
+/-- Restricting the free sheaf on `V` to a smaller open `W ⊆ V` containing the image. -/
+theorem inverseImageUnit_restrict {W V : Opens X} (h : W ≤ V) (hW : ∀ t, g t ∈ W) :
+    inverseImageUnit g W hW ≫
+        (inverseImage g).map ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).map (homOfLE h)) =
+      inverseImageUnit g V (fun t => h (hW t)) := by
+  apply (TopCat.ConstantSheaf.integralHomGlobalEquiv T _).injective
+  rw [integralHomGlobalEquiv_inverseImageUnit_comp]
+  have hη : TopCat.ConstantSheaf.integralHomGlobalEquiv T _
+      (inverseImageUnit g V (fun t => h (hW t))) =
+      unitSection g V (fun t => h (hW t)) (freeOpen V) (tautSection V) :=
+    AddEquiv.apply_symm_apply _ _
+  refine Eq.trans ?_ hη.symm
+  have hf := (congrArg (freeHomEquiv W (freeOpen V)) (Category.comp_id _)).symm.trans
+    (freeHomEquiv_naturality_open (homOfLE h) (freeOpen V) (𝟙 _))
+  refine (congrArg (unitSection g W hW (freeOpen V)) hf).trans ?_
+  exact ConcreteCategory.congr_hom (unitSection_restrict g h (fun t => h (hW t)) hW (freeOpen V))
+    (tautSection V)
+
+end Representing
+
+section OpenComparison
+
+open TopCat.Sheaf.OpenRestriction
+
+variable {X : TopCat.{u}} (A : AddCommGrpCat.{u}) (n : ℕ)
+
+/-- The inclusion `W ⊆ V` of open subspaces as a continuous map. -/
+def opensInclusion {W V : Opens X} (h : W ≤ V) : TopCat.of W ⟶ TopCat.of V :=
+  TopCat.ofHom ⟨fun x => ⟨x.val, h x.property⟩, continuous_subtype_val.subtype_mk _⟩
+
+/-- The comparison `Hⁿ(V, A_X) ⟶ Hⁿ(V; A)` from the value at `V` of the cohomology presheaf of
+`A_X` to constant-sheaf cohomology of the subspace `V`, induced by inverse image along the
+inclusion. -/
+def openComparison (V : Opens X) :
+    CategoryTheory.Sheaf.H'.{u} (TopCat.ConstantSheaf.sheaf X A) n V ⟶
+      constantCohomology (TopCat.of V) A n :=
+  AddCommGrpCat.ofHom
+    (((Ext.mk₀ ((constantInverseImageIso (inclusion V)).inv.app A)).postcomp
+        ((constantFunctor (TopCat.of V)).obj (AddCommGrpCat.of (ULift ℤ))) (add_zero n)).comp
+      (Ext.ExactFunctorComparison.map (inverseImage (inclusion V))
+        (inverseImageUnit (inclusion V) V (inclusion_mem V)) (TopCat.ConstantSheaf.sheaf X A) n))
+
+/-- The defining formula of the open comparison. -/
+theorem openComparison_apply (V : Opens X)
+    (α : CategoryTheory.Sheaf.H'.{u} (TopCat.ConstantSheaf.sheaf X A) n V) :
+    openComparison A n V α =
+      (Ext.ExactFunctorComparison.map (inverseImage (inclusion V))
+        (inverseImageUnit (inclusion V) V (inclusion_mem V)) (TopCat.ConstantSheaf.sheaf X A) n α).comp
+        (Ext.mk₀ ((constantInverseImageIso (inclusion V)).inv.app A)) (add_zero n) := rfl
+
+/-- The comparison is open restriction followed by the coefficient identification
+`(A_X)|_V ≅ A_V`. -/
+theorem openComparison_eq (V : Opens X)
+    (α : CategoryTheory.Sheaf.H'.{u} (TopCat.ConstantSheaf.sheaf X A) n V) :
+    openComparison A n V α =
+      (cohomologyForward V (TopCat.ConstantSheaf.sheaf X A) n α).comp
+        (Ext.mk₀ ((inverseImageRestrictionIso V).inv.app (TopCat.ConstantSheaf.sheaf X A) ≫
+          (constantInverseImageIso (inclusion V)).inv.app A)) (add_zero n) := by
+  exact comparison_natIso (inverseImage (inclusion V)) (restriction V) (inverseImageRestrictionIso V)
+    _ _ (inverseImageUnit_inclusion V) _ α
+
+/-- The comparison is bijective. -/
+theorem openComparison_bijective (V : Opens X) : Function.Bijective (openComparison A n V) := by
+  have h : ⇑(openComparison A n V) = (fun x => x.comp (Ext.mk₀
+      (((inverseImageRestrictionIso V).app (TopCat.ConstantSheaf.sheaf X A)).symm ≪≫
+        ((constantInverseImageIso (inclusion V)).app A).symm).hom) (add_zero n)) ∘
+      cohomologyForward V (TopCat.ConstantSheaf.sheaf X A) n :=
+    funext (openComparison_eq A n V)
+  rw [h]
+  exact (comp_mk₀_iso_bijective _ n).comp (cohomologyForward_bijective V _ n)
+
+/-- The comparison carries restriction of the cohomology presheaf to pullback along the
+inclusion of open subspaces. -/
+theorem openComparison_naturality {W V : Opens X} (h : W ≤ V)
+    (α : Ext.{u} (C := TopCat.Sheaf AddCommGrpCat.{u} X)
+      ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).obj V) (TopCat.ConstantSheaf.sheaf X A) n) :
+    openComparison A n W
+        ((CategoryTheory.Sheaf.cohomologyPresheaf (TopCat.ConstantSheaf.sheaf X A) n).map
+          (homOfLE h).op α) =
+      pullback (opensInclusion h) A n (openComparison A n V α) := by
+  let ι := (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).map (homOfLE h)
+  let κW := (constantInverseImageIso (inclusion W)).inv.app A
+  show ((Ext.ExactFunctorComparison.map (inverseImage (inclusion W))
+      (inverseImageUnit (inclusion W) W (inclusion_mem W)) (TopCat.ConstantSheaf.sheaf X A) n
+      ((Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X) ι).comp α (zero_add n))).comp
+      (Ext.mk₀ κW) (add_zero n) : constantCohomology (TopCat.of W) A n) =
+    pullback (opensInclusion h) A n (openComparison A n V α)
+  rw [Ext.ExactFunctorComparison.precompose, inverseImageUnit_restrict]
+  refine Eq.trans ?_ (congrArg (fun e => pullback (opensInclusion h) A n e)
+    (openComparison_apply A n V α)).symm
+  rw [pullback_comparison, ← inverseImageUnit_comp]
+  rfl
+
+end OpenComparison
+
+section StalkColimit
+
+open TopCat.Sheaf.OpenRestriction
+
+/-- The inclusion `f⁻¹U ⊆ f⁻¹V` of inverse images of opens `U ⊆ V`. -/
+def preimageInclusion {X Y : TopCat.{u}} (f : X ⟶ Y) {U V : Opens Y} (h : U ≤ V) :
+    TopCat.of ((Opens.map f).obj U) ⟶ TopCat.of ((Opens.map f).obj V) :=
+  TopCat.ofHom ⟨fun x => ⟨x.val, h x.property⟩, continuous_subtype_val.subtype_mk _⟩
+
+/-- The inclusion of an inverse image into itself is the identity. -/
+theorem preimageInclusion_id {X Y : TopCat.{u}} (f : X ⟶ Y) (U : Opens Y) :
+    preimageInclusion f (le_refl U) = 𝟙 _ := rfl
+
+/-- Inclusions of inverse images compose. -/
+theorem preimageInclusion_comp {X Y : TopCat.{u}} (f : X ⟶ Y) {U V W : Opens Y} (h : U ≤ V)
+    (h' : V ≤ W) :
+    preimageInclusion f (h.trans h') = preimageInclusion f h ≫ preimageInclusion f h' := rfl
+
+/-- The presheaf `V ↦ Hʳ(f⁻¹V; A)` on `Y`, with restriction maps the pullbacks along the inclusions
+of inverse images. -/
+def intrinsicPresheaf {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u}) (r : ℕ) :
+    TopCat.Presheaf AddCommGrpCat.{u} Y where
+  obj U := constantCohomology (TopCat.of ((Opens.map f).obj U.unop)) A r
+  map h := pullback (preimageInclusion f (leOfHom h.unop)) A r
+  map_id U := (congrArg (fun k => pullback k A r) (preimageInclusion_id f U.unop)).trans
+    (pullback_id _ A r)
+  map_comp h h' := (congrArg (fun k => pullback k A r)
+    (preimageInclusion_comp f (leOfHom h'.unop) (leOfHom h.unop))).trans
+      (pullback_comp _ _ A r)
+
+/-- The sections of the intrinsic presheaf over `U` are `Hʳ(f⁻¹U; A)`. -/
+theorem intrinsicPresheaf_obj {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u}) (r : ℕ)
+    (U : Opens Y) :
+    (intrinsicPresheaf f A r).obj (op U) =
+      constantCohomology (TopCat.of ((Opens.map f).obj U)) A r :=
+  rfl
+
+/-- `Hʳ(f⁻¹V, A_X) ≅ Hʳ(f⁻¹V; A)` as presheaves on `Y`: the cohomology presheaf of `A_X` on
+inverse images is the intrinsic presheaf. -/
+def sourceCohomologyIntrinsicIso {X Y : TopCat.{u}} (f : X ⟶ Y) (A : AddCommGrpCat.{u}) (r : ℕ) :
+    sourceCohomologyPresheaf (F := TopCat.ConstantSheaf.sheaf X A) f r ≅ intrinsicPresheaf f A r :=
+  NatIso.ofComponents
+    (fun U => (AddEquiv.ofBijective (openComparison A r ((Opens.map f).obj U.unop)).hom
+      (openComparison_bijective A r _)).toAddCommGrpIso)
+    (fun {U U'} h => by
+      ext α
+      exact openComparison_naturality A r ((Opens.map f).monotone (leOfHom h.unop)) α)
+
+/-- In degree zero the cohomology presheaf is the presheaf of sections. -/
+theorem zeroEquiv_naturality {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    {W V : Opens X} (h : W ≤ V) (α : CategoryTheory.Sheaf.H'.{u} F 0 V) :
+    zeroEquiv W F ((CategoryTheory.Sheaf.cohomologyPresheaf F 0).map (homOfLE h).op α) =
+      F.obj.map (homOfLE h).op (zeroEquiv V F α) := by
+  obtain ⟨φ, rfl⟩ := (Ext.mk₀_bijective (C := TopCat.Sheaf AddCommGrpCat.{u} X) _ _).2 α
+  have h₁ : (CategoryTheory.Sheaf.cohomologyPresheaf F 0).map (homOfLE h).op
+      (Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X) φ) =
+      Ext.mk₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X)
+        ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).map (homOfLE h) ≫ φ) :=
+    Ext.mk₀_comp_mk₀ _ _
+  have h₂ : ∀ {P : TopCat.Sheaf AddCommGrpCat.{u} X} (ψ : P ⟶ F),
+      Ext.addEquiv₀ (C := TopCat.Sheaf AddCommGrpCat.{u} X) (Ext.mk₀ ψ : Ext.{u} _ _ 0) = ψ :=
+    fun ψ => Ext.addEquiv₀.apply_symm_apply ψ
+  rw [h₁]
+  change freeHomEquiv W F (Ext.addEquiv₀ _) = F.obj.map (homOfLE h).op
+    (freeHomEquiv V F (Ext.addEquiv₀ _))
+  rw [h₂, h₂]
+  exact freeHomEquiv_naturality_open (homOfLE h) F φ
+
+/-- The degree-zero cohomology presheaf on inverse images is the pushforward of the sheaf. -/
+def sourceCohomologyZeroIso {X Y : TopCat.{u}} (f : X ⟶ Y) (F : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} f).obj F).obj ≅
+      sourceCohomologyPresheaf (F := F) f 0 :=
+  NatIso.ofComponents
+    (fun U => (zeroEquiv ((Opens.map f).obj U.unop) F).symm.toAddCommGrpIso)
+    (fun {U U'} h => by
+      ext s
+      apply (zeroEquiv ((Opens.map f).obj U'.unop) F).injective
+      refine Eq.trans ?_ (zeroEquiv_naturality F ((Opens.map f).monotone (leOfHom h.unop))
+        ((zeroEquiv ((Opens.map f).obj U.unop) F).symm s)).symm
+      exact ((zeroEquiv _ F).apply_symm_apply _).trans
+        (congrArg (F.obj.map _) ((zeroEquiv _ F).apply_symm_apply s).symm))
+
+/-- The stalk of `Rʳf_*A_X` at `y` is the neighbourhood colimit `colim_{V ∋ y} Hʳ(f⁻¹V; A)`:
+in degree zero through `R⁰f_* = f_*`, in positive degree through the proved resolution
+normalization, followed in both cases by the identification of the cohomology presheaf on inverse
+images with the intrinsic presheaf. -/
+def derivedStalkIso {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y) (A : AddCommGrpCat.{u})
+    (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X A)) (r : ℕ) :
+    TopCat.Presheaf.stalk (higherDirectImageSheaf f (TopCat.ConstantSheaf.sheaf X A) r).obj y ≅
+      TopCat.Presheaf.stalk (intrinsicPresheaf f A r) y :=
+  match r with
+  | 0 =>
+      (TopCat.Sheaf.forget AddCommGrpCat.{u} Y ⋙
+          TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
+          ((pushforward f).rightDerivedZeroIsoSelf.app (TopCat.ConstantSheaf.sheaf X A)) ≪≫
+        (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
+          (sourceCohomologyZeroIso f (TopCat.ConstantSheaf.sheaf X A) ≪≫
+            sourceCohomologyIntrinsicIso f A 0)
+  | n + 1 =>
+      canonicalDerivedStalkIsoPositive f y I n ≪≫
+        (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
+          (sourceCohomologyIntrinsicIso f A (n + 1))
+
+/-- The positive-degree stalk comparison with the cohomology presheaf on inverse images, with the
+proved resolution normalization supplied. -/
+def nativeDerivedStalkIsoPositive {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    (F : TopCat.Sheaf AddCommGrpCat.{u} X) (I : InjectiveResolution F) (n : ℕ) :
+    TopCat.Presheaf.stalk (higherDirectImageSheaf f F (n + 1)).obj y ≅
+      TopCat.Presheaf.stalk (sourceCohomologyPresheaf (F := F) f (n + 1)) y :=
+  canonicalDerivedStalkIsoPositive f y I n
+
+/-- The positive-degree stalk comparison is the canonical one. -/
+theorem nativeDerivedStalkIsoPositive_eq {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    (F : TopCat.Sheaf AddCommGrpCat.{u} X) (I : InjectiveResolution F) (n : ℕ) :
+    nativeDerivedStalkIsoPositive f y F I n = canonicalDerivedStalkIsoPositive f y I n :=
+  rfl
+
+end StalkColimit
 
 end ConstantCohomologyNaturality
 

@@ -17276,3 +17276,15 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.zeroSections
 #check @ConstantCohomologyNaturality.pullback_zero
 #print axioms ConstantCohomologyNaturality.pullback_zero
+#check @ConstantCohomologyNaturality.preimageInclusion
+#print axioms ConstantCohomologyNaturality.preimageInclusion
+#check @ConstantCohomologyNaturality.intrinsicPresheaf
+#print axioms ConstantCohomologyNaturality.intrinsicPresheaf
+#check @ConstantCohomologyNaturality.intrinsicPresheaf_obj
+#print axioms ConstantCohomologyNaturality.intrinsicPresheaf_obj
+#check @ConstantCohomologyNaturality.derivedStalkIso
+#print axioms ConstantCohomologyNaturality.derivedStalkIso
+#check @ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive
+#print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive
+#check @ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
+#print axioms ConstantCohomologyNaturality.nativeDerivedStalkIsoPositive_eq
