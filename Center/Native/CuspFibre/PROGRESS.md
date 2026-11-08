@@ -68,9 +68,17 @@ census record extracts).
   cover; coordinates through `torusExteriorCoordinates_monodromy`; nearby stalk by a compatible
   neighbourhood evaluation through discs of chosen radius.
 
+  Commit ee1c577d.
+- B50 (N50 partial, 8/9) in the new file `Lib/Geometry/Toric/A2/NearbyUnit.lean` (commit titled
+  "identify the stalk at the central fibre"): `modelStalkCoordinates`, `modelPointFibreHomeo`,
+  `modelPointFibreHomeo_val`, `modelCofinalRetractions`, `modelStalkEvaluation`,
+  `modelStalkCoordinates_evaluation`, `fibreClassGerm`, `fibreClassGerm_evaluation`.  The ninth,
+  `nearbyUnit_eq_specialization`, is returned (see below).
+
 ### In progress
-- B50 (N50, `Lib/Geometry/Toric/A2/NearbyUnit.lean`): next, all outputs except
-  `nearbyUnit_eq_specialization` (returned, see below).
+- B52 (N52, `Center/Native/CuspFibre/NearbyUnit.lean`, CHARGED): next.  The model statement of
+  the returned N50 output can be proved in that centre file (where `specializationIso` is
+  visible) and used for N52; record it in the receipt as available for Stage 5.
 
 ### Returns (this seat)
 - N50 `nearbyUnit_eq_specialization` (Stage 5, dependency placement): its statement names N38's

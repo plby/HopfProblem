@@ -17523,3 +17523,27 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.nearbyEvaluation
 #print axioms Geometry.Toric.A2.nearbyOpen_discOpen_le
 #print axioms Geometry.Toric.A2.nearbyEvaluation_bijective
+
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N50 (stalk at the central fibre; `nearbyUnit_eq_specialization` returned) -/
+#check @Geometry.Toric.A2.modelStalkCoordinates
+#print axioms Geometry.Toric.A2.modelStalkCoordinates
+#check @Geometry.Toric.A2.modelPointFibreHomeo
+#print axioms Geometry.Toric.A2.modelPointFibreHomeo
+#check @Geometry.Toric.A2.modelPointFibreHomeo_val
+#print axioms Geometry.Toric.A2.modelPointFibreHomeo_val
+#check @Geometry.Toric.A2.modelCofinalRetractions
+#print axioms Geometry.Toric.A2.modelCofinalRetractions
+#check @Geometry.Toric.A2.modelStalkEvaluation
+#print axioms Geometry.Toric.A2.modelStalkEvaluation
+#check @Geometry.Toric.A2.modelStalkCoordinates_evaluation
+#print axioms Geometry.Toric.A2.modelStalkCoordinates_evaluation
+#check @Geometry.Toric.A2.fibreClassGerm
+#print axioms Geometry.Toric.A2.fibreClassGerm
+#check @Geometry.Toric.A2.fibreClassGerm_evaluation
+#print axioms Geometry.Toric.A2.fibreClassGerm_evaluation
+#print axioms Geometry.Toric.A2.tubePreimageHomeo
+#print axioms Geometry.Toric.A2.zeroSetFibreHomeo
+#print axioms Geometry.Toric.A2.modelCompatibleFibreRetractions
+#print axioms Geometry.Toric.A2.Hpull_comp_apply
+#print axioms Geometry.Toric.A2.modelStalkEvaluation_isIso
+#print axioms Geometry.Toric.A2.clemensToW_comp_fibreIntoTube
