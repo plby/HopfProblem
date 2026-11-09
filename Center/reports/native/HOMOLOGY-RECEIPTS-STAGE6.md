@@ -523,3 +523,42 @@ Model and effort: Claude Opus 5.5, high. Emotional state: +90 (steady flow; the 
 were the long climb and closed cleanly). Enjoyed most: seeing the small radial circle and the
 marked peripheral loop meet in one winding number — the stabilizer of every punctured disc falling
 out of `κ(λ γ λ⁻¹) = w⁻¹` and a single conjugation lemma.
+
+## Integration — 2026-11-09T13:17:21+01:00
+
+Seat `integrate-homology-continuation`, branch `seat/integrate-homology-continuation`, base the
+textual merge `1e75dfe7b` of `seat/stage6-homology-continuation` (`cd40e678`) into `center/native`
+(`20f7f24a`). HR ledger `b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`
+(verified); review `~/s6-notes/review/stage6-homology-continuation-FABLE-REVIEW.md` §5.
+
+### Commits
+
+| Concern | Commit | Content |
+|---|---|---|
+| Unused returns | `85207c3d` | `ballHomeo_apply`, `cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint` back from `Unused/Center/Native/HomologyApplication.lean` to `Center/Native/HomologyApplication.lean`, verbatim (each block byte-identical to its text at `a32c32ec`), at their original places: `ballHomeo_apply` before `ballHomeo_scale_pos` (l.430), the three disc lemmas after `coneSquare_iff` (l.925–983), before their first uses (`nativeDisc_disjoint` in the three-puncture marking, `cuspExterior_iff` through `nativeDiscModel_disjoint`, `ballHomeo_apply` in the puncture stalks, P018n). Unused module: 31 declarations, `ballHomeo_apply` added to its `open private … from` list (for `ballHomeo_norm`), the four axiom lines and the emptied chart-disc section header removed; `Unused.lean` registry and the "Parabolic rework" receipt say 31 (dated note there). No statement or proof term changed. |
+| Review fix 1 (N09az) | `071ca9dd` | `nativeParabolicPeriod` takes the recorded body (the period in the peripheral gauge, `QuotientAddGroup.mk (c (nativeThreePunctureMarking.val.fundamentalMarking ((FundamentalGroup.fundamentalGroupMulEquivOfPath (nativeThreePunctureMarking.val.paths i)).symm (FundamentalGroup.map (TopCat.Sheaf.Parabolic.puncturedDiscInclusion regularOpen (nativeThreePunctureMarking.val.disc i)) (nativeThreePunctureMarking.val.annulusPoint i) ((nativeThreePunctureMarking.val.peripheralCoordinate i).symm (Multiplicative.ofAdd 1))))))`, the record's `representation.expressions` byte-present); `nativeParabolicPeriod_eq` by `unfold nativeParabolicPeriod; rw [nativeThreePunctureMarking.val.peripheral_marking i]`; both recorded declarations byte-present, statements unchanged; docstring and the continuation's N09az receipt sentence corrected. |
+
+Not changed (Stage-5 notes, review fixes 2–3): N09ax `nativePunctureFixed` (body `(difference …).ker`
+vs the recorded carrier `{v | aᵢ • v = v}`; equal by `sub_eq_zero`) and N09ay
+`nativePunctureTransportLift` (lift of `λᵢ τ` from `e₀` vs the recorded lift of `τ` from `vᵢ`;
+equal by `mk_trans` + `monodromy_trans_apply`) are propositionally, not definitionally, the recorded
+bodies. Also left for the next re-freeze: N09az's record keeps the unused `hc` binder (review fix 6);
+`HOMOLOGY-RECEIPTS-PROGRESS.md` still carries the continuation seat's N09az sentence (`rfl`).
+
+### Checks (at `071ca9dd`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: green
+  (10347 jobs), 12697 axiom lines, all within `[propext, Classical.choice, Quot.sound]`; no warning
+  in `Center/Native/HomologyApplication.lean`, its Unused module or `HomologyReceipts.lean`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: green (9862 jobs); `mathoverflow_1973` three
+  axioms; `Challenge.lean` unchanged (its stated `sorry` only).
+- Isolation: `Lib/*.lean` → Shared/Hopf/Center/W4W1 0; `Shared` → Hopf/Center 0; `Center` → Hopf 0;
+  `Center` → W4W1 0; nothing outside `Unused/` and `Unused.lean` imports `Unused.*`; `Hopf/`
+  untouched since `20f7f24a`.
+- `git diff --check 20f7f24a HEAD`: clean. No `sorry/axiom/opaque/native_decide/maxHeartbeats` in
+  added Lean lines.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0
+  from modules with prefix Hopf`.
+- `#print axioms` `nativeParabolicPeriod`, `nativeParabolicPeriod_eq`,
+  `middleColumn_zero_positive`: `[propext, Classical.choice, Quot.sound]` each.
