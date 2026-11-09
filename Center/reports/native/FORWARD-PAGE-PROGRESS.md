@@ -250,10 +250,11 @@ listed under Done without a hash is the commit that carries that line.
 - N12b: 73e2e01f (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
 - N13: aec291d5 (`Center/Native/ForwardMiddle.lean`, new)
 - N13a: 90f022b7 (`Center/Native/LatticeTableHigher.lean`, appended)
-- N13b (same file)
+- N13b: c35ef343 (same file)
+- N13c (`Center/Native/ForwardMiddleColumn.lean`, new)
 
 ## In progress
-- N13c, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
 
 ## Next
 - final gate and receipt
@@ -294,3 +295,11 @@ listed under Done without a hash is the commit that carries that line.
   calculation `∀ p : ℤ/3 × ℤ/4, ∃ n < 12` (`decide`). `finiteCokernelModelEquiv_generator` is
   computed pointwise (`cokernel.π_desc_apply` twice). Imports beyond the recorded set:
   `Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction`, `Mathlib.Data.ZMod.QuotientGroup`.
+- N13c: `b = 0` from `degreeZeroUnit_isIso` and `H¹(B; ℤ) = 0` (constant-sheaf = singular
+  cohomology on the locally contractible metrizable base, `uliftIntCohomology_subsingleton_of_
+  projective_of_homology` with `H₀` free and `baseHomologyOne_subsingleton`); `b = 1, 2` from
+  Lib's `subsingleton_hOne_iff_globalSections_surjective` on `0 → F_b → j_* L_b → Q_b → 0`, the
+  recorded `N12_one`/`N12_two` with `normalizationEquiv`, and `A_b ≤ D_b` from N13a/N13b. Imports
+  beyond the recorded set: `Center.Native.BaseCohomology`,
+  `Lib.Topology.Sheaves.Cohomology.ShortExactDegreeOne`, `…SingularCochainSheaf.Vanishing`,
+  `…SingularCochains.Vanishing`, `…SingularHomology.HomotopyInvariance`.

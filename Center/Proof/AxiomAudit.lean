@@ -236,6 +236,7 @@ import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
 import Center.Native.ForwardSections
 import Center.Native.ForwardMiddle
+import Center.Native.ForwardMiddleColumn
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6533,3 +6534,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardLattice.twoParabolic_numerator
 #check @Center.Native.ForwardLattice.twoParabolic_denominator
 #print axioms Center.Native.ForwardLattice.twoParabolic_denominator
+/-! ## `Center.Native.ForwardMiddleColumn` (forward-page N13c) -/
+#check @Center.Native.ForwardPage.nearbyMiddleCohomology
+#print axioms Center.Native.ForwardPage.nearbyMiddleCohomology
+#check @Center.Native.ForwardPage.middleColumn_subsingleton
+#print axioms Center.Native.ForwardPage.middleColumn_subsingleton
