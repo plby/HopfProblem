@@ -530,3 +530,24 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - N06c, N06b
 ## Blocked
 - nothing
+# Fixed cut B — 2026-11-09T11:24:33+01:00
+Branch `seat/stage6-fixed-cut-B` from center/native @ `e7c3f20a0` (verified at start). FP ledger SHA-256 at start
+`4ac344a5d6f5ed2ac813f6380812371fefad78991a0ac390df42cb50f81d0245` (the brief's `d7c397ed…` is the pre-re-freeze hash; the
+re-freeze of N12c/HR N09aab–N09aac changed it; the R13-F3a/F3b/F3c records were read at this hash). Records:
+`grep -n '^### R13-F3'` in the FP ledger. Mathematics: memo R13 §3.5 D1 with its Stage-2 review §3.1/§3.5; textbook
+P012d/P012e. Order: B-R13-F3a, B-R13-F3b, B-R13-F3c.
+Predecessor: the F3a record imports `Lib.Topology.Sheaves.Cohomology.CutCellModels` (R13-F2a, part A) and its
+signatures use `CutDisc`, `CutCircle`, `cutRadial`, `cutArc`, …; that module (with its imports F0/F1) is not at
+`e7c3f20a0`, so part A's three commits `4f869821`, `dc27c06d`, `b5e52aaa` were cherry-picked verbatim (authorship kept)
+as `902c1102`, `c6ffd3a2`, `f3b8b6f5`. Integrators: these three are part A's commits, not new work.
+Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`
+(`python3 mkprobe.py R13-F3a <module>`; run with `lake.sh env lean`).
+## Done
+- B-R13-F3a (12/12 outputs + 13 structure projections, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean`, registered in
+  `Lib.lean`, audited in `Lib/AxiomAudit.lean`)
+## In progress
+- B-R13-F3b
+## Next
+- B-R13-F3c
+## Blocked
+- nothing

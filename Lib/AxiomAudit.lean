@@ -20627,3 +20627,55 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.intervalInterior_vanishing
 #check @TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
 #print axioms TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCut` (forward-page R13-F3a, boundary B-R13-F3a) -/
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut
+#check @TopCat.Sheaf.OrientedSurface.puncturedSphereCut
+#print axioms TopCat.Sheaf.OrientedSurface.puncturedSphereCut
+#check @TopCat.Sheaf.OrientedSurface.puncturedSphereCut_puncture
+#print axioms TopCat.Sheaf.OrientedSurface.puncturedSphereCut_puncture
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.arc
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.arc
+#check @TopCat.Sheaf.OrientedSurface.cutArc_union
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_union
+#check @TopCat.Sheaf.OrientedSurface.cutArc_interior_disjoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_interior_disjoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_midpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_midpoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_halves
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_halves
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.punctureFinset
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.punctureFinset
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mem_open_iff
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mem_open_iff
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mk
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mk
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_injective
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_injective
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.complement
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.complement
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_boundary
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_boundary
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_cover
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_cover
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_intersection
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_intersection
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_interior_open
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_interior_open
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
