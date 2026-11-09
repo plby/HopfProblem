@@ -558,3 +558,22 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - nothing
 - nothing in part A; parts B/C (F3a–F6, N11/N11a, HR adapters, Unused sweep) belong to other seats
 - nothing
+# N23 — 2026-11-09T12:21:30+01:00
+Branch `seat/stage6-forward-page-N23` from center/native @ `099685c50` (verified at start). Ledger FP
+`503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007` (the frozen consumer-sync GO; verified at start).
+Records `grep -n '^### N23 — '`, `'^### N23a — '` (byte-identical to the extracts FP-N23-record.txt, FP-N23a-record.txt).
+Order: N23, N23a; destination `Center/Native/ForwardProducts.lean` (new). A line under Done without a hash is the
+commit that carries it.
+## Done
+- N23 (B-N23, 1/2 outputs: `pageProduct`; `source_one_cup_two` RETURNED, below; file registered in `Center.lean`,
+  probed in `Center/Proof/AxiomAudit.lean`)
+## In progress
+- N23a (`degree_five_product_zero`)
+## Next
+- final gate, receipt section "N23" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+## Blocked
+- N23 `source_one_cup_two` RETURNED to Stage 5: the product value needs the regular-fibre multiplicativity of the
+  marking, `ζ₃ r₃ (μ(x, y)) = ζ₁ r₁ x · ζ₂ r₂ y` for the sheaf cup `μ = sheafCup` of global sections, i.e. the
+  identity `stalkMap (germ (cohomologyUnit α)) = pullback (fibre) α` in degrees 1, 2, 3 (the N22d S1/S2 comparison
+  and a degree-1..3 form of its B-N22a-stalk corollary). N22d is not landed and is not a recorded predecessor of N23;
+  no landed declaration relates `sheafCup`/`cohomologyUnit` with `regularSectionsEquivInt`.
