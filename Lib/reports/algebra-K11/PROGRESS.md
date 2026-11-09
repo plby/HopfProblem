@@ -36,12 +36,13 @@ Signature transcript (exact Lean of all 242 records):
 - B23 (N23a–N23i) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 18ab11c8, 1c5abb8a
   and b05b1813.
 - B24 (N24a–N24g) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 14b10b67, c3722804
-  and the final "B24" commit (see `git log`).
+  and aa2a2021.
+- B25 (N25a–N25f) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 54a4376a, 8e912fa6,
+  a9654821 and the final "B25" commit (see `git log`).
 
 ## In progress
 
-- B25 in progress (`Contraction.lean`): N25a done with the tool `evaluatedIso_base_hol` (WIP commit
-  "B25 part 1"), N25b (WIP "B25 part 2"), N25c (WIP "B25 part 3"); next N25d–N25f.
+- B26 next.
 
 ## Next
 

@@ -53,6 +53,15 @@ node `C = {det A = 0}`; its curve is the image of the zero section `ℙ¹ = π�
   gluings (`annularCollapse_square`). A gluing is homeomorphic to a space covered by two open
   embeddings agreeing on the overlap (`glueHomeomorph`); biholomorphisms of open subsets of complex
   manifolds are isomorphisms of reduced spaces (`manifoldOpensIso`).
+* The flop (`Opposite`): the exterior glued to the row disc bundle along its punctured part by
+  `y ↦ j(column lift of the row projection of y)` (`oppositeAttach`), whose graph is closed
+  (`oppositeGraph_closed`), so the glued space is Hausdorff; its complex structure glues the charts of
+  `M` and the row charts with the model changed to `E` (`oppositeAtlas`, `opposite_structure`; the
+  transition is the punctured flop, holomorphic by `evaluatedIso_base_hol`). The flop maps to the
+  contracted space by the row resolution (`oppositeCollapse`), holomorphically and properly
+  (`oppositeCollapseHolomorphic`, `oppositeCollapse_proper`), compactly when `M` is
+  (`opposite_compact`), and it is the annular exterior glued to the row disc bundle of radius `b`
+  (`oppositeReconstruction`, `oppositeReconstruction_spec`).
 * Tools: restriction of restrictions and of subsets (`restrictRestrictIso`, `subsetRestrictIso`),
   smoothness and zero models under restriction and isomorphism (`smooth_restrict`,
   `smooth_of_restrict`, `HasZeroModelAt`), and charts of a complex manifold as reduced spaces
@@ -4175,5 +4184,240 @@ theorem oppositeCollapse_spec (K : Neighborhood E M) :
           Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) (⟨y.val, hy⟩ : puncturedRowDisc K)⟩
     · rintro ⟨x, rfl⟩
       exact fun h => x.property ((collapse_eq_collapsedPoint_iff K x.val).1 h)
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem collapse_cover (K : Neighborhood E M) :
+    TopologicalSpace.IsOpenCover (fun b : Bool => cond b (collapseExterior K) (nodeChartDomain K)) := by
+  refine eq_top_iff.2 fun z _ => TopologicalSpace.Opens.mem_iSup.2 ?_
+  by_cases hz : z = collapsedPoint K
+  · exact ⟨false, hz ▸ collapsedPoint_mem_nodeChartDomain K⟩
+  · exact ⟨true, hz⟩
+
+theorem oppositeCollapse_proper (K : Neighborhood E M) : IsProperMap (oppositeCollapse K) := by
+  have hspec := oppositeCollapse_spec K
+  refine isProperMap_iff_isClosedMap_and_compact_fibers.2 ⟨continuous_oppositeCollapse K, ?_, fun z => ?_⟩
+  · rw [(collapse_cover K).isClosedMap_iff_restrictPreimage]
+    intro b
+    cases b
+    · -- the node part: the row resolution
+      let q : openDisc true K.radius → nodeBall K.radius := fun y => ⟨rowProjection y.val, y.property⟩
+      have hq : IsClosedMap q := (rowProjection_properSurjective.1.restrictPreimage (nodeBall K.radius : Set Node)).isClosedMap
+      let ψ : openDisc true K.radius → nodeChartDomain K := fun y => (collapseNodeChart K).symm (q y)
+      have hψ : IsClosedMap ψ := (collapseNodeChart K).symm.isClosedMap.comp hq
+      intro S hS
+      let ι : openDisc true K.radius → (oppositeCollapse K ⁻¹' (nodeChartDomain K : Set (Collapse K))) :=
+        fun y => ⟨oppositeInr K y, (ψ y).property⟩
+      have hι : Continuous ι :=
+        (Glue.continuous_inr (oppositeAttach K) (oppositeInclude K)).subtype_mk _
+      have : (nodeChartDomain K : Set (Collapse K)).restrictPreimage (oppositeCollapse K) '' S = ψ '' (ι ⁻¹' S) := by
+        ext w
+        constructor
+        · rintro ⟨s, hs, rfl⟩
+          have hsr : s.val ∈ range (oppositeInr K) := by rw [← hspec.2.2.2.1]; exact s.property
+          obtain ⟨y, hy⟩ := hsr
+          have hsy : s = ι y := Subtype.ext hy.symm
+          refine ⟨y, show ι y ∈ S from hsy ▸ hs, ?_⟩
+          rw [hsy]; rfl
+        · rintro ⟨y, hy, rfl⟩
+          exact ⟨ι y, hy, rfl⟩
+      show IsClosed ((nodeChartDomain K : Set (Collapse K)).restrictPreimage (oppositeCollapse K) '' S)
+      rw [this]
+      exact hψ _ (hS.preimage hι)
+    · -- the exterior part: the exterior homeomorphism
+      intro S hS
+      let ι : exterior K → (oppositeCollapse K ⁻¹' (collapseExterior K : Set (Collapse K))) :=
+        fun x => ⟨oppositeInl K x, (exteriorHomeomorph K x).property⟩
+      have hι : Continuous ι :=
+        (Glue.continuous_inl (oppositeAttach K) (oppositeInclude K)).subtype_mk _
+      have : (collapseExterior K : Set (Collapse K)).restrictPreimage (oppositeCollapse K) '' S =
+          exteriorHomeomorph K '' (ι ⁻¹' S) := by
+        ext w
+        constructor
+        · rintro ⟨s, hs, rfl⟩
+          have hsr : s.val ∈ range (oppositeInl K) := by rw [← hspec.2.2.2.2]; exact s.property
+          obtain ⟨x, hx⟩ := hsr
+          have hsx : s = ι x := Subtype.ext hx.symm
+          refine ⟨x, show ι x ∈ S from hsx ▸ hs, ?_⟩
+          rw [hsx]; rfl
+        · rintro ⟨x, hx, rfl⟩
+          exact ⟨ι x, hx, rfl⟩
+      show IsClosed ((collapseExterior K : Set (Collapse K)).restrictPreimage (oppositeCollapse K) '' S)
+      rw [this]
+      exact (exteriorHomeomorph K).isClosedMap _ (hS.preimage hι)
+  · by_cases hz : z = collapsedPoint K
+    · subst hz
+      have := collapse_hausdorff K
+      let q : openDisc true K.radius → nodeBall K.radius := fun y => ⟨rowProjection y.val, y.property⟩
+      have hq : IsProperMap q := rowProjection_properSurjective.1.restrictPreimage (nodeBall K.radius : Set Node)
+      have hF0 : IsCompact (q ⁻¹' {⟨⟨0, by simp⟩, show ‖(0 : Mat)‖ < K.radius by simpa using K.positive⟩}) :=
+        hq.isCompact_preimage isCompact_singleton
+      refine (hF0.image (Glue.continuous_inr (oppositeAttach K) (oppositeInclude K))).of_isClosed_subset
+        (isClosed_singleton.preimage (continuous_oppositeCollapse K)) ?_
+      intro z' hz'
+      rcases Glue.exists_rep z' with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+      · exact absurd ((collapse_eq_collapsedPoint_iff K x.val).1 hz') x.property
+      · refine ⟨y, ?_, rfl⟩
+        have h1 := (collapseNodeChart_symm_eq_iff K ⟨rowProjection y.val, y.property⟩).1 hz'
+        exact Subtype.ext (Subtype.ext h1)
+    · refine Set.Subsingleton.isCompact fun z1 hz1 z2 hz2 => ?_
+      have hz1' : z1 ∈ range (oppositeInl K) := by
+        rw [← hspec.2.2.2.2]; show oppositeCollapse K z1 ≠ collapsedPoint K; rw [hz1]; exact hz
+      have hz2' : z2 ∈ range (oppositeInl K) := by
+        rw [← hspec.2.2.2.2]; show oppositeCollapse K z2 ≠ collapsedPoint K; rw [hz2]; exact hz
+      obtain ⟨x1, rfl⟩ := hz1'
+      obtain ⟨x2, rfl⟩ := hz2'
+      have h12 : collapse K x1.val = collapse K x2.val := (hz1.trans hz2.symm : _)
+      rcases (collapse_equations K _ _).1.1 h12 with h | ⟨h, -⟩
+      · exact congrArg (oppositeInl K) (Subtype.ext h)
+      · exact absurd h x1.property
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem opposite_compact [CompactSpace M] (K : Neighborhood E M) : CompactSpace (Opposite K) := by
+  have := collapse_compact K
+  exact ⟨by simpa using (oppositeCollapse_proper K).isCompact_preimage isCompact_univ⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem annularExterior_le_exterior (K : Neighborhood E M) (R : Radii K.radius) :
+    (annularExterior K R : Set M) ⊆ exterior K := fun _ hx hc => hx (curve_subset_closedImage K R hc)
+
+omit [T2Space M] in
+theorem openDisc_b_le_true (K : Neighborhood E M) (R : Radii K.radius) : openDisc true R.b ≤ openDisc true K.radius :=
+  fun _ hy => lt_trans hy R.b_ε
+
+omit [T2Space M] in
+theorem radialAnnulus_punctured (K : Neighborhood E M) (R : Radii K.radius) (q : radialAnnulus true R.a R.b) :
+    q.val ∈ puncturedRowDisc K :=
+  ⟨R.positive.trans q.property.1, q.property.2.trans R.b_ε⟩
+
+theorem oppositeReconstruction_compat (K : Neighborhood E M) (R : Radii K.radius) (q : radialAnnulus true R.a R.b) :
+    (fun x : annularExterior K R => oppositeInl K ⟨x.val, annularExterior_le_exterior K R x.property⟩) (annularLeft true K R q) =
+      (fun y : openDisc true R.b => oppositeInr K ⟨y.val, openDisc_b_le_true K R y.property⟩) (annularRight true K R q) :=
+  Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) (⟨q.val, radialAnnulus_punctured K R q⟩ : puncturedRowDisc K)
+
+theorem attach_norm_mem (K : Neighborhood E M) (R : Radii K.radius) (a : puncturedRowDisc K)
+    (h : (oppositeAttach K a).val ∈ annularExterior K R) : R.a < incidenceNorm true a.val := by
+  by_contra hle
+  apply h
+  refine ⟨⟨_, puncturedRow_mem K a⟩, ?_, rfl⟩
+  show incidenceNorm false (incidenceInverse false (rowProjection a.val) (puncturedRow_ne K a)) ≤ R.a
+  rw [incidenceNorm_inverse]
+  exact not_lt.1 hle
+
+/-- The flop is the annular exterior glued to the row disc bundle of radius `b`. -/
+def oppositeReconstruction (K : Neighborhood E M) (R : Radii K.radius) : AnnularFilling true K R ≃ₜ Opposite K :=
+  glueHomeomorph (fun x : annularExterior K R => oppositeInl K ⟨x.val, annularExterior_le_exterior K R x.property⟩)
+    (fun y : openDisc true R.b => oppositeInr K ⟨y.val, openDisc_b_le_true K R y.property⟩)
+    (oppositeReconstruction_compat K R)
+    ((Glue.isOpenEmbedding_inl (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).comp
+      (Topology.IsOpenEmbedding.of_comp _ (exterior K).isOpen.isOpenEmbedding_subtypeVal
+        (annularExterior K R).isOpen.isOpenEmbedding_subtypeVal))
+    ((Glue.isOpenEmbedding_inr (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).comp
+      (Topology.IsOpenEmbedding.of_comp _ (openDisc true K.radius).isOpen.isOpenEmbedding_subtypeVal
+        (openDisc true R.b).isOpen.isOpenEmbedding_subtypeVal))
+    (Glue.lift_injective _ _ _
+      (fun x x' h => Subtype.ext (congrArg (fun q : exterior K => q.val)
+        ((Glue.isOpenEmbedding_inl (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).injective h)))
+      (fun y y' h => Subtype.ext (congrArg (fun q : openDisc true K.radius => q.val)
+        ((Glue.isOpenEmbedding_inr (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).injective h)))
+      (fun x y hxy => by
+        obtain ⟨a, ha1, ha2⟩ := (ComplexManifold.glue_inl_eq_inr_iff (oppositeAttach_isOpenEmbedding K).injective
+          (oppositeInclude_isOpenEmbedding K).injective _ _).1 hxy
+        have hay : a.val = y.val := congrArg Subtype.val ha2
+        have haR : R.a < incidenceNorm true a.val := attach_norm_mem K R a (by rw [ha1]; exact x.property)
+        let q : radialAnnulus true R.a R.b := ⟨a.val, haR, by rw [hay]; exact y.property⟩
+        refine ⟨q, Subtype.ext ?_, Subtype.ext hay.symm⟩
+        exact (congrArg Subtype.val ha1).symm))
+    (Glue.lift_surjective _ _ _ (by
+      refine Set.eq_univ_of_forall fun z => ?_
+      rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+      · by_cases hx : x.val ∈ annularExterior K R
+        · exact Or.inl ⟨⟨x.val, hx⟩, rfl⟩
+        · obtain ⟨c, hc, hcx⟩ : x.val ∈ K.closedImage R.a := not_not.1 hx
+          have hc0 : (columnProjection c.val).val ≠ 0 := fun h0 => x.property (hcx ▸ (K.j_mem_curve_iff c).2 h0)
+          let a0 : RowIncidence := incidenceInverse true (columnProjection c.val) hc0
+          have hn : incidenceNorm true a0 = incidenceNorm false c.val := by
+            show incidenceNorm true (incidenceInverse true _ _) = _
+            rw [incidenceNorm_inverse]; rfl
+          have ha0 : a0 ∈ puncturedRowDisc K := by
+            refine ⟨?_, ?_⟩
+            · rw [hn]; exact lt_of_le_of_ne (norm_nonneg _) (fun h => hc0 (norm_eq_zero.1 h.symm))
+            · rw [hn]; exact c.property
+          let a : puncturedRowDisc K := ⟨a0, ha0⟩
+          have hea : oppositeAttach K a = x := by
+            apply Subtype.ext
+            show K.j _ = x.val
+            rw [← hcx]
+            congr 1
+            apply Subtype.ext
+            show incidenceInverse false (rowProjection a0) _ = c.val
+            have hp : rowProjection a0 = columnProjection c.val := incidenceInverse_projection true _ _
+            have hinv : ∀ (B C : Node) (_ : B = C) (hB : B.val ≠ 0) (hC : C.val ≠ 0),
+                incidenceInverse false B hB = incidenceInverse false C hC := by
+              intro B C h _ _; subst h; rfl
+            exact (hinv _ _ hp _ hc0).trans (incidenceInverse_of_projection false c.val hc0)
+          refine Or.inr ⟨⟨a0, show incidenceNorm true a0 < R.b by
+            rw [hn]; exact lt_of_le_of_lt (show incidenceNorm false c.val ≤ R.a from hc) (R.a_r.trans R.r_b)⟩, ?_⟩
+          rw [← hea]
+          exact (Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) a).symm
+      · by_cases hy : incidenceNorm true y.val < R.b
+        · exact Or.inr ⟨⟨y.val, hy⟩, rfl⟩
+        · have hyp : y.val ∈ puncturedRowDisc K :=
+            ⟨lt_of_lt_of_le (R.positive.trans (R.a_r.trans R.r_b)) (not_lt.1 hy), y.property⟩
+          let a : puncturedRowDisc K := ⟨y.val, hyp⟩
+          have hext : (oppositeAttach K a).val ∈ annularExterior K R := by
+            rintro ⟨c', hc', he⟩
+            have : c' = ⟨_, puncturedRow_mem K a⟩ := K.embedding.injective he
+            have h1 : incidenceNorm false c'.val = incidenceNorm true y.val := by
+              rw [this]
+              show incidenceNorm false (incidenceInverse false _ _) = _
+              rw [incidenceNorm_inverse]; rfl
+            have h2 := (show incidenceNorm false c'.val ≤ R.a from hc')
+            linarith [not_lt.1 hy, R.a_r, R.r_b]
+          refine Or.inl ⟨⟨(oppositeAttach K a).val, hext⟩, ?_⟩
+          exact Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) a))
+
+/-- The complex structure of the flopped filling. -/
+def oppositeAnnularAtlas (K : Neighborhood E M) (R : Radii K.radius) : Atlas E (AnnularFilling true K R) :=
+  CuspFilling.pullbackAtlas (oppositeAtlas K) (oppositeReconstruction K R)
+
+/-- The flopped filling over the contracted space. -/
+def annularOppositeCollapse (K : Neighborhood E M) (R : Radii K.radius) : AnnularFilling true K R → Collapse K :=
+  oppositeCollapse K ∘ oppositeReconstruction K R
+
+theorem oppositeReconstruction_spec [SecondCountableTopology M] (K : Neighborhood E M) (R : Radii K.radius) :
+    Bihol (oppositeAnnularAtlas K R).charts (oppositeAtlas K).charts (oppositeReconstruction K R) ∧
+    (∀ x, oppositeReconstruction K R (annularInl true K R x) = oppositeInl K ⟨x.val,annularExterior_le_exterior K R x.property⟩) ∧
+    (∀ y, oppositeReconstruction K R (annularInr true K R y) = oppositeInr K ⟨y.val,openDisc_b_le_true K R y.property⟩) ∧
+    T2Space (AnnularFilling true K R) ∧ SecondCountableTopology (AnnularFilling true K R) ∧
+    IsProperMap (annularOppositeCollapse K R) ∧
+    (CompactSpace M → CompactSpace (AnnularFilling true K R)) := by
+  let H := oppositeReconstruction K R
+  have hB : Bihol (oppositeAnnularAtlas K R).charts (oppositeAtlas K).charts H := by
+    let _ := (oppositeAtlas K).charts
+    have := (oppositeAtlas K).manifold
+    change Bihol (ManifoldAtlasTransport.chartedSpace (H := E) H.symm) (oppositeAtlas K).charts H
+    let _ := ManifoldAtlasTransport.chartedSpace (H := E) H.symm
+    obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := E) H.symm
+    exact ⟨by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph_symm, he, Homeomorph.symm_symm] using e.symm.contMDiff,
+      by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph, he] using e.contMDiff⟩
+  have := opposite_t2 K
+  have := (opposite_structure K).2.1
+  refine ⟨hB, fun _ => rfl, fun _ => rfl, H.isEmbedding.t2Space, H.secondCountableTopology,
+    (oppositeCollapse_proper K).comp H.isProperMap, fun hM => ?_⟩
+  have := hM
+  have := opposite_compact K
+  exact H.symm.compactSpace
 
 end ComplexGeometry.Conifold

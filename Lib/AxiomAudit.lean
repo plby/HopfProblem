@@ -18449,3 +18449,42 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.annularCollapse
 #check @ComplexGeometry.Conifold.annularCollapse_square
 #print axioms ComplexGeometry.Conifold.annularCollapse_square
+
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+
+#check @ComplexGeometry.Conifold.puncturedRowDisc
+#print axioms ComplexGeometry.Conifold.puncturedRowDisc
+#check @ComplexGeometry.Conifold.oppositeAttach
+#print axioms ComplexGeometry.Conifold.oppositeAttach
+#check @ComplexGeometry.Conifold.oppositeInclude
+#print axioms ComplexGeometry.Conifold.oppositeInclude
+#check @ComplexGeometry.Conifold.oppositeGraph_closed
+#print axioms ComplexGeometry.Conifold.oppositeGraph_closed
+#check @ComplexGeometry.Conifold.Opposite
+#print axioms ComplexGeometry.Conifold.Opposite
+#check @ComplexGeometry.Conifold.oppositeInl
+#print axioms ComplexGeometry.Conifold.oppositeInl
+#check @ComplexGeometry.Conifold.oppositeInr
+#print axioms ComplexGeometry.Conifold.oppositeInr
+#check @ComplexGeometry.Conifold.oppositeAtlas
+#print axioms ComplexGeometry.Conifold.oppositeAtlas
+#check @ComplexGeometry.Conifold.opposite_structure
+#print axioms ComplexGeometry.Conifold.opposite_structure
+#check @ComplexGeometry.Conifold.oppositeCollapse
+#print axioms ComplexGeometry.Conifold.oppositeCollapse
+#check @ComplexGeometry.Conifold.oppositeCollapseHolomorphic
+#print axioms ComplexGeometry.Conifold.oppositeCollapseHolomorphic
+#check @ComplexGeometry.Conifold.oppositeCollapse_spec
+#print axioms ComplexGeometry.Conifold.oppositeCollapse_spec
+#check @ComplexGeometry.Conifold.oppositeCollapse_proper
+#print axioms ComplexGeometry.Conifold.oppositeCollapse_proper
+#check @ComplexGeometry.Conifold.opposite_compact
+#print axioms ComplexGeometry.Conifold.opposite_compact
+#check @ComplexGeometry.Conifold.oppositeReconstruction
+#print axioms ComplexGeometry.Conifold.oppositeReconstruction
+#check @ComplexGeometry.Conifold.oppositeAnnularAtlas
+#print axioms ComplexGeometry.Conifold.oppositeAnnularAtlas
+#check @ComplexGeometry.Conifold.annularOppositeCollapse
+#print axioms ComplexGeometry.Conifold.annularOppositeCollapse
+#check @ComplexGeometry.Conifold.oppositeReconstruction_spec
+#print axioms ComplexGeometry.Conifold.oppositeReconstruction_spec

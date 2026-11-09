@@ -484,6 +484,29 @@ smoothness of their composite with the inclusion (`halfCharts_contMDiffAt_of_val
 homeomorphisms by `glueHomeomorph`; the original atlas on the filling is `CuspFilling.pullbackAtlas`; the
 attaching isomorphism composes B12's `annularColumnIso` with `manifoldOpensIso` of the disc bundle.
 
+### B25 — N25a–N25f → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE)
+
+Outputs (18): `puncturedRowDisc`, `oppositeAttach`, `oppositeInclude`, `oppositeGraph_closed`,
+`Opposite`, `oppositeInl`, `oppositeInr`, `oppositeAtlas`, `opposite_structure`, `oppositeCollapse`,
+`oppositeCollapseHolomorphic`, `oppositeCollapse_spec`, `oppositeCollapse_proper`,
+`opposite_compact`, `oppositeReconstruction`, `oppositeAnnularAtlas`, `annularOppositeCollapse`,
+`oppositeReconstruction_spec`. `Lib.Geometry.Complex.Conifold.Contraction` build: `Build completed
+successfully`. Signature comparison: 17/17 pass. `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 18.
+
+Proof-route notes: the graph of the attaching map is closed: off the zero section of the row disc
+bundle by continuity, and near it because the attaching map sends small row points to small column
+points, which lie in a neighbourhood of the curve separated from any exterior point (properness of
+the column resolution, `exists_closedBall_preimage_subset`). The gluing uses
+`ComplexManifold.glueAtlas` with the row charts composed with a linear identification `ℂ³ ≅ E`
+(`rowDiscAtlas`); the transition is the punctured flop of LocalModel, holomorphic in both directions
+because the map of points of an isomorphism of reduced manifold spaces is holomorphic
+(`evaluatedIso_base_hol`: it pulls back chart coordinates). The holomorphic map to the contracted
+space is `EvaluatedMap.ofModels`, checked on the two pieces through the local biholomorphisms of the
+gluing; properness is local on the target (`IsOpenCover.isClosedMap_iff_restrictPreimage`: the row
+resolution over the node part, the exterior homeomorphism elsewhere) with compact fibres (the zero
+section over the collapsed point, single points elsewhere).
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
