@@ -19507,6 +19507,15 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_local
 #check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_parabolic
 #print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_parabolic
+/-! ## `Lib.Topology.Sheaves.Cohomology.ParabolicGluing` (forward-page N12h, boundary B-N12h) -/
+#check @TopCat.Sheaf.Parabolic.adjointRetraction
+#print axioms TopCat.Sheaf.Parabolic.adjointRetraction
+#check @TopCat.Sheaf.Parabolic.integerExtension_globalLift_of_twoOpenCoboundary
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_globalLift_of_twoOpenCoboundary
+#check @TopCat.Sheaf.Parabolic.retraction_of_restriction_retraction
+#print axioms TopCat.Sheaf.Parabolic.retraction_of_restriction_retraction
+#check @TopCat.Sheaf.Parabolic.integerExtension_class_eq_zero_of_twoOpenCoboundary
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_class_eq_zero_of_twoOpenCoboundary
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist

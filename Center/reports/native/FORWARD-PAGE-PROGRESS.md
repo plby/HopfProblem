@@ -469,13 +469,14 @@ without a hash is the commit that carries that line.
 - B-N12d: 0562b9a1 (`Lib/Topology/Sheaves/Cohomology/IntegerExtensions.lean`)
 - B-N12g: a7d6198d (`Lib/Topology/Sheaves/Cohomology/ParabolicFiniteAlgebra.lean`)
 - B-N12e: 83338abe (`Lib/Topology/Sheaves/Cohomology/TwoOpenIntegerExtensions.lean`)
-- B-N12f (`Lib/Topology/Sheaves/Cohomology/ParabolicLocalSplitting.lean`)
+- B-N12f: ab47c554 (`Lib/Topology/Sheaves/Cohomology/ParabolicLocalSplitting.lean`)
+- B-N12h (`Lib/Topology/Sheaves/Cohomology/ParabolicGluing.lean`)
 
 ## In progress
-- B-N12h
+- B-N12-criterion
 
 ## Next
-- B-N12-criterion, B-N13c-restatement
+- B-N13c-restatement
 
 ## Blocked
 - none
