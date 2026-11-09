@@ -6093,3 +6093,22 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.capNeighborhoodMap
 #check @Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare
 #print axioms Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare
+
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+
+#check @Center.Native.Complex.ConifoldEdge.fixedCarrierAtlas
+#print axioms Center.Native.Complex.ConifoldEdge.fixedCarrierAtlas
+#check @Center.Native.Complex.ConifoldEdge.nativeSheetMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSheetMap
+#check @Center.Native.Complex.ConifoldEdge.nativeSheetMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSheetMap_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.nativeClosedImage_compact
+#print axioms Center.Native.Complex.ConifoldEdge.nativeClosedImage_compact
+#check @Center.Native.Complex.ConifoldEdge.nativeProjectionSquare
+#print axioms Center.Native.Complex.ConifoldEdge.nativeProjectionSquare
+#check @Center.Native.Complex.ConifoldEdge.markedCuspCoordinate
+#print axioms Center.Native.Complex.ConifoldEdge.markedCuspCoordinate
+#check @Center.Native.Complex.ConifoldEdge.nativeChartRadius
+#print axioms Center.Native.Complex.ConifoldEdge.nativeChartRadius

@@ -390,6 +390,22 @@ comparison; onto its image it is bijective with bijective differential (B01, T2-
 biholomorphism by `diffeomorphOfBijective`. The zero fibre of the column resolution has filling
 height `0`, so proper shrinking gives a disc bundle inside the cap part of the sheet.
 
+### B21 — N21a–N21c → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED)
+
+Outputs (8): `fixedCarrierAtlas`, `nativeSheetMap`, `nativeSheetMap_spec`, `nativeNeighborhoodMap`,
+`nativeClosedImage_compact`, `nativeProjectionSquare`, `markedCuspCoordinate`, `nativeChartRadius`.
+Focused check and `Center.Proof.AxiomAudit` build: `Build completed successfully`. Signature
+comparison: 8/8 pass. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 8.
+
+Proof-route note: the sheet map is `β ∘ capSheetMap`, an open holomorphic embedding since `β` is an
+open embedding and a local biholomorphism. The center projection on `β` is the cap projection,
+which is the attachment projection through the selected cap. For any native attachment the marked
+cusp coordinate of its projection is the filling height wherever that height is smaller than
+`exp (-2πY)`: at height `0` both sides are the cusp, and otherwise the point is the image of a
+horoball representative `z` with `1/δ < Im ζ`, whose height is `e(z)` and whose projection is
+`[z]`, so `Im ζ > Y` and the marked coordinate is `e(z)`. Continuity of `a₀₀ a₁₁` at `0` gives the
+radius.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

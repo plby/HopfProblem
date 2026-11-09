@@ -30,11 +30,12 @@ Signature transcript (exact Lean of all 242 records):
 - B17 (N17a–N17c) → `Lib/Geometry/Complex/Toric/OrbitStrata.lean` — commit d8a54bbe.
 - B18 (N18a–N18e) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 5af0eb9b.
 - B19 (N19a–N19f) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit ac9a8352.
-- B20 (N20a–N20d) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit: see `git log` ("B20").
+- B20 (N20a–N20d) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 3857e09b.
+- B21 (N21a–N21c) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit: see `git log` ("B21").
 
 ## In progress
 
-- B21 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+- B22 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next

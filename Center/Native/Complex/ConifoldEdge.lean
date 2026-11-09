@@ -27,7 +27,12 @@ the filling height is the node height (`fillingNeighborhood_height`), and the no
 transported zero section is `O(-1) ⊕ O(-1)` (`fillingNormalIso`). For a native filled comparison
 the selected cap of its analytic data is biholomorphic onto its image in the filling
 (`selectedCapIso`), and a smaller disc bundle of the sheet maps into the cap (`capSheetRadius`,
-`capSheetMap`).
+`capSheetMap`), hence holomorphically and openly into the fixed carrier with the complex structure
+of the analytic data (`nativeSheetMap_spec`). There the center projection is the attachment
+projection of the filling point (`nativeProjectionSquare`), and since near the divisor the marked
+cusp coordinate of the attachment projection is the filling height, on a small disc bundle the
+marked cusp coordinate of the center projection is the node height `a₀₀ a₁₁`
+(`nativeChartRadius`).
 -/
 
 noncomputable section
@@ -956,5 +961,188 @@ theorem selectedRestrictionSquare {c : ℂ} {hc : AdmissibleConstant c} (A : Nat
     (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) :
     selectedCapMap A (capSheetMap A W x) = ((fillingSheetIso W).val ⟨x.val,capSheet_mem A W x⟩).val :=
   (selectedCapIso A).property.2.2 _
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+/-- The fixed carrier with the complex structure of local analytic data. -/
+def fixedCarrierAtlas (D : AnalyticCenterData) : Atlas E₃ (_root_.Center.Native.closedCenter.Space 0) := ⟨D.atlas,D.manifold⟩
+
+/-- The cap sheet map into the fixed carrier. -/
+def nativeSheetMap {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) : capSheetDomain A W → _root_.Center.Native.closedCenter.Space 0 :=
+  (comparisonAnalyticCenterData A).beta ∘ capSheetMap A W
+
+theorem nativeSheetMap_spec {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) :
+    letI := columnAtlas.charts
+    IsOpenEmbedding (nativeSheetMap A W) ∧
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (capSheetDomain A W))
+      (comparisonAnalyticCenterData A).atlas (nativeSheetMap A W) := by
+  let := columnAtlas.charts
+  let := (comparisonAnalyticCenterData A).capAtlas.charts
+  let := (comparisonAnalyticCenterData A).openAtlas.charts
+  let := (comparisonAnalyticCenterData A).atlas
+  have h := capSheetMap_spec A W
+  refine ⟨(comparisonAnalyticCenterData A).parameterizations.2.1.comp h.1, ?_⟩
+  have hb : ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 (comparisonAnalyticCenterData A).beta :=
+    (comparisonAnalyticCenterData A).localDiffeomorph.2.contMDiff
+  exact hb.comp (h.2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E₃) 1 (capSheetMap A W))
+
+theorem openDisc_sub_capSheet {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (hW : closedDisc false ε ⊆ capSheetDomain A W)
+    (x : openDisc false ε) : x.val ∈ capSheetDomain A W :=
+  hW (show incidenceNorm false x.val ≤ ε from le_of_lt x.property)
+
+/-- The open disc bundle mapped into the fixed carrier. -/
+def nativeNeighborhoodMap {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (_hε : 0 < ε)
+    (hW : closedDisc false ε ⊆ capSheetDomain A W) : openDisc false ε → _root_.Center.Native.closedCenter.Space 0 :=
+  fun x => nativeSheetMap A W ⟨x.val,openDisc_sub_capSheet A W ε hW x⟩
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+theorem nativeClosedImage_compact {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε r : ℝ) (_hε : 0 < ε) (hr : 0 < r) (hrε : r ≤ ε)
+    (hW : closedDisc false ε ⊆ capSheetDomain A W) :
+    IsCompact (nativeSheetMap A W '' {x | incidenceNorm false x.val ≤ r}) := by
+  have hsub : closedDisc false r ⊆ capSheetDomain A W :=
+    fun x hx => hW (le_trans (show incidenceNorm false x ≤ r from hx) hrε)
+  let := columnAtlas.charts
+  have hcont : Continuous (nativeSheetMap A W) := (nativeSheetMap_spec A W).1.continuous
+  let F : closedDisc false r → _root_.Center.Native.closedCenter.Space 0 :=
+    fun x => nativeSheetMap A W ⟨x.val, hsub x.property⟩
+  have hF : Continuous F := hcont.comp (Continuous.subtype_mk continuous_subtype_val _)
+  have hK : IsCompact (univ : Set (closedDisc false r)) :=
+    isCompact_iff_isCompact_univ.1 (closedDisc_compact false r hr)
+  convert hK.image hF using 1
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨⟨x.val, hx⟩, mem_univ _, rfl⟩
+  · rintro ⟨x, -, rfl⟩
+    exact ⟨⟨x.val, hsub x.property⟩, x.property, rfl⟩
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+theorem nativeProjectionSquare {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) :
+    (comparisonAnalyticCenterData A).centerProjection (nativeSheetMap A W x) =
+      A.attachment.projection (((fillingSheetIso W).val ⟨x.val,capSheet_mem A W x⟩).val) ∧
+    (A.attachment.filling.height (((fillingSheetIso W).val ⟨x.val,capSheet_mem A W x⟩).val)).val = nodeHeight (columnProjection x.val) := by
+  refine ⟨?_, sheet_height W _⟩
+  have h1 := congrFun (comparisonAnalyticCenterData A).projection_equations.2 (capSheetMap A W x)
+  refine h1.trans ?_
+  rw [(selectedCapMap_props A).2.2.2, Function.comp_apply, selectedRestrictionSquare]
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+/-- The marked holomorphic coordinate of the compact base at the cusp. -/
+def markedCuspCoordinate : OpenPartialHomeomorph _root_.Center.Native.CompactBase ℂ :=
+  Classical.choose compactBase_compatibility.2.2
+
+theorem markedCuspCoordinate_spec :
+    _root_.Center.Native.cuspPoint ∈ markedCuspCoordinate.source ∧
+      markedCuspCoordinate _root_.Center.Native.cuspPoint = 0 ∧
+      ∃ Y : ℝ, ∀ z : UpperHalfPlane, Y < (cuspParameter z).im →
+        (_root_.Center.Native.baseMk z : _root_.Center.Native.CompactBase) ∈ markedCuspCoordinate.source ∧
+        markedCuspCoordinate (_root_.Center.Native.baseMk z) = cuspExponential z := by
+  obtain ⟨h1, h2, -, -, h3⟩ := Classical.choose_spec compactBase_compatibility.2.2
+  exact ⟨h1, h2, h3⟩
+
+/-- Near the divisor, the marked cusp coordinate of the projection of an attachment is the
+filling height. -/
+theorem markedCuspCoordinate_projection {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ y, ‖(A.filling.height y).val‖ < ρ →
+      A.projection y ∈ markedCuspCoordinate.source ∧
+      markedCuspCoordinate (A.projection y) = (A.filling.height y).val := by
+  obtain ⟨hs0, hq0, Y, hY⟩ := markedCuspCoordinate_spec
+  refine ⟨Real.exp (-2 * Real.pi * Y), Real.exp_pos _, fun y hy => ?_⟩
+  by_cases h0 : (A.filling.height y).val = 0
+  · rw [A.projection_zero y h0, h0]
+    exact ⟨hs0, hq0⟩
+  have key : ∀ w : nativeEndOpen A.radius,
+      ‖(A.filling.height (A.map w).val).val‖ < Real.exp (-2 * Real.pi * Y) →
+      A.projection (A.map w).val ∈ markedCuspCoordinate.source ∧
+      markedCuspCoordinate (A.projection (A.map w).val) = (A.filling.height (A.map w).val).val := by
+    intro w hw
+    obtain ⟨z, x, hz, hzx⟩ := nativeEndOpen_exists_rep _ A.positive w
+    have hw' : w = ⟨_root_.Center.Native.openCenterMk (z, x),
+        nativeEndOpen_mk_mem A.radius A.positive A.less_one z x hz⟩ := Subtype.ext hzx.symm
+    subst hw'
+    have hh : (A.filling.height (A.map ⟨_root_.Center.Native.openCenterMk (z, x),
+        nativeEndOpen_mk_mem A.radius A.positive A.less_one z x hz⟩).val).val = cuspExponential z := by
+      rw [← A.filling.punctured_over_disc, A.exponential z x hz]
+      rfl
+    rw [hh] at hw ⊢
+    have him : Y < (cuspParameter z).im := by
+      rw [cuspExponential, Complex.norm_exp] at hw
+      have he : (2 * Real.pi * Complex.I * cuspParameter z).re = -2 * Real.pi * (cuspParameter z).im := by
+        simp
+      rw [he, Real.exp_lt_exp] at hw
+      nlinarith [Real.pi_pos]
+    rw [← A.over_base]
+    exact hY z him
+  have hm := A.map.apply_symm_apply ⟨y, h0⟩
+  have := key (A.map.symm ⟨y, h0⟩) (by rw [hm]; exact hy)
+  rw [hm] at this
+  exact this
+
+/-- A radius of a closed disc bundle on which the marked cusp coordinate of the center projection
+is the node height. -/
+def nativeChartRadius {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (hε : 0 < ε)
+    (_hW : closedDisc false ε ⊆ capSheetDomain A W) :
+    {r : ℝ // 0 < r ∧ r < ε ∧
+      (∀ x : capSheetDomain A W, incidenceNorm false x.val ≤ r →
+        (comparisonAnalyticCenterData A).centerProjection (nativeSheetMap A W x) ∈ markedCuspCoordinate.source ∧
+        markedCuspCoordinate ((comparisonAnalyticCenterData A).centerProjection (nativeSheetMap A W x)) = nodeHeight (columnProjection x.val)) ∧
+      ∀ A : nodeBall r, nodeHeight A.val ∈ markedCuspCoordinate.target} := by
+  have hex : ∃ r : ℝ, 0 < r ∧ r < ε ∧
+      (∀ x : capSheetDomain A W, incidenceNorm false x.val ≤ r →
+        (comparisonAnalyticCenterData A).centerProjection (nativeSheetMap A W x) ∈ markedCuspCoordinate.source ∧
+        markedCuspCoordinate ((comparisonAnalyticCenterData A).centerProjection (nativeSheetMap A W x)) = nodeHeight (columnProjection x.val)) ∧
+      ∀ A : nodeBall r, nodeHeight A.val ∈ markedCuspCoordinate.target := by
+    obtain ⟨hs0, hq0, -⟩ := markedCuspCoordinate_spec
+    obtain ⟨ρ₀, hρ₀, hρ₀'⟩ := markedCuspCoordinate_projection A.attachment
+    obtain ⟨ρ₁, hρ₁, hball⟩ := Metric.isOpen_iff.1 markedCuspCoordinate.open_target 0
+      (by rw [← hq0]; exact markedCuspCoordinate.map_source hs0)
+    have hcont : Continuous (fun M : Mat => M 0 0 * M 1 1) := by fun_prop
+    obtain ⟨r₀, hr₀, hr₀'⟩ := Metric.continuousAt_iff.1 hcont.continuousAt (min ρ₀ ρ₁) (lt_min hρ₀ hρ₁)
+    have hsmall : ∀ M : Node, ‖M.val‖ < r₀ → ‖nodeHeight M‖ < min ρ₀ ρ₁ := by
+      intro M hM
+      have := hr₀' (x := M.val) (by rw [dist_zero_right]; exact hM)
+      simpa [nodeHeight] using this
+    refine ⟨min (r₀ / 2) (ε / 2), lt_min (half_pos hr₀) (half_pos hε),
+      lt_of_le_of_lt (min_le_right _ _) (half_lt_self hε), fun x hx => ?_, fun B => ?_⟩
+    · have hn : ‖(columnProjection x.val).val‖ < r₀ :=
+        lt_of_le_of_lt (le_trans (show incidenceNorm false x.val ≤ _ from hx) (min_le_left _ _))
+          (half_lt_self hr₀)
+      have hsq := nativeProjectionSquare A W x
+      rw [hsq.1, ← hsq.2]
+      refine hρ₀' _ ?_
+      rw [hsq.2]
+      exact lt_of_lt_of_le (hsmall _ hn) (min_le_left _ _)
+    · have hn : ‖B.val.val‖ < r₀ :=
+        lt_of_lt_of_le B.property (le_trans (min_le_left _ _) (half_le_self hr₀.le))
+      apply hball
+      rw [Metric.mem_ball, dist_zero_right]
+      exact lt_of_lt_of_le (hsmall _ hn) (min_le_right _ _)
+  exact ⟨Classical.choose hex, Classical.choose_spec hex⟩
 
 end Center.Native.Complex.ConifoldEdge
