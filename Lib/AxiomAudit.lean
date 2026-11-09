@@ -20939,3 +20939,12 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison
 #check @TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
 #print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutPairing` (forward-page R13-F5b, boundary B-R13-F5b) -/
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_natural
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_restriction_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_restriction_natural
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
