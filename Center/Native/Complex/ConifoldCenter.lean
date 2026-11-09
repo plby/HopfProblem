@@ -8,6 +8,7 @@ import Center.Native.Algebra.NoetherComplement.CoreFlag
 import Center.Native.RegularLocalSystem
 import Lib.LinearAlgebra.TensorProduct.RightComplexification
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations
+import Lib.Geometry.Complex.Conifold.Transport
 
 /-!
 # The native core at the conifold center
@@ -680,5 +681,257 @@ theorem nativeRowTransport_value {b : regularOpen} (e : regularMkOpen ⁻¹' {b}
   complexDualRepresentation_value _ _ l s
 
 end NativeLocalSystems
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold _root_.Center.Native _root_.Center.Native.ProjectorExchangeCore
+open _root_.PrincipalCoverLocalSystem CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+
+section NativeComparisons
+
+set_option warn.classDefReducibility false
+
+/-- The comparison of the integral core local system with itself. -/
+def nativeIntegralComparison : nativeCoreSheaf ≅ nativeCoreSheaf := Iso.refl _
+
+theorem nativeIntegralComparison_value (U : Opens regularOpen) (s : nativeCoreSheaf.presheaf.obj (op U)) :
+    nativeIntegralComparison.hom.hom.app (op U) s = s := rfl
+
+/-- The local system of the complexified core. -/
+abbrev nativeComplexSheaf := representationSheaf regularMkOpen isQuotientCoveringMap_regularMkOpen (complexifiedRepresentation nativeCoreRepresentation)
+
+/-- The comparison of the complexified core local system with itself. -/
+def nativeComplexComparison : nativeComplexSheaf ≅ nativeComplexSheaf := Iso.refl _
+
+/-- The reference comparison of the complexified core. -/
+def nativeReferenceComplexComparison : CoreSpinor ≃ₗ[ℂ] CoreSpinor := LinearEquiv.refl ℂ _
+
+theorem nativeComplexComparison_value (U : Opens regularOpen) (s : nativeComplexSheaf.presheaf.obj (op U)) :
+    nativeComplexComparison.hom.hom.app (op U) s = s := rfl
+
+theorem nativeComplexComparison_basis (i : Fin 2) : nativeReferenceComplexComparison (coreBasis i) = coreBasis i := rfl
+
+/-- The comparison of the complex row local system with itself. -/
+def nativeDualComparison : nativeComplexRowSheaf ≅ nativeComplexRowSheaf := Iso.refl _
+
+/-- The reference comparison of complex rows. -/
+def nativeReferenceDualComparison : Module.Dual ℂ CoreSpinor ≃ₗ[ℂ] Module.Dual ℂ CoreSpinor := LinearEquiv.refl ℂ _
+
+theorem nativeDualComparison_value (U : Opens regularOpen) (s : nativeComplexRowSheaf.presheaf.obj (op U)) :
+    nativeDualComparison.hom.hom.app (op U) s = s := rfl
+
+theorem nativeDualComparison_basis (i : Fin 2) : nativeReferenceDualComparison (coreBasis.dualBasis i) = coreBasis.dualBasis i := rfl
+
+/-- The reference comparison of the integral core. -/
+def nativeReferenceComparison : U_V ≃ₗ[ℤ] U_V := LinearEquiv.refl ℤ _
+
+theorem nativeIntegralComparison_stalk {b : regularOpen} :
+    (TopCat.Presheaf.stalkFunctor AddCommGrpCat b).map nativeIntegralComparison.hom.hom = 𝟙 _ :=
+  (TopCat.Presheaf.stalkFunctor AddCommGrpCat b).map_id nativeCoreSheaf.presheaf
+
+theorem nativeReferenceComparison_square {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (s : nativeCoreSheaf.presheaf.stalk b) :
+    (nativeReference e).hom (((TopCat.Presheaf.stalkFunctor AddCommGrpCat b).map nativeIntegralComparison.hom.hom) s) =
+      nativeReferenceComparison ((nativeReference e).hom s) := by
+  rw [nativeIntegralComparison_stalk]
+  rfl
+
+theorem nativeComparison_transport {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (δ : FundamentalGroup regularOpen b) :
+    nativeIntegralComparison.hom.hom ≫ nativeIntegralComparison.hom.hom = nativeIntegralComparison.hom.hom ∧
+    ((TopCat.Presheaf.stalkFunctor AddCommGrpCat b).map nativeIntegralComparison.hom.hom) ≫ (nativeTransport e δ).hom =
+      (nativeTransport e δ).hom ≫ ((TopCat.Presheaf.stalkFunctor AddCommGrpCat b).map nativeIntegralComparison.hom.hom) := by
+  refine ⟨Category.comp_id _, ?_⟩
+  rw [nativeIntegralComparison_stalk]
+  exact (Category.id_comp _).trans (Category.comp_id _).symm
+
+theorem core_apply_basis (f : Module.End ℤ U_V) (j : Fin 2) :
+    f (basisV j) = ∑ i, LinearMap.toMatrix basisV basisV f i j • basisV i := by
+  conv_lhs => rw [← Matrix.toLin_toMatrix basisV basisV f]
+  rw [Matrix.toLin_self]
+
+theorem core_P_basis : P (basisV 0) = basisV 0 ∧ P (basisV 1) = 0 := by
+  constructor <;> rw [core_apply_basis, Fin.sum_univ_two, native_pair_matrices.1] <;> simp
+
+theorem core_n_basis : n (basisV 0) = 0 ∧ n (basisV 1) = basisV 0 := by
+  constructor <;> rw [core_apply_basis, Fin.sum_univ_two, native_pair_matrices.2.2] <;> simp
+
+theorem core_decompose (x : U_V) : x = basisV.repr x 0 • basisV 0 + basisV.repr x 1 • basisV 1 := by
+  conv_lhs => rw [← basisV.sum_repr x]
+  rw [Fin.sum_univ_two]
+
+theorem core_P_apply (x : U_V) : P x = basisV.repr x 0 • basisV 0 := by
+  conv_lhs => rw [core_decompose x]
+  rw [map_add, map_smul, map_smul, core_P_basis.1, core_P_basis.2, smul_zero, add_zero]
+
+theorem core_n_apply (x : U_V) : n x = basisV.repr x 1 • basisV 0 := by
+  conv_lhs => rw [core_decompose x]
+  rw [map_add, map_smul, map_smul, core_n_basis.1, core_n_basis.2, smul_zero, zero_add]
+
+theorem core_smul_basis_eq_zero (i : Fin 2) (a : ℤ) (h : a • basisV i = 0) : a = 0 := by
+  have := congrArg (fun x => basisV.repr x i) h
+  simpa using this
+
+theorem core_mem_span (i j : Fin 2) (hij : i ≠ j) (x : U_V) (hx : basisV.repr x i = 0) :
+    x ∈ Submodule.span ℤ {basisV j} := by
+  have h := core_decompose x
+  fin_cases i <;> fin_cases j
+  · exact absurd rfl hij
+  · simp only [Fin.zero_eta, Fin.isValue] at hx
+    rw [h, hx, zero_smul, zero_add]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  · simp only [Fin.mk_one, Fin.isValue] at hx
+    rw [h, hx, zero_smul, add_zero]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  · exact absurd rfl hij
+
+theorem core_repr_span (i j : Fin 2) (hij : i ≠ j) (x : U_V) (hx : x ∈ Submodule.span ℤ {basisV j}) :
+    basisV.repr x i = 0 := by
+  obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hx
+  simp [hij.symm]
+
+theorem core_quotient_primitive (i j : Fin 2) (hij : i ≠ j) :
+    NoZeroSMulDivisors ℤ (U_V ⧸ Submodule.span ℤ {basisV j}) := by
+  let f : U_V →ₗ[ℤ] ℤ := basisV.coord i
+  have hker : LinearMap.ker f = Submodule.span ℤ {basisV j} := by
+    ext x
+    exact ⟨fun hx => core_mem_span i j hij x hx, fun hx => core_repr_span i j hij x hx⟩
+  rw [← hker]
+  let g := (LinearMap.ker f).liftQ f le_rfl
+  have hg : Function.Injective g := by
+    rw [← LinearMap.ker_eq_bot]
+    exact Submodule.ker_liftQ_eq_bot _ _ _ le_rfl
+  exact Function.Injective.noZeroSMulDivisors g hg (map_zero g) (map_smul g)
+
+theorem nativePrimitiveLines_preserved :
+    (LinearMap.range P).map nativeReferenceComparison.toLinearMap = LinearMap.range P ∧
+    (LinearMap.ker P).map nativeReferenceComparison.toLinearMap = LinearMap.ker P ∧
+    (LinearMap.range n).map nativeReferenceComparison.toLinearMap = LinearMap.range n ∧
+    (LinearMap.ker n).map nativeReferenceComparison.toLinearMap = LinearMap.ker n ∧
+    LinearMap.range P = Submodule.span ℤ {basisV 0} ∧
+    LinearMap.ker P = Submodule.span ℤ {basisV 1} ∧
+    LinearMap.range n = Submodule.span ℤ {basisV 0} ∧
+    LinearMap.ker n = Submodule.span ℤ {basisV 0} ∧
+    IsCompl (Submodule.span ℤ {basisV 0}) (Submodule.span ℤ {basisV 1}) ∧
+    NoZeroSMulDivisors ℤ (U_V ⧸ Submodule.span ℤ {basisV 0}) ∧ NoZeroSMulDivisors ℤ (U_V ⧸ Submodule.span ℤ {basisV 1}) := by
+  have hid : nativeReferenceComparison.toLinearMap = LinearMap.id := rfl
+  refine ⟨by rw [hid, Submodule.map_id], by rw [hid, Submodule.map_id], by rw [hid, Submodule.map_id],
+    by rw [hid, Submodule.map_id], ?_, ?_, ?_, ?_, _root_.ProjectorExchange.isCompl_span_basis_fin_two basisV,
+    core_quotient_primitive 1 0 (by decide), core_quotient_primitive 0 1 (by decide)⟩
+  · apply le_antisymm
+    · rintro _ ⟨x, rfl⟩
+      rw [core_P_apply]
+      exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+    · rw [Submodule.span_le, Set.singleton_subset_iff]
+      exact ⟨basisV 0, core_P_basis.1⟩
+  · ext x
+    rw [LinearMap.mem_ker, core_P_apply]
+    constructor
+    · intro h
+      exact core_mem_span 0 1 (by decide) x (core_smul_basis_eq_zero 0 _ h)
+    · intro h
+      rw [core_repr_span 0 1 (by decide) x h, zero_smul]
+  · apply le_antisymm
+    · rintro _ ⟨x, rfl⟩
+      rw [core_n_apply]
+      exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+    · rw [Submodule.span_le, Set.singleton_subset_iff]
+      exact ⟨basisV 1, core_n_basis.2⟩
+  · ext x
+    rw [LinearMap.mem_ker, core_n_apply]
+    constructor
+    · intro h
+      exact core_mem_span 1 0 (by decide) x (core_smul_basis_eq_zero 0 _ h)
+    · intro h
+      rw [core_repr_span 1 0 (by decide) x h, zero_smul]
+
+/-- The orientation pairing in the basis `ū, w̄`. -/
+def nativeOrientationValue (u v : U_V) : ℤ := basisV.repr u 0 * basisV.repr v 1 - basisV.repr u 1 * basisV.repr v 0
+
+theorem nativeOrientation_preserved :
+    (nativeReferenceComparison (basisV 0),nativeReferenceComparison (basisV 1),
+      nativeOrientationValue (nativeReferenceComparison (basisV 0)) (nativeReferenceComparison (basisV 1))) =
+      (basisV 0,basisV 1,nativeOrientationValue (basisV 0) (basisV 1)) := rfl
+
+theorem nativeSelectedOperators_square (T : Module.End ℤ U_V) (_hT : T ∈ ({P,F,n} : Set (Module.End ℤ U_V))) :
+    nativeReferenceComparison.toLinearMap ∘ₗ T = T ∘ₗ nativeReferenceComparison.toLinearMap :=
+  LinearMap.ext fun _ => rfl
+
+/-- The complexification of an integral endomorphism of the core. -/
+def coreEndComplexification (A : Module.End ℤ U_V) : Module.End ℂ CoreSpinor :=
+  coreMatrix.symm ((LinearMap.toMatrix basisV basisV A).map (Int.castRingHom ℂ))
+
+/-- The coordinates `(a, b, c, d) ↦ [[a+b, c-d], [c+d, a-b]]` of `2 × 2` matrices. -/
+def idDiagonalExchangeEquiv : (Fin 4 → ℂ) ≃ₗ[ℂ] Matrix (Fin 2) (Fin 2) ℂ where
+  toFun q := idDiagonalExchange ℂ (q 0) (q 1) (q 2) (q 3)
+  invFun A := ![(A 0 0+A 1 1)/2,(A 0 0-A 1 1)/2,(A 0 1+A 1 0)/2,(A 1 0-A 0 1)/2]
+  map_add' q r := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [idDiagonalExchange] <;> ring
+  map_smul' z q := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [idDiagonalExchange] <;> ring
+  left_inv q := by
+    funext i
+    fin_cases i <;> simp [idDiagonalExchange]
+  right_inv A := (idDiagonalExchange_coordinates ℂ two_ne_zero A).1
+
+/-- The coordinates of complex endomorphisms of the core. -/
+def coreCoordinateMap : (Fin 4 → ℂ) ≃ₗ[ℂ] Module.End ℂ CoreSpinor := idDiagonalExchangeEquiv.trans coreMatrix.symm
+
+theorem coreMatrix_complexification (A : Module.End ℤ U_V) :
+    coreMatrix (coreEndComplexification A) = (LinearMap.toMatrix basisV basisV A).map (Int.castRingHom ℂ) :=
+  coreMatrix.apply_symm_apply _
+
+theorem coreMatrix_mul (A B : Module.End ℂ CoreSpinor) : coreMatrix (A * B) = coreMatrix A * coreMatrix B :=
+  LinearMap.toMatrix_mul coreBasis A B
+
+theorem coreMatrix_one : coreMatrix (1 : Module.End ℂ CoreSpinor) = 1 := LinearMap.toMatrix_one coreBasis
+
+theorem coreCoordinateMap_formula (q : Fin 4 → ℂ) :
+    coreCoordinateMap q = q 0 • (1 : Module.End ℂ CoreSpinor) +
+      q 1 • (2*coreEndComplexification P-1) + q 2 • coreEndComplexification F +
+      q 3 • (coreEndComplexification F * (2*coreEndComplexification P-1)) ∧
+    coreMatrix (coreCoordinateMap q) = idDiagonalExchange ℂ (q 0) (q 1) (q 2) (q 3) ∧
+    LinearMap.det (coreCoordinateMap q) = q 0^2-q 1^2-q 2^2+q 3^2 := by
+  have hm : coreMatrix (coreCoordinateMap q) = idDiagonalExchange ℂ (q 0) (q 1) (q 2) (q 3) :=
+    coreMatrix.apply_symm_apply _
+  refine ⟨?_, hm, ?_⟩
+  · apply coreMatrix.injective
+    have h2 : coreMatrix (2 : Module.End ℂ CoreSpinor) = 1 + 1 := by
+      rw [show (2 : Module.End ℂ CoreSpinor) = 1 + 1 from one_add_one_eq_two.symm, map_add, coreMatrix_one]
+    rw [hm]
+    simp only [map_add, map_smul, map_sub, coreMatrix_mul, coreMatrix_one, h2, coreMatrix_complexification,
+      native_pair_matrices.1, native_pair_matrices.2.1]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [idDiagonalExchange, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  · rw [← coreMatrix_det, hm, det_idDiagonalExchange]
+
+theorem coreCoordinateMap_inverse (A : Module.End ℂ CoreSpinor) :
+    coreCoordinateMap.symm A = ![(coreMatrix A 0 0+coreMatrix A 1 1)/2,
+      (coreMatrix A 0 0-coreMatrix A 1 1)/2,(coreMatrix A 0 1+coreMatrix A 1 0)/2,(coreMatrix A 1 0-coreMatrix A 0 1)/2] :=
+  rfl
+
+theorem nativeDeterminantCoordinates_preserved (q : Fin 4 → ℂ) :
+    nativeReferenceComplexComparison.toLinearMap ∘ₗ coreCoordinateMap q ∘ₗ nativeReferenceComplexComparison.symm.toLinearMap = coreCoordinateMap q :=
+  LinearMap.ext fun _ => rfl
+
+theorem coreComparison_equivariant (g : _root_.Center.Native.Γ) (v : U_V) :
+    (LinearEquiv.refl ℤ U_V) ((actionV g : Module.End ℤ U_V) v) =
+      (actionV g : Module.End ℤ U_V) ((LinearEquiv.refl ℤ U_V) v) := rfl
+
+/-- The reference comparison of integral rows. -/
+def nativeIntegralRowComparison : Module.Dual ℤ U_V ≃ₗ[ℤ] Module.Dual ℤ U_V := LinearEquiv.refl ℤ _
+
+/-- The comparison of `U_Λ` transported from the integral rows. -/
+def nativeLambdaComparison : U_Lambda ≃ₗ[ℤ] U_Lambda :=
+  evaluationRightEquiv.trans (nativeIntegralRowComparison.trans evaluationRightEquiv.symm)
+
+theorem nativePairing_square (u : U_V) (v : U_Lambda) :
+    evaluation (nativeReferenceComparison u) (nativeLambdaComparison v) = evaluation u v := by
+  have h : nativeLambdaComparison v = v := evaluationRightEquiv.symm_apply_apply v
+  rw [h]
+  rfl
+
+end NativeComparisons
 
 end Center.Native.Complex.ConifoldEdge

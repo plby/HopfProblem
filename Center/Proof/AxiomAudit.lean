@@ -6358,3 +6358,60 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.nativeRowExtension_value
 #check @Center.Native.Complex.ConifoldEdge.nativeRowTransport_value
 #print axioms Center.Native.Complex.ConifoldEdge.nativeRowTransport_value
+
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComplexComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComplexComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceDualComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceDualComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComparison_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComparison_square
+#check @Center.Native.Complex.ConifoldEdge.nativeComparison_transport
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComparison_transport
+#check @Center.Native.Complex.ConifoldEdge.nativePrimitiveLines_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativePrimitiveLines_preserved
+#check @Center.Native.Complex.ConifoldEdge.nativeOrientationValue
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOrientationValue
+#check @Center.Native.Complex.ConifoldEdge.nativeOrientation_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOrientation_preserved
+#check @Center.Native.Complex.ConifoldEdge.nativeSelectedOperators_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSelectedOperators_square
+#check @Center.Native.Complex.ConifoldEdge.coreEndComplexification
+#print axioms Center.Native.Complex.ConifoldEdge.coreEndComplexification
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap_formula
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap_formula
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap_inverse
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap_inverse
+#check @Center.Native.Complex.ConifoldEdge.nativeDeterminantCoordinates_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDeterminantCoordinates_preserved
+#check @Center.Native.Complex.ConifoldEdge.coreComparison_equivariant
+#print axioms Center.Native.Complex.ConifoldEdge.coreComparison_equivariant
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralRowComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralRowComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeLambdaComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeLambdaComparison
+#check @Center.Native.Complex.ConifoldEdge.nativePairing_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativePairing_square

@@ -697,6 +697,25 @@ Proof-route notes:
   `associatedLoopTransport_value`, `dualScalarSheafIso_value`).
 - The four generator values are the columns of `native_matrices`.
 
+### B34 — N34a–N34j → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED)
+
+Outputs (27): `nativeIntegralComparison` … `nativePairing_square`. `ConifoldCenter` now imports
+`Lib.Geometry.Complex.Conifold.Transport` (FREE, for `idDiagonalExchange`). Build:
+`Build completed successfully`. Signature comparison: 26/26 `type_of%` comparisons pass, and the
+body-only abbreviation `nativeComplexSheaf` matches the transcript text verbatim. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 27.
+
+Proof-route notes:
+- The comparisons are identities. Their stalk maps are identities by `Functor.map_id`.
+- The values of `P` and `n` on `ū, w̄` come from `native_pair_matrices`, so `P x = x₀ ū` and
+  `n x = x₁ ū`. This gives the four ranges and kernels.
+- The two quotients are torsion-free because each line is the kernel of a coordinate functional to
+  `ℤ`.
+- `coreCoordinateMap` is the linear isomorphism `q ↦ [[q₀+q₁, q₂-q₃], [q₂+q₃, q₀-q₁]]` (inverse from
+  `idDiagonalExchange_coordinates`), followed by `coreMatrix.symm`.
+  - The operator formula is checked after applying `coreMatrix`, which is multiplicative.
+  - The determinant is `det_idDiagonalExchange`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
