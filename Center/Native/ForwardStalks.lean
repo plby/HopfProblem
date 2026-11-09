@@ -1,0 +1,603 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Center.Native.TorusInvariants
+import Lib.Algebra.Homology.CocycleClass
+import Lib.Topology.Sheaves.OpenRestriction.StalkUnit
+import Lib.Topology.Sheaves.FiniteClosedPushforward.Composition
+import Lib.Topology.Sheaves.ConstantCohomologyNaturality
+import Center.Native.ForwardPageGeometry
+
+/-!
+# The stalks of the higher direct images at the cone points and the cusp
+
+For the projection `f : X_ℓ → B` and the higher direct images `F_b = Rᵇ f_* ℤ`, this module
+records the stalk maps of the forward page at the three special points of the base.
+
+* `restrictionUnit ℓ b : F_b ⟶ j_* j^* F_b` is the restriction unit `ρ_b` for the inclusion
+  `j : U ↪ B` of the regular locus, and `stalkUnit ℓ b y` its stalk at a base point `y`.
+* `literalFibreEvaluation ℓ C1 y b : (F_b)_y ⟶ Hᵇ(f⁻¹(y); ℤ)` is the canonical evaluation of a
+  stalk on the literal point fibre: in positive degree the normalized evaluation of the
+  constant-coefficient derived stalk, in degree zero the identification of the stalk of
+  `F_0 = ℤ_B` with `ℤ` followed by the constant classes on the fibre.  It is compatible with the
+  neighbourhood germs (`literalFibreEvaluation_germ`) and bijective whenever the evaluations on a
+  cofinal family of neighbourhoods are (`literalFibreEvaluation_bijective`); in degree zero it is
+  bijective without hypothesis, because the fibres are connected (textbook P005a, P006a).
+* `fibreModelPullback` transports the fibre cohomology along a homeomorphism `S ≃ₜ f⁻¹(y)` with a
+  model space `S`, and `finiteModelEvaluation` is the composite `(F_b)_y ⟶ Hᵇ(S; ℤ)`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Center.Native
+open scoped ContinuousMap
+
+universe u v w
+
+namespace Center.Native.ForwardPage
+
+/-! ## The restriction unit and its stalks -/
+
+/-- The restriction unit `ρ_b : F_b ⟶ j_* j^* F_b` for the inclusion of the regular locus. -/
+def restrictionUnit (ℓ : ℤ) (b : ℕ) : directImage ℓ b ⟶
+    (TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ b) :=
+  (TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit regularOpen).app (directImage ℓ b)
+
+/-- The stalk of the restriction unit at a base point `y`: `(F_b)_y ⟶ (j_* j^* F_b)_y`. -/
+def stalkUnit (ℓ : ℤ) (b : ℕ) (y : CompactBase) :
+    (directImage ℓ b).presheaf.stalk y ⟶
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ b) y :=
+  TopCat.Sheaf.OpenRestriction.nearbyStalkUnit regularOpen (directImage ℓ b) y
+
+/-- The finite-point evaluation `e_{i,b} : (F_b)_{p_i} ⟶ Hᵇ(S_i)` is bijective (textbook P005a,
+with the bijectivity supplied as the cone-point input). -/
+theorem finiteEvaluation_bijective (ℓ : ℤ) (b : ℕ) (y : CompactBase) (FibreCohomology : AddCommGrpCat.{0})
+    (e : (directImage ℓ b).presheaf.stalk y ⟶ FibreCohomology)
+    (Cone_N45 : Function.Bijective e) : Function.Bijective e :=
+  Cone_N45
+
+/-! ## The literal fibre evaluation -/
+
+/-- The constant-sheaf cohomology `Hᵇ(f⁻¹(y); ℤ)` of the literal point fibre over `y`. -/
+abbrev literalFibreCohomology (ℓ : ℤ) (y : CompactBase) (b : ℕ) : AddCommGrpCat.{0} :=
+  AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0}
+    (TopCat.ConstantSheaf.sheaf (TopCat.of (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+      (toricCuspCap.projectionHom ℓ) y)) IntegralCoefficients) b)
+
+/-- The canonical positive-degree evaluation `(F_{q+1})_y ⟶ H^{q+1}(f⁻¹(y); ℤ)`. -/
+def literalFibreEvaluationPositive (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (q : ℕ) :
+    (directImage ℓ (q + 1)).presheaf.stalk y ⟶ literalFibreCohomology ℓ y (q + 1) := by
+  letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  exact CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalStalkToFibrePositive
+    (toricCuspCap.projectionHom ℓ) y IntegralCoefficients (toricCuspCap.Resolution ℓ) q
+
+set_option linter.unusedVariables false in
+/-- The germ map from the cohomology of an inverse-image neighbourhood `f⁻¹(U)` to the stalk at
+`y ∈ U`, in positive degree. -/
+def literalFibreNeighborhoodGermPositive (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (q : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    CategoryTheory.Sheaf.H'.{0} (toricCuspCap.Coefficients ℓ) (q + 1)
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) ⟶
+    (directImage ℓ (q + 1)).presheaf.stalk y := by
+  letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  exact CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalNeighborhoodGermPositive
+    (toricCuspCap.projectionHom ℓ) y IntegralCoefficients (toricCuspCap.Resolution ℓ) q U hy
+
+/-- Restriction of a cohomology class on the neighbourhood `f⁻¹(U)` of the fibre to the fibre
+`f⁻¹(y)`, in every degree. -/
+def literalFibreOpenEvaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (b : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    CategoryTheory.Sheaf.H'.{0} (toricCuspCap.Coefficients ℓ) b
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) →+
+    literalFibreCohomology ℓ y b := by
+  letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let f := toricCuspCap.projectionHom ℓ
+  let i := CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion f y
+  exact CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.cohomologyEvaluation i
+    (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_isClosedMap f y)
+    (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_finite_fibres f y)
+    (TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients i)
+    ((Opens.map f).obj U) (fun t => by change f (i t) ∈ U; change f (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion f y t) ∈ U; rw [CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.map_fibreInclusion]; exact hy) b
+
+/-- The positive-degree evaluation of a neighbourhood germ is restriction to the fibre. -/
+theorem literalFibreEvaluationPositive_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (q : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    literalFibreNeighborhoodGermPositive ℓ C1 y q U hy ≫ literalFibreEvaluationPositive ℓ C1 y q =
+    AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y (q + 1) U hy) := by
+  have : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  exact CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalStalkToFibre_neighborhoodGermPositive
+    (toricCuspCap.projectionHom ℓ) y IntegralCoefficients (toricCuspCap.Resolution ℓ) q U hy
+
+/-- The positive-degree evaluation is bijective when restriction to the fibre is bijective on a
+cofinal family of neighbourhoods. -/
+theorem literalFibreEvaluationPositive_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (q : ℕ)
+    (Cone_N41 : ∀ (U : Opens CompactBase), y ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : y ∈ V),
+      Function.Bijective (literalFibreOpenEvaluation ℓ C1 y (q + 1) V hyV)) :
+    Function.Bijective (literalFibreEvaluationPositive ℓ C1 y q) := by
+  have : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  exact (ConcreteCategory.isIso_iff_bijective _).mp
+    (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalStalkToFibrePositive_isIso_of_cofinal_bijective
+      (toricCuspCap.projectionHom ℓ) y IntegralCoefficients (toricCuspCap.Resolution ℓ) q Cone_N41)
+
+/-- The degree-zero evaluation `(F_0)_y ⟶ H⁰(f⁻¹(y); ℤ)`: the stalk of `F_0 = ℤ_B` at `y` is
+`ℤ` through the unit, and an integer goes to the class of its constant section on the fibre. -/
+def literalFibreEvaluationZero (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) :
+    (directImage ℓ 0).presheaf.stalk y ⟶ literalFibreCohomology ℓ y 0 := by
+  letI := degreeZeroUnit_isIso ℓ C1
+  let e := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).mapIso
+    ((TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).mapIso (asIso (degreeZeroUnit ℓ)))
+  let Z := TopCat.of (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+  exact e.inv ≫ (TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom ≫
+    (TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op (⊤ : Opens Z)) ≫
+    AddCommGrpCat.ofHom (CategoryTheory.Sheaf.H.equiv₀
+      (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients) isTerminalTop).symm.toAddMonoidHom
+
+/-- The literal fibre evaluation `(F_b)_y ⟶ Hᵇ(f⁻¹(y); ℤ)` in every degree. -/
+def literalFibreEvaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (b : ℕ) :
+    (directImage ℓ b).presheaf.stalk y ⟶ literalFibreCohomology ℓ y b :=
+  match b with
+  | 0 => literalFibreEvaluationZero ℓ C1 y
+  | q + 1 => literalFibreEvaluationPositive ℓ C1 y q
+
+theorem literalFibreEvaluation_zero (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) :
+    literalFibreEvaluation ℓ C1 y 0 = literalFibreEvaluationZero ℓ C1 y :=
+  rfl
+
+theorem literalFibreEvaluation_succ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (q : ℕ) :
+    literalFibreEvaluation ℓ C1 y (q + 1) = literalFibreEvaluationPositive ℓ C1 y q :=
+  rfl
+
+/-- The fibre `f⁻¹(y)` is connected (input C1). -/
+private theorem fibre_isConnected_univ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) :
+    _root_.IsConnected (Set.univ : Set
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+        (toricCuspCap.projectionHom ℓ) y)) := by
+  have : ConnectedSpace (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+      (toricCuspCap.projectionHom ℓ) y) :=
+    isConnected_iff_connectedSpace.mp (C1.2.2.2.1 y)
+  exact isConnected_univ
+
+/-- A composite of bijective homomorphisms of abelian groups is bijective. -/
+private theorem bijective_comp {A B C : AddCommGrpCat.{0}} (f : A ⟶ B) (g : B ⟶ C)
+    (hf : Function.Bijective f) (hg : Function.Bijective g) : Function.Bijective (f ≫ g) := by
+  rw [CategoryTheory.ConcreteCategory.coe_comp]
+  exact hg.comp hf
+
+/-- The degree-zero evaluation is bijective: the fibre is connected, so the constant sections
+are all of `H⁰(f⁻¹(y); ℤ)`. -/
+theorem literalFibreEvaluationZero_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) :
+    Function.Bijective (literalFibreEvaluationZero ℓ C1 y) := by
+  have := degreeZeroUnit_isIso ℓ C1
+  unfold literalFibreEvaluationZero
+  dsimp only
+  refine bijective_comp _ _ (ConcreteCategory.bijective_of_isIso
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).mapIso
+        ((TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).mapIso (asIso (degreeZeroUnit ℓ)))).inv)
+    (bijective_comp _ _ (ConcreteCategory.bijective_of_isIso
+        (TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom)
+      (bijective_comp _ _ (TopCat.ConstantSheaf.unit_app_bijective _ _ ⊤
+        (fibre_isConnected_univ ℓ C1 y)) (AddEquiv.bijective _)))
+
+/-- The literal fibre evaluation is bijective in every degree, given bijective restriction on a
+cofinal family of neighbourhoods. -/
+theorem literalFibreEvaluation_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (b : ℕ) (hcofinal : ∀ (U : Opens CompactBase), y ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : y ∈ V),
+      Function.Bijective (literalFibreOpenEvaluation ℓ C1 y b V hyV)) :
+    Function.Bijective (literalFibreEvaluation ℓ C1 y b) := by
+  cases b with
+  | zero => exact literalFibreEvaluationZero_bijective ℓ C1 y
+  | succ q => exact literalFibreEvaluationPositive_bijective ℓ C1 y q hcofinal
+
+/-! ## Model fibres -/
+
+set_option linter.unusedVariables false in
+/-- Pullback of the fibre cohomology along a homeomorphism `S ≃ₜ f⁻¹(y)` with a model space. -/
+def fibreModelPullback (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ) :
+    literalFibreCohomology ℓ y b ⟶ AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0}
+      (TopCat.ConstantSheaf.sheaf (TopCat.of S) IntegralCoefficients) b) :=
+  TopCat.ConstantSheafCohomology.pullback (TopCat.ofHom (⟨hS, hS.continuous⟩ : C(S, _))) hS.isClosedMap
+    (fun z => Set.Subsingleton.finite (by intro a ha b hb; exact hS.injective (ha.trans hb.symm))) IntegralCoefficients b
+
+/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is bijective on the sections over every open set: it
+preserves the values of sections, which determine them. -/
+private theorem pushforwardHom_id_app_bijective (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (U : (Opens X)ᵒᵖ) :
+    Function.Bijective ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := by
+  constructor
+  · intro s t hst
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) U.unop s t
+    intro x hx
+    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
+    have h₁ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop s ⟨x, hx⟩
+    have h₂ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
+    change TopCat.ConstantSheaf.sectionValue U.unop s ⟨x, hx⟩ =
+      TopCat.ConstantSheaf.sectionValue U.unop t ⟨x, hx⟩
+    exact h₁.symm.trans ((congrArg (fun r => TopCat.ConstantSheaf.sectionValue _ r ⟨x, hx⟩) hst).trans h₂)
+  · intro t
+    refine ⟨t, ?_⟩
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) _ _ t
+    intro x hx
+    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
+    exact ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
+
+/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is an isomorphism of sheaves. -/
+private theorem pushforwardHom_id_isIso (X : TopCat.{0}) (A : AddCommGrpCat.{0}) :
+    IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)) := by
+  have : ∀ U, IsIso ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := fun U =>
+    (ConcreteCategory.isIso_iff_bijective _).mpr (pushforwardHom_id_app_bijective X A U)
+  have : IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom := NatIso.isIso_of_isIso_app _
+  have : IsIso ((sheafToPresheaf _ _).map (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X))) :=
+    inferInstanceAs (IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom)
+  exact isIso_of_fully_faithful (sheafToPresheaf _ _) _
+
+/-- Cohomology is functorial for isomorphisms of sheaves. -/
+private theorem H_map_bijective_of_iso {X : TopCat.{0}}
+    {F G : TopCat.Sheaf AddCommGrpCat.{0} X} (κ : F ≅ G) (n : ℕ) :
+    Function.Bijective (CategoryTheory.Sheaf.H.map κ.hom n) := by
+  have h₁ : ∀ a, CategoryTheory.Sheaf.H.map κ.inv n (CategoryTheory.Sheaf.H.map κ.hom n a) = a :=
+    fun a => (CategoryTheory.Sheaf.H.map_comp_apply κ.hom κ.inv a).symm.trans
+      ((congrArg (fun m => CategoryTheory.Sheaf.H.map m n a) κ.hom_inv_id).trans
+        (CategoryTheory.Sheaf.H.map_id_apply a))
+  have h₂ : ∀ b, CategoryTheory.Sheaf.H.map κ.hom n (CategoryTheory.Sheaf.H.map κ.inv n b) = b :=
+    fun b => (CategoryTheory.Sheaf.H.map_comp_apply κ.inv κ.hom b).symm.trans
+      ((congrArg (fun m => CategoryTheory.Sheaf.H.map m n b) κ.inv_hom_id).trans
+        (CategoryTheory.Sheaf.H.map_id_apply b))
+  exact ⟨fun a b hab => (h₁ a).symm.trans ((congrArg _ hab).trans (h₁ b)),
+    fun b => ⟨_, h₂ b⟩⟩
+
+/-- Pullback of constant-sheaf cohomology along the identity is bijective. -/
+private theorem pullback_bijective_of_eq_id (X : TopCat.{0}) [T2Space X] (g : X ⟶ X)
+    (hg : IsClosedMap g) (hgf : ∀ x : X, (g ⁻¹' ({x} : Set X)).Finite)
+    (A : AddCommGrpCat.{0}) (n : ℕ) (h : g = 𝟙 X) :
+    Function.Bijective (TopCat.ConstantSheafCohomology.pullback g hg hgf A n) := by
+  subst h
+  exact (TopCat.FiniteClosedPushforward.cohomologyEquiv (𝟙 X) hg hgf
+    (TopCat.ConstantSheaf.sheaf X A) n).bijective.comp
+    (H_map_bijective_of_iso
+      (@asIso _ _ _ _ (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)) (pushforwardHom_id_isIso X A)) n)
+
+/-- Pullback along a homeomorphism is bijective: pullback along the inverse homeomorphism is a
+two-sided inverse, by functoriality. -/
+theorem fibreModelPullback_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ) :
+    Function.Bijective (fibreModelPullback ℓ C1 y S hS b) := by
+  have : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let Z := TopCat.of (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+    (toricCuspCap.projectionHom ℓ) y)
+  let h : TopCat.of S ⟶ Z := TopCat.ofHom (⟨hS, hS.continuous⟩ : C(S, _))
+  let h' : Z ⟶ TopCat.of S := TopCat.ofHom (⟨hS.symm, hS.symm.continuous⟩ : C(_, S))
+  have hfin : ∀ z, (h ⁻¹' ({z} : Set Z)).Finite := fun z =>
+    Set.Subsingleton.finite (by intro a ha b hb; exact hS.injective (ha.trans hb.symm))
+  have hfin' : ∀ z, (h' ⁻¹' ({z} : Set S)).Finite := fun z =>
+    Set.Subsingleton.finite (by intro a ha b hb; exact hS.symm.injective (ha.trans hb.symm))
+  have hh' : h ≫ h' = 𝟙 _ := by ext x; exact hS.symm_apply_apply x
+  have h'h : h' ≫ h = 𝟙 _ := by ext x; exact congrArg Subtype.val (hS.apply_symm_apply x)
+  have hc₁ : IsClosedMap (h ≫ h') := by rw [hh']; exact IsClosedMap.id
+  have hc₂ : IsClosedMap (h' ≫ h) := by rw [h'h]; exact IsClosedMap.id
+  have hf₁ : ∀ z : S, ((h ≫ h') ⁻¹' ({z} : Set S)).Finite := fun z => by
+    rw [hh']; exact (Set.finite_singleton z).preimage fun a _ b _ hab => hab
+  have hf₂ : ∀ z : Z, ((h' ≫ h) ⁻¹' ({z} : Set Z)).Finite := fun z => by
+    rw [h'h]; exact (Set.finite_singleton z).preimage fun a _ b _ hab => hab
+  have c₁ := TopCat.ConstantSheafCohomology.pullback_comp h h' hS.isClosedMap hfin
+    hS.symm.isClosedMap hfin' hc₁ hf₁ IntegralCoefficients b
+  have c₂ := TopCat.ConstantSheafCohomology.pullback_comp h' h hS.symm.isClosedMap hfin'
+    hS.isClosedMap hfin hc₂ hf₂ IntegralCoefficients b
+  have b₁ := pullback_bijective_of_eq_id _ (h ≫ h') hc₁ hf₁ IntegralCoefficients b hh'
+  have b₂ := pullback_bijective_of_eq_id _ (h' ≫ h) hc₂ hf₂ IntegralCoefficients b h'h
+  rw [← c₁] at b₁
+  rw [← c₂] at b₂
+  change Function.Bijective (TopCat.ConstantSheafCohomology.pullback h hS.isClosedMap hfin
+    IntegralCoefficients b)
+  constructor
+  · intro a a' haa'
+    apply b₂.injective
+    rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, haa']
+  · intro c
+    obtain ⟨a, ha⟩ := b₁.surjective c
+    exact ⟨_, (ConcreteCategory.comp_apply _ _ a).symm.trans ha⟩
+
+/-- The evaluation `(F_b)_y ⟶ Hᵇ(S; ℤ)` on a model fibre. -/
+def finiteModelEvaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ) :
+    (directImage ℓ b).presheaf.stalk y ⟶ AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0}
+      (TopCat.ConstantSheaf.sheaf (TopCat.of S) IntegralCoefficients) b) :=
+  literalFibreEvaluation ℓ C1 y b ≫ fibreModelPullback ℓ C1 y S hS b
+
+/-- The model evaluation is bijective under the cofinal bijectivity input. -/
+theorem finiteModelEvaluation_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ) (Cone_N41 : ∀ (U : Opens CompactBase), y ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : y ∈ V),
+      Function.Bijective (literalFibreOpenEvaluation ℓ C1 y b V hyV)) :
+    Function.Bijective (finiteModelEvaluation ℓ C1 y S hS b) :=
+  (fibreModelPullback_bijective ℓ C1 y S hS b).comp (literalFibreEvaluation_bijective ℓ C1 y b Cone_N41)
+
+/-- The positive-degree model evaluation of a neighbourhood germ is restriction to the fibre
+followed by the model pullback. -/
+theorem finiteModelEvaluation_succ_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (q : ℕ) (U : Opens CompactBase) (hy : y ∈ U) :
+    literalFibreNeighborhoodGermPositive ℓ C1 y q U hy ≫ finiteModelEvaluation ℓ C1 y S hS (q + 1) =
+    AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y (q + 1) U hy) ≫ fibreModelPullback ℓ C1 y S hS (q + 1) := by
+  rw [finiteModelEvaluation, literalFibreEvaluation_succ, ← Category.assoc,
+    literalFibreEvaluationPositive_germ]
+
+/-! ## Degree zero -/
+
+set_option linter.unusedVariables false in
+/-- The degree-zero germ map from `H⁰(f⁻¹(U); ℤ) = ℤ(f⁻¹(U))` to the stalk of `F_0` at `y ∈ U`:
+the section is read in `f_* ℤ_X`, taken to `R⁰ f_* ℤ_X` and then to its germ. -/
+def literalFibreNeighborhoodGermZero (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    CategoryTheory.Sheaf.H'.{0} (toricCuspCap.Coefficients ℓ) 0
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) ⟶ (directImage ℓ 0).presheaf.stalk y :=
+  AddCommGrpCat.ofHom (TopCat.Sheaf.OpenRestriction.zeroEquiv
+    ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) (toricCuspCap.Coefficients ℓ)).toAddMonoidHom ≫
+    (((CategoryTheory.Sheaf.Leray.pushforward (toricCuspCap.projectionHom ℓ)).toRightDerivedZero.app
+      (toricCuspCap.Coefficients ℓ)).hom.app (op U)) ≫
+    (directImage ℓ 0).presheaf.germ U y hy
+
+/-- The value of a section transported along an equality of opens. -/
+private theorem sectionValue_map_eqToHom {Z : TopCat.{0}} {A : AddCommGrpCat.{0}}
+    {U V : Opens Z} (h : U = V) (t : (TopCat.ConstantSheaf.sheaf Z A).obj.obj (op U)) (z : V) :
+    TopCat.ConstantSheaf.sectionValue V
+        ((TopCat.ConstantSheaf.sheaf Z A).obj.map (eqToHom (congrArg op h)) t) z =
+      TopCat.ConstantSheaf.sectionValue U t ⟨z.1, h ▸ z.2⟩ := by
+  subst h
+  rw [eqToHom_refl, CategoryTheory.Functor.map_id]
+  rfl
+
+/-- A degree-zero class on a neighbourhood `V` of a finite closed subspace `i : T → X`,
+restricted to the subspace, is the class of a global section `g₀` of `G` as soon as the section
+of `i_* G` over `V` that it represents is `g₀`. -/
+private theorem neighborhoodCohomologyEquiv_zero_eq {T X : TopCat.{0}} [T2Space T] (i : T ⟶ X)
+    (hi : IsClosedMap i) (hfinite : ∀ x : X, (i ⁻¹' ({x} : Set X)).Finite)
+    (V : Opens X) (hV : ∀ t : T, i t ∈ V)
+    {F : TopCat.Sheaf AddCommGrpCat.{0} X} {G : TopCat.Sheaf AddCommGrpCat.{0} T}
+    (κ : F ⟶ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} i).obj G)
+    (φ : TopCat.Sheaf.OpenRestriction.freeOpen V ⟶ F) (g₀ : G.obj.obj (op ⊤))
+    (h : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G
+      (κ.hom.app (op V) (TopCat.Sheaf.OpenRestriction.freeHomEquiv V F φ)) = g₀) :
+    CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi hfinite G 0
+        (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ)) =
+      (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀ := by
+  have := (TopCat.FiniteClosedPushforward.pushforward_preservesFiniteLimitsAndColimits i hi hfinite).1
+  have := TopCat.FiniteClosedPushforward.pushforward_preservesFiniteColimits i hi hfinite
+  -- the class `(H.equiv₀ G).symm g₀` is `mk₀ ψ` for the morphism `ψ : ℤ_T ⟶ G` with section `g₀`
+  let x : CategoryTheory.Sheaf.H.{0} G 0 :=
+    (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀
+  let ψ : TopCat.ConstantSheaf.integralSheaf T ⟶ G :=
+    @CategoryTheory.Abelian.Ext.addEquiv₀ (Sheaf (Opens.grothendieckTopology T) AddCommGrpCat.{0}) _ _
+      (IsGrothendieckAbelian.hasExt _) _ _ x
+  have hmk : (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀ =
+      CategoryTheory.Abelian.Ext.mk₀ ψ :=
+    (CategoryTheory.Abelian.Ext.mk₀_addEquiv₀_apply x).symm
+  have hψval : TopCat.ConstantSheaf.integralHomGlobalEquiv T G ψ = g₀ := by
+    change CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))
+      ((CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀) = g₀
+    exact AddEquiv.apply_symm_apply _ _
+  have hnhe : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodHomEquiv i V hV G ψ =
+      φ ≫ κ := by
+    apply (TopCat.Sheaf.OpenRestriction.freeHomEquiv V _).injective
+    apply (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G).injective
+    exact (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodHomEquiv_sections i V hV G _).trans
+      (hψval.trans (h.symm.trans (congrArg
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G)
+        (TopCat.Sheaf.OpenRestriction.freeHomEquiv_naturality V φ κ).symm)))
+  have key : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV hi
+      hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ) =
+      CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ) := by
+    change CategoryTheory.Abelian.Ext.ExactFunctorComparison.map
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} i)
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodUnit i V hV) G 0
+      (CategoryTheory.Abelian.Ext.mk₀ _) = _
+    exact (CategoryTheory.Abelian.Ext.ExactFunctorComparison.map_mk₀ _ _ _).trans
+      (congrArg CategoryTheory.Abelian.Ext.mk₀
+        ((CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodUnit_comp i V hV _).trans hnhe))
+  have e₁ : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ)) =
+      CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi hfinite G 0
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV hi
+          hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ)) :=
+    congrArg _ key.symm
+  have e₂ : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0 (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV
+        hi hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ)) =
+      (CategoryTheory.Abelian.Ext.mk₀ ψ : CategoryTheory.Sheaf.H.{0} G 0) := by
+    exact (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0).apply_symm_apply (CategoryTheory.Abelian.Ext.mk₀ ψ)
+  exact e₁.trans (e₂.trans hmk.symm)
+
+/-- The degree-zero evaluation on the fibre of a class on `f⁻¹(U)`, through the neighbourhood
+comparison. -/
+private theorem literalFibreOpenEvaluation_zero_mk₀ (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (y : CompactBase) (U : Opens CompactBase) (hy : y ∈ U)
+    (φ : TopCat.Sheaf.OpenRestriction.freeOpen ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) ⟶
+      toricCuspCap.Coefficients ℓ) :
+    literalFibreOpenEvaluation ℓ C1 y 0 U hy (CategoryTheory.Abelian.Ext.mk₀ φ) =
+      CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion
+          (toricCuspCap.projectionHom ℓ) y)
+        ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U)
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.fibre_mem_preimage
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion
+            (toricCuspCap.projectionHom ℓ) y) (toricCuspCap.projectionHom ℓ) y
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.map_fibreInclusion
+            (toricCuspCap.projectionHom ℓ) y) U hy)
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_isClosedMap
+          (toricCuspCap.projectionHom ℓ) y)
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_finite_fibres
+          (toricCuspCap.projectionHom ℓ) y)
+        (TopCat.ConstantSheaf.sheaf (TopCat.of
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+            (toricCuspCap.projectionHom ℓ) y)) IntegralCoefficients) 0
+        (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion
+            (toricCuspCap.projectionHom ℓ) y))) := by
+  change CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv _ _ _ _ _ _ 0
+    ((CategoryTheory.Abelian.Ext.mk₀ φ).comp (CategoryTheory.Abelian.Ext.mk₀
+      (TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion
+          (toricCuspCap.projectionHom ℓ) y))) (add_zero 0)) = _
+  exact congrArg _ (CategoryTheory.Abelian.Ext.mk₀_comp_mk₀ _ _)
+
+/-- The degree-zero evaluation of a neighbourhood germ is restriction to the fibre: a section of
+`ℤ` on `f⁻¹(U)` is the pullback of a locally constant function on `U` by the unit isomorphism,
+its germ at `y` is the value at `y`, and its restriction to the fibre is the constant section
+with that value. -/
+theorem literalFibreEvaluationZero_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    literalFibreNeighborhoodGermZero ℓ C1 y U hy ≫ literalFibreEvaluationZero ℓ C1 y =
+      AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y 0 U hy) := by
+  have : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  have hι := degreeZeroUnit_isIso ℓ C1
+  -- notation
+  let f := toricCuspCap.projectionHom ℓ
+  let i := CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion f y
+  let Z := TopCat.of (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre f y)
+  let V : Opens (toricCuspCap.GluedCat ℓ) := (Opens.map f).obj U
+  let hV : ∀ t : Z, i t ∈ V :=
+    CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.fibre_mem_preimage i f y
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.map_fibreInclusion f y) U hy
+  let κ := TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients i
+  let u := TopCat.ConstantSheaf.pushforwardHom IntegralCoefficients f
+  let τ := (CategoryTheory.Sheaf.Leray.pushforward f).toRightDerivedZero.app
+    (toricCuspCap.Coefficients ℓ)
+  let e := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).mapIso
+    ((TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).mapIso (asIso (degreeZeroUnit ℓ)))
+  -- the unit `u : ℤ_B ⟶ f_* ℤ_X` is an isomorphism, since `u ≫ τ` and `τ` are
+  have hu : IsIso u := by
+    have : IsIso (u ≫ τ) := hι
+    exact IsIso.of_isIso_comp_right u τ
+  have hu' : IsIso u.hom := (TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).map_isIso u
+  apply AddCommGrpCat.hom_ext
+  apply AddMonoidHom.ext
+  intro α
+  obtain ⟨φ, rfl⟩ := (CategoryTheory.Abelian.Ext.mk₀_bijective _ _).2 α
+  -- the section of `ℤ_X` on `f⁻¹(U)` represented by `φ`
+  let s : (toricCuspCap.Coefficients ℓ).obj.obj (op V) :=
+    TopCat.Sheaf.OpenRestriction.freeHomEquiv V (toricCuspCap.Coefficients ℓ) φ
+  have hs : TopCat.Sheaf.OpenRestriction.zeroEquiv V (toricCuspCap.Coefficients ℓ)
+      (CategoryTheory.Abelian.Ext.mk₀ φ) = s := by
+    have h : CategoryTheory.Abelian.Ext.addEquiv₀ (CategoryTheory.Abelian.Ext.mk₀ φ) = φ :=
+      (CategoryTheory.Abelian.Ext.mk₀_bijective _ _).injective
+        (CategoryTheory.Abelian.Ext.mk₀_addEquiv₀_apply (CategoryTheory.Abelian.Ext.mk₀ φ))
+    exact congrArg (TopCat.Sheaf.OpenRestriction.freeHomAddEquiv V (toricCuspCap.Coefficients ℓ)) h
+  -- `s` is the pullback of a locally constant function `t` on `U`
+  obtain ⟨t, ht⟩ := (ConcreteCategory.bijective_of_isIso (u.hom.app (op U))).surjective s
+  -- the value of `t` at `y`
+  let a : IntegralCoefficients :=
+    @TopCat.ConstantSheaf.sectionValue CompactBaseCat IntegralCoefficients U t ⟨y, hy⟩
+  have hgerm : e.inv ((directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U) s)) =
+      TopCat.Presheaf.germ (TopCat.ConstantSheaf.sheaf CompactBaseCat IntegralCoefficients).obj
+        U y hy t := by
+    have h1 : (directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U) s) =
+        e.hom (TopCat.Presheaf.germ (TopCat.ConstantSheaf.sheaf CompactBaseCat IntegralCoefficients).obj
+          U y hy t) :=
+      (congrArg (fun r => (directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U) r)) ht.symm).trans
+        (TopCat.Presheaf.stalkFunctor_map_germ_apply U y hy (degreeZeroUnit ℓ).hom t).symm
+    exact (congrArg e.inv h1).trans (e.hom_inv_id_apply _)
+  -- the restriction of `s` to the fibre is the constant section with value `a`
+  have hsec : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV
+      (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients) (κ.hom.app (op V) s) =
+      (TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤) a := by
+    change (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients).obj.map (eqToHom (congrArg op
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.inverseImage_eq_top i V hV)))
+      (κ.hom.app (op V) s) = _
+    symm
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients) ⊤
+    intro z hz
+    apply (TopCat.ConstantSheaf.stalkEquiv Z IntegralCoefficients z).injective
+    change TopCat.ConstantSheaf.sectionValue ⊤ _ ⟨z, hz⟩ =
+      TopCat.ConstantSheaf.sectionValue ⊤ _ ⟨z, hz⟩
+    calc TopCat.ConstantSheaf.sectionValue ⊤
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤) a) ⟨z, hz⟩
+        = a := TopCat.ConstantSheaf.sectionValue_unit ⊤ a ⟨z, hz⟩
+      _ = @TopCat.ConstantSheaf.sectionValue CompactBaseCat IntegralCoefficients U t ⟨f (i z), hV z⟩ :=
+          congrArg (@TopCat.ConstantSheaf.sectionValue CompactBaseCat IntegralCoefficients U t)
+            (Subtype.ext (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.map_fibreInclusion f y z).symm)
+      _ = TopCat.ConstantSheaf.sectionValue V (u.hom.app (op U) t) ⟨i z, hV z⟩ :=
+          (ConstantCohomologyNaturality.sectionValue_pushforwardHom f IntegralCoefficients U t ⟨i z, hV z⟩).symm
+      _ = TopCat.ConstantSheaf.sectionValue V s ⟨i z, hV z⟩ :=
+          congrArg (fun r => TopCat.ConstantSheaf.sectionValue V r ⟨i z, hV z⟩) ht
+      _ = TopCat.ConstantSheaf.sectionValue ((Opens.map i).obj V) (κ.hom.app (op V) s) ⟨z, hV z⟩ :=
+          (ConstantCohomologyNaturality.sectionValue_pushforwardHom i IntegralCoefficients V s ⟨z, hV z⟩).symm
+      _ = TopCat.ConstantSheaf.sectionValue ⊤
+            ((TopCat.ConstantSheaf.sheaf Z IntegralCoefficients).obj.map (eqToHom (congrArg op
+              (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.inverseImage_eq_top i V hV)))
+              (κ.hom.app (op V) s)) ⟨z, hz⟩ :=
+          (sectionValue_map_eqToHom
+            (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.inverseImage_eq_top i V hV) _ ⟨z, hz⟩).symm
+  calc (literalFibreNeighborhoodGermZero ℓ C1 y U hy ≫ literalFibreEvaluationZero ℓ C1 y)
+        (CategoryTheory.Abelian.Ext.mk₀ φ)
+      = literalFibreEvaluationZero ℓ C1 y (literalFibreNeighborhoodGermZero ℓ C1 y U hy
+          (CategoryTheory.Abelian.Ext.mk₀ φ)) := ConcreteCategory.comp_apply _ _ _
+    _ = (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients)
+          (isTerminalTop : IsTerminal (⊤ : Opens Z))).symm
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤)
+            ((TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom
+              (e.inv ((directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U)
+                (TopCat.Sheaf.OpenRestriction.zeroEquiv V (toricCuspCap.Coefficients ℓ)
+                  (CategoryTheory.Abelian.Ext.mk₀ φ))))))) := rfl
+    _ = (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients)
+          (isTerminalTop : IsTerminal (⊤ : Opens Z))).symm
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤)
+            ((TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom
+              (e.inv ((directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U) s))))) :=
+        congrArg (fun r => (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients)
+          (isTerminalTop : IsTerminal (⊤ : Opens Z))).symm
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤)
+            ((TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom
+              (e.inv ((directImage ℓ 0).presheaf.germ U y hy (τ.hom.app (op U) r)))))) hs
+    _ = (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients)
+          (isTerminalTop : IsTerminal (⊤ : Opens Z))).symm
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤) a) :=
+        congrArg (fun r => (CategoryTheory.Sheaf.H.equiv₀ (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients)
+          (isTerminalTop : IsTerminal (⊤ : Opens Z))).symm
+          ((TopCat.ConstantSheaf.unit Z IntegralCoefficients).app (op ⊤)
+            ((TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom r))) hgerm
+    _ = CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_isClosedMap f y)
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_finite_fibres f y)
+          (TopCat.ConstantSheaf.sheaf Z IntegralCoefficients) 0
+          (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ)) :=
+        (neighborhoodCohomologyEquiv_zero_eq i _ _ V hV κ φ _ hsec).symm
+    _ = AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y 0 U hy)
+          (CategoryTheory.Abelian.Ext.mk₀ φ) :=
+        (literalFibreOpenEvaluation_zero_mk₀ ℓ C1 y U hy φ).symm
+
+/-- The neighbourhood germ map in every degree. -/
+def literalFibreNeighborhoodGerm (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (b : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    CategoryTheory.Sheaf.H'.{0} (toricCuspCap.Coefficients ℓ) b
+      ((Opens.map (toricCuspCap.projectionHom ℓ)).obj U) ⟶ (directImage ℓ b).presheaf.stalk y :=
+  match b with
+  | 0 => literalFibreNeighborhoodGermZero ℓ C1 y U hy
+  | q + 1 => literalFibreNeighborhoodGermPositive ℓ C1 y q U hy
+
+/-- The evaluation of a neighbourhood germ is restriction to the fibre, in every degree. -/
+theorem literalFibreEvaluation_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase) (b : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    literalFibreNeighborhoodGerm ℓ C1 y b U hy ≫ literalFibreEvaluation ℓ C1 y b =
+      AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y b U hy) := by
+  cases b with
+  | zero => exact literalFibreEvaluationZero_germ ℓ C1 y U hy
+  | succ q => exact literalFibreEvaluationPositive_germ ℓ C1 y q U hy
+
+/-- The model evaluation of a neighbourhood germ is restriction to the fibre followed by the
+model pullback, in every degree. -/
+theorem finiteModelEvaluation_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ)
+    (U : Opens CompactBase) (hy : y ∈ U) :
+    literalFibreNeighborhoodGerm ℓ C1 y b U hy ≫ finiteModelEvaluation ℓ C1 y S hS b =
+      AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y b U hy) ≫ fibreModelPullback ℓ C1 y S hS b := by
+  rw [finiteModelEvaluation, ← Category.assoc, literalFibreEvaluation_germ]
+
+end Center.Native.ForwardPage

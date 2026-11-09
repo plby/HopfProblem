@@ -62,3 +62,19 @@ None. No boundary was stopped.
   constants, 0 from modules with prefix Hopf` (unchanged, as expected).
 
 Emotional state: +85 (clean transcription, one pleasant small proof).
+
+## Batch 8 — 2026-11-09
+
+Seat `stage6-forward-page-8`, model Claude Fable 5.1, effort high (implementation seat).
+Branch `seat/stage6-forward-page-8`, base `a66e9181` (center/native; verified `git rev-parse HEAD`
+before editing — the handoff block's `a3544ccf` is the ancestor the branch was announced from).
+Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified,
+matches the frozen GO). Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+
+Every boundary: focused `lake.sh build <destination module>` green, then a separate importing
+file `#print axioms` for every public output: all within `[propext, Classical.choice, Quot.sound]`.
+No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats`.
+
+| Node | Commit | Destination | Public outputs |
+|---|---|---|---|
+| N04 | (see git log) | `Center/Native/ForwardStalks.lean` (new) | `Center.Native.ForwardPage.{restrictionUnit, stalkUnit, finiteEvaluation_bijective, literalFibreCohomology, literalFibreEvaluationPositive, literalFibreNeighborhoodGermPositive, literalFibreOpenEvaluation, literalFibreEvaluationPositive_germ, literalFibreEvaluationPositive_bijective, literalFibreEvaluationZero, literalFibreEvaluation, literalFibreEvaluation_zero, literalFibreEvaluation_succ, literalFibreEvaluationZero_bijective, literalFibreEvaluation_bijective, fibreModelPullback, fibreModelPullback_bijective, finiteModelEvaluation, finiteModelEvaluation_bijective, finiteModelEvaluation_succ_germ, literalFibreNeighborhoodGermZero, literalFibreEvaluationZero_germ, literalFibreNeighborhoodGerm, literalFibreEvaluation_germ, finiteModelEvaluation_germ}` (25) |

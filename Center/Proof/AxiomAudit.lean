@@ -229,6 +229,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.ForwardStalks
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5980,3 +5981,54 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
 #check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+/-! ## `Center.Native.ForwardStalks` (forward-page N04) -/
+#check @Center.Native.ForwardPage.restrictionUnit
+#print axioms Center.Native.ForwardPage.restrictionUnit
+#check @Center.Native.ForwardPage.stalkUnit
+#print axioms Center.Native.ForwardPage.stalkUnit
+#check @Center.Native.ForwardPage.finiteEvaluation_bijective
+#print axioms Center.Native.ForwardPage.finiteEvaluation_bijective
+#check @Center.Native.ForwardPage.literalFibreCohomology
+#print axioms Center.Native.ForwardPage.literalFibreCohomology
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGermPositive
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGermPositive
+#check @Center.Native.ForwardPage.literalFibreOpenEvaluation
+#print axioms Center.Native.ForwardPage.literalFibreOpenEvaluation
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive_germ
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive_bijective
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero
+#check @Center.Native.ForwardPage.literalFibreEvaluation
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation
+#check @Center.Native.ForwardPage.literalFibreEvaluation_zero
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_zero
+#check @Center.Native.ForwardPage.literalFibreEvaluation_succ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_succ
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero_bijective
+#check @Center.Native.ForwardPage.literalFibreEvaluation_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_bijective
+#check @Center.Native.ForwardPage.fibreModelPullback
+#print axioms Center.Native.ForwardPage.fibreModelPullback
+#check @Center.Native.ForwardPage.fibreModelPullback_bijective
+#print axioms Center.Native.ForwardPage.fibreModelPullback_bijective
+#check @Center.Native.ForwardPage.finiteModelEvaluation
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation
+#check @Center.Native.ForwardPage.finiteModelEvaluation_bijective
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_bijective
+#check @Center.Native.ForwardPage.finiteModelEvaluation_succ_germ
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_succ_germ
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGermZero
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGermZero
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero_germ
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGerm
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGerm
+#check @Center.Native.ForwardPage.literalFibreEvaluation_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_germ
+#check @Center.Native.ForwardPage.finiteModelEvaluation_germ
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_germ
