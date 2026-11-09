@@ -13,6 +13,7 @@ public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Tactic.Group
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
@@ -357,5 +358,168 @@ theorem dualLabel_lift_endpoint {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore 
       (dualLabel U C p hp e₀ paths j)⁻¹ • e₀ := by
   rw [dualLabel, inv_inv]
   exact (hp.fiberEquivGroup_smul_self (x := p e₀) ⟨e₀, rfl⟩ (e' := ⟨_, _⟩)).symm
+
+/-! ## Path lifting along the dual loops -/
+
+section Lifting
+
+variable {E Y : Type} [TopologicalSpace E] [TopologicalSpace Y] {q : E → Y}
+
+private theorem liftPath_congr (cov : IsCoveringMap q) {γ₁ γ₂ : C(unitInterval, Y)} (h : γ₁ = γ₂)
+    (e : E) (h₁ : γ₁ 0 = q e) (h₂ : γ₂ 0 = q e) :
+    cov.liftPath γ₁ e h₁ = cov.liftPath γ₂ e h₂ := by
+  subst h; rfl
+
+private theorem liftPath_point_congr (cov : IsCoveringMap q) (γ : C(unitInterval, Y)) {e e' : E}
+    (he : e = e') (h : γ 0 = q e) (h' : γ 0 = q e') :
+    cov.liftPath γ e h = cov.liftPath γ e' h' := by
+  subst he; rfl
+
+omit [TopologicalSpace E] in
+private theorem path_zero_eq {y z : Y} (γ : Path y z) {a : E} (h : y = q a) :
+    (γ : C(unitInterval, Y)) 0 = q a :=
+  γ.source.trans h
+
+private theorem liftPath_apply_one (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
+    (h : (γ : C(unitInterval, Y)) 0 = q e) : q (cov.liftPath γ e h 1) = y :=
+  (congrFun (cov.liftPath_lifts γ e h) 1).trans γ.target
+
+private theorem liftPath_trans_one (cov : IsCoveringMap q) {x y z : Y} (γ : Path x y)
+    (γ' : Path y z) (e : E) (h₀ : ((γ.trans γ' : Path x z) : C(unitInterval, Y)) 0 = q e)
+    (h₁ : (γ : C(unitInterval, Y)) 0 = q e)
+    (h₂ : (γ' : C(unitInterval, Y)) 0 = q (cov.liftPath γ e h₁ 1)) :
+    cov.liftPath (γ.trans γ') e h₀ 1 = cov.liftPath γ' (cov.liftPath γ e h₁ 1) h₂ 1 := by
+  have h := congrArg (fun F : C(unitInterval, E) => F 1)
+    (cov.liftPath_trans (x := x) (e := e) (by simpa using h₁) γ γ')
+  simpa using h
+
+private theorem liftPath_symm_one (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
+    (h₁ : (γ : C(unitInterval, Y)) 0 = q e)
+    (h₂ : (γ.symm : C(unitInterval, Y)) 0 = q (cov.liftPath γ e h₁ 1)) :
+    cov.liftPath γ.symm (cov.liftPath γ e h₁ 1) h₂ 1 = e := by
+  let Γ : Path e (cov.liftPath γ e h₁ 1) := ⟨cov.liftPath γ e h₁, cov.liftPath_zero .., rfl⟩
+  have hΓ : (Γ.symm : C(unitInterval, E)) = cov.liftPath γ.symm (cov.liftPath γ e h₁ 1) h₂ := by
+    refine (cov.eq_liftPath_iff' _).2 ⟨?_, by simp⟩
+    funext t
+    change q (cov.liftPath γ e h₁ (unitInterval.symm t)) = γ (unitInterval.symm t)
+    exact congrFun (cov.liftPath_lifts γ e h₁) _
+  rw [← hΓ]
+  simp
+
+private theorem liftPath_smul_one {G : Type} [Group G] [MulAction G E]
+    (hp : IsQuotientCoveringMap q G) (γ : C(unitInterval, Y)) (e : E) (g : G)
+    (h₁ : γ 0 = q e) (h₂ : γ 0 = q (g • e)) :
+    hp.isCoveringMap.liftPath γ (g • e) h₂ 1 = g • hp.isCoveringMap.liftPath γ e h₁ 1 := by
+  have hΓ : (fun t => g • hp.isCoveringMap.liftPath γ e h₁ t) =
+      hp.isCoveringMap.liftPath γ (g • e) h₂ := by
+    refine (hp.isCoveringMap.eq_liftPath_iff _).2 ⟨?_, ?_, ?_⟩
+    · exact (hp.continuous_const_smul g).comp (ContinuousMap.continuous _)
+    · funext t
+      simp only [Function.comp_apply, hp.map_smul]
+      exact congrFun (hp.isCoveringMap.liftPath_lifts γ e h₁) t
+    · exact congrArg (g • ·) (hp.isCoveringMap.liftPath_zero γ e h₁)
+  rw [← hΓ]
+
+end Lifting
+
+/-- Lifting the dual edge from the end of the lifted path to its source triangle ends at the
+inverse of the label applied to the end of the lifted path to its target triangle. -/
+private theorem dualCrossing_lift {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i)) (j : Fin C.edgeCount)
+    (h₁ : (paths (dualSource C j) : C(unitInterval, U)) 0 = p e₀)
+    (h₂ : (dualCrossing C j : C(unitInterval, U)) 0 =
+      p (hp.isCoveringMap.liftPath (paths (dualSource C j)) e₀ h₁ 1))
+    (h₃ : (paths (dualTarget C j) : C(unitInterval, U)) 0 = p e₀) :
+    hp.isCoveringMap.liftPath (dualCrossing C j)
+        (hp.isCoveringMap.liftPath (paths (dualSource C j)) e₀ h₁ 1) h₂ 1 =
+      (dualLabel U C p hp e₀ paths j)⁻¹ •
+        hp.isCoveringMap.liftPath (paths (dualTarget C j)) e₀ h₃ 1 := by
+  have cov := hp.isCoveringMap
+  set A := hp.isCoveringMap.liftPath (dualCrossing C j)
+    (hp.isCoveringMap.liftPath (paths (dualSource C j)) e₀ h₁ 1) h₂ 1 with hA
+  set F := hp.isCoveringMap.liftPath (paths (dualTarget C j)) e₀ h₃ 1 with hF
+  have hAF : p A = p F := by
+    rw [hA, hF, liftPath_apply_one hp.isCoveringMap, liftPath_apply_one hp.isCoveringMap]
+  obtain ⟨k, hk⟩ := hp.apply_eq_iff_mem_orbit.1 hAF
+  change k • F = A at hk
+  have hF1 : p F = coreFaceCentre C (dualTarget C j) := liftPath_apply_one hp.isCoveringMap _ _ _
+  have hsc : hp.isCoveringMap.liftPath ((paths (dualSource C j)).trans (dualCrossing C j)) e₀
+      (path_zero_eq _ rfl) 1 = A :=
+    liftPath_trans_one hp.isCoveringMap _ _ _ _ h₁ h₂
+  have hloop : hp.isCoveringMap.liftPath (dualLoop U C p hp e₀ paths j) e₀ (by simp) 1 =
+      k • e₀ := calc
+    _ = hp.isCoveringMap.liftPath (paths (dualTarget C j)).symm
+          (hp.isCoveringMap.liftPath ((paths (dualSource C j)).trans (dualCrossing C j)) e₀
+            (path_zero_eq _ rfl) 1)
+          (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 :=
+        liftPath_trans_one hp.isCoveringMap _ _ _ _ _ _
+    _ = hp.isCoveringMap.liftPath (paths (dualTarget C j)).symm (k • F)
+          (path_zero_eq _ (by rw [hp.map_smul, hF1])) 1 := by
+        rw [liftPath_point_congr hp.isCoveringMap _ (hsc.trans hk.symm)]
+    _ = k • hp.isCoveringMap.liftPath (paths (dualTarget C j)).symm F
+          (path_zero_eq _ hF1.symm) 1 :=
+        liftPath_smul_one hp _ _ _ _ _
+    _ = k • e₀ := congrArg (k • ·) (liftPath_symm_one hp.isCoveringMap _ e₀ h₃ _)
+  have hend := dualLabel_lift_endpoint U C p hp e₀ paths j
+  have hcancel : (dualLabel U C p hp e₀ paths j)⁻¹ = k := by
+    have := hp.isCancelSMul
+    exact IsCancelSMul.right_cancel _ _ e₀ (hend.symm.trans hloop)
+  rw [hcancel, hk]
+
+/-- Changing the paths to the triangle centres changes the labels by the coordinate change
+`h (target) * label * (h (source))⁻¹`, where `h i` carries the end of the old lifted path to the
+end of the new one. -/
+theorem dualLabel_path_change {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    (paths paths' : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i)) :
+    ∃ h : Fin C.faceCount → G, ∀ j : Fin C.edgeCount,
+      dualLabel U C p hp e₀ paths' j =
+        h (dualTarget C j) * dualLabel U C p hp e₀ paths j * (h (dualSource C j))⁻¹ := by
+  have hz : ∀ i, (paths i : C(unitInterval, U)) 0 = p e₀ := fun i => path_zero_eq _ rfl
+  have hz' : ∀ i, (paths' i : C(unitInterval, U)) 0 = p e₀ := fun i => path_zero_eq _ rfl
+  have hfib : ∀ i, ∃ k : G, k • hp.isCoveringMap.liftPath (paths i) e₀ (hz i) 1 =
+      hp.isCoveringMap.liftPath (paths' i) e₀ (hz' i) 1 := fun i =>
+    hp.apply_eq_iff_mem_orbit.1
+      (by rw [liftPath_apply_one hp.isCoveringMap, liftPath_apply_one hp.isCoveringMap])
+  choose h hh using hfib
+  refine ⟨h, fun j => ?_⟩
+  set s := dualSource C j
+  set t := dualTarget C j
+  set F := hp.isCoveringMap.liftPath (paths t) e₀ (hz t) 1
+  have key := dualCrossing_lift U C p hp e₀ paths j (hz _)
+    (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) (hz _)
+  have key' := dualCrossing_lift U C p hp e₀ paths' j (hz' _)
+    (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) (hz' _)
+  have hs1 : p (hp.isCoveringMap.liftPath (paths s) e₀ (hz s) 1) = coreFaceCentre C s :=
+    liftPath_apply_one hp.isCoveringMap _ _ _
+  have hchain : (dualLabel U C p hp e₀ paths' j)⁻¹ • (h t • F) =
+      (h s * (dualLabel U C p hp e₀ paths j)⁻¹) • F := calc
+    _ = (dualLabel U C p hp e₀ paths' j)⁻¹ •
+          hp.isCoveringMap.liftPath (paths' t) e₀ (hz' t) 1 := by rw [hh t]
+    _ = hp.isCoveringMap.liftPath (dualCrossing C j)
+          (hp.isCoveringMap.liftPath (paths' s) e₀ (hz' s) 1)
+          (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 := key'.symm
+    _ = hp.isCoveringMap.liftPath (dualCrossing C j)
+          (h s • hp.isCoveringMap.liftPath (paths s) e₀ (hz s) 1)
+          (path_zero_eq _ (by rw [hp.map_smul, hs1])) 1 := by
+        rw [liftPath_point_congr hp.isCoveringMap _ (hh s).symm]
+    _ = h s • hp.isCoveringMap.liftPath (dualCrossing C j)
+          (hp.isCoveringMap.liftPath (paths s) e₀ (hz s) 1)
+          (path_zero_eq _ hs1.symm) 1 :=
+        liftPath_smul_one hp _ _ _ _ _
+    _ = (h s * (dualLabel U C p hp e₀ paths j)⁻¹) • F := by
+        rw [key, mul_smul]
+  have hrel : (dualLabel U C p hp e₀ paths' j)⁻¹ * h t =
+      h s * (dualLabel U C p hp e₀ paths j)⁻¹ := by
+    have := hp.isCancelSMul
+    refine IsCancelSMul.right_cancel _ _ F ?_
+    rw [mul_smul]
+    exact hchain
+  calc dualLabel U C p hp e₀ paths' j
+      = ((dualLabel U C p hp e₀ paths' j)⁻¹ * h t * (h t)⁻¹)⁻¹ := by group
+    _ = h t * dualLabel U C p hp e₀ paths j * (h s)⁻¹ := by rw [hrel]; group
 
 end TopCat.Sheaf.OrientedSurface

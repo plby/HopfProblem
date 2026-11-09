@@ -18775,3 +18775,6 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.dualLabel
 #check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
 #print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09a, boundary B-N09a-2) -/
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
