@@ -202,8 +202,15 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   isomorphism and `H¹(S²; ℤ) = 0` (the two small private helpers of ForwardMiddleColumn.lean are
   re-proved locally, being private there).
 - Done: H13 (N16a, N16b) — `regularRestriction_zero_injective`, `regularRestriction_zero_range`,
-  `sourceCoordinates_zero`, `sourceGenerator_zero` (this commit): the landed FP
+  `sourceCoordinates_zero`, `sourceGenerator_zero` (5106110b): the landed FP
   `regularRestriction_injective/_range` with the stalk units (regular points: landed
   `nearbyStalkUnit_isIso_of_mem`; cone points and cusp: H10/H11, the cokernel coordinate giving the
   divisibility), and the FP `sourceLerayCoordinate`/`sourcePageClass`.
-- Next: H16 (N19).
+- Done: H16 (N19) — `middleColumn_zero_positive` (this commit): the landed FP
+  `middleColumn_subsingleton` at framing zero with the previous seat's checked assembly (P6) and
+  the four quotient inputs now supplied: `hmono` from the injective stalk units, `N04c`/`N04d` from
+  the stalk of the cokernel sheaf (landed `stalkCokernelIso`, `cokernelIsoQuotient`) and the H10
+  cokernel coordinate, `N05a` from the surjective stalk units off the cone points. Imports
+  `Center.Native.ForwardMiddleColumn`, `Lib.Topology.Sheaves.Cohomology.Parabolic` (record
+  amendment suppliers).
+- Next: final gate.

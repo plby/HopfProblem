@@ -10,6 +10,8 @@ import Lib.CategoryTheory.Sites.Leray.ResolutionAbutment
 import Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
 import Center.Native.HomologyApplication
+import Center.Native.ForwardMiddleColumn
+import Lib.Topology.Sheaves.Cohomology.Parabolic
 
 /-!
 # The homology receipts of the native zero member
@@ -249,5 +251,140 @@ def sourceCoordinates_zero (i : Fin 3) : toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ
 def sourceGenerator_zero (i : Fin 3) :
     ((toricCuspCap.spectralSequence 0).page 2).X (0, i.val + 1) :=
   ForwardPage.sourcePageClass 0 regularRestriction_zero_injective regularRestriction_zero_range i
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+open TopCat.Sheaf.Parabolic
+
+/-! ### The middle column at framing zero (textbook P026) -/
+
+private theorem finiteBasePoint_eq (j : Fin 2) :
+    ForwardPage.finiteBasePoint j = FinitePoint.Charts.basePoint j := by
+  fin_cases j
+  · change (baseMk ⟨t₁ * Complex.I, _⟩ : CompactBase) = (baseMk (FinitePoint.Charts.point 0) : CompactBase)
+    congr 2
+  · change (baseMk ⟨Complex.I, _⟩ : CompactBase) = (baseMk (FinitePoint.Charts.point 1) : CompactBase)
+    congr 2
+
+/-- The restriction units `F_b → j_* j^* F_b`, `b = 1, 2`, are monomorphisms at framing zero. -/
+private theorem restrictionUnit_zero_mono (b : Fin 2) :
+    Mono (ForwardPage.restrictionUnit 0 (b.val + 1)) := by
+  have : ∀ y : CompactBase, Mono ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map
+      (ForwardPage.restrictionUnit 0 (b.val + 1)).hom) := fun y =>
+    (AddCommGrpCat.mono_iff_injective _).2 (stalkUnit_zero_injective b.castSucc y)
+  exact TopCat.Presheaf.mono_of_stalk_mono _
+
+/-- The stalk of the quotient `Q_b` at a cone point, in the coordinate of the integer germs. -/
+private def finiteQuotientStalkEquiv (b : Fin 2) (j : Fin 2) :
+    (cokernel (ForwardPage.restrictionUnit 0 (b.val + 1))).presheaf.stalk
+      (FinitePoint.Charts.basePoint j) ≃+
+      ZMod ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) j b.castSucc) :=
+  (TopCat.Sheaf.stalkCokernelIso (ForwardPage.restrictionUnit 0 (b.val + 1))
+    (FinitePoint.Charts.basePoint j)).addCommGroupIsoToAddEquiv.trans
+    ((AddCommGrpCat.cokernelIsoQuotient (ForwardPage.stalkUnit 0 (b.val + 1)
+      (FinitePoint.Charts.basePoint j))).addCommGroupIsoToAddEquiv.trans
+        (finiteCokernelCoordinate_zero j b.castSucc))
+
+/-- The orders `3, 4` (degree one) and `1, 2` (degree two) of the quotient stalks at the cone
+points. -/
+private theorem finiteCokernelStalk_zero_card (b j : Fin 2) :
+    Nat.card (ForwardPage.finiteCokernelStalk 0 b j) = ForwardPage.finiteCokernelOrder b j := by
+  change Nat.card ((cokernel (ForwardPage.restrictionUnit 0 (b.val + 1))).presheaf.stalk
+    (ForwardPage.finiteBasePoint j)) = _
+  rw [finiteBasePoint_eq j, Nat.card_congr (finiteQuotientStalkEquiv b j).toEquiv]
+  have : NeZero ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) j b.castSucc) :=
+    ⟨by fin_cases j <;> fin_cases b <;> decide⟩
+  rw [Nat.card_zmod]
+  fin_cases j <;> fin_cases b <;> rfl
+
+/-- The marked generators of the quotient stalks have the full orders. -/
+private theorem finiteCokernelGenerator_zero_order (b j : Fin 2) :
+    addOrderOf (ForwardPage.finiteCokernelGenerator 0 b j) = ForwardPage.finiteCokernelOrder b j := by
+  have key : ∀ (y : CompactBase) (hy : y = FinitePoint.Charts.basePoint j),
+      addOrderOf ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map
+        (cokernel.π (ForwardPage.restrictionUnit 0 (b.val + 1))).hom
+          (ForwardPage.nearbyIntegerGerm 0 b.castSucc y 1)) =
+        (![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) j b.castSucc := by
+    intro y hy
+    subst hy
+    have h1 : finiteQuotientStalkEquiv b j ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0}
+        (FinitePoint.Charts.basePoint j)).map (cokernel.π (ForwardPage.restrictionUnit 0 (b.val + 1))).hom
+          (ForwardPage.nearbyIntegerGerm 0 b.castSucc (FinitePoint.Charts.basePoint j) 1)) = 1 := by
+      have hπ := ConcreteCategory.congr_hom (TopCat.Sheaf.stalk_cokernelπ_comp_stalkCokernelIso_hom
+        (ForwardPage.restrictionUnit 0 (b.val + 1)) (FinitePoint.Charts.basePoint j))
+          (ForwardPage.nearbyIntegerGerm 0 b.castSucc (FinitePoint.Charts.basePoint j) 1)
+      change finiteCokernelCoordinate_zero j b.castSucc
+        ((AddCommGrpCat.cokernelIsoQuotient _).hom ((TopCat.Sheaf.stalkCokernelIso
+          (ForwardPage.restrictionUnit 0 (b.val + 1)) (FinitePoint.Charts.basePoint j)).hom
+            ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (FinitePoint.Charts.basePoint j)).map
+              (cokernel.π (ForwardPage.restrictionUnit 0 (b.val + 1))).hom
+                (ForwardPage.nearbyIntegerGerm 0 b.castSucc (FinitePoint.Charts.basePoint j) 1)))) = 1
+      have hq : (AddCommGrpCat.cokernelIsoQuotient (ForwardPage.stalkUnit 0 (b.val + 1)
+          (FinitePoint.Charts.basePoint j))).hom ((cokernel.π (ForwardPage.stalkUnit 0 (b.val + 1)
+            (FinitePoint.Charts.basePoint j)))
+              (ForwardPage.nearbyIntegerGerm 0 b.castSucc (FinitePoint.Charts.basePoint j) 1)) =
+          QuotientAddGroup.mk (ForwardPage.nearbyIntegerGerm 0 b.castSucc
+            (FinitePoint.Charts.basePoint j) 1) :=
+        cokernel.π_desc_apply (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint j))
+          _ _ _
+      refine (congrArg (fun t => finiteCokernelCoordinate_zero j b.castSucc
+        ((AddCommGrpCat.cokernelIsoQuotient (ForwardPage.stalkUnit 0 (b.val + 1)
+          (FinitePoint.Charts.basePoint j))).hom t)) hπ).trans ?_
+      refine (congrArg (finiteCokernelCoordinate_zero j b.castSucc) hq).trans ?_
+      rw [finiteCokernelCoordinate_zero_germ]
+      exact Int.cast_one
+    refine ((finiteQuotientStalkEquiv b j).addOrderOf_eq _).symm.trans ?_
+    rw [h1, ZMod.addOrderOf_one]
+  refine (key _ (finiteBasePoint_eq j)).trans ?_
+  fin_cases j <;> fin_cases b <;> rfl
+
+/-- Away from the cone points the quotient stalks vanish: the stalk units are onto. -/
+private theorem cokernelStalk_zero_isZero (b : Fin 2) (y : CompactBase)
+    (h0 : y ≠ ForwardPage.finiteBasePoint 0) (h1 : y ≠ ForwardPage.finiteBasePoint 1) :
+    IsZero ((cokernel (ForwardPage.restrictionUnit 0 (b.val + 1))).presheaf.stalk y) := by
+  rw [finiteBasePoint_eq] at h0 h1
+  have hsurj : Function.Surjective (ForwardPage.stalkUnit 0 (b.val + 1) y) := by
+    by_cases hy : y ∈ regularOpen
+    · exact (stalkUnit_zero_bijective_of_mem _ y hy).2
+    · obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hy
+      fin_cases j
+      · exact (cuspUnit_zero_bijective ⟨b.val + 1, by omega⟩).2
+      · exact absurd rfl h0
+      · exact absurd rfl h1
+  have : Epi ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map
+      (ForwardPage.restrictionUnit 0 (b.val + 1)).hom) :=
+    (AddCommGrpCat.epi_iff_surjective _).2 hsurj
+  exact TopCat.Sheaf.stalkCokernel_isZero_of_epi (X := CompactBaseCat)
+    (ForwardPage.restrictionUnit 0 (b.val + 1)) y
+
+private theorem nativeOneApplication
+    (hq : Subsingleton (AddEquiv.Parabolic.parabolicQuotient nativeParabolicOneAction)) :
+    Subsingleton (ForwardPage.nearbyMiddleCohomology 0 1) := by
+  let D := TwoOpenParabolicData.coefficientEquiv regularOpen (RegularSheaf 0 0) _
+    nativeParabolicOneAction nativeParabolicOneCoordinate
+    (fun g m => by simp [nativeParabolicOneAction, coordinateAction])
+    (nativeParabolicFiniteCoverData 0)
+  exact cohomologyOne_subsingleton_of_parabolicQuotient regularOpen _ (RegularSheaf 0 0) D hq
+
+private theorem nativeTwoApplication
+    (hq : Subsingleton (AddEquiv.Parabolic.parabolicQuotient nativeParabolicTwoAction)) :
+    Subsingleton (ForwardPage.nearbyMiddleCohomology 0 2) := by
+  let D := TwoOpenParabolicData.coefficientEquiv regularOpen (RegularSheaf 0 1) _
+    nativeParabolicTwoAction nativeParabolicTwoCoordinate
+    (fun g m => by simp [nativeParabolicTwoAction, coordinateAction])
+    (nativeParabolicFiniteCoverData 1)
+  exact cohomologyOne_subsingleton_of_parabolicQuotient regularOpen _ (RegularSheaf 0 1) D hq
+
+/-- The middle column vanishes in fibre degrees one and two at framing zero:
+`H¹(B, Rᵇ f_* ℤ) = 0` for `b = 1, 2`. -/
+theorem middleColumn_zero_positive (b : Fin 2) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 (b.val + 1)) 1) :=
+  ForwardPage.middleColumn_subsingleton 0 projectionTopology_zero restrictionUnit_zero_mono
+    finiteCokernelStalk_zero_card finiteCokernelGenerator_zero_order cokernelStalk_zero_isZero
+    nativeParabolicOneAction nativeParabolicTwoAction
+    nativeParabolicOneAction_matrix nativeParabolicTwoAction_matrix
+    nativeOneApplication nativeTwoApplication ⟨b.val + 1, by omega⟩
 
 end Center.Native.Homology

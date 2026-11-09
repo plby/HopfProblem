@@ -6858,3 +6858,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.sourceCoordinates_zero
 #check @Center.Native.Homology.sourceGenerator_zero
 #print axioms Center.Native.Homology.sourceGenerator_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N19) -/
+#check @Center.Native.Homology.middleColumn_zero_positive
+#print axioms Center.Native.Homology.middleColumn_zero_positive
