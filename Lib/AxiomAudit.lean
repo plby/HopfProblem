@@ -18007,3 +18007,7 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.FiniteJet.marked_quotient_lift
 #check @RealizationFunctor.FiniteJet.finiteJet_matrix_counterexample
 #print axioms RealizationFunctor.FiniteJet.finiteJet_matrix_counterexample
+
+/-! ## `Lib.Geometry.Complex.NormalCrossingRemovability` (realization functor B08) -/
+#check @RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing
+#print axioms RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing

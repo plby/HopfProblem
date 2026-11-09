@@ -1023,3 +1023,11 @@ Center.Native.Complex.CuspFilling.native_filled_comparison_puncture_exists : ∀
 Center.Native.Complex.FixedCarrier.initialComparison : (c : ℂ) →
   (hc : Center.Native.Complex.AdmissibleConstant c) → Center.Native.Complex.CuspFilling.NativeFilledComparison c hc
 ```
+
+## B08 reused suppliers (1 names, all resolve at the working head)
+
+```text
+@Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {c : ℂ},
+  (∀ᶠ (z : ℂ) in nhdsWithin c {c}ᶜ, DifferentiableAt ℂ f z) → ContinuousAt f c → AnalyticAt ℂ f c
+```

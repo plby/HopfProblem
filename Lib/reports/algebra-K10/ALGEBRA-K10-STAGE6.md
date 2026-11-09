@@ -265,6 +265,28 @@ part; 19 public outputs probed in `Center/Proof/AxiomAudit.lean`).
   coordinates). N24: the canonical filling is puncture compatible by the dense-torus formula of
   the puncture.
 
+### B08 — N25 (continuous removability across a normal-crossing divisor)
+
+File: `Lib/Geometry/Complex/NormalCrossingRemovability.lean` (new, registered in `Lib.lean`;
+additionally imports the FREE `Lib.Analysis.Calculus.ContDiff.ComplexBasic`). 1 public output
+probed in `Lib/AxiomAudit.lean`.
+
+- Signatures: 1 ledger declaration header occurs verbatim (0 mismatches).
+- Focused check: `lake.sh build Lib.AxiomAudit` — `Build completed successfully (9730 jobs)`.
+- Axioms: `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 1/1 resolves.
+- Mathematics. Osgood's lemma on `ℂ × E` (`E` finite-dimensional): near a point the function is
+  the Cauchy integral in the first variable; the integrand is differentiable in both variables,
+  the partial derivative in `E` being a circle integral of the function along complex lines,
+  hence jointly continuous and bounded by the Cauchy estimate, so differentiation under the
+  integral sign gives a continuous derivative. By induction over the splitting `ℂᵈ⁺¹ ≅ ℂ × ℂᵈ`,
+  a continuous function on an open subset of `ℂᵈ` holomorphic in each coordinate is complex
+  `C¹`. Off-divisor holomorphy gives holomorphy in each coordinate: the coordinate slice through a
+  point is the uniform limit of the slices through the points whose vanishing designated
+  coordinates are moved to a small `s ≠ 0`; those meet the divisor at most where the slice
+  coordinate vanishes, a removable singularity. In a normal-crossing chart the coordinate
+  expression of the map is then `C¹`, which is holomorphy.
+
 ## Returns
 
 None so far.

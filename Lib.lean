@@ -1009,6 +1009,7 @@ import Lib.Geometry.Complex.PeriodFiniteJet
 import Lib.Geometry.Complex.Cusp.Assembly
 import Lib.Geometry.Complex.Cusp.MarkedAttachment
 import Lib.Geometry.Complex.Cusp.MarkedAssembly
+import Lib.Geometry.Complex.NormalCrossingRemovability
 
 /-!
 # Reusable V10 Section 6 library
