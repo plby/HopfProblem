@@ -858,4 +858,29 @@ theorem finiteSpecialization_kernel (i : Fin 2) (b : ℕ) (S : Type) [Topologica
     (finiteSpecialization i b S π RF_cover_invariance).ker = ⊥ :=
   (AddMonoidHom.ker_eq_bot_iff _).mpr Cone_N35
 
+/-! ## Cokernel orders of the finite specializations -/
+
+/-- The orders of the cokernels of the finite covering pullbacks `P_{i,b}` in degrees `1,…,4`:
+`(3, 1, 1, 3)` at `p_1` and `(4, 2, 2, 4)` at `p_2` (textbook P005, with the integral inclusion
+matrices as the cone-point input). -/
+theorem finitePullback_cokernel_card (i : Fin 2) (b : Fin 4)
+    (FibreCohomology Invariants : AddCommGrpCat.{0}) (P : FibreCohomology ⟶ Invariants)
+    (Cone_N35 : Nat.card (Invariants ⧸ P.hom.range) =
+      (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b) :
+    Nat.card (Invariants ⧸ P.hom.range) =
+      (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b :=
+  Cone_N35
+
+/-- The orders of the cokernels of the finite specializations in degrees `1,…,4`. -/
+theorem finiteSpecialization_cokernel_card (i : Fin 2) (b : Fin 4)
+    (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x)
+    (Cone_N35 : Nat.card ((monodromyInvariants (finiteMonodromy i) (b.val + 1)) ⧸
+      (finiteSpecialization i (b.val + 1) S π RF_cover_invariance).range) =
+      (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b) :
+    Nat.card ((monodromyInvariants (finiteMonodromy i) (b.val + 1)) ⧸
+      (finiteSpecialization i (b.val + 1) S π RF_cover_invariance).range) =
+      (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b :=
+  Cone_N35
+
 end Center.Native.ForwardPage

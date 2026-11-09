@@ -6066,3 +6066,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.finitePullback_kernel
 #check @Center.Native.ForwardPage.finiteSpecialization_kernel
 #print axioms Center.Native.ForwardPage.finiteSpecialization_kernel
+/-! ## `Center.Native.ForwardStalks` (forward-page N04c) -/
+#check @Center.Native.ForwardPage.finitePullback_cokernel_card
+#print axioms Center.Native.ForwardPage.finitePullback_cokernel_card
+#check @Center.Native.ForwardPage.finiteSpecialization_cokernel_card
+#print axioms Center.Native.ForwardPage.finiteSpecialization_cokernel_card
