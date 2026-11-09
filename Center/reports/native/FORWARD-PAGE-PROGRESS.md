@@ -557,4 +557,33 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - comprehensive gate green at b3472e5f; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Fixed cut A"
 - nothing
 - nothing in part A; parts B/C (F3a–F6, N11/N11a, HR adapters, Unused sweep) belong to other seats
+- B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`)
+- B-R13-F2b
+- N06c, N06b
+# Fixed cut B — 2026-11-09T11:24:33+01:00
+Branch `seat/stage6-fixed-cut-B` from center/native @ `e7c3f20a0` (verified at start). FP ledger SHA-256 at start
+`4ac344a5d6f5ed2ac813f6380812371fefad78991a0ac390df42cb50f81d0245` (the brief's `d7c397ed…` is the pre-re-freeze hash; the
+re-freeze of N12c/HR N09aab–N09aac changed it; the R13-F3a/F3b/F3c records were read at this hash). Records:
+`grep -n '^### R13-F3'` in the FP ledger. Mathematics: memo R13 §3.5 D1 with its Stage-2 review §3.1/§3.5; textbook
+P012d/P012e. Order: B-R13-F3a, B-R13-F3b, B-R13-F3c.
+Predecessor: the F3a record imports `Lib.Topology.Sheaves.Cohomology.CutCellModels` (R13-F2a, part A) and its
+signatures use `CutDisc`, `CutCircle`, `cutRadial`, `cutArc`, …; that module (with its imports F0/F1) is not at
+`e7c3f20a0`, so part A's three commits `4f869821`, `dc27c06d`, `b5e52aaa` were cherry-picked verbatim (authorship kept)
+as `902c1102`, `c6ffd3a2`, `f3b8b6f5`. Integrators: these three are part A's commits, not new work.
+Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`
+(`python3 mkprobe.py R13-F3a <module>`; run with `lake.sh env lean`).
+- B-R13-F3a (12/12 outputs + 13 structure projections, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean`, registered in
+  `Lib.lean`, audited in `Lib/AxiomAudit.lean`): c4d356a8; direct `SurfaceTop` import dropped: 377dc791
+- B-R13-F3b part 1 (27/29 outputs: caps, contraction, tripod retraction and homotopy, theta retraction and homotopy, cap
+  sections, loops, labels, arc sections and their transition; `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`):
+  1d234bf4
+- B-R13-F3b part 2 (2/29: `cutBasedLoop`, `cutBasedLoop_generates`, by the two-simply-connected-open cover of
+  `Lib/AlgebraicTopology/FundamentalGroup/VanKampen/TwoSimplyConnectedCover.lean`: the sheets `U ∖ (closed tripod of one cap
+  joining its centre to its vertices)`, contracted by pushing the kites of that cap onto the seam and contracting the other
+  cap): 010ce7b6
+- B-R13-F3c (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutLabels.lean`; the F3b path-lifting helpers made
+  public, no statement change): db3aa083
+- comprehensive gate green at db3aa083; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Fixed cut B"
+- nothing — all three boundaries done
+- F4a/F4b, F5, F6, N11 (other seats)
 - nothing

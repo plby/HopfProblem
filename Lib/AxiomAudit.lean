@@ -20741,3 +20741,130 @@ is an evidence command rather than library content.
 #print axioms PeriodTorusHigherHomology.coordinateTorusClass_two_eq
 #check @PeriodTorusHigherHomology.coordinateTorusClass_three_eq
 #print axioms PeriodTorusHigherHomology.coordinateTorusClass_three_eq
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCut` (forward-page R13-F3a, boundary B-R13-F3a) -/
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut
+#check @TopCat.Sheaf.OrientedSurface.puncturedSphereCut
+#print axioms TopCat.Sheaf.OrientedSurface.puncturedSphereCut
+#check @TopCat.Sheaf.OrientedSurface.puncturedSphereCut_puncture
+#print axioms TopCat.Sheaf.OrientedSurface.puncturedSphereCut_puncture
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.arc
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.arc
+#check @TopCat.Sheaf.OrientedSurface.cutArc_union
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_union
+#check @TopCat.Sheaf.OrientedSurface.cutArc_interior_disjoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_interior_disjoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_midpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_midpoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_halves
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_halves
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.punctureFinset
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.punctureFinset
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mem_open_iff
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mem_open_iff
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mk
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.mk
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_injective
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_injective
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.complement
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.complement
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.seam_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_boundary
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_boundary
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_cover
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_cover
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_intersection
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_intersection
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_interior_open
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_interior_open
+#check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
+#print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover` (forward-page R13-F3b, boundary B-R13-F3b) -/
+#check @TopCat.Sheaf.OrientedSurface.CutCap
+#print axioms TopCat.Sheaf.OrientedSurface.CutCap
+#check @TopCat.Sheaf.OrientedSurface.cutCapInclusion
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapInclusion
+#check @TopCat.Sheaf.OrientedSurface.cutCapCentre
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapCentre
+#check @TopCat.Sheaf.OrientedSurface.cutCapContraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction
+#check @TopCat.Sheaf.OrientedSurface.cutCapContraction_value
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction_value
+#check @TopCat.Sheaf.OrientedSurface.cutTheta
+#print axioms TopCat.Sheaf.OrientedSurface.cutTheta
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection_lifts
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection_lifts
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection_centre
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection_centre
+#check @TopCat.Sheaf.OrientedSurface.cutLoop
+#print axioms TopCat.Sheaf.OrientedSurface.cutLoop
+#check @TopCat.Sheaf.OrientedSurface.cutLabel
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel
+#check @TopCat.Sheaf.OrientedSurface.cutLabel_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.cutArcInCap
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcInCap
+#check @TopCat.Sheaf.OrientedSurface.cutArcInCap_value
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcInCap_value
+#check @TopCat.Sheaf.OrientedSurface.cutArcSection
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcSection
+#check @TopCat.Sheaf.OrientedSurface.cutArcSection_transition
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcSection_transition
+#check @TopCat.Sheaf.OrientedSurface.cutBasedLoop
+#print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop
+#check @TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates
+#print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels` (forward-page R13-F3c, boundary B-R13-F3c) -/
+#check @TopCat.Sheaf.OrientedSurface.cutTreePaths
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreePaths
+#check @TopCat.Sheaf.OrientedSurface.cutTreePaths_one
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreePaths_one
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_zero
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_zero
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_connected
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_connected
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_generates
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_generates
+#check @TopCat.Sheaf.OrientedSurface.cutLabel_path_change
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel_path_change
+#check @TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
+#check @TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.cutQuotientEquiv

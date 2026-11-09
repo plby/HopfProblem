@@ -1353,3 +1353,79 @@ short exact sequences).
 What I enjoyed most: seeing the circle's `H¹` appear as "three interval coordinates modulo cyclic
 differences" — the telescoping sentence of P012c became the one-line `hcyc` and the
 positive-orientation transfer became true by construction.
+## Fixed cut B — 2026-11-09T12:00:30+01:00
+Seat `stage6-fixed-cut-B`, branch `seat/stage6-fixed-cut-B` from center/native `e7c3f20a0` (verified at start). Model Claude
+Opus 5.5 (claude-opus-5-5), effort high. FP ledger SHA-256 read at start
+`4ac344a5d6f5ed2ac813f6380812371fefad78991a0ac390df42cb50f81d0245` (the brief names the pre-re-freeze `d7c397ed…`; the re-freeze
+of N12c/HR N09aab–N09aac changed the file; the R13-F3a/F3b/F3c records were implemented as read). Mathematics: R13 §3.5 D1
+with the Stage-2 review §3.1/§3.5, textbook P012d/P012e.
+Predecessor (integrators, please read). The F3a record imports `Lib.Topology.Sheaves.Cohomology.CutCellModels` (R13-F2a) and
+its frozen signatures use `CutDisc`, `CutCircle`, `cutBoundaryInclusion`, `cutReflection`, `cutVertex`, `cutDiscInterior`,
+`cutArc`, `cutRadial`, `cutDiscCentre`, `cutIntervalInterior`. That module is part A's and is not at `e7c3f20a0`, so part
+A's commits `4f869821a` (F0), `dc27c06db` (F1), `b5e52aaaa` (F2a) were cherry-picked verbatim, authorship kept, as
+`902c11026`, `c6ffd3a2d`, `f3b8b6f57`. They are byte-identical to part A's (part A has not changed those three files since);
+when integrating part A first, these three replay as empty. No other dependence on part A; no name of the three new files
+occurs in part A's branch at `da3f45f09`.
+| Boundary | Commit | File | Outputs | Lines |
+|---|---|---|---:|---:|
+| B-R13-F3a | `c4d356a83` (+ `377dc7913`, import only) | `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean` | 12 + 13 projections | 1201 |
+| B-R13-F3b | `1d234bf40` (27), `010ce7b67` (2) | `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean` | 29 | 1930 |
+| B-R13-F3c | `db3aa0832` | `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutLabels.lean` | 8 | 236 |
+All three registered in `Lib.lean` and audited in `Lib/AxiomAudit.lean` (every ledger output, with the generated structure
+projections of `ThreePunctureCut`). Focused check per boundary: `lake.sh build <module>` green, then a signature probe
+`example : ∀ binders, type := @name` generated from each record's `production_declaration`
+(`/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`, a separate importing file): F3a 11 examples + 13
+projections, F3b 29, F3c 8, 0 errors; every `#print axioms` within `[propext, Classical.choice, Quot.sound]`.
+Proof routes.
+- F3a. The cut of the round sphere through `q₀, q₁, q₂`: the points are not collinear (a line meets the sphere twice at most,
+  via `crossProduct_ne_zero_iff_linearIndependent`), the centroid lies inside the ball, and the face maps are the radial
+  projection from the centroid of the two pyramids `x ↦ ∑ xᵢ qᵢ ± (minᵢ xᵢ)·n`, `n = (q₁−q₀)×(q₂−q₀)` (face 0 read through
+  `x ↦ x ∘ (k ↦ −k)`). Injectivity and covering by the decomposition of `ℝ³` in `u, v, n` (Cramer's identity, proved by
+  `ring`); the seam is the plane-cut circle and the faces are its caps; the face interiors are the open half-spheres
+  `±(z − g)·n > 0`. This is the textbook's "parametrize the boundary circle, extend radially", realised by one explicit
+  radial projection instead of stereographic projection (deviation of form; same cut). No `Geometry.SimplicialComplex`.
+- F3b. The tripod retraction is written `rⱼ = min(λⱼ, λ_mid)/(∑λ − λ_max + λ_mid)`; the recorded sector formula is
+  `cutCapTripodRetraction_coordinate`. Gluing over the two caps is a general pasting lemma for closed embeddings
+  (`continuous_of_closedEmbedding_cover`). Cap sections lift the reversed cap contraction with `IsCoveringMap.liftHomotopy`;
+  the arc transition compares the two cap sections at the arc midpoint through the two half crossings and the inverse
+  lift-endpoint equation, then on the connected open arc by `IsCoveringMap.eq_of_comp_eq`.
+  `cutBasedLoop_generates`: by the landed two-simply-connected-open cover
+  (`VanKampen/TwoSimplyConnectedCover.lean`). The two sheets are `U` minus the closed tripod of one cap joining its centre to
+  its vertices (the points of that cap without a unique smallest coordinate); each is contractible (push the three kites of
+  that cap onto the seam, `λₘ ↦ (1−t)λₘ`, then contract the other cap), they cover `U`, every point of their overlap is
+  joined inside it to an arc midpoint, and the switch class of midpoint `e`, moved to the base point, is the based loop of
+  `e` (`cutBasedLoop_eq_conj`, quotient algebra). The theta retraction is delivered as recorded but is not used for
+  generation. Stage 1–3 note: P012e's sentence "collapsing that edge of the theta graph gives its two standard loops,
+  generating the fundamental group" is proved here by this van Kampen cover; the textbook may want that sentence replaced
+  (no statement changes).
+- F3c. As recorded: tree labels, `g₀ = 1`, generation through `fundamentalGroupToMulOpposite` and its surjectivity, the path
+  change `g'ₑ = h₁ gₑ h₀⁻¹` with the lift equation, and arbitrary-path bijectivity through the landed `cellularTopRetwist`
+  / `topQuotientSum_retwist`; no tree or generation hypothesis enters from the application (`PathConnectedSpace U` is
+  derived from the cover).
+- Direct imports: the three new files do not import `SurfaceTop` (brief); they import what they use (`CutCellModels`,
+  `TwoSimplyConnectedCover`, `LocalAtTarget`, `Homotopy.Lifting`, `SurfaceCoinvariants`, …). Part A's `CutCellModels` still
+  imports `SurfaceTop`, so the import closure still contains it until part C's sweep.
+- `cutLoop` carries `set_option linter.unusedVariables false` (the recorded `hp` binder is unused, as in `dualLoop`).
+- Instances added (named): `cutDisc_compactSpace` (F3a), `cutIntervalInterior_preconnectedSpace`, `cutKite_decidable` (F3b).
+- `cutTwoCover` is an `abbrev` (its base point must unfold to `arcMid 0`).
+Helpers. Non-ledger declarations are public in the three files (lists: `grep -E '^(theorem|def|abbrev|instance)'`); the only
+private ones are `halfCrossing₀_lift`, `halfCrossing₁_lift`. General enough for Lib: `continuous_of_closedEmbedding_cover`
+(+ `'`, `continuousOn_closedEmbedding_piece`) — pasting along two closed embeddings; the path-lifting lemmas
+`liftPath_trans_one'`, `liftPath_symm_one'`, `liftPath_smul_one'`, `liftPath_start_eq`, `liftPath_eq_of_lift` (the first
+three duplicate private lemmas of `SurfaceTop`); `quot_symm_symm`, `quot_symm_trans`, `quot_trans_symm_cancel` for
+`Path.Homotopic.Quotient`; the ray–sphere lemmas `cutRayParam_spec`/`_unique`/`cutRay_eq`; `cut_cramer`;
+`toLp_mem_sphere_iff`; `cut_sorted_min`/`cut_sorted_max`.
+Returns: none. Nothing returned to Stage 5 or Stages 1–3; the P012e wording note above is advisory.
+### Final checks (at `db3aa0832`; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10339
+  jobs).` No `error`, no `sorryAx`; 12608 axiom lines, all within `[propext, Classical.choice, Quot.sound]`; no warning from
+  the new files.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9856 jobs).`
+- Isolation greps (Lib ↛ Shared/Hopf/Center/W4W1/Unused, Shared ↛ Hopf/Center, Center ↛ Hopf): empty.
+- `git diff --check e7c3f20a0 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline
+  1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf`.
+Emotional state: +88 (three boundaries, no return; the generation theorem closed on its first full compile).
+What I enjoyed most: the kites — deleting the tripod from the vertices makes each sheet a disc one can push flat in a single
+line of barycentric arithmetic, and the whole van Kampen argument then fell out of the landed cover.
