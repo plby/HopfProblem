@@ -52,23 +52,19 @@ private theorem ext_boundary_natural {P : C} {S T : ShortComplex C}
   rw [Ext.comp_assoc_of_second_deg_zero, Ext.comp_assoc_of_third_deg_zero,
     ShortComplex.ShortExact.extClass_naturality hS hT f]
 
-private theorem ext_map_comp {P F G K : C} (f : F ⟶ G) (g : G ⟶ K) {n : ℕ}
-    (x : Ext.{0} P F n) :
-    x.comp (Ext.mk₀ (f ≫ g)) (add_zero n) =
-      (x.comp (Ext.mk₀ f) (add_zero n)).comp (Ext.mk₀ g) (add_zero n) := by
-  rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
-
 private theorem ext_boundary_comp_f {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
     (x : Ext.{0} P S.X₃ n) :
     (x.comp hS.extClass rfl).comp (Ext.mk₀ S.f) (add_zero (n + 1)) = 0 := by
   rw [Ext.comp_assoc_of_third_deg_zero, ShortComplex.ShortExact.extClass_comp, Ext.comp_zero]
 
-private theorem ext_exact_one {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
+/-- Exactness of the long exact sequence at the subobject term, in degree `n + 1`. -/
+theorem ext_exact_one {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
     (z : Ext.{0} P S.X₁ (n + 1)) (hz : z.comp (Ext.mk₀ S.f) (add_zero (n + 1)) = 0) :
     ∃ x : Ext.{0} P S.X₃ n, x.comp hS.extClass rfl = z :=
   Ext.covariant_sequence_exact₁ P hS z hz rfl
 
-private theorem ext_exact_two {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
+/-- Exactness of the long exact sequence at the middle term. -/
+theorem ext_exact_two {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
     (y : Ext.{0} P S.X₂ n) (hy : y.comp (Ext.mk₀ S.g) (add_zero n) = 0) :
     ∃ x : Ext.{0} P S.X₁ n, x.comp (Ext.mk₀ S.f) (add_zero n) = y :=
   Ext.covariant_sequence_exact₂ P hS y hy
@@ -103,9 +99,8 @@ theorem cohomologyBoundary_natural {X : TopCat.{0}}
 theorem cohomologyMap_comp {X : TopCat.{0}} {F G K : TopCat.Sheaf AddCommGrpCat.{0} X}
     (f : F ⟶ G) (g : G ⟶ K) (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
     CategoryTheory.Sheaf.H.map (f ≫ g) n x =
-      CategoryTheory.Sheaf.H.map g n (CategoryTheory.Sheaf.H.map f n x) := by
-  exact @ext_map_comp (TopCat.Sheaf AddCommGrpCat.{0} X) _ _
-        (IsGrothendieckAbelian.hasExt _) _ _ _ _ f g n x
+      CategoryTheory.Sheaf.H.map g n (CategoryTheory.Sheaf.H.map f n x) :=
+  CategoryTheory.Sheaf.H.map_comp_apply f g x
 
 /-- The first arrow kills the image of the connecting map, and exactness says its kernel is
 exactly that image. -/
@@ -165,7 +160,7 @@ theorem topCokernelEquiv_mk {X : TopCat.{0}}
     (h₂ : Subsingleton (CategoryTheory.Sheaf.H.{0} S.X₃ 2))
     (z : CategoryTheory.Sheaf.H.{0} S.X₁ 2) :
     topCokernelEquiv hS h₂ (QuotientAddGroup.mk z) = CategoryTheory.Sheaf.H.map S.f 2 z :=
-  rfl
+  cokernelEquiv_mk hS 1 h₂ z
 
 /-- A morphism of short exact sequences maps the cokernels of the connecting maps in degree
 `n + 1`. -/

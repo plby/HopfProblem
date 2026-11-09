@@ -32,10 +32,10 @@ Three distinct points `q₀, q₁, q₂` of the round sphere `S² ⊂ ℝ³` are
 line meets the sphere in at most two points.  So `n = (q₁ - q₀) × (q₂ - q₀)` is nonzero and the
 centroid `g` of the three points lies strictly inside the ball.  The two pyramids over the flat
 triangle `q₀q₁q₂` with apexes `g ± n`, parametrized by
-`x ↦ ∑ xᵢ qᵢ ± (minᵢ xᵢ) n` on the barycentric triangle, form the boundary of a convex body with
-`g` in its interior; the radial projection from `g` carries it homeomorphically onto the sphere.
-It sends the perimeter of the flat triangle onto the circle cut out by the plane of the three
-points, and the two pyramids onto the two closed caps.  Transporting along a homeomorphism
+`x ↦ ∑ xᵢ qᵢ ± (minᵢ xᵢ) n` on the barycentric triangle, are mapped by the radial projection
+from `g` injectively and jointly onto the sphere, agreeing exactly along the flat triangle's
+perimeter.  This sends the perimeter of the flat triangle onto the circle cut out by the plane
+of the three points, and the two pyramids onto the two closed caps.  Transporting along a homeomorphism
 `X ≃ S²` gives the cut of `X` with the three given points deleted.
 -/
 
@@ -124,11 +124,8 @@ def cutRayParam (g w : Fin 3 → ℝ) : ℝ :=
 def cutRay (g y : Fin 3 → ℝ) : Fin 3 → ℝ :=
   g + cutRayParam g (y - g) • (y - g)
 
-theorem dotProduct_self_nonneg' (w : Fin 3 → ℝ) : 0 ≤ w ⬝ᵥ w :=
-  Finset.sum_nonneg fun i _ => mul_self_nonneg (w i)
-
 theorem dotProduct_self_pos {w : Fin 3 → ℝ} (hw : w ≠ 0) : 0 < w ⬝ᵥ w :=
-  lt_of_le_of_ne (dotProduct_self_nonneg' w) (Ne.symm ((dotProduct_self_eq_zero).not.mpr hw))
+  lt_of_le_of_ne (Finset.sum_nonneg fun i _ => mul_self_nonneg (w i)) (Ne.symm ((dotProduct_self_eq_zero).not.mpr hw))
 
 theorem dot_add_smul_self (g w : Fin 3 → ℝ) (t : ℝ) :
     (g + t • w) ⬝ᵥ (g + t • w) = g ⬝ᵥ g + 2 * t * (g ⬝ᵥ w) + t ^ 2 * (w ⬝ᵥ w) := by
@@ -576,12 +573,6 @@ theorem cutDisc_eq_vertex {x : CutDisc} {k : Fin 3} (h : 1 ≤ x.val k) :
   fin_cases k <;> simp at h <;> fin_cases j <;> simp <;>
     linarith [h0 0, h0 1, h0 2]
 
-theorem cutDisc_coord_le_one (x : CutDisc) (k : Fin 3) : x.val k ≤ 1 := by
-  have hs := x.property.2
-  rw [Fin.sum_univ_three] at hs
-  have h0 := x.property.1
-  fin_cases k <;> simp <;> linarith [h0 0, h0 1, h0 2]
-
 theorem cutVertex_coord (e : Fin 3) : (cutVertex e).val.val e = 1 := by
   simp [cutVertex]
 
@@ -602,15 +593,6 @@ theorem cutRadial_lt_one {z : CutCircle} (hz : ∀ k, z.val.val k < 1) (t : unit
   · have ht1 : (t : ℝ) = 1 := le_antisymm h1 (not_lt.mp ht)
     rw [ht1]
     linarith
-
-/-- The radial points before the perimeter lie in the open triangle. -/
-theorem cutRadial_pos (z : CutCircle) {t : unitInterval} (ht : (t : ℝ) < 1) (k : Fin 3) :
-    0 < (cutRadial z t).val k := by
-  rw [cutRadial_value]
-  have h0 : 0 ≤ (t : ℝ) := t.2.1
-  have := z.val.property.1 k
-  have : 0 < (1 - (t : ℝ)) / 3 := by linarith
-  positivity
 
 /-- The midpoint of the edge from vertex `e` to vertex `e + 1`. -/
 theorem cutArc_half_value (e k : Fin 3) :
@@ -863,17 +845,12 @@ theorem toLp_mem_sphere_iff (v : Fin 3 → ℝ) :
     have := norm_nonneg (WithLp.toLp 2 v)
     nlinarith
 
-theorem continuous_dotProduct' {Z : Type*} [TopologicalSpace Z] {f g : Z → Fin 3 → ℝ}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun z => f z ⬝ᵥ g z := by
-  simp only [dotProduct]
-  fun_prop
-
 /-- The radial projection from an interior point is continuous along a map avoiding it. -/
 theorem continuous_cutRay {Z : Type*} [TopologicalSpace Z] {g : Fin 3 → ℝ} {f : Z → Fin 3 → ℝ}
     (hf : Continuous f) (hfg : ∀ z, f z ≠ g) : Continuous fun z => cutRay g (f z) := by
   have hw : Continuous fun z => f z - g := hf.sub continuous_const
-  have hd : Continuous fun z => (f z - g) ⬝ᵥ (f z - g) := continuous_dotProduct' hw hw
-  have hb : Continuous fun z => g ⬝ᵥ (f z - g) := continuous_dotProduct' continuous_const hw
+  have hd : Continuous fun z => (f z - g) ⬝ᵥ (f z - g) := hw.dotProduct hw
+  have hb : Continuous fun z => g ⬝ᵥ (f z - g) := continuous_const.dotProduct hw
   have hpar : Continuous fun z => cutRayParam g (f z - g) := by
     unfold cutRayParam
     refine Continuous.div ?_ hd fun z => (dotProduct_self_pos (sub_ne_zero.mpr (hfg z))).ne'
@@ -962,9 +939,6 @@ theorem cutSphereFace_injective (i : Fin 2) : Function.Injective (cutSphereFace 
 def cutDiscReflect (x : CutDisc) : CutDisc :=
   ⟨fun k => x.val (-k), fun _ => x.property.1 _,
     (Fintype.sum_equiv (Equiv.neg (Fin 3)) _ _ (fun _ => rfl)).trans x.property.2⟩
-
-theorem cutDiscReflect_cutDiscReflect (x : CutDisc) : cutDiscReflect (cutDiscReflect x) = x := by
-  apply Subtype.ext; funext k; simp [cutDiscReflect]
 
 omit hinj in
 theorem cutLift_of_min_zero (σ σ' : ℝ) {x : Fin 3 → ℝ} (hx : cutMin x = 0) :
@@ -1180,7 +1154,7 @@ def puncturedSphereCut (X : TopCat.{0})
     change IsOpen (s.symm '' _)
     rw [Homeomorph.image_symm]
     refine IsOpen.preimage s.continuous (isOpen_lt continuous_const ?_)
-    refine continuous_const.mul (continuous_dotProduct' ?_ continuous_const)
+    refine continuous_const.mul (Continuous.dotProduct ?_ continuous_const)
     exact ((PiLp.continuous_ofLp 2 _).comp continuous_subtype_val).sub continuous_const
   puncture_eq e := by
     change p e = s.symm (cutSphereFace _ _ 1 (cutBoundaryInclusion (cutVertex e)))

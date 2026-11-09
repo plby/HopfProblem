@@ -1296,12 +1296,12 @@ two recorded ones, `cohomologyOnTypeAdd` (F0) and `cutDisc_contractible` (F2a). 
 - `TopCat.Sheaf` vs `CategoryTheory.Sheaf` spelling defeats `rw` inside sheaf-cohomology goals;
   proofs use term-level `congrArg`/`Eq.trans` chains, generic Ext lemmas applied with the explicit
   `IsGrothendieckAbelian.hasExt` instance, and clean-typed wrapper definitions (`arcInclusion`,
-  `edgeEndpointRestriction`, `circleArcι`, `circleArcπ`, …). No heartbeat options. Two F0
-  declarations (`constructedPullbackUnit_hom`, `pullbackUnit_stalk_isIso`) carry
+  `edgeEndpointRestriction`, `circleArcι`, `circleArcπ`, …). No heartbeat options. One F0
+  declaration (`pullbackUnit_stalk_isIso`) carries
   `set_option backward.isDefEq.respectTransparency false in`, as the landed
   `OpenRestriction/NearbyRestrictionGerm.lean` does for the same adjunction-unit computation (removing
-  it from the second breaks a `Functor.map_comp` rewrite; the review found the FIRST one unnecessary —
-  the file compiles without it — removal is a part-C hygiene item); no other file sets it.
+  it breaks a `Functor.map_comp` rewrite; the option formerly also on `constructedPullbackUnit_hom` was
+  unnecessary and was removed in part C); no other file sets it.
 ### Public helpers (named; FREE, general enough for Lib)
 Kept public because exposed definition bodies need them or a later file uses them, and they are
 the obvious inputs of part B (F4a/F4b repeat the edge-restriction pattern in dimension two).

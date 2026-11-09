@@ -236,7 +236,6 @@ theorem stalkPushforward_natural {Y X : TopCat.{0}} (f : Y ⟶ X)
     ← Category.assoc, TopCat.Presheaf.stalkPushforward_germ, TopCat.Presheaf.stalkFunctor_map_germ]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The underlying presheaf map of the unit of the constructed pullback adjunction is the left
 Kan extension unit followed by the pushforward of the sheafification unit. -/
 theorem constructedPullbackUnit_hom {Y X : TopCat.{0}} (f : Y ⟶ X)
@@ -377,41 +376,38 @@ def closedComplementSequence {X : TopCat.{0}} (V : Opens X)
   ShortComplex.mk (openExtensionCounit V F) (closedComplementUnit V F)
     (closedComplement_comp_zero V F)
 
-/-- The open/closed sequence `0 → k_! k⁻¹ F → F → i_* i⁻¹ F → 0` is short exact
-(Stacks Project, Tag 02US): its stalk sequence is `0 → Fₓ → Fₓ → 0 → 0` on the open subset and
-`0 → 0 → Fₓ → Fₓ → 0` on the closed complement. -/
-theorem closedComplementSequence_shortExact {X : TopCat.{0}} (V : Opens X)
-    (F : TopCat.Sheaf AddCommGrpCat.{0} X) : (closedComplementSequence V F).ShortExact := by
-  let S := closedComplementSequence V F
-  have hmono : ∀ x : X, Mono ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
-      (openExtensionCounit V F).hom) := by
+/-- A short complex of sheaves is short exact when at every point either the first arrow is an
+isomorphism on stalks and the third stalk vanishes, or the first stalk vanishes and the second
+arrow is an isomorphism on stalks. -/
+theorem shortExact_of_stalks {X : TopCat.{0}} (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X))
+    (h : ∀ x : X,
+      (IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.f.hom) ∧
+        IsZero ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).obj S.X₃.obj)) ∨
+      (IsZero ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).obj S.X₁.obj) ∧
+        IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.g.hom))) :
+    S.ShortExact := by
+  have hmono : ∀ x : X, Mono ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.f.hom) := by
     intro x
-    by_cases hx : x ∈ V
-    · have := openExtensionCounit_stalk_inside V F x hx
-      infer_instance
+    rcases h x with ⟨hf, _⟩ | ⟨hz, _⟩
+    · exact @IsIso.mono_of_iso _ _ _ _ _ hf
     · rw [AddCommGrpCat.mono_iff_injective]
       intro a b _
-      exact (AddCommGrpCat.isZero_iff_subsingleton.mp
-        (openExtension_stalk_outside V _ x hx)).elim a b
-  have hepi : ∀ x : X, Function.Surjective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
-      (closedComplementUnit V F).hom) := by
+      exact (AddCommGrpCat.isZero_iff_subsingleton.mp hz).elim a b
+  have hepi : ∀ x : X, Function.Surjective
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.g.hom) := by
     intro x
-    by_cases hx : x ∈ V
+    rcases h x with ⟨_, hz⟩ | ⟨_, hg⟩
     · intro b
-      refine ⟨0, (AddCommGrpCat.isZero_iff_subsingleton.mp
-        (closedComplement_pushforward_stalk_inside V _ x hx)).elim _ _⟩
-    · have := closedComplementUnit_stalk_outside V F x hx
-      exact ((ConcreteCategory.isIso_iff_bijective _).mp this).2
+      exact ⟨0, (AddCommGrpCat.isZero_iff_subsingleton.mp hz).elim _ _⟩
+    · exact ((ConcreteCategory.isIso_iff_bijective _).mp hg).2
   have hexact : S.Exact := by
     apply (TopCat.Sheaf.exact_iff_stalkFunctor_map_exact S).mpr
     intro x
     apply ShortComplex.ab_exact_iff _ |>.mpr
     intro b hb
-    by_cases hx : x ∈ V
-    · have := openExtensionCounit_stalk_inside V F x hx
-      exact ((ConcreteCategory.isIso_iff_bijective _).mp this).2 b
-    · have := closedComplementUnit_stalk_outside V F x hx
-      have hinj := ((ConcreteCategory.isIso_iff_bijective _).mp this).1
+    rcases h x with ⟨hf, _⟩ | ⟨_, hg⟩
+    · exact ((ConcreteCategory.isIso_iff_bijective _).mp hf).2 b
+    · have hinj := ((ConcreteCategory.isIso_iff_bijective _).mp hg).1
       refine ⟨0, ?_⟩
       rw [map_zero]
       exact (hinj (hb.trans (map_zero _).symm)).symm
@@ -426,6 +422,17 @@ theorem closedComplementSequence_shortExact {X : TopCat.{0}} (V : Opens X)
       exact hepi x b
     exact (ShortComplex.exact_iff_epi T rfl).mp hT
   exact ShortComplex.ShortExact.mk' hexact hm he
+
+/-- The open/closed sequence `0 → k_! k⁻¹ F → F → i_* i⁻¹ F → 0` is short exact
+(Stacks Project, Tag 02US): its stalk sequence is `0 → Fₓ → Fₓ → 0 → 0` on the open subset and
+`0 → 0 → Fₓ → Fₓ → 0` on the closed complement. -/
+theorem closedComplementSequence_shortExact {X : TopCat.{0}} (V : Opens X)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} X) : (closedComplementSequence V F).ShortExact :=
+  shortExact_of_stalks _ fun x => by
+    by_cases hx : x ∈ V
+    · exact Or.inl ⟨openExtensionCounit_stalk_inside V F x hx,
+        closedComplement_pushforward_stalk_inside V _ x hx⟩
+    · exact Or.inr ⟨openExtension_stalk_outside V _ x hx, closedComplementUnit_stalk_outside V F x hx⟩
 
 /-- The open/closed sequence is functorial in the sheaf. -/
 def closedComplementSequenceMap {X : TopCat.{0}} (V : Opens X)

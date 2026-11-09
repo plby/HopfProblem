@@ -587,3 +587,20 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - nothing — all three boundaries done
 - F4a/F4b, F5, F6, N11 (other seats)
 - nothing
+# Fixed cut C — 2026-11-09T12:31:56+01:00
+Branch `seat/stage6-fixed-cut-C` from center/native @ `1b92d60b8` (verified at start). Ledger SHA-256 at start: FP
+`503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007`, HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (both equal the brief's joint GO). Records:
+`grep -n '^### R13-F4'`, `'^### R13-F5'`, `'^### N11 — '` (FP); `'^### N09ab'`, `'^### N17'`, `'^### N18'` (HR).
+Mathematics: memo R13 §3.5 D2–D6 with its Stage-2 review §3.2–§3.6; textbook P012f–P012h. Order: hygiene (part-A/B Fable
+reviews §5), B-R13-F4a, B-R13-F4b, coefficient-map extraction, B-R13-F5a, B-R13-F5b, B-N11, HR N09abb, N09ab+N09ac,
+N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/rec.py`
+(`python3 rec.py <ledger> <id>` writes `<id>.json`), `show.py <id>` prints signatures.
+## Done
+- (none yet)
+## In progress
+- hygiene commit (part-A items 1–5, part-B items 6–8)
+## Next
+- B-R13-F4a `Lib/Topology/Sheaves/Cohomology/CutFaceEdge.lean`
+## Blocked
+- nothing

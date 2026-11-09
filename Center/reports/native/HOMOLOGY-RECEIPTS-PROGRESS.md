@@ -132,3 +132,11 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 - Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
   finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
 - Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
+
+## Fixed cut C — 2026-11-09T12:31:56+01:00
+
+Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `1b92d60b8`. Ledger hashes at start FP
+`503fdca5…`, HR `b0dc61ab…` (the brief's joint GO). HR records owned here: N09abb, N09ab, N09ac, N17, N18, N18a (after the
+FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"), then the approved Unused sweep.
+- Done: (none yet)
+- Next: F4a … F5b, N11 (see FORWARD-PAGE-PROGRESS.md), then the HR adapters.

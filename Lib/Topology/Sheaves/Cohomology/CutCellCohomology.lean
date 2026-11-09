@@ -121,11 +121,6 @@ theorem orientedCutArc_true (e : Fin 3) : orientedCutArc e true = cutArc e :=
 def cutIntervalReflection : TopCat.of CutInterval ⟶ TopCat.of CutInterval :=
   TopCat.ofHom ⟨unitInterval.symm, unitInterval.continuous_symm⟩
 
-/-- The reversed edge factors through the reflection of the interval. -/
-theorem orientedCutArc_false_eq (e : Fin 3) :
-    TopCat.ofHom (orientedCutArc e false) = cutIntervalReflection ≫ TopCat.ofHom (cutArc e) :=
-  rfl
-
 /-- The reflection of the interval is a closed embedding. -/
 theorem cutIntervalReflection_isClosedEmbedding :
     Topology.IsClosedEmbedding cutIntervalReflection :=
@@ -572,76 +567,15 @@ def arcInteriorCohomology (e : Fin 3) (positive : Bool) (M : AddCommGrpCat.{0}) 
 
 /-! ## Generic sheaf and cohomology lemmas -/
 
-/-- A short complex of sheaves is short exact when at every point either the first arrow is an
-isomorphism on stalks and the third stalk vanishes, or the first stalk vanishes and the second
-arrow is an isomorphism on stalks. -/
-theorem shortExact_of_stalks {X : TopCat.{0}} (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X))
-    (h : ∀ x : X,
-      (IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.f.hom) ∧
-        IsZero ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).obj S.X₃.obj)) ∨
-      (IsZero ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).obj S.X₁.obj) ∧
-        IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.g.hom))) :
-    S.ShortExact := by
-  have hmono : ∀ x : X, Mono ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.f.hom) := by
-    intro x
-    rcases h x with ⟨hf, _⟩ | ⟨hz, _⟩
-    · exact @IsIso.mono_of_iso _ _ _ _ _ hf
-    · rw [AddCommGrpCat.mono_iff_injective]
-      intro a b _
-      exact (AddCommGrpCat.isZero_iff_subsingleton.mp hz).elim a b
-  have hepi : ∀ x : X, Function.Surjective
-      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map S.g.hom) := by
-    intro x
-    rcases h x with ⟨_, hz⟩ | ⟨_, hg⟩
-    · intro b
-      exact ⟨0, (AddCommGrpCat.isZero_iff_subsingleton.mp hz).elim _ _⟩
-    · exact ((ConcreteCategory.isIso_iff_bijective _).mp hg).2
-  have hexact : S.Exact := by
-    apply (TopCat.Sheaf.exact_iff_stalkFunctor_map_exact S).mpr
-    intro x
-    apply ShortComplex.ab_exact_iff _ |>.mpr
-    intro b hb
-    rcases h x with ⟨hf, _⟩ | ⟨_, hg⟩
-    · exact ((ConcreteCategory.isIso_iff_bijective _).mp hf).2 b
-    · have hinj := ((ConcreteCategory.isIso_iff_bijective _).mp hg).1
-      refine ⟨0, ?_⟩
-      rw [map_zero]
-      exact (hinj (hb.trans (map_zero _).symm)).symm
-  have hm : Mono S.f := @TopCat.Presheaf.mono_of_stalk_mono _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hmono
-  have he : Epi S.g := by
-    let T := ShortComplex.mk S.g (0 : S.X₃ ⟶ 0) (by simp)
-    have hT : T.Exact := by
-      apply (TopCat.Sheaf.exact_iff_stalkFunctor_map_exact T).mpr
-      intro x
-      apply ShortComplex.ab_exact_iff _ |>.mpr
-      intro b _
-      exact hepi x b
-    exact (ShortComplex.exact_iff_epi T rfl).mp hT
-  exact ShortComplex.ShortExact.mk' hexact hm he
-
 section ExtMaps
 
 open CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C] [HasExt.{0} C]
 
-theorem ext_map_add {P F G : C} (f g : F ⟶ G) {n : ℕ} (x : Ext.{0} P F n) :
-    x.comp (Ext.mk₀ (f + g)) (add_zero n) =
-      x.comp (Ext.mk₀ f) (add_zero n) + x.comp (Ext.mk₀ g) (add_zero n) := by
-  rw [Ext.mk₀_add, Ext.comp_add]
-
 theorem ext_map_zero {P F G : C} {n : ℕ} (x : Ext.{0} P F n) :
     x.comp (Ext.mk₀ (0 : F ⟶ G)) (add_zero n) = 0 := by
   rw [Ext.mk₀_zero, Ext.comp_zero]
-
-theorem ext_map_id {P F : C} {n : ℕ} (x : Ext.{0} P F n) :
-    x.comp (Ext.mk₀ (𝟙 F)) (add_zero n) = x :=
-  Ext.comp_mk₀_id x
-
-theorem ext_exact_two {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
-    (y : Ext.{0} P S.X₂ n) (hy : y.comp (Ext.mk₀ S.g) (add_zero n) = 0) :
-    ∃ x : Ext.{0} P S.X₁ n, x.comp (Ext.mk₀ S.f) (add_zero n) = y :=
-  Ext.covariant_sequence_exact₂ P hS y hy
 
 end ExtMaps
 
@@ -650,7 +584,7 @@ theorem cohomologyMap_add {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0}
     (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
     CategoryTheory.Sheaf.H.map (f + g) n x =
       CategoryTheory.Sheaf.H.map f n x + CategoryTheory.Sheaf.H.map g n x :=
-  @ext_map_add (TopCat.Sheaf AddCommGrpCat.{0} X) _ _ (IsGrothendieckAbelian.hasExt _) _ _ _ f g n x
+  CategoryTheory.Sheaf.H.map_add_apply f g x
 
 theorem cohomologyMap_zero {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0} X}
     (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
@@ -660,7 +594,7 @@ theorem cohomologyMap_zero {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0
 theorem cohomologyMap_id {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X}
     (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
     CategoryTheory.Sheaf.H.map (𝟙 F) n x = x :=
-  @ext_map_id (TopCat.Sheaf AddCommGrpCat.{0} X) _ _ (IsGrothendieckAbelian.hasExt _) _ _ n x
+  CategoryTheory.Sheaf.H.map_id_apply x
 
 /-- Exactness of the cohomology sequence at `Hⁿ(S₂)`. -/
 theorem cohomology_exact_two {X : TopCat.{0}}
@@ -881,12 +815,6 @@ def circleArcCoordinates (M : AddCommGrpCat.{0}) :
     CategoryTheory.Sheaf.H.{0} (circleArcs M) 1 →+ (Fin 3 → M) :=
   AddMonoidHom.pi fun e => (arcInteriorCohomology e true M).toAddMonoidHom.comp
     (CategoryTheory.Sheaf.H.map (circleArcπ M e) 1)
-
-theorem circleArcCoordinates_apply (M : AddCommGrpCat.{0})
-    (z : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1) (e : Fin 3) :
-    circleArcCoordinates M z e =
-      arcInteriorCohomology e true M (CategoryTheory.Sheaf.H.map (circleArcπ M e) 1 z) :=
-  rfl
 
 /-- The arc coordinates of the class of one arc. -/
 theorem circleArcCoordinates_ι (M : AddCommGrpCat.{0}) (e e' : Fin 3)
@@ -1856,16 +1784,6 @@ theorem circleArcsMap_comp {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
       (circleArcι_comp_circleArcMap M e))
   exact h1.trans ((arcToCircle_natural e true f).trans h2.symm)
 
-/-- The coefficient map of vertex sequences of the perimeter. -/
-def circleSequenceMap {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
-    circleSequence M ⟶ circleSequence N where
-  τ₁ := circleArcsMap f
-  τ₂ := cellConstantMap (TopCat.of CutCircle) f
-  τ₃ := (closedComplementSequenceMap cutCircleOpenEdges (cellConstantMap (TopCat.of CutCircle) f)).τ₃
-  comm₁₂ := circleArcsMap_comp f
-  comm₂₃ := (closedComplementSequenceMap cutCircleOpenEdges
-    (cellConstantMap (TopCat.of CutCircle) f)).comm₂₃
-
 /-- The arc coordinates are natural in the coefficient group. -/
 theorem arcInteriorCohomology_natural (e : Fin 3) (positive : Bool) {M N : AddCommGrpCat.{0}}
     (f : M ⟶ N) (y : CategoryTheory.Sheaf.H.{0} (arcInteriorSheaf e positive M) 1) :
@@ -1959,11 +1877,6 @@ def cohomologyIsoEquiv {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0} X}
   right_inv x := (cohomologyMap_comp _ _ n x).symm.trans
     ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ n x) e.inv_hom_id).trans (cohomologyMap_id n x))
   map_add' := map_add _
-
-theorem cohomologyIsoEquiv_apply {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0} X} (e : F ≅ G)
-    (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
-    cohomologyIsoEquiv e n x = CategoryTheory.Sheaf.H.map e.hom n x :=
-  rfl
 
 /-- A point of the triangle off its interior lies on the perimeter. -/
 theorem cutDisc_mem_boundary (x : CutDisc) (hx : x ∉ cutDiscInterior) : ∃ i, x.val i = 0 := by
