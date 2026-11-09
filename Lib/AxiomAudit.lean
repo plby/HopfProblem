@@ -18505,3 +18505,188 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_induced
 #check @Geometry.Toric.A2.BaseChart.cofinalRetractions
 #print axioms Geometry.Toric.A2.BaseChart.cofinalRetractions
+/-! ## `Lib.Topology.Sheaves.FiniteSupport.Cohomology`, `Lib.Topology.Sheaves.StalkwiseSectionRange`
+(forward-page N07) -/
+#check @TopCat.Sheaf.FiniteSupport.finiteSkyscraperIso
+#print axioms TopCat.Sheaf.FiniteSupport.finiteSkyscraperIso
+#check @TopCat.Sheaf.FiniteSupport.cohomology_subsingleton
+#print axioms TopCat.Sheaf.FiniteSupport.cohomology_subsingleton
+#check @TopCat.Sheaf.FiniteSupport.cohomologyTwo_map_bijective
+#print axioms TopCat.Sheaf.FiniteSupport.cohomologyTwo_map_bijective
+#check @TopCat.Sheaf.FiniteSupport.cohomologyOne_map_bijective
+#print axioms TopCat.Sheaf.FiniteSupport.cohomologyOne_map_bijective
+#check @TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
+#print axioms TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
+#check @TopCat.Presheaf.globalSection_mem_range_iff_cokernel
+#print axioms TopCat.Presheaf.globalSection_mem_range_iff_cokernel
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison`,
+`Lib.Topology.Sheaves.OpenRestriction.Cohomology` (forward-page N08) -/
+#check @TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit_comp
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit_comp
+#check @TopCat.Sheaf.OpenRestriction.terminalUnit_bijective
+#print axioms TopCat.Sheaf.OpenRestriction.terminalUnit_bijective
+#check @TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv
+#print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv
+#check @TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural
+#print axioms TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization` (forward-page N08a) -/
+#check @TopologicalSpace.OpenCover.FullCech.cochains
+#print axioms TopologicalSpace.OpenCover.FullCech.cochains
+#check @TopologicalSpace.OpenCover.FullCech.differential
+#print axioms TopologicalSpace.OpenCover.FullCech.differential
+#check @TopologicalSpace.OpenCover.FullCech.differential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.differential_apply
+#check @TopologicalSpace.OpenCover.FullCech.coefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.coefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.refine
+#print axioms TopologicalSpace.OpenCover.FullCech.refine
+#check @TopologicalSpace.OpenCover.FullCech.refine_differential
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_differential
+#check @TopologicalSpace.OpenCover.FullCech.refine_coefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_coefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.totalTerm
+#print axioms TopologicalSpace.OpenCover.FullCech.totalTerm
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential
+#check @TopologicalSpace.OpenCover.FullCech.totalComplex
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComplex
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_component
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_component
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_component
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_component
+#check @TopologicalSpace.OpenCover.FullCech.complex
+#print axioms TopologicalSpace.OpenCover.FullCech.complex
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_component
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_component
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNerve` (forward-page N08b) -/
+#check @TopologicalSpace.OpenCover.FullCech.refine_id
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_id
+#check @TopologicalSpace.OpenCover.FullCech.refine_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_comp
+#check @TopologicalSpace.OpenCover.FullCech.prismIndex
+#print axioms TopologicalSpace.OpenCover.FullCech.prismIndex
+#check @TopologicalSpace.OpenCover.FullCech.prismIntersection_le
+#print axioms TopologicalSpace.OpenCover.FullCech.prismIntersection_le
+#check @TopologicalSpace.OpenCover.FullCech.prism
+#print axioms TopologicalSpace.OpenCover.FullCech.prism
+#check @TopologicalSpace.OpenCover.FullCech.prism_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.prism_apply
+#check @TopologicalSpace.OpenCover.FullCech.prism_identity
+#print axioms TopologicalSpace.OpenCover.FullCech.prism_identity
+#check @TopologicalSpace.OpenCover.FullCech.refinementHomotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementHomotopy
+#check @TopologicalSpace.OpenCover.FullCech.coefficientRefinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.coefficientRefinementMap
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined
+#check @TopologicalSpace.OpenCover.FullCech.totalPrism
+#print axioms TopologicalSpace.OpenCover.FullCech.totalPrism
+#check @TopologicalSpace.OpenCover.FullCech.refinementHomotopy_totalPrism
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementHomotopy_totalPrism
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_id
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_id
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+/-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
+#check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
+#print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09, boundary B-N09-1) -/
+#check @TopCat.Sheaf.OrientedSurface.extensionUnit
+#print axioms TopCat.Sheaf.OrientedSurface.extensionUnit
+#check @TopCat.Sheaf.OrientedSurface.extensionUnit_isIso
+#print axioms TopCat.Sheaf.OrientedSurface.extensionUnit_isIso
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward_natural
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward_natural
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward_stalk_isIso
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward_stalk_isIso
+#check @TopCat.Sheaf.OrientedSurface.monodromyRelations
+#print axioms TopCat.Sheaf.OrientedSurface.monodromyRelations
+#check @TopCat.Sheaf.OrientedSurface.coinvariants
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariants
+#check @TopCat.Sheaf.OrientedSurface.coinvariantQuotient
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantQuotient
+#check @TopCat.Sheaf.OrientedSurface.coinvariantQuotient_monodromy
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantQuotient_monodromy
+#check @TopCat.Sheaf.OrientedSurface.cellularTopBoundary
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopBoundary
+#check @TopCat.Sheaf.OrientedSurface.cellularTopCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopCohomology
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1) -/
+#check @TopCat.Sheaf.OrientedSurface.transportSum
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum
+#check @TopCat.Sheaf.OrientedSurface.transportSum_boundary
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_boundary
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_mk
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_mk
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_bijective
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSumEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSumEquiv
+#check @TopCat.Sheaf.OrientedSurface.transportSum_path_independent
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_path_independent
+#check @TopCat.Sheaf.OrientedSurface.coinvariantMap
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantMap
+#check @TopCat.Sheaf.OrientedSurface.coinvariantMap_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantMap_mk
+#check @TopCat.Sheaf.OrientedSurface.transportSum_natural
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09b, boundary B-N09b-1) -/
+#check @TopCat.Sheaf.OrientedSurface.extensionTopMap
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopMap
+#check @TopCat.Sheaf.OrientedSurface.extensionTopMap_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopMap_bijective
+#check @TopCat.Sheaf.OrientedSurface.extensionTopEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopEquiv
+#check @TopCat.Sheaf.OrientedSurface.topComparison
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison
+#check @TopCat.Sheaf.OrientedSurface.topComparison_extension
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_extension
+#check @TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants`,
+`Lib.Topology.Sheaves.Cohomology.SurfacePairing` (forward-page N09c, boundaries B-N09c-1, B-N09c-2) -/
+#check @TopCat.Sheaf.OrientedSurface.cellularCoefficientMap
+#print axioms TopCat.Sheaf.OrientedSurface.cellularCoefficientMap
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_natural
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_natural
+#check @TopCat.Sheaf.OrientedSurface.topComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_natural
+#check @TopCat.Sheaf.OrientedSurface.leftCoefficient_equivariant
+#print axioms TopCat.Sheaf.OrientedSurface.leftCoefficient_equivariant
+#check @TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing
+#check @TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing_mk
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants`,
+`Lib.Topology.Sheaves.Cohomology.SurfacePairing` (forward-page N09d, boundaries B-N09d-1, B-N09d-2) -/
+#check @TopCat.Sheaf.OrientedSurface.rightCoefficient
+#print axioms TopCat.Sheaf.OrientedSurface.rightCoefficient
+#check @TopCat.Sheaf.OrientedSurface.rightCoefficient_equivariant
+#print axioms TopCat.Sheaf.OrientedSurface.rightCoefficient_equivariant
+#check @TopCat.Sheaf.OrientedSurface.coinvariantRightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantRightPairing
+#check @TopCat.Sheaf.OrientedSurface.coinvariantRightPairing_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantRightPairing_mk
+#check @TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism

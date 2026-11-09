@@ -146,6 +146,86 @@ None to Stage 5 or Stages 1–3.
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9771 jobs).`
 - Isolation greps (`--include='*.lean'`): Lib → Shared/Hopf/Center/W4W1/Unused 0; Shared →
   Hopf/Center 0; Center → Hopf 0.
+## Batch 9 — 2026-11-08
+Seat `stage6-forward-page-9`, model Claude Fable 5.1, effort high (implementation seat).
+Branch `seat/stage6-forward-page-9`, base `a82f0aae` (center/native; `a3544ccf` is an ancestor;
+verified `git rev-parse HEAD` before editing).
+Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` through compact
+extracts in `/home/goblin/seats/stage6-forward-page-9/scratch/`.
+| N07 | 9de57ae5 | `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended) | `TopCat.Sheaf.FiniteSupport.{skyscraperAt_isFlasque, toFiniteSkyscraper, finiteSkyscraperIso, cohomology_subsingleton, cohomologyTwo_map_bijective, cohomologyOne_map_bijective}`, `TopCat.Presheaf.{globalSection_mem_range_iff_stalkwise, globalSection_mem_range_iff_cokernel}` |
+| N08 | d92515f1 | `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new), `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended) | `TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification`, `TopCat.Sheaf.OpenRestriction.{terminalUnit, terminalUnit_comp, terminalUnit_bijective, terminalCohomologyEquiv, terminalCohomologyEquiv_natural}` |
+| N08a | 221acfa3 | `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `…/Cech/FullNormalization.lean` (both new) | `TopologicalSpace.OpenCover.FullCech.{cochains, differential, differential_apply, coefficientMap, refine, refine_differential, refine_coefficientMap, totalTerm, totalDifferential, totalComplex, totalDifferential_component, refinementMap, refinementMap_component, complex, toOrdered, toOrdered_component}` |
+| N08b (partial, 14 of 17) | 68ca5418 | `FullRefinement.lean`, `FullNormalization.lean` (appended), `…/Cech/FullNerve.lean` (new) | `…FullCech.{refine_id, refine_comp, prismIndex, prismIntersection_le, prism, prism_apply, prism_identity, refinementHomotopy, totalPrism, refinementHomotopy_totalPrism, refinementMap_id, refinementMap_comp, coefficientRefinementMap, classToRefined}` |
+| N09e | 863d1448 | `Lib/Topology/Sheaves/Cohomology/CoveringDimension.lean` (appended) | `TopCat.SheafCohomology.subsingleton_above_two_of_sphere` |
+| N09 (partial, B-N09-1) | be7aefef | `Lib/Topology/Sheaves/Cohomology/SurfaceCoinvariants.lean` (new) | `TopCat.Sheaf.OrientedSurface.{extensionUnit, extensionUnit_isIso, extensionToPushforward, extensionToPushforward_natural, extensionToPushforward_stalk_isIso, monodromyRelations, coinvariants, coinvariantQuotient, coinvariantQuotient_monodromy, cellularTopBoundary, cellularTopCohomology}` |
+| N09a (partial, B-N09a-1) | 10699579 | same (appended) | `…OrientedSurface.{transportSum, transportSum_boundary, topQuotientSum, topQuotientSum_mk, topQuotientSum_bijective, topQuotientSumEquiv, transportSum_path_independent, coinvariantMap, coinvariantMap_mk, transportSum_natural}` |
+| N09b (partial, B-N09b-1) | 0a628b65 | same (appended) | `…OrientedSurface.{extensionTopMap, extensionTopMap_bijective, extensionTopEquiv, topComparison, topComparison_extension, topComparison_oriented_cell}` |
+| N09c (partial, B-N09c-1, B-N09c-2) | 4347b2bb | same (appended), `Lib/Topology/Sheaves/Cohomology/SurfacePairing.lean` (new) | `…OrientedSurface.{cellularCoefficientMap, topQuotientSum_natural, topComparison_natural, leftCoefficient_equivariant, coinvariantLeftPairing, coinvariantLeftPairing_mk}`, `CategoryTheory.Sheaf.Leray.SingularComparison.{SheafBilinear, leftSectionMorphism}` |
+| N09d (partial, B-N09d-1, B-N09d-2) | d1dbb3a2 | same two files (appended) | `…OrientedSurface.{rightCoefficient, rightCoefficient_equivariant, coinvariantRightPairing, coinvariantRightPairing_mk, transportSum_rightPairing}`, `…SingularComparison.rightSectionMorphism` |
+84 recorded public outputs, all Lib FREE (the N07 row also lists the two helpers `skyscraperAt_isFlasque` and `toFiniteSkyscraper`, which are not recorded outputs). New modules registered in `Lib.lean` and probed in
+`Lib/AxiomAudit.lean`. Nodes N07, N08, N08a, N09e are complete. N08b, N09, N09a, N09b, N09c, N09d
+are partial (every algebraic boundary landed; the open boundaries are listed below). N08c and
+N08d were not started.
+None in the sense of Stage 5/Stages 1–3: no recorded statement was found mismatched, false or
+unprovable. Two inputs could not be supplied within the seat and are recorded as open
+boundaries, with the reason, in `Center/reports/native/FORWARD-PAGE-PROGRESS.md` (Blocked):
+- **Alternation homotopy (N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`,
+  `toOrdered_refinement_homology`; and with them N08c, N08d).** The projection from the full
+  Čech complex to the normalized alternating complex is a quasi-isomorphism only through the
+  chain homotopy between the identity and the alternation projector (Stacks 01FG, Godement
+  II.5.2), an explicit double sum over positions and shuffles whose verification both sources
+  omit. Lib's `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square
+  with `toOrdered` also commutes only up to this homotopy. The statements are correct; the
+  inhabitant is a large self-contained formalisation. The split `complex = image(fromOrdered) ⊕
+  ker(toOrdered)` reduces it to the acyclicity of the cochains vanishing on strictly increasing
+  tuples; Mathlib's Dold–Kan normalisation handles only the consecutive degeneracies.
+- **Surface core geometry (N09 B-N09-2 `SurfaceTop.lean`; and with it B-N09a-2, B-N09b-2,
+  B-N09c-3, B-N09d-3).** `dualSource`, `dualTarget`, `dualIncidence` need that every interior
+  edge of the recorded `SurfaceCore` lies in exactly two triangles with opposite orientations,
+  and `dualCrossing`, `dualTreePaths`, `relativeCellularComparison`, `orientedDiscClass` need the
+  cellular computation of `H²(X, j_! L)` from the triangulation. Both follow from the recorded
+  fields only through the manifold topology of `U` (locally Euclidean plus the embedding of the
+  core). A Stage-5 alternative worth weighing: record the two faces adjacent to each interior
+  edge, with orientation signs, as fields of `SurfaceCore`, so that the dual graph is data and only
+  `relativeCellularComparison` remains a theorem.
+  (nothing needs it). New Lib files carry `set_option warningAsError true` like their neighbours.
+- N07: `toFiniteSkyscraper` is `biproduct.lift` of the skyscraper adjoints of the stalk identities
+  (needs `Abelian.hasFiniteBiproducts` in the body as well as in the type); biproduct preservation
+  over a `Type u` index is derived from finite-product preservation (private helper).
+  `cohomologyTwo_map_bijective` factors `f` through `Abelian.image f`; its two windows of the long
+  exact sequence are a private kernel lemma and Lib's
+  `Ext.postcomp_f_two_bijective_of_subsingleton_quotient`.
+- N08: proved directly on cochains (local bijectivity of a morphism whose sheafification is an
+  isomorphism, via `GrothendieckTopology.W_iff`); Lib's long exact Čech sequence is not used.
+  `OpenRestriction/Cohomology.lean` now imports `Lib.Topology.Sheaves.Cohomology.AddCommGroup`.
+- N08a: the recorded statement of `totalDifferential_component` keeps its `cast (by congr 2 <;>
+  omega)`; the `unnecessarySeqFocus` linter is switched off for that statement only. Helper
+  definitions used in exposed bodies (`degreeCast`, `totalComponent`, `refineTotal`, `evaluate`,
+  `homotopyPrism`, `totalDegreeCast`, `prismHom`) are public, since private names cannot appear
+  in `@[expose]`d definitions.
+- N08b: `totalPrism` is `homotopyPrism` (the recorded body spelled the same map with
+  `AddEquiv.cast`); `refinementHomotopy` has sparse components `prismHom` (a `dite` on
+  `j + 1 = i`). `FullNormalization.lean` imports `Lib.Algebra.Homology.CocycleClass` and
+  `…Cech.Colimit` as recorded.
+- N09e: `CoveringDimension.lean` gains the imports `Lib.Topology.Dimension.SphereTwo` (covering
+  dimension of the sphere) and the three recorded Mathlib modules. The two composite identities
+  of the Čech-to-Ext delta morphisms are read off degreewise with `congrArg`, because the
+  `TopCat.Sheaf` statements do not rewrite under the `Sheaf` instances.
+- N09: `extensionUnit_isIso` is proved stalkwise (private `extensionUnit_hom`,
+  `presheafStalkIso_inv_germ`, `stalkFunctor_map_whiskerLeft`); `extensionToPushforward`
+  keeps the recorded body. `cellularTopBoundary` keeps the recorded structure body.
+- N09a: `topQuotientSum_bijective` through two private lemmas (`transportSum_single`,
+  `cellularTopBoundary_single`) and an inner subgroup of the group elements realising the
+  monodromy relation at the base face.
+- N09c: in `cellularCoefficientMap` the recorded `QuotientAddGroup.map` body is kept, its
+  obligation proved by `Pi.apply_single`; `topComparison_natural` uses `H.map_comp_apply`
+  through a `calc` with `congrArg`. `SurfacePairing.lean` imports the recorded modules of both
+  B-N09c-2 and B-N09d-2 (`Mathlib.LinearAlgebra.BilinearMap` in addition).
+### Final checks (at d1dbb3a2)
+  `Build completed successfully (10232 jobs).` No `sorryAx` in either audit.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9775 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib → Shared/Hopf/Center/W4W1/Unused 0 (no other tree
+  was touched).
 - `git diff --check a82f0aae HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
   `ratchet PASS: 38 <= baseline 1648`.
 - Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
@@ -195,3 +275,9 @@ None. No boundary was stopped. N05a/N05b: their records consume no cusp-fibre de
   use only `[propext, Quot.sound]`).
 Emotional state: +85 (ten green boundaries; the degree-zero germ chase was the fun part: every
 map in the square turned out to be "read the value of a locally constant function at `y`").
+Emotional state: +82 (two long combinatorial proofs that closed, two honest stops; the
+alternation homotopy and the surface core are recorded for the next hand, not papered over).
+What I enjoyed most: the prism identity. Reducing the homotopy between two refinement maps to a
+single cancellation law for an arbitrary function on tuples, with the off-diagonal terms paired
+by one piecewise bijection and the two diagonals telescoping to the ends of the prism, turned a
+page of sign bookkeeping into a lemma that said what it meant.

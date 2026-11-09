@@ -140,3 +140,91 @@ first half of N03e. A node listed under Done without a hash is the commit that c
   fibre, locally path connected as locally contractible; a singular `0`-cocycle is constant, its
   values at two points agreeing by the coboundary condition on the `1`-simplex of a path, so the
   constant `0`-cochains represent `H⁰_sing(S; ℤ)` faithfully — `constantClass_bijective`).
+# Forward-page Stage 6 — batch 9 progress
+Branch `seat/stage6-forward-page-9`, base `a82f0aae` (center/native; `a3544ccf` is an ancestor).
+Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at start).
+Order: N07, N08, N08a, N08b, N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e (one commit per node). A
+node listed under Done without a hash is the commit that carries that line.
+- N07: 9de57ae5 — `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new),
+  `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended)
+- N08: d92515f1 — `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new),
+  `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended)
+- N08a: 221acfa3 — `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean` (both new)
+- N09e: `Lib/Topology/Sheaves/Cohomology/CoveringDimension.lean` (appended)
+- N08b, partial (14 of 17 outputs): `FullRefinement.lean` appended (B-N08b-1 complete: `refine_id`,
+  `refine_comp`, `prismIndex`, `prismIntersection_le`, `prism`, `prism_apply`, `prism_identity`,
+  `refinementHomotopy`), `FullNerve.lean` new (B-N08b-3 complete: `totalPrism`,
+  `refinementHomotopy_totalPrism`, `refinementMap_id`, `refinementMap_comp`), `FullNormalization.lean`
+  appended (B-N08b-2 partial: `coefficientRefinementMap`, `classToRefined` landed; `toOrdered_quasiIso`,
+  `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` open, see Blocked).
+- N09, partial: `Lib/Topology/Sheaves/Cohomology/SurfaceCoinvariants.lean` (new; B-N09-1 complete:
+  `extensionUnit`, `extensionUnit_isIso`, `extensionToPushforward`, `extensionToPushforward_natural`,
+  `extensionToPushforward_stalk_isIso`, `monodromyRelations`, `coinvariants`, `coinvariantQuotient`,
+  `coinvariantQuotient_monodromy`, `cellularTopBoundary`, `cellularTopCohomology`); B-N09-2
+  (`SurfaceTop.lean`) open, see Blocked.
+- N09a, partial: `SurfaceCoinvariants.lean` appended (B-N09a-1 complete: `transportSum`,
+  `transportSum_boundary`, `topQuotientSum`, `topQuotientSum_mk`, `topQuotientSum_bijective`,
+  `topQuotientSumEquiv`, `transportSum_path_independent`, `coinvariantMap`, `coinvariantMap_mk`,
+  `transportSum_natural`); B-N09a-2 open, see Blocked.
+- N09b, partial: `SurfaceCoinvariants.lean` appended (B-N09b-1 complete: `extensionTopMap`,
+  `extensionTopMap_bijective`, `extensionTopEquiv`, `topComparison`, `topComparison_extension`,
+  `topComparison_oriented_cell`); B-N09b-2 open, see Blocked.
+- N09c, partial: `SurfaceCoinvariants.lean` appended (B-N09c-1 complete: `cellularCoefficientMap`,
+  `topQuotientSum_natural`, `topComparison_natural`, `leftCoefficient_equivariant`,
+  `coinvariantLeftPairing`, `coinvariantLeftPairing_mk`), `SurfacePairing.lean` new (B-N09c-2
+  complete: `SheafBilinear`, `leftSectionMorphism`); B-N09c-3 open, see Blocked.
+- N09d, partial: `SurfaceCoinvariants.lean` appended (B-N09d-1 complete: `rightCoefficient`,
+  `rightCoefficient_equivariant`, `coinvariantRightPairing`, `coinvariantRightPairing_mk`,
+  `transportSum_rightPairing`), `SurfacePairing.lean` appended (B-N09d-2 complete:
+  `rightSectionMorphism`); B-N09d-3 open, see Blocked.
+- nothing further in this batch is reachable without the two blocked inputs (the algebraic boundaries, which
+  depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
+- N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
+  them N08c, N08d: all three need the chain homotopy between the
+  identity of the full Čech complex and the alternation projector (Stacks 01FG, Godement II.5.2;
+  the explicit formula is a double sum over positions and shuffles, whose verification both sources
+  omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
+  mismatch. `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square with
+  `toOrdered` commutes only up to exactly this homotopy.
+- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3:
+  `dualSource`/`dualTarget`/`dualIncidence` need that every interior edge of `SurfaceCore` lies in
+  exactly two coherently oriented triangles, and `dualCrossing`, `dualTreePaths`,
+  `relativeCellularComparison`, `orientedDiscClass` need the cellular computation of `H²(X, j_! L)`;
+  both follow from the recorded fields only through the manifold topology of `U`. Stage-5
+  alternative: record adjacency as data (see FORWARD-PAGE-STAGE6.md, "Returns").
+- The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.
+- N07: `finiteSkyscraperIso` is `asIso` of the comparison `toFiniteSkyscraper` (`biproduct.lift` of the
+  skyscraper adjoints of the identities of the stalks), an isomorphism on every stalk. Biproduct
+  preservation over a `Type u` index for an additive functor is obtained from finite-product
+  preservation (`preservesBiproductsOfShape_of_additive`, private). `cohomologyTwo_map_bijective`
+  factors `f` through `Abelian.image f`; the kernel window of the long exact sequence is the private
+  `hMap_bijective_of_subsingleton_kernel`, the cokernel window is Lib's
+  `Ext.postcomp_f_two_bijective_of_subsingleton_quotient` (elaborated before `exact`: unifying it
+  against the expected type first unfolds `Ext` and times out).
+- N08: the presheaf comparison is proved directly on cochains (Godement II.5.10): a morphism whose
+  sheafification is an isomorphism is locally bijective (`GrothendieckTopology.W_iff`,
+  `W.isLocallyInjective`, `W.isLocallySurjective`), its sectionwise kernel and cokernel presheaves
+  are locally zero, and `exists_refinement_pullback_eq_zero_of_isLocallyZero_of_isZero_empty` kills
+  their cochains on refinements. Lib's long exact Čech sequence is for sheaf sequences and is not
+  used. `terminalCohomologyEquiv` follows the recorded body; the file now imports
+  `Lib.Topology.Sheaves.Cohomology.AddCommGroup` for the group structure on `Sheaf.H`.
+- N08a: the full complex is built pointwise on functions of index tuples; d² = 0 follows the pair
+  bijection of the ordered proof (`Fin.removeNth_removeNth_eq_swap`). Degree transports in the total
+  complex are a `subst`-defined `degreeCast` with commutation lemmas; the recorded
+  `totalDifferential_component` keeps its `cast (by congr 2 <;> omega)` (the `unnecessarySeqFocus`
+  linter is switched off for that statement only). Helper definitions used in exposed bodies
+  (`degreeCast`, `totalComponent`, `refineTotal`, `evaluate`) are public; private names cannot
+  appear in `@[expose]`d definitions.
+- N08b: `prism_identity` is reduced to a combinatorial identity for an arbitrary function on tuples
+  (`prism_sum_identity`, private): the off-diagonal terms cancel through the piecewise pair bijection
+  on `Fin (a + 1) × Fin (a + 2)`, the two diagonals telescope to the two ends of the prism. The
+  homotopy `refinementHomotopy` has sparse components `prismHom` (a `dite` on `j + 1 = i`) whose
+  value is the negative of `homotopyPrism` transported by `totalDegreeCast`; `totalPrism` is
+  `homotopyPrism`. `classToRefined` follows the recorded body with the cocycle condition read off
+  `complex_d`.
+- N09e: covering dimension of the sphere from `SphereTwo.hasCoveringDimensionLE_two_of_homeomorph`,
+  Čech vanishing from `cechCohomology_isZero_of_coveringDimensionLE`, transport to `Sheaf.H` through
+  the component at `F` of `cechCohomologyToExt`, which is an isomorphism because the two delta
+  morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
+  composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
+  statements do not rewrite under the `Sheaf` instances).
