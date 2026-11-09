@@ -53,3 +53,38 @@ theorem independentLowTotal_zero :
     (totalCohomologyAddEquiv_zero 2).toAddMonoidHom fun r m => map_zsmul _ r m
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The Euclidean charts of `X₀`: its real model is a six-dimensional real normed space, linearly
+homeomorphic to `ℝ⁶`. -/
+@[instance_reducible]
+def nativeEuclideanChart : ChartedSpace (EuclideanSpace ℝ (Fin 6)) (closedCenter.Space 0) :=
+  by
+  let e : closedCenter.Model ≃L[ℝ] EuclideanSpace ℝ (Fin 6) :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp [closedCenter.finrank_model])
+  letI : ChartedSpace (EuclideanSpace ℝ (Fin 6)) closedCenter.Model :=
+    e.toHomeomorph.isOpenEmbedding.singletonChartedSpace
+  exact ChartedSpace.comp (EuclideanSpace ℝ (Fin 6)) closedCenter.Model (closedCenter.Space 0)
+
+/-- An integral orientation of the simply connected six-manifold `X₀`. -/
+def nativeOrientation_zero :
+    letI := nativeEuclideanChart
+    ManifoldOrientation.Orientation (closedCenter.Space 0) 6 :=
+  letI := nativeEuclideanChart
+  haveI : SimplyConnectedSpace (closedCenter.Space 0) := toric_simplyConnectedSpace_zero
+  Classical.choice (ManifoldOrientation.isOrientable_of_simplyConnectedSpace
+    (M := closedCenter.Space 0) (by norm_num))
+
+/-- The four cap maps `H^k(X₀) → H_{6-k}(X₀)`, `k = 1, …, 4`, are surjective (Poincaré duality). -/
+theorem nativeFourCapSurjections :
+    letI := nativeEuclideanChart
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) nativeOrientation_zero 1 5 (by norm_num)) ∧
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) nativeOrientation_zero 2 4 (by norm_num)) ∧
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) nativeOrientation_zero 3 3 (by norm_num)) ∧
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) nativeOrientation_zero 4 2 (by norm_num)) :=
+  letI := nativeEuclideanChart
+  PoincareDuality.fourCapSurjections_of_isPoincareDuality nativeOrientation_zero
+    (PoincareDuality.isPoincareDuality (by norm_num) nativeOrientation_zero)
+
+end Center.Native.Homology

@@ -34,9 +34,10 @@ hash is the commit that carries that line.
 - H09-N09as (N09as, `Lib/Topology/Sheaves/PrincipalCoverLocalSystem/Comparison.lean`)
 - H19 (N22, `Center/Native/HomologyReceipts.lean`)
 - H23 (N24, `Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean`)
+- H25 (N24b)
 
 ## In progress
-- H25 (N24b)
+- (all ready boundaries done; remaining boundaries wait on suppliers)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

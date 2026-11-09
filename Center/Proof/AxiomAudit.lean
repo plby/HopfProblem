@@ -6049,3 +6049,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero_toEquiv
 #check @Center.Native.Homology.independentLowTotal_zero
 #print axioms Center.Native.Homology.independentLowTotal_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N24b) -/
+#check @Center.Native.Homology.nativeEuclideanChart
+#print axioms Center.Native.Homology.nativeEuclideanChart
+#check @Center.Native.Homology.nativeOrientation_zero
+#print axioms Center.Native.Homology.nativeOrientation_zero
+#check @Center.Native.Homology.nativeFourCapSurjections
+#print axioms Center.Native.Homology.nativeFourCapSurjections
