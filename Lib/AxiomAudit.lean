@@ -17845,6 +17845,26 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_apply_of_isBoundaryLift
 #check @TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_representative
 #print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_representative
+#check @TopologicalSpace.OpenCover.FullCech.shortExact_δ_homologyπ
+#print axioms TopologicalSpace.OpenCover.FullCech.shortExact_δ_homologyπ
+#check @TopologicalSpace.OpenCover.FullCech.δ_inv_naturality
+#print axioms TopologicalSpace.OpenCover.FullCech.δ_inv_naturality
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_apply_of_comp_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_apply_of_comp_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence_δ_of_isBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalSequence_δ_of_isBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.sheafificationUnit_comp_counit
+#print axioms TopologicalSpace.OpenCover.FullCech.sheafificationUnit_comp_counit
+#check @TopologicalSpace.OpenCover.FullCech.toRefinedTotal_comp_sheafTotalComparison
+#print axioms TopologicalSpace.OpenCover.FullCech.toRefinedTotal_comp_sheafTotalComparison
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentationMap
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentationMap
+#check @TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_compare
+#print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_compare
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere

@@ -12,7 +12,9 @@ public import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
 public import Lib.Topology.Sheaves.Cohomology.Cech.Hypercohomology
 public import Lib.Topology.Sheaves.Cohomology.Cech.LocalLifting
 public import Lib.Topology.Sheaves.Cohomology.Cech.TotalComparison
+public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Data.Int.ConditionallyCompleteOrder
@@ -46,6 +48,7 @@ complexes of sheaves, short exact when the rows are split.
 * `sheafTotalComparison`, `sectionSequence`
 * `IsSectionwiseShortExact`, `IsBoundaryLift`
 * `IsSectionwiseShortExact.totalBoundary`, `refinedTotalBoundary`
+* `IsSectionwiseShortExact.totalSequence`, `sectionAugmentationMap`
 
 ## Main results
 
@@ -54,6 +57,8 @@ complexes of sheaves, short exact when the rows are split.
 * `refinedTotalBoundary_apply_of_isBoundaryLift`, `refinedTotalBoundary_representative`: the
   connecting map on representatives.
 * `twoTotalBoundary_compare`: two comparison squares for connecting maps compose.
+* `refinedTotalBoundary_compare`: the comparison maps with the global sections of injective
+  resolutions intertwine the connecting maps.
 
 ## References
 
@@ -825,5 +830,271 @@ theorem refinedTotalBoundary_representative {X : TopCat.{u}} [CompactSpace X] [T
       ((totalComplex U.family (underlyingComplex S.X₁)).homologyπ (n + 1) za) :=
   refinedTotalBoundary_apply_of_isBoundaryLift S hS bound hbound n zz (Refinement.refl U.family) b a
     ⟨(hb.trans hzz.symm).trans (refinementMap_refl_apply U _ n _).symm, ha⟩ za hza
+
+section Connecting
+
+/-- The identity functor, regarded as the forgetful functor of abelian groups. -/
+@[reducible] private def selfForget' : HasForget₂ AddCommGrpCat.{u} AddCommGrpCat.{u} where
+  forget₂ := 𝟭 _
+  forget_comp := rfl
+
+attribute [local instance] selfForget'
+
+private theorem selfForget'_additive : (forget₂ AddCommGrpCat.{u} AddCommGrpCat.{u}).Additive :=
+  inferInstanceAs (𝟭 AddCommGrpCat.{u}).Additive
+
+attribute [local instance] selfForget'_additive
+
+private theorem selfForget'_preservesHomology :
+    (forget₂ AddCommGrpCat.{u} AddCommGrpCat.{u}).PreservesHomology :=
+  inferInstanceAs (𝟭 AddCommGrpCat.{u}).PreservesHomology
+
+attribute [local instance] selfForget'_preservesHomology
+
+/-- The connecting map of a short exact sequence of cochain complexes of abelian groups on the
+class of a cycle `z`: if `b` lifts `z` and `D b` is the image of the cycle `a`, the class of `z`
+goes to the class of `a`. -/
+theorem shortExact_δ_homologyπ {T : ShortComplex (CochainComplex AddCommGrpCat.{u} ℤ)}
+    (hT : T.ShortExact) (n : ℤ) (z : T.X₃.cycles n) (b : T.X₂.X n) (a : T.X₁.cycles (n + 1))
+    (hb : T.g.f n b = T.X₃.iCycles n z)
+    (ha : T.f.f (n + 1) (T.X₁.iCycles (n + 1) a) = T.X₂.d n (n + 1) b) :
+    hT.δ n (n + 1) rfl (T.X₃.homologyπ n z) = T.X₁.homologyπ (n + 1) a := by
+  have h := hT.δ_apply n (n + 1) rfl (T.X₃.iCycles n z) (d_iCycles_apply _ n (n + 1) z) b hb
+    (T.X₁.iCycles (n + 1) a) ha (n + 1 + 1) (CochainComplex.next ℤ (n + 1))
+  have e₃ : T.X₃.cyclesMk (C := AddCommGrpCat.{u}) (T.X₃.iCycles n z) (n + 1)
+      ((ComplexShape.up ℤ).next_eq' rfl) (d_iCycles_apply _ n (n + 1) z) = z :=
+    iCycles_injective _ n (HomologicalComplex.i_cyclesMk T.X₃ (C := AddCommGrpCat.{u}) _ _ _ _)
+  have e₁ : T.X₁.cyclesMk (C := AddCommGrpCat.{u}) (T.X₁.iCycles (n + 1) a) (n + 1 + 1)
+      (CochainComplex.next ℤ (n + 1))
+      (ShortComplex.ShortExact.d_eq_zero_of_f_eq_d_apply hT _ _ b _ ha _) = a :=
+    iCycles_injective _ (n + 1)
+      (HomologicalComplex.i_cyclesMk T.X₁ (C := AddCommGrpCat.{u}) _ _ _ _)
+  rw [e₃, e₁] at h
+  exact h
+
+end Connecting
+
+/-- The connecting maps of two short exact sequences of cochain complexes of abelian groups
+related by a morphism which is an isomorphism on the homology of the outer terms. -/
+theorem δ_inv_naturality {S₁ S₂ : ShortComplex (CochainComplex AddCommGrpCat.{u} ℤ)} (φ : S₁ ⟶ S₂)
+    (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact) (n : ℤ)
+    (h₁ : IsIso (HomologicalComplex.homologyMap φ.τ₁ (n + 1)))
+    (h₃ : IsIso (HomologicalComplex.homologyMap φ.τ₃ n)) :
+    inv (HomologicalComplex.homologyMap φ.τ₃ n) ≫ hS₁.δ n (n + 1) rfl =
+      hS₂.δ n (n + 1) rfl ≫ inv (HomologicalComplex.homologyMap φ.τ₁ (n + 1)) := by
+  rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv]
+  exact HomologicalComplex.HomologySequence.δ_naturality φ hS₁ hS₂ n (n + 1) rfl
+
+section Generic
+
+variable {X : TopCat.{u}} {K₁ K₂ K₃ : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ}
+  {f : K₁ ⟶ K₂} {g : K₂ ⟶ K₃}
+
+/-- Change of coefficients along two composites agreeing as morphisms of complexes, on
+elements. -/
+theorem totalCoefficientMap_apply_of_comp_eq
+    {L₁ L₂ L₃ : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ}
+    {φ₁ : K₁ ⟶ L₁} {ψ₁ : L₁ ⟶ L₃} {φ₂ : K₁ ⟶ L₂} {ψ₂ : L₂ ⟶ L₃} (h : φ₁ ≫ ψ₁ = φ₂ ≫ ψ₂)
+    (V : SetOpenCover X) (k : ℤ) (x : (totalComplex V.family K₁).X k) :
+    (totalCoefficientMap ψ₁ V).f k ((totalCoefficientMap φ₁ V).f k x) =
+      (totalCoefficientMap ψ₂ V).f k ((totalCoefficientMap φ₂ V).f k x) := by
+  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← HomologicalComplex.comp_f,
+    ← HomologicalComplex.comp_f, ← totalCoefficientMap_comp, ← totalCoefficientMap_comp, h]
+
+/-- The sequence of total complexes `Tot C(𝒱, K₁) → Tot C(𝒱, K₂) → Tot C(𝒱, K₃)` of a
+sectionwise short exact sequence. -/
+def IsSectionwiseShortExact.totalSequence (hE : IsSectionwiseShortExact f g) (V : SetOpenCover X) :
+    ShortComplex (CochainComplex AddCommGrpCat.{u} ℤ) :=
+  ShortComplex.mk (totalCoefficientMap f V) (totalCoefficientMap g V) (by
+    apply HomologicalComplex.hom_ext
+    intro k
+    apply AddCommGrpCat.hom_ext
+    refine AddMonoidHom.ext fun x => ?_
+    exact hE.totalCoefficient_totalCoefficient V k x)
+
+/-- If the second map has a degreewise section, the sequence of total complexes is short exact. -/
+theorem IsSectionwiseShortExact.totalSequence_shortExact (hE : IsSectionwiseShortExact f g)
+    (σ : ∀ j, K₃.X j ⟶ K₂.X j) (hσ : ∀ j, σ j ≫ g.f j = 𝟙 _) (V : SetOpenCover X) :
+    (hE.totalSequence V).ShortExact := by
+  apply HomologicalComplex.shortExact_of_degreewise_shortExact
+  intro k
+  have hmono : Mono ((hE.totalSequence V).map
+      (HomologicalComplex.eval AddCommGrpCat.{u} (ComplexShape.up ℤ) k)).f :=
+    (AddCommGrpCat.mono_iff_injective _).2 (hE.totalCoefficientMap_injective V k)
+  have hepi : Epi ((hE.totalSequence V).map
+      (HomologicalComplex.eval AddCommGrpCat.{u} (ComplexShape.up ℤ) k)).g := by
+    refine (AddCommGrpCat.epi_iff_surjective _).2 fun (c : totalTerm V.family K₃ k) => ?_
+    refine ⟨DFinsupp.mapRange (fun p => coefficientMap V.family (σ (k - p)) p)
+      (fun p => map_zero _) c, DFinsupp.ext fun p => funext fun i => ?_⟩
+    change totalCoefficient V.family g k _ p i = c p i
+    rw [totalCoefficient_apply, DFinsupp.mapRange_apply]
+    have e := congrArg (fun φ => φ.app (op (IndexTuple.intersection V.family i)) (c p i))
+      (hσ (k - p))
+    exact e
+  refine ShortComplex.ShortExact.mk' ?_ hmono hepi
+  refine (ShortComplex.ab_exact_iff _).2 fun y hy => ?_
+  exact hE.exists_totalCoefficientMap_eq V k y hy
+
+/-- **The connecting map of total complexes on representatives.** For a morphism of sectionwise
+short exact sequences `K → L` with `L` degreewise split, and lift data `(b, a)` of a total cocycle
+`z` on a refinement `𝒱`, the connecting map of `Tot C(𝒱, L)` sends the class of the image of
+`z` to the class of the image of `a`. -/
+theorem IsSectionwiseShortExact.totalSequence_δ_of_isBoundaryLift
+    {L₁ L₂ L₃ : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ}
+    {f' : L₁ ⟶ L₂} {g' : L₂ ⟶ L₃} (hE' : IsSectionwiseShortExact f' g')
+    (σ : ∀ j, L₃.X j ⟶ L₂.X j) (hσ : ∀ j, σ j ≫ g'.f j = 𝟙 _)
+    (α₁ : K₁ ⟶ L₁) (α₂ : K₂ ⟶ L₂) (α₃ : K₃ ⟶ L₃) (h₁₂ : f ≫ α₂ = α₁ ≫ f')
+    (h₂₃ : g ≫ α₃ = α₂ ≫ g') {n : ℤ} {U : SetOpenCover X}
+    (z : (totalComplex U.family K₃).cycles n) {V : SetOpenCover X}
+    (r : Refinement V.family U.family) (b : (totalComplex V.family K₂).X n)
+    (a : (totalComplex V.family K₁).X (n + 1))
+    (h : IsBoundaryLift f g r n ((totalComplex U.family K₃).iCycles n z) b a)
+    (za : (totalComplex V.family K₁).cycles (n + 1))
+    (hza : (totalComplex V.family K₁).iCycles (n + 1) za = a) :
+    (hE'.totalSequence_shortExact σ hσ V).δ n (n + 1) rfl
+        (HomologicalComplex.homologyMap (totalCoefficientMap α₃ V) n
+          (HomologicalComplex.homologyMap (refinementMap r K₃) n
+            ((totalComplex U.family K₃).homologyπ n z))) =
+      HomologicalComplex.homologyMap (totalCoefficientMap α₁ V) (n + 1)
+        ((totalComplex V.family K₁).homologyπ (n + 1) za) := by
+  rw [homologyMap_homologyπ_apply, homologyMap_homologyπ_apply, homologyMap_homologyπ_apply]
+  refine shortExact_δ_homologyπ (hE'.totalSequence_shortExact σ hσ V) n _
+    ((totalCoefficientMap α₂ V).f n b) _ ?_ ?_
+  · change (totalCoefficientMap g' V).f n ((totalCoefficientMap α₂ V).f n b) =
+      (totalComplex V.family L₃).iCycles n _
+    rw [iCycles_cyclesMap_apply, iCycles_cyclesMap_apply,
+      ← totalCoefficientMap_apply_of_comp_eq h₂₃, h.1]
+  · change (totalCoefficientMap f' V).f (n + 1) ((totalComplex V.family L₁).iCycles (n + 1) _) =
+      (totalComplex V.family L₂).d n (n + 1) ((totalCoefficientMap α₂ V).f n b)
+    rw [iCycles_cyclesMap_apply, hza, ← totalCoefficientMap_apply_of_comp_eq h₁₂, h.2,
+      hom_f_d_apply]
+
+end Generic
+
+/-! ## Comparison of the connecting maps -/
+
+/-- The unit of sheafification followed by the underlying counit is the identity, for a complex
+of sheaves. -/
+theorem sheafificationUnit_comp_counit {X : TopCat.{u}}
+    (K : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) :
+    sheafificationUnit (underlyingComplex K) ≫
+      ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        (sheafificationCounitIso K).hom = 𝟙 _ := by
+  refine HomologicalComplex.hom_ext _ _ fun n => ?_
+  exact (sheafificationAdjunction (Opens.grothendieckTopology X) AddCommGrpCat.{u}).right_triangle_components
+    (K.X n)
+
+/-- On one cover the comparison `H^n_ref(K) → H^n(Γ(X, J))` of a complex of sheaves is
+`H^n(aug_J)⁻¹ ∘ H^n(C(𝒰, g))`. -/
+theorem toRefinedTotal_comp_sheafTotalComparison {X : TopCat.{u}} [CompactSpace X] [T2Space X]
+    (K J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : K ⟶ J) [QuasiIso g]
+    (bK bJ : ℤ) (hK : ∀ n, n < bK → IsZero (K.X n))
+    (hJ : ∀ n, n < bJ → IsZero (J.X n)) (hI : ∀ n, Injective (J.X n)) (n : ℤ)
+    (U : SetOpenCover X) :
+    toRefinedTotal (underlyingComplex K) n U ≫ sheafTotalComparison K J g bK bJ hK hJ hI n =
+      HomologicalComplex.homologyMap (totalCoefficientMap
+        (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g)
+          U) n ≫
+      @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) n)
+        (sectionAugmentation_isIso J bJ hJ hI U n) := by
+  have e : sheafificationUnit (underlyingComplex K) ≫
+      ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        ((sheafificationCounitIso K).hom ≫ g) =
+      ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g := by
+    refine (congrArg (fun ψ => sheafificationUnit (underlyingComplex K) ≫ ψ)
+      (Functor.map_comp _ _ _)).trans ((Category.assoc _ _ _).symm.trans ?_)
+    exact (congrArg (fun ψ => ψ ≫ ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+      (ComplexShape.up ℤ)).map g) (sheafificationUnit_comp_counit K)).trans (Category.id_comp _)
+  have : QuasiIso ((sheafificationCounitIso K).hom ≫ g) := by infer_instance
+  refine (totalComparison_on_cover (underlyingComplex K) bK
+    (by intro n hn; exact (TopCat.Sheaf.forget AddCommGrpCat.{u} X).map_isZero (hK n hn))
+    (by intro n; exact (TopCat.Sheaf.isTerminalOfEmpty (K.X n)).isZero)
+    J ((sheafificationCounitIso K).hom ≫ g) bJ hJ hI n U).trans ?_
+  exact congrArg (fun ψ => HomologicalComplex.homologyMap (totalCoefficientMap ψ U) n ≫
+    @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) n)
+      (sectionAugmentation_isIso J bJ hJ hI U n)) e
+
+/-- The augmentations `Γ(X, J) → Tot C(𝒱, J)` form a morphism from the sequence of global
+sections of a short complex of complexes of sheaves to the sequence of total complexes. -/
+def sectionAugmentationMap {X : TopCat.{u}}
+    (J : ShortComplex (CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ))
+    (hE : IsSectionwiseShortExact
+      (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map J.f)
+      (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map J.g))
+    (V : SetOpenCover X) : sectionSequence J ⟶ hE.totalSequence V where
+  τ₁ := sectionAugmentation J.X₁ V
+  τ₂ := sectionAugmentation J.X₂ V
+  τ₃ := sectionAugmentation J.X₃ V
+  comm₁₂ := sectionAugmentation_naturality J.f V
+  comm₂₃ := sectionAugmentation_naturality J.g V
+
+/-- **The connecting maps of refined total cohomology and of global sections of injective
+resolutions agree.** For degreewise quasi-isomorphisms `α : S → J` from a short exact sequence of
+bounded below complexes of sheaves to a short exact sequence of bounded below injective complexes
+with degreewise split rows, the comparison maps intertwine the connecting map of refined total
+cohomology with the connecting map of the global sections of `J`. -/
+theorem refinedTotalBoundary_compare {X : TopCat.{u}} [CompactSpace X] [T2Space X] (S : ShortComplex (CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)) (hS : S.ShortExact)
+    (bound : ℤ) (hbound : ∀ k, k < bound → IsZero (S.X₁.X k) ∧ IsZero (S.X₂.X k) ∧ IsZero (S.X₃.X k)) (J : ShortComplex (CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)) (hJsplit : ∀ n : ℤ, (ShortComplex.map J (HomologicalComplex.eval (TopCat.Sheaf AddCommGrpCat.{u} X) (ComplexShape.up ℤ) n)).Splitting)
+    (α : S ⟶ J) [QuasiIso α.τ₁] [QuasiIso α.τ₂] [QuasiIso α.τ₃]
+    (jbound : ℤ) (hJbound : ∀ k, k < jbound → IsZero (J.X₁.X k) ∧ IsZero (J.X₂.X k) ∧ IsZero (J.X₃.X k))
+    (hJI : ∀ k, Injective (J.X₁.X k) ∧ Injective (J.X₂.X k) ∧ Injective (J.X₃.X k)) (n : ℤ) :
+    refinedTotalBoundary S hS bound hbound n ≫ sheafTotalComparison S.X₁ J.X₁ α.τ₁ bound jbound (fun k hk => (hbound k hk).1) (fun k hk => (hJbound k hk).1) (fun k => (hJI k).1) (n + 1) =
+      sheafTotalComparison S.X₃ J.X₃ α.τ₃ bound jbound (fun k hk => (hbound k hk).2.2) (fun k hk => (hJbound k hk).2.2) (fun k => (hJI k).2.2) n ≫ (sectionSequence_shortExact J hJsplit).δ n (n + 1) rfl := by
+  let F := (TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)
+  have hJ : J.ShortExact :=
+    HomologicalComplex.shortExact_of_degreewise_shortExact J (fun k => (hJsplit k).shortExact)
+  let hE := isSectionwiseShortExact_of_shortExact hS bound (fun k hk => (hbound k hk).2.2)
+  let hE' := isSectionwiseShortExact_of_shortExact hJ jbound (fun k hk => (hJbound k hk).2.2)
+  let σ : ∀ j, (underlyingComplex J.X₃).X j ⟶ (underlyingComplex J.X₂).X j :=
+    fun j => (TopCat.Sheaf.forget AddCommGrpCat.{u} X).map (hJsplit j).s
+  have hσ : ∀ j, σ j ≫ (F.map J.g).f j = 𝟙 _ := fun j =>
+    ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).map_comp _ _).symm.trans
+      ((congrArg (TopCat.Sheaf.forget AddCommGrpCat.{u} X).map (hJsplit j).s_g).trans
+        ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).map_id _))
+  have h₁₂ : F.map S.f ≫ F.map α.τ₂ = F.map α.τ₁ ≫ F.map J.f := by
+    rw [← F.map_comp, ← F.map_comp, α.comm₁₂]
+  have h₂₃ : F.map S.g ≫ F.map α.τ₃ = F.map α.τ₂ ≫ F.map J.g := by
+    rw [← F.map_comp, ← F.map_comp, α.comm₂₃]
+  apply colimit.hom_ext
+  intro U
+  refine (Category.assoc _ _ _).symm.trans (Eq.trans ?_ (Category.assoc _ _ _))
+  refine (congrArg (fun ψ => ψ ≫ _)
+    (toRefinedTotal_comp_refinedTotalBoundary S hS bound hbound n U)).trans ?_
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun x => ?_
+  obtain ⟨z, rfl⟩ := homologyπ_surjective _ n x
+  obtain ⟨V, s, b, a, h⟩ := hE.exists_isBoundaryLift n _ (d_iCycles_apply _ n (n + 1) z) U
+    (Refinement.refl _)
+  obtain ⟨za, hza⟩ := exists_iCycles_eq _ (n + 1) a (h.d_eq_zero hE)
+  have hT := hE'.totalSequence_shortExact σ hσ V
+  have hδ := hE'.totalSequence_δ_of_isBoundaryLift σ hσ (F.map α.τ₁) (F.map α.τ₂)
+    (F.map α.τ₃) h₁₂ h₂₃ z _ b a h za hza
+  have hnat := ConcreteCategory.congr_hom (δ_inv_naturality (sectionAugmentationMap J hE' V)
+    (sectionSequence_shortExact J hJsplit) hT n
+    (sectionAugmentation_isIso J.X₁ jbound (fun k hk => (hJbound k hk).1) (fun k => (hJI k).1) V
+      (n + 1))
+    (sectionAugmentation_isIso J.X₃ jbound (fun k hk => (hJbound k hk).2.2) (fun k => (hJI k).2.2)
+      V n))
+    (HomologicalComplex.homologyMap (totalCoefficientMap (F.map α.τ₃) V) n
+      (HomologicalComplex.homologyMap (refinementMap ((Refinement.refl _).comp s) _) n
+        ((totalComplex U.family (underlyingComplex S.X₃)).homologyπ n z)))
+  have e₁ := hE.boundaryValue_eq z _ b a h za hza
+  have e₂ := ConcreteCategory.congr_hom (toRefinedTotal_comp_sheafTotalComparison S.X₁ J.X₁ α.τ₁
+    bound jbound (fun k hk => (hbound k hk).1) (fun k hk => (hJbound k hk).1) (fun k => (hJI k).1)
+    (n + 1) V) ((totalComplex V.family (underlyingComplex S.X₁)).homologyπ (n + 1) za)
+  have e₃ := toRefinedTotal_homologyMap_refinementMap (underlyingComplex S.X₃) n
+    ((Refinement.refl _).comp s) ((totalComplex U.family (underlyingComplex S.X₃)).homologyπ n z)
+  have e₄ := ConcreteCategory.congr_hom (toRefinedTotal_comp_sheafTotalComparison S.X₃ J.X₃ α.τ₃
+    bound jbound (fun k hk => (hbound k hk).2.2) (fun k hk => (hJbound k hk).2.2)
+    (fun k => (hJI k).2.2) n V)
+    (HomologicalComplex.homologyMap (refinementMap ((Refinement.refl _).comp s) _) n
+        ((totalComplex U.family (underlyingComplex S.X₃)).homologyπ n z))
+  refine (congrArg (sheafTotalComparison S.X₁ J.X₁ α.τ₁ bound jbound (fun k hk => (hbound k hk).1)
+    (fun k hk => (hJbound k hk).1) (fun k => (hJI k).1) (n + 1))
+      ((hE.coverBoundary_homologyπ n U z).trans e₁)).trans (e₂.trans ?_)
+  refine (congrArg _ hδ.symm).trans (hnat.symm.trans ?_)
+  refine congrArg ((sectionSequence_shortExact J hJsplit).δ n (n + 1) rfl) (e₄.symm.trans ?_)
+  exact congrArg (sheafTotalComparison S.X₃ J.X₃ α.τ₃ bound jbound (fun k hk => (hbound k hk).2.2)
+    (fun k hk => (hJbound k hk).2.2) (fun k => (hJI k).2.2) n) e₃
 
 end TopologicalSpace.OpenCover.FullCech
