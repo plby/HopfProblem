@@ -6,7 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
-public import Lib.Topology.Sheaves.Cohomology.SurfaceTop
 public import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 public import Lib.Topology.Sheaves.FiniteClosedPushforward.Cohomology
 public import Lib.Topology.Sheaves.Cohomology.ShortExactAcyclicQuotient
