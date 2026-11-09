@@ -522,10 +522,11 @@ with its Stage-2 review §3; textbook P012b/P012c. Order: B-R13-F0, B-R13-F1, B-
 Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/gen_probe.py`.
 ## Done
 - B-R13-F0 (13/13 outputs, `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean`, registered in `Lib.lean`): 4f869821
-- B-R13-F1 (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean`, registered in `Lib.lean`)
+- B-R13-F1 (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean`, registered in `Lib.lean`): dc27c06d
+- B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`)
 ## In progress
-- B-R13-F2a
+- B-R13-F2b
 ## Next
-- B-R13-F2b, N06c, N06b
+- N06c, N06b
 ## Blocked
 - nothing
