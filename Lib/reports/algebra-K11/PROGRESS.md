@@ -41,7 +41,7 @@ Signature transcript (exact Lean of all 242 records):
 ## In progress
 
 - B25 in progress (`Contraction.lean`): N25a done with the tool `evaluatedIso_base_hol` (WIP commit
-  "B25 part 1"); next N25b (glued atlas: row disc with the model changed to `E`), N25c–N25f.
+  "B25 part 1"), N25b (WIP "B25 part 2"); next N25c–N25f.
 
 ## Next
 

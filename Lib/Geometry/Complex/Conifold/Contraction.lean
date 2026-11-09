@@ -3663,3 +3663,320 @@ theorem oppositeGraph_closed (K : Neighborhood E M) :
     exact Set.disjoint_left.1 hUV hU' hx'V
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic TopologicalSpace
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem puncturedFlop_hol :
+    letI := columnAtlas.charts
+    letI := rowAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 puncturedFlop := by
+  have h := evaluatedIso_base_hol columnAtlas rowAtlas columnPuncture rowPuncture puncturedFlopHol.val
+  have e : (fun x : columnPuncture => (⟨(puncturedFlopHol.val.iso.hom.base x).val,
+      (puncturedFlopHol.val.iso.hom.base x).property⟩ : rowPuncture)) = puncturedFlop :=
+    funext fun x => Subtype.ext (congrArg Subtype.val (puncturedFlopHol.property x))
+  rw [e] at h; exact h
+
+theorem puncturedFlop_symm_hol :
+    letI := columnAtlas.charts
+    letI := rowAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 puncturedFlop.symm := by
+  have h := evaluatedIso_base_hol rowAtlas columnAtlas rowPuncture columnPuncture puncturedFlopHol.val.symm
+  have e : (fun x : rowPuncture => (⟨(puncturedFlopHol.val.symm.iso.hom.base x).val,
+      (puncturedFlopHol.val.symm.iso.hom.base x).property⟩ : columnPuncture)) = puncturedFlop.symm := by
+    funext y
+    apply Subtype.ext
+    show (puncturedFlopHol.val.iso.inv.base y).val = (puncturedFlop.symm y).val
+    congr 1
+  rw [e] at h; exact h
+
+/-- A complex linear identification of `ℂ³` with the model of `M`. -/
+def Neighborhood.modelLinear (K : Neighborhood E M) : (Fin 3 → ℂ) ≃L[ℂ] E :=
+  haveI := K.finiteDimensional
+  (ContinuousLinearEquiv.ofFinrankEq (by rw [K.dimension]; simp) : E ≃L[ℂ] (Fin 3 → ℂ)).symm
+
+/-- The row disc bundle with the model of `M`. -/
+def rowDiscAtlas (K : Neighborhood E M) : Atlas E (openDisc true K.radius) :=
+  letI := (openDiscAtlas true K.radius).charts
+  haveI := (openDiscAtlas true K.radius).manifold
+  ⟨ComplexManifold.modelChange (M := openDisc true K.radius) K.modelLinear,
+    ComplexManifold.modelChange_isManifold K.modelLinear⟩
+
+omit [T2Space M] in
+theorem rowDiscAtlas_identity (K : Neighborhood E M) :
+    Bihol (openDiscAtlas true K.radius).charts (rowDiscAtlas K).charts (Homeomorph.refl _) := by
+  let _ := (openDiscAtlas true K.radius).charts
+  have := (openDiscAtlas true K.radius).manifold
+  let _ := ComplexManifold.modelChange (M := openDisc true K.radius) K.modelLinear
+  obtain ⟨d, hd⟩ := ComplexManifold.modelChange_identity (M := openDisc true K.radius) K.modelLinear
+  have h1 : ⇑d = id := congrArg (fun φ : openDisc true K.radius ≃ₜ openDisc true K.radius => (φ : _ → _)) hd
+  have h2 : ⇑d.symm = id := by
+    funext x
+    have h := congrFun h1 (d.symm x)
+    exact h.symm.trans (d.apply_symm_apply x)
+  refine ⟨?_, ?_⟩
+  · have := d.contMDiff
+    rw [h1] at this; exact this
+  · have := d.symm.contMDiff
+    rw [h2] at this; exact this
+
+omit [T2Space M] in
+theorem puncturedRowDisc_le (K : Neighborhood E M) : puncturedRowDisc K ≤ openDisc true K.radius := fun _ hy => hy.2
+
+omit [T2Space M] in
+theorem puncturedRowDisc_le_puncture (K : Neighborhood E M) : puncturedRowDisc K ≤ rowPuncture :=
+  fun y hy => puncturedRow_ne K ⟨y, hy⟩
+
+omit [T2Space M] in
+theorem oppositeInclude_isOpenEmbedding (K : Neighborhood E M) : Topology.IsOpenEmbedding (oppositeInclude K) :=
+  Topology.IsOpenEmbedding.of_comp _ (openDisc true K.radius).isOpen.isOpenEmbedding_subtypeVal
+    (puncturedRowDisc K).isOpen.isOpenEmbedding_subtypeVal
+
+/-- The column point attached to a point of the punctured row disc bundle. -/
+def oppositeColumn (K : Neighborhood E M) (y : puncturedRowDisc K) : columnPuncture :=
+  puncturedFlop.symm ⟨y.val, puncturedRowDisc_le_puncture K y.property⟩
+
+omit [T2Space M] in
+theorem oppositeColumn_val (K : Neighborhood E M) (y : puncturedRowDisc K) :
+    (oppositeColumn K y).val = incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y) := rfl
+
+theorem oppositeAttach_isOpenEmbedding (K : Neighborhood E M) : Topology.IsOpenEmbedding (oppositeAttach K) := by
+  let incl : puncturedRowDisc K → rowPuncture := fun y => ⟨y.val, puncturedRowDisc_le_puncture K y.property⟩
+  have hincl : Topology.IsOpenEmbedding incl :=
+    Topology.IsOpenEmbedding.of_comp _ rowPuncture.isOpen.isOpenEmbedding_subtypeVal
+      (puncturedRowDisc K).isOpen.isOpenEmbedding_subtypeVal
+  have hΦ : Topology.IsOpenEmbedding (fun y : puncturedRowDisc K => (oppositeColumn K y).val) :=
+    columnPuncture.isOpen.isOpenEmbedding_subtypeVal.comp (puncturedFlop.symm.isOpenEmbedding.comp hincl)
+  have hψ : Topology.IsOpenEmbedding (fun y : puncturedRowDisc K =>
+      (⟨(oppositeColumn K y).val, puncturedRow_mem K y⟩ : openDisc false K.radius)) :=
+    Topology.IsOpenEmbedding.of_comp _ (openDisc false K.radius).isOpen.isOpenEmbedding_subtypeVal hΦ
+  exact Topology.IsOpenEmbedding.of_comp _ (exterior K).isOpen.isOpenEmbedding_subtypeVal (K.embedding.comp hψ)
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic TopologicalSpace
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+omit [T2Space M] in
+theorem rowDisc_hol_changed (K : Neighborhood E M) :
+    Hol (openDiscAtlas true K.radius).charts (rowDiscAtlas K).charts (id : openDisc true K.radius → _) :=
+  (rowDiscAtlas_identity K).1
+
+omit [T2Space M] in
+theorem rowDisc_hol_orig (K : Neighborhood E M) :
+    Hol (rowDiscAtlas K).charts (openDiscAtlas true K.radius).charts (id : openDisc true K.radius → _) :=
+  (rowDiscAtlas_identity K).2
+
+omit [T2Space M] in
+/-- The column point of a point of `M` in the image of the attaching map. -/
+theorem opposite_rowpt (K : Neighborhood E M) (u : M) (hu : u ∈ K.image) (hc : u ∉ K.curve) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    (columnProjection (K.discIso.symm ⟨u, hu⟩).val).val ≠ 0 := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  intro h0
+  apply hc
+  have e : K.j (K.discIso.symm ⟨u, hu⟩) = u := K.j_discIso_symm ⟨u, hu⟩
+  rw [← e]
+  exact (K.j_mem_curve_iff _).2 h0
+
+theorem opposite_overlap (K : Neighborhood E M) :
+    letI := K.atlas.charts
+    letI := (rowDiscAtlas K).charts
+    ComplexManifold.overlapHolomorphic (E := E) (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K) := by
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  let cI := (incidenceAtlas false).charts
+  have := K.atlas.manifold
+  have := incidenceAtlas_manifold false
+  have := (rowDiscAtlas K).manifold
+  have he := oppositeAttach_isOpenEmbedding K
+  have hf := oppositeInclude_isOpenEmbedding K
+  let U : Opens (exterior K) := ⟨Set.range (oppositeAttach K), he.isOpen_range⟩
+  let V : Opens (openDisc true K.radius) := ⟨Set.range (oppositeInclude K), hf.isOpen_range⟩
+  -- points
+  have hUimg : ∀ u : U, u.val.val ∈ K.image := fun u => by
+    obtain ⟨y, hy⟩ := u.property
+    rw [← hy]; exact ⟨_, rfl⟩
+  have hUc : ∀ u : U, (columnProjection (K.discIso.symm ⟨u.val.val, hUimg u⟩).val).val ≠ 0 := fun u =>
+    opposite_rowpt K u.val.val (hUimg u) u.val.property
+  let colpt : U → columnPuncture := fun u => ⟨(K.discIso.symm ⟨u.val.val, hUimg u⟩).val, hUc u⟩
+  have hrow : ∀ u : U, (puncturedFlop (colpt u)).val ∈ puncturedRowDisc K := fun u => by
+    have h1 : incidenceNorm true (puncturedFlop (colpt u)).val = incidenceNorm false (colpt u).val := rfl
+    refine ⟨?_, ?_⟩
+    · rw [h1]
+      exact lt_of_le_of_ne (norm_nonneg _) (fun h => hUc u (norm_eq_zero.1 h.symm))
+    · rw [h1]; exact (K.discIso.symm ⟨u.val.val, hUimg u⟩).property
+  let rowpt : U → puncturedRowDisc K := fun u => ⟨(puncturedFlop (colpt u)).val, hrow u⟩
+  have hattach : ∀ u : U, oppositeAttach K (rowpt u) = u.val := fun u => by
+    apply Subtype.ext
+    show K.j _ = u.val.val
+    rw [← K.j_discIso_symm ⟨u.val.val, hUimg u⟩]
+    congr 1
+    apply Subtype.ext
+    show incidenceInverse false (rowProjection (puncturedFlop (colpt u)).val) _ = (colpt u).val
+    have : rowProjection (puncturedFlop (colpt u)).val = columnProjection (colpt u).val := flopOverIdentity _
+    have hinv : ∀ (B C : Node) (_ : B = C) (hB : B.val ≠ 0) (hC : C.val ≠ 0),
+        incidenceInverse false B hB = incidenceInverse false C hC := by
+      intro B C h _ _; subst h; rfl
+    exact (hinv _ _ this _ (hUc u)).trans (incidenceInverse_of_projection false (colpt u).val (hUc u))
+  have hθ : ∀ u : U, (he.toIsEmbedding.toHomeomorph.symm u) = rowpt u := fun u => by
+    rw [Homeomorph.symm_apply_eq]
+    exact Subtype.ext (hattach u).symm
+  refine ⟨?_, ?_⟩
+  · -- the forward transition
+    let G : U → V := fun u => ⟨oppositeInclude K (rowpt u), rowpt u, rfl⟩
+    have hG : (⇑(he.toIsEmbedding.toHomeomorph.symm.trans hf.toIsEmbedding.toHomeomorph) : U → V) = G := by
+      funext u
+      show hf.toIsEmbedding.toHomeomorph (he.toIsEmbedding.toHomeomorph.symm u) = G u
+      rw [hθ u]; rfl
+    rw [hG]
+    refine (ComplexManifold.holomorphic_into_open_iff V G).2 ?_
+    -- into the row disc bundle with its own charts, then the model change
+    let G₀ : U → openDisc true K.radius := fun u => oppositeInclude K (rowpt u)
+    have hG₀ : Hol (inferInstance : ChartedSpace E U) (openDiscAtlas true K.radius).charts G₀ := by
+      let := (openDiscAtlas true K.radius).charts
+      let := columnAtlas.charts
+      let := rowAtlas.charts
+      have := (openDiscAtlas true K.radius).manifold
+      have := rowAtlas.manifold
+      have := columnAtlas.manifold
+      have hi : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (fun u : U => (⟨u.val.val, hUimg u⟩ : K.image)) := by
+        refine (ComplexManifold.holomorphic_into_open_iff K.image _).2 ?_
+        have e0 : (Subtype.val ∘ fun u : U => (⟨u.val.val, hUimg u⟩ : K.image)) =
+            Subtype.val ∘ (Subtype.val : U → exterior K) := rfl
+        rw [e0]
+        exact contMDiff_subtype_val.comp contMDiff_subtype_val
+      have hcol : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 colpt := by
+        refine (ComplexManifold.holomorphic_into_open_iff columnPuncture colpt).2 ?_
+        have e1 : Subtype.val ∘ colpt = (fun m : openDisc false K.radius => m.val) ∘ K.discIso.symm ∘
+            (fun u : U => (⟨u.val.val, hUimg u⟩ : K.image)) := rfl
+        rw [e1]
+        exact contMDiff_subtype_val.comp (K.discIso.symm.contMDiff.comp hi)
+      refine (ComplexManifold.holomorphic_into_open_iff (openDisc true K.radius) G₀).2 ?_
+      have e2 : Subtype.val ∘ G₀ = Subtype.val ∘ puncturedFlop ∘ colpt := rfl
+      rw [e2]
+      exact contMDiff_subtype_val.comp (puncturedFlop_hol.comp hcol)
+    have h := hol_comp (inferInstance : ChartedSpace E U) (openDiscAtlas true K.radius).charts
+      (rowDiscAtlas K).charts hG₀ (rowDisc_hol_changed K)
+    exact h
+  · -- the backward transition
+    have hVr : ∀ v : V, v.val.val ∈ puncturedRowDisc K := fun v => by
+      obtain ⟨y, hy⟩ := v.property
+      rw [← hy]; exact y.property
+    let rowpt' : V → puncturedRowDisc K := fun v => ⟨v.val.val, hVr v⟩
+    have hθ' : ∀ v : V, hf.toIsEmbedding.toHomeomorph.symm v = rowpt' v := fun v => by
+      rw [Homeomorph.symm_apply_eq]
+      exact Subtype.ext rfl
+    let H : V → U := fun v => ⟨oppositeAttach K (rowpt' v), rowpt' v, rfl⟩
+    have hH : (⇑(he.toIsEmbedding.toHomeomorph.symm.trans hf.toIsEmbedding.toHomeomorph).symm : V → U) = H := by
+      funext v
+      show he.toIsEmbedding.toHomeomorph (hf.toIsEmbedding.toHomeomorph.symm v) = H v
+      rw [hθ' v]; rfl
+    rw [hH]
+    refine (ComplexManifold.holomorphic_into_open_iff U H).2 ?_
+    refine (ComplexManifold.holomorphic_into_open_iff (exterior K) _).2 ?_
+    -- through the row disc bundle with its own charts
+    have hV₀ : Hol (inferInstance : ChartedSpace E V) (openDiscAtlas true K.radius).charts
+        (fun v : V => v.val) :=
+      hol_comp (inferInstance : ChartedSpace E V) (rowDiscAtlas K).charts (openDiscAtlas true K.radius).charts
+        (show Hol (inferInstance : ChartedSpace E V) (rowDiscAtlas K).charts (fun v : V => v.val) from
+          contMDiff_subtype_val) (rowDisc_hol_orig K)
+    let := (openDiscAtlas true K.radius).charts
+    let := columnAtlas.charts
+    let := rowAtlas.charts
+    have := (openDiscAtlas true K.radius).manifold
+    have := rowAtlas.manifold
+    have hrp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1
+        (fun v : V => (⟨v.val.val, puncturedRowDisc_le_puncture K (hVr v)⟩ : rowPuncture)) := by
+      refine (ComplexManifold.holomorphic_into_open_iff rowPuncture _).2 ?_
+      have e4 : (Subtype.val ∘ fun v : V => (⟨v.val.val, puncturedRowDisc_le_puncture K (hVr v)⟩ : rowPuncture)) =
+          Subtype.val ∘ (fun v : V => v.val) := rfl
+      rw [e4]
+      exact contMDiff_subtype_val.comp (hV₀ : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun v : V => v.val))
+    have hcp : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1
+        (fun v : V => (⟨(oppositeColumn K (rowpt' v)).val, puncturedRow_mem K (rowpt' v)⟩ : openDisc false K.radius)) := by
+      refine (ComplexManifold.holomorphic_into_open_iff (openDisc false K.radius) _).2 ?_
+      have e3 : (Subtype.val ∘ fun v : V => (⟨(oppositeColumn K (rowpt' v)).val, puncturedRow_mem K (rowpt' v)⟩ :
+          openDisc false K.radius)) = Subtype.val ∘ puncturedFlop.symm ∘
+            (fun v : V => (⟨v.val.val, puncturedRowDisc_le_puncture K (hVr v)⟩ : rowPuncture)) := rfl
+      rw [e3]
+      exact contMDiff_subtype_val.comp (puncturedFlop_symm_hol.comp hrp)
+    exact (K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp hcp
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The flop: the exterior glued to the row disc bundle through the attaching map. -/
+abbrev Opposite (K : Neighborhood E M) := Glue (oppositeAttach K) (oppositeInclude K)
+
+/-- The exterior in the flop. -/
+def oppositeInl (K : Neighborhood E M) : exterior K → Opposite K := Glue.inl _ _
+
+/-- The row disc bundle in the flop. -/
+def oppositeInr (K : Neighborhood E M) : openDisc true K.radius → Opposite K := Glue.inr _ _
+
+/-- The complex structure of the flop. -/
+def oppositeAtlas (K : Neighborhood E M) : Atlas E (Opposite K) :=
+  letI := K.atlas.charts
+  letI := (rowDiscAtlas K).charts
+  haveI := K.atlas.manifold
+  haveI := (rowDiscAtlas K).manifold
+  ⟨ComplexManifold.glueAtlas (E := E) (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K),
+    (ComplexManifold.holomorphic_gluing (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)
+      (opposite_overlap K)).1⟩
+
+theorem opposite_pieces (K : Neighborhood E M) :
+    letI := K.atlas.charts
+    letI := (rowDiscAtlas K).charts
+    letI := (oppositeAtlas K).charts
+    IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (oppositeInl K) ∧ IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (oppositeInr K) := by
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  have := K.atlas.manifold
+  have := (rowDiscAtlas K).manifold
+  exact (ComplexManifold.holomorphic_gluing (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)
+    (opposite_overlap K)).2
+
+theorem opposite_graph (K : Neighborhood E M) :
+    IsClosed (Set.range fun a : puncturedRowDisc K => (oppositeAttach K a, oppositeInclude K a)) := by
+  convert oppositeGraph_closed K using 1
+  ext p
+  constructor
+  · rintro ⟨a, rfl⟩; exact ⟨a, rfl, rfl⟩
+  · rintro ⟨a, h1, h2⟩; exact ⟨a, Prod.ext h1 h2⟩
+
+theorem opposite_t2 (K : Neighborhood E M) : T2Space (Opposite K) := by
+  have : T2Space RowIncidence := rowCharts.1
+  exact (ComplexManifold.glue_t2_iff_graph_closed (oppositeAttach_isOpenEmbedding K)
+    (oppositeInclude_isOpenEmbedding K)).2 (opposite_graph K)
+
+theorem opposite_structure [SecondCountableTopology M] (K : Neighborhood E M) :
+    T2Space (Opposite K) ∧ SecondCountableTopology (Opposite K) ∧
+    IsOpenEmbedding (oppositeInl K) ∧ IsOpenEmbedding (oppositeInr K) ∧
+    Hol (restrictComplexAtlas K.atlas (exterior K)).charts (oppositeAtlas K).charts (oppositeInl K) ∧
+    Hol (openDiscAtlas true K.radius).charts (oppositeAtlas K).charts (oppositeInr K) ∧
+    range (oppositeInl K) ∪ range (oppositeInr K) = univ := by
+  have : SecondCountableTopology RowIncidence := rowCharts.2.1
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  let := (oppositeAtlas K).charts
+  have hp := opposite_pieces K
+  refine ⟨opposite_t2 K, Glue.secondCountableTopology (oppositeAttach_isOpenEmbedding K)
+      (oppositeInclude_isOpenEmbedding K),
+    Glue.isOpenEmbedding_inl (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K),
+    Glue.isOpenEmbedding_inr (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K),
+    hp.1.contMDiff, ?_, ?_⟩
+  · have h : Hol (rowDiscAtlas K).charts (oppositeAtlas K).charts (oppositeInr K) := hp.2.contMDiff
+    exact hol_comp _ _ _ (rowDisc_hol_changed K) h
+  · refine Set.eq_univ_of_forall fun z => ?_
+    rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+    · exact Or.inl ⟨x, rfl⟩
+    · exact Or.inr ⟨y, rfl⟩
+
+end ComplexGeometry.Conifold
