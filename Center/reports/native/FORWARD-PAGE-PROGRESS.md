@@ -602,10 +602,11 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
   `Lib/AxiomAudit.lean`): ed993c83b
 - B-R13-F4b (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/CutIncidence.lean`): 1232b3c90
 - coefficient-map extraction (`principalCoefficientMap`/`_value` verbatim to
-  `Lib/Topology/Sheaves/Cohomology/SurfaceCoefficients.lean`; `SurfaceTop` imports it): this commit
+  `Lib/Topology/Sheaves/Cohomology/SurfaceCoefficients.lean`; `SurfaceTop` imports it): e038fa4f9
+- B-R13-F5a (7/7 outputs, `Lib/Topology/Sheaves/Cohomology/CutTop.lean`): this commit
 ## In progress
-- B-R13-F5a `Lib/Topology/Sheaves/Cohomology/CutTop.lean`
+- B-R13-F5b `Lib/Topology/Sheaves/Cohomology/CutPairing.lean`
 ## Next
-- B-R13-F5b, B-N11, HR adapters, Unused sweep
+- B-N11, HR adapters, Unused sweep
 ## Blocked
 - nothing

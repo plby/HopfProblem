@@ -20924,3 +20924,18 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_arc
 #check @TopCat.Sheaf.OrientedSurface.faceEdge_connecting
 #print axioms TopCat.Sheaf.OrientedSurface.faceEdge_connecting
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutTop` (forward-page R13-F5a, boundary B-R13-F5a) -/
+#check @TopCat.Sheaf.OrientedSurface.cutDiscClass
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscClass
+#check @TopCat.Sheaf.OrientedSurface.cutCokernelEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.cutCokernelEquiv
+#check @TopCat.Sheaf.OrientedSurface.cutCokernelEquiv_mk
+#print axioms TopCat.Sheaf.OrientedSurface.cutCokernelEquiv_mk
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison_disc
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison_disc
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
