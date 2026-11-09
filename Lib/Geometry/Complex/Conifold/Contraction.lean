@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Conifold.LocalModel
+import Lib.Geometry.Complex.Transport
 
 /-!
 # Contracting the zero section of a conifold neighbourhood
@@ -2156,5 +2157,544 @@ def collapseUniqueIso (K : Neighborhood E M) (Z : EvaluatedSpace) (hZ : IsReduce
   ⟨e, fun _ => rfl, fun f hf => evaluatedIso_ext (collapseModel K) (valueModel Z hZ) f e fun z => by
     obtain ⟨x, rfl⟩ := collapse_surjective K z
     exact hf x⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- Three radii `0 < a < r < b < ε`. -/
+structure Radii (ε : ℝ) where
+  a : ℝ
+  r : ℝ
+  b : ℝ
+  positive : 0 < a
+  a_r : a < r
+  r_b : r < b
+  b_ε : b < ε
+
+/-- The image of the open disc bundle of radius `r`. -/
+def Neighborhood.openImage (K : Neighborhood E M) (r : ℝ) : Set M := K.j '' {x | incidenceNorm false x.val < r}
+
+/-- The image of the closed disc bundle of radius `r`. -/
+def Neighborhood.closedImage (K : Neighborhood E M) (r : ℝ) : Set M := K.j '' {x | incidenceNorm false x.val ≤ r}
+
+/-- The complement of the open disc bundle of radius `r`. -/
+def compactExterior (K : Neighborhood E M) (R : Radii K.radius) : Set M := (K.openImage R.r)ᶜ
+
+omit [T2Space M] in
+theorem Neighborhood.openImage_isOpen (K : Neighborhood E M) (r : ℝ) : IsOpen (K.openImage r) :=
+  K.embedding.isOpenMap _ (isOpen_lt ((continuous_incidenceNorm false).comp continuous_subtype_val) continuous_const)
+
+omit [T2Space M] in
+theorem Neighborhood.closedImage_isCompact (K : Neighborhood E M) {r : ℝ} (hr : 0 < r) (hrε : r < K.radius) :
+    IsCompact (K.closedImage r) := by
+  have hc : IsCompact (closedDisc false r) := closedDisc_compact false r hr
+  have hsub : closedDisc false r ⊆ (openDisc false K.radius : Set (Incidence false)) := fun x hx =>
+    lt_of_le_of_lt (show incidenceNorm false x ≤ r from hx) hrε
+  have hc' : IsCompact (Subtype.val ⁻¹' closedDisc false r : Set (openDisc false K.radius)) :=
+    (openDisc false K.radius).isOpen.isOpenEmbedding_subtypeVal.isInducing.isCompact_preimage' hc
+      (by rw [Subtype.range_coe]; exact hsub)
+  exact hc'.image K.embedding.continuous
+
+theorem Neighborhood.closedImage_isClosed (K : Neighborhood E M) {r : ℝ} (hr : 0 < r) (hrε : r < K.radius) :
+    IsClosed (K.closedImage r) := (K.closedImage_isCompact hr hrε).isClosed
+
+/-- The complement of the closed disc bundle of radius `a`. -/
+def annularExterior (K : Neighborhood E M) (R : Radii K.radius) : TopologicalSpace.Opens M :=
+  ⟨(K.closedImage R.a)ᶜ,(K.closedImage_isClosed R.positive (R.a_r.trans (R.r_b.trans R.b_ε))).isOpen_compl⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+set_option linter.unusedSectionVars false in
+theorem compactExterior_compact [CompactSpace M] (K : Neighborhood E M) (R : Radii K.radius) :
+    IsCompact (compactExterior K R) :=
+  (K.openImage_isOpen R.r).isClosed_compl.isCompact
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section ManifoldOpens
+
+variable {F₁ F₂ : Type} [NormedAddCommGroup F₁] [NormedSpace ℂ F₁] [FiniteDimensional ℂ F₁]
+  [NormedAddCommGroup F₂] [NormedSpace ℂ F₂] [FiniteDimensional ℂ F₂]
+  {N₁ N₂ : Type} [TopologicalSpace N₁] [TopologicalSpace N₂]
+
+theorem opensImage_mem {N : Type} [TopologicalSpace N] {U : Opens N} {P : Set U} {x : N}
+    (hx : x ∈ (Subtype.val : U → N) '' P) : ∃ hxU : x ∈ U, (⟨x, hxU⟩ : U) ∈ P := by
+  obtain ⟨u, hu, rfl⟩ := hx
+  exact ⟨u.property, hu⟩
+
+/-- A biholomorphism between open subsets of complex manifolds is an isomorphism of reduced
+spaces. -/
+def manifoldOpensIso (a₁ : Atlas F₁ N₁) (a₂ : Atlas F₂ N₂) (U₁ : Opens N₁) (U₂ : Opens N₂) (φ : U₁ ≃ₜ U₂)
+    (hφ : letI := a₁.charts; letI := a₂.charts; ContMDiff 𝓘(ℂ, F₁) 𝓘(ℂ, F₂) 1 φ)
+    (hψ : letI := a₁.charts; letI := a₂.charts; ContMDiff 𝓘(ℂ, F₂) 𝓘(ℂ, F₁) 1 φ.symm) :
+    EvaluatedIso ((manifoldEvaluated a₁).restrict U₁) ((manifoldEvaluated a₂).restrict U₂) := by
+  classical
+  letI := a₁.charts
+  letI := a₂.charts
+  haveI := a₁.manifold
+  haveI := a₂.manifold
+  let h : ((manifoldEvaluated a₁).restrict U₁).Space ≃ₜ ((manifoldEvaluated a₂).restrict U₂).Space := φ
+  refine EvaluatedIso.ofModels (restrictModel (manifoldModel a₁) U₁) (restrictModel (manifoldModel a₂) U₂) h ?_ ?_
+  · intro W s
+    let X₂ : Opens N₂ := restrictImage (A := manifoldEvaluated a₂) U₂ W
+    let X₁ : Opens N₁ := restrictImage (A := manifoldEvaluated a₁) U₁ ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let s' : ContMDiffMap 𝓘(ℂ, F₂) 𝓘(ℂ, ℂ) X₂ ℂ ∞ := s
+    have hm : ∀ x : X₁, ∃ hxU : x.val ∈ U₁, ((φ ⟨x.val, hxU⟩).val ∈ X₂) :=
+      fun x => by
+        obtain ⟨hxU, hx⟩ := opensImage_mem x.property
+        exact ⟨hxU, ⟨φ ⟨x.val, hxU⟩, hx, rfl⟩⟩
+    let g : X₁ → X₂ := fun x => ⟨(φ ⟨x.val, (hm x).1⟩).val, (hm x).2⟩
+    have hg : ContMDiff 𝓘(ℂ, F₁) 𝓘(ℂ, F₂) 1 g := by
+      refine (ComplexManifold.holomorphic_into_open_iff X₂ g).2 ?_
+      have hi : ContMDiff 𝓘(ℂ, F₁) 𝓘(ℂ, F₁) 1 (fun x : X₁ => (⟨x.val, (hm x).1⟩ : U₁)) :=
+        (ComplexManifold.holomorphic_into_open_iff U₁ _).2 contMDiff_subtype_val
+      have e : (Subtype.val ∘ g) = (Subtype.val ∘ φ ∘ (fun x : X₁ => (⟨x.val, (hm x).1⟩ : U₁))) := rfl
+      rw [e]
+      exact contMDiff_subtype_val.comp (hφ.comp hi)
+    refine ⟨⟨fun x => s' (g x), contMDiff_infty_of_one ((s'.contMDiff.of_le (by exact_mod_cast le_top)).comp hg)⟩, rfl⟩
+  · intro W t
+    let X₂ : Opens N₂ := restrictImage (A := manifoldEvaluated a₂) U₂ W
+    let X₁ : Opens N₁ := restrictImage (A := manifoldEvaluated a₁) U₁ ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let t' : ContMDiffMap 𝓘(ℂ, F₁) 𝓘(ℂ, ℂ) X₁ ℂ ∞ := t
+    have hm : ∀ x : X₂, ∃ hxU : x.val ∈ U₂, ((φ.symm ⟨x.val, hxU⟩).val ∈ X₁) :=
+      fun x => by
+        obtain ⟨hxU, hx⟩ := opensImage_mem x.property
+        refine ⟨hxU, ⟨φ.symm ⟨x.val, hxU⟩, ?_, rfl⟩⟩
+        show h (φ.symm ⟨x.val, hxU⟩) ∈ W
+        exact cast (congrArg (· ∈ W) (φ.apply_symm_apply ⟨x.val, hxU⟩).symm) hx
+    let g : X₂ → X₁ := fun x => ⟨(φ.symm ⟨x.val, (hm x).1⟩).val, (hm x).2⟩
+    have hg : ContMDiff 𝓘(ℂ, F₂) 𝓘(ℂ, F₁) 1 g := by
+      refine (ComplexManifold.holomorphic_into_open_iff X₁ g).2 ?_
+      have hi : ContMDiff 𝓘(ℂ, F₂) 𝓘(ℂ, F₂) 1 (fun x : X₂ => (⟨x.val, (hm x).1⟩ : U₂)) :=
+        (ComplexManifold.holomorphic_into_open_iff U₂ _).2 contMDiff_subtype_val
+      have e : (Subtype.val ∘ g) = (Subtype.val ∘ φ.symm ∘ (fun x : X₂ => (⟨x.val, (hm x).1⟩ : U₂))) := rfl
+      rw [e]
+      exact contMDiff_subtype_val.comp (hψ.comp hi)
+    refine ⟨⟨fun x => t' (g x), contMDiff_infty_of_one ((t'.contMDiff.of_le (by exact_mod_cast le_top)).comp hg)⟩, ?_⟩
+    funext y
+    show t' ⟨y.val.val, _⟩ = t' ⟨(φ.symm ⟨(φ y.val).val, _⟩).val, _⟩
+    have e : (y.val : U₁).val = (φ.symm (φ y.val)).val :=
+      congrArg (fun q : U₁ => q.val) (φ.symm_apply_apply y.val).symm
+    exact congrArg t' (Subtype.ext e)
+
+theorem manifoldOpensIso_base (a₁ : Atlas F₁ N₁) (a₂ : Atlas F₂ N₂) (U₁ : Opens N₁) (U₂ : Opens N₂) (φ : U₁ ≃ₜ U₂)
+    (hφ) (hψ) (x : ((manifoldEvaluated a₁).restrict U₁).Space) :
+    (manifoldOpensIso a₁ a₂ U₁ U₂ φ hφ hψ).iso.hom.base x = φ x := rfl
+
+end ManifoldOpens
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The image of the annulus `a < ‖·‖ < b` of the disc bundle. -/
+def attachingImage (K : Neighborhood E M) (R : Radii K.radius) : TopologicalSpace.Opens M :=
+  ⟨(annularExterior K R : Set M) ∩ K.openImage R.b,(annularExterior K R).isOpen.inter (K.openImage_isOpen R.b)⟩
+
+omit [T2Space M] in
+theorem attaching_mem_disc (K : Neighborhood E M) (R : Radii K.radius) (A : nodeAnnulus R.a R.b) :
+    incidenceInverse false A.val (nodeAnnulus_ne_zero R.positive A) ∈ openDisc false K.radius := by
+  show incidenceNorm false _ < K.radius
+  rw [incidenceNorm_inverse]; exact A.property.2.trans R.b_ε
+
+/-- The annulus of the node mapped into `M` through the column resolution. -/
+def attachingMap (K : Neighborhood E M) (R : Radii K.radius) : nodeAnnulus R.a R.b → M :=
+  fun A => K.j ⟨incidenceInverse false A.val (nodeAnnulus_ne_zero R.positive A),attaching_mem_disc K R A⟩
+
+omit [T2Space M] in
+theorem radialAnnulus_le_disc (K : Neighborhood E M) (R : Radii K.radius) :
+    radialAnnulus false R.a R.b ≤ openDisc false K.radius := fun _ hy => hy.2.trans R.b_ε
+
+theorem attaching_j_mem (K : Neighborhood E M) (R : Radii K.radius) (y : radialAnnulus false R.a R.b) :
+    K.j ⟨y.val, radialAnnulus_le_disc K R y.property⟩ ∈ attachingImage K R := by
+  show K.j _ ∉ K.closedImage R.a ∧ K.j _ ∈ K.openImage R.b
+  refine ⟨fun h => ?_, ⟨⟨y.val, radialAnnulus_le_disc K R y.property⟩, y.property.2, rfl⟩⟩
+  obtain ⟨y', hy', he⟩ := h
+  have h2 : y'.val = y.val := congrArg (fun q : openDisc false K.radius => q.val) (K.embedding.injective he)
+  have h1 : incidenceNorm false y.val ≤ R.a := h2 ▸ hy'
+  exact absurd y.property.1 (not_lt.2 h1)
+
+theorem attachingImage_le_image (K : Neighborhood E M) (R : Radii K.radius) : attachingImage K R ≤ K.image := by
+  rintro _ ⟨-, ⟨y, -, rfl⟩⟩; exact ⟨y, rfl⟩
+
+theorem attaching_symm_mem (K : Neighborhood E M) (R : Radii K.radius) (z : attachingImage K R) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    (K.discIso.symm ⟨z.val, attachingImage_le_image K R z.property⟩).val ∈ radialAnnulus false R.a R.b := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  obtain ⟨hz1, ⟨y, hy, hyz⟩⟩ := z.property
+  have e : K.discIso.symm ⟨z.val, attachingImage_le_image K R z.property⟩ = y := by
+    have : (⟨z.val, attachingImage_le_image K R z.property⟩ : K.image) = K.onto y := Subtype.ext hyz.symm
+    rw [this, K.discIso_symm]
+  rw [e]
+  refine ⟨?_, hy⟩
+  by_contra h
+  exact hz1 ⟨y, not_lt.1 h, hyz⟩
+
+/-- The disc bundle over the annulus, onto its image. -/
+def attachingHomeo (K : Neighborhood E M) (R : Radii K.radius) :
+    radialAnnulus false R.a R.b ≃ₜ attachingImage K R :=
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  { toFun := fun y => ⟨K.j ⟨y.val, radialAnnulus_le_disc K R y.property⟩, attaching_j_mem K R y⟩
+    invFun := fun z => ⟨(K.discIso.symm ⟨z.val, attachingImage_le_image K R z.property⟩).val,
+      attaching_symm_mem K R z⟩
+    left_inv := fun y => Subtype.ext (congrArg (fun q : openDisc false K.radius => q.val)
+      (K.discIso_symm ⟨y.val, radialAnnulus_le_disc K R y.property⟩))
+    right_inv := fun z => Subtype.ext (K.j_discIso_symm ⟨z.val, attachingImage_le_image K R z.property⟩)
+    continuous_toFun := (K.embedding.continuous.comp
+      (Continuous.subtype_mk continuous_subtype_val _)).subtype_mk _
+    continuous_invFun := (continuous_subtype_val.comp (K.discIso.symm.continuous.comp
+      (Continuous.subtype_mk continuous_subtype_val _))).subtype_mk _ }
+
+/-- The node annulus is isomorphic to its image in `M`. -/
+def attachingIso (K : Neighborhood E M) (R : Radii K.radius) :
+    ReducedAnalytic.EvaluatedIso (nodeEvaluated.restrict (nodeAnnulus R.a R.b))
+      ((ReducedAnalytic.manifoldEvaluated K.atlas).restrict (attachingImage K R)) :=
+  haveI := K.finiteDimensional
+  (annularColumnIso R.a R.b R.positive).val.trans
+    (manifoldOpensIso (incidenceAtlas false) K.atlas (radialAnnulus false R.a R.b) (attachingImage K R)
+      (attachingHomeo K R)
+      (by
+        let := K.atlas.charts
+        let := (incidenceAtlas false).charts
+        have := K.atlas.manifold
+        have := incidenceAtlas_manifold false
+        refine (ComplexManifold.holomorphic_into_open_iff _ _).2 ?_
+        exact (K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp
+          (contMDiff_inclusion (radialAnnulus_le_disc K R)))
+      (by
+        let := K.atlas.charts
+        let := (incidenceAtlas false).charts
+        have := K.atlas.manifold
+        have := incidenceAtlas_manifold false
+        refine (ComplexManifold.holomorphic_into_open_iff _ _).2 ?_
+        have e : (Subtype.val ∘ (attachingHomeo K R).symm) =
+            Subtype.val ∘ K.discIso.symm ∘ TopologicalSpace.Opens.inclusion (attachingImage_le_image K R) := rfl
+        rw [e]
+        exact contMDiff_subtype_val.comp (K.discIso.symm.contMDiff.comp
+          (contMDiff_inclusion (attachingImage_le_image K R)))))
+
+theorem attachingIso_base (K : Neighborhood E M) (R : Radii K.radius) (A : nodeAnnulus R.a R.b) :
+    ((attachingIso K R).iso.hom.base A).val = attachingMap K R A := by
+  show (attachingHomeo K R ((annularColumnIso R.a R.b R.positive).val.iso.hom.base A)).val = _
+  rw [(annularColumnIso R.a R.b R.positive).property A]
+  rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+section GlueHomeo
+
+variable {A X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+  {e : A → X} {f : A → Y}
+
+theorem glue_lift_isOpenMap (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
+    (hg : IsOpenMap g) (hh : IsOpenMap h) : IsOpenMap (Glue.lift g h hgh) := by
+  intro S hS
+  have : Glue.lift g h hgh '' S = g '' (Glue.inl e f ⁻¹' S) ∪ h '' (Glue.inr e f ⁻¹' S) := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      obtain ⟨w, rfl⟩ := Glue.mk_surjective e f w
+      rcases w with x | y
+      · exact Or.inl ⟨x, hw, rfl⟩
+      · exact Or.inr ⟨y, hw, rfl⟩
+    · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
+      · exact ⟨_, hx, rfl⟩
+      · exact ⟨_, hy, rfl⟩
+  rw [this]
+  exact (hg _ (hS.preimage (Glue.continuous_inl e f))).union (hh _ (hS.preimage (Glue.continuous_inr e f)))
+
+/-- A gluing is homeomorphic to a space covered by two open embeddings agreeing on the overlap. -/
+def glueHomeomorph (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
+    (hg : Topology.IsOpenEmbedding g) (hh : Topology.IsOpenEmbedding h)
+    (hinj : Function.Injective (Glue.lift g h hgh)) (hsurj : Function.Surjective (Glue.lift g h hgh)) :
+    Glue e f ≃ₜ Z :=
+  (Equiv.ofBijective _ ⟨hinj, hsurj⟩).toHomeomorphOfContinuousOpen
+    (Glue.continuous_lift g h hgh hg.continuous hh.continuous)
+    (glue_lift_isOpenMap g h hgh hg.isOpenMap hh.isOpenMap)
+
+theorem glueHomeomorph_apply (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q)) (hg hh hinj hsurj)
+    (w : Glue e f) : glueHomeomorph g h hgh hg hh hinj hsurj w = Glue.lift g h hgh w := rfl
+
+end GlueHomeo
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem incidenceInverse_of_projection (row : Bool) (x : Incidence row) (h : (incidenceProjection row x).val ≠ 0) :
+    incidenceInverse row (incidenceProjection row x) h = x :=
+  incidence_eq_of_projection row (by rw [incidenceInverse_projection]) (by rw [incidenceInverse_projection]; exact h)
+
+theorem attachingMap_mem (K : Neighborhood E M) (R : Radii K.radius) (A : nodeAnnulus R.a R.b) :
+    attachingMap K R A ∈ annularExterior K R := by
+  have hy : incidenceInverse false A.val (nodeAnnulus_ne_zero R.positive A) ∈ radialAnnulus false R.a R.b := by
+    show R.a < incidenceNorm false _ ∧ incidenceNorm false _ < R.b
+    rw [incidenceNorm_inverse]; exact A.property
+  exact (attaching_j_mem K R ⟨_, hy⟩).1
+
+omit [T2Space M] in
+theorem radialAnnulus_projection_mem (row : Bool) (K : Neighborhood E M) (R : Radii K.radius)
+    (x : radialAnnulus row R.a R.b) : incidenceProjection row x.val ∈ nodeAnnulus R.a R.b := x.property
+
+/-- The annulus of an incidence variety mapped to the annular exterior. -/
+def annularLeft (row : Bool) (K : Neighborhood E M) (R : Radii K.radius) : radialAnnulus row R.a R.b → annularExterior K R :=
+  fun x => ⟨attachingMap K R ⟨incidenceProjection row x.val,radialAnnulus_projection_mem row K R x⟩,
+    attachingMap_mem K R _⟩
+
+/-- The annulus as a part of the disc bundle of radius `b`. -/
+def annularRight (row : Bool) (K : Neighborhood E M) (R : Radii K.radius) : radialAnnulus row R.a R.b → openDisc row R.b :=
+  fun x => ⟨x.val,x.property.2⟩
+
+/-- The annular exterior glued to a disc bundle along the annulus. -/
+abbrev AnnularFilling (row : Bool) (K : Neighborhood E M) (R : Radii K.radius) := Glue (annularLeft row K R) (annularRight row K R)
+
+/-- The annular exterior in the filling. -/
+def annularInl (row : Bool) (K : Neighborhood E M) (R : Radii K.radius) : annularExterior K R → AnnularFilling row K R := Glue.inl _ _
+
+/-- The disc bundle in the filling. -/
+def annularInr (row : Bool) (K : Neighborhood E M) (R : Radii K.radius) : openDisc row R.b → AnnularFilling row K R := Glue.inr _ _
+
+omit [T2Space M] in
+theorem openDisc_b_le (K : Neighborhood E M) (R : Radii K.radius) : openDisc false R.b ≤ openDisc false K.radius :=
+  fun _ hy => lt_trans hy R.b_ε
+
+theorem originalReconstruction_compat (K : Neighborhood E M) (R : Radii K.radius) (q : radialAnnulus false R.a R.b) :
+    (Subtype.val : annularExterior K R → M) (annularLeft false K R q) =
+      (fun y : openDisc false R.b => K.j ⟨y.val, openDisc_b_le K R y.property⟩) (annularRight false K R q) := by
+  show K.j _ = K.j _
+  congr 1
+  apply Subtype.ext
+  exact incidenceInverse_of_projection false q.val _
+
+/-- The original space is the annular exterior glued to the disc bundle. -/
+def originalReconstruction (K : Neighborhood E M) (R : Radii K.radius) : AnnularFilling false K R ≃ₜ M :=
+  glueHomeomorph (Subtype.val : annularExterior K R → M)
+    (fun y : openDisc false R.b => K.j ⟨y.val, openDisc_b_le K R y.property⟩) (originalReconstruction_compat K R)
+    (annularExterior K R).isOpen.isOpenEmbedding_subtypeVal
+    (K.embedding.comp (Topology.IsOpenEmbedding.of_comp _ (openDisc false K.radius).isOpen.isOpenEmbedding_subtypeVal
+      (openDisc false R.b).isOpen.isOpenEmbedding_subtypeVal))
+    (Glue.lift_injective _ _ _ Subtype.val_injective
+      (fun y y' h => Subtype.ext (congrArg (fun q : openDisc false K.radius => q.val) (K.embedding.injective h)))
+      (fun x y hxy => by
+        have hy : y.val ∈ radialAnnulus false R.a R.b := by
+          refine ⟨?_, y.property⟩
+          by_contra hle
+          exact x.property ⟨⟨y.val, openDisc_b_le K R y.property⟩, not_lt.1 hle, hxy.symm⟩
+        refine ⟨⟨y.val, hy⟩, ?_, rfl⟩
+        apply Subtype.ext
+        exact hxy.trans (originalReconstruction_compat K R ⟨y.val, hy⟩).symm))
+    (Glue.lift_surjective _ _ _ (by
+      refine Set.eq_univ_of_forall fun m => ?_
+      by_cases hm : m ∈ K.closedImage R.a
+      · obtain ⟨y, hy, rfl⟩ := hm
+        exact Or.inr ⟨⟨y.val, lt_of_le_of_lt hy R.a_r |>.trans R.r_b⟩, rfl⟩
+      · exact Or.inl ⟨⟨m, hm⟩, rfl⟩))
+
+theorem originalReconstruction_inl (K : Neighborhood E M) (R : Radii K.radius) (x : annularExterior K R) :
+    originalReconstruction K R (annularInl false K R x) = x.val := rfl
+
+theorem originalReconstruction_inr (K : Neighborhood E M) (R : Radii K.radius) (y : openDisc false R.b) :
+    originalReconstruction K R (annularInr false K R y) = K.j ⟨y.val, openDisc_b_le K R y.property⟩ := rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The complex structure of the original filling. -/
+def originalAnnularAtlas (K : Neighborhood E M) (R : Radii K.radius) : Atlas E (AnnularFilling false K R) :=
+  CuspFilling.pullbackAtlas K.atlas (originalReconstruction K R)
+
+theorem originalReconstruction_bihol (K : Neighborhood E M) (R : Radii K.radius) :
+    Bihol (originalAnnularAtlas K R).charts K.atlas.charts (originalReconstruction K R) := by
+  let H := originalReconstruction K R
+  let _ := K.atlas.charts
+  have := K.atlas.manifold
+  change Bihol (ManifoldAtlasTransport.chartedSpace (H := E) H.symm) K.atlas.charts H
+  let _ := ManifoldAtlasTransport.chartedSpace (H := E) H.symm
+  obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := E) H.symm
+  exact ⟨by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph_symm, he, Homeomorph.symm_symm] using e.symm.contMDiff,
+    by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph, he] using e.contMDiff⟩
+
+theorem originalReconstruction_spec (K : Neighborhood E M) (R : Radii K.radius) :
+    Bihol (originalAnnularAtlas K R).charts K.atlas.charts (originalReconstruction K R) ∧
+    (∀ x, originalReconstruction K R (annularInl false K R x) = x.val) ∧
+    (∀ y, originalReconstruction K R (annularInr false K R y) = K.j ⟨y.val,openDisc_b_le K R y.property⟩) ∧
+    Hol (restrictComplexAtlas K.atlas (annularExterior K R)).charts (originalAnnularAtlas K R).charts (annularInl false K R) ∧
+    Hol (openDiscAtlas false R.b).charts (originalAnnularAtlas K R).charts (annularInr false K R) := by
+  have hB := originalReconstruction_bihol K R
+  let H := originalReconstruction K R
+  refine ⟨hB, fun _ => rfl, fun _ => rfl, ?_, ?_⟩
+  · have e : annularInl false K R = H.symm ∘ (Subtype.val : annularExterior K R → M) := by
+      funext x; exact (H.symm_apply_eq.2 rfl).symm
+    rw [e]
+    let _ := K.atlas.charts
+    let _ := (originalAnnularAtlas K R).charts
+    exact (hB.2 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 H.symm).comp contMDiff_subtype_val
+  · have e : annularInr false K R = H.symm ∘ (fun y : openDisc false R.b => K.j ⟨y.val, openDisc_b_le K R y.property⟩) := by
+      funext y; exact (H.symm_apply_eq.2 rfl).symm
+    rw [e]
+    let _ := K.atlas.charts
+    let _ := (originalAnnularAtlas K R).charts
+    let _ := (incidenceAtlas false).charts
+    exact (hB.2 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 H.symm).comp
+      ((K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp (contMDiff_inclusion (openDisc_b_le K R)))
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The node annulus mapped to the annular exterior. -/
+def annularNodeLeft (K : Neighborhood E M) (R : Radii K.radius) : nodeAnnulus R.a R.b → annularExterior K R :=
+  fun A => ⟨attachingMap K R A,attachingMap_mem K R A⟩
+
+/-- The node annulus inside the node ball of radius `b`. -/
+def annularNodeRight (K : Neighborhood E M) (R : Radii K.radius) : nodeAnnulus R.a R.b → nodeBall R.b := fun A => ⟨A.val,A.property.2⟩
+
+/-- The annular exterior glued to the node ball. -/
+abbrev AnnularNode (K : Neighborhood E M) (R : Radii K.radius) := Glue (annularNodeLeft K R) (annularNodeRight K R)
+
+/-- The annular exterior in the node gluing. -/
+def annularNodeInl (K : Neighborhood E M) (R : Radii K.radius) : annularExterior K R → AnnularNode K R := Glue.inl _ _
+
+/-- The node ball in the node gluing. -/
+def annularNodeInr (K : Neighborhood E M) (R : Radii K.radius) : nodeBall R.b → AnnularNode K R := Glue.inr _ _
+
+omit [T2Space M] in
+theorem nodeBall_b_le (K : Neighborhood E M) (R : Radii K.radius) : nodeBall R.b ≤ nodeBall K.radius :=
+  fun _ hA => lt_trans hA R.b_ε
+
+omit [T2Space M] in
+theorem curve_subset_closedImage (K : Neighborhood E M) (R : Radii K.radius) : K.curve ⊆ K.closedImage R.a := by
+  rintro _ ⟨l, rfl⟩
+  refine ⟨⟨columnZero l, columnZero_mem_openDisc K.positive l⟩, ?_, rfl⟩
+  show ‖(columnProjection (columnZero l)).val‖ ≤ R.a
+  simpa [columnProjection, columnZero] using R.positive.le
+
+theorem nodeReconstruction_compat (K : Neighborhood E M) (R : Radii K.radius) (q : nodeAnnulus R.a R.b) :
+    (fun x : annularExterior K R => collapse K x.val) (annularNodeLeft K R q) =
+      (fun A : nodeBall R.b => ((collapseNodeChart K).symm ⟨A.val, nodeBall_b_le K R A.property⟩).val)
+        (annularNodeRight K R q) := by
+  show collapse K (K.j _) = _
+  have := congrArg Subtype.val (collapseNodeChart_symm_projection K
+    ⟨incidenceInverse false q.val (nodeAnnulus_ne_zero R.positive q), attaching_mem_disc K R q⟩)
+  refine this.symm.trans ?_
+  congr 2
+
+/-- The contracted space is the annular exterior glued to the node ball. -/
+def nodeReconstruction (K : Neighborhood E M) (R : Radii K.radius) : AnnularNode K R ≃ₜ Collapse K :=
+  glueHomeomorph (fun x : annularExterior K R => collapse K x.val)
+    (fun A : nodeBall R.b => ((collapseNodeChart K).symm ⟨A.val, nodeBall_b_le K R A.property⟩).val)
+    (nodeReconstruction_compat K R)
+    (by
+      have hle : (annularExterior K R : Set M) ⊆ exterior K := fun x hx hc =>
+        hx (curve_subset_closedImage K R hc)
+      have h1 : Topology.IsOpenEmbedding (fun x : annularExterior K R => (⟨x.val, hle x.property⟩ : exterior K)) :=
+        Topology.IsOpenEmbedding.of_comp _ (exterior K).isOpen.isOpenEmbedding_subtypeVal
+          (annularExterior K R).isOpen.isOpenEmbedding_subtypeVal
+      exact (collapseExterior K).isOpen.isOpenEmbedding_subtypeVal.comp
+        ((exteriorHomeomorph K).isOpenEmbedding.comp h1))
+    (by
+      have h1 : Topology.IsOpenEmbedding (fun A : nodeBall R.b => (⟨A.val, nodeBall_b_le K R A.property⟩ : nodeBall K.radius)) :=
+        Topology.IsOpenEmbedding.of_comp _ (nodeBall K.radius).isOpen.isOpenEmbedding_subtypeVal
+          (nodeBall R.b).isOpen.isOpenEmbedding_subtypeVal
+      exact (nodeChartDomain K).isOpen.isOpenEmbedding_subtypeVal.comp
+        ((collapseNodeChart K).symm.isOpenEmbedding.comp h1))
+    (Glue.lift_injective _ _ _
+      (fun x y h => by
+        have hx : x.val ∉ K.curve := fun hc => x.property (curve_subset_closedImage K R hc)
+        rcases (collapse_equations K _ _).1.1 h with h' | ⟨h', -⟩
+        · exact Subtype.ext h'
+        · exact absurd h' hx)
+      (fun A B h => by
+        have := (collapseNodeChart K).symm.injective (Subtype.ext h)
+        exact Subtype.ext (congrArg (fun q : nodeBall K.radius => q.val) this))
+      (fun x A hxA => by
+        obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K A.val (nodeBall_b_le K R A.property)
+        have hx : x.val ∉ K.curve := fun hc => x.property (curve_subset_closedImage K R hc)
+        have h2 : collapse K x.val = collapse K (K.j y) := hxA.trans hyc
+        rcases (collapse_equations K _ _).1.1 h2 with h' | ⟨h', -⟩
+        · have hya : R.a < incidenceNorm false y.val := by
+            by_contra hle
+            exact x.property ⟨y, not_lt.1 hle, h'.symm⟩
+          have hA : A.val ∈ nodeAnnulus R.a R.b := by
+            refine ⟨?_, A.property⟩
+            show R.a < ‖A.val.val‖
+            rw [← hy]; exact hya
+          refine ⟨⟨A.val, hA⟩, ?_, rfl⟩
+          apply Subtype.ext
+          show x.val = K.j _
+          rw [h']
+          congr 1
+          apply Subtype.ext
+          show y.val = incidenceInverse false A.val _
+          have hinv : ∀ (B C : Node) (_ : B = C) (hB : B.val ≠ 0) (hC : C.val ≠ 0),
+              incidenceInverse false B hB = incidenceInverse false C hC := by
+            intro B C h _ _; subst h; rfl
+          have hne : (incidenceProjection false y.val).val ≠ 0 := by
+            intro h0
+            have : incidenceNorm false y.val = 0 := by rw [incidenceNorm, h0, norm_zero]
+            linarith [R.positive]
+          exact (incidenceInverse_of_projection false y.val hne).symm.trans (hinv _ _ hy _ _)
+        · exact absurd h' hx))
+    (Glue.lift_surjective _ _ _ (by
+      refine Set.eq_univ_of_forall fun z => ?_
+      obtain ⟨m, rfl⟩ := collapse_surjective K z
+      by_cases hm : m ∈ K.closedImage R.a
+      · obtain ⟨y, hy, rfl⟩ := hm
+        have hyb : columnProjection y.val ∈ nodeBall R.b := lt_of_le_of_lt hy (R.a_r.trans R.r_b)
+        refine Or.inr ⟨⟨columnProjection y.val, hyb⟩, ?_⟩
+        show ((collapseNodeChart K).symm ⟨columnProjection y.val, _⟩).val = collapse K (K.j y)
+        rw [collapseNodeChart_symm_projection]
+      · exact Or.inl ⟨⟨m, hm⟩, rfl⟩))
+
+/-- The contracted space as the node gluing. -/
+def annularNodeEvaluated (K : Neighborhood E M) (R : Radii K.radius) : ReducedAnalytic.EvaluatedSpace :=
+  ReducedAnalytic.transportEvaluated (collapseEvaluated K) (nodeReconstruction K R)
+
+/-- The node gluing is isomorphic to the contracted space. -/
+def nodeReconstructionIso (K : Neighborhood E M) (R : Radii K.radius) : ReducedAnalytic.EvaluatedIso (annularNodeEvaluated K R) (collapseEvaluated K) :=
+  ReducedAnalytic.transportEvaluatedIso (collapseEvaluated K) (nodeReconstruction K R)
+
+theorem nodeReconstruction_spec (K : Neighborhood E M) (R : Radii K.radius) :
+    (∀ x, nodeReconstruction K R (annularNodeInl K R x) = collapse K x.val) ∧
+    ∀ A, nodeReconstruction K R (annularNodeInr K R A) = ((collapseNodeChart K).symm ⟨A.val,nodeBall_b_le K R A.property⟩).val :=
+  ⟨fun _ => rfl, fun _ => rfl⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The contraction between the two gluings. -/
+def annularCollapse (K : Neighborhood E M) (R : Radii K.radius) : AnnularFilling false K R → AnnularNode K R :=
+  (nodeReconstruction K R).symm ∘ collapse K ∘ originalReconstruction K R
+
+theorem annularCollapse_square (K : Neighborhood E M) (R : Radii K.radius) :
+    nodeReconstruction K R ∘ annularCollapse K R = collapse K ∘ originalReconstruction K R ∧
+    (∀ x, annularCollapse K R (annularInl false K R x) = annularNodeInl K R x) ∧
+    ∀ y, annularCollapse K R (annularInr false K R y) =
+      annularNodeInr K R ⟨columnProjection y.val,show ‖(columnProjection y.val).val‖ < R.b from y.property⟩ := by
+  refine ⟨funext fun w => (nodeReconstruction K R).apply_symm_apply _, fun x => ?_, fun y => ?_⟩
+  · exact (nodeReconstruction K R).symm_apply_eq.2 rfl
+  · refine (nodeReconstruction K R).symm_apply_eq.2 ?_
+    show collapse K (K.j _) = ((collapseNodeChart K).symm ⟨columnProjection y.val, _⟩).val
+    rw [collapseNodeChart_symm_projection K ⟨y.val, openDisc_b_le K R y.property⟩]
 
 end ComplexGeometry.Conifold
