@@ -206,11 +206,18 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `regularRestriction_injective/_range` with the stalk units (regular points: landed
   `nearbyStalkUnit_isIso_of_mem`; cone points and cusp: H10/H11, the cokernel coordinate giving the
   divisibility), and the FP `sourceLerayCoordinate`/`sourcePageClass`.
-- Done: H16 (N19) — `middleColumn_zero_positive` (this commit): the landed FP
+- Done: H16 (N19) — `middleColumn_zero_positive` (86fbf062): the landed FP
   `middleColumn_subsingleton` at framing zero with the previous seat's checked assembly (P6) and
   the four quotient inputs now supplied: `hmono` from the injective stalk units, `N04c`/`N04d` from
   the stalk of the cokernel sheaf (landed `stalkCokernelIso`, `cokernelIsoQuotient`) and the H10
   cokernel coordinate, `N05a` from the surjective stalk units off the cone points. Imports
   `Center.Native.ForwardMiddleColumn`, `Lib.Topology.Sheaves.Cohomology.Parabolic` (record
   amendment suppliers).
-- Next: final gate.
+- Final gate at `86fbf062`: all green (receipt: HOMOLOGY-RECEIPTS-STAGE6.md, section "Continuation").
+- Blocked (recomputed at `86fbf062`; every boundary of this seat's list is done): remaining HR
+  boundaries are outside this seat — N09abb/N09ab/N09ac/N17/N18/N18a (fixed-cut re-freeze pending),
+  H14/H15/H17/H18 (FP N11, N11a, N21b, N23 not landed), N19a `middleColumn_zero_allThree` (its
+  inputs `middleZero_zero`, `middleColumn_zero_positive` are now on this branch), N24a, N25, N26.
+  No boundary returned to Stage 5 or Stages 1–3.
+- Next (a continuation seat): N19a from `middleZero_zero` and `middleColumn_zero_positive`; then the
+  re-frozen fixed-cut nodes and the FP-dependent boundaries as they land.
