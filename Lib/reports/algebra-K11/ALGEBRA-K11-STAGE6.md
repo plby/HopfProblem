@@ -406,6 +406,27 @@ horoball representative `z` with `1/δ < Im ζ`, whose height is `e(z)` and whos
 `[z]`, so `Im ζ > Y` and the marked coordinate is `e(z)`. Continuity of `a₀₀ a₁₁` at `0` gives the
 radius.
 
+### B22 — N22a–N22g → new `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE)
+
+Outputs (27): `Neighborhood` (structure and its 8 fields), `Neighborhood.section`,
+`Neighborhood.curve`, `Neighborhood.collapseRel`, `Collapse`, `collapse`, `collapsedPoint`,
+`collapse_equations`, `collapse_closed`, `collapse_hausdorff`, `exterior`, `collapseExterior`,
+`exteriorHomeomorph`, `exteriorHomeomorph_value`, `nodeChartDomain`, `collapseNodeChart`,
+`collapseNodeChart_value`, `collapseTransition`, `collapse_secondCountable`. Registered in
+`Lib.lean`. `Lib` and `Lib.AxiomAudit` build: `Build completed successfully`. Signature comparison:
+16 of 18 typed comparisons and the `Neighborhood` structure pass; `exterior` and
+`collapseExterior` carry the section's `[T2Space M]` (returned, see Returns). `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 27.
+
+Proof-route note: the curve is compact (image of `ℙ¹`), hence closed in Hausdorff `M`; the
+preimage of the image of a set disjoint from the curve, or containing it, is the set, which gives
+the closed map, the Hausdorff separation (compact curve against a point by
+`SeparatedNhds.of_isCompact_isCompact`) and the open exterior homeomorphism. The node chart is the
+comparison of two quotient maps with the same fibres from the disc bundle: the contraction on the
+saturated open set `range j`, and the resolution, which is proper (`columnProjection_proper`
+restricted to the node ball) hence closed and quotient; the fibres agree by
+`incidence_eq_of_projection` off the zero section. Second countability by the two-set open cover.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
@@ -426,3 +447,14 @@ Declarations stated under a transcript `variable` block are re-elaborated verbat
   `Module.finrank ℂ E = 3`, as in `sectionNormalAtlas`) to the three declarations. Every use in the
   packet has `finrank E = 3`, and no other output of the packet consumes them: `sectionNormalAtlas`
   and the normal isomorphisms are delivered without them.
+* **B22 / N22d → Stage 5** (type/API mismatch): `exterior`, `collapseExterior`. The section
+  variable line of N22d contains `[T2Space M]`, but the transcript bodies (`by sorry`) do not use it,
+  so Lean drops it from these two definitions: the elaborated signatures are for arbitrary `M`.
+  There the openness obligations `IsOpen K.curveᶜ` and `IsOpen {z | z ≠ collapsedPoint K}` are
+  false: gluing two copies of a disc bundle along the complement of one point `z` of the zero
+  section is a non-Hausdorff complex threefold, the first copy is a `Neighborhood`, and the second
+  copy of `z` lies in the closure of the curve but not on it. The delivered definitions keep the
+  source text verbatim and therefore depend on the section's `[T2Space M]`; every consumer in the
+  packet (`exteriorHomeomorph`, `collapseTransition`, the collapse sheaf and the opposite gluing)
+  is stated with `[T2Space M]` in scope and elaborates unchanged. Requested change: record
+  `[T2Space M]` in the frozen signatures of `exterior` and `collapseExterior`.

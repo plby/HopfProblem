@@ -31,11 +31,12 @@ Signature transcript (exact Lean of all 242 records):
 - B18 (N18a–N18e) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 5af0eb9b.
 - B19 (N19a–N19f) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit ac9a8352.
 - B20 (N20a–N20d) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 3857e09b.
-- B21 (N21a–N21c) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit: see `git log` ("B21").
+- B21 (N21a–N21c) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 6844102a.
+- B22 (N22a–N22g) → new `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commit: see `git log` ("B22").
 
 ## In progress
 
-- B22 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+- B23 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next
@@ -59,3 +60,6 @@ in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
 - B03/N03f `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion` →
   Stage 5: stated without `[FiniteDimensional ℂ E]`; request that hypothesis (details in the
   receipt). Nothing in the packet consumes them.
+- B22/N22d `exterior`, `collapseExterior` → Stage 5: the section's `[T2Space M]` is dropped from the
+  elaborated transcript signatures (unused by `by sorry`); without it the openness is false.
+  Delivered with `[T2Space M]` (source verbatim); details in the receipt.

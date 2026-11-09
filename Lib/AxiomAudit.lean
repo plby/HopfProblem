@@ -18232,3 +18232,60 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.correctedAction_label
 #check @ComplexGeometry.Conifold.correctedAction_orbitClosure
 #print axioms ComplexGeometry.Conifold.correctedAction_orbitClosure
+
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+
+#check @ComplexGeometry.Conifold.Neighborhood
+#print axioms ComplexGeometry.Conifold.Neighborhood
+#check @ComplexGeometry.Conifold.Neighborhood.section
+#print axioms ComplexGeometry.Conifold.Neighborhood.section
+#check @ComplexGeometry.Conifold.Neighborhood.curve
+#print axioms ComplexGeometry.Conifold.Neighborhood.curve
+#check @ComplexGeometry.Conifold.Neighborhood.collapseRel
+#print axioms ComplexGeometry.Conifold.Neighborhood.collapseRel
+#check @ComplexGeometry.Conifold.Collapse
+#print axioms ComplexGeometry.Conifold.Collapse
+#check @ComplexGeometry.Conifold.collapse
+#print axioms ComplexGeometry.Conifold.collapse
+#check @ComplexGeometry.Conifold.collapsedPoint
+#print axioms ComplexGeometry.Conifold.collapsedPoint
+#check @ComplexGeometry.Conifold.collapse_equations
+#print axioms ComplexGeometry.Conifold.collapse_equations
+#check @ComplexGeometry.Conifold.Neighborhood.mk
+#print axioms ComplexGeometry.Conifold.Neighborhood.mk
+#check @ComplexGeometry.Conifold.Neighborhood.atlas
+#print axioms ComplexGeometry.Conifold.Neighborhood.atlas
+#check @ComplexGeometry.Conifold.Neighborhood.dimension
+#print axioms ComplexGeometry.Conifold.Neighborhood.dimension
+#check @ComplexGeometry.Conifold.Neighborhood.radius
+#print axioms ComplexGeometry.Conifold.Neighborhood.radius
+#check @ComplexGeometry.Conifold.Neighborhood.positive
+#print axioms ComplexGeometry.Conifold.Neighborhood.positive
+#check @ComplexGeometry.Conifold.Neighborhood.j
+#print axioms ComplexGeometry.Conifold.Neighborhood.j
+#check @ComplexGeometry.Conifold.Neighborhood.embedding
+#print axioms ComplexGeometry.Conifold.Neighborhood.embedding
+#check @ComplexGeometry.Conifold.Neighborhood.holomorphic
+#print axioms ComplexGeometry.Conifold.Neighborhood.holomorphic
+#check @ComplexGeometry.Conifold.collapse_closed
+#print axioms ComplexGeometry.Conifold.collapse_closed
+#check @ComplexGeometry.Conifold.collapse_hausdorff
+#print axioms ComplexGeometry.Conifold.collapse_hausdorff
+#check @ComplexGeometry.Conifold.exterior
+#print axioms ComplexGeometry.Conifold.exterior
+#check @ComplexGeometry.Conifold.collapseExterior
+#print axioms ComplexGeometry.Conifold.collapseExterior
+#check @ComplexGeometry.Conifold.exteriorHomeomorph
+#print axioms ComplexGeometry.Conifold.exteriorHomeomorph
+#check @ComplexGeometry.Conifold.exteriorHomeomorph_value
+#print axioms ComplexGeometry.Conifold.exteriorHomeomorph_value
+#check @ComplexGeometry.Conifold.nodeChartDomain
+#print axioms ComplexGeometry.Conifold.nodeChartDomain
+#check @ComplexGeometry.Conifold.collapseNodeChart
+#print axioms ComplexGeometry.Conifold.collapseNodeChart
+#check @ComplexGeometry.Conifold.collapseNodeChart_value
+#print axioms ComplexGeometry.Conifold.collapseNodeChart_value
+#check @ComplexGeometry.Conifold.collapseTransition
+#print axioms ComplexGeometry.Conifold.collapseTransition
+#check @ComplexGeometry.Conifold.collapse_secondCountable
+#print axioms ComplexGeometry.Conifold.collapse_secondCountable
