@@ -176,7 +176,15 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   winding conjugation, N09ap, the marking). The stalk evaluation is the inverse of the germ map
   `ker(A(aᵢ)-1) → (j_*j^*F)_{pᵢ}`, `m ↦ germ (ν⁻¹ m)`, bijective by cofinality and restriction
   compatibility.
-- Done: H09-N09az — `nativeParabolicPeriod`, `nativeParabolicPeriod_eq` (this commit): the period
+- Done: H09-N09az — `nativeParabolicPeriod`, `nativeParabolicPeriod_eq` (326a26b4): the period
   is the class of `c(wᵢ)` (P018o defines it so; `_eq` is `rfl`, the cocycle hypothesis unused —
   `set_option linter.unusedVariables false in` as for N09aba).
-- Next: H10 (N13a).
+- Done: H10 (N13a) — the twelve finite-point outputs at framing zero (this commit). Imports
+  `Center.Native.FinitePointSpecialization` and `Center.Native.ForwardSections` added (both record
+  modules). Route: the presheaf comparison `Γ(V ∖ {bᵢ}) → Γ(V ∩ B°)` (bijective on the CW cone discs)
+  gives `finiteNearbyStalkEquiv_zero` and its unit square with the CW `nearbyUnit`; the CW
+  `nearbyCoordinates`, `specialization_square/_injective/_range`, `regularRestriction_square`,
+  `index_N35_*`, `line_intersection_N18e/f/g` and `cohomology_vanishing_N11` supply the rest; the
+  cokernel coordinate is `ZMod.lift` of the integer-germ classes (kernel by the line image,
+  bijective by the cokernel order).
+- Next: H11 (N14a).

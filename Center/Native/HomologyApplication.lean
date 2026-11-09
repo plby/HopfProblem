@@ -10,6 +10,8 @@ import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Restriction
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Trivialization
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections
 import Center.Native.TorusInvariants
+import Center.Native.FinitePointSpecialization
+import Center.Native.ForwardSections
 
 /-!
 # The native marking data of the homology receipts
@@ -4600,6 +4602,492 @@ theorem nativeParabolicPeriod_eq (b : Fin 2) (i : Fin 3)
     (c : FreeGroup (Fin 2) → TorusCohomology (b.val + 1))
     (hc : ∀ g h, c (g * h) = c g + g • c h) :
     nativeParabolicPeriod b.val i c = QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i)) :=
+  rfl
+
+/-! ### The finite points at framing zero (textbook P019, P019a) -/
+
+/-- A morphism of presheaves of abelian groups that is bijective on a cofinal family of
+neighbourhoods of `x` induces a bijection of stalks at `x`. -/
+private theorem stalkFunctor_map_bijective_of_cofinal {X : TopCat.{0}}
+    {F G : TopCat.Presheaf AddCommGrpCat.{0} X} (ψ : F ⟶ G) (x : X)
+    (h : ∀ V : Opens X, x ∈ V → ∃ W : Opens X, ∃ _ : W ≤ V, ∃ _ : x ∈ W,
+      Function.Bijective (ψ.app (op W))) :
+    Function.Bijective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map ψ) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro a ha
+    obtain ⟨U, hxU, s, rfl⟩ := F.exists_germ_eq a
+    rw [TopCat.Presheaf.stalkFunctor_map_germ_apply] at ha
+    obtain ⟨V, hxV, iU, iV, he⟩ := TopCat.Presheaf.germ_eq G x hxU hxU (ψ.app (op U) s) 0
+      (ha.trans (map_zero _).symm)
+    obtain ⟨W, hWV, hxW, hbij⟩ := h V hxV
+    have hW : ψ.app (op W) (F.map (homOfLE (hWV.trans iU.le)).op s) = 0 := by
+      have hnat := ConcreteCategory.congr_hom (ψ.naturality (homOfLE (hWV.trans iU.le)).op) s
+      simp only [ConcreteCategory.comp_apply] at hnat
+      rw [hnat, show (homOfLE (hWV.trans iU.le)).op = iU.op ≫ (homOfLE hWV).op from
+        Subsingleton.elim _ _, Functor.map_comp, ConcreteCategory.comp_apply, he, map_zero, map_zero]
+    have hs0 : F.map (homOfLE (hWV.trans iU.le)).op s = 0 :=
+      hbij.1 (hW.trans (map_zero _).symm)
+    rw [← TopCat.Presheaf.germ_res_apply F (homOfLE (hWV.trans iU.le)) x hxW s, hs0]
+    exact map_zero _
+  · intro b
+    obtain ⟨U, hxU, t, rfl⟩ := G.exists_germ_eq b
+    obtain ⟨W, hWU, hxW, hbij⟩ := h U hxU
+    obtain ⟨s, hs⟩ := hbij.2 (G.map (homOfLE hWU).op t)
+    refine ⟨F.germ W x hxW s, ?_⟩
+    rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, hs, TopCat.Presheaf.germ_res_apply]
+
+/-- `V ∩ B°` lies in `V ∖ {bᵢ}`. -/
+private theorem openImage_preimage_le_puncture (i : Fin 2) (V : Opens CompactBaseCat) :
+    (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V) ≤
+        FinitePoint.Specialization.puncture i V := by
+  have e : (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V) = V ⊓ regularOpen :=
+    TopologicalSpace.Opens.functor_map_eq_inf regularOpen V
+  rw [e]
+  rintro y ⟨hyV, hyU⟩
+  exact ⟨hyV, fun h => basePoint_notMem_regularOpen i (by rw [← Set.mem_singleton_iff.mp h]; exact hyU)⟩
+
+/-- On a cone disc, `D ∖ {bᵢ}` lies in `D ∩ B°`. -/
+private theorem puncture_le_openImage_preimage (i : Fin 2) (d : FinitePoint.Charts.Radius i) :
+    FinitePoint.Specialization.puncture i (FinitePoint.Charts.baseDisc i d) ≤
+      (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen (FinitePoint.Charts.baseDisc i d)) := by
+  have e : (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen (FinitePoint.Charts.baseDisc i d)) =
+        FinitePoint.Charts.baseDisc i d ⊓ regularOpen :=
+    TopologicalSpace.Opens.functor_map_eq_inf regularOpen _
+  rw [e]
+  intro y hy
+  exact ⟨FinitePoint.Specialization.puncture_le i _ hy,
+    FinitePoint.Specialization.puncture_le_regularOpen i d hy⟩
+
+/-- The comparison `Γ(V ∖ {bᵢ}, F) → Γ(V ∩ B°, F) = (j_* j^* F)(V)` by restriction. -/
+private def finiteNearbyComparison (i : Fin 2) (r : ℕ) :
+    FinitePoint.Specialization.nearbyPresheaf 0 i r ⟶
+      ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+        (ForwardPage.directImage 0 r)).presheaf where
+  app V := (ForwardPage.directImage 0 r).obj.map
+    (homOfLE (openImage_preimage_le_puncture i V.unop)).op
+  naturality V W f := by
+    change (ForwardPage.directImage 0 r).obj.map _ ≫ (ForwardPage.directImage 0 r).obj.map _ =
+      (ForwardPage.directImage 0 r).obj.map _ ≫ (ForwardPage.directImage 0 r).obj.map _
+    rw [← Functor.map_comp, ← Functor.map_comp]
+    exact congrArg (ForwardPage.directImage 0 r).obj.map (Subsingleton.elim _ _)
+
+private theorem finiteNearbyComparison_bijective (i : Fin 2) (r : ℕ)
+    (d : FinitePoint.Charts.Radius i) :
+    Function.Bijective ((finiteNearbyComparison i r).app (op (FinitePoint.Charts.baseDisc i d))) := by
+  have : IsIso (homOfLE (openImage_preimage_le_puncture i (FinitePoint.Charts.baseDisc i d))).op :=
+    ⟨(homOfLE (puncture_le_openImage_preimage i d)).op, Subsingleton.elim _ _,
+      Subsingleton.elim _ _⟩
+  exact (ConcreteCategory.isIso_iff_bijective _).mp
+    (inferInstanceAs (IsIso ((ForwardPage.directImage 0 r).obj.map _)))
+
+private theorem finiteNearbyComparison_stalk_bijective (i : Fin 2) (r : ℕ) :
+    Function.Bijective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0}
+      (FinitePoint.Charts.basePoint i)).map (finiteNearbyComparison i r)) :=
+  stalkFunctor_map_bijective_of_cofinal _ _ fun V hV => by
+    obtain ⟨d, hd⟩ := FinitePoint.Charts.radius_cofinal i V hV
+    exact ⟨_, hd, FinitePoint.Charts.baseDisc_center i d, finiteNearbyComparison_bijective i r d⟩
+
+/-- A map of sections that becomes a restriction after composing with a restriction between equal
+opens is itself a restriction. -/
+private theorem eq_map_of_comp_map_eq {X : TopCat.{0}} (F : TopCat.Presheaf AddCommGrpCat.{0} X)
+    {A B C : Opens X} (u : F.obj (op A) ⟶ F.obj (op B)) (k : op B ⟶ op C) (k' : op C ⟶ op B)
+    (c : op A ⟶ op C) (h : u ≫ F.map k = F.map c) (c' : op A ⟶ op B) : u = F.map c' := by
+  calc u = u ≫ F.map (k ≫ k') := by
+        rw [show k ≫ k' = 𝟙 _ from Subsingleton.elim _ _, CategoryTheory.Functor.map_id,
+          Category.comp_id]
+    _ = F.map (c ≫ k') := by rw [Functor.map_comp, ← Category.assoc, h, Functor.map_comp]
+    _ = F.map c' := congrArg F.map (Subsingleton.elim _ _)
+
+/-- The unit `F → j_* j^* F` is the restriction to the punctured neighbourhoods followed by the
+comparison. -/
+private theorem nearbyUnit_comp_finiteNearbyComparison (i : Fin 2) (r : ℕ) :
+    FinitePoint.Specialization.nearbyUnit 0 i r ≫ finiteNearbyComparison i r =
+      (ForwardPage.restrictionUnit 0 r).hom := by
+  ext V : 2
+  have h := TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit_app_comp_nearbyExtensionObjIso_hom
+    regularOpen (ForwardPage.directImage 0 r) V.unop
+  rw [TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom] at h
+  have e : (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V.unop) = V.unop ⊓ regularOpen :=
+    TopologicalSpace.Opens.functor_map_eq_inf regularOpen V.unop
+  have hu := eq_map_of_comp_map_eq (ForwardPage.directImage 0 r).presheaf _ _
+    (eqToHom (congrArg op e).symm) _ h
+    ((homOfLE (FinitePoint.Specialization.puncture_le i V.unop)).op ≫
+      (homOfLE (openImage_preimage_le_puncture i V.unop)).op)
+  refine Eq.trans ?_ hu.symm
+  change (ForwardPage.directImage 0 r).obj.map _ ≫ (ForwardPage.directImage 0 r).obj.map _ = _
+  rw [← Functor.map_comp]
+
+
+/-- The finite-point evaluation `(Rʳ f_* ℤ)_{bᵢ} ≃ Hʳ(Sᵢ; ℤ)` at framing zero. -/
+def finiteEvaluation_zero (i : Fin 2) (r : ℕ) :
+      (TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj (FinitePoint.Charts.basePoint i) : AddCommGrpCat) ≃+
+        SingularIntegralCohomology.Coh (TopCat.of (FinitePoint.Space i)) r :=
+  FinitePoint.Specialization.epsilon 0 i r
+
+/-- The stalk at `bᵢ` of `j_* j^* Rʳ f_* ℤ` is the stalk of the presheaf `U ↦ Γ(U ∖ {bᵢ}, Rʳ f_* ℤ)`:
+on the cone discs the two section groups agree. -/
+def finiteNearbyStalkEquiv_zero (i : Fin 2) (r : ℕ) :
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (ForwardPage.directImage 0 r) (FinitePoint.Charts.basePoint i) ≃+
+      (TopCat.Presheaf.stalk (FinitePoint.Specialization.nearbyPresheaf 0 i r) (FinitePoint.Charts.basePoint i) : AddCommGrpCat) :=
+  (AddEquiv.ofBijective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0}
+    (FinitePoint.Charts.basePoint i)).map (finiteNearbyComparison i r)).hom
+    (finiteNearbyComparison_stalk_bijective i r)).symm
+
+/-- The comparison carries the stalk unit to the stalk of the restriction to the punctured
+neighbourhoods. -/
+theorem finiteNearbyStalkEquiv_zero_unit (i : Fin 2) (r : ℕ)
+      (x : (TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj (FinitePoint.Charts.basePoint i) : AddCommGrpCat)) :
+      finiteNearbyStalkEquiv_zero i r (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i) x) =
+      (TopCat.Presheaf.stalkFunctor (X := CompactBaseCat) AddCommGrpCat (FinitePoint.Charts.basePoint i)).map
+        (FinitePoint.Specialization.nearbyUnit 0 i r) x := by
+  refine (AddEquiv.symm_apply_eq _).mpr ?_
+  change ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i) x =
+    (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (FinitePoint.Charts.basePoint i)).map
+      (finiteNearbyComparison i r)
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (FinitePoint.Charts.basePoint i)).map
+        (FinitePoint.Specialization.nearbyUnit 0 i r) x)
+  have h := ConcreteCategory.congr_hom (congrArg (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0}
+    (FinitePoint.Charts.basePoint i)).map (nearbyUnit_comp_finiteNearbyComparison i r)) x
+  rw [Functor.map_comp] at h
+  exact h.symm
+
+/-- The nearby coordinates at `bᵢ`: `(j_* j^* Rʳ f_* ℤ)_{bᵢ} ≃ Hʳ(T⁴; ℤ)^{Cᵢ}`. -/
+def finiteNearby_zero (i : Fin 2) (r : ℕ) :
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (ForwardPage.directImage 0 r) (FinitePoint.Charts.basePoint i) ≃+ FinitePoint.Cohomology.invariants i r :=
+  (finiteNearbyStalkEquiv_zero i r).trans (FinitePoint.Specialization.nearbyCoordinates 0 i r)
+
+private theorem finiteNearby_zero_stalkUnit (i : Fin 2) (r : ℕ)
+    (x : (TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj (FinitePoint.Charts.basePoint i) : AddCommGrpCat)) :
+    finiteNearby_zero i r (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i) x) =
+      FinitePoint.Specialization.specialization 0 i r x := by
+  change FinitePoint.Specialization.nearbyCoordinates 0 i r
+    (finiteNearbyStalkEquiv_zero i r (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i) x)) = _
+  rw [finiteNearbyStalkEquiv_zero_unit]
+  rfl
+
+/-- The unit square at `bᵢ`, equation (7): nearby coordinates of the stalk unit are the covering
+pullback of the finite-point evaluation. -/
+theorem finiteUnitSquare_zero (i : Fin 2) (r : ℕ)
+      (x : (TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj (FinitePoint.Charts.basePoint i) : AddCommGrpCat)) :
+      (finiteNearby_zero i r (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i) x)).val =
+      FinitePoint.Cohomology.coverPullback i r (finiteEvaluation_zero i r x) := by
+  rw [finiteNearby_zero_stalkUnit]
+  exact FinitePoint.Specialization.specialization_square 0 i r x
+
+/-- The stalk unit at `bᵢ` is injective. -/
+theorem finiteUnit_zero_injective (i : Fin 2) (r : ℕ) :
+      Function.Injective (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i)) := by
+  intro x y h
+  apply FinitePoint.Specialization.specialization_injective 0 i r
+  rw [← finiteNearby_zero_stalkUnit, ← finiteNearby_zero_stalkUnit]
+  exact congrArg _ h
+
+/-- The image of the specialization is the image of the covering pullback in the invariants. -/
+private theorem specialization_range_eq (i : Fin 2) (r : ℕ) :
+    (FinitePoint.Specialization.specialization 0 i r).range =
+      (FinitePoint.Cohomology.imageInvariants i r).toAddSubgroup := by
+  ext v
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact ⟨FinitePoint.Specialization.epsilon 0 i r x,
+      (FinitePoint.Specialization.specialization_square 0 i r x).symm⟩
+  · rintro ⟨c, hc⟩
+    obtain ⟨x, rfl⟩ := (FinitePoint.Specialization.epsilon 0 i r).surjective c
+    exact ⟨x, Subtype.ext ((FinitePoint.Specialization.specialization_square 0 i r x).trans hc)⟩
+
+/-- The cokernel of the stalk unit is the cokernel of the covering pullback in the invariants. -/
+private def finiteCokernelEquiv (i : Fin 2) (r : ℕ) :
+    ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (ForwardPage.directImage 0 r) (FinitePoint.Charts.basePoint i)) ⧸
+      (ForwardPage.stalkUnit 0 r (FinitePoint.Charts.basePoint i)).hom.range) ≃+
+      (FinitePoint.Cohomology.invariants i r ⧸ (FinitePoint.Cohomology.imageInvariants i r).toAddSubgroup) :=
+  QuotientAddGroup.congr _ _ (finiteNearby_zero i r) (by
+    rw [← specialization_range_eq, AddMonoidHom.map_range]
+    congr 1
+    ext x
+    exact congrArg Subtype.val (finiteNearby_zero_stalkUnit i r x))
+
+/-- The cokernel orders `(3, 1, 1, 3)` and `(4, 2, 2, 4)` of the stalk units in degrees `1, …, 4`. -/
+theorem finiteUnit_zero_cokernel (i : Fin 2) (b : Fin 4) :
+      Nat.card ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+        (ForwardPage.directImage 0 (b.val + 1)) (FinitePoint.Charts.basePoint i)) ⧸
+        (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range) =
+      (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b := by
+  rw [Nat.card_congr (finiteCokernelEquiv i (b.val + 1)).toEquiv]
+  change Nat.card (FinitePoint.Cohomology.invariants i (b.val + 1) ⧸ FinitePoint.Cohomology.imageInvariants i (b.val + 1)) = _
+  fin_cases b
+  · rw [FinitePoint.Cohomology.index_N35_1]; fin_cases i <;> rfl
+  · rw [FinitePoint.Cohomology.index_N35_2]; fin_cases i <;> rfl
+  · rw [FinitePoint.Cohomology.index_N35_3]; fin_cases i <;> rfl
+  · rw [FinitePoint.Cohomology.index_N35_4]; fin_cases i <;> rfl
+
+/-- The finite-point stalks of `Rʳ f_* ℤ` vanish above degree four. -/
+theorem finiteStalk_zero_above_four (i : Fin 2) (r : ℕ) (hr : 4 < r) :
+      Subsingleton ((TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj (FinitePoint.Charts.basePoint i) : AddCommGrpCat)) :=
+  have := FinitePoint.Cohomology.cohomology_vanishing_N11 i r hr
+  (finiteEvaluation_zero i r).injective.subsingleton
+
+
+/-- Three restrictions returning to the same open compose to the identity. -/
+private theorem map_map_map_self {X : TopCat.{0}} (F : TopCat.Presheaf AddCommGrpCat.{0} X)
+    {A B C : Opens X} (f₁ : op A ⟶ op B) (f₂ : op B ⟶ op C) (f₃ : op C ⟶ op A)
+    (g : F.obj (op A)) : F.map f₃ (F.map f₂ (F.map f₁ g)) = g := by
+  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← Functor.map_comp,
+    ← Functor.map_comp, show f₁ ≫ f₂ ≫ f₃ = 𝟙 _ from Subsingleton.elim _ _,
+    CategoryTheory.Functor.map_id]
+  rfl
+
+/-- The nearby global coordinate is the regular coordinate of the same section. -/
+private theorem nearbyGlobalCoordinate_eq (b : Fin 3)
+    (g : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 (b.val + 1))).obj.obj (op ⊤)) :
+    ForwardPage.nearbyGlobalCoordinate 0 b g = regularSectionsEquivInt 0 b g := by
+  unfold ForwardPage.nearbyGlobalCoordinate
+  simp only [AddEquiv.trans_apply]
+  congr 1
+  change ((ForwardPage.directImage 0 (b.val + 1)).obj.mapIso (eqToIso (congrArg op
+      (TopCat.Sheaf.OpenRestriction.openImage_top regularOpen)))).inv
+    (((ForwardPage.directImage 0 (b.val + 1)).obj.mapIso (eqToIso _)).hom
+      ((TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso regularOpen
+        (ForwardPage.directImage 0 (b.val + 1)) ⊤).hom g)) = g
+  rw [TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom]
+  exact map_map_map_self (ForwardPage.directImage 0 (b.val + 1)).presheaf _ _ _ g
+
+
+/-- Two restrictions compose to a restriction. -/
+private theorem map_map_eq_map {X : TopCat.{0}} (F : TopCat.Presheaf AddCommGrpCat.{0} X)
+    {A B C : Opens X} (f₁ : op A ⟶ op B) (f₂ : op B ⟶ op C) (f₃ : op A ⟶ op C)
+    (g : F.obj (op A)) : F.map f₂ (F.map f₁ g) = F.map f₃ g := by
+  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, Subsingleton.elim (f₁ ≫ f₂) f₃]
+
+/-- Through the comparison, the germ at `bᵢ` of a nearby section over `B` is the germ of its
+restriction to any punctured cone disc. -/
+private theorem finiteNearbyStalkEquiv_zero_germ_top (i : Fin 2) (r : ℕ)
+    (d : FinitePoint.Charts.Radius i)
+    (g : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 r)).obj.obj (op ⊤)) :
+    finiteNearbyStalkEquiv_zero i r
+      (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+        (ForwardPage.directImage 0 r)).presheaf.germ ⊤ (FinitePoint.Charts.basePoint i) (by trivial) g) =
+      (FinitePoint.Specialization.nearbyPresheaf 0 i r).germ (FinitePoint.Charts.baseDisc i d)
+        (FinitePoint.Charts.basePoint i) (FinitePoint.Charts.baseDisc_center i d)
+        ((ForwardPage.directImage 0 r).obj.map
+          (homOfLE (FinitePoint.Specialization.puncture_le_openImage_top i d)).op g) := by
+  refine (AddEquiv.symm_apply_eq _).mpr ?_
+  change _ = (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (FinitePoint.Charts.basePoint i)).map
+    (finiteNearbyComparison i r) _
+  refine Eq.trans ?_ (TopCat.Presheaf.stalkFunctor_map_germ_apply _ _ _ _ _).symm
+  refine (TopCat.Presheaf.germ_res_apply _ (homOfLE (le_top :
+    FinitePoint.Charts.baseDisc i d ≤ ⊤)) _ (FinitePoint.Charts.baseDisc_center i d) g).symm.trans ?_
+  congr 1
+  exact (map_map_eq_map (ForwardPage.directImage 0 r).presheaf _ _ _ g).symm
+
+/-- The nearby integer germs at `bᵢ` in invariant coordinates: `n` times the regular generator. -/
+theorem finiteIntegerGerm_zero (i : Fin 2) (b : Fin 3) (n : ℤ) :
+      (finiteNearby_zero i (b.val + 1)
+        (ForwardPage.nearbyIntegerGerm 0 b (FinitePoint.Charts.basePoint i) n)).val =
+      n • FinitePoint.Specialization.regularGenerator b := by
+  obtain ⟨d, -⟩ := FinitePoint.Charts.radius_cofinal i ⊤ trivial
+  change (FinitePoint.Specialization.nearbyCoordinates 0 i (b.val + 1)
+    (finiteNearbyStalkEquiv_zero i (b.val + 1) (((TopCat.Sheaf.OpenRestriction.nearbyExtension
+      regularOpen).obj (ForwardPage.directImage 0 (b.val + 1))).presheaf.germ ⊤
+        (FinitePoint.Charts.basePoint i) (by trivial)
+          ((ForwardPage.nearbyGlobalCoordinate 0 b).symm n)))).val = _
+  rw [finiteNearbyStalkEquiv_zero_germ_top i (b.val + 1) d,
+    FinitePoint.Specialization.nearbyCoordinates_germ]
+  have h := FinitePoint.Specialization.regularRestriction_square 0 i b d
+    ((ForwardPage.nearbyGlobalCoordinate 0 b).symm n)
+  refine h.trans ?_
+  change (regularSectionsEquivInt 0 b ((ForwardPage.nearbyGlobalCoordinate 0 b).symm n)) •
+    FinitePoint.Specialization.regularGenerator b = _
+  rw [← nearbyGlobalCoordinate_eq, AddEquiv.apply_symm_apply]
+
+private theorem span_toAddSubgroup {M : Type} [AddCommGroup M] (v : M) :
+    (Submodule.span ℤ ({v} : Set M)).toAddSubgroup = AddSubgroup.zmultiples v := by
+  rw [Submodule.span_int_eq_addSubgroupClosure, AddSubgroup.zmultiples_eq_closure]
+
+private theorem lineImage_of_span (i : Fin 2) (b : Fin 3) (c : ℤ)
+    (h : LinearMap.range (FinitePoint.Cohomology.coverPullback i (b.val + 1)) ⊓
+      Submodule.span ℤ {FinitePoint.Specialization.regularGenerator b} =
+        Submodule.span ℤ {c • FinitePoint.Specialization.regularGenerator b}) :
+    (FinitePoint.Cohomology.coverPullback i (b.val + 1)).toAddMonoidHom.range ⊓
+      AddSubgroup.zmultiples (FinitePoint.Specialization.regularGenerator b) =
+    AddSubgroup.zmultiples (c • FinitePoint.Specialization.regularGenerator b) := by
+  rw [← span_toAddSubgroup (FinitePoint.Specialization.regularGenerator b),
+    ← span_toAddSubgroup (c • FinitePoint.Specialization.regularGenerator b), ← h]
+  ext x
+  simp only [AddSubgroup.mem_inf, Submodule.mem_toAddSubgroup, Submodule.mem_inf,
+    AddMonoidHom.mem_range, LinearMap.mem_range]
+  rfl
+
+/-- The integral line of the regular generator meets the image of the covering pullback in the
+multiples of the common-line index `(3, 1, 1)`, respectively `(4, 2, 2)`. -/
+theorem finiteLineImage_zero (i : Fin 2) (b : Fin 3) :
+      (FinitePoint.Cohomology.coverPullback i (b.val + 1)).toAddMonoidHom.range ⊓
+        AddSubgroup.zmultiples (FinitePoint.Specialization.regularGenerator b) =
+      AddSubgroup.zmultiples
+        (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) •
+          FinitePoint.Specialization.regularGenerator b) := by
+  apply lineImage_of_span
+  have h0 : LinearMap.range (FinitePoint.Cohomology.coverPullback i 1) ⊓
+      Submodule.span ℤ {FinitePoint.Specialization.regularGenerator 0} =
+        Submodule.span ℤ {((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i 0) •
+          FinitePoint.Specialization.regularGenerator 0} := by
+    rw [FinitePoint.Specialization.regularGenerator_one,
+      FinitePoint.Cohomology.line_intersection_N18e]
+    fin_cases i <;> rfl
+  have h1 : LinearMap.range (FinitePoint.Cohomology.coverPullback i 2) ⊓
+      Submodule.span ℤ {FinitePoint.Specialization.regularGenerator 1} =
+        Submodule.span ℤ {((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i 1) •
+          FinitePoint.Specialization.regularGenerator 1} := by
+    rw [FinitePoint.Specialization.regularGenerator_two,
+      FinitePoint.Cohomology.line_intersection_N18f]
+    fin_cases i <;> rfl
+  have h2 : LinearMap.range (FinitePoint.Cohomology.coverPullback i 3) ⊓
+      Submodule.span ℤ {FinitePoint.Specialization.regularGenerator 2} =
+        Submodule.span ℤ {((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i 2) •
+          FinitePoint.Specialization.regularGenerator 2} := by
+    rw [FinitePoint.Specialization.regularGenerator_three,
+      FinitePoint.Cohomology.line_intersection_N18g]
+    fin_cases i <;> rfl
+  fin_cases b
+  · exact h0
+  · exact h1
+  · exact h2
+
+
+private theorem regularGenerator_torsionFree (b : Fin 3) (n : ℤ)
+    (h : n • FinitePoint.Specialization.regularGenerator b = 0) : n = 0 := by
+  fin_cases b
+  · rw [show FinitePoint.Specialization.regularGenerator ((fun i : Fin 3 => i) ⟨0, by omega⟩) =
+      FinitePoint.Specialization.regularGenerator 0 from rfl,
+      FinitePoint.Specialization.regularGenerator_one] at h
+    exact FinitePoint.Specialization.gamma_torsionFree n h
+  · rw [show FinitePoint.Specialization.regularGenerator ((fun i : Fin 3 => i) ⟨1, by omega⟩) =
+      FinitePoint.Specialization.regularGenerator 1 from rfl,
+      FinitePoint.Specialization.regularGenerator_two] at h
+    exact FinitePoint.Specialization.q_torsionFree n h
+  · rw [show FinitePoint.Specialization.regularGenerator ((fun i : Fin 3 => i) ⟨2, by omega⟩) =
+      FinitePoint.Specialization.regularGenerator 2 from rfl,
+      FinitePoint.Specialization.regularGenerator_three] at h
+    exact FinitePoint.Specialization.h_torsionFree n h
+
+/-- The class of the nearby integer germ with coordinate `n` in the cokernel of the stalk unit. -/
+private def finiteCokernelGerm (i : Fin 2) (b : Fin 3) :
+    ℤ →+ ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (ForwardPage.directImage 0 (b.val + 1)) (FinitePoint.Charts.basePoint i)) ⧸
+      (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range) :=
+  (QuotientAddGroup.mk' _).comp ((ConcreteCategory.hom
+    (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 (b.val + 1))).presheaf.germ ⊤ (FinitePoint.Charts.basePoint i)
+        (by trivial))).comp (ForwardPage.nearbyGlobalCoordinate 0 b).symm.toAddMonoidHom)
+
+private theorem finiteCokernelGerm_apply (i : Fin 2) (b : Fin 3) (n : ℤ) :
+    finiteCokernelGerm i b n =
+      QuotientAddGroup.mk (ForwardPage.nearbyIntegerGerm 0 b (FinitePoint.Charts.basePoint i) n) :=
+  rfl
+
+private theorem finiteCokernelGerm_eq_zero_iff (i : Fin 2) (b : Fin 3) (n : ℤ) :
+    finiteCokernelGerm i b n = 0 ↔
+      ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b : ℤ) ∣ n := by
+  rw [finiteCokernelGerm_apply, QuotientAddGroup.eq_zero_iff]
+  have hmem : ∀ x, x ∈ (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range ↔
+      (finiteNearby_zero i (b.val + 1) x).val ∈
+        LinearMap.range (FinitePoint.Cohomology.coverPullback i (b.val + 1)) := by
+    intro x
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact ⟨finiteEvaluation_zero i (b.val + 1) y, (finiteUnitSquare_zero i (b.val + 1) y).symm⟩
+    · intro hx
+      have hx' : finiteNearby_zero i (b.val + 1) x ∈
+          (FinitePoint.Specialization.specialization 0 i (b.val + 1)).range := by
+        rw [specialization_range_eq]
+        exact hx
+      obtain ⟨y, hy⟩ := hx'
+      refine ⟨y, (finiteNearby_zero i (b.val + 1)).injective ?_⟩
+      exact (finiteNearby_zero_stalkUnit i (b.val + 1) y).trans hy
+  rw [hmem, finiteIntegerGerm_zero]
+  have hline := finiteLineImage_zero i b
+  have hcast : ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b : ℤ) =
+      (![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b := by
+    fin_cases i <;> fin_cases b <;> rfl
+  rw [hcast]
+  constructor
+  · intro hn
+    have h2 : n • FinitePoint.Specialization.regularGenerator b ∈
+        (FinitePoint.Cohomology.coverPullback i (b.val + 1)).toAddMonoidHom.range ⊓
+          AddSubgroup.zmultiples (FinitePoint.Specialization.regularGenerator b) :=
+      ⟨hn, ⟨n, rfl⟩⟩
+    rw [hline] at h2
+    obtain ⟨m, hm⟩ := h2
+    simp only at hm
+    refine ⟨m, ?_⟩
+    have h3 : (n - (![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b * m) •
+        FinitePoint.Specialization.regularGenerator b = 0 := by
+      rw [sub_smul, ← hm, smul_smul, mul_comm, sub_self]
+    have := regularGenerator_torsionFree b _ h3
+    linarith
+  · rintro ⟨m, rfl⟩
+    have h2 : ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b * m) •
+        FinitePoint.Specialization.regularGenerator b ∈
+        AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) •
+          FinitePoint.Specialization.regularGenerator b) :=
+      ⟨m, by simp only; rw [smul_smul, mul_comm]⟩
+    rw [← hline] at h2
+    exact h2.1
+
+private instance finiteCokernelOrder_neZero (i : Fin 2) (b : Fin 3) :
+    NeZero ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b) :=
+  ⟨by fin_cases i <;> fin_cases b <;> decide⟩
+
+private theorem finiteCokernel_card (i : Fin 2) (b : Fin 3) :
+    Nat.card ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (ForwardPage.directImage 0 (b.val + 1)) (FinitePoint.Charts.basePoint i)) ⧸
+      (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range) =
+      (![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b := by
+  have h := finiteUnit_zero_cokernel i b.castSucc
+  refine h.trans ?_
+  fin_cases i <;> fin_cases b <;> rfl
+
+private theorem finiteCokernelLift_bijective (i : Fin 2) (b : Fin 3) :
+    Function.Bijective (ZMod.lift ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b)
+      ⟨finiteCokernelGerm i b, (finiteCokernelGerm_eq_zero_iff i b _).mpr dvd_rfl⟩) := by
+  have hinj : Function.Injective (ZMod.lift ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b)
+      ⟨finiteCokernelGerm i b, (finiteCokernelGerm_eq_zero_iff i b _).mpr dvd_rfl⟩) := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨n, rfl⟩ := ZMod.intCast_surjective x
+    rw [ZMod.lift_coe] at hx
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd n _).mpr ((finiteCokernelGerm_eq_zero_iff i b n).mp hx)
+  have : Finite ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (ForwardPage.directImage 0 (b.val + 1)) (FinitePoint.Charts.basePoint i)) ⧸
+      (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range) :=
+    Nat.finite_of_card_ne_zero (by rw [finiteCokernel_card]; exact NeZero.ne _)
+  refine hinj.bijective_of_nat_card_le ?_
+  rw [finiteCokernel_card, Nat.card_zmod]
+
+/-- The cokernel of the stalk unit in degrees `1, 2, 3` is `ℤ/(3, 1, 1)`, respectively
+`ℤ/(4, 2, 2)`, in the coordinate of the nearby integer germs. -/
+def finiteCokernelCoordinate_zero (i : Fin 2) (b : Fin 3) :
+      ((TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (ForwardPage.directImage 0 (b.val + 1)) (FinitePoint.Charts.basePoint i)) ⧸
+      (ForwardPage.stalkUnit 0 (b.val + 1) (FinitePoint.Charts.basePoint i)).hom.range) ≃+ ZMod ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b) :=
+  (AddEquiv.ofBijective _ (finiteCokernelLift_bijective i b)).symm
+
+/-- The cokernel coordinate of the class of the nearby integer germ `n` is `n`. -/
+theorem finiteCokernelCoordinate_zero_germ
+      (i : Fin 2) (b : Fin 3) (n : ℤ) :
+      finiteCokernelCoordinate_zero i b
+        (QuotientAddGroup.mk (ForwardPage.nearbyIntegerGerm 0 b (FinitePoint.Charts.basePoint i) n)) =
+      (n : ZMod ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) i b)) := by
+  refine (AddEquiv.symm_apply_eq _).mpr ?_
+  rw [AddEquiv.ofBijective_apply, ZMod.lift_coe]
   rfl
 
 end Center.Native.Homology

@@ -6798,3 +6798,28 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeParabolicPeriod
 #check @Center.Native.Homology.nativeParabolicPeriod_eq
 #print axioms Center.Native.Homology.nativeParabolicPeriod_eq
+/-! ## `Center.Native.HomologyApplication` (homology receipts N13a) -/
+#check @Center.Native.Homology.finiteEvaluation_zero
+#print axioms Center.Native.Homology.finiteEvaluation_zero
+#check @Center.Native.Homology.finiteNearbyStalkEquiv_zero
+#print axioms Center.Native.Homology.finiteNearbyStalkEquiv_zero
+#check @Center.Native.Homology.finiteNearbyStalkEquiv_zero_unit
+#print axioms Center.Native.Homology.finiteNearbyStalkEquiv_zero_unit
+#check @Center.Native.Homology.finiteNearby_zero
+#print axioms Center.Native.Homology.finiteNearby_zero
+#check @Center.Native.Homology.finiteUnitSquare_zero
+#print axioms Center.Native.Homology.finiteUnitSquare_zero
+#check @Center.Native.Homology.finiteUnit_zero_injective
+#print axioms Center.Native.Homology.finiteUnit_zero_injective
+#check @Center.Native.Homology.finiteUnit_zero_cokernel
+#print axioms Center.Native.Homology.finiteUnit_zero_cokernel
+#check @Center.Native.Homology.finiteIntegerGerm_zero
+#print axioms Center.Native.Homology.finiteIntegerGerm_zero
+#check @Center.Native.Homology.finiteCokernelCoordinate_zero
+#print axioms Center.Native.Homology.finiteCokernelCoordinate_zero
+#check @Center.Native.Homology.finiteCokernelCoordinate_zero_germ
+#print axioms Center.Native.Homology.finiteCokernelCoordinate_zero_germ
+#check @Center.Native.Homology.finiteLineImage_zero
+#print axioms Center.Native.Homology.finiteLineImage_zero
+#check @Center.Native.Homology.finiteStalk_zero_above_four
+#print axioms Center.Native.Homology.finiteStalk_zero_above_four
