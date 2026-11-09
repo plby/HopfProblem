@@ -57,6 +57,8 @@ node listed under Done without a hash is the commit that carries that line.
   `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended)
 - N08a: 221acfa3 — `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean` (both new)
 
+- N09e: `Lib/Topology/Sheaves/Cohomology/CoveringDimension.lean` (appended)
+
 ## In progress
 - N08b, partial (14 of 17 outputs): `FullRefinement.lean` appended (B-N08b-1 complete: `refine_id`,
   `refine_comp`, `prismIndex`, `prismIntersection_le`, `prism`, `prism_apply`, `prism_identity`,
@@ -66,7 +68,7 @@ node listed under Done without a hash is the commit that carries that line.
   `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` open, see Blocked).
 
 ## Next
-- N09e (depends on N08 only)
+- N08b remainder (see Blocked)
 
 ## Blocked
 - N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
@@ -108,3 +110,9 @@ node listed under Done without a hash is the commit that carries that line.
   value is the negative of `homotopyPrism` transported by `totalDegreeCast`; `totalPrism` is
   `homotopyPrism`. `classToRefined` follows the recorded body with the cocycle condition read off
   `complex_d`.
+- N09e: covering dimension of the sphere from `SphereTwo.hasCoveringDimensionLE_two_of_homeomorph`,
+  Čech vanishing from `cechCohomology_isZero_of_coveringDimensionLE`, transport to `Sheaf.H` through
+  the component at `F` of `cechCohomologyToExt`, which is an isomorphism because the two delta
+  morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
+  composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
+  statements do not rewrite under the `Sheaf` instances).

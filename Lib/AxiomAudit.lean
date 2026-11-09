@@ -17456,3 +17456,6 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_id
 #check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+/-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
+#check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
+#print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
