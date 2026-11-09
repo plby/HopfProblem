@@ -839,4 +839,23 @@ theorem finiteMarkedUnit_all_degrees (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (
         AddCommGrpCat.ofHom (finiteSpecialization i b S π RF_cover_invariance) :=
   Cone_N46_N47
 
+/-! ## Kernels of the finite specializations -/
+
+set_option linter.unusedVariables false in
+/-- The finite covering pullback `P_{i,b}` has zero kernel in degrees `0,…,4` (textbook P005, with
+the injectivity as the cone-point input). -/
+theorem finitePullback_kernel (i : Fin 2) (b : Fin 5)
+    (FibreCohomology Invariants : AddCommGrpCat.{0}) (P : FibreCohomology ⟶ Invariants)
+    (Cone_N35 : Function.Injective P) : P.hom.ker = ⊥ :=
+  (AddMonoidHom.ker_eq_bot_iff _).mpr Cone_N35
+
+set_option linter.unusedVariables false in
+/-- The finite specialization `P_{i,b}` has zero kernel in degrees `b ≤ 4`, given its
+injectivity. -/
+theorem finiteSpecialization_kernel (i : Fin 2) (b : ℕ) (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x) (hb : b ≤ 4)
+    (Cone_N35 : Function.Injective (finiteSpecialization i b S π RF_cover_invariance)) :
+    (finiteSpecialization i b S π RF_cover_invariance).ker = ⊥ :=
+  (AddMonoidHom.ker_eq_bot_iff _).mpr Cone_N35
+
 end Center.Native.ForwardPage

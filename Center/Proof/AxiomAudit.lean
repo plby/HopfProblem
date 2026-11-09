@@ -6061,3 +6061,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.modelSingularEvaluation_succ
 #check @Center.Native.ForwardPage.finiteMarkedUnit_all_degrees
 #print axioms Center.Native.ForwardPage.finiteMarkedUnit_all_degrees
+/-! ## `Center.Native.ForwardStalks` (forward-page N04b) -/
+#check @Center.Native.ForwardPage.finitePullback_kernel
+#print axioms Center.Native.ForwardPage.finitePullback_kernel
+#check @Center.Native.ForwardPage.finiteSpecialization_kernel
+#print axioms Center.Native.ForwardPage.finiteSpecialization_kernel
