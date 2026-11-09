@@ -6071,3 +6071,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.finitePullback_cokernel_card
 #check @Center.Native.ForwardPage.finiteSpecialization_cokernel_card
 #print axioms Center.Native.ForwardPage.finiteSpecialization_cokernel_card
+/-! ## `Center.Native.ForwardStalks` (forward-page N04d) -/
+#check @Center.Native.ForwardPage.finitePullback_common_line
+#print axioms Center.Native.ForwardPage.finitePullback_common_line
+#check @Center.Native.ForwardPage.finiteCommonGenerator
+#print axioms Center.Native.ForwardPage.finiteCommonGenerator
+#check @Center.Native.ForwardPage.finiteSpecialization_common_line
+#print axioms Center.Native.ForwardPage.finiteSpecialization_common_line

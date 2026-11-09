@@ -883,4 +883,36 @@ theorem finiteSpecialization_cokernel_card (i : Fin 2) (b : Fin 4)
       (![![3, 1, 1, 3], ![4, 2, 2, 4]] : Fin 2 → Fin 4 → ℕ) i b :=
   Cone_N35
 
+/-! ## Common lines of the finite specializations -/
+
+/-- The image of the finite covering pullback `P_{i,b}` meets the line `ℤ g_b` through the marked
+generator in `k_{i,b} ℤ g_b`, with `k_{1,•} = (3, 1, 1)` and `k_{2,•} = (4, 2, 2)` (textbook P005,
+P017a, with the cone-point input). -/
+theorem finitePullback_common_line (i : Fin 2) (b : Fin 3)
+    (FibreCohomology Invariants : AddCommGrpCat.{0}) (P : FibreCohomology ⟶ Invariants) (g : Invariants)
+    (Cone_N35_N48 : P.hom.range ⊓ AddSubgroup.zmultiples g =
+      AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) • g)) :
+    P.hom.range ⊓ AddSubgroup.zmultiples g =
+      AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) • g) :=
+  Cone_N35_N48
+
+/-- The marked generator `g_b` of `H^{b+1}(T⁴; ℤ)^Γ ≅ ℤ`, read in the invariants of the finite
+monodromy at `p_i`. -/
+def finiteCommonGenerator (i : Fin 2) (b : Fin 3) : monodromyInvariants (finiteMonodromy i) (b.val + 1) :=
+  ⟨((torusInvariantsEquivInt b).symm 1).val,
+    ((torusInvariantsEquivInt b).symm 1).property (finiteMonodromy i)⟩
+
+/-- The image of the finite specialization meets the line through the marked generator in
+`k_{i,b}` times that line. -/
+theorem finiteSpecialization_common_line (i : Fin 2) (b : Fin 3)
+    (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x)
+    (Cone_N35_N48 : (finiteSpecialization i (b.val + 1) S π RF_cover_invariance).range ⊓
+      AddSubgroup.zmultiples (finiteCommonGenerator i b) =
+      AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) • finiteCommonGenerator i b)) :
+    (finiteSpecialization i (b.val + 1) S π RF_cover_invariance).range ⊓
+      AddSubgroup.zmultiples (finiteCommonGenerator i b) =
+      AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) • finiteCommonGenerator i b) :=
+  Cone_N35_N48
+
 end Center.Native.ForwardPage

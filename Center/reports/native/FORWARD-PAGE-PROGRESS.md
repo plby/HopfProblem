@@ -57,13 +57,14 @@ first half of N03e. A node listed under Done without a hash is the commit that c
   registered in `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`.
 - N04a: de0684c4 — 14 outputs appended to `Center/Native/ForwardStalks.lean`.
 - N04b: 88f39015 — `finitePullback_kernel`, `finiteSpecialization_kernel`.
-- N04c: (this commit) — the cokernel orders.
+- N04c: 1e50c6df — the cokernel orders.
+- N04d: (this commit) — the common-line intersections and `finiteCommonGenerator`.
 
 ## In progress
-- N04d (next: the common-line intersections).
+- N05 (next: the cusp evaluation).
 
 ## Next
-- N05, N03e (two boundaries: `ForwardPageGeometry.lean` then
+- N03e (two boundaries: `ForwardPageGeometry.lean` then
   `ForwardStalks.lean`), N05a, N05b.
 
 ## Blocked

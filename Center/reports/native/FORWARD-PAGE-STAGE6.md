@@ -81,3 +81,4 @@ No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHe
 | N04a | (see git log) | same | `…ForwardPage.{finiteUnit_square, monodromyInvariants, singularModelCohomology, markedSpecialization, markedSpecialization_val, finiteMonodromy, finiteSpecialization, modelSingularEvaluationPositive, finiteMarkedUnit_square, modelSingularEvaluationZero, modelSingularEvaluationZero_bijective, modelSingularEvaluation, modelSingularEvaluation_succ, finiteMarkedUnit_all_degrees}` (14) |
 | N04b | (see git log) | same | `…ForwardPage.{finitePullback_kernel, finiteSpecialization_kernel}` |
 | N04c | (see git log) | same | `…ForwardPage.{finitePullback_cokernel_card, finiteSpecialization_cokernel_card}` |
+| N04d | (see git log) | same | `…ForwardPage.{finitePullback_common_line, finiteCommonGenerator, finiteSpecialization_common_line}` |
