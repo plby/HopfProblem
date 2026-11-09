@@ -1,7 +1,9 @@
 # Homology receipts Stage 6 — progress
 
 Branch `seat/stage6-homology-receipts`, base `83efa81164fdc91a848c6bd41be0b10e0bdbfc8a` (center/native,
-verified at start); center/native @ `1640da61` (Poincaré duality packet) merged in as `70d734b3`.
+verified at start). center/native merged in three times: `1640da61` (Poincaré duality) as `70d734b3`,
+`6b4a4c2e` (cusp-fibre stalk packet CF N32–N52, K9) as `ca7f1f9f`, and `f68e5459` (forward-page batch 8
+`e450bc6c`, batch 9 partial) as `a511967b`. Current supplier base: center/native `f68e5459`.
 Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md`, SHA-256
 `8890f1156a24d1ad23da5f63c4a40d7c35ed7f6ae630fe76f0cd3191c320c3e2` (verified at start,
 2026-11-09T00:44+01:00). Signature skeletons (with `sorry`, never committed):
@@ -49,39 +51,40 @@ Worklist: ledger §3, boundaries in the §3 `order`; one commit per boundary.
 - H26 (N25) and H27 (N26, the final `closedCenter_homologyReceipts`) come last; then add the
   Placeholders-free endpoint wrapper and run the closure counts (brief).
 
-## Blocked (supplier waits; supplier boundaries not on this branch)
-Missing supplier boundaries: forward-page FP N03e, N04, N04a, N05a, N09, N09b, N09c, N09d, N10, N10a,
-N10b, N11, N11a, N12, N21b, N23, N23a, N23b, N23c, N23d, N23e, N25b; cusp-fibre CF N48, N52.
-Per boundary ("waiting on supplier Stage 6 (<packet> <node>)"):
-- H09-N09abb: direct supplier waits FP:N09; blocked predecessors —; all waits FP:N09
-- H09-N09ab: direct supplier waits FP:N09; blocked predecessors H09-N09abb; all waits FP:N09
-- H09-N09ac: direct supplier waits FP:N09; blocked predecessors H09-N09ab; all waits FP:N09
-- H09-N09ai: direct supplier waits FP:N12; blocked predecessors —; all waits FP:N12
-- H09-N09ao: direct supplier waits FP:N12; blocked predecessors —; all waits FP:N12
-- H09-N09ap: direct supplier waits FP:N12; blocked predecessors H09-N09ao; all waits FP:N12
-- H09-N09ar: direct supplier waits —; blocked predecessors H09-N09ai; all waits FP:N12
-- H09-N09at: direct supplier waits —; blocked predecessors H09-N09ar; all waits FP:N12
-- H09-N09au: direct supplier waits —; blocked predecessors H09-N09at; all waits FP:N12
-- H09-N09av: direct supplier waits —; blocked predecessors H09-N09at; all waits FP:N12
-- H09-N09aw: direct supplier waits —; blocked predecessors H09-N09ao; all waits FP:N12
-- H09-N09ax: direct supplier waits FP:N12; blocked predecessors H09-N09ai, H09-N09ao, H09-N09ap, H09-N09at, H09-N09av, H09-N09aw; all waits FP:N12
-- H09-N09ay: direct supplier waits FP:N12; blocked predecessors H09-N09ao, H09-N09at, H09-N09au, H09-N09av, H09-N09ax; all waits FP:N12
-- H09-N09az: direct supplier waits FP:N12; blocked predecessors H09-N09ao, H09-N09ap, H09-N09at, H09-N09ax; all waits FP:N12
-- H09-N09aaa: direct supplier waits FP:N12; blocked predecessors H09-N09ai, H09-N09ao, H09-N09ap, H09-N09ar, H09-N09at, H09-N09aw; all waits FP:N12
-- H10: direct supplier waits FP:N04, FP:N10; blocked predecessors H09-N09at, H09-N09ay; all waits FP:N04, FP:N10, FP:N12
-- H11: direct supplier waits CF:N48, CF:N52, FP:N04, FP:N10; blocked predecessors H09-N09at, H09-N09ay; all waits CF:N48, CF:N52, FP:N04, FP:N10, FP:N12
-- H12: direct supplier waits —; blocked predecessors H10, H11; all waits CF:N48, CF:N52, FP:N04, FP:N10, FP:N12
-- H13: direct supplier waits FP:N10, FP:N10b; blocked predecessors H10, H11; all waits CF:N48, CF:N52, FP:N04, FP:N10, FP:N10b, FP:N12
-- H14: direct supplier waits FP:N04, FP:N11; blocked predecessors H10, H11, H12; all waits CF:N48, CF:N52, FP:N04, FP:N10, FP:N11, FP:N12
-- H16: direct supplier waits —; blocked predecessors H09-N09aaa, H09-N09ap, H09-N09at, H09-N09az, H10, H11, H12; all waits CF:N48, CF:N52, FP:N04, FP:N10, FP:N12
-- H15: direct supplier waits FP:N11, FP:N11a, FP:N23; blocked predecessors H09-N09ab, H09-N09ac, H09-N09at, H09-N09av, H12, H13, H14; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23
-- H17: direct supplier waits FP:N23; blocked predecessors H09-N09at, H09-N09av; all waits FP:N12, FP:N23
-- H18: direct supplier waits FP:N23; blocked predecessors H12, H13, H15, H17; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23
-- H20: direct supplier waits FP:N10b, FP:N25b; blocked predecessors H12, H13, H14, H15, H16, H17, H18; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b
-- H24: direct supplier waits —; blocked predecessors H20; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b
-- H26: direct supplier waits —; blocked predecessors H24; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b
-- H27: direct supplier waits —; blocked predecessors H26; all waits CF:N48, CF:N52, FP:N04, FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b
-
+## Blocked (supplier waits; supplier boundaries not complete on this branch at `a511967b`)
+Missing or incomplete supplier boundaries: forward-page FP N09 (4/6 outputs missing), N09b, N09c
+(2/6 missing), N09d (1/5 missing), N10 (5/6 missing), N10a, N10b, N11, N11a, N12 (9/10 missing),
+N21b, N23, N23a, N23b, N23c, N23d, N23e, N25b. Landed since the start and no longer waits:
+PD N21 (P-1), CF N48, CF N52, FP N03e, N04, N04a, N05a. No boundary became ready through them alone:
+each remaining boundary also waits on an FP node above. Per boundary (computed at `a511967b`):
+- H09-N09abb: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via —
+- H09-N09ab: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via H09-N09abb
+- H09-N09ac: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via H09-N09ab
+- H09-N09ai: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via —
+- H09-N09ao: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via —
+- H09-N09ap: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao
+- H09-N09ar: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ai
+- H09-N09at: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ar
+- H09-N09au: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09at
+- H09-N09av: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09at
+- H09-N09aw: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ao
+- H09-N09ax: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ai, H09-N09ao, H09-N09ap, H09-N09at, H09-N09av, H09-N09aw
+- H09-N09ay: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao, H09-N09at, H09-N09au, H09-N09av, H09-N09ax
+- H09-N09az: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao, H09-N09ap, H09-N09at, H09-N09ax
+- H09-N09aaa: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ai, H09-N09ao, H09-N09ap, H09-N09ar, H09-N09at, H09-N09aw
+- H10: waiting on supplier Stage 6 (FP:N10, FP:N12); direct FP:N10; via H09-N09at, H09-N09ay
+- H11: waiting on supplier Stage 6 (FP:N10, FP:N12); direct FP:N10; via H09-N09at, H09-N09ay
+- H12: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H10, H11
+- H13: waiting on supplier Stage 6 (FP:N10, FP:N10b, FP:N12); direct FP:N10, FP:N10b; via H10, H11
+- H14: waiting on supplier Stage 6 (FP:N10, FP:N11, FP:N12); direct FP:N11; via H10, H11, H12
+- H16: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H09-N09aaa, H09-N09ap, H09-N09at, H09-N09az, H10, H11, H12
+- H15: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N11, FP:N11a, FP:N23; via H09-N09ab, H09-N09ac, H09-N09at, H09-N09av, H12, H13, H14
+- H17: waiting on supplier Stage 6 (FP:N12, FP:N23); direct FP:N23; via H09-N09at, H09-N09av
+- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N23; via H12, H13, H15, H17
+- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
+- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H20
+- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H24
+- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H26
 No boundary was returned to Stage 5 or Stages 1–3.
 
 ## Notes
