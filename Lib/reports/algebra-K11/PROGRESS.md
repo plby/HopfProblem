@@ -39,8 +39,8 @@ Signature transcript (exact Lean of all 242 records):
 ## In progress
 
 - B24 in progress (`Contraction.lean`): N24b, N24d, N24e, N24f, N24g and the N24a basics done (WIP
-  commit "B24 part 1"); remaining `compactExteriorCharts`, `compactExterior_manifold` (N24a) and the
-  collar N24c (half-space charts on the compact exterior, built like B12's `closedDiscCharts`).
+  commit "B24 part 1"); N24a charts and manifold structure done (WIP "B24 part 2", outer collar
+  parametrization transported through the disc bundle); remaining the collar N24c.
 
 ## Next
 

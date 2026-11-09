@@ -2698,3 +2698,494 @@ theorem annularCollapse_square (K : Neighborhood E M) (R : Radii K.radius) :
     rw [collapseNodeChart_symm_projection K ⟨y.val, openDisc_b_le K R y.property⟩]
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+section OuterCollar
+
+/-- The half-space parametrization around a boundary point of the complement of the open disc
+bundle, by the radial collar of half-width `δ`. -/
+def outerCollarParam (row : Bool) (r δ : ℝ) (hr : 0 < r) (hδ : 0 < δ) (hδr : δ < r) (q0 : discBoundary row r) :
+    letI := (incidenceAtlas row).charts
+    HalfParam (F := Fin 3 → ℂ) (openDisc row r : Set (Incidence row))ᶜ := by
+  classical
+  letI := (incidenceAtlas row).charts
+  have := incidence_realManifold row
+  letI := (discBoundaryAtlas row r hr).charts
+  have := (discBoundaryAtlas row r hr).smooth
+  letI iI : ChartedSpace ℝ (Set.Ioo (-δ) δ) :=
+    inferInstanceAs (ChartedSpace ℝ (⟨Set.Ioo (-δ) δ,isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  letI iP : ChartedSpace (RModel 5 × ℝ) (discBoundary row r × Set.Ioo (-δ) δ) :=
+    prodChartedSpace (RModel 5) (discBoundary row r) ℝ (Set.Ioo (-δ) δ)
+  let E := (radialCollar row r δ hr hδ hδr)
+  let e := E.val
+  let U := radialAnnulus row (r - δ) (r + δ)
+  let ψ := chartAt (RModel 5) q0
+  have hI0 : (0 : ℝ) ∈ Set.Ioo (-δ) δ := ⟨by linarith, by linarith⟩
+  let A : Incidence row → RModel 6 := fun y =>
+    if h : y ∈ U then splitEquiv ((e.symm ⟨y,h⟩).2.val, ψ (e.symm ⟨y,h⟩).1) else 0
+  let τ : RModel 6 → Set.Ioo (-δ) δ := fun v =>
+    if h : (splitEquiv.symm v).1 ∈ Set.Ioo (-δ) δ then ⟨(splitEquiv.symm v).1, h⟩ else ⟨0, hI0⟩
+  let σ : RModel 6 → discBoundary row r × Set.Ioo (-δ) δ := fun v =>
+    (ψ.symm (splitEquiv.symm v).2, τ v)
+  let B : RModel 6 → Incidence row := fun v => (e (σ v)).val
+  have hAz : ∀ z : U, A z.val = splitEquiv ((e.symm z).2.val, ψ (e.symm z).1) := fun z => by
+    simp only [A, dif_pos z.property]; rfl
+  let O : Set (RModel 6) := {v | (splitEquiv.symm v).1 ∈ Set.Ioo (-δ) δ ∧ (splitEquiv.symm v).2 ∈ ψ.target}
+  have hτ : ∀ v ∈ O, (τ v).val = (splitEquiv.symm v).1 := fun v hv => by
+    simp only [τ, dif_pos hv.1]
+  have hO : IsOpen O :=
+    (isOpen_Ioo.preimage (continuous_fst.comp splitEquiv.symm.continuous)).inter
+      (ψ.open_target.preimage (continuous_snd.comp splitEquiv.symm.continuous))
+  refine
+    { W := Subtype.val '' {z : U | (e.symm z).1 ∈ ψ.source}
+      O := O
+      A := A
+      B := B
+      hW := U.isOpen.isOpenMap_subtype_val _
+        (ψ.open_source.preimage (continuous_fst.comp e.symm.continuous))
+      hO := hO
+      mapsA := ?_
+      mapsB := ?_
+      leftAB := ?_
+      rightAB := ?_
+      smA := ?_
+      smB := ?_
+      half := ?_ }
+  · rintro _ ⟨z, hz, rfl⟩
+    rw [hAz]
+    refine ⟨?_, ?_⟩
+    · show (splitEquiv.symm (splitEquiv _)).1 ∈ _
+      rw [ContinuousLinearEquiv.symm_apply_apply]; exact (e.symm z).2.property
+    · show (splitEquiv.symm (splitEquiv _)).2 ∈ _
+      rw [ContinuousLinearEquiv.symm_apply_apply]; exact ψ.map_source hz
+  · intro v hv
+    refine ⟨e (σ v), ?_, rfl⟩
+    show (e.symm (e (σ v))).1 ∈ ψ.source
+    rw [Diffeomorph.symm_apply_apply]
+    exact ψ.map_target hv.2
+  · rintro _ ⟨z, hz, rfl⟩
+    have hv : A z.val ∈ O := by
+      rw [hAz]
+      refine ⟨?_, ?_⟩
+      · show (splitEquiv.symm (splitEquiv _)).1 ∈ _
+        rw [ContinuousLinearEquiv.symm_apply_apply]; exact (e.symm z).2.property
+      · show (splitEquiv.symm (splitEquiv _)).2 ∈ _
+        rw [ContinuousLinearEquiv.symm_apply_apply]; exact ψ.map_source hz
+    have hσ : σ (A z.val) = e.symm z := by
+      refine Prod.ext ?_ (Subtype.ext ?_)
+      · show ψ.symm (splitEquiv.symm (A z.val)).2 = _
+        rw [hAz, ContinuousLinearEquiv.symm_apply_apply]; exact ψ.left_inv hz
+      · rw [hτ _ hv, hAz, ContinuousLinearEquiv.symm_apply_apply]
+    show (e (σ (A z.val))).val = z.val
+    rw [hσ, Diffeomorph.apply_symm_apply]
+  · intro v hv
+    have hU : B v ∈ U := (e (σ v)).property
+    have he : (⟨B v, hU⟩ : U) = e (σ v) := rfl
+    show A (B v) = v
+    have h1 := hAz ⟨B v, hU⟩
+    rw [h1, he, Diffeomorph.symm_apply_apply]
+    show splitEquiv ((τ v).val, ψ (ψ.symm (splitEquiv.symm v).2)) = v
+    rw [hτ v hv, ψ.right_inv hv.2]
+    exact splitEquiv.apply_symm_apply v
+  · have hfst : ContMDiff 𝓘(ℝ, RModel 5 × ℝ) 𝓘(ℝ, RModel 5) ∞
+        (Prod.fst : discBoundary row r × Set.Ioo (-δ) δ → discBoundary row r) := by
+      rw [modelWithCornersSelf_prod]; exact contMDiff_fst
+    have hsnd : ContMDiff 𝓘(ℝ, RModel 5 × ℝ) 𝓘(ℝ, ℝ) ∞
+        (fun p : discBoundary row r × Set.Ioo (-δ) δ => p.2.val) := by
+      have hI : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (Subtype.val : Set.Ioo (-δ) δ → ℝ) :=
+        contMDiff_subtype_val (U := (⟨Set.Ioo (-δ) δ,isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+      have h2 : ContMDiff 𝓘(ℝ, RModel 5 × ℝ) 𝓘(ℝ, ℝ) ∞
+          (fun p : discBoundary row r × Set.Ioo (-δ) δ => p.2.val) := by
+        rw [modelWithCornersSelf_prod]; exact hI.comp contMDiff_snd
+      exact h2
+    rintro _ ⟨z, hz, rfl⟩
+    apply ContMDiffAt.contMDiffWithinAt
+    rw [← contMDiffAt_subtype_iff (U := U)]
+    have hψ : ContMDiffAt 𝓘(ℝ, RModel 5) 𝓘(ℝ, RModel 5) ∞ ψ (e.symm z).1 :=
+      contMDiffOn_chart.contMDiffAt (ψ.open_source.mem_nhds hz)
+    have hG : ContMDiffAt 𝓘(ℝ, RModel 5 × ℝ) 𝓘(ℝ, RModel 6) ∞
+        (fun p : discBoundary row r × Set.Ioo (-δ) δ => splitEquiv (p.2.val, ψ p.1)) (e.symm z) :=
+      splitEquiv.contDiff.contMDiff.contMDiffAt.comp _ ((hsnd _).prodMk_space (hψ.comp _ (hfst _)))
+    have e1 : (fun x : U => A x.val) =
+        (fun p : discBoundary row r × Set.Ioo (-δ) δ => splitEquiv (p.2.val, ψ p.1)) ∘ e.symm :=
+      funext hAz
+    rw [e1]
+    exact hG.comp z (e.symm.contMDiff z)
+  · intro v hv
+    apply ContMDiffAt.contMDiffWithinAt
+    have hψs : ContMDiffAt 𝓘(ℝ, RModel 5) 𝓘(ℝ, RModel 5) ∞ ψ.symm (splitEquiv.symm v).2 :=
+      contMDiffOn_chart_symm.contMDiffAt (ψ.open_target.mem_nhds hv.2)
+    have h1 : ContMDiffAt 𝓘(ℝ, RModel 6) 𝓘(ℝ, RModel 5) ∞ (fun v => ψ.symm (splitEquiv.symm v).2) v :=
+      hψs.comp v ((contDiff_snd.comp splitEquiv.symm.contDiff).contMDiff.contMDiffAt)
+    have h2 : ContMDiffAt 𝓘(ℝ, RModel 6) 𝓘(ℝ, ℝ) ∞ τ v := by
+      rw [real_contMDiffAt_into_open (U := (⟨Set.Ioo (-δ) δ,isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))]
+      refine ((contDiff_fst.comp splitEquiv.symm.contDiff).contMDiff.contMDiffAt).congr_of_eventuallyEq ?_
+      filter_upwards [hO.mem_nhds hv] with w hw
+      exact hτ w hw
+    have hσ : ContMDiffAt 𝓘(ℝ, RModel 6) 𝓘(ℝ, RModel 5 × ℝ) ∞ σ v := by
+      rw [modelWithCornersSelf_prod (E := RModel 5) (F := ℝ)]
+      exact h1.prodMk h2
+    exact (contMDiff_subtype_val _).comp v ((e.contMDiff _).comp v hσ)
+  · rintro _ ⟨z, hz, rfl⟩
+    have h := E.property.2.2.2.1 (e.symm z)
+    rw [Diffeomorph.apply_symm_apply] at h
+    show ¬ (z.val ∈ openDisc row r) ↔ 0 ≤ A z.val 0
+    rw [h, hAz, splitEquiv_zero]
+    exact not_lt
+
+theorem outerCollarParam_W_sub (row : Bool) (r δ : ℝ) (hr : 0 < r) (hδ : 0 < δ) (hδr : δ < r)
+    (q0 : discBoundary row r) :
+    letI := (incidenceAtlas row).charts
+    (outerCollarParam row r δ hr hδ hδr q0).W ⊆ radialAnnulus row (r - δ) (r + δ) := by
+  rintro _ ⟨z, -, rfl⟩; exact z.property
+
+theorem outerCollarParam_mem (row : Bool) (r δ : ℝ) (hr : 0 < r) (hδ : 0 < δ) (hδr : δ < r)
+    (q0 : discBoundary row r) :
+    letI := (incidenceAtlas row).charts
+    q0.val ∈ (outerCollarParam row r δ hr hδ hδr q0).W := by
+  let := (incidenceAtlas row).charts
+  let := (discBoundaryAtlas row r hr).charts
+  let iI : ChartedSpace ℝ (Set.Ioo (-δ) δ) :=
+    inferInstanceAs (ChartedSpace ℝ (⟨Set.Ioo (-δ) δ,isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  let iP : ChartedSpace (RModel 5 × ℝ) (discBoundary row r × Set.Ioo (-δ) δ) :=
+    prodChartedSpace (RModel 5) (discBoundary row r) ℝ (Set.Ioo (-δ) δ)
+  have hx : incidenceNorm row q0.val = r := q0.property
+  have hU : q0.val ∈ radialAnnulus row (r - δ) (r + δ) := by
+    show r - δ < incidenceNorm row q0.val ∧ incidenceNorm row q0.val < r + δ
+    rw [hx]; constructor <;> linarith
+  let E := radialCollar row r δ hr hδ hδr
+  refine ⟨⟨q0.val, hU⟩, ?_, rfl⟩
+  have h1 := congrArg Prod.fst (E.property.2.1 ⟨q0.val, hU⟩)
+  have h2 : (E.val.symm ⟨q0.val, hU⟩).1 = q0 := by
+    apply Subtype.ext
+    refine h1.trans ?_
+    show scaleIncidence row (r / incidenceNorm row q0.val) q0.val = q0.val
+    rw [hx, div_self hr.ne', scaleIncidence_one]
+  show (E.val.symm ⟨q0.val, hU⟩).1 ∈ (chartAt (RModel 5) q0).source
+  rw [h2]; exact mem_chart_source _ _
+
+end OuterCollar
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
+
+section HalfTransport
+
+open ReducedAnalytic
+
+
+theorem Neighborhood.discIso_symm_j (K : Neighborhood E M) (y : openDisc false K.radius) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    K.discIso.symm ⟨K.j y, y, rfl⟩ = y := K.discIso_symm y
+
+theorem Neighborhood.discIso_symm_real (K : Neighborhood E M) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, Fin 3 → ℂ) ∞ (fun m : K.image => (K.discIso.symm m).val) := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  have := K.atlas.manifold
+  have := incidenceAtlas_manifold false
+  have := K.finiteDimensional
+  have h := contMDiff_infty_of_one (contMDiff_subtype_val.comp K.discIso.symm.contMDiff :
+    ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun m : K.image => (K.discIso.symm m).val))
+  exact fun m => contMDiffAt_real_of_complex (n := ⊤) (h m)
+
+theorem Neighborhood.j_real (K : Neighborhood E M) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, E) ∞ K.j := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  have := K.atlas.manifold
+  have := incidenceAtlas_manifold false
+  have := K.finiteDimensional
+  have := (openDiscAtlas false K.radius).manifold
+  have h := contMDiff_infty_of_one (K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j)
+  exact fun m => contMDiffAt_real_of_complex (n := ⊤) (h m)
+
+/-- The complex charts of the column resolution. -/
+@[instance_reducible]
+def columnCharts : ChartedSpace (Fin 3 → ℂ) (Incidence false) := (incidenceAtlas false).charts
+
+attribute [local instance] columnCharts
+
+/-- A half-space parametrization inside the disc bundle, transported to `M`. -/
+def Neighborhood.halfTransport (K : Neighborhood E M) {T : Set (Incidence false)} {S : Set M}
+    (P : HalfParam (F := Fin 3 → ℂ) T)
+    (hW : P.W ⊆ openDisc false K.radius)
+    (hST : ∀ y (hy : y ∈ openDisc false K.radius), y ∈ P.W → (K.j ⟨y, hy⟩ ∈ S ↔ y ∈ T)) :
+    letI := K.atlas.charts
+    HalfParam (F := E) S := by
+  classical
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  let A : M → RModel 6 := fun m => if h : m ∈ K.image then P.A (K.discIso.symm ⟨m, h⟩).val else 0
+  let y₀ : openDisc false K.radius := ⟨columnZero (Geometry.Toric.A2.projectiveSouth 0), columnZero_mem_openDisc K.positive _⟩
+  let Q : RModel 6 → openDisc false K.radius := fun v => if h : P.B v ∈ openDisc false K.radius then ⟨P.B v, h⟩ else y₀
+  have hAj : ∀ y : openDisc false K.radius, A (K.j y) = P.A y.val := fun y => by
+    show (if h : K.j y ∈ K.image then P.A (K.discIso.symm ⟨K.j y, h⟩).val else 0) = _
+    rw [dif_pos ⟨y, rfl⟩, K.discIso_symm_j]
+  have hQ : ∀ v ∈ P.O, (Q v).val = P.B v := fun v hv => by
+    show (if h : P.B v ∈ openDisc false K.radius then (⟨P.B v, h⟩ : openDisc false K.radius) else y₀).val = _
+    split_ifs with h
+    · rfl
+    · exact absurd (hW (P.mapsB hv)) h
+  refine
+    { W := K.j '' {y : openDisc false K.radius | y.val ∈ P.W}
+      O := P.O
+      A := A
+      B := fun v => K.j (Q v)
+      hW := K.embedding.isOpenMap _ (P.hW.preimage continuous_subtype_val)
+      hO := P.hO
+      mapsA := ?_
+      mapsB := ?_
+      leftAB := ?_
+      rightAB := ?_
+      smA := ?_
+      smB := ?_
+      half := ?_ }
+  · rintro _ ⟨y, hy, rfl⟩
+    rw [hAj]; exact P.mapsA hy
+  · intro v hv
+    refine ⟨Q v, ?_, rfl⟩
+    show (Q v).val ∈ P.W
+    rw [hQ v hv]; exact P.mapsB hv
+  · rintro _ ⟨y, hy, rfl⟩
+    show K.j (Q (A (K.j y))) = K.j y
+    congr 1
+    apply Subtype.ext
+    rw [hAj, hQ _ (P.mapsA hy), P.leftAB _ hy]
+  · intro v hv
+    show A (K.j (Q v)) = v
+    rw [hAj, hQ v hv, P.rightAB _ hv]
+  · rintro _ ⟨y, hy, rfl⟩
+    apply ContMDiffAt.contMDiffWithinAt
+    have hP : ContMDiffAt 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, RModel 6) ∞ P.A y.val :=
+      P.smA.contMDiffAt (P.hW.mem_nhds hy)
+    have hG : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, RModel 6) ∞ (fun m : K.image => P.A (K.discIso.symm m).val) ⟨K.j y, y, rfl⟩ := by
+      have h1 := K.discIso_symm_real ⟨K.j y, y, rfl⟩
+      have e1 : (K.discIso.symm ⟨K.j y, y, rfl⟩).val = y.val := congrArg Subtype.val (K.discIso_symm_j y)
+      rw [← e1] at hP
+      exact hP.comp (⟨K.j y, y, rfl⟩ : K.image) h1
+    rw [← contMDiffAt_subtype_iff (U := K.image) (x := ⟨K.j y, y, rfl⟩)]
+    refine hG.congr_of_eventuallyEq (Filter.Eventually.of_forall fun m => ?_)
+    show A m.val = P.A (K.discIso.symm m).val
+    simp only [A, dif_pos m.property]
+  · intro v hv
+    apply ContMDiffAt.contMDiffWithinAt
+    have hQs : ContMDiffAt 𝓘(ℝ, RModel 6) 𝓘(ℝ, Fin 3 → ℂ) ∞ Q v := by
+      rw [real_contMDiffAt_into_open]
+      refine (P.smB.contMDiffAt (P.hO.mem_nhds hv)).congr_of_eventuallyEq ?_
+      filter_upwards [P.hO.mem_nhds hv] with w hw
+      exact hQ w hw
+    exact (K.j_real (Q v)).comp v hQs
+  · rintro _ ⟨y, hy, rfl⟩
+    rw [hAj]
+    exact (hST y.val y.property hy).trans (P.half y.val hy)
+
+end HalfTransport
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+section CompactExteriorCharts
+
+/-- A real linear identification of the model of `M` with `ℝ⁶`. -/
+def Neighborhood.realLinear (K : Neighborhood E M) : E ≃L[ℝ] RModel 6 :=
+  haveI := K.finiteDimensional
+  haveI : FiniteDimensional ℝ E := FiniteDimensional.complexToReal E
+  let L₀ : E ≃L[ℂ] (Fin 3 → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by rw [K.dimension]; simp)
+  (L₀.toLinearEquiv.restrictScalars ℝ).toContinuousLinearEquiv.trans realSix
+
+theorem Radii.r_pos {ε : ℝ} (R : Radii ε) : 0 < R.r := R.positive.trans R.a_r
+
+theorem Radii.r_lt {ε : ℝ} (R : Radii ε) : R.r < ε := R.r_b.trans R.b_ε
+
+/-- The half-space parametrization of the compact exterior off the closed disc bundle, by a chart
+of `M`. -/
+def exteriorInteriorParam (K : Neighborhood E M) (R : Radii K.radius) (y0 : M) :
+    letI := K.atlas.charts
+    HalfParam (F := E) (compactExterior K R) :=
+  letI := K.atlas.charts
+  haveI := K.atlas.manifold
+  haveI := K.finiteDimensional
+  have := isManifold_real_of_complex (E := E) (M := M)
+  let c := chartAt E y0
+  let L := K.realLinear
+  let C : Set M := (K.closedImage R.r)ᶜ
+  have hC : IsOpen C := (K.closedImage_isClosed R.r_pos R.r_lt).isOpen_compl
+  { W := c.source ∩ C
+    O := {v | 0 < v 0 ∧ L.symm (logFirst v) ∈ c.target ∧ c.symm (L.symm (logFirst v)) ∈ C}
+    A := fun y => expFirst (L (c y))
+    B := fun v => c.symm (L.symm (logFirst v))
+    hW := c.open_source.inter hC
+    hO := by
+      have h1 : ContinuousOn (fun v => L.symm (logFirst v)) {v : RModel 6 | 0 < v 0} :=
+        L.symm.continuous.comp_continuousOn contDiffOn_logFirst.continuousOn
+      have h2 : IsOpen (c.target ∩ c.symm ⁻¹' C) :=
+        c.continuousOn_symm.isOpen_inter_preimage c.open_target hC
+      have := h1.isOpen_inter_preimage isOpen_firstPos h2
+      convert this using 1
+      ext v
+      simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage]
+    mapsA := fun y hy => by
+      refine ⟨by rw [expFirst_zero]; exact Real.exp_pos _, ?_, ?_⟩
+      · show L.symm (logFirst (expFirst (L (c y)))) ∈ c.target
+        rw [logFirst_expFirst, ContinuousLinearEquiv.symm_apply_apply]; exact c.map_source hy.1
+      · show c.symm (L.symm (logFirst (expFirst (L (c y))))) ∈ C
+        rw [logFirst_expFirst, ContinuousLinearEquiv.symm_apply_apply, c.left_inv hy.1]; exact hy.2
+    mapsB := fun v hv => ⟨c.map_target hv.2.1, hv.2.2⟩
+    leftAB := fun y hy => by
+      show c.symm (L.symm (logFirst (expFirst (L (c y))))) = y
+      rw [logFirst_expFirst, ContinuousLinearEquiv.symm_apply_apply, c.left_inv hy.1]
+    rightAB := fun v hv => by
+      show expFirst (L (c (c.symm (L.symm (logFirst v))))) = v
+      rw [c.right_inv hv.2.1, ContinuousLinearEquiv.apply_symm_apply, expFirst_logFirst hv.1]
+    smA := by
+      have hc : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ c c.source := contMDiffOn_chart
+      exact ((contDiff_expFirst.comp L.contDiff).contMDiff.comp_contMDiffOn hc).mono inter_subset_left
+    smB := by
+      have hc : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ c.symm c.target := contMDiffOn_chart_symm
+      have hl : ContMDiffOn 𝓘(ℝ, RModel 6) 𝓘(ℝ, E) ∞ (fun v => L.symm (logFirst v)) {v | 0 < v 0} :=
+        (L.symm.contDiff.comp_contDiffOn contDiffOn_logFirst).contMDiffOn
+      exact hc.comp (hl.mono fun v hv => hv.1) (fun v hv => hv.2.1)
+    half := fun y hy => by
+      have h1 : y ∈ compactExterior K R := fun ⟨z, hz, hzy⟩ =>
+        hy.2 ⟨z, le_of_lt (show incidenceNorm false z.val < R.r from hz), hzy⟩
+      have h2 : 0 ≤ expFirst (L (c y)) 0 := by rw [expFirst_zero]; exact (Real.exp_pos _).le
+      exact ⟨fun _ => h2, fun _ => h1⟩ }
+
+/-- The width of the collar at the middle radius. -/
+def collarWidth (K : Neighborhood E M) (R : Radii K.radius) : ℝ := min (R.r / 2) ((K.radius - R.r) / 2)
+
+omit [T2Space M] in
+theorem collarWidth_pos (K : Neighborhood E M) (R : Radii K.radius) : 0 < collarWidth K R :=
+  lt_min (half_pos R.r_pos) (half_pos (sub_pos.2 R.r_lt))
+
+omit [T2Space M] in
+theorem collarWidth_lt (K : Neighborhood E M) (R : Radii K.radius) : collarWidth K R < R.r :=
+  lt_of_le_of_lt (min_le_left _ _) (half_lt_self R.r_pos)
+
+omit [T2Space M] in
+theorem collarWidth_add (K : Neighborhood E M) (R : Radii K.radius) : R.r + collarWidth K R < K.radius := by
+  have := min_le_right (R.r / 2) ((K.radius - R.r) / 2)
+  have h := sub_pos.2 R.r_lt
+  unfold collarWidth; linarith
+
+omit [T2Space M] in
+theorem compactExterior_boundary (K : Neighborhood E M) (R : Radii K.radius) (x : compactExterior K R)
+    (h : x.val ∈ K.closedImage R.r) : incidenceNorm false (Classical.choose h).val = R.r :=
+  le_antisymm (Classical.choose_spec h).1 (not_lt.1 fun hlt => x.property ⟨_, hlt, (Classical.choose_spec h).2⟩)
+
+omit [T2Space M] in
+theorem compactExterior_j_iff (K : Neighborhood E M) (R : Radii K.radius) (y : Incidence false)
+    (hy : y ∈ openDisc false K.radius) :
+    K.j ⟨y, hy⟩ ∈ compactExterior K R ↔ y ∈ (openDisc false R.r : Set (Incidence false))ᶜ := by
+  constructor
+  · intro h hlt; exact h ⟨⟨y, hy⟩, hlt, rfl⟩
+  · rintro h ⟨z, hz, he⟩
+    have : z = ⟨y, hy⟩ := K.embedding.injective he
+    rw [this] at hz
+    exact h hz
+
+/-- The half-space parametrization of the compact exterior at a point. -/
+def compactExteriorParamAt (K : Neighborhood E M) (R : Radii K.radius) (x : compactExterior K R) :
+    letI := K.atlas.charts
+    HalfParam (F := E) (compactExterior K R) := by
+  classical
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  exact if h : x.val ∈ K.closedImage R.r then
+    K.halfTransport (outerCollarParam false R.r (collarWidth K R) R.r_pos (collarWidth_pos K R) (collarWidth_lt K R)
+        ⟨(Classical.choose h).val, compactExterior_boundary K R x h⟩)
+      (fun y hy => lt_trans (outerCollarParam_W_sub false _ _ _ _ _ _ hy).2 (collarWidth_add K R))
+      (fun y hy _ => compactExterior_j_iff K R y hy)
+  else exteriorInteriorParam K R x.val
+
+theorem compactExteriorParamAt_mem (K : Neighborhood E M) (R : Radii K.radius) (x : compactExterior K R) :
+    letI := K.atlas.charts
+    x.val ∈ (compactExteriorParamAt K R x).W := by
+  classical
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  by_cases h : x.val ∈ K.closedImage R.r
+  · simp only [compactExteriorParamAt, dif_pos h]
+    refine ⟨Classical.choose h, ?_, (Classical.choose_spec h).2⟩
+    exact outerCollarParam_mem false R.r (collarWidth K R) R.r_pos (collarWidth_pos K R) (collarWidth_lt K R) _
+  · simp only [compactExteriorParamAt, dif_neg h]
+    exact ⟨mem_chart_source E x.val, h⟩
+
+/-- The charts of the compact exterior, a manifold with boundary. -/
+@[instance_reducible]
+def compactExteriorCharts (K : Neighborhood E M) (R : Radii K.radius) : ChartedSpace (EuclideanHalfSpace 6) (compactExterior K R) :=
+  letI := K.atlas.charts
+  halfCharts (compactExteriorParamAt K R) (compactExteriorParamAt_mem K R)
+
+end CompactExteriorCharts
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem compactExterior_closure_iff (K : Neighborhood E M) (R : Radii K.radius) {x : M}
+    (hx : x ∈ compactExterior K R) :
+    x ∈ closure (compactExterior K R)ᶜ ↔ ∃ y : openDisc false K.radius, incidenceNorm false y.val = R.r ∧ K.j y = x := by
+  have hc : (compactExterior K R)ᶜ = K.openImage R.r := compl_compl _
+  rw [hc]
+  constructor
+  · intro h
+    have hsub : K.openImage R.r ⊆ K.closedImage R.r := by
+      rintro _ ⟨z, hz, rfl⟩; exact ⟨z, le_of_lt (show incidenceNorm false z.val < R.r from hz), rfl⟩
+    obtain ⟨y, hy, rfl⟩ := closure_minimal hsub (K.closedImage_isClosed R.r_pos R.r_lt) h
+    exact ⟨y, le_antisymm hy (not_lt.1 fun hlt => hx ⟨y, hlt, rfl⟩), rfl⟩
+  · rintro ⟨y, hy, rfl⟩
+    refine map_mem_closure K.embedding.continuous ?_ (fun z hz => ⟨z, hz, rfl⟩)
+    rw [closure_subtype]
+    have hcont : Continuous fun t : ℝ => scaleIncidence false (1 - t) y.val :=
+      continuous_scaleIncidence_comp false (continuous_const.sub continuous_id) continuous_const
+    have hlim : Filter.Tendsto (fun t : ℝ => scaleIncidence false (1 - t) y.val) (𝓝[>] 0) (𝓝 y.val) := by
+      have := hcont.tendsto 0
+      simp only [sub_zero, scaleIncidence_one] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    refine mem_closure_of_tendsto hlim ?_
+    have hr := R.r_pos
+    have hrε := R.r_lt
+    filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
+    have hn : incidenceNorm false (scaleIncidence false (1 - t) y.val) = (1 - t) * R.r := by
+      rw [incidenceNorm_scale, hy, abs_of_pos (by linarith [ht.2])]
+    have hlt : (1 - t) * R.r < R.r := by nlinarith [ht.1]
+    refine ⟨⟨scaleIncidence false (1 - t) y.val,
+      show incidenceNorm false (scaleIncidence false (1 - t) y.val) < K.radius by rw [hn]; linarith⟩, ?_, rfl⟩
+    show incidenceNorm false (scaleIncidence false (1 - t) y.val) < R.r
+    rw [hn]; exact hlt
+
+theorem compactExterior_manifold (K : Neighborhood E M) (R : Radii K.radius) :
+    letI := K.atlas.charts
+    letI := compactExteriorCharts K R
+    IsManifold (𝓡∂ 6) ∞ (compactExterior K R) ∧
+    ContMDiff (𝓡∂ 6) 𝓘(ℝ,E) ∞ (Subtype.val : compactExterior K R → M) ∧
+    (∀ x : compactExterior K R, Injective (mfderiv (𝓡∂ 6) 𝓘(ℝ,E) Subtype.val x)) ∧
+    ∀ x : compactExterior K R, (chartAt (EuclideanHalfSpace 6) x x).val 0 = 0 ↔
+      ∃ y : openDisc false K.radius, incidenceNorm false y.val = R.r ∧ K.j y = x.val := by
+  let := K.atlas.charts
+  have := K.atlas.manifold
+  have := K.finiteDimensional
+  have := isManifold_real_of_complex (E := E) (M := M)
+  let := compactExteriorCharts K R
+  refine ⟨halfCharts_isManifold _ _, halfCharts_val_smooth _ _, halfCharts_val_injective _ _, fun x => ?_⟩
+  have e1 : (chartAt (EuclideanHalfSpace 6) x x).val = (compactExteriorParamAt K R x).A x.val :=
+    halfParam_chart_apply _ x (compactExteriorParamAt_mem K R x)
+  rw [e1, halfParam_boundary_iff _ (compactExteriorParamAt_mem K R x), compactExterior_closure_iff K R x.property]
+  exact ⟨fun h => h.2, fun h => ⟨x.property, h⟩⟩
+
+end ComplexGeometry.Conifold
