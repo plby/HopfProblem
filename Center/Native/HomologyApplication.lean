@@ -283,3 +283,14 @@ theorem nativeIntermediate_equivariant
     (nativeTraversalMarking.val g) v
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The triangle `r ∘ q = p` over the regular open. -/
+theorem nativeIntermediate_over :
+    regularMkOpen ∘ PeriodConvention.regularIntermediate nativeMarkingBasepoint = nativeParabolicProjection := by
+  rw [regularMkOpen_eq, Function.comp_assoc,
+    (PeriodConvention.three_covers nativeMarkingBasepoint).2.2.2.2.2.2.1]
+  rfl
+
+end Center.Native.Homology
