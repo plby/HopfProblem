@@ -170,3 +170,11 @@ def nativeTraversalMarking : {mark : FreeGroup (Fin 2) ≃* RiemannSurface.Trave
       Classical.choose_spec (PeriodConvention.marked_regular_meridians nativeMarkingBasepoint)⟩
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The endpoint homomorphism `e : F₂ → Γ` of the marked traversal group. -/
+def nativeParabolicEndpoint : FreeGroup (Fin 2) →* Γ :=
+  (PeriodConvention.regularEndpoint nativeMarkingBasepoint).comp nativeTraversalMarking.val.toMonoidHom
+
+end Center.Native.Homology
