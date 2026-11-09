@@ -141,7 +141,7 @@ Seat `stage6-homology-parabolic` (Claude Opus 5.5, effort high), branch
 `seat/stage6-homology-parabolic`, base `647e3d29` (seat/stage6-parabolic-criterion = center/native
 `124e5180` + the FREE criterion), verified at start. Records HR N09aab, N09aac, N09aaa, N18b, N19
 (H16), read in the current HR ledger
-(`d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c`; FP ledger
+(`d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c` — a transient mid-amendment state, preserved in no copy; FP ledger
 `2df8bf9560b5cb817466d963305116b79fa23c58cba253bdff98d094302b78ff`). These differ from the brief's GO
 hashes (`c1499f23…`, `dbce6872…`) because the fixed-cut amendment is in progress; the five records
 read are the amended-criterion ones the brief describes.
@@ -153,7 +153,7 @@ read are the amended-criterion ones the brief describes.
 | H09-N09aab | `d93b851e` | `nativeFiniteCoordinate`, `nativeTwoOpenParabolicGeometry`, `nativeTwoOpenParabolicGeometry_piece`, `nativeTwoOpenParabolicGeometry_points` | `lake.sh build Center.Native.HomologyApplication` green; signature probes (incl. the recorded representation `regularBaseHomeo.symm.trans PeriodConvention.regularCoarseCoordinate` by `rfl`) |
 | H09-N09aac | `ecc03b3f` | `nativeParabolicOneCoordinate`, `nativeParabolicTwoCoordinate`, `nativeParabolicOneAction`, `nativeParabolicTwoAction` (all four recorded bodies by `rfl`), `nativeTwoOpenParabolicCoefficients`, `nativeParabolicOneAction_matrix`, `nativeParabolicTwoAction_matrix` | same build; signature probes |
 | H09-N09aaa | `7545dbc7` | `nativeParabolicFiniteCoverData` (= `⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩` by `rfl`) | same build; signature probe |
-| N18b (registration) | `c97cf035` | none new: the 31 supplier declarations are probed in `Center/Proof/AxiomAudit.lean` | the four recorded Lib builds green; criterion and `TwoOpenParabolicData.mk` signatures probed |
+| N18b (registration) | `c97cf035` | none new: the 28 recorded supplier declarations plus the 3 structure extras `TwoOpenParabolicData.mk/geometry/coefficients` (31 probes) are probed in `Center/Proof/AxiomAudit.lean` | the four recorded Lib builds green; criterion and `TwoOpenParabolicData.mk` signatures probed |
 | H16 (N19) | — | waiting (below) | — |
 
 All new outputs: `#print axioms` = `[propext, Classical.choice, Quot.sound]` (two supplier algebra
@@ -211,7 +211,7 @@ conjugates `T₁ ↦ T₁⁻¹`, `T₁T₂ ↦ (T₁T₂)⁻¹` (and `∧²J` li
 `J ∘ (lift coordinates)` has transitions exactly `1, S₁, S₁S₂`. This added step (about 150 lines: `nativeTwist`,
 `twist_intertwine`, `nativeReflectionOne/Two`, `nativeIntertwiner`) should be written into P018r.
 Alternative (simpler, Stage 5): swap the pieces in N09aab (`piece s = slitPiece (1 - s)`
-transported, sectors relabelled accordingly); then the natural gauge already gives `1, S₁, S₁S₂`
+transported, sectors relabelled accordingly); then (refined at review) the lemma's conjugator becomes `(1, a₁, a₂a₁)` and the DECK gauge `c·a₁⁻¹` gives exactly `1, S₁, S₁S₂` — an inner automorphism suffices, no J
 and `J` is not needed. No other record was returned; no type, visibility or API mismatch.
 
 ### Waits

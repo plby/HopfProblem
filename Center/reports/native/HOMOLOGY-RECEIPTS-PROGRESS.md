@@ -107,7 +107,7 @@ No boundary was returned to Stage 5 or Stages 1–3.
 Seat `stage6-homology-parabolic`, branch `seat/stage6-homology-parabolic`, base
 `647e3d29` (seat/stage6-parabolic-criterion: center/native `124e5180` + the landed FREE
 criterion). Records HR N09aab, N09aac, N09aaa, N18b, N19 (H16). Ledger hashes seen at start:
-HR `d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c`,
+HR `d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c` (transient mid-amendment state),
 FP `2df8bf9560b5cb817466d963305116b79fa23c58cba253bdff98d094302b78ff` (the brief's GO hashes
 `c1499f23…`/`dbce6872…` are superseded by the fixed-cut amendment in progress; the records
 N09aab/N09aac/N09aaa/N18b/N19 were read in the current files).
@@ -123,7 +123,7 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
   and the textbook gap it exposes (the natural gauge gives `1, S₁⁻¹, (S₁S₂)⁻¹`; the recorded
   `1, S₁, S₁S₂` follow by the integral reflection `J`) are in HOMOLOGY-RECEIPTS-STAGE6.md.
 - Done: H09-N09aaa — `nativeParabolicFiniteCoverData` (same file).
-- Done: N18b registration — the 31 supplier declarations (criterion, `TwoOpenParabolicData` with
+- Done: N18b registration — the 28 recorded supplier declarations (+3 structure extras; 31 probes) (criterion, `TwoOpenParabolicData` with
   constructor/projections, the retained algebra and marking geometry) probed in
   Center/Proof/AxiomAudit.lean (import of `Lib.Topology.Sheaves.Cohomology.Parabolic` added);
   criterion and constructor signatures checked against the record. No implementation moved.
