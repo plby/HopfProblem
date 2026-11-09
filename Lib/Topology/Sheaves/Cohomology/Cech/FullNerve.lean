@@ -6,7 +6,6 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
-public import Lean.Elab.Tactic.Omega
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
 public import Lib.Topology.Sheaves.Cohomology.Cech.Refinement
 public import Mathlib.Algebra.Homology.Homotopy

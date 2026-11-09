@@ -623,8 +623,15 @@ import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
 import Lib.Topology.Sheaves.Cohomology.Cech.ColimitCoefficients
 import Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison
 import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
+import Lib.Topology.Sheaves.Cohomology.Cech.FullLocalRefinement
+import Lib.Topology.Sheaves.Cohomology.Cech.FullAlternation
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
+import Lib.Topology.Sheaves.Cohomology.Cech.TotalComparison
+import Lib.Topology.Sheaves.LocalExactness
+import Lib.Topology.Sheaves.Cohomology.Cech.Hypercohomology
+import Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary
+import Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.SurfaceTop

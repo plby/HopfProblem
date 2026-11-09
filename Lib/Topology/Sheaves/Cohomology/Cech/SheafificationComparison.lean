@@ -12,7 +12,6 @@ public import Lib.Topology.Sheaves.Cohomology.Cech.LongExact
 public import Lib.Topology.Sheaves.Sheafification
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Refinement-directed Čech cohomology depends only on the sheafification

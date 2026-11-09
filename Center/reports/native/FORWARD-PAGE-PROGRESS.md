@@ -179,8 +179,9 @@ node listed under Done without a hash is the commit that carries that line.
   `rightSectionMorphism`); B-N09d-3 open, see Blocked.
 - nothing further in this batch is reachable without the two blocked inputs (the algebraic boundaries, which
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
-- N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
   them N08c, N08d: all three need the chain homotopy between the
+- RESOLVED 2026-11-09 by seat stage6-forward-page-9-2 (see continuation block below) for N08b, N08c,
+  N08d. Original note: N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
   identity of the full Čech complex and the alternation projector (Stacks 01FG, Godement II.5.2;
   the explicit formula is a double sum over positions and shuffles, whose verification both sources
   omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
@@ -381,3 +382,27 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
   the N20b proof: N20b/N20c are obtained by transport of the landed torus ring
   (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a was
   returned, not implemented (see Blocked).
+# Forward-page Stage 6 — batch 9 continuation progress (2026-11-09T02:34:54+01:00)
+Branch `seat/stage6-forward-page-9-2` from `seat/stage6-forward-page-9` @ `4939216e` (base `a82f0aae`).
+Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commit that carries it.
+- alternation homotopy (helper): 732ab795 — `Lib/Topology/Sheaves/Cohomology/Cech/FullAlternation.lean`
+  (new): functions on tuples with coboundary, cone, alternation; the cone homotopy
+  `TupleFunction.homotopy` with `h δ + δ h = 1 - A` (acyclic carriers, apex the first entry);
+  `alternation`, `alternationHomotopy`, `alternationHomotopy_spec` on full Čech cochains.
+- N08b remainder: `FullNormalization.lean` appended: `fromOrdered`, `fromOrdered_toOrdered`,
+  `toOrderedHomotopy`, `toOrderedHomotopyEquiv`, `toOrdered_quasiIso`, `refinementMap_eq_fromOrdered`,
+  `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` — N08b complete (17/17).
+- N08b remainder: 697d6db8; unused-import cleanup: a7bb9e7e
+- N08c B-N08c-1 (`TotalComparison.lean`, 18/18 outputs): ea3c8a6e (refinement system, sheafification,
+  sections, coefficient maps, augmentation), 46249956 (`sectionAugmentation_isIso`; `CycleLift.lean` appended),
+  a5b199b4 (`totalComparison`, `_on_cover`, `_independent`), e004afd1 (`FullLocalRefinement.lean` new:
+  `exists_refinement_forall_tuple`), 482d69d2 (`LocalExactness.lean` new; `cone_locally_exact`; recorded-style
+  `show` ascriptions on the `f`-summands, which are only defeq to the `d`-summands), 63b4e953 (staircase
+  `exists_refinement_cone_coboundary`, `totalComparison_isIso`)
+- N08c B-N08c-2 (`Hypercohomology.lean`, 11/11): 8e56dbce — N08c complete (29/29)
+- N08d B-N08d-1 (`TwoBoundary.lean`): 3eb1de60; B-N08d-2 (`TotalBoundary.lean`): 57ed234b, 85755dff —
+  N08d complete (8/8)
+- final gate green, receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Batch 9 continuation"
+- nothing — scope complete
+- out of scope here: N09 B-N09-2 and the geometric halves of N09a–d (Stage-5 amendment)
+- none in this scope
