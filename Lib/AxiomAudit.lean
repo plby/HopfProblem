@@ -17504,3 +17504,6 @@ is an evidence command rather than library content.
 /-! ## `Lib.Algebra.Homology.SpectralSequence.UnitFirstDifferential` -/
 #check @CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
 #print axioms CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
+/-! ## `Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts` -/
+#check @CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
+#print axioms CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton

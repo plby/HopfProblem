@@ -801,6 +801,7 @@ import Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
 import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
 import Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse
 import Lib.Algebra.Homology.SpectralSequence.UnitFirstDifferential
+import Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts
 import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
 import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
 import Lib.Geometry.Toric.A2.Model
