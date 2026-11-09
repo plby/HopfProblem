@@ -3980,3 +3980,200 @@ theorem opposite_structure [SecondCountableTopology M] (K : Neighborhood E M) :
     · exact Or.inr ⟨y, rfl⟩
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem oppositeCollapse_compat (K : Neighborhood E M) (q : puncturedRowDisc K) :
+    (fun x : exterior K => collapse K x.val) (oppositeAttach K q) =
+      (fun y : openDisc true K.radius => ((collapseNodeChart K).symm ⟨rowProjection y.val, y.property⟩).val)
+        (oppositeInclude K q) :=
+  (congrArg Subtype.val (collapseNodeChart_symm_projection K ⟨_, puncturedRow_mem K q⟩)).symm
+
+/-- The flop over the contracted space. -/
+def oppositeCollapse (K : Neighborhood E M) : Opposite K → Collapse K :=
+  Glue.lift (fun x : exterior K => collapse K x.val)
+    (fun y : openDisc true K.radius => ((collapseNodeChart K).symm ⟨rowProjection y.val, y.property⟩).val)
+    (oppositeCollapse_compat K)
+
+theorem continuous_oppositeCollapse (K : Neighborhood E M) : Continuous (oppositeCollapse K) :=
+  Glue.continuous_lift _ _ _ ((continuous_collapse K).comp continuous_subtype_val)
+    (continuous_subtype_val.comp ((collapseNodeChart K).symm.continuous.comp
+      (Continuous.subtype_mk ((continuous_incidenceProjection true).comp continuous_subtype_val) _)))
+
+theorem collapseNodeChart_symm_eq_iff (K : Neighborhood E M) (A : nodeBall K.radius) :
+    ((collapseNodeChart K).symm A).val = collapsedPoint K ↔ A.val.val = 0 := by
+  obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K A.val A.property
+  have e : ((collapseNodeChart K).symm A).val = collapse K (K.j y) := hyc
+  rw [e, collapse_eq_collapsedPoint_iff, K.j_mem_curve_iff, hy]
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic TopologicalSpace
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+attribute [local instance] matSelfCharted
+
+omit [T2Space M] in
+theorem rowOpens_hol_orig (K : Neighborhood E M) (U : Opens (openDisc true K.radius)) :
+    Hol (by letI := (rowDiscAtlas K).charts; exact (inferInstance : ChartedSpace E U))
+      (by letI := (openDiscAtlas true K.radius).charts; exact (inferInstance : ChartedSpace (Fin 3 → ℂ) U))
+      (id : U → U) := by
+  let cO := (openDiscAtlas true K.radius).charts
+  have := (openDiscAtlas true K.radius).manifold
+  have h1 : Hol (by letI := (rowDiscAtlas K).charts; exact (inferInstance : ChartedSpace E U))
+      (openDiscAtlas true K.radius).charts (fun u : U => u.val) :=
+    hol_comp _ (rowDiscAtlas K).charts _
+      (show Hol (by letI := (rowDiscAtlas K).charts; exact (inferInstance : ChartedSpace E U)) (rowDiscAtlas K).charts
+        (fun u : U => u.val) by let := (rowDiscAtlas K).charts; exact contMDiff_subtype_val)
+      (rowDisc_hol_orig K)
+  let cU : ChartedSpace E U := by letI := (rowDiscAtlas K).charts; exact inferInstance
+  exact (ComplexManifold.holomorphic_into_open_iff U (id : U → U)).2 h1
+
+/-- The value of a section along the flop, on the row disc bundle. -/
+theorem collapseSectionValue_row (K : Neighborhood E M) (V : Opens (Collapse K)) (s : collapseSectionRing K V)
+    (y : openDisc true K.radius) (hy : ((collapseNodeChart K).symm ⟨rowProjection y.val, y.property⟩).val ∈ V) :
+    collapseSectionValue K V s ⟨_, hy⟩ = s.val.1 ⟨rowProjection y.val, y.property, hy⟩ :=
+  collapseSectionValue_chartSymm K V s ⟨rowProjection y.val, y.property, hy⟩
+
+theorem oppositeCollapse_pullback_hol (K : Neighborhood E M) (V : Opens (Collapse K)) (s : collapseSectionRing K V)
+    (W : Opens (Opposite K)) (hW : ∀ z ∈ W, oppositeCollapse K z ∈ V) :
+    letI := (oppositeAtlas K).charts
+    ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 (fun z : W => collapseSectionValue K V s ⟨oppositeCollapse K z.val, hW z.val z.property⟩) := by
+  classical
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  let := (oppositeAtlas K).charts
+  have := K.atlas.manifold
+  have hp := opposite_pieces K
+  let G : Opposite K → ℂ := fun z => if h : oppositeCollapse K z ∈ V then collapseSectionValue K V s ⟨_, h⟩ else 0
+  intro z0
+  have hGz : (fun z : W => collapseSectionValue K V s ⟨oppositeCollapse K z.val, hW z.val z.property⟩) =
+      fun z : W => G z.val := funext fun z => by
+    show _ = (if h : oppositeCollapse K z.val ∈ V then collapseSectionValue K V s ⟨_, h⟩ else 0)
+    rw [dif_pos (hW z.val z.property)]
+  rw [hGz]
+  refine (contMDiffAt_subtype_iff (U := W) (f := G) (x := z0)).2 ?_
+  have hz0 := hW z0.val z0.property
+  rcases Glue.exists_rep z0.val with ⟨x, hx⟩ | ⟨y, -, hy⟩
+  · rw [← hx] at hz0 ⊢
+    refine ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (hp.1 x) ?_
+    let W1 : Opens M := ⟨Subtype.val '' {x' : exterior K | collapse K x'.val ∈ V},
+      (exterior K).isOpen.isOpenMap_subtype_val _ (V.isOpen.preimage ((continuous_collapse K).comp continuous_subtype_val))⟩
+    have hW1 : ∀ m ∈ W1, collapse K m ∈ V := by rintro _ ⟨x', hx', rfl⟩; exact hx'
+    have h1 := collapseSectionValue_hol K V s W1 hW1
+    let H : M → ℂ := fun m => if h : collapse K m ∈ V then collapseSectionValue K V s ⟨_, h⟩ else 0
+    have hxW1 : x.val ∈ W1 := ⟨x, hz0, rfl⟩
+    have hH : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 H x.val := by
+      refine (contMDiffAt_subtype_iff (U := W1) (f := H) (x := ⟨x.val, hxW1⟩)).1 ?_
+      have : (fun m : W1 => H m.val) = fun m : W1 => collapseSectionValue K V s ⟨collapse K m.val, hW1 m.val m.property⟩ :=
+        funext fun m => by
+          show (if h : collapse K m.val ∈ V then collapseSectionValue K V s ⟨_, h⟩ else 0) = _
+          rw [dif_pos (hW1 m.val m.property)]
+      rw [this]; exact h1 _
+    exact hH.comp x contMDiff_subtype_val.contMDiffAt
+  · rw [← hy] at hz0 ⊢
+    refine ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (hp.2 y) ?_
+    let Y1 : Opens (openDisc true K.radius) :=
+      ⟨{y' | ((collapseNodeChart K).symm ⟨rowProjection y'.val, y'.property⟩).val ∈ V},
+        V.isOpen.preimage (continuous_subtype_val.comp ((collapseNodeChart K).symm.continuous.comp
+          (Continuous.subtype_mk ((continuous_incidenceProjection true).comp continuous_subtype_val) _)))⟩
+    let φ : Y1 → ℂ := fun y' => s.val.1 ⟨rowProjection y'.val.val, y'.val.property, y'.property⟩
+    have hφ : Hol (by letI := (openDiscAtlas true K.radius).charts; exact (inferInstance : ChartedSpace (Fin 3 → ℂ) Y1))
+        complexCharts φ := by
+      let := (openDiscAtlas true K.radius).charts
+      let := rowAtlas.charts
+      have := rowAtlas.manifold
+      let g : Y1 → collapseNodeOpen K V := fun y' => ⟨rowProjection y'.val.val, y'.val.property, y'.property⟩
+      have hg : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun y' => ((g y').val.val : Mat)) :=
+        (incidence_matrix_holomorphic true).comp (contMDiff_subtype_val.comp contMDiff_subtype_val)
+      exact locallyExtendible_comp_hol _ _ s.property.1 g hg
+    have hφ' : Hol (by letI := (rowDiscAtlas K).charts; exact (inferInstance : ChartedSpace E Y1)) complexCharts φ :=
+      hol_comp (f := id) (g := φ) _ _ _ (rowOpens_hol_orig K Y1) hφ
+    have hyY1 : y ∈ Y1 := hz0
+    refine (contMDiffAt_subtype_iff (U := Y1) (f := G ∘ oppositeInr K) (x := ⟨y, hyY1⟩)).1 ?_
+    have : (fun y' : Y1 => (G ∘ oppositeInr K) y'.val) = φ := funext fun y' => by
+      show (if h : oppositeCollapse K (oppositeInr K y'.val) ∈ V then collapseSectionValue K V s ⟨_, h⟩ else 0) = _
+      rw [dif_pos (show oppositeCollapse K (oppositeInr K y'.val) ∈ V from y'.property)]
+      exact collapseSectionValue_row K V s y'.val y'.property
+    rw [this]
+    exact hφ' _
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- The flop over the contracted space is holomorphic. -/
+def oppositeCollapseHolomorphic (K : Neighborhood E M) : ReducedAnalytic.EvaluatedMap (ReducedAnalytic.manifoldEvaluated (oppositeAtlas K)) (collapseEvaluated K) :=
+  EvaluatedMap.ofModels (manifoldModel (oppositeAtlas K)) (collapseModel K)
+    (TopCat.ofHom ⟨oppositeCollapse K, continuous_oppositeCollapse K⟩)
+    (fun V s => ⟨⟨fun z => collapseSectionValue K V s ⟨oppositeCollapse K z.val, z.property⟩, by
+        let := (oppositeAtlas K).charts
+        have := (oppositeAtlas K).manifold
+        have := K.finiteDimensional
+        exact contMDiff_infty_of_one (oppositeCollapse_pullback_hol K V s _ fun z hz => hz)⟩, rfl⟩)
+    (fun y a ha => (collapseEvaluation_isUnit K y a).2 ha)
+
+theorem oppositeCollapse_spec (K : Neighborhood E M) :
+    (∀ x, oppositeCollapse K (oppositeInl K x) = collapse K x.val) ∧
+    (∀ y, oppositeCollapse K (oppositeInr K y) = ((collapseNodeChart K).symm ⟨rowProjection y.val,y.property⟩).val) ∧
+    (∀ x, (oppositeCollapseHolomorphic K).map.base x = oppositeCollapse K x) ∧
+    oppositeCollapse K ⁻¹' nodeChartDomain K = range (oppositeInr K) ∧
+    oppositeCollapse K ⁻¹' collapseExterior K = range (oppositeInl K) := by
+  have hinj := (oppositeAttach_isOpenEmbedding K).injective
+  have hinj' := (oppositeInclude_isOpenEmbedding K).injective
+  refine ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, ?_, ?_⟩
+  · ext z
+    constructor
+    · intro hz
+      rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+      · have hxr : x.val ∈ range K.j := collapse_mem_range_of_nodeChartDomain K hz
+        obtain ⟨c, hc⟩ := hxr
+        have hc0 : (columnProjection c.val).val ≠ 0 := fun h0 =>
+          x.property (hc ▸ (K.j_mem_curve_iff c).2 h0)
+        let a0 : RowIncidence := incidenceInverse true (columnProjection c.val) hc0
+        have ha0 : a0 ∈ puncturedRowDisc K := by
+          have hn : incidenceNorm true a0 = incidenceNorm false c.val := by
+            show incidenceNorm true (incidenceInverse true _ _) = _
+            rw [incidenceNorm_inverse]; rfl
+          refine ⟨?_, ?_⟩
+          · rw [hn]; exact lt_of_le_of_ne (norm_nonneg _) (fun h => hc0 (norm_eq_zero.1 h.symm))
+          · rw [hn]; exact c.property
+        let a : puncturedRowDisc K := ⟨a0, ha0⟩
+        have hea : oppositeAttach K a = x := by
+          apply Subtype.ext
+          show K.j _ = x.val
+          rw [← hc]
+          congr 1
+          apply Subtype.ext
+          show incidenceInverse false (rowProjection a0) _ = c.val
+          have hp : rowProjection a0 = columnProjection c.val := incidenceInverse_projection true _ _
+          have hinv : ∀ (B C : Node) (_ : B = C) (hB : B.val ≠ 0) (hC : C.val ≠ 0),
+              incidenceInverse false B hB = incidenceInverse false C hC := by
+            intro B C h _ _; subst h; rfl
+          exact (hinv _ _ hp _ hc0).trans (incidenceInverse_of_projection false c.val hc0)
+        refine ⟨oppositeInclude K a, ?_⟩
+        rw [← hea]
+        exact (Glue.inl_eq_inr _ _ a).symm
+      · exact ⟨y, rfl⟩
+    · rintro ⟨y, rfl⟩
+      exact ((collapseNodeChart K).symm ⟨rowProjection y.val, y.property⟩).property
+  · ext z
+    constructor
+    · intro hz
+      rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+      · exact ⟨x, rfl⟩
+      · have hy0 : (rowProjection y.val).val ≠ 0 := fun h0 =>
+          hz ((collapseNodeChart_symm_eq_iff K ⟨rowProjection y.val, y.property⟩).2 h0)
+        have hy : y.val ∈ puncturedRowDisc K := by
+          refine ⟨?_, y.property⟩
+          exact lt_of_le_of_ne (norm_nonneg _) (fun h => hy0 (norm_eq_zero.1 h.symm))
+        exact ⟨oppositeAttach K ⟨y.val, hy⟩,
+          Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) (⟨y.val, hy⟩ : puncturedRowDisc K)⟩
+    · rintro ⟨x, rfl⟩
+      exact fun h => x.property ((collapse_eq_collapsedPoint_iff K x.val).1 h)
+
+end ComplexGeometry.Conifold
