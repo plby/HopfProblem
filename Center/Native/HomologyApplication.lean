@@ -3819,4 +3819,767 @@ def nativeParabolicPunctureEvaluation (n : ℕ) (i : Fin 3) :
     rw [nativeParabolicSheafIsoApp_apply, nativePunctureComponentData_base]
     rfl⟩
 
+/-! ### Puncture stalks and the unit square (textbook P018n) -/
+
+/-- The radial disc `‖χᵢ‖ < ρ` of the `i`-th chart. -/
+def nativeRadialDisc (i : Fin 3) (ρ : ℝ) : Opens CompactBaseCat :=
+  ⟨Subtype.val '' (nativeChart i ⁻¹' Metric.ball 0 ρ),
+    (nativeDisc i).isOpen.isOpenMap_subtype_val _
+      (Metric.isOpen_ball.preimage (nativeChart i).continuous)⟩
+
+private theorem mem_nativeRadialDisc (i : Fin 3) (ρ : ℝ) (x : nativeDisc i) :
+    x.val ∈ nativeRadialDisc i ρ ↔ ‖nativeChart i x‖ < ρ := by
+  constructor
+  · rintro ⟨y, hy, hyx⟩
+    rw [← Subtype.ext hyx]
+    simpa [mem_ball_zero_iff] using hy
+  · intro h
+    exact ⟨x, by simpa [mem_ball_zero_iff] using h, rfl⟩
+
+/-- The radial discs lie in the chart disc. -/
+theorem nativeRadialDisc_le (i : Fin 3) (ρ : ℝ) :
+    nativeRadialDisc i ρ ≤ nativeThreePunctureMarking.val.disc i := by
+  rintro _ ⟨y, -, rfl⟩
+  exact y.2
+
+/-- The radial discs of positive radius contain the puncture. -/
+theorem nativeRadialDisc_point_mem (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    nativeThreePunctureMarking.val.points i ∈ nativeRadialDisc i ρ := by
+  refine (mem_nativeRadialDisc i ρ ⟨_, nativePoints_mem i⟩).mpr ?_
+  change ‖nativeChart i ⟨nativePoints i, nativePoints_mem i⟩‖ < ρ
+  rw [nativeChart_point, norm_zero]
+  exact hρ
+
+private theorem nativeRadialDisc_cofinal (i : Fin 3) (V : Opens CompactBaseCat)
+    (hV : nativePoints i ∈ V) : ∃ ρ, 0 < ρ ∧ nativeRadialDisc i ρ ≤ V := by
+  let W : Set (Fin 2 → ℝ) := (nativeChart i).symm ⁻¹' (Subtype.val ⁻¹' (V : Set CompactBase))
+  have hW : IsOpen W := (V.isOpen.preimage continuous_subtype_val).preimage
+    (nativeChart i).symm.continuous
+  have h0 : (0 : Fin 2 → ℝ) ∈ W := by
+    change ((nativeChart i).symm 0).val ∈ V
+    rw [← nativeChart_point i, Homeomorph.symm_apply_apply]
+    exact hV
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hW 0 h0
+  refine ⟨ε, hε, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  have hyW : nativeChart i y ∈ W := hball hy
+  change ((nativeChart i).symm (nativeChart i y)).val ∈ V at hyW
+  rwa [Homeomorph.symm_apply_apply] at hyW
+
+private theorem mem_nativeRadialDisc_regular (i : Fin 3) (ρ : ℝ) (u : regularOpen) :
+    u.val ∈ nativeRadialDisc i ρ ↔
+      ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ planarDisc i ∧
+        ‖planarChart i ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ)‖ < ρ := by
+  constructor
+  · intro h
+    have hD := nativeRadialDisc_le i ρ h
+    refine ⟨(mem_nativeDisc_regular i u).mp hD, ?_⟩
+    rw [← nativeChart_regular i u hD]
+    exact (mem_nativeRadialDisc i ρ ⟨_, hD⟩).mp h
+  · rintro ⟨hD, h⟩
+    have hD' := (mem_nativeDisc_regular i u).mpr hD
+    refine (mem_nativeRadialDisc i ρ ⟨_, hD'⟩).mpr ?_
+    rwa [nativeChart_regular i u hD']
+
+/-- The chart of the radial disc `‖χᵢ‖ < ρ` onto the plane. -/
+private def nativeRadialChart (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    nativeRadialDisc i ρ ≃ₜ (Fin 2 → ℝ) :=
+  ({ toFun := fun y => ⟨nativeChart i ⟨y.1, nativeRadialDisc_le i ρ y.2⟩, by
+        rw [mem_ball_zero_iff]
+        exact (mem_nativeRadialDisc i ρ ⟨y.1, nativeRadialDisc_le i ρ y.2⟩).mp y.2⟩
+     invFun := fun v => ⟨((nativeChart i).symm v.1).1, by
+        refine (mem_nativeRadialDisc i ρ _).mpr ?_
+        rw [Homeomorph.apply_symm_apply]
+        exact mem_ball_zero_iff.mp v.2⟩
+     left_inv := fun y => by
+        apply Subtype.ext
+        change ((nativeChart i).symm (nativeChart i ⟨y.1, _⟩)).1 = y.1
+        rw [Homeomorph.symm_apply_apply]
+     right_inv := fun v => by
+        apply Subtype.ext
+        show nativeChart i ((nativeChart i).symm v.1) = v.1
+        exact Homeomorph.apply_symm_apply _ _
+     continuous_toFun := ((nativeChart i).continuous.comp
+        (continuous_subtype_val.subtype_mk _)).subtype_mk _
+     continuous_invFun := (continuous_subtype_val.comp ((nativeChart i).symm.continuous.comp
+        continuous_subtype_val)).subtype_mk _ } :
+      nativeRadialDisc i ρ ≃ₜ Metric.ball (0 : Fin 2 → ℝ) ρ).trans (ballHomeo ρ hρ)
+
+private theorem nativeRadialChart_point (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    nativeRadialChart i ρ hρ ⟨nativePoints i, nativeRadialDisc_point_mem i ρ hρ⟩ = 0 := by
+  change ballHomeo ρ hρ ⟨nativeChart i ⟨nativePoints i, _⟩, _⟩ = 0
+  rw [ballHomeo_apply]
+  change (ρ - ‖nativeChart i ⟨nativePoints i, nativePoints_mem i⟩‖)⁻¹ •
+    nativeChart i ⟨nativePoints i, nativePoints_mem i⟩ = 0
+  rw [nativeChart_point, smul_zero]
+
+/-- The punctured radial disc `D_ρ ∩ B°` is homeomorphic to the punctured plane. -/
+private def nativeRadialPuncturedHomeo (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ) ≃ₜ
+      PuncturedPlaneCyclic.Plane :=
+  (puncturedChartHomeo regularOpen (nativeRadialDisc i ρ) (nativePoints i)
+    (nativeRadialDisc_point_mem i ρ hρ) (nativeRadialChart i ρ hρ) (nativeRadialChart_point i ρ hρ)
+    (nativePoints_notMem i)
+    (fun y hy hyU => eq_nativePoints_of_mem i y (nativeRadialDisc_le i ρ hy) hyU)).trans
+    puncturedPlaneCoords
+
+private theorem nativeRadialPunctured_pathConnected (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    PathConnectedSpace (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)) :=
+  (nativeRadialPuncturedHomeo i ρ hρ).symm.surjective.pathConnectedSpace
+    (nativeRadialPuncturedHomeo i ρ hρ).symm.continuous
+
+
+private theorem coneFinite_norm (c w : ℂ) (hw : w ∈ coneSquare c) :
+    ‖coneFinite c w‖ = ‖planeCoords (w - c)‖ / (1 / 2 - ‖planeCoords (w - c)‖) := by
+  have hw' : ‖planeCoords (w - c)‖ < 1 / 2 := hw
+  rw [coneFinite, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by linarith)), inv_mul_eq_div]
+
+/-- A loop of the twice-punctured plane given by a formula. -/
+private def twicePuncturedLoop (f : unitInterval → ℂ) (hf : Continuous f)
+    (hmem : ∀ t, f t ≠ 0 ∧ f t ≠ 1) (h1 : f 1 = f 0) :
+    Path (⟨f 0, hmem 0⟩ : TwicePuncturedPlane) ⟨f 0, hmem 0⟩ where
+  toFun t := ⟨f t, hmem t⟩
+  continuous_toFun := hf.subtype_mk _
+  source' := rfl
+  target' := Subtype.ext h1
+
+/-- A circle about the `i`-th puncture inside the punctured radial disc `D_ρ ∩ B°`, in the coarse
+coordinate, winding once in the shifted coordinate. -/
+private structure RadialCircle (i : Fin 3) (ρ : ℝ) where
+  point : TwicePuncturedPlane
+  loop : Path point point
+  radius : ℝ
+  radius_pos : 0 < radius
+  loop_eq : ∀ t : unitInterval, peripheralShift i (loop t).1 =
+    radius * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ))
+  loop_mem : ∀ t : unitInterval, (loop t).1 ∈ planarDisc i ∧ ‖planarChart i (loop t).1‖ < ρ
+
+private theorem continuous_circle (a r : ℂ) (s : ℝ) :
+    Continuous fun t : unitInterval => a + r * Complex.exp (s * Real.pi * Complex.I * (t : ℝ)) := by
+  fun_prop
+
+private theorem cone_circle_mem (c₀ : ℂ) (hc₀ : c₀ = 0 ∨ c₀ = 1) (ρ : ℝ) (hρ : 0 < ρ) (w : ℂ)
+    (hw : ‖w - c₀‖ = ρ / (4 * (1 + ρ))) :
+    (w ≠ 0 ∧ w ≠ 1) ∧ w ∈ coneSquare c₀ ∧ ‖coneFinite c₀ w‖ < ρ := by
+  have hr0 : 0 < ρ / (4 * (1 + ρ)) := by positivity
+  have hr1 : ρ / (4 * (1 + ρ)) < 1 / 4 := by
+    rw [div_lt_iff₀ (by positivity)]
+    nlinarith
+  have hs : ‖planeCoords (w - c₀)‖ ≤ ρ / (4 * (1 + ρ)) := hw ▸ planeCoords_norm_le _
+  have hsq : w ∈ coneSquare c₀ := by
+    change ‖planeCoords (w - c₀)‖ < 1 / 2
+    linarith
+  refine ⟨?_, hsq, ?_⟩
+  · rcases hc₀ with rfl | rfl
+    · refine ⟨fun h => ?_, fun h => ?_⟩
+      · rw [h, sub_zero, norm_zero] at hw; linarith
+      · rw [h, sub_zero, norm_one] at hw; linarith
+    · refine ⟨fun h => ?_, fun h => ?_⟩
+      · rw [h, zero_sub, norm_neg, norm_one] at hw; linarith
+      · rw [h, sub_self, norm_zero] at hw; linarith
+  · rw [coneFinite_norm c₀ w hsq]
+    have hpos : 0 < 1 / 2 - ‖planeCoords (w - c₀)‖ := by linarith
+    rw [div_lt_iff₀ hpos]
+    have h4 : ‖planeCoords (w - c₀)‖ * (4 * (1 + ρ)) ≤ ρ := by
+      rwa [le_div_iff₀ (by positivity)] at hs
+    nlinarith [norm_nonneg (planeCoords (w - c₀))]
+
+private theorem cusp_circle_mem (ρ : ℝ) (hρ : 0 < ρ) (w : ℂ) (hw : ‖w‖ = 4 + 2 / ρ) :
+    (w ≠ 0 ∧ w ≠ 1) ∧ w ∈ cuspExterior ∧ ‖cuspFinite w‖ < ρ := by
+  have ha : 0 < 1 / ρ := by positivity
+  have h2 : 2 / ρ = 2 * (1 / ρ) := by ring
+  have hsq : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]; ring
+  have hbig : 1 + 1 / ρ < ‖planeCoords (w - 1 / 2)‖ := by
+    rw [lt_norm_planeCoords_iff _ (by positivity)]
+    by_contra hcon
+    push Not at hcon
+    have him := abs_le.mp hcon.1
+    have hre := abs_le.mp hcon.2
+    rw [hw, h2] at hsq
+    nlinarith
+  have hext : w ∈ cuspExterior := by
+    change 1 < ‖planeCoords (w - 1 / 2)‖
+    linarith
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, hext, ?_⟩
+  · rw [h, norm_zero] at hw; linarith
+  · rw [h, norm_one] at hw; linarith
+  · rw [cuspFinite_norm w hext]
+    have hpos : 1 / ρ < ‖planeCoords (w - 1 / 2)‖ - 1 := by linarith
+    calc 1 / (‖planeCoords (w - 1 / 2)‖ - 1) < 1 / (1 / ρ) := one_div_lt_one_div_of_lt ha hpos
+      _ = ρ := one_div_one_div ρ
+
+private theorem exp_two_pi_I_one : Complex.exp (2 * Real.pi * Complex.I * ((1 : unitInterval) : ℝ)) = 1 := by
+  simp [Complex.exp_two_pi_mul_I]
+
+private theorem exp_two_pi_I_zero : Complex.exp (2 * Real.pi * Complex.I * ((0 : unitInterval) : ℝ)) = 1 := by
+  simp
+
+private theorem nonempty_radialCircle (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    Nonempty (RadialCircle i ρ) := by
+  have hcone : ∀ (c₀ : ℂ), (c₀ = 0 ∨ c₀ = 1) → ∀ t : unitInterval,
+      ‖(c₀ + ((ρ / (4 * (1 + ρ)) : ℝ) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ))) - c₀‖ =
+        ρ / (4 * (1 + ρ)) := fun c₀ _ t => by
+    rw [add_sub_cancel_left, norm_mul, norm_exp_two_pi_I_mul, Complex.norm_real,
+      Real.norm_of_nonneg (by positivity), mul_one]
+  fin_cases i
+  · let R : ℝ := 4 + 2 / ρ
+    have hR : 0 < R := by positivity
+    have hn : ∀ t : unitInterval,
+        ‖(0 : ℂ) + (R : ℂ) * Complex.exp ((-2 : ℝ) * Real.pi * Complex.I * (t : ℝ))‖ = R := fun t => by
+      rw [zero_add, norm_mul, show ((-2 : ℝ) : ℂ) * Real.pi * Complex.I * (t : ℝ) =
+        -2 * Real.pi * Complex.I * (t : ℝ) by push_cast; ring, norm_exp_neg_two_pi_I_mul,
+        Complex.norm_real, Real.norm_of_nonneg hR.le, mul_one]
+    let f : unitInterval → ℂ := fun t => 0 + (R : ℂ) * Complex.exp ((-2 : ℝ) * Real.pi * Complex.I * (t : ℝ))
+    have hmem := fun t => cusp_circle_mem ρ hρ (f t) (hn t)
+    refine ⟨⟨_, twicePuncturedLoop f (continuous_circle 0 R (-2)) (fun t => (hmem t).1) (by
+      simp only [f]
+      congr 1
+      rw [show ((-2 : ℝ) : ℂ) * Real.pi * Complex.I * ((1 : unitInterval) : ℝ) =
+        -(2 * Real.pi * Complex.I) by push_cast; ring, Complex.exp_neg, Complex.exp_two_pi_mul_I]
+      simp), R⁻¹, inv_pos.2 hR, fun t => ?_, fun t => ⟨(hmem t).2.1, (hmem t).2.2⟩⟩⟩
+    change (f t)⁻¹ = _
+    simp only [f, zero_add]
+    rw [mul_inv, ← Complex.exp_neg, Complex.ofReal_inv]
+    push_cast
+    ring_nf
+  · let f : unitInterval → ℂ := fun t =>
+      0 + ((ρ / (4 * (1 + ρ)) : ℝ) : ℂ) * Complex.exp ((2 : ℝ) * Real.pi * Complex.I * (t : ℝ))
+    have hmem := fun t => cone_circle_mem 0 (Or.inl rfl) ρ hρ (f t) (by
+      simpa only [f, Complex.ofReal_ofNat] using hcone 0 (Or.inl rfl) t)
+    refine ⟨⟨_, twicePuncturedLoop f (continuous_circle 0 _ 2) (fun t => (hmem t).1) (by
+      simp only [f, Complex.ofReal_ofNat]
+      rw [exp_two_pi_I_one, exp_two_pi_I_zero]), ρ / (4 * (1 + ρ)), by positivity,
+      fun t => ?_, fun t => ⟨(hmem t).2.1, (hmem t).2.2⟩⟩⟩
+    change f t = _
+    simp only [f, zero_add, Complex.ofReal_ofNat]
+  · let f : unitInterval → ℂ := fun t =>
+      1 + ((ρ / (4 * (1 + ρ)) : ℝ) : ℂ) * Complex.exp ((2 : ℝ) * Real.pi * Complex.I * (t : ℝ))
+    have hmem := fun t => cone_circle_mem 1 (Or.inr rfl) ρ hρ (f t) (by
+      simpa only [f, Complex.ofReal_ofNat] using hcone 1 (Or.inr rfl) t)
+    refine ⟨⟨_, twicePuncturedLoop f (continuous_circle 1 _ 2) (fun t => (hmem t).1) (by
+      simp only [f, Complex.ofReal_ofNat]
+      rw [exp_two_pi_I_one, exp_two_pi_I_zero]), ρ / (4 * (1 + ρ)), by positivity,
+      fun t => ?_, fun t => ⟨(hmem t).2.1, (hmem t).2.2⟩⟩⟩
+    change f t - 1 = _
+    simp only [f, add_sub_cancel_left, Complex.ofReal_ofNat]
+
+
+private theorem nativeRadialPunctured_le (i : Fin 3) (ρ : ℝ) :
+    (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)) ≤ nativePunctureOpen i :=
+  fun _ hu => nativeRadialDisc_le i ρ hu
+
+/-- The chosen circle in `D_ρ ∩ B°`. -/
+private def radialCircle (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) : RadialCircle i ρ :=
+  Classical.choice (nonempty_radialCircle i ρ hρ)
+
+private theorem radialCircle_mem (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) (t : unitInterval) :
+    nativeFiniteCoordinate.symm ((radialCircle i ρ hρ).loop t) ∈ (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)) := by
+  change (nativeFiniteCoordinate.symm _).val ∈ nativeRadialDisc i ρ
+  rw [mem_nativeRadialDisc_regular, Homeomorph.apply_symm_apply]
+  exact (radialCircle i ρ hρ).loop_mem t
+
+private def radialPoint (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)) :=
+  ⟨nativeFiniteCoordinate.symm (radialCircle i ρ hρ).point, by
+    have := radialCircle_mem i ρ hρ 0
+    rwa [(radialCircle i ρ hρ).loop.source] at this⟩
+
+private def radialLoop (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    Path (radialPoint i ρ hρ) (radialPoint i ρ hρ) where
+  toFun t := ⟨nativeFiniteCoordinate.symm ((radialCircle i ρ hρ).loop t), radialCircle_mem i ρ hρ t⟩
+  continuous_toFun :=
+    (nativeFiniteCoordinate.symm.continuous.comp (radialCircle i ρ hρ).loop.continuous).subtype_mk _
+  source' := Subtype.ext (by simp [radialPoint])
+  target' := Subtype.ext (by simp [radialPoint])
+
+/-- The inclusion `D_ρ ∩ B° → Aᵢ`. -/
+private def radialInclusion (i : Fin 3) (ρ : ℝ) :
+    C((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)), nativePuncturedDisc i) :=
+  ⟨fun u => ⟨u.1, nativeRadialPunctured_le i ρ u.2⟩, continuous_subtype_val.subtype_mk _⟩
+
+/-- The radial circle winds once about the puncture. -/
+private theorem windingHom_radialLoop (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
+    RiemannSurface.PuncturedDisc.windingHom (peripheralWinding i)
+      (radialInclusion i ρ (radialPoint i ρ hρ)) (Real.log (radialCircle i ρ hρ).radius) (by
+        change Complex.exp _ = peripheralShift i
+          (nativeFiniteCoordinate (nativeFiniteCoordinate.symm (radialCircle i ρ hρ).point)).1
+        rw [Homeomorph.apply_symm_apply, ← (radialCircle i ρ hρ).loop.source,
+          (radialCircle i ρ hρ).loop_eq 0, ← Complex.ofReal_exp,
+          Real.exp_log (radialCircle i ρ hρ).radius_pos]
+        simp)
+      (Path.Homotopic.Quotient.mk ((radialLoop i ρ hρ).map (radialInclusion i ρ).continuous)) =
+      Multiplicative.ofAdd 1 := by
+  refine RiemannSurface.PuncturedDisc.windingHom_mk _ _ _ _ _
+    (RiemannSurface.PuncturedDisc.cPath
+      (fun t => ((Real.log (radialCircle i ρ hρ).radius : ℝ) : ℂ) +
+        ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) (by fun_prop) (by simp) (by simp))
+    fun t => ?_
+  change Complex.exp (((Real.log (radialCircle i ρ hρ).radius : ℝ) : ℂ) +
+      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) =
+    peripheralShift i (nativeFiniteCoordinate
+      (nativeFiniteCoordinate.symm ((radialCircle i ρ hρ).loop t))).1
+  rw [Homeomorph.apply_symm_apply, (radialCircle i ρ hρ).loop_eq t,
+    RiemannSurface.PuncturedDisc.exp_log_real (radialCircle i ρ hρ).radius_pos]
+  push_cast
+  ring_nf
+
+/-- The radial circle moved to `y ∈ D_ρ ∩ B°` along a path in `D_ρ ∩ B°`. -/
+private def radialLoopAt (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) :
+    Path y y :=
+  haveI := nativeRadialPunctured_pathConnected i ρ hρ
+  ((PathConnectedSpace.somePath y (radialPoint i ρ hρ)).trans (radialLoop i ρ hρ)).trans
+    (PathConnectedSpace.somePath y (radialPoint i ρ hρ)).symm
+
+/-- Conjugated back to `yᵢ` along a path `τ` in `Aᵢ`, the moved radial circle is the peripheral
+circle: both wind once. -/
+private theorem radialLoopAt_conj (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (peripheralPoint i) (radialInclusion i ρ y)) :
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+      ((τ.trans ((radialLoopAt i ρ hρ y).map (radialInclusion i ρ).continuous)).trans τ.symm)) :
+        FundamentalGroup (nativePuncturedDisc i) (peripheralPoint i)) =
+      FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (peripheralLoop i)) := by
+  apply (bijective_of_zpowers_eq_top _
+    (exists_zpowers_eq_top_of_homeomorph (nativePuncturedDiscHomeo i) _) _
+    (peripheralWindingHom_loop i)).1
+  rw [peripheralWindingHom_loop]
+  have := nativeRadialPunctured_pathConnected i ρ hρ
+  have hne : ∀ u : nativePuncturedDisc i, ((peripheralWinding i u : {z : ℂ // z ≠ 0}) : ℂ) ≠ 0 :=
+    fun u => (peripheralWinding i u).2
+  have h1 := RiemannSurface.PuncturedDisc.windingHom_conj (peripheralWinding i)
+    (Real.log (peripheralWitness i).radius)
+    (Complex.log (peripheralWinding i (radialInclusion i ρ y)))
+    (by
+      change Complex.exp _ = peripheralShift i
+        (nativeFiniteCoordinate (nativeFiniteCoordinate.symm (peripheralWitness i).point)).1
+      rw [Homeomorph.apply_symm_apply, ← (peripheralWitness i).loop.source,
+        (peripheralWitness i).loop_eq 0, ← Complex.ofReal_exp,
+        Real.exp_log (peripheralWitness i).radius_pos]
+      simp)
+    (Complex.exp_log (hne _)) τ ((radialLoopAt i ρ hρ y).map (radialInclusion i ρ).continuous)
+  refine (h1.trans ?_)
+  unfold radialLoopAt
+  rw [Path.map_trans, Path.map_trans, ← Path.map_symm]
+  have h2 := RiemannSurface.PuncturedDisc.windingHom_conj (peripheralWinding i)
+    (Complex.log (peripheralWinding i (radialInclusion i ρ y)))
+    (Real.log (radialCircle i ρ hρ).radius) (Complex.exp_log (hne _)) (by
+        change Complex.exp _ = peripheralShift i
+          (nativeFiniteCoordinate (nativeFiniteCoordinate.symm (radialCircle i ρ hρ).point)).1
+        rw [Homeomorph.apply_symm_apply, ← (radialCircle i ρ hρ).loop.source,
+          (radialCircle i ρ hρ).loop_eq 0, ← Complex.ofReal_exp,
+          Real.exp_log (radialCircle i ρ hρ).radius_pos]
+        simp)
+    ((PathConnectedSpace.somePath y (radialPoint i ρ hρ)).map (radialInclusion i ρ).continuous)
+    ((radialLoop i ρ hρ).map (radialInclusion i ρ).continuous)
+  exact h2.trans (windingHom_radialLoop i ρ hρ)
+
+
+/-- The lift from `e₀` of the marked path `λᵢ` followed by a path `τ` in `Aᵢ`. -/
+def nativePunctureTransportLift (i : Fin 3)
+    (y : nativePunctureOpen i)
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i) y) :
+    {v : NativeParabolicCover // nativeParabolicProjection v = y.val} :=
+  ⟨(nativeParabolicCovering.isCoveringMap.monodromy
+      (Path.Homotopic.Quotient.mk ((nativeThreePunctureMarking.val.paths i).trans
+        (τ.map continuous_subtype_val))) ⟨nativeParabolicBasepoint, rfl⟩).1,
+    (nativeParabolicCovering.isCoveringMap.monodromy
+      (Path.Homotopic.Quotient.mk ((nativeThreePunctureMarking.val.paths i).trans
+        (τ.map continuous_subtype_val))) ⟨nativeParabolicBasepoint, rfl⟩).2⟩
+
+/-- The local deck monodromy at the lift `v` of a path `σ` is the deck monodromy at `e₀` of the
+conjugated loop. -/
+private theorem localDeckMonodromyHom_apply_of_conj {E X G : Type} [TopologicalSpace E]
+    [TopologicalSpace X] [Group G] [MulAction G E] {p : E → X} (hp : IsQuotientCoveringMap p G)
+    {U : Opens X} {x : X} (e₀ : p ⁻¹' {x}) (v : E) (hvU : p v ∈ U) (σ : Path x (p v))
+    (γ : Path (⟨p v, hvU⟩ : U) ⟨p v, hvU⟩)
+    (hv : hp.isCoveringMap.monodromy (Path.Homotopic.Quotient.mk σ) e₀ = ⟨v, rfl⟩) :
+    PrincipalCoverLocalSystem.localDeckMonodromyHom hp (⟨v, hvU⟩ : PrincipalCoverLocalSystem.LiftedOpen p U)
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) =
+      PrincipalCoverLocalSystem.deckMonodromyHom hp e₀
+        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+          (σ.trans ((γ.map continuous_subtype_val).trans σ.symm)))) := by
+  have hassoc : (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+      (σ.trans ((γ.map continuous_subtype_val).trans σ.symm))) : FundamentalGroup X x) =
+      ((Path.Homotopic.Quotient.mk σ).trans
+        (Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val))).trans
+          (Path.Homotopic.Quotient.mk σ).symm := by
+    rw [Path.Homotopic.Quotient.trans_assoc]
+    rfl
+  rw [hassoc]
+  change ((hp.fundamentalGroupToMulOpposite ⟨v, rfl⟩
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val)))).unop)⁻¹ =
+    ((hp.fundamentalGroupToMulOpposite e₀
+      (((Path.Homotopic.Quotient.mk σ).trans
+        (Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val))).trans
+          (Path.Homotopic.Quotient.mk σ).symm)).unop)⁻¹
+  rw [RiemannSurface.PuncturedDisc.deck_conj, hv]
+
+/-- Regrouping a loop conjugated by a composite path. -/
+private theorem conj_trans_class {X : Type} [TopologicalSpace X] {x a b : X} (lam : Path x a)
+    (μ : Path a b) (ν : Path b b) :
+    (Path.Homotopic.Quotient.mk ((lam.trans μ).trans (ν.trans (lam.trans μ).symm)) :
+      Path.Homotopic.Quotient x x) =
+      Path.Homotopic.Quotient.mk (lam.trans (((μ.trans ν).trans μ.symm).trans lam.symm)) := by
+  simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
+    RiemannSurface.PuncturedDisc.quotient_symm_trans', Path.Homotopic.Quotient.trans_assoc]
+
+/-- Mapping a conjugation identity of loops in an open subspace into the ambient space. -/
+private theorem map_conj_class {X : Type} [TopologicalSpace X] {A : Opens X} {a b : A}
+    (τ : Path a b) (ℓ : Path b b) (γ : Path a a)
+    (h : (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk ((τ.trans ℓ).trans τ.symm)) :
+      FundamentalGroup A a) = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)) :
+    (Path.Homotopic.Quotient.mk (((τ.map continuous_subtype_val).trans
+      (ℓ.map continuous_subtype_val)).trans (τ.map continuous_subtype_val).symm) :
+        Path.Homotopic.Quotient a.1 a.1) =
+      Path.Homotopic.Quotient.mk (γ.map continuous_subtype_val) := by
+  have := congrArg (fun q : Path.Homotopic.Quotient a a =>
+    q.map (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))) h
+  simp only [← Path.Homotopic.Quotient.mk_map] at this
+  rwa [Path.map_trans, Path.map_trans, ← Path.map_symm] at this
+
+/-- A loop `ν` conjugated by `λ μ` is `γ` conjugated by `λ` when `μ ν μ⁻¹ ≃ γ`. -/
+private theorem conj_loop_eq {X : Type} [TopologicalSpace X] {x a b : X} (lam : Path x a)
+    (μ : Path a b) (ν : Path b b) (γ : Path a a)
+    (h : (Path.Homotopic.Quotient.mk ((μ.trans ν).trans μ.symm) : Path.Homotopic.Quotient a a) =
+      Path.Homotopic.Quotient.mk γ) :
+    (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+      ((lam.trans μ).trans (ν.trans (lam.trans μ).symm))) : FundamentalGroup X x) =
+      FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (lam.trans (γ.trans lam.symm))) := by
+  change (Path.Homotopic.Quotient.mk ((lam.trans μ).trans (ν.trans (lam.trans μ).symm)) :
+    Path.Homotopic.Quotient x x) = _
+  rw [conj_trans_class, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans, h,
+    ← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_trans]
+
+/-- The lift `v'` over `y ∈ D_ρ ∩ B°` of `λᵢ τ`, as a point over `D_ρ ∩ B°`. -/
+private def radialBase (i : Fin 3) (ρ : ℝ) (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    PrincipalCoverLocalSystem.LiftedOpen nativeParabolicProjection ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) :=
+  ⟨(nativePunctureTransportLift i _ τ).val, by
+    rw [(nativePunctureTransportLift i _ τ).property]
+    exact y.property⟩
+
+/-- The local deck monodromy of `D_ρ ∩ B°` at `v'` takes the moved radial circle to `wᵢ⁻¹`. -/
+private theorem radial_localDeckMonodromy (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    (AddEquiv.Parabolic.punctureLoop i)⁻¹ ∈
+      (PrincipalCoverLocalSystem.localDeckMonodromyHom nativeParabolicCovering
+        (radialBase i ρ y τ)).range := by
+  refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+    ((radialLoopAt i ρ hρ y).cast (Subtype.ext (nativePunctureTransportLift i _ τ).property)
+      (Subtype.ext (nativePunctureTransportLift i _ τ).property))), ?_⟩
+  have h := localDeckMonodromyHom_apply_of_conj nativeParabolicCovering
+    (⟨nativeParabolicBasepoint, rfl⟩ : nativeParabolicProjection ⁻¹'
+      {nativeParabolicProjection nativeParabolicBasepoint})
+    (nativePunctureTransportLift i _ τ).1 (radialBase i ρ y τ).2
+    (((nativeThreePunctureMarking.val.paths i).trans (τ.map continuous_subtype_val)).cast rfl
+      (nativePunctureTransportLift i _ τ).2)
+    ((radialLoopAt i ρ hρ y).cast (Subtype.ext (nativePunctureTransportLift i _ τ).property)
+      (Subtype.ext (nativePunctureTransportLift i _ τ).property))
+    (Subtype.ext rfl)
+  refine h.trans ?_
+  have hU := map_conj_class (A := nativePuncturedDisc i)
+    (τ : Path (peripheralPoint i) (radialInclusion i ρ y))
+    ((radialLoopAt i ρ hρ y).map (radialInclusion i ρ).continuous) (peripheralLoop i)
+    (radialLoopAt_conj i ρ hρ y τ)
+  have hX := conj_loop_eq (peripheralPath i) _ _ _ hU
+  change TopCat.Sheaf.Parabolic.coverLoopMonodromy regularOpen nativeParabolicProjection
+    nativeParabolicCovering nativeParabolicBasepoint _ = _
+  rw [nativeParabolicMonodromy_eq]
+  exact (congrArg nativeFundamentalMarking hX).trans (nativeFundamentalMarking_peripheralLoop i)
+
+
+private theorem nativePunctureComponentData_component (i : Fin 3) :
+    (nativePunctureComponentData i).component = connectedComponent (nativePunctureBase i) :=
+  rfl
+
+/-- The lift `v'` lies in the component of `vᵢ` over `Aᵢ`: the lift of `τ` from `vᵢ` joins them. -/
+private theorem radialBase_mem_component (i : Fin 3) (ρ : ℝ) (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    PrincipalCoverLocalSystem.liftedInclusion nativeParabolicProjection
+      (nativeRadialPunctured_le i ρ) (radialBase i ρ y τ) ∈
+        connectedComponent (nativePunctureBase i) := by
+  let τU := τ.map continuous_subtype_val
+  have hstart : τU 0 = nativeParabolicProjection (nativePunctureLift i).1 := by
+    rw [τU.source]
+    exact (nativePunctureLift i).2.symm
+  let Γ := nativeParabolicCovering.isCoveringMap.liftPath τU (nativePunctureLift i).1 hstart
+  have hΓ := nativeParabolicCovering.isCoveringMap.liftPath_lifts τU (nativePunctureLift i).1 hstart
+  let Γ' : unitInterval → PrincipalCoverLocalSystem.LiftedOpen nativeParabolicProjection
+      (nativePunctureOpen i) := fun t => ⟨Γ t, by
+    have h := congrFun hΓ t
+    simp only [Function.comp_apply] at h
+    rw [h]
+    exact (τ.toContinuousMap t).2⟩
+  have hc : Continuous Γ' := Γ.continuous.subtype_mk _
+  have h0 : Γ' 0 = nativePunctureBase i :=
+    Subtype.ext (nativeParabolicCovering.isCoveringMap.liftPath_zero τU _ hstart)
+  have h1 : Γ' 1 = PrincipalCoverLocalSystem.liftedInclusion nativeParabolicProjection
+      (nativeRadialPunctured_le i ρ) (radialBase i ρ y τ) := by
+    apply Subtype.ext
+    change Γ 1 = (nativeParabolicCovering.isCoveringMap.monodromy
+      (Path.Homotopic.Quotient.mk ((nativeThreePunctureMarking.val.paths i).trans τU))
+      ⟨nativeParabolicBasepoint, rfl⟩).1
+    rw [Path.Homotopic.Quotient.mk_trans, IsCoveringMap.monodromy_trans_apply]
+    rfl
+  rw [← h0, ← h1]
+  exact (isPreconnected_range hc).subset_connectedComponent ⟨0, rfl⟩ ⟨1, rfl⟩
+
+/-- Over `D_ρ ∩ B°` the component of `v'` has stabilizer generated by `wᵢ`. -/
+private theorem radial_stabilizer (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i))
+    (g : FreeGroup (Fin 2)) :
+    PrincipalCoverLocalSystem.liftedAction nativeParabolicProjection nativeParabolicCovering
+      ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) g (radialBase i ρ y τ) ∈ connectedComponent (radialBase i ρ y τ) ↔
+      ∃ k : ℤ, g = AddEquiv.Parabolic.punctureLoop i ^ k := by
+  have := locallyPathConnected_liftedOpen ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+  constructor
+  · intro hg
+    let ι := PrincipalCoverLocalSystem.liftedInclusion nativeParabolicProjection
+      (nativeRadialPunctured_le i ρ)
+    have hsub : ι '' connectedComponent (radialBase i ρ y τ) ⊆
+        connectedComponent (ι (radialBase i ρ y τ)) :=
+      (isPreconnected_connectedComponent.image ι ι.continuous.continuousOn).subset_connectedComponent
+        ⟨_, mem_connectedComponent, rfl⟩
+    have hb := radialBase_mem_component i ρ y τ
+    have heq : connectedComponent (ι (radialBase i ρ y τ)) =
+        connectedComponent (nativePunctureBase i) := (connectedComponent_eq hb).symm
+    have hc : ι (radialBase i ρ y τ) ∈ (nativePunctureComponentData i).component := by
+      rw [nativePunctureComponentData_component]; exact hb
+    have hd : ι (PrincipalCoverLocalSystem.liftedAction nativeParabolicProjection
+        nativeParabolicCovering ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) g (radialBase i ρ y τ)) ∈
+          (nativePunctureComponentData i).component := by
+      rw [nativePunctureComponentData_component, ← heq]
+      exact hsub ⟨_, hg, rfl⟩
+    exact (nativePunctureComponentData i).overlap_cyclic g _ _ hc hd (Subtype.ext rfl)
+  · rintro ⟨k, rfl⟩
+    rw [PrincipalCoverLocalSystem.liftedAction_mem_connectedComponent_iff_inv_mem_localDeckMonodromy_range,
+      ← inv_zpow]
+    exact Subgroup.zpow_mem _ (radial_localDeckMonodromy i ρ hρ y τ) k
+
+/-- Over `D_ρ ∩ B°`, the component of `v'` with stabilizer `⟨wᵢ⟩`. -/
+private def radialComponentData (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    PrincipalCoverLocalSystem.CyclicComponentData nativeParabolicProjection nativeParabolicCovering
+      ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) (AddEquiv.Parabolic.punctureLoop i) :=
+  haveI := locallyPathConnected_liftedOpen ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+  PrincipalCoverLocalSystem.CyclicComponentData.ofPathConnectedComponentStabilizer
+    (nativeRadialPunctured_pathConnected i ρ hρ) (radialBase i ρ y τ) (radial_stabilizer i ρ hρ y τ)
+
+private theorem radialComponentData_base (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    (radialComponentData i ρ hρ y τ).base = radialBase i ρ y τ :=
+  rfl
+
+/-- Evaluation at `v'` of the sections over `D_ρ ∩ B°`. -/
+private def radialEvaluation (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    (RegularSheaf 0 n).obj.obj (op ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))) ≃+ nativePunctureFixed n i :=
+  (nativeParabolicSheafIsoApp n ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))).trans
+    ((radialComponentData i ρ hρ y τ).sectionsEquiv (nativePunctureFixed n i)
+      (mem_nativePunctureFixed n i))
+
+private theorem radialEvaluation_apply (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i))
+    (s : (RegularSheaf 0 n).obj.obj
+      (op (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))) :
+    (radialEvaluation n i ρ hρ y τ s).val =
+      ((nativeParabolicSheafIso n).hom.hom.app
+        (op (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) s).val
+        ⟨(nativePunctureTransportLift i _ τ).val,
+          by rw [(nativePunctureTransportLift i _ τ).property]; exact y.property⟩ := by
+  change ((nativeParabolicSheafIsoApp n _ s).1 (radialComponentData i ρ hρ y τ).base) = _
+  rw [nativeParabolicSheafIsoApp_apply, radialComponentData_base]
+  rfl
+
+/-- Restriction from `Aᵢ` to `D_ρ ∩ B°` is compatible with the two evaluations. -/
+private theorem radialEvaluation_restrict (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i))
+    (s : (RegularSheaf 0 n).obj.obj (op (nativePunctureOpen i))) :
+    radialEvaluation n i ρ hρ y τ
+      ((RegularSheaf 0 n).presheaf.map (homOfLE (nativeRadialPunctured_le i ρ)).op s) =
+      (nativeParabolicPunctureEvaluation n i).val s := by
+  have hnat : nativeParabolicSheafIsoApp n ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+      ((RegularSheaf 0 n).presheaf.map (homOfLE (nativeRadialPunctured_le i ρ)).op s) =
+      PrincipalCoverLocalSystem.restrict nativeParabolicProjection nativeParabolicCovering
+        (nativeRadialPunctured_le i ρ) (nativeParabolicSheafIsoApp n (nativePunctureOpen i) s) := by
+    rw [nativeParabolicSheafIsoApp_apply, nativeParabolicSheafIsoApp_apply]
+    have h := ConcreteCategory.congr_hom
+      (nativeParabolicSheafIso_restrict n (nativePunctureOpen i) ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+        (nativeRadialPunctured_le i ρ)) s
+    simp only [ConcreteCategory.comp_apply] at h
+    exact h
+  change (radialComponentData i ρ hρ y τ).sectionEvaluation (nativePunctureFixed n i)
+      (mem_nativePunctureFixed n i) (nativeParabolicSheafIsoApp n ((TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+        ((RegularSheaf 0 n).presheaf.map (homOfLE (nativeRadialPunctured_le i ρ)).op s)) =
+    (nativePunctureComponentData i).sectionEvaluation (nativePunctureFixed n i)
+      (mem_nativePunctureFixed n i) (nativeParabolicSheafIsoApp n (nativePunctureOpen i) s)
+  rw [hnat]
+  refine PrincipalCoverLocalSystem.CyclicComponentData.sectionEvaluation_restrict _ _ _ _ _ ?_ _
+  rw [radialComponentData_base, nativePunctureComponentData_component]
+  exact radialBase_mem_component i ρ y τ
+
+
+/-- The map `ker(A(aᵢ) - 1) → (j_* j^* F)_{pᵢ}`: the germ at `pᵢ` of the section over `Aᵢ`. -/
+private def nativePunctureGerm (n : ℕ) (i : Fin 3) :
+    nativePunctureFixed n i →+
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (DirectImage 0 n)
+        (nativeThreePunctureMarking.val.points i) :=
+  (ConcreteCategory.hom
+    (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).presheaf.germ
+      (nativeThreePunctureMarking.val.disc i) (nativeThreePunctureMarking.val.points i)
+      (nativeThreePunctureMarking.val.point_mem i))).comp
+    (nativeParabolicPunctureEvaluation n i).val.symm.toAddMonoidHom
+
+/-- The germ of the section over `Aᵢ` with the value of a section `s` over `D_ρ ∩ B°` at `v'` is the
+germ of `s`. -/
+private theorem nativePunctureGerm_radial (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (y : (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ)))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i))
+    (s : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).obj.obj
+      (op (nativeRadialDisc i ρ))) :
+    nativePunctureGerm n i (radialEvaluation n i ρ hρ y τ s) =
+      ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).presheaf.germ
+        (nativeRadialDisc i ρ) (nativeThreePunctureMarking.val.points i)
+        (nativeRadialDisc_point_mem i ρ hρ) s := by
+  have hr : (RegularSheaf 0 n).presheaf.map (homOfLE (nativeRadialPunctured_le i ρ)).op
+      ((nativeParabolicPunctureEvaluation n i).val.symm (radialEvaluation n i ρ hρ y τ s)) = s :=
+    (radialEvaluation n i ρ hρ y τ).injective (by
+      rw [radialEvaluation_restrict, AddEquiv.apply_symm_apply])
+  refine (TopCat.Presheaf.germ_res_apply
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).presheaf
+    (homOfLE (nativeRadialDisc_le i ρ)) _ (nativeRadialDisc_point_mem i ρ hρ) _).symm.trans ?_
+  exact congrArg _ hr
+
+/-- A section with zero germ at `x` restricts to zero on a neighbourhood of `x` inside `D`. -/
+private theorem germ_eq_zero_res {X : TopCat.{0}} (G : TopCat.Sheaf AddCommGrpCat.{0} X)
+    {D : Opens X} {x : X} (hx : x ∈ D) (t : G.obj.obj (op D))
+    (h : G.presheaf.germ D x hx t = 0) :
+    ∃ V : Opens X, x ∈ V ∧ ∃ hVD : V ≤ D, G.presheaf.map (homOfLE hVD).op t = 0 := by
+  obtain ⟨V, hV, iU, iV, he⟩ := TopCat.Presheaf.germ_eq G.presheaf x hx hx t 0
+    (h.trans (map_zero _).symm)
+  refine ⟨V, hV, iU.le, ?_⟩
+  have hi : homOfLE iU.le = iU := Subsingleton.elim _ _
+  rw [hi, he, map_zero]
+
+private theorem res_eq_zero_of_le {X : TopCat.{0}} (G : TopCat.Sheaf AddCommGrpCat.{0} X)
+    {D V W : Opens X} (hVD : V ≤ D) (hWV : W ≤ V) (t : G.obj.obj (op D))
+    (h : G.presheaf.map (homOfLE hVD).op t = 0) :
+    G.presheaf.map (homOfLE (hWV.trans hVD)).op t = 0 := by
+  rw [show (homOfLE (hWV.trans hVD)).op = (homOfLE hVD).op ≫ (homOfLE hWV).op from
+    Subsingleton.elim _ _, Functor.map_comp, ConcreteCategory.comp_apply, h, map_zero]
+
+private theorem nativePunctureGerm_injective (n : ℕ) (i : Fin 3) :
+    Function.Injective (nativePunctureGerm n i) := by
+  rw [injective_iff_map_eq_zero]
+  intro m hm
+  obtain ⟨V, hV, hVD, hres⟩ := germ_eq_zero_res
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n))
+    (nativeThreePunctureMarking.val.point_mem i) _ hm
+  obtain ⟨ρ, hρ, hρV⟩ := nativeRadialDisc_cofinal i V hV
+  have hres' := res_eq_zero_of_le _ hVD hρV _ hres
+  let y := radialPoint i ρ hρ
+  have : PathConnectedSpace (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen
+      (nativeThreePunctureMarking.val.disc i)) := nativePunctureOpen_pathConnected i
+  let τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i) :=
+    PathConnectedSpace.somePath _ _
+  have h1 := radialEvaluation_restrict n i ρ hρ y τ ((nativeParabolicPunctureEvaluation n i).val.symm m)
+  rw [AddEquiv.apply_symm_apply] at h1
+  rw [← h1]
+  exact (congrArg (radialEvaluation n i ρ hρ y τ) hres').trans (map_zero _)
+
+private theorem nativePunctureGerm_surjective (n : ℕ) (i : Fin 3) :
+    Function.Surjective (nativePunctureGerm n i) := by
+  intro t
+  let G := (TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)
+  obtain ⟨V, -, hV, s, rfl⟩ := TopCat.Presheaf.exists_le_germ_eq G.presheaf t
+    (nativeThreePunctureMarking.val.point_mem i)
+  obtain ⟨ρ, hρ, hρV⟩ := nativeRadialDisc_cofinal i V hV
+  let y := radialPoint i ρ hρ
+  have : PathConnectedSpace (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen
+      (nativeThreePunctureMarking.val.disc i)) := nativePunctureOpen_pathConnected i
+  let τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i) :=
+    PathConnectedSpace.somePath _ _
+  refine ⟨radialEvaluation n i ρ hρ y τ (G.presheaf.map (homOfLE hρV).op s), ?_⟩
+  rw [nativePunctureGerm_radial]
+  exact TopCat.Presheaf.germ_res_apply G.presheaf (homOfLE hρV) _ _ s
+
+/-- The stalk `(j_* j^* F)_{pᵢ}` of the nearby sections at the `i`-th puncture is the subgroup
+fixed by `A(aᵢ)`. -/
+def nativeParabolicPunctureStalkEvaluation (n : ℕ) (i : Fin 3) :
+    TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (DirectImage 0 n)
+      (nativeThreePunctureMarking.val.points i) ≃+ nativePunctureFixed n i :=
+  (AddEquiv.ofBijective (nativePunctureGerm n i)
+    ⟨nativePunctureGerm_injective n i, nativePunctureGerm_surjective n i⟩).symm
+
+/-- On the germ of a section over a radial disc, the stalk evaluation is the value of `ε` of the
+section at the lift of `λᵢ τ`, equation (18n2) before the unit. -/
+theorem nativeParabolicPunctureStalkEvaluation_germ
+    (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (s : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).obj.obj
+      (op (nativeRadialDisc i ρ)))
+    (y : TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    (nativeParabolicPunctureStalkEvaluation n i
+      (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (DirectImage 0 n)).presheaf.germ
+        (nativeRadialDisc i ρ) (nativeThreePunctureMarking.val.points i)
+        (nativeRadialDisc_point_mem i ρ hρ) s)).val =
+    ((nativeParabolicSheafIso n).hom.hom.app
+      (op (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))) s).val
+      ⟨(nativePunctureTransportLift i _ τ).val,
+        by rw [(nativePunctureTransportLift i _ τ).property]; exact y.property⟩ := by
+  rw [← nativePunctureGerm_radial n i ρ hρ y τ s]
+  have h := (AddEquiv.ofBijective (nativePunctureGerm n i)
+    ⟨nativePunctureGerm_injective n i, nativePunctureGerm_surjective n i⟩).symm_apply_apply
+      (radialEvaluation n i ρ hρ y τ s)
+  exact (congrArg Subtype.val h).trans (radialEvaluation_apply n i ρ hρ y τ s)
+
+
+/-- The unit square at the `i`-th puncture: the stalk evaluation of the unit `F → j_* j^* F` on the
+germ of a section `s` over a radial disc is the regular stalk comparison at the lift `v'` of `λᵢ τ`,
+applied to the germ at `p(v')` of the restricted representative, equation (18n2). -/
+theorem nativeParabolicPunctureUnit_square
+    (n : ℕ) (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ)
+    (s : (DirectImage 0 n).obj.obj (op (nativeRadialDisc i ρ)))
+    (y : TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))
+    (τ : Path (nativeThreePunctureMarking.val.annulusPoint i)
+      (⟨y.val, nativeRadialDisc_le i ρ y.property⟩ : nativePunctureOpen i)) :
+    (nativeParabolicPunctureStalkEvaluation n i
+      (TopCat.Sheaf.OpenRestriction.nearbyStalkUnit regularOpen (DirectImage 0 n)
+        (nativeThreePunctureMarking.val.points i)
+        ((DirectImage 0 n).presheaf.germ (nativeRadialDisc i ρ)
+          (nativeThreePunctureMarking.val.points i) (nativeRadialDisc_point_mem i ρ hρ) s))).val =
+    (nativeParabolicComparisonData n).stalkMap (nativePunctureTransportLift i _ τ).val
+      ((RegularSheaf 0 n).presheaf.germ
+        (TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeRadialDisc i ρ))
+        (nativeParabolicProjection (nativePunctureTransportLift i _ τ).val)
+        (by rw [(nativePunctureTransportLift i _ τ).property]; exact y.property)
+        (((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit regularOpen).app (DirectImage 0 n)).hom.app
+          (op (nativeRadialDisc i ρ)) s)) := by
+  have hu := ConcreteCategory.congr_hom
+    (TopCat.Sheaf.OpenRestriction.germ_nearbyStalkUnit regularOpen (DirectImage 0 n)
+      (nativeThreePunctureMarking.val.points i) (nativeRadialDisc i ρ)
+      (nativeRadialDisc_point_mem i ρ hρ)) s
+  simp only [ConcreteCategory.comp_apply] at hu
+  rw [hu, nativeParabolicPunctureStalkEvaluation_germ n i ρ hρ _ y τ]
+  rfl
+
 end Center.Native.Homology

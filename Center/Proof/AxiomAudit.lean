@@ -6778,3 +6778,18 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativePunctureLift
 #check @Center.Native.Homology.nativeParabolicPunctureEvaluation
 #print axioms Center.Native.Homology.nativeParabolicPunctureEvaluation
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ay) -/
+#check @Center.Native.Homology.nativeRadialDisc
+#print axioms Center.Native.Homology.nativeRadialDisc
+#check @Center.Native.Homology.nativeRadialDisc_le
+#print axioms Center.Native.Homology.nativeRadialDisc_le
+#check @Center.Native.Homology.nativeRadialDisc_point_mem
+#print axioms Center.Native.Homology.nativeRadialDisc_point_mem
+#check @Center.Native.Homology.nativePunctureTransportLift
+#print axioms Center.Native.Homology.nativePunctureTransportLift
+#check @Center.Native.Homology.nativeParabolicPunctureStalkEvaluation
+#print axioms Center.Native.Homology.nativeParabolicPunctureStalkEvaluation
+#check @Center.Native.Homology.nativeParabolicPunctureStalkEvaluation_germ
+#print axioms Center.Native.Homology.nativeParabolicPunctureStalkEvaluation_germ
+#check @Center.Native.Homology.nativeParabolicPunctureUnit_square
+#print axioms Center.Native.Homology.nativeParabolicPunctureUnit_square

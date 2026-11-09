@@ -163,8 +163,17 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
 - Done: H09-N09av — `nativeParabolicSheafIso_restrict` (6d977e07): naturality.
 - Done: H09-N09aw — `nativeParabolicPuncturePoints` (9c8e6ac4).
 - Done: H09-N09ax — `nativePunctureOpen`, `nativePunctureFixed`, `nativePunctureLift`,
-  `nativeParabolicPunctureEvaluation` (this commit): `ν` = `ε` followed by the landed
+  `nativeParabolicPunctureEvaluation` (ebbfea5f): `ν` = `ε` followed by the landed
   `CyclicComponentData.sectionsEquiv` (import of `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections`
   added); the stabilizer of the component of `vᵢ` is `⟨wᵢ⟩` by the landed local-monodromy criterion,
   conjugation of deck elements (`deck_conj`), N09ap and the marking equation.
-- Next: H09-N09ay.
+- Done: H09-N09ay — `nativeRadialDisc`, `nativeRadialDisc_le`, `nativeRadialDisc_point_mem`,
+  `nativePunctureTransportLift`, `nativeParabolicPunctureStalkEvaluation` (+ `_germ`),
+  `nativeParabolicPunctureUnit_square` (this commit). Radial discs `‖χᵢ‖ < ρ` of the N09aab charts
+  (cofinal); each `D_ρ ∩ B°` is homeomorphic to the punctured plane (path connected) and carries a
+  circle winding once (cone: radius `ρ/(4(1+ρ))`, cusp: radius `4 + 2/ρ`, clockwise), so its
+  component at the lift `v'` of `λᵢ τ` has stabilizer `⟨wᵢ⟩` (local monodromy: `deck_conj`,
+  winding conjugation, N09ap, the marking). The stalk evaluation is the inverse of the germ map
+  `ker(A(aᵢ)-1) → (j_*j^*F)_{pᵢ}`, `m ↦ germ (ν⁻¹ m)`, bijective by cofinality and restriction
+  compatibility.
+- Next: H09-N09az.
