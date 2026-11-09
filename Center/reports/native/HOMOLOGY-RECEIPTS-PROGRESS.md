@@ -132,3 +132,21 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 - Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
   finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
 - Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
+
+## Continuation — 2026-11-09T10:12:21+01:00
+
+Seat `stage6-homology-continuation`, branch `seat/stage6-homology-continuation`, base `9ae5d0c6`
+(verified at start). HR ledger SHA-256 seen at start:
+`f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (fixed-cut re-freeze candidate;
+the records N09ai–N09az, N10–N13, N19 were read in it). Textbook SHA-256 seen:
+`62da18d9321ec3b4bcedea257beb23d37ef4a021ea287bc29ec06f02001ab6ea`.
+Worklist (§3 order, restricted to boundaries with suppliers at HEAD): H09-N09ai, ao, ap, ar, at, au,
+av, aw, ax, ay, az, H10, H11, H12, H13, H16.
+
+- Done: H09-N09ai — `nativeParabolicEndpoint_puncture` (7757c923).
+- Done: H09-N09ao — `nativeThreePunctureMarking` (this commit): the geometry discs/charts of
+  N09aab, the K7 positive meridian witnesses transported by the coarse coordinate (private
+  `PeripheralWitness`), annulus points on the witness circles, `cᵢ` = minus the winding number
+  (bijective: `Dᵢ ∩ B°` is homeomorphic to the punctured plane by the chart, so its `π₁` is cyclic,
+  and the witness circle winds once).
+- Next: H09-N09ap (`nativeParabolicMonodromy_eq`).

@@ -3126,4 +3126,379 @@ theorem nativeParabolicEndpoint_puncture (i : Fin 3) :
   · exact h1
   · exact h2
 
+/-! ### The three-puncture marking (textbook P018f, P018g) -/
+
+/-- The fundamental group of a space homeomorphic to the punctured plane is cyclic, at every base
+point. -/
+private theorem exists_zpowers_eq_top_of_homeomorph {Y : Type} [TopologicalSpace Y]
+    (e : Y ≃ₜ PuncturedPlaneCyclic.Plane) (y : Y) :
+    ∃ g : FundamentalGroup Y y, Subgroup.zpowers g = ⊤ := by
+  let τ : Path PuncturedPlaneCyclic.base (e y) := PathConnectedSpace.somePath _ _
+  let φ : FundamentalGroup PuncturedPlaneCyclic.Plane PuncturedPlaneCyclic.base ≃*
+      FundamentalGroup Y y :=
+    (FundamentalGroup.fundamentalGroupMulEquivOfPath τ).trans
+      (FundamentalGroup.mulEquivOfHomeomorph e.symm (e.symm_apply_apply y))
+  refine ⟨φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk PuncturedPlaneCyclic.meridian)),
+    ?_⟩
+  rw [show φ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk PuncturedPlaneCyclic.meridian)) =
+      φ.toMonoidHom (FundamentalGroup.fromPath
+        (Path.Homotopic.Quotient.mk PuncturedPlaneCyclic.meridian)) from rfl,
+    ← MonoidHom.map_zpowers, PuncturedPlaneCyclic.zpowers_meridian_eq_top,
+    ← MonoidHom.range_eq_map]
+  exact MonoidHom.range_eq_top.2 φ.surjective
+
+/-- A homomorphism from a cyclic group to `ℤ` taking some element to `1` is bijective. -/
+private theorem bijective_of_zpowers_eq_top {G : Type*} [Group G] (φ : G →* Multiplicative ℤ)
+    (hcyc : ∃ g : G, Subgroup.zpowers g = ⊤) (γ : G) (hγ : φ γ = Multiplicative.ofAdd 1) :
+    Function.Bijective φ := by
+  obtain ⟨g, hg⟩ := hcyc
+  have hgen : ∀ δ : G, ∃ n : ℤ, g ^ n = δ := fun δ =>
+    Subgroup.mem_zpowers_iff.1 (hg ▸ Subgroup.mem_top δ)
+  obtain ⟨k, hk⟩ := hgen γ
+  have hkw : Multiplicative.toAdd (φ g) * k = 1 := by
+    have := congrArg Multiplicative.toAdd hγ
+    rw [← hk, map_zpow, toAdd_zpow] at this
+    simpa [mul_comm] using this
+  have hu : Multiplicative.toAdd (φ g) = 1 ∨ Multiplicative.toAdd (φ g) = -1 := by
+    rcases Int.eq_one_or_neg_one_of_mul_eq_one' hkw with ⟨h1, -⟩ | ⟨h1, -⟩
+    · exact Or.inl h1
+    · exact Or.inr h1
+  refine ⟨fun α β hαβ => ?_, fun m => ⟨γ ^ Multiplicative.toAdd m, by
+    rw [map_zpow, hγ, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]⟩⟩
+  obtain ⟨n, rfl⟩ := hgen α
+  obtain ⟨n', rfl⟩ := hgen β
+  rw [map_zpow, map_zpow] at hαβ
+  have h := congrArg Multiplicative.toAdd hαβ
+  rw [toAdd_zpow, toAdd_zpow, smul_eq_mul, smul_eq_mul] at h
+  have hnn : n = n' := by
+    rcases hu with hu | hu <;> rw [hu] at h <;> linarith
+  rw [hnn]
+
+/-- A homeomorphism carries a conjugated loop `λ ℓ λ⁻¹` to the conjugated image loop. -/
+private theorem mapOfEq_conj_loop {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (Φ : X ≃ₜ Y) {x y : X} (lam : Path x y) (ℓ : Path y y) {x₀ x₁ : Y} (q : Path x₀ x₁)
+    (c : Path x₁ x₁) (h0 : Φ x = x₀) (h1 : Φ y = x₁) (hq : ∀ t, Φ (lam t) = q t)
+    (hc : ∀ t, Φ (ℓ t) = c t) :
+    FundamentalGroup.mapOfEq ⟨Φ, Φ.continuous⟩ h0
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (lam.trans (ℓ.trans lam.symm)))) =
+      FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (q.trans (c.trans q.symm))) := by
+  subst h0
+  subst h1
+  have hq' : lam.map Φ.continuous = q := Path.ext (funext hq)
+  have hc' : ℓ.map Φ.continuous = c := Path.ext (funext hc)
+  rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
+  change Path.Homotopic.Quotient.mk ((lam.trans (ℓ.trans lam.symm)).map Φ.continuous) = _
+  rw [Path.map_trans, Path.map_trans, ← Path.map_symm, hq', hc']
+
+/-- A chart of a disc `D` centred at the only point `p` of `D` outside `U` identifies the punctured
+disc `D ∩ U` with the punctured plane. -/
+private def puncturedChartHomeo {X : TopCat.{0}} (U D : Opens X) (p : X) (hp : p ∈ D)
+    (χ : D ≃ₜ (Fin 2 → ℝ)) (hχ : χ ⟨p, hp⟩ = 0) (hpU : p ∉ U)
+    (hU : ∀ y : X, y ∈ D → y ∉ U → y = p) :
+    TopCat.Sheaf.Parabolic.puncturedDiscOpen U D ≃ₜ {v : Fin 2 → ℝ // v ≠ 0} where
+  toFun u := ⟨χ ⟨u.1.1, u.2⟩, fun h => hpU (by
+      have h' : (⟨u.1.1, u.2⟩ : D) = ⟨p, hp⟩ := χ.injective (h.trans hχ.symm)
+      have h'' : u.1.1 = p := congrArg Subtype.val h'
+      rw [← h'']
+      exact u.1.2)⟩
+  invFun v := ⟨⟨(χ.symm v.1).1, by
+      by_contra h
+      apply v.2
+      have h' : χ.symm v.1 = ⟨p, hp⟩ := Subtype.ext (hU _ (χ.symm v.1).2 h)
+      have h'' := congrArg χ h'
+      rwa [Homeomorph.apply_symm_apply, hχ] at h''⟩, (χ.symm v.1).2⟩
+  left_inv u := by
+    apply Subtype.ext
+    apply Subtype.ext
+    change (χ.symm (χ ⟨u.1.1, u.2⟩)).1 = u.1.1
+    rw [Homeomorph.symm_apply_apply]
+  right_inv v := by
+    apply Subtype.ext
+    change χ ⟨(χ.symm v.1).1, (χ.symm v.1).2⟩ = v.1
+    rw [Subtype.coe_eta, Homeomorph.apply_symm_apply]
+  continuous_toFun :=
+    (χ.continuous.comp ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)).subtype_mk _
+  continuous_invFun :=
+    ((continuous_subtype_val.comp (χ.symm.continuous.comp continuous_subtype_val)).subtype_mk
+      _).subtype_mk _
+
+/-- The punctured plane in the real coordinates `(Im w, Re w)`. -/
+private def puncturedPlaneCoords : {v : Fin 2 → ℝ // v ≠ 0} ≃ₜ PuncturedPlaneCyclic.Plane :=
+  planeCoords.symm.subtype (fun v => by
+    change v ≠ 0 ↔ planeCoords.symm v ≠ 0
+    rw [not_iff_not]
+    constructor
+    · rintro rfl
+      rw [Homeomorph.symm_apply_eq, planeCoords_map_zero]
+    · intro h
+      rw [← planeCoords.apply_symm_apply v, h, planeCoords_map_zero])
+
+/-- The punctured chart discs `Dᵢ ∩ B°`. -/
+private abbrev nativePuncturedDisc (i : Fin 3) : Opens regularOpen :=
+  TopCat.Sheaf.Parabolic.puncturedDiscOpen regularOpen (nativeDisc i)
+
+private theorem nativePoints_notMem (i : Fin 3) : nativePoints i ∉ regularOpen :=
+  (nativePuncturedBaseData.2.2 (nativePoints i)).2 ⟨i, rfl⟩
+
+private theorem eq_nativePoints_of_mem (i : Fin 3) (y : CompactBase) (hy : y ∈ nativeDisc i)
+    (hyU : y ∉ regularOpen) : y = nativePoints i := by
+  obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hyU
+  by_cases hij : i = j
+  · rw [hij]; rfl
+  · have hmem : nativePoints j ∈ nativeDisc i ⊓ nativeDisc j := ⟨hy, nativePoints_mem j⟩
+    rw [(nativeDisc_disjoint hij).eq_bot] at hmem
+    exact absurd hmem (by simp)
+
+/-- `Dᵢ ∩ B°` is homeomorphic to the punctured plane. -/
+private def nativePuncturedDiscHomeo (i : Fin 3) :
+    nativePuncturedDisc i ≃ₜ PuncturedPlaneCyclic.Plane :=
+  (puncturedChartHomeo regularOpen (nativeDisc i) (nativePoints i) (nativePoints_mem i)
+    (nativeChart i) (nativeChart_point i) (nativePoints_notMem i)
+    (eq_nativePoints_of_mem i)).trans puncturedPlaneCoords
+
+/-- The displacement from the `i`-th puncture used for winding numbers: `1/w`, `w`, `w - 1`. -/
+private def peripheralShift : Fin 3 → ℂ → ℂ := ![fun w => w⁻¹, fun w => w, fun w => w - 1]
+
+private theorem peripheralShift_ne (i : Fin 3) (w : TwicePuncturedPlane) :
+    peripheralShift i w.1 ≠ 0 := by
+  fin_cases i
+  · exact inv_ne_zero w.2.1
+  · exact w.2.1
+  · exact sub_ne_zero.2 w.2.2
+
+private theorem continuous_peripheralShift (i : Fin 3) :
+    Continuous (fun w : TwicePuncturedPlane => peripheralShift i w.1) := by
+  fin_cases i
+  · exact continuous_subtype_val.inv₀ (fun w => w.2.1)
+  · exact continuous_subtype_val
+  · exact continuous_subtype_val.sub continuous_const
+
+/-- The winding map `Dᵢ ∩ B° → ℂ ∖ {0}` about the `i`-th puncture. -/
+private def peripheralWinding (i : Fin 3) : C(nativePuncturedDisc i, {z : ℂ // z ≠ 0}) :=
+  ⟨fun u => ⟨peripheralShift i (nativeFiniteCoordinate u.1).1, peripheralShift_ne i _⟩,
+    ((continuous_peripheralShift i).comp
+      (nativeFiniteCoordinate.continuous.comp continuous_subtype_val)).subtype_mk _⟩
+
+/-- A positive peripheral circle about the `i`-th puncture inside the `i`-th chart disc, in the
+coarse coordinate, with a path to it from the marked point whose based loop is `m(wᵢ)`. -/
+private structure PeripheralWitness (i : Fin 3) where
+  point : TwicePuncturedPlane
+  path : Path (PeriodConvention.regularCoarseCoordinate (regularMk nativeMarkingBasepoint)) point
+  loop : Path point point
+  radius : ℝ
+  radius_pos : 0 < radius
+  loop_eq : ∀ t : unitInterval, peripheralShift i (loop t).1 =
+    radius * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ))
+  loop_mem : ∀ t : unitInterval, (loop t).1 ∈ planarDisc i
+  marking : (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+      PeriodConvention.regularCoarseCoordinate.continuous⟩ (regularMk nativeMarkingBasepoint)
+      (nativeTraversalMarking.val (AddEquiv.Parabolic.punctureLoop i))).unop =
+    Path.Homotopic.Quotient.mk ((path.trans loop).trans path.symm)
+
+private theorem norm_exp_two_pi_I_mul (t : ℝ) : ‖Complex.exp (2 * Real.pi * Complex.I * t)‖ = 1 := by
+  rw [show (2 * Real.pi * Complex.I * t : ℂ) = ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I by
+    push_cast; ring, Complex.norm_exp_ofReal_mul_I]
+
+private theorem norm_exp_neg_two_pi_I_mul (t : ℝ) :
+    ‖Complex.exp (-2 * Real.pi * Complex.I * t)‖ = 1 := by
+  rw [show (-2 * Real.pi * Complex.I * t : ℂ) = ((-2 * Real.pi * t : ℝ) : ℂ) * Complex.I by
+    push_cast; ring, Complex.norm_exp_ofReal_mul_I]
+
+private theorem nonempty_peripheralWitness (i : Fin 3) : Nonempty (PeripheralWitness i) := by
+  obtain ⟨-, -, -, h1, h2, h0⟩ := nativeTraversalMarking.property
+  fin_cases i
+  · obtain ⟨r, hr, x', -, q, c, hc, hm⟩ := h0
+    have hr0 : 0 < r := by linarith
+    refine ⟨⟨x', q, c, r⁻¹, inv_pos.2 hr0, fun t => ?_, fun t => ?_, ?_⟩⟩
+    · change (c t).1⁻¹ = _
+      rw [hc t, mul_inv, ← Complex.exp_neg, Complex.ofReal_inv]
+      ring_nf
+    · change (c t).1 ∈ cuspExterior
+      rw [cuspExterior_iff]
+      by_contra hcon
+      push Not at hcon
+      have hn : ‖(c t).1‖ = r := by
+        rw [hc t, norm_mul, norm_exp_neg_two_pi_I_mul, Complex.norm_real,
+          Real.norm_of_nonneg hr0.le, mul_one]
+      have hsq : ‖(c t).1‖ ^ 2 = (c t).1.re ^ 2 + (c t).1.im ^ 2 := by
+        rw [Complex.sq_norm, Complex.normSq_apply]; ring
+      have him := abs_le.mp hcon.1
+      have hre := abs_le.mp hcon.2
+      nlinarith
+    · change (RiemannSurface.traversalMap _ _
+        (nativeTraversalMarking.val ((FreeGroup.of 0 * FreeGroup.of 1)⁻¹))).unop = _
+      rw [map_inv, map_mul]
+      exact hm
+  · obtain ⟨r, hr0, hr, x', -, q, c, hc, hm⟩ := h1
+    refine ⟨⟨x', q, c, r, hr0, fun t => ?_, fun t => ?_, hm⟩⟩
+    · change (c t).1 = _
+      rw [hc t, zero_add]
+    · change ‖planeCoords ((c t).1 - 0)‖ < 1 / 2
+      calc ‖planeCoords ((c t).1 - 0)‖ ≤ ‖(c t).1 - 0‖ := planeCoords_norm_le _
+        _ = r := by
+          rw [hc t, zero_add, sub_zero, norm_mul, norm_exp_two_pi_I_mul, Complex.norm_real,
+            Real.norm_of_nonneg hr0.le, mul_one]
+        _ < 1 / 2 := hr
+  · obtain ⟨r, hr0, hr, x', -, q, c, hc, hm⟩ := h2
+    refine ⟨⟨x', q, c, r, hr0, fun t => ?_, fun t => ?_, hm⟩⟩
+    · change (c t).1 - 1 = _
+      rw [hc t, add_sub_cancel_left]
+    · change ‖planeCoords ((c t).1 - 1)‖ < 1 / 2
+      calc ‖planeCoords ((c t).1 - 1)‖ ≤ ‖(c t).1 - 1‖ := planeCoords_norm_le _
+        _ = r := by
+          rw [hc t, add_sub_cancel_left, norm_mul, norm_exp_two_pi_I_mul, Complex.norm_real,
+            Real.norm_of_nonneg hr0.le, mul_one]
+        _ < 1 / 2 := hr
+
+/-- The chosen peripheral witness at the `i`-th puncture. -/
+private def peripheralWitness (i : Fin 3) : PeripheralWitness i :=
+  Classical.choice (nonempty_peripheralWitness i)
+
+private theorem peripheralWitness_mem (i : Fin 3) (t : unitInterval) :
+    nativeFiniteCoordinate.symm ((peripheralWitness i).loop t) ∈ nativePuncturedDisc i := by
+  change (nativeFiniteCoordinate.symm _).val ∈ nativeDisc i
+  rw [mem_nativeDisc_regular, Homeomorph.apply_symm_apply]
+  exact (peripheralWitness i).loop_mem t
+
+/-- The annulus point `yᵢ ∈ Dᵢ ∩ B°`. -/
+private def peripheralPoint (i : Fin 3) : nativePuncturedDisc i :=
+  ⟨nativeFiniteCoordinate.symm (peripheralWitness i).point, by
+    have := peripheralWitness_mem i 0
+    rwa [(peripheralWitness i).loop.source] at this⟩
+
+/-- The peripheral circle in `Dᵢ ∩ B°`. -/
+private def peripheralLoop (i : Fin 3) : Path (peripheralPoint i) (peripheralPoint i) where
+  toFun t := ⟨nativeFiniteCoordinate.symm ((peripheralWitness i).loop t), peripheralWitness_mem i t⟩
+  continuous_toFun :=
+    (nativeFiniteCoordinate.symm.continuous.comp (peripheralWitness i).loop.continuous).subtype_mk _
+  source' := Subtype.ext (by simp [peripheralPoint])
+  target' := Subtype.ext (by simp [peripheralPoint])
+
+private theorem nativeFiniteCoordinate_basepoint :
+    nativeFiniteCoordinate (regularMkOpen nativeMarkingBasepoint) =
+      PeriodConvention.regularCoarseCoordinate (regularMk nativeMarkingBasepoint) := by
+  change PeriodConvention.regularCoarseCoordinate
+    (regularBaseHomeo.symm (regularBaseHomeo (regularMk nativeMarkingBasepoint))) = _
+  rw [Homeomorph.symm_apply_apply]
+
+/-- The path `λᵢ` from the marked point `x` to the annulus point `yᵢ`. -/
+private def peripheralPath (i : Fin 3) :
+    Path (regularMkOpen nativeMarkingBasepoint) (peripheralPoint i).1 :=
+  ((peripheralWitness i).path.map nativeFiniteCoordinate.symm.continuous).cast
+    (by rw [← nativeFiniteCoordinate_basepoint, Homeomorph.symm_apply_apply]) rfl
+
+/-- The winding number about the `i`-th puncture on `π₁(Dᵢ ∩ B°, yᵢ)`. -/
+private def peripheralWindingHom (i : Fin 3) :
+    FundamentalGroup (nativePuncturedDisc i) (peripheralPoint i) →* Multiplicative ℤ :=
+  RiemannSurface.PuncturedDisc.windingHom (peripheralWinding i) (peripheralPoint i)
+    (Real.log (peripheralWitness i).radius) (by
+      change Complex.exp _ = peripheralShift i
+        (nativeFiniteCoordinate (nativeFiniteCoordinate.symm (peripheralWitness i).point)).1
+      rw [Homeomorph.apply_symm_apply, ← (peripheralWitness i).loop.source,
+        (peripheralWitness i).loop_eq 0, ← Complex.ofReal_exp,
+        Real.exp_log (peripheralWitness i).radius_pos]
+      simp)
+
+private theorem peripheralWindingHom_loop (i : Fin 3) :
+    peripheralWindingHom i (Path.Homotopic.Quotient.mk (peripheralLoop i)) =
+      Multiplicative.ofAdd 1 := by
+  refine RiemannSurface.PuncturedDisc.windingHom_mk _ _ _ _ _
+    (RiemannSurface.PuncturedDisc.cPath
+      (fun t => ((Real.log (peripheralWitness i).radius : ℝ) : ℂ) +
+        ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) (by fun_prop) (by simp) (by simp))
+    fun t => ?_
+  change Complex.exp (((Real.log (peripheralWitness i).radius : ℝ) : ℂ) +
+      ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I) =
+    peripheralShift i (nativeFiniteCoordinate
+      (nativeFiniteCoordinate.symm ((peripheralWitness i).loop t))).1
+  rw [Homeomorph.apply_symm_apply, (peripheralWitness i).loop_eq t,
+    RiemannSurface.PuncturedDisc.exp_log_real (peripheralWitness i).radius_pos]
+  push_cast
+  ring_nf
+
+/-- The punctured-disc coordinate `cᵢ : π₁(Dᵢ ∩ B°, yᵢ) ≃ ℤ`, minus the winding number. -/
+private def peripheralCoordinate (i : Fin 3) :
+    FundamentalGroup (nativePuncturedDisc i) (peripheralPoint i) ≃* Multiplicative ℤ :=
+  (MulEquiv.ofBijective (peripheralWindingHom i)
+    (bijective_of_zpowers_eq_top _
+      (exists_zpowers_eq_top_of_homeomorph (nativePuncturedDiscHomeo i) _) _
+      (peripheralWindingHom_loop i))).trans (MulEquiv.inv (Multiplicative ℤ))
+
+private theorem peripheralCoordinate_symm_one (i : Fin 3) :
+    (peripheralCoordinate i).symm (Multiplicative.ofAdd 1) =
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (peripheralLoop i)))⁻¹ := by
+  rw [MulEquiv.symm_apply_eq]
+  change _ = (peripheralWindingHom i _⁻¹)⁻¹
+  rw [map_inv, inv_inv]
+  exact (peripheralWindingHom_loop i).symm
+
+private theorem peripheral_marking (i : Fin 3) :
+    nativeFundamentalMarking ((FundamentalGroup.fundamentalGroupMulEquivOfPath (peripheralPath i)).symm
+      (FundamentalGroup.map (TopCat.Sheaf.Parabolic.puncturedDiscInclusion regularOpen (nativeDisc i))
+        (peripheralPoint i) ((peripheralCoordinate i).symm (Multiplicative.ofAdd 1)))) =
+      AddEquiv.Parabolic.punctureLoop i := by
+  set W := peripheralWitness i
+  rw [peripheralCoordinate_symm_one, map_inv]
+  change nativeFundamentalMarking (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+    ((peripheralPath i).trans ((((peripheralLoop i).map continuous_subtype_val).symm).trans
+        (peripheralPath i).symm)))) = _
+  rw [← MulEquiv.eq_symm_apply]
+  apply (FundamentalGroup.mulEquivOfHomeomorph nativeFiniteCoordinate
+    nativeFiniteCoordinate_basepoint).injective
+  have hsymm : nativeFundamentalMarking.symm (AddEquiv.Parabolic.punctureLoop i) =
+      FundamentalGroup.mulEquivOfHomeomorph (x := regularMk nativeMarkingBasepoint)
+        (y := regularMkOpen nativeMarkingBasepoint) regularBaseHomeo rfl
+        ((nativeTraversalMarking.val (AddEquiv.Parabolic.punctureLoop i)).unop)⁻¹ := rfl
+  rw [hsymm, FundamentalGroup.mulEquivOfHomeomorph_apply, FundamentalGroup.mulEquivOfHomeomorph_apply,
+    FundamentalGroup.mulEquivOfHomeomorph_apply (x := regularMk nativeMarkingBasepoint)
+      (y := regularMkOpen nativeMarkingBasepoint) regularBaseHomeo rfl,
+    mapOfEq_conj_loop nativeFiniteCoordinate (peripheralPath i) _ W.path W.loop.symm _
+      (Homeomorph.apply_symm_apply _ _) (fun t => Homeomorph.apply_symm_apply _ _)
+      (fun t => Homeomorph.apply_symm_apply _ _),
+    FundamentalGroup.mapOfEq_comp (⟨regularBaseHomeo, regularBaseHomeo.continuous⟩ :
+      C(regularBase, regularOpen)) ⟨nativeFiniteCoordinate, nativeFiniteCoordinate.continuous⟩
+      (x := regularMk nativeMarkingBasepoint) (y := regularMkOpen nativeMarkingBasepoint) rfl
+      nativeFiniteCoordinate_basepoint]
+  have hcomp : (⟨nativeFiniteCoordinate, nativeFiniteCoordinate.continuous⟩ :
+      C(regularOpen, TwicePuncturedPlane)).comp ⟨regularBaseHomeo, regularBaseHomeo.continuous⟩ =
+      ⟨PeriodConvention.regularCoarseCoordinate, PeriodConvention.regularCoarseCoordinate.continuous⟩ := by
+    ext u
+    change (PeriodConvention.regularCoarseCoordinate (regularBaseHomeo.symm (regularBaseHomeo u)) : ℂ) = _
+    rw [Homeomorph.symm_apply_apply]
+    rfl
+  rw [FundamentalGroup.mapOfEq_congr hcomp _ rfl, ← FundamentalGroup.map_eq_mapOfEq, map_inv]
+  change _ = (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+      PeriodConvention.regularCoarseCoordinate.continuous⟩ (regularMk nativeMarkingBasepoint)
+      (nativeTraversalMarking.val (AddEquiv.Parabolic.punctureLoop i))).unop⁻¹
+  rw [W.marking]
+  change _ = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+    ((W.path.trans W.loop).trans W.path.symm).symm)
+  rw [Path.trans_symm, Path.trans_symm, Path.symm_symm]
+
+/-- The three-puncture marking of the regular open `B° = B ∖ {cusp, p₁, p₂}` at `x = r(z)`: the
+sphere homeomorphism of `B`, the cusp and the two cone points, their chart discs, the annulus points
+`yᵢ` on the marked peripheral circles with the transported marked paths `λᵢ`, the punctured-disc
+coordinates `cᵢ` (minus the winding number) and the ordinary-group marking `κ`
+(textbook P018f, P018g). -/
+def nativeThreePunctureMarking :
+    {D : TopCat.Sheaf.Parabolic.ThreePunctureMarking regularOpen
+        (regularMkOpen nativeMarkingBasepoint) //
+      D.fundamentalMarking = nativeFundamentalMarking ∧
+      ∀ i : Fin 3, D.points i = (![cuspPoint, FinitePoint.Charts.basePoint 0,
+        FinitePoint.Charts.basePoint 1] : Fin 3 → CompactBase) i} :=
+  ⟨{ sphere := nativePuncturedBaseData.1
+     points := nativePoints
+     points_injective := nativePuncturedBaseData.2.1
+     complement := nativePuncturedBaseData.2.2
+     disc := nativeDisc
+     point_mem := nativePoints_mem
+     disjoint := nativeDisc_disjoint
+     chart := nativeChart
+     chart_point := nativeChart_point
+     annulusPoint := peripheralPoint
+     paths := peripheralPath
+     peripheralCoordinate := peripheralCoordinate
+     fundamentalMarking := nativeFundamentalMarking
+     peripheral_marking := peripheral_marking }, rfl, fun _ => rfl⟩
+
 end Center.Native.Homology
