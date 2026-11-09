@@ -6220,3 +6220,57 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms RealizationFunctor.Native.native_filled_comparison_puncture_exists
 #check @RealizationFunctor.Native.canonicalFilling_punctureCompatible
 #print axioms RealizationFunctor.Native.canonicalFilling_punctureCompatible
+
+/-! ## `Center.Native.Realization.Analytic` (realization functor B09) -/
+#check @RealizationFunctor.Native.CanonicalCap
+#print axioms RealizationFunctor.Native.CanonicalCap
+#check @RealizationFunctor.Native.canonicalCapAtlas
+#print axioms RealizationFunctor.Native.canonicalCapAtlas
+#check @RealizationFunctor.Native.canonicalCapAtlas_local
+#print axioms RealizationFunctor.Native.canonicalCapAtlas_local
+#check @RealizationFunctor.Native.canonicalPresentation_bihol
+#print axioms RealizationFunctor.Native.canonicalPresentation_bihol
+#check @RealizationFunctor.Native.canonicalHeight
+#print axioms RealizationFunctor.Native.canonicalHeight
+#check @RealizationFunctor.Native.canonicalHeight_mk
+#print axioms RealizationFunctor.Native.canonicalHeight_mk
+#check @RealizationFunctor.Native.canonicalPuncture
+#print axioms RealizationFunctor.Native.canonicalPuncture
+#check @RealizationFunctor.Native.canonicalPuncture_mk
+#print axioms RealizationFunctor.Native.canonicalPuncture_mk
+#check @RealizationFunctor.Native.canonicalPresentation_height
+#print axioms RealizationFunctor.Native.canonicalPresentation_height
+#check @RealizationFunctor.Native.canonicalPresentation_inverse_puncture
+#print axioms RealizationFunctor.Native.canonicalPresentation_inverse_puncture
+#check @RealizationFunctor.Native.restrictedComparison_embedding_bihol
+#print axioms RealizationFunctor.Native.restrictedComparison_embedding_bihol
+#check @RealizationFunctor.Native.restrictedEmbedding
+#print axioms RealizationFunctor.Native.restrictedEmbedding
+#check @RealizationFunctor.Native.restrictedSublevel
+#print axioms RealizationFunctor.Native.restrictedSublevel
+#check @RealizationFunctor.Native.restrictedEmbeddingHomeo
+#print axioms RealizationFunctor.Native.restrictedEmbeddingHomeo
+#check @RealizationFunctor.Native.restrictedEmbeddingHomeo_values
+#print axioms RealizationFunctor.Native.restrictedEmbeddingHomeo_values
+#check @RealizationFunctor.Native.restrictedEmbedding_inverse_formula
+#print axioms RealizationFunctor.Native.restrictedEmbedding_inverse_formula
+#check @RealizationFunctor.Native.restrictedRadius
+#print axioms RealizationFunctor.Native.restrictedRadius
+#check @RealizationFunctor.Native.restrictedRadius_value
+#print axioms RealizationFunctor.Native.restrictedRadius_value
+#check @RealizationFunctor.Native.restrictedCanonicalComparison
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison
+#check @RealizationFunctor.Native.restrictedCanonicalComparison_bihol
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison_bihol
+#check @RealizationFunctor.Native.restrictedCanonicalComparison_attachment
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison_attachment
+#check @RealizationFunctor.Native.restrictedCanonicalComparison_projection
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison_projection
+#check @RealizationFunctor.Native.restrictedCanonicalInclusion
+#print axioms RealizationFunctor.Native.restrictedCanonicalInclusion
+#check @RealizationFunctor.Native.restrictedCanonicalInclusion_mk
+#print axioms RealizationFunctor.Native.restrictedCanonicalInclusion_mk
+#check @RealizationFunctor.Native.restrictedCanonicalComparison_definition
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison_definition
+#check @RealizationFunctor.Native.restrictedCanonicalComparison_puncture
+#print axioms RealizationFunctor.Native.restrictedCanonicalComparison_puncture

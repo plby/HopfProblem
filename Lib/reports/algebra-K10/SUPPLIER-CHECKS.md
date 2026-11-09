@@ -1031,3 +1031,17 @@ Center.Native.Complex.FixedCarrier.initialComparison : (c : ℂ) →
   [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {c : ℂ},
   (∀ᶠ (z : ℂ) in nhdsWithin c {c}ᶜ, DifferentiableAt ℂ f z) → ContinuousAt f c → AnalyticAt ℂ f c
 ```
+
+## B09 reused suppliers (3 names, all resolve at the working head)
+
+```text
+Center.Native.Complex.C5CorrectedFilling : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+@Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    Center.Native.Complex.CuspFilling.NativeFilledComparison c hc →
+      Center.Native.Complex.FixedCarrier.AnalyticCenterData → Prop
+@Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData_spec : ∀ {c : ℂ}
+  {hc : Center.Native.Complex.AdmissibleConstant c} (C : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc),
+  Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec C
+    (Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData C)
+```

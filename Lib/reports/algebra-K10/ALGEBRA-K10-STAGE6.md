@@ -287,6 +287,38 @@ probed in `Lib/AxiomAudit.lean`.
   coordinate vanishes, a removable singularity. In a normal-crossing chart the coordinate
   expression of the map is then `C¹`, which is holomorphy.
 
+### B09 — N26–N28 (canonical quotient presentation, restricted embedding, restricted comparison)
+
+File: `Center/Native/Realization/Analytic.lean` (26 ledger declarations appended; import of
+`Lib.Geometry.Complex.NormalCrossingRemovability` added; 26 public outputs probed in
+`Center/Proof/AxiomAudit.lean`).
+
+- Signatures: 26 ledger declaration headers occur verbatim (sigcheck: all B09 names OK; the 17
+  remaining mismatches are the B10/B11 declarations not yet present). The ledger bodies of
+  `restrictedEmbedding` and `restrictedSublevel` are kept literally. Order inside the file: the
+  inclusion `restrictedCanonicalInclusion`(`_mk`) precedes the comparison, and
+  `restrictedCanonicalComparison_definition` follows the comparison directly, since later proofs
+  use them; `canonicalPresentation_bihol` follows the inverse-puncture formula.
+- Focused check: `lake.sh build Center.Proof.AxiomAudit Center` — `Build completed successfully
+  (9819 jobs)`.
+- Axioms: all 26 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 3/3 resolve.
+- Mathematics. N26 (P033c): the quotient presentation of a puncture-compatible filling is
+  holomorphic through the local sheets of the orbit map; on the puncture its inverse is the
+  inverse canonical puncture after the filling puncture (PC); the height charts make the central
+  divisor normal crossing, so N25 makes the continuous inverse holomorphic. N27 (P033d): for local
+  data satisfying the restriction specification, the embedding `j` onto the sublevel
+  `{|q| < δ}` is a homeomorphism; `V = {q(j x) ≠ 0}` and `j⁻¹ = G ∘ A⁻¹` there, from the
+  native-cap and overlap equations; the normal-crossing charts restrict to the open sublevel and
+  N25 makes `j⁻¹` holomorphic (charts of the target cap changed to the model `ℂ³`). N28 (P033e):
+  the radius `δ` is canonical (the corrected action on the smaller tube is free and properly
+  discontinuous by restriction from the filling radius, and `-2π/log δ < b' < 1`); the
+  comparison is the restriction of the cap of the filling radius to height `< δ`, followed by
+  the restricted quotient presentation and `j⁻¹`; the attachment square follows from injectivity
+  of `j` and of the filling puncture, (PC) and the exponential formula of the attachment; the
+  projection square from the zero-height value and the attachment over the base; the puncture
+  formula from (PC).
+
 ## Returns
 
 None so far.

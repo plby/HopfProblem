@@ -13,13 +13,15 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 - B05 (N14–N17): PeriodFamily, FiniteQuotient (appended); MarkedGerm, MarkedInput, Affine/Realization, MarkedOpen (new). Commit 4adf5d35.
 - B06 (N18–N22): Toric/Quotient, Cusp/{WholeAttachment,MarkedCap,Assembly,MarkedAttachment,MarkedAssembly}, PeriodFiniteJet (Lib, new); Realization/{PeriodConvention,CanonicalCap} and the first 35 declarations of Realization/Analytic (Center, new). Commit 84c0dc7e.
 - B07 (N23–N24): canonical filling, attachment, relative choice and puncture compatibility appended to Realization/Analytic. Commit 6a340b4b.
-- B08 (N25): NormalCrossingRemovability (Lib, new; Osgood in several variables, removability). Commit: see git log.
+- B08 (N25): NormalCrossingRemovability (Lib, new; Osgood in several variables, removability). Commit 5adafd7d.
+
+- B09 (N26–N28): canonical quotient presentation, restricted embedding and restricted comparison appended to Realization/Analytic. Commit: see git log.
 
 ## In progress
-- B09 (next in §3 order).
+- B10 (next in §3 order).
 
 ## Next
-- B09 … B11 in ledger order. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
+- B10, B11 in ledger order. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
 
 ## Blocked / returned
 - none
