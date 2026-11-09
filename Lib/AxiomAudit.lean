@@ -18699,3 +18699,30 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.det_idDiagonalExchange
 #check @ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
 #print axioms ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
+
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+
+#check @ComplexGeometry.Conifold.horizontalRayBasis
+#print axioms ComplexGeometry.Conifold.horizontalRayBasis
+#check @ComplexGeometry.Conifold.horizontalRayBasis_values
+#print axioms ComplexGeometry.Conifold.horizontalRayBasis_values
+#check @ComplexGeometry.Conifold.scaleCharacter
+#print axioms ComplexGeometry.Conifold.scaleCharacter
+#check @ComplexGeometry.Conifold.horizontalCharacterAction
+#print axioms ComplexGeometry.Conifold.horizontalCharacterAction
+#check @ComplexGeometry.Conifold.unitFrame_formula
+#print axioms ComplexGeometry.Conifold.unitFrame_formula
+#check @ComplexGeometry.Conifold.latticeRealExtension
+#print axioms ComplexGeometry.Conifold.latticeRealExtension
+#check @ComplexGeometry.Conifold.characterPullback
+#print axioms ComplexGeometry.Conifold.characterPullback
+#check @ComplexGeometry.Conifold.characterTranslation
+#print axioms ComplexGeometry.Conifold.characterTranslation
+#check @ComplexGeometry.Conifold.characterTranslation_value
+#print axioms ComplexGeometry.Conifold.characterTranslation_value
+#check @ComplexGeometry.Conifold.unitFrame_notIntegral
+#print axioms ComplexGeometry.Conifold.unitFrame_notIntegral
+#check @ComplexGeometry.Conifold.peripheralConjugation
+#print axioms ComplexGeometry.Conifold.peripheralConjugation
+#check @ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges
+#print axioms ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges

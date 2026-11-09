@@ -630,6 +630,22 @@ Proof-route notes: entrywise computation (`fin_cases`, `field_simp`, `ring`) and
 `Matrix.det_fin_two_of`. Uniqueness of the coordinates of an endomorphism is the coordinate
 statement applied to its matrix.
 
+### B31 — N31a–N31f → `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE)
+
+Outputs (12): `horizontalRayBasis` … `peripheralFiniteGeneratorChanges`. Build:
+`Build completed successfully`. Signature comparison: 12/12 pass. `#print axioms`: within
+`[propext, Classical.choice, Quot.sound]` for all 12.
+
+Proof-route notes:
+- The horizontal ray basis is the standard basis mapped by an explicit unimodular automorphism.
+- The torus action in the first character chart is checked on characters through the monomial
+  formula of `firstCharacterChart_spec`. The exponents are the dot products with the rays, and
+  `zpow` splits only on the nonzero torus coordinates.
+- Translation by a lattice automorphism maps characters through the transpose
+  (`dotProduct_characterPullback`). The cone conditions transfer because the rays of one cone lie
+  in the real cone of the other, and characters are nonnegative on the real cone.
+- The remaining three nodes are matrix computations.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
