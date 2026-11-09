@@ -281,7 +281,7 @@ Seat `stage6-parabolic-rework`, branch `seat/stage6-parabolic-rework`, base `cen
 `5bed51636` (verified). Amendment "parabolic data fields; piece swap; P018r", receipt
 `~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`. Ledgers: HR
 `b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= the joint GO). FP: the live
-file was `a1b9be38…` (a later consumer-sync candidate, 11:42, touching N14/N15c/N19b/N19c/N22a/N22d
+file was `a1b9be38…` (a transient mid-edit state of the consumer-sync amendment, later frozen as 503fdca5…; 11:42, touching N14/N15c/N19b/N19c/N22a/N22d
 only); the reviewed GO bytes `d4019b4ce81d36407199061f5e2a5d25d7bb7f6cdfa76a113475c4369ad08945`
 are its `.before.sync` copy, and N12c is byte-identical in both. Records read: FP N12c, HR N09aab,
 N09aac, N09aaa; textbook P018q/P018r (HR) as ratified.

@@ -138,7 +138,7 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 Seat `stage6-parabolic-rework` (Claude Opus 5.5, high), branch `seat/stage6-parabolic-rework`,
 base `center/native` `5bed51636`. Amendment "parabolic data fields; piece swap; P018r"
 (receipt `~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`). Ledgers verified at start:
-HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` is a later consumer-sync candidate that does
+HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` (a transient mid-edit state of the consumer-sync amendment, later frozen as 503fdca5…) is a later consumer-sync candidate that does
 not touch N12c — the reviewed GO bytes `d4019b4c…` are its `.before.sync` copy, N12c identical.
 
 - Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 Lib audit probe pairs,
