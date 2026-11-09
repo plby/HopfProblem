@@ -3846,7 +3846,6 @@ theorem nativeRadialDisc_le (i : Fin 3) (ρ : ℝ) :
 theorem nativeRadialDisc_point_mem (i : Fin 3) (ρ : ℝ) (hρ : 0 < ρ) :
     nativeThreePunctureMarking.val.points i ∈ nativeRadialDisc i ρ := by
   refine (mem_nativeRadialDisc i ρ ⟨_, nativePoints_mem i⟩).mpr ?_
-  change ‖nativeChart i ⟨nativePoints i, nativePoints_mem i⟩‖ < ρ
   rw [nativeChart_point, norm_zero]
   exact hρ
 
