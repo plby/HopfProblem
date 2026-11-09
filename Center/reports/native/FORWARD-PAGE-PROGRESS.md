@@ -600,9 +600,12 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 - hygiene (part-A Fable review items 1–5, part-B items 6–8; statements unchanged): 420ca102
 - B-R13-F4a (19/19 outputs, `Lib/Topology/Sheaves/Cohomology/CutFaceEdge.lean`, registered in `Lib.lean`, audited in
   `Lib/AxiomAudit.lean`): ed993c83b
+- B-R13-F4b (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/CutIncidence.lean`): 1232b3c90
+- coefficient-map extraction (`principalCoefficientMap`/`_value` verbatim to
+  `Lib/Topology/Sheaves/Cohomology/SurfaceCoefficients.lean`; `SurfaceTop` imports it): this commit
 ## In progress
-- B-R13-F4b `Lib/Topology/Sheaves/Cohomology/CutIncidence.lean`
+- B-R13-F5a `Lib/Topology/Sheaves/Cohomology/CutTop.lean`
 ## Next
-- coefficient-map extraction, B-R13-F5a, B-R13-F5b, B-N11, HR adapters, Unused sweep
+- B-R13-F5b, B-N11, HR adapters, Unused sweep
 ## Blocked
 - nothing

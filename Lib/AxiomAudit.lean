@@ -19610,7 +19610,7 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
 #check @TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
 #print axioms TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09c, boundary B-N09c-3) -/
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients` (forward-page N09c, boundary B-N09c-3; moved verbatim from `SurfaceTop`) -/
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value

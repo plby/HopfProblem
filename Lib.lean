@@ -633,6 +633,7 @@ import Lib.Topology.Sheaves.LocalExactness
 import Lib.Topology.Sheaves.Cohomology.Cech.Hypercohomology
 import Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary
 import Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary
+import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.SurfaceTop
