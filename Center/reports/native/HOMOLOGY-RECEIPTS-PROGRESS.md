@@ -30,9 +30,10 @@ hash is the commit that carries that line.
 - H09-N09ala (N09ala)
 - H09-N09alb (N09alb)
 - H09-N09an (N09an)
+- H09-N09aq (N09aq)
 
 ## In progress
-- H09-N09aq (N09aq)
+- H09-N09as (N09as)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

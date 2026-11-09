@@ -6038,3 +6038,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09an) -/
 #check @Center.Native.Homology.nativeFundamentalMarking
 #print axioms Center.Native.Homology.nativeFundamentalMarking
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aq) -/
+#check @Center.Native.Homology.nativeParabolicCoefficientAction
+#print axioms Center.Native.Homology.nativeParabolicCoefficientAction

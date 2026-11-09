@@ -315,3 +315,15 @@ def nativeFundamentalMarking :
         nativeTraversalMarking.val.symm)
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The action of `F₂` on `Hⁿ⁺¹(T⁴; ℤ)` through `e : F₂ → Γ`. -/
+@[instance_reducible]
+def nativeParabolicCoefficientAction (n : ℕ) :
+    DistribMulAction (FreeGroup (Fin 2)) (TorusCohomology (n + 1)) :=
+  DistribMulAction.compHom (TorusCohomology (n + 1)) nativeParabolicEndpoint
+attribute [local instance] nativeParabolicCoefficientAction
+
+end Center.Native.Homology
+attribute [local instance] Center.Native.Homology.nativeParabolicCoefficientAction
