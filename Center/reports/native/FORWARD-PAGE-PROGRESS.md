@@ -245,10 +245,11 @@ listed under Done without a hash is the commit that carries that line.
 - N10: 1397a185 (`Center/Native/ForwardSections.lean`, new)
 - N10a: a42b26b3 (same file)
 - N10b: ef1bd989 (same file)
-- N12, boundary B-N12-1 (`Lib/RepresentationTheory/ParabolicCocycles.lean`, new)
+- N12, boundary B-N12-1: ee967a58 (`Lib/RepresentationTheory/ParabolicCocycles.lean`, new)
+- N12a (same file)
 
 ## In progress
-- N12a, N12b (algebra), then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- N12b (algebra), then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
 
 ## Next
 - N13, N13a, N13b, N13c

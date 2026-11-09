@@ -7,6 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.GroupTheory.FreeGroup.Basic
@@ -30,6 +31,9 @@ parabolic quotient `Z¹_par(Π, M) / B¹(Π, M)` is the parabolic cohomology gro
 * `AddEquiv.Parabolic.difference S : M →+ M`, the map `S - 1`.
 * `AddEquiv.Parabolic.punctureLoop i`: the peripheral loops `a₀ = (a₁ a₂)⁻¹`, `a₁`, `a₂`.
 * `AddEquiv.Parabolic.parabolicCocycles ρ`, `principalCocycle ρ`, `parabolicQuotient ρ`.
+* `AddEquiv.Parabolic.numerator S₀ S₁ = (S₁ - 1) M ∩ (S₀ - 1) M` and
+  `AddEquiv.Parabolic.residual S₁ S₂ = (S₁ - 1) M^{S₂}`, with `residual ≤ numerator` when
+  `S₀ S₁ S₂ = 1` (`residual_le_numerator`).
 -/
 
 @[expose] public noncomputable section
@@ -94,5 +98,40 @@ def principalCocycle {M : Type u} [AddCommGroup M]
 abbrev parabolicQuotient {M : Type u} [AddCommGroup M]
     (ρ : FreeGroup (Fin 2) →* Multiplicative (M ≃+ M)) : Type u :=
   parabolicCocycles ρ ⧸ (principalCocycle ρ).range
+
+/-! ## Numerator and denominator of the parabolic quotient -/
+
+/-- The fixed subgroup `M^S`, the kernel of `S - 1`. -/
+def fixed {M : Type u} [AddCommGroup M] (S : M ≃+ M) : AddSubgroup M :=
+  (difference S).ker
+
+/-- The residual subgroup `D = (S₁ - 1) M^{S₂}`. -/
+def residual {M : Type u} [AddCommGroup M] (S₁ S₂ : M ≃+ M) : AddSubgroup M :=
+  (fixed S₂).map (difference S₁)
+
+/-- The numerator `A = (S₁ - 1) M ∩ (S₀ - 1) M`. -/
+def numerator {M : Type u} [AddCommGroup M] (S₀ S₁ : M ≃+ M) : AddSubgroup M :=
+  (difference S₁).range ⊓ (difference S₀).range
+
+/-- If `S₀ S₁ S₂ = 1` and `S₂ m = m`, then `(S₁ - 1) m = (S₀⁻¹ - 1) m`. -/
+theorem difference_eq_inverse_difference {M : Type u} [AddCommGroup M]
+    (S₀ S₁ S₂ : M ≃+ M) (hprod : ∀ x, S₀ (S₁ (S₂ x)) = x)
+    (x : M) (hx : S₂ x = x) : difference S₁ x = difference S₀.symm x := by
+  have h := hprod x
+  rw [hx] at h
+  change S₁ x - x = S₀.symm x - x
+  rw [show S₀.symm x = S₁ x by rw [AddEquiv.symm_apply_eq, h]]
+
+/-- `D ⊆ A`: for `m ∈ M^{S₂}`, `(S₁ - 1) m = (S₀⁻¹ - 1) m = (S₀ - 1)(-S₀⁻¹ m)`. -/
+theorem residual_le_numerator {M : Type u} [AddCommGroup M]
+    (S₀ S₁ S₂ : M ≃+ M) (hprod : ∀ x, S₀ (S₁ (S₂ x)) = x) :
+    residual S₁ S₂ ≤ numerator S₀ S₁ := by
+  rintro _ ⟨m, hm, rfl⟩
+  have hfix : S₂ m = m := sub_eq_zero.mp hm
+  refine ⟨⟨m, rfl⟩, ⟨-S₀.symm m, ?_⟩⟩
+  rw [difference_eq_inverse_difference S₀ S₁ S₂ hprod m hfix]
+  change S₀ (-S₀.symm m) - -S₀.symm m = S₀.symm m - m
+  rw [map_neg, AddEquiv.apply_symm_apply]
+  abel
 
 end AddEquiv.Parabolic

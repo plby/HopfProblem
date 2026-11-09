@@ -18702,3 +18702,14 @@ is an evidence command rather than library content.
 #print axioms AddEquiv.Parabolic.principalCocycle
 #check @AddEquiv.Parabolic.parabolicQuotient
 #print axioms AddEquiv.Parabolic.parabolicQuotient
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12a) -/
+#check @AddEquiv.Parabolic.fixed
+#print axioms AddEquiv.Parabolic.fixed
+#check @AddEquiv.Parabolic.residual
+#print axioms AddEquiv.Parabolic.residual
+#check @AddEquiv.Parabolic.numerator
+#print axioms AddEquiv.Parabolic.numerator
+#check @AddEquiv.Parabolic.difference_eq_inverse_difference
+#print axioms AddEquiv.Parabolic.difference_eq_inverse_difference
+#check @AddEquiv.Parabolic.residual_le_numerator
+#print axioms AddEquiv.Parabolic.residual_le_numerator
