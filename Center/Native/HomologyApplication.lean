@@ -114,3 +114,11 @@ def nativePuncturedBaseData :
       · exact basePoint_notMem_regularOpen 1⟩
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The inverse image `f⁻¹ V ⊆ X₀` of an open set `V` of the base. -/
+def zeroInverseImageOpen (V : Opens CompactBaseCat) : Opens (ToricClosed 0) :=
+  (Opens.map (toricCuspCap.projectionHom 0)).obj V
+
+end Center.Native.Homology
