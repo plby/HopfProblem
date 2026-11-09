@@ -32,17 +32,13 @@ Signature transcript (exact Lean of all 242 records):
 - B19 (N19a–N19f) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit ac9a8352.
 - B20 (N20a–N20d) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 3857e09b.
 - B21 (N21a–N21c) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 6844102a.
-- B22 (N22a–N22g) → new `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commit: see `git log` ("B22").
+- B22 (N22a–N22g) → new `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commit 8cc4b556.
+- B23 (N23a–N23i) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 18ab11c8, 1c5abb8a
+  and the final "B23" commit (see `git log`).
 
 ## In progress
 
-- B23 in progress in `Lib/Geometry/Complex/Conifold/Contraction.lean`: N23a (presheaf, sheaf
-  condition by unique gluing, evaluation, unit criterion, local rings, `collapseEvaluated`),
-  N23b (`collapseNodeIso`), N23c (`collapseExteriorIso`), N23e (`collapseHolomorphic`), N23f, N23i
-  done and committed (WIP commits "B23 part 1/2"); N23d (reduced analytic) and N23g (singular locus)
-  done in part 2 with generic restriction tools (`restrictRestrictIso`, `subsetRestrictIso`,
-  `smooth_restrict`, `HasZeroModelAt`, `manifoldChartIso`); remaining N23h (uniqueness). Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
-  to the destination at commit time with `scratch/assemble.py`).
+- B24 next.
 
 ## Next
 
@@ -68,3 +64,5 @@ in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
 - B22/N22d `exterior`, `collapseExterior` → Stage 5: the section's `[T2Space M]` is dropped from the
   elaborated transcript signatures (unused by `by sorry`); without it the openness is false.
   Delivered with `[T2Space M]` (source verbatim); details in the receipt.
+- B23/N23a `collapseExteriorOpen`, `collapsePresheaf`, `collapseEvaluated` → Stage 5: same cause as
+  N22d (section `[T2Space M]` dropped from the elaborated transcript signatures).

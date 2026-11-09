@@ -18289,3 +18289,76 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.collapseTransition
 #check @ComplexGeometry.Conifold.collapse_secondCountable
 #print axioms ComplexGeometry.Conifold.collapse_secondCountable
+
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+
+#check @ComplexGeometry.Conifold.collapseNodeOpen
+#print axioms ComplexGeometry.Conifold.collapseNodeOpen
+#check @ComplexGeometry.Conifold.collapseExteriorOpen
+#print axioms ComplexGeometry.Conifold.collapseExteriorOpen
+#check @ComplexGeometry.Conifold.collapseSectionRing
+#print axioms ComplexGeometry.Conifold.collapseSectionRing
+#check @ComplexGeometry.Conifold.collapseRestriction
+#print axioms ComplexGeometry.Conifold.collapseRestriction
+#check @ComplexGeometry.Conifold.collapsePresheaf
+#print axioms ComplexGeometry.Conifold.collapsePresheaf
+#check @ComplexGeometry.Conifold.collapsePresheaf_isSheaf
+#print axioms ComplexGeometry.Conifold.collapsePresheaf_isSheaf
+#check @ComplexGeometry.Conifold.collapseSectionValue
+#print axioms ComplexGeometry.Conifold.collapseSectionValue
+#check @ComplexGeometry.Conifold.collapseEvaluation
+#print axioms ComplexGeometry.Conifold.collapseEvaluation
+#check @ComplexGeometry.Conifold.collapseEvaluation_germ
+#print axioms ComplexGeometry.Conifold.collapseEvaluation_germ
+#check @ComplexGeometry.Conifold.collapseEvaluated
+#print axioms ComplexGeometry.Conifold.collapseEvaluated
+#check @ComplexGeometry.Conifold.collapseNodeIso
+#print axioms ComplexGeometry.Conifold.collapseNodeIso
+#check @ComplexGeometry.Conifold.collapseNodeIso_base
+#print axioms ComplexGeometry.Conifold.collapseNodeIso_base
+#check @ComplexGeometry.Conifold.collapseExteriorIso
+#print axioms ComplexGeometry.Conifold.collapseExteriorIso
+#check @ComplexGeometry.Conifold.collapseExteriorIso_base
+#print axioms ComplexGeometry.Conifold.collapseExteriorIso_base
+#check @ComplexGeometry.Conifold.collapse_reducedAnalytic
+#print axioms ComplexGeometry.Conifold.collapse_reducedAnalytic
+#check @ComplexGeometry.Conifold.collapseHolomorphic
+#print axioms ComplexGeometry.Conifold.collapseHolomorphic
+#check @ComplexGeometry.Conifold.collapseHolomorphic_base
+#print axioms ComplexGeometry.Conifold.collapseHolomorphic_base
+#check @ComplexGeometry.Conifold.collapse_proper
+#print axioms ComplexGeometry.Conifold.collapse_proper
+#check @ComplexGeometry.Conifold.collapse_singular
+#print axioms ComplexGeometry.Conifold.collapse_singular
+#check @ComplexGeometry.Conifold.AlternativeCollapse
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse
+#check @ComplexGeometry.Conifold.collapseUniqueIso
+#print axioms ComplexGeometry.Conifold.collapseUniqueIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.mk
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.mk
+#check @ComplexGeometry.Conifold.AlternativeCollapse.c
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.c
+#check @ComplexGeometry.Conifold.AlternativeCollapse.quotient
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.quotient
+#check @ComplexGeometry.Conifold.AlternativeCollapse.fibres
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.fibres
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeRegion
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeRegion
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorRegion
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorRegion
+#check @ComplexGeometry.Conifold.AlternativeCollapse.cover
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.cover
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeIso
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorIso
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodePreimage
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodePreimage
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorPreimage
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorPreimage
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeValue
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeValue
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorValue
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorValue
+#check @ComplexGeometry.Conifold.collapse_compact
+#print axioms ComplexGeometry.Conifold.collapse_compact

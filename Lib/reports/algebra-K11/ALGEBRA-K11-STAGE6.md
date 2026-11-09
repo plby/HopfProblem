@@ -427,6 +427,38 @@ saturated open set `range j`, and the resolution, which is proper (`columnProjec
 restricted to the node ball) hence closed and quotient; the fibres agree by
 `incidence_eq_of_projection` off the zero section. Second countability by the two-set open cover.
 
+### B23 — N23a–N23i → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE)
+
+Outputs (35): `collapseNodeOpen`, `collapseExteriorOpen`, `collapseSectionRing`,
+`collapseRestriction`, `collapsePresheaf`, `collapsePresheaf_isSheaf`, `collapseSectionValue`,
+`collapseEvaluation`, `collapseEvaluation_germ`, `collapseEvaluated`, `collapseNodeIso`,
+`collapseNodeIso_base`, `collapseExteriorIso`, `collapseExteriorIso_base`,
+`collapse_reducedAnalytic`, `collapseHolomorphic`, `collapseHolomorphic_base`, `collapse_proper`,
+`collapse_singular`, `AlternativeCollapse` (structure, constructor and 13 fields),
+`collapseUniqueIso`, `collapse_compact`. `Lib` and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 19 of 22 typed comparisons and the `AlternativeCollapse`
+structure pass; `collapseExteriorOpen`, `collapsePresheaf` and `collapseEvaluated` carry the
+section's `[T2Space M]` (returned with B22/N22d, see Returns). `#print axioms`: `[propext,
+Classical.choice, Quot.sound]` for all 35.
+
+Proof-route notes: the sheaf condition is unique gluing of the node and exterior parts separately
+(locally extendible and holomorphic functions are local). Germs are evaluated by a colimit cocone of
+values; a germ with nonzero value is a unit because its section is nonvanishing on a smaller open set
+(through the node chart near the curve, through `M` elsewhere), which gives local stalks and the
+holomorphic contraction (`EvaluatedMap.ofModels`). The two charts are `EvaluatedIso.ofModels` with
+the function model of the contraction: on the node part a node section extends to the exterior part
+through the biholomorphism of the disc bundle onto its image (B01's local inverse in equal
+dimension), and on the exterior part a holomorphic function gives the node part through
+`node_localExtension` off the zero fibre. Reducedness and the singular locus use generic restriction
+tools proved here (restriction of restrictions, restriction of subsets, transfer of smoothness and of
+zero models along restriction and isomorphisms, charts of a complex manifold); the collapsed point is
+not smooth because the node is not smooth at `0` (`nodeZeroNotSmooth`). Uniqueness: two quotient
+maps with the same fibres give the homeomorphism; sections of a reduced space are determined by their
+values (local isomorphisms to zero models and invertibility of the section maps of an isomorphism),
+the section correspondence is built through the given node and exterior isomorphisms and glued with
+the sheaf condition of the target, and an isomorphism between spaces whose sections are functions is
+determined by its map of points.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
@@ -458,3 +490,11 @@ Declarations stated under a transcript `variable` block are re-elaborated verbat
   packet (`exteriorHomeomorph`, `collapseTransition`, the collapse sheaf and the opposite gluing)
   is stated with `[T2Space M]` in scope and elaborates unchanged. Requested change: record
   `[T2Space M]` in the frozen signatures of `exterior` and `collapseExterior`.
+* **B23 / N23a → Stage 5** (type/API mismatch, same cause): `collapseExteriorOpen`,
+  `collapsePresheaf`, `collapseEvaluated`. The N23a section line contains `[T2Space M]`; the
+  transcript bodies do not use it, so the elaborated signatures lack it. `collapseExteriorOpen K U`
+  has carrier `{x | x ∉ K.curve ∧ collapse K x ∈ U}`, open only when the curve is closed (false in
+  the non-Hausdorff example above, for `U` the whole space), and `collapsePresheaf` and
+  `collapseEvaluated` are built on it. Delivered verbatim with the section's `[T2Space M]`; all other
+  N23 signatures, which mention these constants in their types, compare equal. Requested change:
+  record `[T2Space M]` in the three frozen signatures.
