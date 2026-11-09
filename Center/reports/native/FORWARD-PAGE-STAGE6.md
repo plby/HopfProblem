@@ -315,7 +315,7 @@ restatement. The other 11 geometric outputs are returned (below).
   `[propext, Classical.choice, Quot.sound]`.
 - After C2: all 41 landed certificates of N09–N09d plus the 3 new B-N09a-1r certificates
   re-elaborated against the renamed source (44 examples, exit 0; axioms 41 × the standard three,
-  3 × `[propext, Quot.sound]`).
+  3 × the standard three as well — corrected at review).
 
 ### Stage-5 open proofs supplied (textbook step they translate)
 - `cellularTopRetwist` (P012a, change of paths; reviewer C1): the diagonal automorphisms `ρ(h i)`
@@ -346,7 +346,7 @@ restatement. The other 11 geometric outputs are returned (below).
   boundary only along an interior edge (then they are adjacent, `adjacent_of_edge_subset`) or at
   a vertex, and at an interior vertex the triangles are linked through the interior edges at that
   vertex because a punctured chart ball is connected (`vertex_star_connected`, using
-  `locallyEuclidean` and `isConnected_sphere`); the interior is homeomorphic to the connected
+  `locallyEuclidean` and `isPreconnected_sphere`); the interior is homeomorphic to the connected
   surface (`interiorHomeomorph`). Tree edges have trivial label: their dual loop is a path
   followed by its reverse up to reparametrisation of the lift.
 - `dualTreeLabel_generates` (P012, "such loops generate the fundamental group"; reviewer (iii)):
@@ -377,8 +377,9 @@ isomorphic to the proof.
 Public, because they occur in exposed bodies: `simplexSegment`, `simplexSegment_mem`,
 `SurfaceCore.crossing`, `SurfaceCore.edge_subset_face`, `SurfaceCore.edgeCentre_mem_face`,
 `SurfaceCore.faceCentre_mem_face`, `triangleIncidence_ne_zero`, `dualGraph`, `dualRoot`,
-`exists_dualParent`, `dualTreePathAux` (all with mathematical docstrings, probed in
-`Lib/AxiomAudit.lean`). Private (56), of which general enough for Lib: the path-lifting identities
+`exists_dualParent`, `dualTreePathAux` (all with mathematical docstrings; of these only
+`dualGraph`, `dualRoot`, `exists_dualParent`, `dualTreePathAux` are probed in `Lib/AxiomAudit.lean` —
+corrected at review; probe lines for the other seven are a hygiene item). Private (56), of which general enough for Lib: the path-lifting identities
 `liftPath_trans_one`, `liftPath_symm_one`, `liftPath_smul_one`, `liftPath_point_congr`;
 `isPreconnected_ball_diff` (punctured planar balls), `exists_punctured_nhds` (connected punctured
 neighbourhoods in a surface), `subset_of_pos_weights` (barycentric support in a simplicial
