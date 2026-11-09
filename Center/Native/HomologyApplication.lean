@@ -4403,15 +4403,21 @@ theorem nativeParabolicPunctureUnit_square
 
 /-! ### Peripheral periods of crossed cocycles (textbook P018o) -/
 
-/-- The marked annular period of a cochain `c : F₂ → Hⁿ⁺¹(T⁴; ℤ)` at the `i`-th puncture: the class
-of `c(wᵢ)` modulo `(A(aᵢ) - 1) Hⁿ⁺¹(T⁴; ℤ)`. -/
+/-- The marked annular period of a cochain `c : F₂ → Hⁿ⁺¹(T⁴; ℤ)` at the `i`-th puncture in the
+peripheral gauge: the class of `c(κ(βᵢ))` modulo `(A(aᵢ) - 1) Hⁿ⁺¹(T⁴; ℤ)`, where `βᵢ` is the
+positive generator of the punctured chart disc at its annulus point, carried to the base point
+along the marked path and read in `F₂` through the marking `κ`. -/
 def nativeParabolicPeriod (n : ℕ) (i : Fin 3)
     (c : FreeGroup (Fin 2) → TorusCohomology (n + 1)) :
     TorusCohomology (n + 1) ⧸
       (AddEquiv.Parabolic.difference
         ((DistribMulAction.toAddAut Γ (TorusCohomology (n + 1)))
           ((![a₀, a₁, a₂] : Fin 3 → Γ) i)).toAdd).range :=
-  QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i))
+  QuotientAddGroup.mk (c (nativeThreePunctureMarking.val.fundamentalMarking
+      ((FundamentalGroup.fundamentalGroupMulEquivOfPath (nativeThreePunctureMarking.val.paths i)).symm
+        (FundamentalGroup.map (TopCat.Sheaf.Parabolic.puncturedDiscInclusion regularOpen
+          (nativeThreePunctureMarking.val.disc i)) (nativeThreePunctureMarking.val.annulusPoint i)
+          ((nativeThreePunctureMarking.val.peripheralCoordinate i).symm (Multiplicative.ofAdd 1))))))
 
 set_option linter.unusedVariables false in
 /-- The period of a crossed cocycle at the `i`-th puncture is the class of its value at the
@@ -4419,8 +4425,9 @@ peripheral loop `wᵢ`, equation (18o). -/
 theorem nativeParabolicPeriod_eq (b : Fin 2) (i : Fin 3)
     (c : FreeGroup (Fin 2) → TorusCohomology (b.val + 1))
     (hc : ∀ g h, c (g * h) = c g + g • c h) :
-    nativeParabolicPeriod b.val i c = QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i)) :=
-  rfl
+    nativeParabolicPeriod b.val i c = QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i)) := by
+  unfold nativeParabolicPeriod
+  rw [nativeThreePunctureMarking.val.peripheral_marking i]
 
 /-! ### The finite points at framing zero (textbook P019, P019a) -/
 

@@ -467,6 +467,9 @@ inverse of `m ↦ germ_{Dᵢ}(ν⁻¹ m)`, bijective by cofinality; the germ for
 follow (`germ_nearbyStalkUnit`).
 **N09az.** P018o defines the period as `[c(wᵢ)]`; the equation is `rfl` (the recorded cocycle
 hypothesis is unused; `set_option linter.unusedVariables false in` as for N09aba).
+*Corrected at integration (2026-11-09):* the record's body is the period in the peripheral gauge,
+`[c(κ(βᵢ))]`, and (18o) is then the field `peripheral_marking` of the marking; the body is now the
+recorded one and `_eq` is that rewrite (section "Integration"). The cocycle hypothesis stays unused.
 **H10 (N13a).** A presheaf comparison `Γ(V ∖ {bᵢ}) → Γ(V ∩ B°) = (j_*j^*F)(V)` (restriction; an
 isomorphism on the CW cone discs, where `V ∖ {bᵢ} = V ∩ B°`) gives `finiteNearbyStalkEquiv_zero` by a
 generic cofinal-stalk lemma and its unit square (the unit is the restriction to `V ∩ B°`). The rest
