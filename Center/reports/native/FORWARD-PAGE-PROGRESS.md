@@ -452,6 +452,32 @@ node). A node listed under Done without a hash is the commit that carries that l
   `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
   `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
   cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
+# Forward-page Stage 6 — Batch 12b — 2026-11-09T07:03:26+01:00
+Branch `seat/stage6-forward-page-12b`, base `63643ab2` (center/native; verified at start). Ledger SHA-256 seen at
+start `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`; records taken from the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N18c, N19a, N19b, N19c (one commit per
+boundary). A line under Done without a hash is the commit that carries it.
+## Done
+- N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs): 32e00628
+- N19a B-N19a-1 (`Lib/CategoryTheory/Sites/Leray/SingularCechCup.lean`, new, 7/7): 404bdc97
+- N19a B-N19a-2 (`Lib/CategoryTheory/Sites/Leray/SignedCechCup.lean`, new, 1/1) — N19a complete (8/8): fc6fae1e
+- N19b B-N19b-1 (`SingularCechCup.lean` appended, 2/2: the Čech and singular Leibniz rules): a5b3a2b1
+- N19b B-N19b-2 (`Lib/CategoryTheory/Sites/Leray/SingularCup.lean`, new, 7/7) — N19b complete (9/9): df1fe21c
+- N19c B-N19c-1 (`SingularCechCup.lean` appended, 6/6 recorded outputs + public `sheafCup_existsUnique`, see Notes): 369d1c0a
+- N19c B-N19c-2 (`SingularCup.lean` appended, 10/10) — N19c complete (16/16): 72214c08
+- final gate run; receipt section "Batch 12b" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+## In progress
+- nothing — scope complete
+## Next
+- coordinator: merge center/native (instance-name fix) and rerun `lake.sh build Lib … Lib.AxiomAudit …` and the chain
+## Blocked
+- the coordinator asked for `git merge --no-ff center/native` (the HasExt instance-name fix in TwoBoundary.lean);
+  the merge was refused by the permission system in this session — the full `Lib` build needs it
+## Notes
+- `sheafCup` is a definition in the recorded `@[expose]` context, so its body may name only public
+  declarations; it is `Classical.choose` of the one added public theorem `sheafCup_existsUnique`
+  (existence and uniqueness of the pairing with equation (U), the statement of P031c/(U)). All
+  other helpers are private.
 # Batch 11 — 2026-11-09T06:29:28+01:00
 Branch `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start).
 Ledger SHA-256 seen at start: `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff`; records verified

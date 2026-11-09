@@ -19422,6 +19422,90 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap_refine
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit_sheafification_isIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit_sheafification_isIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageTwo
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageTwo
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.frontIndex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.frontIndex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.frontIntersectionHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.frontIntersectionHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.backIndex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.backIndex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.backIntersectionHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.backIntersectionHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_apply
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_apply
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_horizontal_differential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_horizontal_differential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochains
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochains
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainInclusion
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainInclusion
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_components
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_components
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential_square
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential_square
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup_evaluation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup_evaluation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_existsUnique
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_existsUnique
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.tensorPresheaf
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.tensorPresheaf
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensor
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensor
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.tensorUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.tensorUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.bilinearTensorPresheafHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.bilinearTensorPresheafHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensorHomEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensorHomEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_tmul
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_tmul
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism_cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism_cohomologyUnit
 /-! ## `Lib.Algebra.Homology.MappingFibreSections` (forward-page N15) -/
 #check @CategoryTheory.CochainComplex.MappingFibre.differential
 #print axioms CategoryTheory.CochainComplex.MappingFibre.differential

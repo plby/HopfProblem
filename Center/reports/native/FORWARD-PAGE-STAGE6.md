@@ -880,6 +880,103 @@ N17/N18a on the first build).
 What I enjoyed most: watching `threeColumnPageThreeIsoStable` reduce to "every later differential
 lands in column three or beyond" — one inline `have` and a `let rec` carried the whole
 stabilisation.
+
+## Batch 12b — 2026-11-09T07:56:19+01:00
+Seat `stage6-forward-page-12b`, branch `seat/stage6-forward-page-12b` from center/native `63643ab2` (verified at
+start). Ledger SHA-256 seen at start and at the end: `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`;
+records from the extracts `/home/goblin/seats/p7-census/scratch/FP-{N18c,N19a,N19b,N19c}-record.txt`. Recorded
+`set_option maxHeartbeats 4000000` omitted everywhere (none needed). Model: Claude Opus 5.5; effort: high (seat brief).
+
+### Boundaries
+| boundary | commit | file | outputs |
+|---|---|---|---|
+| B-N18c | 32e00628 | `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` (appended) | 8/8 |
+| B-N19a-1 | 404bdc97 | `Lib/CategoryTheory/Sites/Leray/SingularCechCup.lean` (new) | 7/7 |
+| B-N19a-2 | fc6fae1e | `Lib/CategoryTheory/Sites/Leray/SignedCechCup.lean` (new) | 1/1 |
+| B-N19b-1 | a5b3a2b1 | `SingularCechCup.lean` (appended) | 2/2 |
+| B-N19b-2 | df1fe21c | `Lib/CategoryTheory/Sites/Leray/SingularCup.lean` (new) | 7/7 |
+| B-N19c-1 | 369d1c0a | `SingularCechCup.lean` (appended) | 6/6 + 1 added public theorem |
+| B-N19c-2 | 72214c08 | `SingularCup.lean` (appended) | 10/10 |
+
+New modules registered in `Lib.lean`; all 42 new public names probed in `Lib/AxiomAudit.lean`.
+
+### Focused checks
+- Per boundary: `lake.sh build <destination module>` green; signature probes `example : ∀ binders, type := @name`
+  generated mechanically from the records' `production_declaration` strings (`ForwardPageInterfaceCheck.` → root) in a
+  separate importing scratch file: 41/41 recorded outputs elaborate, 0 errors.
+- Axioms (the 42 new `#print axioms` lines of `Lib/AxiomAudit.lean`, run in a scratch file importing the four modules):
+  40 × `[propext, Classical.choice, Quot.sound]`, 2 × `[propext, Quot.sound]` (`frontIndex`, `backIndex`).
+
+### Notes per node
+- N18c: `cohomologyUnit`, `singularPageTwo`, `pageTwoCohomologyMap`, `pageTwoComparison` are the recorded bodies.
+  `cohomologyUnit_sheafification_isIso`: the comparison `C^•(f⁻¹U) → Γ(U, f_*I^•)` is a quasi-isomorphism on every
+  base open (N18b `unitSections_isIso`, `resolutionSections_isIso`, through `mapComplexHomologyIso_hom_naturality`
+  for evaluation), so its cohomology is an isomorphism of presheaves; the sheafification unit is in `J.W`.
+  `pageTwoCohomologyMap_bijective` composes the landed `cechCohomologyCoefficientMap_isIso_of_sheafification`
+  (Godement II.5.10; both presheaves vanish on `∅`: singular cochains of the empty space, terminal sections of a
+  sheaf) with `cechCohomologyToExt` being inverse to `extToCechCohomology`. `pageTwoComparison_coordinate` is
+  `rw` + `rfl` (the recorded one-term body exceeds the default heartbeats). Imports additionally
+  `…Leray.ResolutionCohomologyPresheaf`, `…Cech.SheafificationComparison`.
+- N19a: `cechCup` is `LinearMap.mk₂` of the recorded component formula (`cechCup_apply` is `rfl`); refinement
+  compatibility from `cup_pullback` (restriction is pullback along the inclusion) and subsingleton homs of opens.
+  `cechCupTo` is the recorded body.
+- N19b: Čech rule by splitting the face sum at position `a + 1` (`Fin.sum_univ_add`) against `Fin.sum_univ_castSucc`
+  / `Fin.sum_univ_succ` of the two right-hand sums; the last face of `δu` cancels the zeroth face of `δv`. Singular
+  rule from `SingularCapProduct.coboundary_cupChain` via `cup_eq_library`. The recorded casts are handled by
+  componentwise cast lemmas (`subst`). Total complex: `D² = 0` on `lof`-generators (`differential_differential`,
+  `d_comp_d`, `coefficientMap_differential`, signs cancel); Leibniz on bihomogeneous generators from the two rules,
+  then by bilinearity over `DFinsupp.support`; `hv` is unused (the rule holds for every `v`), kept as recorded.
+- N19c: `singularEvaluation` is the recorded body; `preCohomologyCup` is the transported `cohomologyCup`
+  (`compl₁₂`/`compr₂`), so `preCohomologyCup_evaluation` is `apply_symm_apply`. Restriction compatibility:
+  `singularEvaluation` turns restriction into pullback along the inclusion of inverse images
+  (`ShortComplex.homologyMap_mapNatTrans`), and the cohomology cup is natural under pullback (cocycle classes,
+  `cupProduct_cocycleClass`, `cup_pullback`). `sheafCup` descends the restriction-compatible pairing
+  `(x, y) ↦ α_{b+d}(x ⌣ y)` along the locally bijective units `α_b, α_d` (from N18c, `J.W`): local lifts near every
+  point, overlaps agree by local injectivity, gluing in `Rᵇ⁺ᵈf_*ℤ`, uniqueness by separation.
+  **Added public theorem** `CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_existsUnique` (∃! pairing with (U)):
+  `sheafCup` is a definition in the recorded `@[expose]` context, whose body may name only public constants, so it is
+  `Classical.choose` of this theorem; it is exactly the textbook statement (U) "existence, uniqueness and the equation".
+  No recorded signature changed. `sheafBilinearToHom_bijective`: `homEquiv.symm` composed with the bijection
+  between bilinear pairings and morphisms out of the sectionwise tensor product; `sheafBilinearToHom_tmul` from
+  `toSheafify_sheafifyLift`. All other recorded bodies kept.
+
+### Returns
+- none (no mismatch, no false statement). N19c used only the landed algebraic N09c output `SheafBilinear`
+  (`Lib/Topology/Sheaves/Cohomology/SurfacePairing.lean`); no geometric N09c output was needed.
+
+### Private helpers general enough for Lib
+- cup product of additive singular cochains: `cup_add_left/right`, `cup_smul_left/right`, `restrict_cup`, and the
+  Leibniz rule `d_cup` (`SingularCechCup.lean`); naturality of the cohomology cup `cohomologyCup_pullback`.
+- descent of bilinear pairings along locally bijective morphisms to sheaves: `sheaf_eq_of_locally`, `exists_lift`,
+  `exists_lift₂`, `pairing_congr`, `existsUnique_sheafBilinear` (`SingularCechCup.lean`, universe polymorphic).
+- `bilinearTensorPresheafHom_bijective` (`SingularCup.lean`); `sum_fin_split`, `neg_one_pow_congr`.
+
+### Simpler mathematics
+1. N19b's two Leibniz statements carry `cast`s between `a + 1 + c` and `a + c + 1` (and `b + 1 + d`, `b + d + 1`); stating
+   them with N19a's `cechCupTo` into a fixed bidegree would remove every cast lemma (≈60 lines here) and the cast
+   handling in the total Leibniz rule. Stage 5's choice.
+2. N19c's `sheafCup` could be the composite of a sheaf map `sheafTensor F_b F_d → F_{b+d}` obtained by
+   sheafifying `T(α_b, α_d)` if tensor product of sheaves preserved `J.W` (Mathlib's `J.W.IsMonoidal` needs a closed
+   monoidal coefficient category; `AddCommGrpCat`'s Mathlib monoidal structure is cartesian). The hand-written descent
+   (≈200 lines) would shrink to a localisation argument once `AddCommGrpCat` carries the tensor monoidal structure.
+
+### Final checks (at 72214c08; receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: **fails only at the root
+  `Lib.lean`** with `environment already contains 'CategoryTheory.Abelian.instHasExt_lib_5' from
+  Lib.CategoryTheory.Abelian.Injective.ExtZeroHom` — the latent base error of `63643ab2` named by the coordinator
+  (anonymous `local instance : HasExt` in `TwoBoundary.lean` and `ExtZeroHom.lean`), untouched by this batch.
+  Shared, Center, Unused, Center.Proof.AxiomAudit, W4W1 and every `Lib` module built; no `sorryAx`; no warning from the
+  new files. `Lib.AxiomAudit` (imports the root) not reached; its 42 new lines were run separately (above).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: blocked by the same root error.
+- The coordinator's fix is the next center/native commit; the requested `git merge --no-ff center/native` was refused
+  by the permission system in this session, so the merge and the two gate reruns are left to the coordinator.
+- Isolation greps (`*.lean`): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared → Hopf/Center 0, Center → Hopf 0.
+- `git diff --check 63643ab22 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+
+Emotional state: +85 (four nodes, no return; the Fin face-splitting closed on its first full run).
+What I enjoyed most: the cup-pairing descent — once `pairing_congr` existed, gluing, bilinearity, naturality and
+uniqueness each fell out as "lift near the point, compare on the intersection".
 ## Batch 11 — 2026-11-09T07:23:55+01:00
 Seat `stage6-forward-page-11` (Claude Opus 5.5, effort high, alone in the worktree, no sub-agents). Branch
 `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start). Ledger SHA-256
@@ -936,7 +1033,6 @@ declaration needs it).
 - `git diff --check 655924a8 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
 - Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with
   prefix Hopf` (unchanged).
-### Private helpers general enough for Lib
 - `TwoBoundary.lean`: `refinementMapDegree_refl_apply` (pullback along the identity refinement on normalized cochains,
   elementwise) — belongs next to `OrderedCech.refinementMap_refl`.
 - `MappingFibreSections.lean`: `restriction_restriction_apply` (restriction of sections along two inclusions).
