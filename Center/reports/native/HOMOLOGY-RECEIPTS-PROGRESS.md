@@ -129,3 +129,6 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
   criterion and constructor signatures checked against the record. No implementation moved.
 - Waiting: H16 (N19) on N13a/N14a/N15 (boundaries H10–H12): the full quotient suppliers `hmono`,
   `N04c`, `N04d`, `N05a` at ℓ = 0 are not on this branch; `projectionTopology_zero` is.
+- Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
+  finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
+- Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
