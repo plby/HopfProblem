@@ -17506,3 +17506,72 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.inverseActualImage
 #check @ComplexGeometry.restrictComplexAtlas
 #print axioms ComplexGeometry.restrictComplexAtlas
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.secondRayBasis
+#print axioms ComplexGeometry.Conifold.secondRayBasis
+#check @ComplexGeometry.Conifold.secondRayBasis_values
+#print axioms ComplexGeometry.Conifold.secondRayBasis_values
+#check @ComplexGeometry.Conifold.secondDualBasis
+#print axioms ComplexGeometry.Conifold.secondDualBasis
+#check @ComplexGeometry.Conifold.transition
+#print axioms ComplexGeometry.Conifold.transition
+#check @ComplexGeometry.Conifold.transition_inverse
+#print axioms ComplexGeometry.Conifold.transition_inverse
+#check @ComplexGeometry.Conifold.transition_holomorphic
+#print axioms ComplexGeometry.Conifold.transition_holomorphic
+#check @ComplexGeometry.Conifold.TwoChartOverlap
+#print axioms ComplexGeometry.Conifold.TwoChartOverlap
+#check @ComplexGeometry.Conifold.overlapLeft
+#print axioms ComplexGeometry.Conifold.overlapLeft
+#check @ComplexGeometry.Conifold.overlapRight
+#print axioms ComplexGeometry.Conifold.overlapRight
+#check @ComplexGeometry.Conifold.TwoChartSpace
+#print axioms ComplexGeometry.Conifold.TwoChartSpace
+#check @ComplexGeometry.Conifold.chart₀
+#print axioms ComplexGeometry.Conifold.chart₀
+#check @ComplexGeometry.Conifold.chart₁
+#print axioms ComplexGeometry.Conifold.chart₁
+#check @ComplexGeometry.Conifold.twoChartAtlas
+#print axioms ComplexGeometry.Conifold.twoChartAtlas
+#check @ComplexGeometry.Conifold.twoChartManifold
+#print axioms ComplexGeometry.Conifold.twoChartManifold
+#check @ComplexGeometry.Conifold.fullCone
+#print axioms ComplexGeometry.Conifold.fullCone
+#check @ComplexGeometry.Conifold.firstCharacterChart
+#print axioms ComplexGeometry.Conifold.firstCharacterChart
+#check @ComplexGeometry.Conifold.firstCharacterChart_spec
+#print axioms ComplexGeometry.Conifold.firstCharacterChart_spec
+#check @ComplexGeometry.Conifold.secondCharacterChart
+#print axioms ComplexGeometry.Conifold.secondCharacterChart
+#check @ComplexGeometry.Conifold.secondCharacterChart_spec
+#print axioms ComplexGeometry.Conifold.secondCharacterChart_spec
+#check @ComplexGeometry.Conifold.TwoConeData
+#print axioms ComplexGeometry.Conifold.TwoConeData
+#check @ComplexGeometry.Conifold.commonFaceEquality
+#print axioms ComplexGeometry.Conifold.commonFaceEquality
+#check @ComplexGeometry.Conifold.TwoConeData.mk
+#print axioms ComplexGeometry.Conifold.TwoConeData.mk
+#check @ComplexGeometry.Conifold.TwoConeData.basis
+#print axioms ComplexGeometry.Conifold.TwoConeData.basis
+#check @ComplexGeometry.Conifold.TwoConeData.plus
+#print axioms ComplexGeometry.Conifold.TwoConeData.plus
+#check @ComplexGeometry.Conifold.TwoConeData.minus
+#print axioms ComplexGeometry.Conifold.TwoConeData.minus
+#check @ComplexGeometry.Conifold.TwoConeData.plus_cone
+#print axioms ComplexGeometry.Conifold.TwoConeData.plus_cone
+#check @ComplexGeometry.Conifold.TwoConeData.minus_cone
+#print axioms ComplexGeometry.Conifold.TwoConeData.minus_cone
+#check @ComplexGeometry.Conifold.twoConeIndices
+#print axioms ComplexGeometry.Conifold.twoConeIndices
+#check @ComplexGeometry.Conifold.twoConeIndices_subfan
+#print axioms ComplexGeometry.Conifold.twoConeIndices_subfan
+#check @ComplexGeometry.Conifold.twoConeSubfanHomeomorph
+#print axioms ComplexGeometry.Conifold.twoConeSubfanHomeomorph
+#check @ComplexGeometry.Conifold.twoConeSubfan_biholomorphic
+#print axioms ComplexGeometry.Conifold.twoConeSubfan_biholomorphic
+#check @ComplexGeometry.Conifold.ambientTwoConeMap
+#print axioms ComplexGeometry.Conifold.ambientTwoConeMap
+#check @ComplexGeometry.Conifold.ambientTwoConeMap_spec
+#print axioms ComplexGeometry.Conifold.ambientTwoConeMap_spec

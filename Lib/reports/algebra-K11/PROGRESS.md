@@ -9,20 +9,23 @@ Signature transcript (exact Lean of all 242 records):
 
 ## Done
 
-- B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit: see `git log` (message "B01").
+- B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit 7bcd1098.
+- B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit: see `git log` ("B02").
 
 ## In progress
 
-- B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean`.
+- B03 (N03a–N03f).
 
 ## Next
 
-- B03 … B36 in ledger §3 order.
+- B04 … B36 in ledger §3 order.
 
 ## Tools (seat scratch, not in the repo)
 
-- `/home/goblin/seats/stage6-algebra-K11/scratch/mkcheck.py OUT.lean IMPORTS OPENS IDS…` generates
-  the signature comparison file for a boundary; compile it with `lean.sh` (no errors = pass).
+- `SRCFILES=<prod files> python3 /home/goblin/seats/stage6-algebra-K11/scratch/mkcheck2.py OUT.lean
+  IMPORTS OPENS IDS…` generates the signature comparison file for a boundary (examples in the
+  production namespaces); compile it with `/home/goblin/seats/stage6-algebra-K11/lean.sh` (no
+  errors = pass). `scratch/outputs.py Bnn` prints the promised outputs of a boundary.
 - `/home/goblin/seats/stage6-algebra-K11/scratch/audit.py AUDITFILE MODULE NAMES…` appends the
   axiom probes and writes `scratch/ax.lean` for a quick `#print axioms` run.
 

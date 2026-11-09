@@ -43,6 +43,29 @@ Proof-route notes (same statements, proofs as in P004a–P004c with these elemen
   positive-dimensional slab on which the map is constant. N01f is proved as stated but not consumed
   by N01h.
 
+### B02 — N02a–N02h → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (33, including the generated `TwoConeData` constructor and projections): the second ray
+basis and its dual basis, the transition and the two-chart complex threefold, the two character
+charts, `TwoConeData`, `commonFaceEquality`, the two-cone subfan and its isomorphism with the
+two-chart carrier, the ambient open embedding.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` — `Build completed
+successfully`. Signature comparison: 25 typed comparisons + 1 structure (textual) pass.
+`#print axioms` of all 33 outputs: `[propext, Classical.choice, Quot.sound]`.
+
+Proof-route notes: the character charts are compositions of the coordinate homeomorphism of the
+full cone of the displayed ray basis with the identity face embeddings between cones with equal
+real cones; the common-face equality is proved through the edge cone `⟨e₁, e₂⟩`, which is a face
+of both cones, and the gluing relation of the toric space; the two-chart carrier is identified with
+the subfan space by the holomorphic gluing theorem of `Lib.Geometry.Complex.Gluing`.
+
+## Signature comparison method
+
+From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
+`example : ∀ binders, type := @name` for every transcript theorem/definition, and compares
+structure declarations textually; a deliberately altered statement is rejected (sanity check).
+
 ## Returns
 
 None so far.
