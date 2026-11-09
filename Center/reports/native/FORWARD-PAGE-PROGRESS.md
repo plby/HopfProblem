@@ -249,13 +249,14 @@ listed under Done without a hash is the commit that carries that line.
 - N12a: 86acf472 (same file)
 - N12b: 73e2e01f (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
 - N13: aec291d5 (`Center/Native/ForwardMiddle.lean`, new)
-- N13a (`Center/Native/LatticeTableHigher.lean`, appended)
+- N13a: 90f022b7 (`Center/Native/LatticeTableHigher.lean`, appended)
+- N13b (same file)
 
 ## In progress
-- N13b, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- N13c, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
 
 ## Next
-- N13c
+- final gate and receipt
 
 ## Blocked
 - none so far

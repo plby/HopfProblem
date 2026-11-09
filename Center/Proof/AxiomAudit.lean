@@ -6528,3 +6528,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardLattice.oneParabolic_numerator
 #check @Center.Native.ForwardLattice.oneParabolic_denominator
 #print axioms Center.Native.ForwardLattice.oneParabolic_denominator
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N13b) -/
+#check @Center.Native.ForwardLattice.twoParabolic_numerator
+#print axioms Center.Native.ForwardLattice.twoParabolic_numerator
+#check @Center.Native.ForwardLattice.twoParabolic_denominator
+#print axioms Center.Native.ForwardLattice.twoParabolic_denominator

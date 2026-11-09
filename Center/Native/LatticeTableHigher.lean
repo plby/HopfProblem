@@ -470,4 +470,51 @@ theorem oneParabolic_denominator (x : Fin 4 → ℤ) :
     · rw [T₂_mulVec]; funext i; fin_cases i <;> simp <;> ring
     · rw [T₁_sub_one_mulVec]; funext i; fin_cases i <;> simp <;> ring
 
+/-- `A₂ = (∧²T₁ - I) ∧²V ∩ (∧²T₀ - I) ∧²V = ℤ γu` (textbook P021). -/
+theorem twoParabolic_numerator (x : Fin 6 → ℤ) :
+    ((∃ y, x = (wedge2 T₁ - 1).mulVec y) ∧ (∃ z, x = (wedge2 T₀ - 1).mulVec z)) ↔
+      ∃ k : ℤ, x = k • (![1, 0, 0, 0, 0, 0] : Fin 6 → ℤ) := by
+  constructor
+  · rintro ⟨⟨y, hy⟩, ⟨z, hz⟩⟩
+    rw [wedge2_T₁_sub_one_mulVec] at hy
+    rw [wedge2_T₀_sub_one_mulVec] at hz
+    have a1 := congrFun hy 1; have a2 := congrFun hy 2; have a3 := congrFun hy 3
+    have a4 := congrFun hy 4; have a5 := congrFun hy 5
+    have b1 := congrFun hz 1; have b2 := congrFun hz 2; have b3 := congrFun hz 3
+    have b4 := congrFun hz 4; have b5 := congrFun hz 5
+    simp at a1 a2 a3 a4 a5 b1 b2 b3 b4 b5
+    refine ⟨x 0, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> omega
+  · rintro ⟨k, rfl⟩
+    refine ⟨⟨![-k, 0, -k, 0, 0, 0], ?_⟩, ⟨![0, -k, 0, 0, 0, 0], ?_⟩⟩
+    · rw [wedge2_T₁_sub_one_mulVec]; funext i; fin_cases i <;> simp; ring
+    · rw [wedge2_T₀_sub_one_mulVec]; funext i; fin_cases i <;> simp
+
+/-- `D₂ = (∧²T₁ - I) (∧²V)^{∧²T₂} = ℤ γu`: the `∧²T₂`-invariant `γ η₂` has
+`(∧²T₁ - I)(γ η₂) = γu` (textbook P021). -/
+theorem twoParabolic_denominator (x : Fin 6 → ℤ) :
+    (∃ y, (wedge2 T₂).mulVec y = y ∧ x = (wedge2 T₁ - 1).mulVec y) ↔
+      ∃ k : ℤ, x = k • (![1, 0, 0, 0, 0, 0] : Fin 6 → ℤ) := by
+  constructor
+  · rintro ⟨y, hfix, hy⟩
+    have hfix' : (wedge2 T₂ - 1).mulVec y = 0 := by
+      rw [Matrix.sub_mulVec, Matrix.one_mulVec, hfix, sub_self]
+    rw [wedge2_T₂_sub_one_mulVec] at hfix'
+    rw [wedge2_T₁_sub_one_mulVec] at hy
+    have c0 := congrFun hfix' 0; have c1 := congrFun hfix' 1; have c2 := congrFun hfix' 2
+    have c4 := congrFun hfix' 4
+    have a0 := congrFun hy 0; have a1 := congrFun hy 1; have a2 := congrFun hy 2
+    have a3 := congrFun hy 3; have a4 := congrFun hy 4; have a5 := congrFun hy 5
+    simp at c0 c1 c2 c4 a0 a1 a2 a3 a4 a5
+    refine ⟨y 0, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> omega
+  · rintro ⟨k, rfl⟩
+    refine ⟨![k, k, 2 * k, 0, 0, 0], ?_, ?_⟩
+    · have h : (wedge2 T₂ - 1).mulVec ![k, k, 2 * k, 0, 0, 0] = 0 := by
+        rw [wedge2_T₂_sub_one_mulVec]; funext i; fin_cases i <;> simp; ring
+      rwa [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero] at h
+    · rw [wedge2_T₁_sub_one_mulVec]; funext i; fin_cases i <;> simp; ring
+
 end Center.Native.ForwardLattice
