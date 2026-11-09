@@ -20551,3 +20551,21 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.closedComplementSequenceMap_tau₂
 #check @TopCat.Sheaf.OrientedSurface.closedCellInteriorIso
 #print axioms TopCat.Sheaf.OrientedSurface.closedCellInteriorIso
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ShortExactTopCokernel` (forward-page R13-F1, boundary B-R13-F1) -/
+#check @TopCat.Sheaf.OrientedSurface.cohomologyBoundary
+#print axioms TopCat.Sheaf.OrientedSurface.cohomologyBoundary
+#check @TopCat.Sheaf.OrientedSurface.cohomologyBoundary_apply
+#print axioms TopCat.Sheaf.OrientedSurface.cohomologyBoundary_apply
+#check @TopCat.Sheaf.OrientedSurface.cohomologyBoundary_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cohomologyBoundary_natural
+#check @TopCat.Sheaf.OrientedSurface.topCokernelEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.topCokernelEquiv
+#check @TopCat.Sheaf.OrientedSurface.topCokernelEquiv_mk
+#print axioms TopCat.Sheaf.OrientedSurface.topCokernelEquiv_mk
+#check @TopCat.Sheaf.OrientedSurface.topCokernelMap
+#print axioms TopCat.Sheaf.OrientedSurface.topCokernelMap
+#check @TopCat.Sheaf.OrientedSurface.topCokernelMap_mk
+#print axioms TopCat.Sheaf.OrientedSurface.topCokernelMap_mk
+#check @TopCat.Sheaf.OrientedSurface.topCokernelEquiv_natural
+#print axioms TopCat.Sheaf.OrientedSurface.topCokernelEquiv_natural
