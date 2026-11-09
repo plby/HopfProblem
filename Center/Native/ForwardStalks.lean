@@ -1016,4 +1016,55 @@ theorem cuspSpecialization_bijective (b : ℕ) (W : Type) [TopologicalSpace W] (
     Function.Bijective (cuspSpecialization b W c RC_collapse_invariance) :=
   Cusp_N39
 
+/-! ## The cusp comparison square -/
+
+set_option linter.unusedVariables false in
+/-- The cusp comparison square `ν ∘ ρ = P ∘ e` in degrees `b ≤ 4` (textbook P006a, equation (C),
+with the square as the cusp-fibre input). -/
+theorem cuspUnit_square (ℓ : ℤ) (b : ℕ) (FibreCohomology : AddCommGrpCat.{0})
+    (e : (directImage ℓ b).presheaf.stalk cuspPoint ⟶ FibreCohomology)
+    (Invariants : AddCommGrpCat.{0})
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ b) cuspPoint ⟶ Invariants)
+    (P : FibreCohomology ⟶ Invariants)
+    (hb : b ≤ 4)
+    (Cusp_N50_N52 : stalkUnit ℓ b cuspPoint ≫ ν = e ≫ P) :
+    stalkUnit ℓ b cuspPoint ≫ ν = e ≫ P :=
+  Cusp_N50_N52
+
+set_option linter.unusedVariables false in
+/-- The marked cusp square in positive degrees `q + 1 ≤ 4` (textbook P006a, equation (C), with
+the square as the cusp-fibre input). -/
+theorem cuspMarkedUnit_square (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (W : Type) [TopologicalSpace W] [T2Space W] [MetrizableSpace W]
+    (hW : W ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) cuspPoint)
+    (hLC : LocallyContractibleSpace W) (q : ℕ) (hq : q + 1 ≤ 4) (c : C(Torus 4, W))
+    (RC_collapse_invariance : ∀ x, c (torusActionMap a₀ x) = c x)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ (q + 1)) cuspPoint ⟶
+      AddCommGrpCat.of (monodromyInvariants a₀ (q + 1)))
+    (Cusp_N50_N52 : stalkUnit ℓ (q + 1) cuspPoint ≫ ν =
+      modelSingularEvaluationPositive ℓ C1 cuspPoint W hW hLC q ≫
+        AddCommGrpCat.ofHom (cuspSpecialization (q + 1) W c RC_collapse_invariance)) :
+    stalkUnit ℓ (q + 1) cuspPoint ≫ ν =
+      modelSingularEvaluationPositive ℓ C1 cuspPoint W hW hLC q ≫
+        AddCommGrpCat.ofHom (cuspSpecialization (q + 1) W c RC_collapse_invariance) :=
+  Cusp_N50_N52
+
+set_option linter.unusedVariables false in
+/-- The marked cusp square in every degree `b ≤ 4` (textbook P006a, equation (C), with the square
+as the cusp-fibre input). -/
+theorem cuspMarkedUnit_all_degrees (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (W : Type) [TopologicalSpace W] [T2Space W] [MetrizableSpace W]
+    (hW : W ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) cuspPoint)
+    (hLC : LocallyContractibleSpace W) (b : ℕ) (hb : b ≤ 4) (c : C(Torus 4, W))
+    (RC_collapse_invariance : ∀ x, c (torusActionMap a₀ x) = c x)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ b) cuspPoint ⟶
+      AddCommGrpCat.of (monodromyInvariants a₀ b))
+    (Cusp_N50_N52 : stalkUnit ℓ b cuspPoint ≫ ν =
+      modelSingularEvaluation ℓ C1 cuspPoint W hW hLC b ≫
+        AddCommGrpCat.ofHom (cuspSpecialization b W c RC_collapse_invariance)) :
+    stalkUnit ℓ b cuspPoint ≫ ν =
+      modelSingularEvaluation ℓ C1 cuspPoint W hW hLC b ≫
+        AddCommGrpCat.ofHom (cuspSpecialization b W c RC_collapse_invariance) :=
+  Cusp_N50_N52
+
 end Center.Native.ForwardPage

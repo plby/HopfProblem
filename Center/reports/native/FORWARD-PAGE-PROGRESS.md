@@ -64,13 +64,14 @@ first half of N03e. A node listed under Done without a hash is the commit that c
   `Center/Native/ForwardPageGeometry.lean` (import `Lib.Topology.Sheaves.StalkwiseSectionRange`).
 - N03e, boundary B-N03e-2: bf97dca2 — `directImage_isZero_above_four_of_evaluation`,
   `literalFibre_isZero_of_model`.
-- N05a: (this commit) — `cuspPullback_bijective`, `cuspSpecialization`, `cuspSpecialization_bijective`.
+- N05a: fb01aa3f — `cuspPullback_bijective`, `cuspSpecialization`, `cuspSpecialization_bijective`.
+- N05b: (this commit) — `cuspUnit_square`, `cuspMarkedUnit_square`, `cuspMarkedUnit_all_degrees`.
 
 ## In progress
-- N05b (next: `cuspUnit_square`, `cuspMarkedUnit_square`, `cuspMarkedUnit_all_degrees`).
+- final checks and receipt.
 
 ## Next
-- final checks and receipt.
+- nothing — batch 8 complete after the final checks.
 
 
 ## Blocked

@@ -6102,3 +6102,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.cuspSpecialization
 #check @Center.Native.ForwardPage.cuspSpecialization_bijective
 #print axioms Center.Native.ForwardPage.cuspSpecialization_bijective
+/-! ## `Center.Native.ForwardStalks` (forward-page N05b) -/
+#check @Center.Native.ForwardPage.cuspUnit_square
+#print axioms Center.Native.ForwardPage.cuspUnit_square
+#check @Center.Native.ForwardPage.cuspMarkedUnit_square
+#print axioms Center.Native.ForwardPage.cuspMarkedUnit_square
+#check @Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
+#print axioms Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
