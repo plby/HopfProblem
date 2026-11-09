@@ -1046,6 +1046,7 @@ import Lib.Algebra.Ring.Int.Cancellation
 import Lib.Algebra.Homology.SpectralObject.ThreeColumn
 import Lib.CategoryTheory.Sites.Leray.SingularComparison
 import Lib.CategoryTheory.Sites.Leray.SingularCechCup
+import Lib.CategoryTheory.Sites.Leray.SignedCechCup
 
 /-!
 # Reusable V10 Section 6 library

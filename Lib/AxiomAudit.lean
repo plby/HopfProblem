@@ -19416,3 +19416,5 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_apply
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
