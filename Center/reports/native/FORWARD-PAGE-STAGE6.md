@@ -728,3 +728,115 @@ Emotional state: +88 (the landed torus ring carried almost everything; one clean
 return instead of a forced proof).
 What I enjoyed most: watching the Pascal enumeration come out of `#eval` as `[3, 2, 1, 0]` —
 the moment a suspicious index convention turned into a six-line disproof.
+
+## Batch 14-prep — 2026-11-09T06:33:26+01:00
+
+Seat `stage6-forward-page-14`, model Claude Opus 5.5, effort high (implementation seat).
+Branch `seat/stage6-forward-page-14`, base `c99b8cde` (seat/stage6-forward-page-13; `git rev-parse
+HEAD` verified before editing). Ledger SHA-256 seen at start
+`e9440bb89255115a933d4b9a8f9635350f059d30624aa9fc8bc180015e1d44d3` (the N12/N13c/N08 amendment is
+in progress; the last freeze was `fa253334…`). The five records were compared with the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
+differs only inside its consumer-application context (`N12_one`/`N12_two` binders of the N29
+`middle_column` example), not in any public signature of N26.
+
+Every boundary: focused `lake.sh build <destination module>` green; a separate importing scratch
+file (not committed) with `example : ∀ <recorded binders>, <recorded type> := @<name>` for every
+output, generated mechanically from the records' `production_declaration` strings, in the
+recorded namespace and opens; `#print axioms`: all within `[propext, Classical.choice,
+Quot.sound]`. No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/
+`maxHeartbeats`.
+
+| Node | Commit | Destination | Recorded public outputs |
+|---|---|---|---|
+| N24 | f9dca114 | `Lib/Algebra/Ring/Int/Cancellation.lean` (new) | `Int.eq_of_two_cancellation_equations` |
+| N26 | 4b31dc3b | `Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean` (new) | `CategoryTheory.Abelian.SpectralObject.{total_subsingleton_iff_stableE, threeColumnPageThreeIsoStable, pageThreeZeroIsoKernel, pageThreeTwoIsoCokernel, lowerHalf_vanishing_iff, lowerHalf_vanishing_iff_nonzero}` |
+| N18b | 2ee791f3 | `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` (new) | `CategoryTheory.Sheaf.Leray.SingularComparison.{integerCoefficientIso, integerResolution, presheafPushforward_additive, singularPresheafComplex, sheafifiedSingularPresheafComplex, presheafUnit, presheafResolutionMap, presheafComparison, unitCechMap, unitCechMap_refine, unitSections_isIso, resolutionCechMap, resolutionCechMap_refine, resolutionSections_isIso}` |
+| N22 | 3c373450 | `Center/Native/ForwardClutching.lean` (new) | `Center.Native.ForwardPage.{markedCharacterClasses, capCharacterAdd, capCharacter, capCharacter_quotient, markedCapCharacter, markedCharacterClassesFromCap}` |
+| N22b | 78e81a96 | `Center/Native/ForwardClutching.lean` (appended) | `Center.Native.ForwardPage.{overlapCharacter_equation, overlapCohomology_equation, markedOverlapCharacter_equation, markedOverlapCohomology_equation}` |
+
+31 of 31 recorded outputs landed (21 FREE in `Lib`, 10 CHARGED in `Center`). New modules
+registered in `Lib.lean` / `Center.lean`, probed in `Lib/AxiomAudit.lean` /
+`Center/Proof/AxiomAudit.lean`.
+
+Proof routes. N24: cancel `t`, substitute, cancel `r + s` (core `Int` lemmas). N26: a vanishing
+stable endpoint is a quotient of a filtration level of the total group (`totalFiltrationToStableE`
+surjective), the converse is the landed `subsingleton_total_of_isZero_stableE`; with page two
+zero in the columns `≥ 3` (hence on every later page), every `d_r`, `r ≥ 3`, lands in a zero
+group, so page three is page `3 + max p q`, which is the stable endpoint by the landed
+`firstQuadrantPageIsoStableE`; the kernel/cokernel isomorphisms are `HomologyData.ofHasKernel` /
+`ofHasCokernel` on page two; the criteria via exactness of page two at `(0, q+1)` and `(2, q)`
+(`ShortComplex.exact_iff_mono` / `exact_iff_epi`), and between infinite cyclic groups
+injective ⇔ nonzero (`h(n) = n h(1)`). N18b: the recorded literal bodies; the refinement squares are
+`FullCech.refine_coefficientMap`; `unitSections_isIso` is N17 `comparisonOnOpen_homology_isIso` and
+`resolutionSections_isIso` is N18a `sectionsComparison_isIso` on `f⁻¹U` (evaluation of the
+pushforward complexes unfolds definitionally). N22: recorded bodies; the relations `e_w`, `e_δ`
+have first coordinate `0` (`AddSubgroup.closure_le`). N22b: one group lemma — characters agreeing
+on `ker θ` and differing by `c` on `μ` with `θ μ = 1` differ by `c θ` (write
+`g = (g μ^{-θ g}) μ^{θ g}`); the marked hypotheses from `deckCharacter_dTrans`,
+`capCharacter_quotient`, `deckCharacter_meridianRelator`; the cohomology forms by
+`h1ClassOfPi1_naturality`, `h1_ext_loops` and `h1ClassOfPi1_loop`.
+
+Helpers. Private: `ThreeColumn` — `pageThree_isZero_of_pageTwo`, `pageThree_zero_isZero_iff_mono`,
+`pageThree_two_isZero_iff_epi`, `total_subsingleton_iff_pageThree`,
+`injective_iff_ne_zero_of_addEquiv_int`; `ForwardClutching` — `sub_eq_mul_of_eqOn_ker`,
+`marked_overlap_hypotheses`. General enough for Lib: `injective_iff_ne_zero_of_addEquiv_int` (a
+homomorphism between infinite cyclic groups is injective iff nonzero) and `sub_eq_mul_of_eqOn_ker`
+(pure group theory, now private in a Center file). One public auxiliary is generated by `let rec`:
+`threeColumnPageThreeIsoStable.go` (page three ≅ page `3 + k`).
+
+### Returns
+
+- none.
+
+### Deviations of form (no type, name, visibility or dependency change)
+
+- `set_option maxHeartbeats 4000000` of the recorded preludes omitted (not needed).
+- Imports beyond the recorded sets (landed modules, proofs and the recorded proposed files):
+  N26 adds `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal`, `…FinitePageStabilization`;
+  N18b adds `…Cech.FullRefinement`, `…SingularCochainSheaf.AllOpenComparison`,
+  `…InjectiveComparison`, `Lib.CategoryTheory.Sites.Leray.ResolutionTransgression`; N22/N22b import
+  `Center.Native.ToricClosed`, `…ForwardPageGeometry`, `…CapProduct.Cup`, `…H1Character`.
+- N26: `pageThreeZeroIsoKernel` / `pageThreeTwoIsoCokernel` elaborate, as recorded, at
+  `AddCommGrpCat.{0}` (the kernel/cokernel instances); the two criteria are universe polymorphic
+  and are therefore proved through exactness, not through those isomorphisms. The recorded
+  `@[expose]` context forbids private helpers in a public definition body, so the zero
+  differentials of `threeColumnPageThreeIsoStable` are proved inline. `hcolumns` is unused in
+  `pageThreeZeroIsoKernel` (kept as recorded; `linter.unusedVariables` off for it).
+- N18b: trailing whitespace of the recorded `unitCechMap_refine` declaration removed.
+- N22b: the record lists `B-N22a` as the previous boundary of the same file; N22a is not in this
+  batch and none of its outputs is used, so N22b follows N22 directly. One `erw` (`LinearMap.sub_apply`
+  through the `AddCommGrpCat.of` carrier of `Module.Dual`).
+
+### Simpler mathematics
+
+1. N22b `overlapCharacter_equation` carries four `PathConnectedSpace` binders it does not use, and
+   it and `markedOverlapCharacter_equation` are both instances of the one group lemma
+   `sub_eq_mul_of_eqOn_ker`. Stating that lemma once (FREE, `Lib/Algebra/Group/…`) and dropping the
+   unused binders would let the marked form be a one-line application of the unmarked one;
+   roughly 60 lines of signature disappear. Stage 5's choice.
+2. N18b `unitSections_isIso` / `resolutionSections_isIso` are definitional restatements of N17 / N18a
+   on `f⁻¹U`; consumers could cite N17/N18a directly (the cost is only the unfolding of evaluation).
+3. N26 overlaps the landed local lemmas of `Lib/Algebra/Homology/SpectralSequence/NatLowerEdge*.lean`
+   (they assume only local vanishing, N26 a global column bound); with N26 landed, the consumers of
+   the old lemmas that have the column bound could move to N26 and the local file be reviewed for
+   the Unused tree. No change made.
+
+### Final checks (at 78e81a96; receipt commit follows)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10287 jobs).` No `error`, no `sorryAx`; 11489 axiom lines, all
+  within `[propext, Classical.choice, Quot.sound]`; no warning from the new files.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9814 jobs).`
+  (the expected `declaration uses 'sorry'` warning of `Challenge.lean`).
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared → Hopf/Center 0, Center → Hopf 0.
+- `git diff --check c99b8cde HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+  `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
+  constants, 0 from modules with prefix Hopf` (unchanged, as expected).
+
+Emotional state: +85 (five boundaries, no return; N18b fell out of definitional unfolding of
+N17/N18a on the first build).
+What I enjoyed most: watching `threeColumnPageThreeIsoStable` reduce to "every later differential
+lands in column three or beyond" — one inline `have` and a `let rec` carried the whole
+stabilisation.

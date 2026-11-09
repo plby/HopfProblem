@@ -399,10 +399,12 @@ node). A node listed under Done without a hash is the commit that carries that l
 - N18b: 2ee791f3 (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
 - N22: 3c373450 (`Center/Native/ForwardClutching.lean`, new; registered in `Center.lean`,
   probed in `Center/Proof/AxiomAudit.lean`)
-- N22b (same file)
+- N22b: 78e81a96 (same file)
+- final gate green (10287 jobs; chain 9814 jobs; closure 118944 / 0), receipt section
+  "Batch 14-prep" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 
 ## In progress
-- final gate, receipt
+- nothing — batch 14-prep complete
 
 ## Next
 - N19a–c, N22a, N22c and later nodes (outside this seat)
