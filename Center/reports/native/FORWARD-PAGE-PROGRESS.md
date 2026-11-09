@@ -452,3 +452,17 @@ node). A node listed under Done without a hash is the commit that carries that l
   `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
   `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
   cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
+# Forward-page Stage 6 — Batch 12b — 2026-11-09T07:03:26+01:00
+Branch `seat/stage6-forward-page-12b`, base `63643ab2` (center/native; verified at start). Ledger SHA-256 seen at
+start `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`; records taken from the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N18c, N19a, N19b, N19c (one commit per
+boundary). A line under Done without a hash is the commit that carries it.
+## Done
+- N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs)
+## In progress
+- N19a
+## Next
+- N19b, N19c, final gate, receipt
+## Blocked
+- the coordinator asked for `git merge --no-ff center/native` (the HasExt instance-name fix in TwoBoundary.lean);
+  the merge was refused by the permission system in this session — the full `Lib` build needs it

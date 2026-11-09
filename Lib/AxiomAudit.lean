@@ -19386,3 +19386,19 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap_refine
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit_sheafification_isIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit_sheafification_isIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageTwo
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageTwo
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoCohomologyMap_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
