@@ -69,6 +69,7 @@ import Unused.Center.Native.ForwardMiddle
 import Unused.Center.Native.CuspFibre.NearbyChart
 import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
+import Unused.Further
 
 /-!
 # `Unused`: proved declarations that nothing uses
