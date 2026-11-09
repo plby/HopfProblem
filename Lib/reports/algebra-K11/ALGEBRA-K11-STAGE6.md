@@ -125,6 +125,23 @@ Proof-route notes:
 * `columnAtlas` is the two-chart structure transported along the homeomorphism
   `TwoChartSpace ≃ ColumnIncidence` glued from the two charts (`columnHomeo`).
 
+### B05 — N05a–N05e → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (11): `columnZero`, `zeroFibreHomeomorph`, `columnZero_holomorphic`,
+`columnZeroReducedIso`, `columnProjection_surjective`, `columnProjection_proper`, `nodePuncture`,
+`columnPuncture`, `puncturedColumnInverse`, `puncturedColumnIso`, `columnComplexSmallness`.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` and
+`lake.sh build Lib.AxiomAudit` — `Build completed successfully`. Signature comparison: 11/11 pass.
+`#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 11.
+
+Proof-route notes: properness is the closed embedding into `Node × ℙ¹` followed by the projection
+with compact fibre `ℙ¹`; off the zero fibre the line of a matrix is the line of any nonzero column
+(`lineOfMat`), and near a matrix with a nonzero entry `(i, k)` the inverse of the resolution is one
+of the two charts composed with the rational map `A ↦ (ratio, row entries)`, which gives the local
+holomorphic extensions (`node_localExtension`); the normal rank is `3 - 1` because the differential
+of the zero section is injective and the comparison with the two-chart threefold is biholomorphic.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

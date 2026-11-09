@@ -17837,3 +17837,28 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.columnProjectionHol
 #check @ComplexGeometry.Conifold.columnProjection_charts
 #print axioms ComplexGeometry.Conifold.columnProjection_charts
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.columnZero
+#print axioms ComplexGeometry.Conifold.columnZero
+#check @ComplexGeometry.Conifold.zeroFibreHomeomorph
+#print axioms ComplexGeometry.Conifold.zeroFibreHomeomorph
+#check @ComplexGeometry.Conifold.columnZero_holomorphic
+#print axioms ComplexGeometry.Conifold.columnZero_holomorphic
+#check @ComplexGeometry.Conifold.columnZeroReducedIso
+#print axioms ComplexGeometry.Conifold.columnZeroReducedIso
+#check @ComplexGeometry.Conifold.columnProjection_surjective
+#print axioms ComplexGeometry.Conifold.columnProjection_surjective
+#check @ComplexGeometry.Conifold.columnProjection_proper
+#print axioms ComplexGeometry.Conifold.columnProjection_proper
+#check @ComplexGeometry.Conifold.nodePuncture
+#print axioms ComplexGeometry.Conifold.nodePuncture
+#check @ComplexGeometry.Conifold.columnPuncture
+#print axioms ComplexGeometry.Conifold.columnPuncture
+#check @ComplexGeometry.Conifold.puncturedColumnInverse
+#print axioms ComplexGeometry.Conifold.puncturedColumnInverse
+#check @ComplexGeometry.Conifold.puncturedColumnIso
+#print axioms ComplexGeometry.Conifold.puncturedColumnIso
+#check @ComplexGeometry.Conifold.columnComplexSmallness
+#print axioms ComplexGeometry.Conifold.columnComplexSmallness

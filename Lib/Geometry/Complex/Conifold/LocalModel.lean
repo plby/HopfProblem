@@ -36,6 +36,9 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   identification with the two-chart threefold (`incidenceComparison`), the comparison of its
   manifold sheaf with its reduced sheaf (`columnSheafComparison`), and the holomorphic projection
   to the node (`columnProjectionHol`).
+* The resolution of the node by the column incidence variety: the zero fibre is `ℙ¹`, the
+  projection is surjective and proper, an isomorphism off the zero fibre
+  (`puncturedColumnIso`), and the zero fibre has normal rank two (`columnComplexSmallness`).
 -/
 
 noncomputable section
@@ -5981,5 +5984,598 @@ theorem node_isReducedAnalytic : ReducedAnalytic.IsReducedAnalytic nodeEvaluated
     apply Subtype.ext
     show y.val.val = (nodeHomeo.symm (nodeHomeo y.val)).val
     rw [nodeHomeo.symm_apply_apply]
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The point of the zero fibre over a line. -/
+def columnZero (l : Line) : ColumnIncidence := ⟨(⟨0,by simp⟩,l),by simp⟩
+
+theorem columnProjection_eq_zero_iff (p : ColumnIncidence) :
+    columnProjection p = ⟨0,by simp⟩ ↔ p = columnZero p.val.2 := by
+  constructor
+  · intro h
+    exact Subtype.ext (Prod.ext h rfl)
+  · intro h
+    rw [h]; rfl
+
+/-- The zero fibre of the resolution is the projective line. -/
+def zeroFibreHomeomorph : {e : Line ≃ₜ {p : ColumnIncidence // columnProjection p = ⟨0,by simp⟩} //
+    (∀ l, (e l).val = columnZero l) ∧ ∀ p, e.symm p = p.val.val.2} :=
+  ⟨{ toFun := fun l => ⟨columnZero l, rfl⟩
+     invFun := fun p => p.val.val.2
+     left_inv := fun _ => rfl
+     right_inv := fun p => Subtype.ext ((columnProjection_eq_zero_iff p.val).1 p.property).symm
+     continuous_toFun := Continuous.subtype_mk (Continuous.subtype_mk
+       (continuous_const.prodMk continuous_id) _) _
+     continuous_invFun := continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val) },
+   fun _ => rfl, fun _ => rfl⟩
+
+theorem columnHomeo_zeroSection (l : Line) : columnHomeo (zeroSection l) = columnZero l := by
+  rcases mem_range_projectiveNorth_or_south l with ⟨w, rfl⟩ | ⟨z, rfl⟩
+  · rw [zeroSection_spec.2.2.2]
+    show columnSouth ![w,0,0] = _
+    apply Subtype.ext; apply Prod.ext
+    · apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j <;> simp [columnSouth, columnMatrix₁, columnZero]
+    · rfl
+  · rw [zeroSection_spec.2.2.1]
+    show columnNorth ![z,0,0] = _
+    apply Subtype.ext; apply Prod.ext
+    · apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j <;> simp [columnNorth, columnMatrix₀, columnZero]
+    · rfl
+
+theorem columnZero_holomorphic :
+    Hol (inferInstance : ChartedSpace ℂ Line) columnAtlas.charts columnZero ∧
+    incidenceComparison.val ∘ zeroSection = columnZero := by
+  have h : incidenceComparison.val ∘ zeroSection = columnZero := funext columnHomeo_zeroSection
+  refine ⟨?_, h⟩
+  rw [← h]
+  exact hol_comp _ _ _ zeroSection_spec.2.1 columnHomeo_bihol.1
+
+theorem columnProjection_surjective : Surjective columnProjection := by
+  intro A
+  by_cases h0 : A.val.col 0 = 0
+  · by_cases h1 : A.val.col 1 = 0
+    · refine ⟨⟨(A, projectiveSouth 0), (range_toLin'_le_iff _ _).2 fun j => ?_⟩, rfl⟩
+      fin_cases j
+      · simp only [Fin.zero_eta]; rw [h0]; exact Submodule.zero_mem _
+      · simp only [Fin.mk_one]; rw [h1]; exact Submodule.zero_mem _
+    · refine ⟨⟨(A, Projectivization.mk ℂ (A.val.col 1) h1), (range_toLin'_le_iff _ _).2 fun j => ?_⟩, rfl⟩
+      rw [Projectivization.submodule_mk]
+      fin_cases j
+      · simp only [Fin.zero_eta]; rw [h0]; exact Submodule.zero_mem _
+      · exact Submodule.mem_span_singleton_self _
+  · refine ⟨⟨(A, Projectivization.mk ℂ (A.val.col 0) h0), (range_toLin'_le_iff _ _).2 fun j => ?_⟩, rfl⟩
+    rw [Projectivization.submodule_mk]
+    fin_cases j
+    · exact Submodule.mem_span_singleton_self _
+    · -- the second column is proportional to the first since the determinant vanishes
+      have hd := A.property
+      rw [Matrix.det_fin_two] at hd
+      rw [Submodule.mem_span_singleton]
+      have hc0 : A.val 0 0 ≠ 0 ∨ A.val 1 0 ≠ 0 := by
+        by_contra hc; push_neg at hc
+        apply h0; funext i; fin_cases i
+        · exact hc.1
+        · exact hc.2
+      rcases hc0 with h | h
+      · refine ⟨A.val 0 1 / A.val 0 0, ?_⟩
+        funext i; fin_cases i
+        · simp [Matrix.col]; field_simp
+        · simp [Matrix.col]; field_simp; linear_combination -hd
+      · refine ⟨A.val 1 1 / A.val 1 0, ?_⟩
+        funext i; fin_cases i
+        · simp [Matrix.col]; field_simp; linear_combination hd
+        · simp [Matrix.col]; field_simp
+
+theorem columnProjection_proper : IsProperMap columnProjection := by
+  have h1 : IsProperMap (Subtype.val : ColumnIncidence → Node × Line) :=
+    columnIncidence_closed.isProperMap_subtypeVal
+  exact isProperMap_fst_of_compactSpace.comp h1
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section ZeroFibre
+
+attribute [local instance] matSelfCharted
+
+theorem columnLine_holomorphic :
+    letI := columnAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : ColumnIncidence => q.val.2) := by
+  letI := columnAtlas.charts
+  show ContMDiff _ _ 1 (Prod.snd ∘ columnInclusion)
+  exact contMDiff_snd.comp columnInclusion_holomorphic
+
+/-- The zero fibre with its reduced structure is the projective line. -/
+def columnZeroReducedIso : {e : ReducedAnalytic.EvaluatedIso
+    (ReducedAnalytic.manifoldEvaluated (⟨inferInstance,lineIsManifoldOne⟩ : Atlas ℂ Line))
+    (ReducedAnalytic.manifoldSubset columnAtlas {p | columnProjection p = ⟨0,by simp⟩}) //
+      (∀ l, (e.iso.hom.base l).val = columnZero l) ∧ ∀ p, e.iso.inv.base p = p.val.val.2} := by
+  classical
+  let Z0 : Set ColumnIncidence := {p | columnProjection p = ⟨0,by simp⟩}
+  let la : Atlas ℂ Line := ⟨inferInstance,lineIsManifoldOne⟩
+  let mA := manifoldModel la
+  let mB := manifoldSubsetModel columnAtlas Z0
+  let h := zeroFibreHomeomorph.val
+  refine ⟨EvaluatedIso.ofModels mA mB h ?_ ?_, fun _ => rfl, fun _ => rfl⟩
+  · intro V s
+    let U : Opens Line := (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated la).Space)
+      (Y := (manifoldSubset columnAtlas Z0).Space) h).hom).obj V
+    have hsm : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun y : U => s.val ⟨h y.val, y.property⟩) := by
+      intro y
+      letI := columnAtlas.charts
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨h y.val, y.property⟩
+      have hH' : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H W := hH
+      have hz : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 columnZero := columnZero_holomorphic.1
+      have hc : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H (columnZero y'.val)) y :=
+        (hH'.contMDiffAt (hW.mem_nhds hyW)).comp y ((hz y.val).comp y (contMDiff_subtype_val y))
+      refine hc.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | columnZero y'.val ∈ W} :=
+        hW.preimage (hz.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨h y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨h y.val, y.property⟩, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro V t
+    letI := columnAtlas.charts
+    haveI := columnAtlas.manifold
+    let U : Opens Line := (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated la).Space)
+      (Y := (manifoldSubset columnAtlas Z0).Space) h).hom).obj V
+    let tf : U → ℂ := mA.val _ t
+    have ht : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      have h' : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ tf := t.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    have hmem : ∀ z : V, z.val.val.val.2 ∈ U := fun z => by
+      show h z.val.val.val.2 ∈ V
+      have : h z.val.val.val.2 = z.val := zeroFibreHomeomorph.val.apply_symm_apply z.val
+      exact this ▸ z.property
+    let sf : V → ℂ := fun z => tf ⟨z.val.val.val.2, hmem z⟩
+    let W : Opens ColumnIncidence := ⟨{q | q.val.2 ∈ U},
+      U.isOpen.preimage (continuous_snd.comp continuous_subtype_val)⟩
+    let H : ColumnIncidence → ℂ := fun q => if hq : q.val.2 ∈ U then tf ⟨q.val.2, hq⟩ else 0
+    have hHW : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H W := by
+      have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => (⟨q.val.val.2, q.property⟩ : U)) :=
+        (ComplexManifold.holomorphic_into_open_iff U _).2
+          (columnLine_holomorphic.comp contMDiff_subtype_val)
+      have hres : (fun q : W => H q.val) = tf ∘ fun q : W => (⟨q.val.val.2, q.property⟩ : U) :=
+        funext fun q => dif_pos q.property
+      have hc : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => H q.val) := by
+        rw [hres]; exact ht.comp hρ
+      intro q hq
+      have h1 : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => H q.val) ⟨q, hq⟩ := hc _
+      rw [contMDiffAt_subtype_iff] at h1
+      exact h1.contMDiffWithinAt
+    have hsf : sf ∈ manifoldSectionRing columnAtlas Z0 V := fun z =>
+      ⟨W, W.isOpen, hmem z, H, hHW, fun z' hz' => dif_pos hz'⟩
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    rfl
+
+end ZeroFibre
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section PuncturedInverse
+
+theorem line_eq_of_mem {l : Line} {c : Fin 2 → ℂ} (hc : c ≠ 0) (h : c ∈ l.submodule) :
+    Projectivization.mk ℂ c hc = l := by
+  have hl : l.submodule = Submodule.span ℂ {l.rep} := by
+    conv_lhs => rw [← projMk_rep l]
+    exact Projectivization.submodule_mk _ _
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (hl ▸ h)
+  conv_rhs => rw [← projMk_rep l]
+  exact (Projectivization.mk_eq_mk_iff' ℂ _ _ hc l.rep_nonzero).2 ⟨a, ha⟩
+
+theorem col_mem_of_det {A : Mat} (hA : A.det = 0) (j : Fin 2) (hj : A.col j ≠ 0) (i : Fin 2) :
+    A.col i ∈ (Projectivization.mk ℂ (A.col j) hj).submodule := by
+  rw [Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  rw [Matrix.det_fin_two] at hA
+  have hj' : A 0 j ≠ 0 ∨ A 1 j ≠ 0 := by
+    by_contra hc; push_neg at hc
+    apply hj; funext k; fin_cases k
+    · exact hc.1
+    · exact hc.2
+  obtain rfl | rfl : j = 0 ∨ j = 1 := by fin_cases j <;> simp
+  all_goals obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · exact ⟨1, by simp⟩
+  · rcases hj' with h | h
+    · refine ⟨A 0 1 / A 0 0, ?_⟩
+      funext k; fin_cases k
+      · simp [Matrix.col]; field_simp
+      · simp [Matrix.col]; field_simp; linear_combination -hA
+    · refine ⟨A 1 1 / A 1 0, ?_⟩
+      funext k; fin_cases k
+      · simp [Matrix.col]; field_simp; linear_combination hA
+      · simp [Matrix.col]; field_simp
+  · rcases hj' with h | h
+    · refine ⟨A 0 0 / A 0 1, ?_⟩
+      funext k; fin_cases k
+      · simp [Matrix.col]; field_simp
+      · simp [Matrix.col]; field_simp; linear_combination hA
+    · refine ⟨A 1 0 / A 1 1, ?_⟩
+      funext k; fin_cases k
+      · simp [Matrix.col]; field_simp; linear_combination -hA
+      · simp [Matrix.col]; field_simp
+  · exact ⟨1, by simp⟩
+
+theorem range_le_of_col {A : Mat} (hA : A.det = 0) (j : Fin 2) (hj : A.col j ≠ 0) :
+    LinearMap.range (Matrix.toLin' A) ≤ (Projectivization.mk ℂ (A.col j) hj).submodule :=
+  (range_toLin'_le_iff _ _).2 (col_mem_of_det hA j hj)
+
+open Classical in
+/-- The line spanned by the image of a nonzero rank-one matrix. -/
+def lineOfMat (A : Mat) : Line :=
+  if h : A.col 0 ≠ 0 then Projectivization.mk ℂ (A.col 0) h
+  else if h' : A.col 1 ≠ 0 then Projectivization.mk ℂ (A.col 1) h' else projectiveSouth 0
+
+theorem exists_col_ne_zero {A : Mat} (hA : A ≠ 0) : ∃ j, A.col j ≠ 0 := by
+  by_contra h; push_neg at h
+  apply hA; ext i k
+  exact congrFun (h k) i
+
+theorem lineOfMat_spec {A : Mat} (hA : A.det = 0) (h0 : A ≠ 0) :
+    LinearMap.range (Matrix.toLin' A) ≤ (lineOfMat A).submodule := by
+  unfold lineOfMat
+  split_ifs with h h'
+  · exact range_le_of_col hA 0 h
+  · exact range_le_of_col hA 1 h'
+  · exfalso
+    obtain ⟨j, hj⟩ := exists_col_ne_zero h0
+    fin_cases j
+    · exact h hj
+    · exact h' hj
+
+theorem lineOfMat_unique {A : Mat} (hA : A.det = 0) (h0 : A ≠ 0) {l : Line}
+    (h : LinearMap.range (Matrix.toLin' A) ≤ l.submodule) : lineOfMat A = l := by
+  obtain ⟨j, hj⟩ := exists_col_ne_zero h0
+  have h1 := (range_toLin'_le_iff _ _).1 (lineOfMat_spec hA h0) j
+  have h2 := (range_toLin'_le_iff _ _).1 h j
+  exact (line_eq_of_mem hj h1).symm.trans (line_eq_of_mem hj h2)
+
+theorem lineOfMat_eq_col {A : Mat} (hA : A.det = 0) (j : Fin 2) (hj : A.col j ≠ 0) :
+    lineOfMat A = Projectivization.mk ℂ (A.col j) hj :=
+  lineOfMat_unique hA (fun h => hj (by rw [h]; rfl)) (range_le_of_col hA j hj)
+
+/-- The nonzero matrices of the node. -/
+def nodePuncture : TopologicalSpace.Opens Node :=
+  ⟨{A | A.val ≠ 0}, isOpen_ne.preimage continuous_subtype_val⟩
+
+/-- The points of the incidence variety off the zero fibre. -/
+def columnPuncture : TopologicalSpace.Opens ColumnIncidence :=
+  ⟨{p | p.val.1.val ≠ 0}, isOpen_ne.preimage
+    (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))⟩
+
+theorem continuous_col (j : Fin 2) : Continuous fun A : Mat => A.col j := by
+  show Continuous fun A : Mat => fun i => A i j
+  exact continuous_pi fun i => continuous_id.matrix_elem i j
+
+theorem continuous_lineOfMat_puncture : Continuous fun A : nodePuncture => lineOfMat A.val.val := by
+  rw [continuous_iff_continuousAt]
+  intro A
+  obtain ⟨j, hj⟩ := exists_col_ne_zero A.property
+  let O : Set nodePuncture := {B | B.val.val.col j ≠ 0}
+  have hO : IsOpen O := isOpen_ne.preimage
+    ((continuous_col j).comp (continuous_subtype_val.comp continuous_subtype_val))
+  have hc : ContinuousOn (fun A : nodePuncture => lineOfMat A.val.val) O := by
+    rw [continuousOn_iff_continuous_restrict]
+    have : O.domRestrict (fun A : nodePuncture => lineOfMat A.val.val) =
+        fun B : O => Projectivization.mk ℂ (B.val.val.val.col j) B.property :=
+      funext fun B => lineOfMat_eq_col B.val.val.property j B.property
+    rw [this]
+    exact continuous_projMk ((continuous_col j).comp
+      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val))) _
+  exact hc.continuousAt (hO.mem_nhds hj)
+
+/-- Off the zero fibre the resolution is a homeomorphism. -/
+def puncturedColumnInverse : {e : nodePuncture ≃ₜ columnPuncture //
+    (∀ A, columnProjection (e A).val = A.val) ∧ ∀ p, e.symm p = ⟨columnProjection p.val,p.property⟩} :=
+  ⟨{ toFun := fun A => ⟨⟨(A.val, lineOfMat A.val.val), lineOfMat_spec A.val.property A.property⟩,
+        A.property⟩
+     invFun := fun p => ⟨columnProjection p.val, p.property⟩
+     left_inv := fun _ => rfl
+     right_inv := fun p => Subtype.ext (Subtype.ext (Prod.ext rfl
+       (lineOfMat_unique p.val.val.1.property p.property p.val.property)))
+     continuous_toFun := Continuous.subtype_mk (Continuous.subtype_mk
+       (continuous_subtype_val.prodMk continuous_lineOfMat_puncture) _) _
+     continuous_invFun := Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).comp
+       continuous_subtype_val) _ },
+   fun _ => rfl, fun _ => rfl⟩
+
+end PuncturedInverse
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section PuncturedCharts
+
+/-- The point of the incidence variety over a nonzero matrix of the node. -/
+def columnLiftOf (A : Node) (hA : A.val ≠ 0) : ColumnIncidence :=
+  ⟨(A, lineOfMat A.val), lineOfMat_spec A.property hA⟩
+
+theorem columnLiftOf_eq (A : Node) (hA : A.val ≠ 0) (q : ColumnIncidence) (hq : q.val.1 = A) :
+    columnLiftOf A hA = q := by
+  apply Subtype.ext; apply Prod.ext hq.symm
+  show lineOfMat A.val = q.val.2
+  exact lineOfMat_unique A.property hA (hq ▸ q.property)
+
+theorem col_ne_zero_of_entry {A : Mat} {i k : Fin 2} (h : A i k ≠ 0) : A.col k ≠ 0 :=
+  fun hc => h (congrFun hc i)
+
+theorem projectiveSouth_eq_mk {v : Fin 2 → ℂ} (hv : v 0 ≠ 0) :
+    projectiveSouth (v 1 / v 0) = Projectivization.mk ℂ v (fun h => hv (congrFun h 0)) := by
+  rw [projectiveSouth, projMk_eq_projMk_iff]
+  intro a b
+  fin_cases a <;> fin_cases b <;> simp <;> field_simp
+
+theorem projectiveNorth_eq_mk {v : Fin 2 → ℂ} (hv : v 1 ≠ 0) :
+    projectiveNorth (v 0 / v 1) = Projectivization.mk ℂ v (fun h => hv (congrFun h 1)) := by
+  rw [projectiveNorth, projMk_eq_projMk_iff]
+  intro a b
+  fin_cases a <;> fin_cases b <;> simp <;> field_simp
+
+theorem lift_chart₀₀ (A : Node) (h : A.val 0 0 ≠ 0) (hA : A.val ≠ 0) :
+    columnNorth ![A.val 1 0 / A.val 0 0, A.val 0 0, A.val 0 1] = columnLiftOf A hA := by
+  have hd := A.property
+  rw [Matrix.det_fin_two] at hd
+  symm; apply columnLiftOf_eq
+  apply Subtype.ext
+  ext i j; fin_cases i <;> fin_cases j <;> simp [columnNorth, columnMatrix₀] <;> field_simp
+  linear_combination -hd
+
+theorem lift_chart₀₁ (A : Node) (h : A.val 0 1 ≠ 0) (hA : A.val ≠ 0) :
+    columnNorth ![A.val 1 1 / A.val 0 1, A.val 0 0, A.val 0 1] = columnLiftOf A hA := by
+  have hd := A.property
+  rw [Matrix.det_fin_two] at hd
+  symm; apply columnLiftOf_eq
+  apply Subtype.ext
+  ext i j; fin_cases i <;> fin_cases j <;> simp [columnNorth, columnMatrix₀] <;> field_simp
+  linear_combination hd
+
+theorem lift_chart₁₀ (A : Node) (h : A.val 1 0 ≠ 0) (hA : A.val ≠ 0) :
+    columnSouth ![A.val 0 0 / A.val 1 0, A.val 1 0, A.val 1 1] = columnLiftOf A hA := by
+  have hd := A.property
+  rw [Matrix.det_fin_two] at hd
+  symm; apply columnLiftOf_eq
+  apply Subtype.ext
+  ext i j; fin_cases i <;> fin_cases j <;> simp [columnSouth, columnMatrix₁] <;> field_simp
+  linear_combination hd
+
+theorem lift_chart₁₁ (A : Node) (h : A.val 1 1 ≠ 0) (hA : A.val ≠ 0) :
+    columnSouth ![A.val 0 1 / A.val 1 1, A.val 1 0, A.val 1 1] = columnLiftOf A hA := by
+  have hd := A.property
+  rw [Matrix.det_fin_two] at hd
+  symm; apply columnLiftOf_eq
+  apply Subtype.ext
+  ext i j; fin_cases i <;> fin_cases j <;> simp [columnSouth, columnMatrix₁] <;> field_simp
+  linear_combination -hd
+
+open Classical in
+theorem chart_pullback_contDiffOn (φ : (Fin 3 → ℂ) → ColumnIncidence)
+    (hφ : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts φ)
+    (U : Opens ColumnIncidence) (f : U → ℂ)
+    (hf : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f) :
+    ContDiffOn ℂ 1 (fun x => if hx : φ x ∈ U then f ⟨φ x, hx⟩ else 0) (φ ⁻¹' U) := by
+  classical
+  letI := columnAtlas.charts
+  haveI := columnAtlas.manifold
+  let O : Opens (Fin 3 → ℂ) := ⟨φ ⁻¹' U, U.isOpen.preimage hφ.continuous⟩
+  let T : (Fin 3 → ℂ) → ℂ := fun x => if hx : φ x ∈ U then f ⟨φ x, hx⟩ else 0
+  have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1
+      (fun w : O => (⟨φ w.val, w.property⟩ : U)) :=
+    (ComplexManifold.holomorphic_into_open_iff U _).2 (hφ.comp contMDiff_subtype_val)
+  have hres : (fun w : O => T w.val) = f ∘ fun w : O => (⟨φ w.val, w.property⟩ : U) :=
+    funext fun w => dif_pos w.property
+  have hc' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun w : O => T w.val) := by
+    rw [hres]; exact hf.comp hρ
+  show ContDiffOn ℂ 1 T O
+  intro w hw
+  have h1 : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun w : O => T w.val) ⟨w, hw⟩ := hc' _
+  rw [contMDiffAt_subtype_iff] at h1
+  exact (contMDiffAt_iff_contDiffAt.1 h1).contDiffWithinAt
+
+open Classical in
+theorem puncture_extension_of_chart (φ : (Fin 3 → ℂ) → ColumnIncidence)
+    (hφ : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts φ)
+    (S : Set Mat) (hS : IsOpen S) (κ : Mat → (Fin 3 → ℂ)) (hκ : ContDiffOn ℂ 1 κ S)
+    (hid : ∀ (A : Node) (hA : A.val ≠ 0), A.val ∈ S → φ (κ A.val) = columnLiftOf A hA)
+    (U : Opens ColumnIncidence) (f : U → ℂ)
+    (hf : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f)
+    (A₀ : Node) (hA₀ : A₀.val ≠ 0) (hS₀ : A₀.val ∈ S) (hU₀ : columnLiftOf A₀ hA₀ ∈ U) :
+    ∃ W : Set Mat, IsOpen W ∧ A₀.val ∈ W ∧ ∃ g : Mat → ℂ, ContDiffOn ℂ 1 g W ∧
+      ∀ (A : Node) (hA : A.val ≠ 0) (hAU : columnLiftOf A hA ∈ U), A.val ∈ W →
+        g A.val = f ⟨columnLiftOf A hA, hAU⟩ := by
+  classical
+  letI := columnAtlas.charts
+  have hT := chart_pullback_contDiffOn φ hφ U f hf
+  have hO : IsOpen (φ ⁻¹' U) := U.isOpen.preimage
+    (show ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 φ from hφ).continuous
+  refine ⟨S ∩ κ ⁻¹' (φ ⁻¹' U), hκ.continuousOn.isOpen_inter_preimage hS hO, ⟨hS₀, ?_⟩,
+    (fun x => if hx : φ x ∈ U then f ⟨φ x, hx⟩ else 0) ∘ κ,
+    hT.comp (hκ.mono inter_subset_left) (fun _ h => h.2), fun A hA hAU hAW => ?_⟩
+  · show φ (κ A₀.val) ∈ U
+    rw [hid A₀ hA₀ hS₀]; exact hU₀
+  · have hm : φ (κ A.val) ∈ U := hAW.2
+    show (if hx : φ (κ A.val) ∈ U then f ⟨φ (κ A.val), hx⟩ else 0) = _
+    rw [dif_pos hm]
+    exact congrArg f (Subtype.ext (hid A hA hAW.1))
+
+theorem contDiffOn_ratio (a b c d : Fin 2) :
+    ContDiffOn ℂ 1 (fun A : Mat => (![A a b / A c d, A c 0, A c 1] : Fin 3 → ℂ))
+      {A : Mat | A c d ≠ 0} := by
+  refine contDiffOn_pi.2 fun m => ?_
+  have he : ∀ i j : Fin 2, ContDiffOn ℂ 1 (fun A : Mat => A i j) {A : Mat | A c d ≠ 0} :=
+    fun i j => ((contDiff_entry i j).of_le le_top).contDiffOn
+  fin_cases m
+  · exact (he a b).div (he c d) fun A h => h
+  · exact he _ 0
+  · exact he _ 1
+
+end PuncturedCharts
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section PuncturedIso
+
+attribute [local instance] matSelfCharted
+
+theorem node_localExtension (U : Opens ColumnIncidence) (f : U → ℂ)
+    (hf : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f)
+    (A₀ : Node) (hA₀ : A₀.val ≠ 0) (hU₀ : columnLiftOf A₀ hA₀ ∈ U) :
+    ∃ W : Set Mat, IsOpen W ∧ A₀.val ∈ W ∧ ∃ g : Mat → ℂ, ContDiffOn ℂ 1 g W ∧
+      ∀ (A : Node) (hA : A.val ≠ 0) (hAU : columnLiftOf A hA ∈ U), A.val ∈ W →
+        g A.val = f ⟨columnLiftOf A hA, hAU⟩ := by
+  have hS : ∀ i j : Fin 2, IsOpen {A : Mat | A i j ≠ 0} := fun i j =>
+    isOpen_ne.preimage (contDiff_entry i j).continuous
+  have hentry : ∃ i k : Fin 2, A₀.val i k ≠ 0 := by
+    obtain ⟨k, hk⟩ := exists_col_ne_zero hA₀
+    by_contra hc; push_neg at hc
+    exact hk (funext fun i => hc i k)
+  obtain ⟨i, k, hik⟩ := hentry
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  all_goals obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
+  · exact puncture_extension_of_chart columnNorth columnNorth_holomorphic _ (hS 0 0) _
+      (contDiffOn_ratio 1 0 0 0) (fun A hA hS => lift_chart₀₀ A hS hA) U f hf A₀ hA₀ hik hU₀
+  · exact puncture_extension_of_chart columnNorth columnNorth_holomorphic _ (hS 0 1) _
+      (contDiffOn_ratio 1 1 0 1) (fun A hA hS => lift_chart₀₁ A hS hA) U f hf A₀ hA₀ hik hU₀
+  · exact puncture_extension_of_chart columnSouth columnSouth_holomorphic _ (hS 1 0) _
+      (contDiffOn_ratio 0 0 1 0) (fun A hA hS => lift_chart₁₀ A hS hA) U f hf A₀ hA₀ hik hU₀
+  · exact puncture_extension_of_chart columnSouth columnSouth_holomorphic _ (hS 1 1) _
+      (contDiffOn_ratio 0 1 1 1) (fun A hA hS => lift_chart₁₁ A hS hA) U f hf A₀ hA₀ hik hU₀
+
+/-- **Off the zero fibre the resolution is an isomorphism of reduced spaces.** -/
+def puncturedColumnIso : {e : ReducedAnalytic.EvaluatedIso (nodeEvaluated.restrict nodePuncture)
+    ((ReducedAnalytic.manifoldEvaluated columnAtlas).restrict columnPuncture) //
+      ∀ A, e.iso.hom.base A = puncturedColumnInverse.val A} := by
+  classical
+  let mA := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated)
+    nodePuncture
+  let mB := restrictModel (manifoldModel columnAtlas) columnPuncture
+  let h := puncturedColumnInverse.val
+  let FUc : Opens ((manifoldEvaluated columnAtlas).restrict columnPuncture).Space ⥤
+      Opens (manifoldEvaluated columnAtlas).Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (columnPuncture.isOpen.isOpenEmbedding_subtypeVal
+        (X := (manifoldEvaluated columnAtlas).Space)).isOpenMap
+  let FUn : Opens (nodeEvaluated.restrict nodePuncture).Space ⥤ Opens nodeEvaluated.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (nodePuncture.isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap
+  refine ⟨EvaluatedIso.ofModels mA mB h ?_ ?_, fun _ => rfl⟩
+  · intro V s
+    letI := columnAtlas.charts
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict nodePuncture).Space)
+      (Y := ((manifoldEvaluated columnAtlas).restrict columnPuncture).Space) h).hom).obj V
+    let Uc : Opens ColumnIncidence := FUc.obj V
+    let f : Uc → ℂ := (manifoldModel columnAtlas).val Uc s
+    have hf : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f := by
+      have h' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) ∞ f := s.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    have hz0 : ∀ z : FUn.obj P, z.val.val ≠ 0 := fun z => by
+      obtain ⟨a, _, ha⟩ := z.property
+      rw [← ha]; exact a.property
+    have hzU : ∀ z : FUn.obj P, columnLiftOf z.val (hz0 z) ∈ Uc := fun z => by
+      obtain ⟨a, haP, ha⟩ := z.property
+      have : a = ⟨z.val, hz0 z⟩ := Subtype.ext ha
+      subst this
+      exact ⟨h ⟨z.val, hz0 z⟩, haP, rfl⟩
+    let tf : FUn.obj P → ℂ := fun z => f ⟨columnLiftOf z.val (hz0 z), hzU z⟩
+    have htf : tf ∈ sectionRing {A : Mat | A.det = 0} (FUn.obj P) := fun z => by
+      obtain ⟨W, hW, hzW, g, hg, he⟩ := node_localExtension Uc f hf z.val (hz0 z) (hzU z)
+      exact ⟨W, hW, hzW, g, hg, fun z' hz' => he z'.val (hz0 z') (hzU z') hz'⟩
+    exact ⟨⟨tf, htf⟩, rfl⟩
+  · intro V t
+    letI := columnAtlas.charts
+    haveI := columnAtlas.manifold
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict nodePuncture).Space)
+      (Y := ((manifoldEvaluated columnAtlas).restrict columnPuncture).Space) h).hom).obj V
+    let Uc : Opens ColumnIncidence := FUc.obj V
+    have hq : ∀ q : Uc, q.val ∈ columnPuncture := fun q => by
+      obtain ⟨a, _, ha⟩ := q.property
+      rw [← ha]; exact a.property
+    have hqP : ∀ q : Uc, columnProjection q.val ∈ FUn.obj P := fun q => by
+      obtain ⟨a, haV, ha⟩ := q.property
+      refine ⟨h.symm a, ?_, ?_⟩
+      · show h (h.symm a) ∈ V
+        have := h.apply_symm_apply a
+        exact this ▸ haV
+      · show columnProjection a.val = columnProjection q.val
+        rw [← ha]; rfl
+    let sf : Uc → ℂ := fun q => t.val ⟨columnProjection q.val, hqP q⟩
+    have hmat : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun q : ColumnIncidence => q.val.1.val) :=
+      contMDiff_fst.comp columnInclusion_holomorphic
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 sf := by
+      intro y
+      obtain ⟨W, hW, hyW, g, hg, he⟩ := t.property ⟨columnProjection y.val, hqP y⟩
+      have hc' : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : Uc => g y'.val.val.1.val) y :=
+        ((hg.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y
+          ((hmat y.val).comp y (contMDiff_subtype_val y))
+      refine hc'.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : Uc | y'.val.val.1.val ∈ W} :=
+        hW.preimage (hmat.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨columnProjection y'.val, hqP y'⟩ hy').symm
+    exact ⟨by exact ⟨sf, contMDiff_infty_of_one hsm⟩, rfl⟩
+
+end PuncturedIso
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+theorem columnZero_mfderiv_injective :
+    letI := columnAtlas.charts
+    ∀ l : Line, Injective (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) columnZero l) := by
+  intro l
+  let _ := columnAtlas.charts
+  have _ := columnAtlas.manifold
+  let _ := twoChartAtlas.charts
+  have _ := twoChartAtlas.manifold
+  have hcz : columnZero = columnHomeo ∘ zeroSection := (funext columnHomeo_zeroSection).symm
+  have h1 : MDifferentiableAt 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) zeroSection l :=
+    (zeroSection_spec.2.1 l).mdifferentiableAt one_ne_zero
+  have hh : ContMDiff 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1 columnHomeo := columnHomeo_bihol.1
+  have h2 : MDifferentiableAt 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) columnHomeo (zeroSection l) :=
+    (hh _).mdifferentiableAt one_ne_zero
+  have hc := mfderiv_comp l h2 h1
+  have hb := bijective_mfderiv_of_injective rfl columnHomeo hh columnHomeo.injective (zeroSection l)
+  intro u v huv
+  rw [hcz] at huv
+  have := DFunLike.congr_fun hc u
+  have := DFunLike.congr_fun hc v
+  apply zeroSection_mfderiv_injective l
+  apply hb.1
+  rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.comp_apply, ← hc]
+  exact huv
+
+theorem columnComplexSmallness :
+    letI := columnAtlas.charts
+    ∀ l : Line, Module.finrank ℂ ((Fin 3 → ℂ) ⧸
+      LinearMap.range (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) columnZero l).toLinearMap) = 2 := by
+  intro l
+  let _ := columnAtlas.charts
+  have hinj := columnZero_mfderiv_injective l
+  let D : ℂ →L[ℂ] (Fin 3 → ℂ) := by exact mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) columnZero l
+  show Module.finrank ℂ ((Fin 3 → ℂ) ⧸ LinearMap.range D.toLinearMap) = 2
+  have hinj' : Injective D := hinj
+  have hr := LinearMap.finrank_range_of_inj (f := D.toLinearMap) hinj'
+  have hq := Submodule.finrank_quotient_add_finrank (LinearMap.range D.toLinearMap)
+  rw [hr, Module.finrank_self, Module.finrank_fin_fun] at hq
+  omega
 
 end ComplexGeometry.Conifold
