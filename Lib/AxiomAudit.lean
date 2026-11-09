@@ -18258,6 +18258,8 @@ is an evidence command rather than library content.
 /-! ## `Lib.Geometry.Complex.Surface.Covering` (path-cover covering) -/
 #check @RiemannSurface.isQuotientCoveringMap_pathCoverProjection
 #print axioms RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+#check @RiemannSurface.pathCover_monodromy_base
+#print axioms RiemannSurface.pathCover_monodromy_base
 /-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison` (pullback) -/
 #check @PrincipalCoverLocalSystem.StalkComparisonData.pullback
 #print axioms PrincipalCoverLocalSystem.StalkComparisonData.pullback

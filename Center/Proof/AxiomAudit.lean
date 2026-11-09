@@ -7090,3 +7090,121 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms RealizationFunctor.Native.commonRadius_value
 #check @RealizationFunctor.Native.compatibleComparison_radius_independent
 #print axioms RealizationFunctor.Native.compatibleComparison_radius_independent
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ai) -/
+#check @Center.Native.Homology.nativeParabolicEndpoint_puncture
+#print axioms Center.Native.Homology.nativeParabolicEndpoint_puncture
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ao) -/
+#check @Center.Native.Homology.nativeThreePunctureMarking
+#print axioms Center.Native.Homology.nativeThreePunctureMarking
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ap) -/
+#check @Center.Native.Homology.nativeParabolicMonodromy_eq
+#print axioms Center.Native.Homology.nativeParabolicMonodromy_eq
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ar) -/
+#check @Center.Native.Homology.nativeParabolicCoefficientAction_eq
+#print axioms Center.Native.Homology.nativeParabolicCoefficientAction_eq
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09at) -/
+#check @Center.Native.Homology.nativeParabolicComparisonData
+#print axioms Center.Native.Homology.nativeParabolicComparisonData
+#check @Center.Native.Homology.nativeParabolicSheafIso
+#print axioms Center.Native.Homology.nativeParabolicSheafIso
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09au) -/
+#check @Center.Native.Homology.nativeParabolicSheafIso_stalk
+#print axioms Center.Native.Homology.nativeParabolicSheafIso_stalk
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09av) -/
+#check @Center.Native.Homology.nativeParabolicSheafIso_restrict
+#print axioms Center.Native.Homology.nativeParabolicSheafIso_restrict
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aw) -/
+#check @Center.Native.Homology.nativeParabolicPuncturePoints
+#print axioms Center.Native.Homology.nativeParabolicPuncturePoints
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ax) -/
+#check @Center.Native.Homology.nativePunctureOpen
+#print axioms Center.Native.Homology.nativePunctureOpen
+#check @Center.Native.Homology.nativePunctureFixed
+#print axioms Center.Native.Homology.nativePunctureFixed
+#check @Center.Native.Homology.nativePunctureLift
+#print axioms Center.Native.Homology.nativePunctureLift
+#check @Center.Native.Homology.nativeParabolicPunctureEvaluation
+#print axioms Center.Native.Homology.nativeParabolicPunctureEvaluation
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ay) -/
+#check @Center.Native.Homology.nativeRadialDisc
+#print axioms Center.Native.Homology.nativeRadialDisc
+#check @Center.Native.Homology.nativeRadialDisc_le
+#print axioms Center.Native.Homology.nativeRadialDisc_le
+#check @Center.Native.Homology.nativeRadialDisc_point_mem
+#print axioms Center.Native.Homology.nativeRadialDisc_point_mem
+#check @Center.Native.Homology.nativePunctureTransportLift
+#print axioms Center.Native.Homology.nativePunctureTransportLift
+#check @Center.Native.Homology.nativeParabolicPunctureStalkEvaluation
+#print axioms Center.Native.Homology.nativeParabolicPunctureStalkEvaluation
+#check @Center.Native.Homology.nativeParabolicPunctureStalkEvaluation_germ
+#print axioms Center.Native.Homology.nativeParabolicPunctureStalkEvaluation_germ
+#check @Center.Native.Homology.nativeParabolicPunctureUnit_square
+#print axioms Center.Native.Homology.nativeParabolicPunctureUnit_square
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09az) -/
+#check @Center.Native.Homology.nativeParabolicPeriod
+#print axioms Center.Native.Homology.nativeParabolicPeriod
+#check @Center.Native.Homology.nativeParabolicPeriod_eq
+#print axioms Center.Native.Homology.nativeParabolicPeriod_eq
+/-! ## `Center.Native.HomologyApplication` (homology receipts N13a) -/
+#check @Center.Native.Homology.finiteEvaluation_zero
+#print axioms Center.Native.Homology.finiteEvaluation_zero
+#check @Center.Native.Homology.finiteNearbyStalkEquiv_zero
+#print axioms Center.Native.Homology.finiteNearbyStalkEquiv_zero
+#check @Center.Native.Homology.finiteNearbyStalkEquiv_zero_unit
+#print axioms Center.Native.Homology.finiteNearbyStalkEquiv_zero_unit
+#check @Center.Native.Homology.finiteNearby_zero
+#print axioms Center.Native.Homology.finiteNearby_zero
+#check @Center.Native.Homology.finiteUnitSquare_zero
+#print axioms Center.Native.Homology.finiteUnitSquare_zero
+#check @Center.Native.Homology.finiteUnit_zero_injective
+#print axioms Center.Native.Homology.finiteUnit_zero_injective
+#check @Center.Native.Homology.finiteUnit_zero_cokernel
+#print axioms Center.Native.Homology.finiteUnit_zero_cokernel
+#check @Center.Native.Homology.finiteIntegerGerm_zero
+#print axioms Center.Native.Homology.finiteIntegerGerm_zero
+#check @Center.Native.Homology.finiteCokernelCoordinate_zero
+#print axioms Center.Native.Homology.finiteCokernelCoordinate_zero
+#check @Center.Native.Homology.finiteCokernelCoordinate_zero_germ
+#print axioms Center.Native.Homology.finiteCokernelCoordinate_zero_germ
+#check @Center.Native.Homology.finiteLineImage_zero
+#print axioms Center.Native.Homology.finiteLineImage_zero
+#check @Center.Native.Homology.finiteStalk_zero_above_four
+#print axioms Center.Native.Homology.finiteStalk_zero_above_four
+/-! ## `Center.Native.HomologyApplication` (homology receipts N14a) -/
+#check @Center.Native.Homology.cuspEvaluation_zero
+#print axioms Center.Native.Homology.cuspEvaluation_zero
+#check @Center.Native.Homology.cuspNearbyStalkEquiv_zero
+#print axioms Center.Native.Homology.cuspNearbyStalkEquiv_zero
+#check @Center.Native.Homology.cuspNearbyStalkEquiv_zero_unit
+#print axioms Center.Native.Homology.cuspNearbyStalkEquiv_zero_unit
+#check @Center.Native.Homology.cuspNearby_zero
+#print axioms Center.Native.Homology.cuspNearby_zero
+#check @Center.Native.Homology.cuspUnitSquare_zero
+#print axioms Center.Native.Homology.cuspUnitSquare_zero
+#check @Center.Native.Homology.cuspUnit_zero_bijective
+#print axioms Center.Native.Homology.cuspUnit_zero_bijective
+#check @Center.Native.Homology.cuspStalk_zero_above_four
+#print axioms Center.Native.Homology.cuspStalk_zero_above_four
+#check @Center.Native.Homology.cuspIntegerGerm_zero
+#print axioms Center.Native.Homology.cuspIntegerGerm_zero
+#check @Center.Native.Homology.cuspIntegerGerm_zero_injective
+#print axioms Center.Native.Homology.cuspIntegerGerm_zero_injective
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N15) -/
+#check @Center.Native.Homology.degreeZeroUnit_zero_isIso
+#print axioms Center.Native.Homology.degreeZeroUnit_zero_isIso
+#check @Center.Native.Homology.directImage_zero_isZero_above_four
+#print axioms Center.Native.Homology.directImage_zero_isZero_above_four
+#check @Center.Native.Homology.middleZero_zero
+#print axioms Center.Native.Homology.middleZero_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N16a, N16b) -/
+#check @Center.Native.Homology.regularRestriction_zero_injective
+#print axioms Center.Native.Homology.regularRestriction_zero_injective
+#check @Center.Native.Homology.regularRestriction_zero_range
+#print axioms Center.Native.Homology.regularRestriction_zero_range
+#check @Center.Native.Homology.sourceCoordinates_zero
+#print axioms Center.Native.Homology.sourceCoordinates_zero
+#check @Center.Native.Homology.sourceGenerator_zero
+#print axioms Center.Native.Homology.sourceGenerator_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N19) -/
+#check @Center.Native.Homology.middleColumn_zero_positive
+#print axioms Center.Native.Homology.middleColumn_zero_positive
