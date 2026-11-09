@@ -123,4 +123,9 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
   and the textbook gap it exposes (the natural gauge gives `1, S₁⁻¹, (S₁S₂)⁻¹`; the recorded
   `1, S₁, S₁S₂` follow by the integral reflection `J`) are in HOMOLOGY-RECEIPTS-STAGE6.md.
 - Done: H09-N09aaa — `nativeParabolicFiniteCoverData` (same file).
-- Next: N18b registration; H16 waits on N13a/N14a/N15 (H10–H12).
+- Done: N18b registration — the 31 supplier declarations (criterion, `TwoOpenParabolicData` with
+  constructor/projections, the retained algebra and marking geometry) probed in
+  Center/Proof/AxiomAudit.lean (import of `Lib.Topology.Sheaves.Cohomology.Parabolic` added);
+  criterion and constructor signatures checked against the record. No implementation moved.
+- Waiting: H16 (N19) on N13a/N14a/N15 (boundaries H10–H12): the full quotient suppliers `hmono`,
+  `N04c`, `N04d`, `N05a` at ℓ = 0 are not on this branch; `projectionTopology_zero` is.
