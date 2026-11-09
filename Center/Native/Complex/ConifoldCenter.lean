@@ -162,4 +162,221 @@ theorem coreTensor_south (w c d : ℂ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [mul_comm]
 
+/-- The norm of endomorphisms of the core through their matrices. -/
+abbrev coreEndNormedGroup : NormedAddCommGroup (Module.End ℂ CoreSpinor) :=
+  NormedAddCommGroup.induced _ _ coreMatrix.toAddEquiv coreMatrix.injective
+
+attribute [instance] coreEndNormedGroup
+
+/-- The endomorphisms of the core as a normed complex space. -/
+abbrev coreEndNormedSpace : NormedSpace ℂ (Module.End ℂ CoreSpinor) := NormedSpace.induced ℂ _ _ coreMatrix.toLinearMap
+
+attribute [instance] coreEndNormedSpace
+
+/-- The node of the core. -/
+abbrev CoreNode := {A : Module.End ℂ CoreSpinor // LinearMap.det A = 0}
+
+/-- The projective line of the core. -/
+abbrev CoreLine := Projectivization ℂ CoreSpinor
+
+set_option warn.classDefReducibility false in
+/-- The quotient topology of the projective line of the core. -/
+def coreLineTopology : TopologicalSpace CoreLine := TopologicalSpace.coinduced
+  (fun v : {v : CoreSpinor // v ≠ 0} => Projectivization.mk ℂ v.val v.property) inferInstance
+
+set_option warn.classDefReducibility false in
+attribute [instance] coreLineTopology
+
+/-- The column resolution of the core node. -/
+abbrev CoreColumn := {p : CoreNode × CoreLine // LinearMap.range p.1.val ≤ p.2.submodule}
+
+/-- The projective line of the core in coordinates. -/
+def coreLineMap : CoreLine → Line := Projectivization.map coreCoordinates.toLinearMap coreCoordinates.injective
+
+theorem coreMatrix_det (A : Module.End ℂ CoreSpinor) : (coreMatrix A).det = LinearMap.det A :=
+  LinearMap.det_toMatrix coreBasis A
+
+/-- The core node in coordinates. -/
+def coreNodeMap (A : CoreNode) : Node := ⟨coreMatrix A.val,by
+  show (coreMatrix A.val).det = 0
+  rw [coreMatrix_det]; exact A.property⟩
+
+theorem coreLineMap_submodule (l : CoreLine) :
+    (coreLineMap l).submodule = l.submodule.map coreCoordinates.toLinearMap := by
+  induction l using Projectivization.ind with
+  | h v hv =>
+    rw [coreLineMap, Projectivization.map_mk, Projectivization.submodule_mk, Projectivization.submodule_mk,
+      Submodule.map_span, Set.image_singleton]
+
+theorem coreRange (A : Module.End ℂ CoreSpinor) :
+    LinearMap.range (Matrix.toLin' (coreMatrix A)) = (LinearMap.range A).map coreCoordinates.toLinearMap := by
+  rw [coreMatrix_conjugation, LinearMap.range_comp, LinearMap.range_comp_of_range_eq_top _
+    (LinearEquiv.range coreCoordinates.symm)]
+
+theorem coreRange_iff (A : Module.End ℂ CoreSpinor) (l : CoreLine) :
+    LinearMap.range (Matrix.toLin' (coreMatrix A)) ≤ (coreLineMap l).submodule ↔ LinearMap.range A ≤ l.submodule := by
+  rw [coreRange, coreLineMap_submodule]
+  exact Submodule.map_le_map_iff_of_injective coreCoordinates.injective _ _
+
+/-- The column resolution of the core in coordinates. -/
+def coreIncidenceMap (x : CoreColumn) : ColumnIncidence :=
+  ⟨(coreNodeMap x.val.1,coreLineMap x.val.2),(coreRange_iff x.val.1.val x.val.2).2 x.property⟩
+
+theorem continuous_coreMatrix : Continuous coreMatrix :=
+  (AddMonoidHomClass.isometry_of_norm coreMatrix.toAddEquiv fun _ => rfl).continuous
+
+theorem continuous_coreMatrix_symm : Continuous coreMatrix.symm :=
+  (AddMonoidHomClass.isometry_of_norm coreMatrix.symm.toAddEquiv fun M => by
+    show ‖coreMatrix (coreMatrix.symm M)‖ = ‖M‖
+    rw [LinearEquiv.apply_symm_apply]).continuous
+
+theorem continuous_coreCoordinates : Continuous coreCoordinates := by
+  have h : Continuous coreEuclidean :=
+    (AddMonoidHomClass.isometry_of_norm coreEuclidean.toAddEquiv fun _ => rfl).continuous
+  exact (EuclideanSpace.equiv (Fin 2) ℂ).continuous.comp h
+
+theorem continuous_coreCoordinates_symm : Continuous coreCoordinates.symm := by
+  have h : Continuous coreEuclidean.symm :=
+    (AddMonoidHomClass.isometry_of_norm coreEuclidean.symm.toAddEquiv fun M => by
+      show ‖coreEuclidean (coreEuclidean.symm M)‖ = ‖M‖
+      rw [LinearEquiv.apply_symm_apply]).continuous
+  exact h.comp (EuclideanSpace.equiv (Fin 2) ℂ).symm.continuous
+
+theorem coreNode_symm_mem (M : Node) : LinearMap.det (coreMatrix.symm M.val) = 0 := by
+  rw [← coreMatrix_det, LinearEquiv.apply_symm_apply]; exact M.property
+
+/-- The core node is the node. -/
+def coreNodeHomeo : CoreNode ≃ₜ Node where
+  toFun := coreNodeMap
+  invFun M := ⟨coreMatrix.symm M.val, coreNode_symm_mem M⟩
+  left_inv A := Subtype.ext (coreMatrix.symm_apply_apply A.val)
+  right_inv M := Subtype.ext (coreMatrix.apply_symm_apply M.val)
+  continuous_toFun := (continuous_coreMatrix.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_coreMatrix_symm.comp continuous_subtype_val).subtype_mk coreNode_symm_mem
+
+/-- The projective line of the core is the projective line. -/
+def coreLineHomeo : CoreLine ≃ₜ Line where
+  toFun := coreLineMap
+  invFun := Projectivization.map coreCoordinates.symm.toLinearMap coreCoordinates.symm.injective
+  left_inv l := by
+    induction l using Projectivization.ind with
+    | h v hv =>
+      rw [coreLineMap, Projectivization.map_mk, Projectivization.map_mk]
+      congr 1
+      exact coreCoordinates.symm_apply_apply v
+  right_inv l := by
+    induction l using Projectivization.ind with
+    | h v hv =>
+      rw [Projectivization.map_mk, coreLineMap, Projectivization.map_mk]
+      congr 1
+      exact coreCoordinates.apply_symm_apply v
+  continuous_toFun := by
+    refine continuous_coinduced_dom.2 ?_
+    have : (coreLineMap ∘ fun v : {v : CoreSpinor // v ≠ 0} => Projectivization.mk ℂ v.val v.property) =
+        Projectivization.mk' ℂ ∘ fun v => ⟨coreCoordinates v.val, coreCoordinates.map_ne_zero_iff.2 v.property⟩ := by
+      funext v; exact Projectivization.map_mk coreCoordinates.toLinearMap coreCoordinates.injective v.val v.property
+    rw [this]
+    exact continuous_coinduced_rng.comp ((continuous_coreCoordinates.comp continuous_subtype_val).subtype_mk _)
+  continuous_invFun := by
+    refine continuous_coinduced_dom.2 ?_
+    have : (Projectivization.map coreCoordinates.symm.toLinearMap coreCoordinates.symm.injective ∘
+        Projectivization.mk' ℂ) = (fun v : {v : CoreSpinor // v ≠ 0} => Projectivization.mk ℂ v.val v.property) ∘
+          fun v => ⟨coreCoordinates.symm v.val, coreCoordinates.symm.map_ne_zero_iff.2 v.property⟩ := by
+      funext v
+      exact Projectivization.map_mk coreCoordinates.symm.toLinearMap coreCoordinates.symm.injective v.val v.property
+    rw [this]
+    exact continuous_coinduced_rng.comp ((continuous_coreCoordinates_symm.comp continuous_subtype_val).subtype_mk _)
+
+/-- The column resolution of the core is the column resolution. -/
+def coreColumnHomeo : CoreColumn ≃ₜ ColumnIncidence where
+  toFun := coreIncidenceMap
+  invFun y := ⟨(coreNodeHomeo.symm y.val.1, coreLineHomeo.symm y.val.2), (coreRange_iff _ _).1 (by
+    have h1 : coreNodeMap (coreNodeHomeo.symm y.val.1) = y.val.1 := coreNodeHomeo.apply_symm_apply _
+    have h2 : coreLineMap (coreLineHomeo.symm y.val.2) = y.val.2 := coreLineHomeo.apply_symm_apply _
+    show LinearMap.range (Matrix.toLin' (coreNodeMap (coreNodeHomeo.symm y.val.1)).val) ≤
+      (coreLineMap (coreLineHomeo.symm y.val.2)).submodule
+    rw [h1, h2]; exact y.property)⟩
+  left_inv x := Subtype.ext (Prod.ext (coreNodeHomeo.symm_apply_apply x.val.1) (coreLineHomeo.symm_apply_apply x.val.2))
+  right_inv y := Subtype.ext (Prod.ext (coreNodeHomeo.apply_symm_apply y.val.1) (coreLineHomeo.apply_symm_apply y.val.2))
+  continuous_toFun := ((coreNodeHomeo.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+    (coreLineHomeo.continuous.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk _
+  continuous_invFun := ((coreNodeHomeo.symm.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+    (coreLineHomeo.symm.continuous.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk _
+
+/-- The complex structure of the column resolution of the core. -/
+def coreColumnAtlas : Atlas (Fin 3 → ℂ) CoreColumn := CuspFilling.pullbackAtlas columnAtlas coreColumnHomeo
+
+/-- The column resolution of the core is biholomorphic to the column resolution. -/
+def coreIncidenceIso : {e : CoreColumn ≃ₜ ColumnIncidence // Bihol coreColumnAtlas.charts columnAtlas.charts e ∧
+    ∀ x, e x = coreIncidenceMap x} := by
+  refine ⟨coreColumnHomeo, ?_, fun _ => rfl⟩
+  let H := coreColumnHomeo
+  let _ := columnAtlas.charts
+  have := columnAtlas.manifold
+  change Bihol (ManifoldAtlasTransport.chartedSpace (H := Fin 3 → ℂ) H.symm) columnAtlas.charts H
+  let _ := ManifoldAtlasTransport.chartedSpace (H := Fin 3 → ℂ) H.symm
+  obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := Fin 3 → ℂ) H.symm
+  exact ⟨by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph_symm, he, Homeomorph.symm_symm] using e.symm.contMDiff,
+    by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph, he] using e.contMDiff⟩
+
+/-- The disc bundle of the core. -/
+def coreDisc (r : ℝ) : TopologicalSpace.Opens CoreColumn :=
+  ⟨{x | ‖x.val.1.val‖ < r},
+    isOpen_lt (continuous_norm.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)))
+      continuous_const⟩
+
+/-- The decorated neighbourhood map from the disc bundle of the core. -/
+def decoratedNeighborhoodMap (x : coreDisc nativeNeighborhood.radius) : _root_.Center.Native.closedCenter.Space 0 :=
+  nativeNeighborhood.j ⟨coreIncidenceMap x.val,x.property⟩
+
+theorem decoratedNeighborhoodMap_spec : IsOpenEmbedding decoratedNeighborhoodMap ∧
+    Hol (restrictComplexAtlas coreColumnAtlas (coreDisc nativeNeighborhood.radius)).charts nativeNeighborhood.atlas.charts
+      decoratedNeighborhoodMap := by
+  let g : coreDisc nativeNeighborhood.radius → openDisc false nativeNeighborhood.radius :=
+    fun x => ⟨coreIncidenceMap x.val, x.property⟩
+  have hg : IsOpenEmbedding g :=
+    Topology.IsOpenEmbedding.of_comp _ (openDisc false nativeNeighborhood.radius).isOpen.isOpenEmbedding_subtypeVal
+      (coreColumnHomeo.isOpenEmbedding.comp (coreDisc nativeNeighborhood.radius).isOpen.isOpenEmbedding_subtypeVal)
+  have hgh : Hol (restrictComplexAtlas coreColumnAtlas (coreDisc nativeNeighborhood.radius)).charts
+      (openDiscAtlas false nativeNeighborhood.radius).charts g := by
+    let := coreColumnAtlas.charts
+    have := coreColumnAtlas.manifold
+    let := columnAtlas.charts
+    have := columnAtlas.manifold
+    exact (ComplexManifold.holomorphic_into_open_iff _ _).2
+      ((coreIncidenceIso.property.1.1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 coreIncidenceIso.val).comp
+        contMDiff_subtype_val)
+  exact ⟨nativeNeighborhood.embedding.comp hg, hol_comp _ _ _ (g := nativeNeighborhood.j) hgh nativeNeighborhood.holomorphic⟩
+
+theorem coreHilbertSchmidt_norm (A : Module.End ℂ CoreSpinor) :
+    ‖A‖ ^ 2 = ∑ i : Fin 2, ∑ j : Fin 2, Complex.normSq (coreMatrix A i j) := by
+  show ‖coreMatrix A‖ ^ 2 = _
+  rw [Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow, Real.sq_sqrt (by positivity)]
+  simp only [Real.rpow_two, Complex.sq_norm]
+
+theorem coreNode_norm (A : CoreNode) : ‖(coreNodeMap A).val‖ = ‖A.val‖ := rfl
+
+/-- The height of the core node. -/
+def coreHeight (A : CoreNode) : ℂ := coreMatrix A.val 0 0 * coreMatrix A.val 1 1
+
+theorem decoratedHeight_square (x : coreDisc nativeNeighborhood.radius) :
+    markedCuspCoordinate (FixedCarrier.selectedAnalyticCenterData.centerProjection (decoratedNeighborhoodMap x)) =
+      coreHeight x.val.val.1 :=
+  ((nativeChartRadius selectedComparison selectedSheet selectedCapRadius.val selectedCapRadius.property.1
+    selectedCapRadius.property.2).property.2.2.1 ⟨coreIncidenceMap x.val, openDisc_sub_capSheet selectedComparison
+      selectedSheet selectedRadius.val selectedRadius.property.2 ⟨coreIncidenceMap x.val, x.property⟩⟩
+      (le_of_lt x.property)).2
+
+/-- The annulus of the core node. -/
+def coreAnnulus : TopologicalSpace.Opens CoreNode := ⟨{A | nativeRadii.a < ‖A.val‖ ∧ ‖A.val‖ < nativeRadii.b},
+  (isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)).inter
+    (isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const)⟩
+
+/-- The decorated attaching map of the core annulus. -/
+def decoratedAttachingMap (A : coreAnnulus) : _root_.Center.Native.closedCenter.Space 0 :=
+  attachingMap nativeNeighborhood nativeRadii ⟨coreNodeMap A.val,A.property⟩
+
+theorem decoratedAnnulus_square (A : coreAnnulus) :
+    decoratedAttachingMap A = attachingMap nativeNeighborhood nativeRadii ⟨coreNodeMap A.val,A.property⟩ := rfl
+
 end Center.Native.Complex.ConifoldEdge
