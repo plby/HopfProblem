@@ -47,7 +47,7 @@ variable {Y : TopCat.{0}} (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{0}
 
 /-- A section of a presheaf complex killed by the differential is the image of a section of the
 cycles presheaf. -/
-private theorem exists_iCycles_app (n : ℕ) (V : Opens Y) (x : (K.X n).obj (op V))
+theorem exists_iCycles_app (n : ℕ) (V : Opens Y) (x : (K.X n).obj (op V))
     (hx : (K.d n (n + 1)).app (op V) x = 0) :
     ∃ w : (K.cycles n).obj (op V), (K.iCycles n).app (op V) w = x := by
   have := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_additive (X := Y) V
@@ -60,7 +60,7 @@ private theorem exists_iCycles_app (n : ℕ) (V : Opens Y) (x : (K.X n).obj (op 
       (hS.map _) x hx
 
 /-- On sections, the inclusion of cycles is injective. -/
-private theorem iCycles_app_injective (n : ℕ) (V : Opens Y) :
+theorem iCycles_app_injective (n : ℕ) (V : Opens Y) :
     Function.Injective ((K.iCycles n).app (op V)) := by
   have := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteLimits (X := Y) V
   exact (AddCommGrpCat.mono_iff_injective _).1
@@ -75,7 +75,7 @@ private theorem homologyπ_app_surjective (n : ℕ) (V : Opens Y) :
 
 /-- A section of the cycles presheaf in positive degree has zero homology class exactly when it
 is a boundary. -/
-private theorem homologyπ_app_eq_zero_iff (m : ℕ) (V : Opens Y)
+theorem homologyπ_app_eq_zero_iff (m : ℕ) (V : Opens Y)
     (w : (K.cycles (m + 1)).obj (op V)) :
     (K.homologyπ (m + 1)).app (op V) w = 0 ↔
       ∃ t : (K.X m).obj (op V), (K.d m (m + 1)).app (op V) t = (K.iCycles (m + 1)).app (op V) w := by
@@ -160,7 +160,7 @@ variable {X Y : TopCat.{0}} (f : X ⟶ Y) {ι : Type} (U : ι → Opens Y)
 
 /-- A cochain of classes equal on each component to the class of a cycle lifting `z` is the
 vertical class of `z`. -/
-private theorem verticalClass_eq_of {a b : ℕ}
+theorem verticalClass_eq_of {a b : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0)
     (c : TopologicalSpace.OpenCover.FullCech.cochains U (preCohomology f b) a)
@@ -202,7 +202,7 @@ private theorem verticalClass_differential {a b : ℕ}
     exact NatTrans.naturality_apply (P.homologyπ b) _ (w k)
 
 /-- The vertical class is compatible with refinement. -/
-private theorem verticalClass_refine {κ : Type} {V : κ → Opens Y}
+theorem verticalClass_refine {κ : Type} {V : κ → Opens Y}
     (ρ : TopologicalSpace.OpenCover.Refinement V U) {a b : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0)
@@ -240,7 +240,7 @@ section VerticalClassMore
 variable {X Y : TopCat.{0}} (f : X ⟶ Y) {ι : Type} (U : ι → Opens Y)
 
 /-- The vertical class depends only on the cochain. -/
-private theorem verticalClass_congr {a b : ℕ}
+theorem verticalClass_congr {a b : ℕ}
     {z z' : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a}
     (h : z = z')
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0)
@@ -313,7 +313,7 @@ section Representative
 variable {X Y : TopCat.{0}} (f : X ⟶ Y) (q : ℕ)
 
 /-- The vertical class of the first lift of a refined representative is a Čech cocycle. -/
-private theorem representative_isCocycle (r : RefinedRepresentative f q) :
+theorem representative_isCocycle (r : RefinedRepresentative f q) :
     TopologicalSpace.OpenCover.FullCech.differential r.1.family (preCohomology f (q + 1)) 0
       (verticalClass f r.1.family 0 (q + 1) r.2.val.1 r.2.property.1) = 0 := by
   rw [verticalClass_differential f r.1.family r.2.val.1 r.2.property.1

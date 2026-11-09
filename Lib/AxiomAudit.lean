@@ -19592,3 +19592,22 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass_surjective
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
+/-! forward-page N21 (B-N21-2) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.RepresentativeRelated
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.RepresentativeRelated
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeRelated_iff
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeRelated_iff
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeSetoid
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeSetoid
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_congr
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_congr
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
