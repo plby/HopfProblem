@@ -18120,3 +18120,56 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.quaternionLinkInverse_spec
 #check @ComplexGeometry.Conifold.linkSphereProduct
 #print axioms ComplexGeometry.Conifold.linkSphereProduct
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.Incidence
+#print axioms ComplexGeometry.Conifold.Incidence
+#check @ComplexGeometry.Conifold.incidenceTopology
+#print axioms ComplexGeometry.Conifold.incidenceTopology
+#check @ComplexGeometry.Conifold.incidenceAtlas
+#print axioms ComplexGeometry.Conifold.incidenceAtlas
+#check @ComplexGeometry.Conifold.incidenceProjection
+#print axioms ComplexGeometry.Conifold.incidenceProjection
+#check @ComplexGeometry.Conifold.incidenceLine
+#print axioms ComplexGeometry.Conifold.incidenceLine
+#check @ComplexGeometry.Conifold.incidenceNorm
+#print axioms ComplexGeometry.Conifold.incidenceNorm
+#check @ComplexGeometry.Conifold.scaleIncidence
+#print axioms ComplexGeometry.Conifold.scaleIncidence
+#check @ComplexGeometry.Conifold.incidenceInverse
+#print axioms ComplexGeometry.Conifold.incidenceInverse
+#check @ComplexGeometry.Conifold.nodeBall
+#print axioms ComplexGeometry.Conifold.nodeBall
+#check @ComplexGeometry.Conifold.openDisc
+#print axioms ComplexGeometry.Conifold.openDisc
+#check @ComplexGeometry.Conifold.openDiscAtlas
+#print axioms ComplexGeometry.Conifold.openDiscAtlas
+#check @ComplexGeometry.Conifold.closedDisc
+#print axioms ComplexGeometry.Conifold.closedDisc
+#check @ComplexGeometry.Conifold.discBoundary
+#print axioms ComplexGeometry.Conifold.discBoundary
+#check @ComplexGeometry.Conifold.closedDiscCharts
+#print axioms ComplexGeometry.Conifold.closedDiscCharts
+#check @ComplexGeometry.Conifold.discBoundaryAtlas
+#print axioms ComplexGeometry.Conifold.discBoundaryAtlas
+#check @ComplexGeometry.Conifold.tautologicalIncidenceHomeomorph
+#print axioms ComplexGeometry.Conifold.tautologicalIncidenceHomeomorph
+#check @ComplexGeometry.Conifold.closedDisc_structure
+#print axioms ComplexGeometry.Conifold.closedDisc_structure
+#check @ComplexGeometry.Conifold.closedDisc_compact
+#print axioms ComplexGeometry.Conifold.closedDisc_compact
+#check @ComplexGeometry.Conifold.boundaryLink
+#print axioms ComplexGeometry.Conifold.boundaryLink
+#check @ComplexGeometry.Conifold.radialAnnulus
+#print axioms ComplexGeometry.Conifold.radialAnnulus
+#check @ComplexGeometry.Conifold.radialCollar
+#print axioms ComplexGeometry.Conifold.radialCollar
+#check @ComplexGeometry.Conifold.nodeAnnulus
+#print axioms ComplexGeometry.Conifold.nodeAnnulus
+#check @ComplexGeometry.Conifold.annularProjectionIso
+#print axioms ComplexGeometry.Conifold.annularProjectionIso
+#check @ComplexGeometry.Conifold.properMetricShrinking
+#print axioms ComplexGeometry.Conifold.properMetricShrinking
+#check @ComplexGeometry.Conifold.exists_closedBall_preimage_subset
+#print axioms ComplexGeometry.Conifold.exists_closedBall_preimage_subset

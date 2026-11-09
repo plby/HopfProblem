@@ -253,6 +253,29 @@ immersion of the spheres give smoothness and injectivity of the differential of 
 inclusion. The kernel of `d‖A‖²` is five-dimensional because the radial curve `eᵗA` has
 `‖eᵗA‖² = e²ᵗ`, and the range is contained in it because `‖A‖² = 1` on the link.
 
+### B12 — N12a–N12f → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (25): `Incidence`, `incidenceTopology`, `incidenceAtlas`, `incidenceProjection`,
+`incidenceLine`, `incidenceNorm`, `scaleIncidence`, `incidenceInverse`, `nodeBall`, `openDisc`,
+`openDiscAtlas`, `closedDisc`, `discBoundary`, `closedDiscCharts`, `discBoundaryAtlas`,
+`tautologicalIncidenceHomeomorph`, `closedDisc_structure`, `closedDisc_compact`, `boundaryLink`,
+`radialAnnulus`, `radialCollar`, `nodeAnnulus`, `annularProjectionIso`, `properMetricShrinking`,
+`exists_closedBall_preimage_subset`. Focused check and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 24 typed comparisons pass (`Incidence` is a body-only
+abbreviation, copied verbatim). `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 25.
+
+Proof-route notes: the boundary sphere bundle carries the link structure transported along
+`x ↦ r⁻¹ π(x)`. Smoothness into a resolution is checked on maps of the form `s lᵀ` with `s, l`
+smooth and nonvanishing, through the column charts (and the transposed column charts for the
+row resolution); smoothness into the link is checked through the rational retraction of B11 and
+the unit spheres. The radial collar is `(p, t) ↦ (1 + t/r) p` with inverse
+`y ↦ ((r/‖y‖) y, ‖y‖ - r)`. The closed disc bundle is a manifold with boundary through half-space
+parametrizations: incidence charts with the first coordinate exponentiated in the interior, and
+`(-t, ψ)` composed with the inverse collar near the boundary; transition maps are composites of
+smooth maps on open subsets of `ℝ⁶`, and a parametrization sends a point to the boundary hyperplane
+exactly when the point is a limit of points outside the disc. The annular isomorphism of reduced
+spaces repeats the punctured comparison of B05/B08 on the annulus.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
