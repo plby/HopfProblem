@@ -398,4 +398,30 @@ theorem cohomology_excision_bijective (U V : Set X) (hU : IsOpen U) (hV : IsOpen
   have := (quasiIsoAt_iff_isIso_homologyMap _ q).mp (hq.quasiIsoAt q)
   exact (ConcreteCategory.isIso_iff_bijective _).mp this
 
+/-! ### Excision for cochains as a homotopy equivalence -/
+
+/-- A chain homotopy equivalence dualizes to a cochain homotopy equivalence (in the opposite
+direction). -/
+def dualHomotopyEquiv {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (e : HomotopyEquiv K L) :
+    HomotopyEquiv (dualComplex intCoeff L) (dualComplex intCoeff K) where
+  hom := dualMap intCoeff e.hom
+  inv := dualMap intCoeff e.inv
+  homotopyHomInvId :=
+    (Homotopy.ofEq (dualMap_comp intCoeff e.inv e.hom).symm).trans
+      ((dualHomotopy intCoeff e.homotopyInvHomId).trans (Homotopy.ofEq (dualMap_id intCoeff L)))
+  homotopyInvHomId :=
+    (Homotopy.ofEq (dualMap_comp intCoeff e.hom e.inv).symm).trans
+      ((dualHomotopy intCoeff e.homotopyHomInvId).trans (Homotopy.ofEq (dualMap_id intCoeff K)))
+
+/-- **Excision for cochains as a homotopy equivalence**: for `Z ⊆ A` with
+`closure Z ⊆ interior A`, restriction `C^*(X, A) → C^*(X ∖ Z, A ∖ Z)` is a cochain homotopy
+equivalence. -/
+theorem excisionCochainHomotopyEquiv (A Z : Set X) (hZA : Z ⊆ A) (hcl : closure Z ⊆ interior A) :
+    ∃ e : HomotopyEquiv (relativeCochains X A) (relativeCochains (Zᶜ : Set X) (trace A Zᶜ)),
+      e.hom = relativeCochainMap (subtypeInclusion Zᶜ) (mapsTo_subtypeInclusion_trace A Zᶜ) := by
+  obtain ⟨e, he⟩ := excisionChainHomotopyEquiv A Z hZA hcl
+  refine ⟨dualHomotopyEquiv e, ?_⟩
+  change dualMap intCoeff e.hom = dualMap intCoeff _
+  rw [he]
+
 end RelativeSingularCohomology

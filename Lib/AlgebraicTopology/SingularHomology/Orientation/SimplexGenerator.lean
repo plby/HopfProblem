@@ -759,6 +759,291 @@ theorem span_stdClass (k : ℕ) : Submodule.span ℤ {stdClass k} = ⊤ := by
   | zero => exact span_stdClass_zero
   | succ k ih => exact span_stdClass_succ k ih
 
+/-! ### The identity simplex generates `H_k(Δᵏ, ∂Δᵏ)` -/
+
+section IdentitySimplex
+
+open Set
+
+/-- The boundary `∂Δⁿ` of the standard simplex: the points with a vanishing coordinate. -/
+def simplexBoundary (n : ℕ) : Set (Simplex n) := {x | ∃ i : Fin (n + 1), x i = 0}
+
+/-- The faces of the standard simplex lie in its boundary. -/
+theorem simplexFace_mem_simplexBoundary (n : ℕ) (i : Fin (n + 2)) (t : Simplex n) :
+    simplexFace n i t ∈ simplexBoundary (n + 1) :=
+  ⟨i, simplexFace_apply_self n i t⟩
+
+/-- The boundary of the identity simplex lies in `∂Δⁿ⁺²`. -/
+theorem identitySimplex_boundary (n : ℕ) :
+    ((singularComplex (Simplex (n + 2))).d (n + 2) (n + 1)).hom
+        (simplexChain (Simplex (n + 2)) (n + 2) (ContinuousMap.id (Simplex (n + 2)))) ∈
+      supportedChainSubmodule (simplexBoundary (n + 2)) (n + 1) := by
+  rw [boundary_simplex]
+  refine Submodule.sum_mem _ fun i _ => ?_
+  apply (supportedChainSubmodule _ (n + 1)).toAddSubgroup.zsmul_mem
+  apply simplexChain_mem_supported
+  rintro _ ⟨t, rfl⟩
+  exact simplexFace_mem_simplexBoundary (n + 1) i t
+
+/-- The class of the identity simplex in `H_{n+2}(Δⁿ⁺², ∂Δⁿ⁺²)`. -/
+def identitySimplexClass (n : ℕ) :
+    RelativeHomology (Simplex (n + 2)) (simplexBoundary (n + 2)) (n + 2) :=
+  relativeHomologyClass (simplexBoundary (n + 2)) (n + 2)
+    (simplexChain (Simplex (n + 2)) (n + 2) (ContinuousMap.id (Simplex (n + 2))))
+    (identitySimplex_boundary n)
+
+/-- The affine simplex carries `∂Δᵏ` off the barycentre. -/
+theorem simplexBoundary_mapsTo_std (n : ℕ) :
+    MapsTo (stdMap (n + 2)) (simplexBoundary (n + 2)) ({bary (n + 2)}ᶜ) := by
+  rintro x ⟨i, hi⟩ h
+  have hk : (0 : ℝ) < n + 2 + 1 := by positivity
+  cases i using Fin.cases with
+  | zero =>
+    have hsum : ∑ j : Fin (n + 2), stdMap (n + 2) x j = 1 := by
+      simp only [stdMap_apply]
+      have h1 := stdSimplex.sum_eq_one x
+      rw [Fin.sum_univ_succ, hi] at h1
+      simpa using h1
+    rw [show stdMap (n + 2) x = bary (n + 2) from h] at hsum
+    simp only [bary_apply, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul] at hsum
+    push_cast at hsum
+    field_simp at hsum
+    linarith
+  | succ l =>
+    have hl := congrArg (fun z : E (n + 2) => z l) (show stdMap (n + 2) x = bary (n + 2) from h)
+    simp only [stdMap_apply, bary_apply, hi] at hl
+    push_cast at hl
+    have : (0 : ℝ) < 1 / (n + 2 + 1) := by positivity
+    linarith
+
+theorem identitySimplexClass_to_stdClass (n : ℕ) :
+    relativeHomologyMap (stdMap (n + 2)) (simplexBoundary_mapsTo_std n) (n + 2)
+        (identitySimplexClass n) = stdClass (n + 1) := by
+  rw [identitySimplexClass, relativeHomologyMap_relativeHomologyClass]
+  apply relativeHomologyClass_congr
+  rw [inducedChain_simplex, ContinuousMap.comp_id, sub_self]
+  exact Submodule.zero_mem _
+
+/-! ### The comparison `(Δᵏ, ∂Δᵏ) → (ℝᵏ, ℝᵏ ∖ b)` -/
+
+/-- A map between contractible spaces induces isomorphisms on homology. -/
+theorem singularHomologyMap_bijective_of_contractible {X Y : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] [ContractibleSpace X] [ContractibleSpace Y] (f : C(X, Y)) (k : ℕ) :
+    Function.Bijective (singularHomologyMap f k) := by
+  let eX : ContinuousMap.HomotopyEquiv X Unit := Classical.choice (ContractibleSpace.hequiv_unit X)
+  let eY : ContinuousMap.HomotopyEquiv Y Unit := Classical.choice (ContractibleSpace.hequiv_unit Y)
+  have hcomp : eY.toFun.comp f = eX.toFun := by ext
+  have h1 : Function.Bijective (singularHomologyMap eX.toFun k) :=
+    (SingularHomology.homotopyEquivHomologyEquiv eX k).bijective
+  have h2 : Function.Bijective (singularHomologyMap eY.toFun k) :=
+    (SingularHomology.homotopyEquivHomologyEquiv eY k).bijective
+  rw [← hcomp, SingularHomology.singularHomologyMap_comp, LinearMap.coe_comp] at h1
+  exact (Function.Bijective.of_comp_iff' h2 _).mp h1
+
+instance simplex_contractibleSpace (k : ℕ) : ContractibleSpace (Simplex k) :=
+  (convex_stdSimplex ℝ (Fin (k + 1))).contractibleSpace
+    ⟨_, (stdSimplex.vertex (S := ℝ) (0 : Fin (k + 1))).2⟩
+
+theorem isClosed_simplexBoundary (k : ℕ) : IsClosed (simplexBoundary k) := by
+  have : simplexBoundary k = ⋃ i : Fin (k + 1), {x : Simplex k | x i = 0} := by
+    ext x
+    simp [simplexBoundary]
+  rw [this]
+  exact isClosed_iUnion_of_finite fun i =>
+    isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const
+
+instance simplexBoundary_compactSpace (k : ℕ) : CompactSpace (simplexBoundary k) :=
+  isCompact_iff_compactSpace.mp (isClosed_simplexBoundary k).isCompact
+
+/-- The radial projection of the boundary of the simplex from its barycentre. -/
+def boundaryRadial (n : ℕ) : C(simplexBoundary (n + 2), SphereHomology.UnitSphere (n + 1)) :=
+  (radial (n + 1) (bary (n + 2))).comp
+    (pairRestrict (stdMap (n + 2)) (simplexBoundary_mapsTo_std n))
+
+theorem stdMap_sub_bary_apply (k : ℕ) (x : Simplex k) (j : Fin k) :
+    (stdMap k x - bary k) j = x j.succ - 1 / (k + 1) := by
+  rw [PiLp.sub_apply, stdMap_apply, bary_apply]
+
+theorem boundaryRadial_apply (n : ℕ) (x : simplexBoundary (n + 2)) :
+    (boundaryRadial n x : E (n + 2)) =
+      ‖stdMap (n + 2) x - bary (n + 2)‖⁻¹ • (stdMap (n + 2) x - bary (n + 2)) :=
+  rfl
+
+/-- Coordinates relative to the barycentre sum to zero. -/
+theorem sum_sub_bary_coord (k : ℕ) (x : Simplex k) :
+    ∑ i : Fin (k + 1), (x i - 1 / ((k : ℝ) + 1)) = 0 := by
+  rw [Finset.sum_sub_distrib, stdSimplex.sum_eq_one x, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul]
+  push_cast
+  field_simp
+  ring
+
+/-- Two points of the simplex whose differences from the barycentre are proportional by `s`
+in the last `k` coordinates are proportional by `s` in all coordinates. -/
+theorem coord_sub_bary_of_succ (k : ℕ) (x x' : Simplex k) (s : ℝ)
+    (h : ∀ j : Fin k, x j.succ - 1 / ((k : ℝ) + 1) = s * (x' j.succ - 1 / ((k : ℝ) + 1))) :
+    ∀ i : Fin (k + 1), x i - 1 / ((k : ℝ) + 1) = s * (x' i - 1 / ((k : ℝ) + 1)) := by
+  have h1 := sum_sub_bary_coord k x
+  have h2 := sum_sub_bary_coord k x'
+  rw [Fin.sum_univ_succ] at h1 h2
+  intro i
+  cases i using Fin.cases with
+  | zero =>
+    have : ∑ j : Fin k, (x j.succ - 1 / ((k : ℝ) + 1)) =
+        s * ∑ j : Fin k, (x' j.succ - 1 / ((k : ℝ) + 1)) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j _ => h j
+    have h3 : s * (x' 0 - 1 / ((k : ℝ) + 1)) +
+        s * ∑ j : Fin k, (x' j.succ - 1 / ((k : ℝ) + 1)) = 0 := by
+      rw [← mul_add, h2, mul_zero]
+    linarith
+  | succ j => exact h j
+
+/-- The radial projection of `∂Δᵏ` is injective. -/
+theorem boundaryRadial_injective (n : ℕ) : Function.Injective (boundaryRadial n) := by
+  intro x x' h
+  set c : ℝ := 1 / ((n + 2 : ℕ) + 1) with hc
+  have hc0 : 0 < c := by positivity
+  set v := stdMap (n + 2) x - bary (n + 2)
+  set v' := stdMap (n + 2) x' - bary (n + 2)
+  have hv : v ≠ 0 := sub_ne_zero.mpr (simplexBoundary_mapsTo_std n x.2)
+  have hv' : v' ≠ 0 := sub_ne_zero.mpr (simplexBoundary_mapsTo_std n x'.2)
+  have hnv : 0 < ‖v‖ := norm_pos_iff.mpr hv
+  have hnv' : 0 < ‖v'‖ := norm_pos_iff.mpr hv'
+  have h' : ‖v‖⁻¹ • v = ‖v'‖⁻¹ • v' := by
+    have := congrArg (fun z : SphereHomology.UnitSphere (n + 1) => (z : E (n + 2))) h
+    simpa only [boundaryRadial_apply] using this
+  set s := ‖v‖ / ‖v'‖ with hsdef
+  have hs : 0 < s := div_pos hnv hnv'
+  have hvs : v = s • v' := by
+    have := congrArg (fun z => ‖v‖ • z) h'
+    simp only [smul_smul, mul_inv_cancel₀ hnv.ne', one_smul] at this
+    rw [this, hsdef, div_eq_mul_inv]
+  have hj : ∀ j : Fin (n + 2), (x : Simplex (n + 2)) j.succ - c =
+      s * ((x' : Simplex (n + 2)) j.succ - c) := by
+    intro j
+    have := congrArg (fun z : E (n + 2) => z j) hvs
+    simp only [v, v', PiLp.smul_apply, smul_eq_mul, stdMap_sub_bary_apply] at this
+    exact this
+  have hall := coord_sub_bary_of_succ (n + 2) x x' s hj
+  obtain ⟨i₀, hi₀⟩ := x.2
+  obtain ⟨i₁, hi₁⟩ := x'.2
+  have e0 := hall i₀
+  have e1 := hall i₁
+  rw [hi₀] at e0
+  rw [hi₁] at e1
+  have hx0 : 0 ≤ (x' : Simplex (n + 2)) i₀ := ((x' : Simplex (n + 2)).2.1 i₀)
+  have hx1 : 0 ≤ (x : Simplex (n + 2)) i₁ := ((x : Simplex (n + 2)).2.1 i₁)
+  have hs1 : s = 1 := by
+    apply le_antisymm
+    · nlinarith
+    · nlinarith
+  apply Subtype.ext
+  apply Subtype.ext
+  funext i
+  have := hall i
+  rw [hs1, one_mul] at this
+  exact sub_left_injective this
+
+/-- The radial projection of `∂Δᵏ` is surjective: the ray from the barycentre in each
+direction leaves the simplex through its boundary. -/
+theorem boundaryRadial_surjective (n : ℕ) : Function.Surjective (boundaryRadial n) := by
+  intro u
+  set c : ℝ := 1 / ((n + 2 : ℕ) + 1) with hc
+  have hc0 : 0 < c := by positivity
+  let a : Fin (n + 2 + 1) → ℝ := Fin.cons (-(∑ j, (u : E (n + 2)) j)) fun j => (u : E (n + 2)) j
+  have ha0 : a 0 = -(∑ j, (u : E (n + 2)) j) := rfl
+  have has : ∀ j : Fin (n + 2), a j.succ = (u : E (n + 2)) j := fun j => rfl
+  have hsum : ∑ i, a i = 0 := by
+    rw [Fin.sum_univ_succ, ha0]
+    simp only [has]
+    ring
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_max_image Finset.univ (fun i => -a i) Finset.univ_nonempty
+  set m := -a i₀ with hm
+  have hm0 : 0 < m := by
+    by_contra hle
+    push Not at hle
+    have hnn : ∀ i ∈ Finset.univ, 0 ≤ a i := fun i hi => by linarith [hi₀ i hi]
+    have hz := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hsum
+    have hu0 : (u : E (n + 2)) = 0 := by
+      ext j
+      have := hz j.succ (Finset.mem_univ _)
+      rw [has] at this
+      simp at this
+      exact this
+    have hu1 : ‖(u : E (n + 2))‖ = 1 := mem_sphere_zero_iff_norm.mp u.2
+    rw [hu0, norm_zero] at hu1
+    exact zero_ne_one hu1
+  set t := c / m with ht
+  have ht0 : 0 < t := div_pos hc0 hm0
+  have hnonneg : ∀ i, 0 ≤ c + t * a i := by
+    intro i
+    have h1 : -a i ≤ m := hi₀ i (Finset.mem_univ _)
+    have h2 : t * m = c := by rw [ht]; field_simp
+    nlinarith
+  have hsum1 : ∑ i, (c + t * a i) = 1 := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hsum, mul_zero, add_zero, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hc]
+    push_cast
+    field_simp
+  let x : Simplex (n + 2) := ⟨fun i => c + t * a i, hnonneg, hsum1⟩
+  have hxb : x ∈ simplexBoundary (n + 2) := by
+    refine ⟨i₀, ?_⟩
+    change c + t * a i₀ = 0
+    have h2 : t * m = c := by rw [ht]; field_simp
+    rw [hm] at h2
+    linarith
+  refine ⟨⟨x, hxb⟩, ?_⟩
+  have hv : stdMap (n + 2) x - bary (n + 2) = t • (u : E (n + 2)) := by
+    ext j
+    rw [stdMap_sub_bary_apply, PiLp.smul_apply, smul_eq_mul]
+    change c + t * a j.succ - _ = _
+    rw [has, hc]
+    push_cast
+    ring
+  have hu1 : ‖(u : E (n + 2))‖ = 1 := mem_sphere_zero_iff_norm.mp u.2
+  apply Subtype.ext
+  rw [boundaryRadial_apply]
+  change ‖stdMap (n + 2) x - bary (n + 2)‖⁻¹ • (stdMap (n + 2) x - bary (n + 2)) = _
+  rw [hv, norm_smul, hu1, mul_one, Real.norm_eq_abs, abs_of_pos ht0, smul_smul,
+    inv_mul_cancel₀ ht0.ne', one_smul]
+
+/-- The radial projection of `∂Δᵏ` is a homeomorphism onto the sphere, hence induces
+isomorphisms on homology. -/
+theorem boundaryRadial_homology_bijective (n k : ℕ) :
+    Function.Bijective (singularHomologyMap (boundaryRadial n) k) := by
+  let h := (boundaryRadial n).continuous.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective _ ⟨boundaryRadial_injective n, boundaryRadial_surjective n⟩)
+  have hh : (h : C(simplexBoundary (n + 2), SphereHomology.UnitSphere (n + 1))) =
+      boundaryRadial n := by
+    ext
+    rfl
+  rw [← hh]
+  exact (SingularHomology.homeomorphHomologyEquiv h k).bijective
+
+/-- **The comparison `H_{n+2}(Δ, ∂Δ) → H_{n+2}(ℝⁿ⁺², ℝⁿ⁺² ∖ b)` is bijective** (five lemma:
+both spaces are contractible, and `∂Δ → ℝⁿ⁺² ∖ b` is a homology isomorphism because its
+composite with the radial retraction is a homeomorphism `∂Δ ≅ Sⁿ⁺¹`). -/
+theorem simplexLocalComparison_bijective (n : ℕ) :
+    Function.Bijective
+      (relativeHomologyMap (stdMap (n + 2)) (simplexBoundary_mapsTo_std n) (n + 2)) := by
+  refine relativeHomologyMap_bijective_of_bijective _ _
+    (fun k => singularHomologyMap_bijective_of_contractible _ k) (fun k => ?_) (n + 2)
+  have h := boundaryRadial_homology_bijective n k
+  rw [boundaryRadial, SingularHomology.singularHomologyMap_comp, LinearMap.coe_comp] at h
+  exact (Function.Bijective.of_comp_iff' (radial_bijective n (bary (n + 2)) k) _).mp h
+
+/-- **The identity simplex generates `H_{n+2}(Δⁿ⁺², ∂Δⁿ⁺²) ≅ ℤ`.** -/
+theorem span_identitySimplexClass (n : ℕ) :
+    Submodule.span ℤ {identitySimplexClass n} = ⊤ := by
+  have h := span_stdClass (n + 1)
+  rw [← identitySimplexClass_to_stdClass n] at h
+  exact (span_singleton_eq_top_iff_of_linearEquiv
+    (LinearEquiv.ofBijective _ (simplexLocalComparison_bijective n)) _).mp h
+
+end IdentitySimplex
+
 end SimplexGenerator
 
 end

@@ -1821,6 +1821,165 @@ theorem torusOrientation_local (x : Euclidean4) (k : ℤ) : torusOrientation.loc
 
 end TorusOrientation
 
+/-! ### Orientations of `ℝⁿ` under isotopies, and the legacy orientations -/
+
+section EuclideanIsotopy
+
+open Set ManifoldOrientation
+
+/-- Maps of pairs `(X, A) → (Y, B)` whose restrictions `A → B` are homotopic induce the same map on
+relative homology in positive degree when the homology of `Y` vanishes there (the connecting map
+of `(Y, B)` is then injective). -/
+theorem relativeHomologyMap_eq_of_homotopy {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f g : C(X, Y)) {A : Set X} {B : Set Y} (hf : MapsTo f A B) (hg : MapsTo g A B)
+    (H : (pairRestrict f hf).Homotopy (pairRestrict g hg)) (m : ℕ)
+    (hY : Subsingleton (SingularHomology Y (m + 1))) :
+    relativeHomologyMap f hf (m + 1) = relativeHomologyMap g hg (m + 1) := by
+  apply LinearMap.ext
+  intro a
+  apply pairConnecting_injective B m hY
+  have e1 := LinearMap.congr_fun (pairConnecting_naturality f hf m) a
+  have e2 := LinearMap.congr_fun (pairConnecting_naturality g hg m) a
+  simp only [LinearMap.comp_apply] at e1 e2
+  rw [← e1, ← e2, SingularHomology.homotopy_homologyMap H m]
+
+/-- **Homeomorphisms of `ℝⁿ` isotopic to the identity through maps of pairs preserve every
+orientation**: if `F` is a homotopy from the identity to `e` carrying the complement of a compact
+`K₁` into the complement of `K₂ ⊆ K₁`, with `x ∈ K₁` and `e x ∈ K₂`, then `e` carries `μ` at `x`
+to `μ` at `e x`. -/
+theorem homeomorph_cls_of_homotopy {n : ℕ} (hn : 2 ≤ n)
+    (μ : ManifoldOrientation.Orientation (EuclideanSpace ℝ (Fin n)) n)
+    (e : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)) (x : EuclideanSpace ℝ (Fin n))
+    {K₁ K₂ : Set (EuclideanSpace ℝ (Fin n))} (hK₁ : IsCompact K₁) (hK : K₂ ⊆ K₁) (hx : x ∈ K₁)
+    (hex : e x ∈ K₂) (F : C(unitInterval × EuclideanSpace ℝ (Fin n), EuclideanSpace ℝ (Fin n)))
+    (hF0 : ∀ y, F (0, y) = y) (hF1 : ∀ y, F (1, y) = e y)
+    (hF : ∀ t y, y ∉ K₁ → F (t, y) ∉ K₂) :
+    localHomologyHomeomorphEquiv e x n (μ.cls x) = μ.cls (e x) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨α, hα⟩ := (LocalToGlobal.of_isCompact hn hK₁).exists_of_consistent μ.cls
+    μ.isLocallyConsistent
+  have hmap : MapsTo
+      (e : C(EuclideanSpace ℝ (Fin (m + 1)), EuclideanSpace ℝ (Fin (m + 1)))) K₁ᶜ K₂ᶜ :=
+    fun y hy => by
+      have := hF 1 y hy
+      rw [hF1] at this
+      exact this
+  have hid : MapsTo (ContinuousMap.id _) K₁ᶜ K₂ᶜ := fun y hy => compl_subset_compl.mpr hK hy
+  let H : (pairRestrict (ContinuousMap.id _) hid).Homotopy
+      (pairRestrict (e : C(EuclideanSpace ℝ (Fin (m + 1)), EuclideanSpace ℝ (Fin (m + 1)))) hmap) :=
+    { toFun := fun p => ⟨F (p.1, p.2), hF p.1 p.2 p.2.2⟩
+      continuous_toFun := by fun_prop
+      map_zero_left := fun y => Subtype.ext (hF0 y)
+      map_one_left := fun y => Subtype.ext (hF1 y) }
+  have hsub : Subsingleton (SingularHomology (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :=
+    SingularHomology.contractible_homology_subsingleton _ (m + 1) (by omega)
+  have heq := relativeHomologyMap_eq_of_homotopy _ _ hid hmap H m hsub
+  have hxc : x ∉ K₁ᶜ := not_not.mpr hx
+  have hexc : e x ∉ K₁ᶜ := not_not.mpr (hK hex)
+  have hpt : MapsTo (e : C(EuclideanSpace ℝ (Fin (m + 1)), EuclideanSpace ℝ (Fin (m + 1))))
+      ({x}ᶜ) ({e x}ᶜ) := fun y hy h => hy (e.injective h)
+  have hnat := LinearMap.congr_fun (restriction_comp_relativeHomologyMap
+    (e : C(EuclideanSpace ℝ (Fin (m + 1)), EuclideanSpace ℝ (Fin (m + 1))))
+    (subset_compl_singleton_of_notMem hxc)
+    (subset_compl_singleton_of_notMem (show e x ∉ K₂ᶜ from not_not.mpr hex)) hmap hpt (m + 1)) α
+  simp only [LinearMap.comp_apply] at hnat
+  rw [← hα x hxc, ← hα (e x) hexc]
+  change relativeHomologyMap
+    (e : C(EuclideanSpace ℝ (Fin (m + 1)), EuclideanSpace ℝ (Fin (m + 1)))) hpt (m + 1) _ = _
+  rw [← hnat, ← heq, ← restriction_eq (compl_subset_compl.mpr hK) hid]
+  exact LinearMap.congr_fun (restriction_comp _ _ (m + 1)) α
+
+/-- **Translations preserve every orientation of `ℝⁿ`.** -/
+theorem translation_preserves_orientation {n : ℕ} (hn : 2 ≤ n)
+    (μ : ManifoldOrientation.Orientation (EuclideanSpace ℝ (Fin n)) n)
+    (v x : EuclideanSpace ℝ (Fin n)) :
+    localHomologyHomeomorphEquiv (Homeomorph.addRight v) x n (μ.cls x) = μ.cls (x + v) := by
+  have hv := norm_nonneg v
+  refine homeomorph_cls_of_homotopy hn μ (Homeomorph.addRight v) x
+    (K₁ := Metric.closedBall x (2 * ‖v‖ + 1)) (K₂ := Metric.closedBall x (‖v‖ + 1))
+    (isCompact_closedBall _ _) (Metric.closedBall_subset_closedBall (by linarith))
+    (Metric.mem_closedBall_self (by linarith)) ?_
+    ⟨fun p => p.2 + ((p.1 : ℝ)) • v, by fun_prop⟩ (fun y => by simp) (fun y => by simp) ?_
+  · change dist (x + v) x ≤ ‖v‖ + 1
+    rw [dist_eq_norm, add_sub_cancel_left]
+    linarith
+  · intro t y hy
+    simp only [Metric.mem_closedBall, not_le, ContinuousMap.coe_mk] at hy ⊢
+    have ht : ‖((t : ℝ)) • v‖ ≤ ‖v‖ := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg t.2.1]
+      exact mul_le_of_le_one_left hv t.2.2
+    have := dist_triangle y (y + ((t : ℝ)) • v) x
+    rw [dist_self_add_right] at this
+    linarith
+
+/-- **Linear isomorphisms joined to the identity by a path of linear isomorphisms preserve every
+orientation of `ℝⁿ`.** -/
+theorem linearPath_preserves_orientation {n : ℕ} (hn : 2 ≤ n)
+    (μ : ManifoldOrientation.Orientation (EuclideanSpace ℝ (Fin n)) n)
+    (A : (EuclideanSpace ℝ (Fin n)) ≃L[ℝ] (EuclideanSpace ℝ (Fin n)))
+    (P : Path (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n))) A.toContinuousLinearMap)
+    (hP : ∀ t, Function.Bijective (P t)) (x : EuclideanSpace ℝ (Fin n)) :
+    localHomologyHomeomorphEquiv A.toHomeomorph x n (μ.cls x) = μ.cls (A x) := by
+  -- a uniform lower bound `‖P t y‖ ≥ c ‖y‖`
+  have hcont : Continuous fun p : unitInterval × EuclideanSpace ℝ (Fin n) => P p.1 p.2 :=
+    (P.continuous.comp continuous_fst).clm_apply continuous_snd
+  have hS : IsCompact
+      ((Set.univ : Set unitInterval) ×ˢ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :=
+    isCompact_univ.prod (isCompact_sphere _ _)
+  have hne : ((Set.univ : Set unitInterval) ×ˢ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1).Nonempty := by
+    refine ⟨(0, EuclideanSpace.single ⟨0, by omega⟩ 1), mem_univ _, ?_⟩
+    simp
+  obtain ⟨p₀, hp₀, hmin⟩ := hS.exists_isMinOn hne (hcont.norm.continuousOn)
+  set c := ‖P p₀.1 p₀.2‖ with hc
+  have hc0 : 0 < c := by
+    rw [hc, norm_pos_iff]
+    intro h0
+    have h1 : P p₀.1 p₀.2 = P p₀.1 0 := by rw [h0, map_zero]
+    have h2 := (hP p₀.1).1 h1
+    have : ‖p₀.2‖ = 1 := by simpa using hp₀.2
+    rw [h2, norm_zero] at this
+    exact zero_ne_one this
+  have hbound : ∀ t (y : EuclideanSpace ℝ (Fin n)), c * ‖y‖ ≤ ‖P t y‖ := by
+    intro t y
+    rcases eq_or_ne y 0 with rfl | hy
+    · simp
+    have hyn : 0 < ‖y‖ := norm_pos_iff.mpr hy
+    have hu : (t, ‖y‖⁻¹ • y) ∈ (Set.univ : Set unitInterval) ×ˢ
+        Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 := by
+      refine ⟨mem_univ _, ?_⟩
+      rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hyn.ne']
+    have h3 := isMinOn_iff.mp hmin _ hu
+    dsimp only at h3
+    rw [map_smul, norm_smul, norm_inv, norm_norm] at h3
+    calc c * ‖y‖ ≤ (‖y‖⁻¹ * ‖P t y‖) * ‖y‖ := by gcongr
+      _ = ‖P t y‖ := by field_simp
+  set R₂ := ‖A x‖ + 1
+  set R₁ := max (max (R₂ / c) R₂) ‖x‖
+  refine homeomorph_cls_of_homotopy hn μ A.toHomeomorph x
+    (K₁ := Metric.closedBall 0 R₁) (K₂ := Metric.closedBall 0 R₂)
+    (isCompact_closedBall _ _) (Metric.closedBall_subset_closedBall (le_max_of_le_left
+      (le_max_right _ _))) (by simp [R₁]) (by simp [R₂]) ⟨fun p => P p.1 p.2, hcont⟩
+    (fun y => by simp) (fun y => by simp) ?_
+  intro t y hy
+  simp only [Metric.mem_closedBall, dist_zero_right, not_le, ContinuousMap.coe_mk] at hy ⊢
+  have h1 : R₂ / c < ‖y‖ := lt_of_le_of_lt (le_trans (le_max_left _ _) (le_max_left _ _)) hy
+  have h2 : R₂ < c * ‖y‖ := by
+    rw [div_lt_iff₀ hc0] at h1
+    linarith
+  exact lt_of_lt_of_le h2 (hbound t y)
+
+/-- A legacy orientation (by local generators) as an orientation by local homology classes. -/
+def orientationFromLegacy (M : Type) [TopologicalSpace M] (n : ℕ) [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    (o : OrientedManifoldCohomology.Orientation (TopCat.of M) n) :
+    ManifoldOrientation.Orientation M n :=
+  { cls := OrientedManifoldCohomology.orientationClass o,
+    isGenerator := OrientedManifoldCohomology.isGenerator_orientationClass o,
+    isLocallyConsistent := OrientedManifoldCohomology.isLocallyConsistent_orientationClass o }
+
+end EuclideanIsotopy
+
 end OrientedManifoldCohomology
 
 end
