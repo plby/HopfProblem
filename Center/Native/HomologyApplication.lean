@@ -216,3 +216,57 @@ attribute [local instance] nativeParabolicDeckAction
 
 end Center.Native.Homology
 attribute [local instance] Center.Native.Homology.nativeParabolicDeckAction
+
+namespace Center.Native.Homology
+
+/-- A quotient covering for a group action stays a quotient covering for an isomorphic group
+acting through the isomorphism. -/
+private theorem isQuotientCoveringMap_of_mulEquiv {E Y H K : Type*} [TopologicalSpace E]
+    [TopologicalSpace Y] [Group H] [Group K] {f : E → Y} [MulAction K E]
+    (hf : IsQuotientCoveringMap f K) (φ : H ≃* K) [MulAction H E]
+    (hact : ∀ (h : H) (e : E), h • e = φ h • e) : IsQuotientCoveringMap f H where
+  __ := hf.toIsQuotientMap
+  continuous_const_smul h := by
+    simpa only [hact] using hf.toContinuousConstSMul.continuous_const_smul (φ h)
+  apply_eq_iff_mem_orbit {e₁ e₂} := by
+    rw [hf.apply_eq_iff_mem_orbit]
+    constructor
+    · rintro ⟨k, hk⟩
+      refine ⟨φ.symm k, ?_⟩
+      show φ.symm k • e₂ = e₁
+      rw [hact, MulEquiv.apply_symm_apply]
+      exact hk
+    · rintro ⟨h, hh⟩
+      refine ⟨φ h, ?_⟩
+      show φ h • e₂ = e₁
+      rw [← hact]
+      exact hh
+  disjoint e := by
+    obtain ⟨U, hU, hU'⟩ := hf.disjoint e
+    refine ⟨U, hU, fun h hne => φ.injective ?_⟩
+    rw [map_one]
+    apply hU'
+    simpa only [hact] using hne
+
+/-- The projection `p = h ∘ p₀ : E → B° ≅ U` of the universal cover to the regular open. -/
+def nativeParabolicProjection : NativeParabolicCover → regularOpen :=
+  regularBaseHomeo ∘ RiemannSurface.pathCoverProjection (regularMk nativeMarkingBasepoint)
+
+attribute [local instance] RiemannSurface.prependAction in
+/-- `p : E → U` is a principal `F₂`-cover for the marked deck action. -/
+theorem nativeParabolicCovering :
+    IsQuotientCoveringMap nativeParabolicProjection (FreeGroup (Fin 2)) := by
+  let _ := PeriodConvention.regularBaseAtlas.charts
+  have : ConnectedSpace regularBase :=
+    isQuotientCoveringMap_regularMk.surjective.connectedSpace
+      isQuotientCoveringMap_regularMk.continuous
+  have h := RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+    (regularMk nativeMarkingBasepoint)
+  exact (isQuotientCoveringMap_of_mulEquiv h nativeTraversalMarking.val
+    (fun _ _ => rfl)).homeomorph_comp regularBaseHomeo
+
+/-- The base lift `e₀ ∈ E`, the constant path class at `b`. -/
+def nativeParabolicBasepoint : NativeParabolicCover :=
+  RiemannSurface.pathCoverBase (regularMk nativeMarkingBasepoint)
+
+end Center.Native.Homology
