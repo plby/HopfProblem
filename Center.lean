@@ -232,6 +232,9 @@ import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Realization.Integral
+import Center.Native.Realization.PeriodConvention
+import Center.Native.Realization.CanonicalCap
+import Center.Native.Realization.Analytic
 
 /-!
 # `Center`: material specific to the center construction

@@ -1002,6 +1002,13 @@ import Lib.Geometry.Complex.Cusp.MarkedGerm
 import Lib.Geometry.Complex.Cusp.MarkedInput
 import Lib.Geometry.Complex.Cusp.MarkedOpen
 import Lib.Geometry.Complex.Affine.Realization
+import Lib.Geometry.Complex.Toric.Quotient
+import Lib.Geometry.Complex.Cusp.WholeAttachment
+import Lib.Geometry.Complex.Cusp.MarkedCap
+import Lib.Geometry.Complex.PeriodFiniteJet
+import Lib.Geometry.Complex.Cusp.Assembly
+import Lib.Geometry.Complex.Cusp.MarkedAttachment
+import Lib.Geometry.Complex.Cusp.MarkedAssembly
 
 /-!
 # Reusable V10 Section 6 library

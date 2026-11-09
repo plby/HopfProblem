@@ -800,3 +800,161 @@ Center.Native.Complex.periodTotalAtlas : Center.Native.Complex.PeriodInput →
           SecondCountableTopology (MulAction.orbitRel.Quotient G M) ∧
             ∀ (y : MulAction.orbitRel.Quotient G M), Nat.card { x // ⟦x⟧ = y } = Nat.card G
 ```
+
+## B06 reused suppliers (22 names, all resolve at the working head)
+
+```text
+Center.Native.Complex.CuspFilling.NativeAttachment : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+@Center.Native.Complex.CuspFilling.NativeCompletion : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} → Center.Native.Complex.CuspFilling.NativeAttachment c hc → Type
+@Center.Native.Complex.CuspFilling.completionProjection : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (A : Center.Native.Complex.CuspFilling.NativeAttachment c hc) →
+      Center.Native.Complex.CuspFilling.NativeCompletion A → Center.Native.CompactBase
+Center.Native.Complex.CuspFilling.nativeEndOpen_exists_rep : ∀ (δ : ℝ),
+  0 < δ →
+    ∀ (y : ↥(Center.Native.Complex.CuspFilling.nativeEndOpen δ)),
+      ∃ z x, 1 / δ < (Center.Native.Complex.cuspParameter z).im ∧ Center.Native.openCenterMk (z, x) = ↑y
+Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem : ∀ (δ : ℝ),
+  0 < δ →
+    δ < 1 →
+      ∀ (z : UpperHalfPlane) (x : Center.Native.E 4),
+        1 / δ < (Center.Native.Complex.cuspParameter z).im →
+          Center.Native.openCenterMk (z, x) ∈ Center.Native.Complex.CuspFilling.nativeEndOpen δ
+@ComplexGeometry.CuspFilling.BlockSignReindex.actions_neg : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (a : ℝ) (m : Fin g → ℤ) (x : ComplexGeometry.ToricTube P.fan ⋯ ρ),
+  (ComplexGeometry.correctedToricAction (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P).fan ⋯
+        (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P).block
+        (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P).shears ρ
+        (ComplexGeometry.CuspFilling.correctionUnits
+          (ComplexGeometry.CuspFilling.scaledCorrection (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C)
+            a)
+          ρ hρ)
+        m)
+      x =
+    (ComplexGeometry.correctedToricAction P.fan ⋯ P.block P.shears ρ
+        (ComplexGeometry.CuspFilling.correctionUnits (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ) (-m))
+      x
+@ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : ρ ≤ C.radius) →
+            (a : ℝ) →
+              ComplexGeometry.CuspFilling.Filled (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+                  (ComplexGeometry.CuspFilling.scaledCorrection
+                    (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) a)
+                  ρ hρ ≃ₜ
+                ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ
+@ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_bihol : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (ε : ℝ) (A : ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε)
+  (A' :
+    ComplexGeometry.CuspFilling.FillingData (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+      (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) ρ hρ ε)
+  (a : ℝ) (ha : a ∈ Set.Icc (-ε) (1 + ε)),
+  ComplexGeometry.Bihol (A'.atlas a ha).charts (A.atlas a ha).charts
+    (ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock P C ρ hρ a)
+@ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_height : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (a : ℝ)
+  (x :
+    ComplexGeometry.CuspFilling.Filled (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+      (ComplexGeometry.CuspFilling.scaledCorrection (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) a) ρ
+      hρ),
+  ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ
+      ((ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock P C ρ hρ a) x) =
+    ComplexGeometry.CuspFilling.filledHeight (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+      (ComplexGeometry.CuspFilling.scaledCorrection (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) a) ρ
+      hρ x
+@ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_mk : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (a : ℝ) (x : ComplexGeometry.ToricTube P.fan ⋯ ρ),
+  (ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock P C ρ hρ a)
+      (ComplexGeometry.CuspFilling.filledMk (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+        (ComplexGeometry.CuspFilling.scaledCorrection (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) a)
+        ρ hρ x) =
+    ComplexGeometry.CuspFilling.filledMk P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ x
+@ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_realPeriod : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (a : ℝ) (ζ : ℂ) (hζ : ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ < ρ) (n m : Fin g → ℝ),
+  (ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock P C ρ hρ a)
+      (ComplexGeometry.CuspFilling.realPeriodPoint (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P)
+        (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) ρ hρ a ζ hζ n m) =
+    ComplexGeometry.CuspFilling.realPeriodPoint P C ρ hρ a ζ hζ n (-m)
+@ComplexGeometry.CuspFilling.BlockSignReindex.orbitRel_neg : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (a : ℝ) (x y : ComplexGeometry.ToricTube P.fan ⋯ ρ),
+  (MulAction.orbitRel (Multiplicative (Fin g → ℤ))
+        (ComplexGeometry.ToricTube (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P).fan ⋯ ρ))
+      x y ↔
+    (MulAction.orbitRel (Multiplicative (Fin g → ℤ)) (ComplexGeometry.ToricTube P.fan ⋯ ρ)) x y
+@ComplexGeometry.CuspFilling.BlockSignReindex.periodMatrix_neg : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (a : ℝ) (ζ : ℂ),
+  ComplexGeometry.CuspFilling.periodMatrix (ComplexGeometry.CuspFilling.BlockSignReindex.negBlock P).block
+      (ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection C) a ζ =
+    -ComplexGeometry.CuspFilling.periodMatrix P.block C a ζ
+@ComplexGeometry.CuspFilling.Filled : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → ρ ≤ C.radius → Type u_1
+@ComplexGeometry.CuspFilling.FillingData : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → ρ ≤ C.radius → ℝ → Type u_1
+@ComplexGeometry.CuspFilling.filledHeight : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) → (hρ : ρ ≤ C.radius) → ComplexGeometry.CuspFilling.Filled P C ρ hρ → ↑(Metric.ball 0 ρ)
+@ComplexGeometry.CuspFilling.filledMk : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : ρ ≤ C.radius) → ComplexGeometry.ToricTube P.fan ⋯ ρ → ComplexGeometry.CuspFilling.Filled P C ρ hρ
+@ComplexGeometry.CuspFilling.punctured_uniformization : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (ε : ℝ) (F : ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε) (a : ℝ)
+  (ha : a ∈ Set.Icc (-ε) (1 + ε)),
+  let D := ComplexGeometry.CuspFilling.restrictedPeriods P C ρ hρ ε F a ha;
+  ∃ e,
+    ComplexGeometry.Bihol (ComplexGeometry.cuspLogAtlas D).charts inferInstance e ∧
+      ∀ (p : ↥(ComplexGeometry.LogStrip (ComplexGeometry.cuspHeight D)) × (Fin g → ℂ)),
+        ↑(e (ComplexGeometry.cuspLogMk D p)) =
+            ComplexGeometry.CuspFilling.filledMk P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ
+              (ComplexGeometry.CuspFilling.denseTorusPoint P ρ (ComplexGeometry.cuspExpPoint D p)) ∧
+          ↑(ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ
+                ↑(e (ComplexGeometry.cuspLogMk D p))) =
+            Complex.exp (2 * ↑Real.pi * Complex.I * ↑p.1)
+@ComplexGeometry.affineCuspGauge_peripheral : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_1} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (Y : ℝ) (P : ℂ → E →L[ℂ] F),
+      DifferentiableOn ℂ P ↑(ComplexGeometry.logStripOpen Y) →
+        (∀ s ∈ ComplexGeometry.logStripOpen Y, ∀ (x : E), (P (s + 1)) (x + N x) = (P s) x) →
+          have A := fun s => (P s) (ComplexGeometry.affineCuspPolynomial N d s);
+          ∃ (hA : DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y)),
+            (∀ (s : ↥(ComplexGeometry.LogStrip Y)) (v : F),
+                (ComplexGeometry.logarithmicTranslation Y A hA) (⟨↑s + 1, ⋯⟩, v + (P (↑s + 1)) d) =
+                  (⟨↑s + 1, ⋯⟩, v - A ↑s)) ∧
+              ComplexGeometry.Bihol (ComplexGeometry.gaugeOrbitAtlas Y A hA).charts
+                (ComplexGeometry.gaugeOrbitAtlas Y (fun x => 0) ⋯).charts
+                (ComplexGeometry.logarithmicTranslationQuotient Y A hA)
+@ComplexGeometry.affineCuspGauge_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (P : ℂ → E →L[ℂ] F),
+      (∀ (s : ℂ) (x : E), (P (s + 1)) (x + N x) = (P s) x) →
+        ∀ (s : ℂ) (x : E),
+          (P (s + 1)) (x + N x + d) - (P (s + 1)) (ComplexGeometry.affineCuspPolynomial N d (s + 1)) =
+            (P s) x - (P s) (ComplexGeometry.affineCuspPolynomial N d s)
+@ComplexGeometry.affineCuspPolynomial : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → E → ℂ → E
+@ComplexGeometry.logarithmicTranslationQuotient_biholomorphic : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℂ F] (Y : ℝ) (A : ℂ → F) (hA : DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y)),
+  ComplexGeometry.Bihol (ComplexGeometry.gaugeOrbitAtlas Y A hA).charts
+    (ComplexGeometry.gaugeOrbitAtlas Y (fun x => 0) ⋯).charts (ComplexGeometry.logarithmicTranslationQuotient Y A hA)
+```

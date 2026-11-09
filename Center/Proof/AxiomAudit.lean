@@ -230,6 +230,9 @@ import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Realization.Integral
+import Center.Native.Realization.PeriodConvention
+import Center.Native.Realization.CanonicalCap
+import Center.Native.Realization.Analytic
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6071,3 +6074,109 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms RealizationFunctor.Native.splittingEvaluation_coherence
 #check @RealizationFunctor.Native.splittingEvaluation_smooth
 #print axioms RealizationFunctor.Native.splittingEvaluation_smooth
+
+/-! ## `Center.Native.Realization.PeriodConvention`, `Center.Native.Realization.CanonicalCap`, `Center.Native.Realization.Analytic` (realization functor B06) -/
+#check @RealizationFunctor.Native.native_label_inversion
+#print axioms RealizationFunctor.Native.native_label_inversion
+#check @RealizationFunctor.Native.CanonicalRadius
+#print axioms RealizationFunctor.Native.CanonicalRadius
+#check @RealizationFunctor.Native.CanonicalRadius.mk
+#print axioms RealizationFunctor.Native.CanonicalRadius.mk
+#check @RealizationFunctor.Native.CanonicalRadius.radius
+#print axioms RealizationFunctor.Native.CanonicalRadius.radius
+#check @RealizationFunctor.Native.CanonicalRadius.positive
+#print axioms RealizationFunctor.Native.CanonicalRadius.positive
+#check @RealizationFunctor.Native.CanonicalRadius.smaller
+#print axioms RealizationFunctor.Native.CanonicalRadius.smaller
+#check @RealizationFunctor.Native.CanonicalRadius.less_one
+#print axioms RealizationFunctor.Native.CanonicalRadius.less_one
+#check @RealizationFunctor.Native.CanonicalRadius.physical_small
+#print axioms RealizationFunctor.Native.CanonicalRadius.physical_small
+#check @RealizationFunctor.Native.CanonicalRadius.free
+#print axioms RealizationFunctor.Native.CanonicalRadius.free
+#check @RealizationFunctor.Native.CanonicalRadius.proper
+#print axioms RealizationFunctor.Native.CanonicalRadius.proper
+#check @RealizationFunctor.Native.RadiusCap
+#print axioms RealizationFunctor.Native.RadiusCap
+#check @RealizationFunctor.Native.radiusHeight_invariant
+#print axioms RealizationFunctor.Native.radiusHeight_invariant
+#check @RealizationFunctor.Native.radiusCapHeight
+#print axioms RealizationFunctor.Native.radiusCapHeight
+#check @RealizationFunctor.Native.radiusCapAtlas
+#print axioms RealizationFunctor.Native.radiusCapAtlas
+#check @RealizationFunctor.Native.radiusCapAtlas_local
+#print axioms RealizationFunctor.Native.radiusCapAtlas_local
+#check @RealizationFunctor.Native.radiusCapPuncture
+#print axioms RealizationFunctor.Native.radiusCapPuncture
+#check @RealizationFunctor.Native.radiusCapHeight_mk
+#print axioms RealizationFunctor.Native.radiusCapHeight_mk
+#check @RealizationFunctor.Native.radiusCapPuncture_mk
+#print axioms RealizationFunctor.Native.radiusCapPuncture_mk
+#check @RealizationFunctor.Native.IntrinsicCap
+#print axioms RealizationFunctor.Native.IntrinsicCap
+#check @RealizationFunctor.Native.intrinsicHeight
+#print axioms RealizationFunctor.Native.intrinsicHeight
+#check @RealizationFunctor.Native.intrinsicHeight_mk
+#print axioms RealizationFunctor.Native.intrinsicHeight_mk
+#check @RealizationFunctor.Native.intrinsicCapAtlas
+#print axioms RealizationFunctor.Native.intrinsicCapAtlas
+#check @RealizationFunctor.Native.intrinsicAttachment
+#print axioms RealizationFunctor.Native.intrinsicAttachment
+#check @RealizationFunctor.Native.intrinsicAttachment_exponential
+#print axioms RealizationFunctor.Native.intrinsicAttachment_exponential
+#check @RealizationFunctor.Native.IntrinsicAssembly
+#print axioms RealizationFunctor.Native.IntrinsicAssembly
+#check @RealizationFunctor.Native.intrinsicAtlas
+#print axioms RealizationFunctor.Native.intrinsicAtlas
+#check @RealizationFunctor.Native.intrinsicCapProjection
+#print axioms RealizationFunctor.Native.intrinsicCapProjection
+#check @RealizationFunctor.Native.intrinsicCapProjection_values
+#print axioms RealizationFunctor.Native.intrinsicCapProjection_values
+#check @RealizationFunctor.Native.intrinsicProjection
+#print axioms RealizationFunctor.Native.intrinsicProjection
+#check @RealizationFunctor.Native.intrinsicAssembly_properties
+#print axioms RealizationFunctor.Native.intrinsicAssembly_properties
+#check @RealizationFunctor.Native.intrinsicShrinking
+#print axioms RealizationFunctor.Native.intrinsicShrinking
+#check @RealizationFunctor.Native.intrinsicShrinking_values
+#print axioms RealizationFunctor.Native.intrinsicShrinking_values
+#check @RealizationFunctor.Native.intrinsicShrinking_coherence
+#print axioms RealizationFunctor.Native.intrinsicShrinking_coherence
+#check @RealizationFunctor.Native.intrinsicAtlas_local
+#print axioms RealizationFunctor.Native.intrinsicAtlas_local
+#check @RealizationFunctor.Native.intrinsicCapInclusion
+#print axioms RealizationFunctor.Native.intrinsicCapInclusion
+#check @RealizationFunctor.Native.intrinsicCapInclusion_mk
+#print axioms RealizationFunctor.Native.intrinsicCapInclusion_mk
+#check @RealizationFunctor.Native.intrinsicShrinking_cap
+#print axioms RealizationFunctor.Native.intrinsicShrinking_cap
+#check @RealizationFunctor.Native.intrinsicPuncture
+#print axioms RealizationFunctor.Native.intrinsicPuncture
+#check @RealizationFunctor.Native.intrinsicPuncture_mk
+#print axioms RealizationFunctor.Native.intrinsicPuncture_mk
+#check @RealizationFunctor.Native.analyticBase
+#print axioms RealizationFunctor.Native.analyticBase
+#check @RealizationFunctor.Native.analyticBase_values
+#print axioms RealizationFunctor.Native.analyticBase_values
+#check @RealizationFunctor.Native.complexMarking
+#print axioms RealizationFunctor.Native.complexMarking
+#check @RealizationFunctor.Native.complexMarking_apply
+#print axioms RealizationFunctor.Native.complexMarking_apply
+#check @RealizationFunctor.Native.analyticInput
+#print axioms RealizationFunctor.Native.analyticInput
+#check @RealizationFunctor.Native.analyticInput_values
+#print axioms RealizationFunctor.Native.analyticInput_values
+#check @RealizationFunctor.Native.radiusOfGeneral
+#print axioms RealizationFunctor.Native.radiusOfGeneral
+#check @RealizationFunctor.Native.generalOpenEvaluation
+#print axioms RealizationFunctor.Native.generalOpenEvaluation
+#check @RealizationFunctor.Native.generalOpenEvaluation_mk
+#print axioms RealizationFunctor.Native.generalOpenEvaluation_mk
+#check @RealizationFunctor.Native.generalAssemblyEvaluation
+#print axioms RealizationFunctor.Native.generalAssemblyEvaluation
+#check @RealizationFunctor.Native.generalAssemblyEvaluation_values
+#print axioms RealizationFunctor.Native.generalAssemblyEvaluation_values
+#check @RealizationFunctor.Native.intrinsicRadiusComparison
+#print axioms RealizationFunctor.Native.intrinsicRadiusComparison
+#check @RealizationFunctor.Native.intrinsicRadiusComparison_values
+#print axioms RealizationFunctor.Native.intrinsicRadiusComparison_values

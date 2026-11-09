@@ -17795,3 +17795,215 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.AnalyticAssembly.openProjection_truncation
 #check @RealizationFunctor.PeriodRealization.effective_rotation_coordinate
 #print axioms RealizationFunctor.PeriodRealization.effective_rotation_coordinate
+
+/-! ## `Lib.Geometry.Complex.Toric.Quotient`, `Lib.Geometry.Complex.Cusp.WholeAttachment`, `Lib.Geometry.Complex.Cusp.MarkedCap`, `Lib.Geometry.Complex.Cusp.MarkedAttachment`, `Lib.Geometry.Complex.Cusp.Assembly`, `Lib.Geometry.Complex.Cusp.MarkedAssembly`, `Lib.Geometry.Complex.PeriodFiniteJet` (realization functor B06) -/
+#check @RealizationFunctor.AnalyticAssembly.Radius
+#print axioms RealizationFunctor.AnalyticAssembly.Radius
+#check @RealizationFunctor.AnalyticAssembly.Radius.mk
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.mk
+#check @RealizationFunctor.AnalyticAssembly.Radius.value
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.value
+#check @RealizationFunctor.AnalyticAssembly.Radius.positive
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.positive
+#check @RealizationFunctor.AnalyticAssembly.Radius.smaller
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.smaller
+#check @RealizationFunctor.AnalyticAssembly.Radius.cusp_small
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.cusp_small
+#check @RealizationFunctor.AnalyticAssembly.Radius.filling
+#print axioms RealizationFunctor.AnalyticAssembly.Radius.filling
+#check @RealizationFunctor.AnalyticAssembly.radius_exists
+#print axioms RealizationFunctor.AnalyticAssembly.radius_exists
+#check @RealizationFunctor.AnalyticAssembly.Cap
+#print axioms RealizationFunctor.AnalyticAssembly.Cap
+#check @RealizationFunctor.AnalyticAssembly.capHeight
+#print axioms RealizationFunctor.AnalyticAssembly.capHeight
+#check @RealizationFunctor.AnalyticAssembly.capAtlas
+#print axioms RealizationFunctor.AnalyticAssembly.capAtlas
+#check @RealizationFunctor.AnalyticAssembly.periods
+#print axioms RealizationFunctor.AnalyticAssembly.periods
+#check @RealizationFunctor.QuotientGeometry.Space
+#print axioms RealizationFunctor.QuotientGeometry.Space
+#check @RealizationFunctor.QuotientGeometry.height
+#print axioms RealizationFunctor.QuotientGeometry.height
+#check @RealizationFunctor.QuotientGeometry.height_mk
+#print axioms RealizationFunctor.QuotientGeometry.height_mk
+#check @RealizationFunctor.QuotientGeometry.atlas
+#print axioms RealizationFunctor.QuotientGeometry.atlas
+#check @RealizationFunctor.QuotientGeometry.atlas_local
+#print axioms RealizationFunctor.QuotientGeometry.atlas_local
+#check @RealizationFunctor.QuotientGeometry.atlas_unique
+#print axioms RealizationFunctor.QuotientGeometry.atlas_unique
+#check @RealizationFunctor.QuotientGeometry.puncturedAction
+#print axioms RealizationFunctor.QuotientGeometry.puncturedAction
+#check @RealizationFunctor.QuotientGeometry.punctureQuotient
+#print axioms RealizationFunctor.QuotientGeometry.punctureQuotient
+#check @RealizationFunctor.QuotientGeometry.punctureQuotient_mk
+#print axioms RealizationFunctor.QuotientGeometry.punctureQuotient_mk
+#check @RealizationFunctor.QuotientGeometry.height_unique
+#print axioms RealizationFunctor.QuotientGeometry.height_unique
+#check @RealizationFunctor.PeriodRealization.wholeCuspAttachment
+#print axioms RealizationFunctor.PeriodRealization.wholeCuspAttachment
+#check @RealizationFunctor.AnalyticAssembly.endOpen
+#print axioms RealizationFunctor.AnalyticAssembly.endOpen
+#check @RealizationFunctor.AnalyticAssembly.endOpen_eq
+#print axioms RealizationFunctor.AnalyticAssembly.endOpen_eq
+#check @RealizationFunctor.AnalyticAssembly.endMk
+#print axioms RealizationFunctor.AnalyticAssembly.endMk
+#check @RealizationFunctor.AnalyticAssembly.endMk_val
+#print axioms RealizationFunctor.AnalyticAssembly.endMk_val
+#check @RealizationFunctor.AnalyticAssembly.endMk_surjective
+#print axioms RealizationFunctor.AnalyticAssembly.endMk_surjective
+#check @RealizationFunctor.AnalyticAssembly.endAtlas
+#print axioms RealizationFunctor.AnalyticAssembly.endAtlas
+#check @RealizationFunctor.AnalyticAssembly.endAtlas_charts
+#print axioms RealizationFunctor.AnalyticAssembly.endAtlas_charts
+#check @RealizationFunctor.AnalyticAssembly.logarithmicIdentification
+#print axioms RealizationFunctor.AnalyticAssembly.logarithmicIdentification
+#check @RealizationFunctor.AnalyticAssembly.logarithmicIdentification_values
+#print axioms RealizationFunctor.AnalyticAssembly.logarithmicIdentification_values
+#check @RealizationFunctor.AnalyticAssembly.attachment
+#print axioms RealizationFunctor.AnalyticAssembly.attachment
+#check @RealizationFunctor.AnalyticAssembly.attachment_exponential
+#print axioms RealizationFunctor.AnalyticAssembly.attachment_exponential
+#check @RealizationFunctor.AnalyticAssembly.attachment_bihol
+#print axioms RealizationFunctor.AnalyticAssembly.attachment_bihol
+#check @RealizationFunctor.Completion.analyticAtlas
+#print axioms RealizationFunctor.Completion.analyticAtlas
+#check @RealizationFunctor.Completion.analyticAtlas_charts
+#print axioms RealizationFunctor.Completion.analyticAtlas_charts
+#check @RealizationFunctor.Completion.analyticProjection
+#print axioms RealizationFunctor.Completion.analyticProjection
+#check @RealizationFunctor.Completion.shrinkHomeomorph
+#print axioms RealizationFunctor.Completion.shrinkHomeomorph
+#check @RealizationFunctor.Completion.shrinkHomeomorph_values
+#print axioms RealizationFunctor.Completion.shrinkHomeomorph_values
+#check @RealizationFunctor.PeriodRealization.correctedCapMap
+#print axioms RealizationFunctor.PeriodRealization.correctedCapMap
+#check @RealizationFunctor.PeriodRealization.correctedCapMap_mk
+#print axioms RealizationFunctor.PeriodRealization.correctedCapMap_mk
+#check @RealizationFunctor.PeriodRealization.correctedCapMap_bihol
+#print axioms RealizationFunctor.PeriodRealization.correctedCapMap_bihol
+#check @RealizationFunctor.PeriodRealization.correctedCapMap_composition
+#print axioms RealizationFunctor.PeriodRealization.correctedCapMap_composition
+#check @RealizationFunctor.Completion.shrinkHomeomorph_bihol
+#print axioms RealizationFunctor.Completion.shrinkHomeomorph_bihol
+#check @RealizationFunctor.Completion.RestrictedSpace
+#print axioms RealizationFunctor.Completion.RestrictedSpace
+#check @RealizationFunctor.Completion.shrinkingComparison
+#print axioms RealizationFunctor.Completion.shrinkingComparison
+#check @RealizationFunctor.Completion.shrinkingComparison_coherence
+#print axioms RealizationFunctor.Completion.shrinkingComparison_coherence
+#check @RealizationFunctor.PeriodRealization.correctedCapRestriction
+#print axioms RealizationFunctor.PeriodRealization.correctedCapRestriction
+#check @RealizationFunctor.AnalyticAssembly.capProjection
+#print axioms RealizationFunctor.AnalyticAssembly.capProjection
+#check @RealizationFunctor.AnalyticAssembly.projections_overlap
+#print axioms RealizationFunctor.AnalyticAssembly.projections_overlap
+#check @RealizationFunctor.AnalyticAssembly.completion_obligations
+#print axioms RealizationFunctor.AnalyticAssembly.completion_obligations
+#check @RealizationFunctor.AnalyticAssembly.completion
+#print axioms RealizationFunctor.AnalyticAssembly.completion
+#check @RealizationFunctor.AnalyticAssembly.Space
+#print axioms RealizationFunctor.AnalyticAssembly.Space
+#check @RealizationFunctor.AnalyticAssembly.projection
+#print axioms RealizationFunctor.AnalyticAssembly.projection
+#check @RealizationFunctor.AnalyticAssembly.atlas
+#print axioms RealizationFunctor.AnalyticAssembly.atlas
+#check @RealizationFunctor.AnalyticAssembly.inOpen
+#print axioms RealizationFunctor.AnalyticAssembly.inOpen
+#check @RealizationFunctor.AnalyticAssembly.inCap
+#print axioms RealizationFunctor.AnalyticAssembly.inCap
+#check @RealizationFunctor.AnalyticAssembly.assembly_properties
+#print axioms RealizationFunctor.AnalyticAssembly.assembly_properties
+#check @RealizationFunctor.AnalyticAssembly.Iso
+#print axioms RealizationFunctor.AnalyticAssembly.Iso
+#check @RealizationFunctor.AnalyticAssembly.Iso.mk
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.mk
+#check @RealizationFunctor.AnalyticAssembly.Iso.marked
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.marked
+#check @RealizationFunctor.AnalyticAssembly.Iso.base_action
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.base_action
+#check @RealizationFunctor.AnalyticAssembly.Iso.cover_atlas
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.cover_atlas
+#check @RealizationFunctor.AnalyticAssembly.Iso.compact_atlas
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.compact_atlas
+#check @RealizationFunctor.AnalyticAssembly.Iso.base_projection
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.base_projection
+#check @RealizationFunctor.AnalyticAssembly.Iso.cusp_height
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.cusp_height
+#check @RealizationFunctor.AnalyticAssembly.Iso.cusp_map
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.cusp_map
+#check @RealizationFunctor.AnalyticAssembly.Iso.disc
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.disc
+#check @RealizationFunctor.AnalyticAssembly.Iso.periods
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.periods
+#check @RealizationFunctor.AnalyticAssembly.Iso.correction
+#print axioms RealizationFunctor.AnalyticAssembly.Iso.correction
+#check @RealizationFunctor.AnalyticAssembly.identity
+#print axioms RealizationFunctor.AnalyticAssembly.identity
+#check @RealizationFunctor.AnalyticAssembly.inverse
+#print axioms RealizationFunctor.AnalyticAssembly.inverse
+#check @RealizationFunctor.AnalyticAssembly.comp
+#print axioms RealizationFunctor.AnalyticAssembly.comp
+#check @RealizationFunctor.AnalyticAssembly.openMap
+#print axioms RealizationFunctor.AnalyticAssembly.openMap
+#check @RealizationFunctor.AnalyticAssembly.openMap_mk
+#print axioms RealizationFunctor.AnalyticAssembly.openMap_mk
+#check @RealizationFunctor.AnalyticAssembly.openMap_bihol
+#print axioms RealizationFunctor.AnalyticAssembly.openMap_bihol
+#check @RealizationFunctor.AnalyticAssembly.tubeTransport
+#print axioms RealizationFunctor.AnalyticAssembly.tubeTransport
+#check @RealizationFunctor.AnalyticAssembly.capMap
+#print axioms RealizationFunctor.AnalyticAssembly.capMap
+#check @RealizationFunctor.AnalyticAssembly.capMap_mk
+#print axioms RealizationFunctor.AnalyticAssembly.capMap_mk
+#check @RealizationFunctor.AnalyticAssembly.capMap_bihol
+#print axioms RealizationFunctor.AnalyticAssembly.capMap_bihol
+#check @RealizationFunctor.AnalyticAssembly.endMap
+#print axioms RealizationFunctor.AnalyticAssembly.endMap
+#check @RealizationFunctor.AnalyticAssembly.endMap_val
+#print axioms RealizationFunctor.AnalyticAssembly.endMap_val
+#check @RealizationFunctor.AnalyticAssembly.attachment_natural
+#print axioms RealizationFunctor.AnalyticAssembly.attachment_natural
+#check @RealizationFunctor.AnalyticAssembly.map
+#print axioms RealizationFunctor.AnalyticAssembly.map
+#check @RealizationFunctor.AnalyticAssembly.map_values
+#print axioms RealizationFunctor.AnalyticAssembly.map_values
+#check @RealizationFunctor.AnalyticAssembly.map_identity
+#print axioms RealizationFunctor.AnalyticAssembly.map_identity
+#check @RealizationFunctor.AnalyticAssembly.map_composition
+#print axioms RealizationFunctor.AnalyticAssembly.map_composition
+#check @RealizationFunctor.AnalyticAssembly.capInclusion
+#print axioms RealizationFunctor.AnalyticAssembly.capInclusion
+#check @RealizationFunctor.AnalyticAssembly.capInclusion_mk
+#print axioms RealizationFunctor.AnalyticAssembly.capInclusion_mk
+#check @RealizationFunctor.AnalyticAssembly.shrink
+#print axioms RealizationFunctor.AnalyticAssembly.shrink
+#check @RealizationFunctor.AnalyticAssembly.shrink_values
+#print axioms RealizationFunctor.AnalyticAssembly.shrink_values
+#check @RealizationFunctor.AnalyticAssembly.shrink_composition
+#print axioms RealizationFunctor.AnalyticAssembly.shrink_composition
+#check @RealizationFunctor.AnalyticAssembly.map_shrink
+#print axioms RealizationFunctor.AnalyticAssembly.map_shrink
+#check @RealizationFunctor.AnalyticAssembly.smaller_radius
+#print axioms RealizationFunctor.AnalyticAssembly.smaller_radius
+#check @RealizationFunctor.AnalyticAssembly.germComparison
+#print axioms RealizationFunctor.AnalyticAssembly.germComparison
+#check @RealizationFunctor.AnalyticAssembly.germComparison_unique
+#print axioms RealizationFunctor.AnalyticAssembly.germComparison_unique
+#check @RealizationFunctor.FiniteJet.marked_period_not_determined_by_finite_jet
+#print axioms RealizationFunctor.FiniteJet.marked_period_not_determined_by_finite_jet
+#check @RealizationFunctor.FiniteJet.marked_entire_lift_rigid
+#print axioms RealizationFunctor.FiniteJet.marked_entire_lift_rigid
+#check @RealizationFunctor.FiniteJet.MarkedTorus
+#print axioms RealizationFunctor.FiniteJet.MarkedTorus
+#check @RealizationFunctor.FiniteJet.MarkedTorus.mk
+#print axioms RealizationFunctor.FiniteJet.MarkedTorus.mk
+#check @RealizationFunctor.FiniteJet.MarkedTorus.lattice
+#print axioms RealizationFunctor.FiniteJet.MarkedTorus.lattice
+#check @RealizationFunctor.FiniteJet.MarkedTorus.mem_lattice
+#print axioms RealizationFunctor.FiniteJet.MarkedTorus.mem_lattice
+#check @RealizationFunctor.FiniteJet.marked_quotient_lift
+#print axioms RealizationFunctor.FiniteJet.marked_quotient_lift
+#check @RealizationFunctor.FiniteJet.finiteJet_matrix_counterexample
+#print axioms RealizationFunctor.FiniteJet.finiteJet_matrix_counterexample

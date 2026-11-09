@@ -173,6 +173,69 @@ registered in `Lib.lean`). 61 public outputs probed in `Lib/AxiomAudit.lean`.
   compact neighbourhoods and the unit cube of the fibre. N17: the rotation coordinate through
   the local inverse of the local diffeomorphism.
 
+### B06 — N18–N22 (the quotient complex structure, the native canonical cap, the analytic assembly, finite jets)
+
+Files (all new): `Lib/Geometry/Complex/Toric/Quotient.lean`, `Lib/Geometry/Complex/Cusp/WholeAttachment.lean`,
+`Lib/Geometry/Complex/Cusp/MarkedCap.lean`, `Lib/Geometry/Complex/PeriodFiniteJet.lean`,
+`Lib/Geometry/Complex/Cusp/Assembly.lean`, `Lib/Geometry/Complex/Cusp/MarkedAttachment.lean`,
+`Lib/Geometry/Complex/Cusp/MarkedAssembly.lean` (registered in `Lib.lean`);
+`Center/Native/Realization/PeriodConvention.lean`, `Center/Native/Realization/CanonicalCap.lean`,
+`Center/Native/Realization/Analytic.lean` (its first 35 ledger declarations, `CanonicalRadius` …
+`intrinsicRadiusComparison_values`; registered in `Center.lean`). 105 FREE public outputs probed
+in `Lib/AxiomAudit.lean`, 52 CHARGED ones in `Center/Proof/AxiomAudit.lean`.
+
+- Signatures: 10 + 1 + 6 + 5 + 14 + 12 + 37 + 1 + 8 + 35 ledger declaration headers occur
+  verbatim (0 mismatches; the remaining 52 declarations of the `Analytic.lean` interface belong to
+  later boundaries).
+- Focused check: `lake.sh build Lib.AxiomAudit Center.Proof.AxiomAudit` — `Build completed
+  successfully (9984 jobs)`; `lake.sh build Center Lib` — `Build completed successfully (9986 jobs)`.
+- Axioms: 156 of the 157 public outputs `[propext, Classical.choice, Quot.sound]`, one without
+  axioms.
+- Suppliers: 22/22 resolve.
+- Import notes: `Toric/Quotient.lean` additionally imports the FREE `Lib.Geometry.Complex.Quotient`,
+  `Cusp/Assembly.lean` the FREE `Lib.Geometry.Complex.Gluing` and `Lib.Geometry.Complex.Quotient`,
+  `Cusp/MarkedAttachment.lean` the FREE `Lib.Geometry.Complex.Surface.BranchedCover`,
+  `Cusp/MarkedAssembly.lean` the FREE `Lib.Geometry.Complex.Toric.Quotient` and
+  `Lib.Geometry.Complex.Cusp.BlockSignReindex`; `Analytic.lean` additionally imports
+  `Center.Native.Realization.PeriodConvention` (the label inversion of the native action). The
+  declarations of `Analytic.lean` are ordered so that every proof follows what it uses; the
+  compactness clause of `intrinsicAssembly_properties` is proved last, through the general
+  evaluation.
+- Mathematics. N18: the orbit space of a free, properly discontinuous holomorphic action carries
+  the covering-quotient complex structure, unique among those making the orbit map a local
+  biholomorphism; invariant functions descend, and the nonvanishing locus of the descended height
+  is the orbit space of the nonvanishing locus. N19: the native cap of radius `r` is that orbit
+  space of the toric tube; its punctured part is the part `‖h‖ < r` of the corrected cusp
+  quotient through dense-torus coordinates (the native action is the cusp toric action there).
+  N20–N21: radii of a marked input exist (a filling family on a disc below the cusp height); the
+  end of the open piece is the preimage of the punctured disc; the logarithmic identification of
+  the end with the logarithmic quotient followed by punctured uniformization is the attachment,
+  `[ζ, v] ↦ [exp (2πi (ζ, Z(ζ)(v - k(ζ))))]`; the completion datum (compact sublevels of the cap
+  by properness of the filled height, compact truncations, separation by the two projections),
+  its complex atlas, maps of isomorphic inputs (open map, transported cap map, both squares),
+  shrinkings by restricting the cap (biholomorphic onto the low part, the end of the smaller
+  radius being the deep part of the larger end), coherence, and comparison of germ-equivalent
+  inputs on a common smaller radius through corrected cap maps. The native specialization: the
+  native end of collar radius `δ = -2π/log r` is the part `‖h‖ < r` of the corrected cusp quotient
+  (patched annular identifications) and hence the punctured native cap, biholomorphically (both
+  identifications are compared through dense-torus coordinates and the cusp orbit map); the
+  glued complex structure with the cusp disc `q = e^{2πiζ} ↦ [ζ]` of the compact base as cap
+  projection (holomorphic and an open embedding on `‖q‖ < e^{-2π}`: near `0` it is the inverse
+  cusp chart, elsewhere the orbit map through a local logarithm; injective by precise invariance
+  of the horoball `Im ζ > 1`); shrinkings by cap restriction and radius comparisons through the
+  smaller radius. The native base (triangle group acting through the free product, cusp strip
+  `Im ζ > 1`, precise peripheral stabilizer) and the native input (correction germ of the native
+  cusp data on half the cusp disc, period planes transported by the marking
+  `z ↦ ((z₀, z₁), (z₂, z₃))`, which intertwines the conjugations, equivariant because the marked
+  linear coordinates are the complexified monodromy). The evaluation of a general radius: the
+  open pieces agree (the native open evaluation, biholomorphic through the covers `ℍ × ℝ⁴`, the
+  coordinate change being covariant for the two period families); the corrected action of the
+  sign-reversed fan with label `m` is the native action with label `-m`, so the caps agree on
+  representatives and freeness and proper discontinuity transfer; the untwisting polynomial of
+  the native datum is the native cusp polynomial (`ν` of the peripheral shift is the cusp shift,
+  the nilpotent part `(0, 0, 1/12, 1/12)`), so the attachments agree. N22: a finite jet does not
+  determine the marked period family; the marked quotient lifts.
+
 ## Returns
 
 None so far.
