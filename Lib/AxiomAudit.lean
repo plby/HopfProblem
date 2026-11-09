@@ -17738,6 +17738,37 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.extConnecting_apply
 #check @TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
 #print axioms TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
+/-! forward-page N14 -/
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift_eq_two_boundaries
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift_eq_two_boundaries
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift_compare
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift_compare
+#check @TopologicalSpace.OpenCover.SetOpenCover.homologyRefinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.homologyRefinedLift
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_differential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_differential_apply
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_coefficientMap_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_coefficientMap_apply
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_isCocycle
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_isCocycle
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_eq
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_congr
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_congr
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_refine
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_refine
+#check @TopologicalSpace.OpenCover.SetOpenCover.TwoLiftRepresentative
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.TwoLiftRepresentative
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource_surjective
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource_surjective
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction_eq_refinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction_eq_refinedLift
 /-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary` (forward-page N08d) -/
 #check @TopologicalSpace.OpenCover.FullCech.sheafTotalComparison
 #print axioms TopologicalSpace.OpenCover.FullCech.sheafTotalComparison

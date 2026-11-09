@@ -176,3 +176,26 @@ Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commi
 
 ## Blocked
 - none in this scope
+
+# Batch 11 — 2026-11-09T06:29:28+01:00
+
+Branch `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start).
+Ledger SHA-256 seen at start: `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff`; records verified
+against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+Scope: N14, N14a, N15, N15a, N15c (one commit per node). A line under Done without a hash is the commit
+that carries it.
+
+## Done
+- N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended)
+
+## In progress
+- N14a (`Ext/CochainTransgressionHomology.lean`, append)
+
+## Next
+- N15, N15a (`Lib/Algebra/Homology/MappingFibreSections.lean`, new)
+
+## Blocked
+- N15c: waiting on supplier Stage 6 (N15b). The record's signatures name
+  `CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv` and
+  `CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary` (N15b outputs, dependency boundaries
+  B-N15b-1/B-N15b-2), which do not exist at 655924a8; N15b is out of scope (Stage-5 amendment of N11/N11a).
