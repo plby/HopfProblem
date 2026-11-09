@@ -17456,6 +17456,47 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_id
 #check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullAlternation` (forward-page N08b, alternation homotopy) -/
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_coboundary
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_coboundary
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.cone
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.cone
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.cone_coboundary
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.cone_coboundary
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_zero
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_comp_perm
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_comp_perm
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_alternate
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_alternate
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec_zero
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_congr
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_congr
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_map
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_map
+#check @TopologicalSpace.OpenCover.FullCech.localize
+#print axioms TopologicalSpace.OpenCover.FullCech.localize
+#check @TopologicalSpace.OpenCover.FullCech.localize_differential
+#print axioms TopologicalSpace.OpenCover.FullCech.localize_differential
+#check @TopologicalSpace.OpenCover.FullCech.alternation
+#print axioms TopologicalSpace.OpenCover.FullCech.alternation
+#check @TopologicalSpace.OpenCover.FullCech.alternation_apply_of_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.alternation_apply_of_injective
+#check @TopologicalSpace.OpenCover.FullCech.alternation_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.alternation_zero
+#check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy
+#check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
+#print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
