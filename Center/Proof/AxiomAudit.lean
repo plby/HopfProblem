@@ -230,6 +230,7 @@ import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.HomologyTopology
+import Center.Native.HomologyApplication
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5989,3 +5990,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.isConnected_fibre_zero
 #check @Center.Native.Homology.projectionTopology_zero
 #print axioms Center.Native.Homology.projectionTopology_zero
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aa) -/
+#check @Center.Native.Homology.nativeMarkingBasepoint
+#print axioms Center.Native.Homology.nativeMarkingBasepoint
