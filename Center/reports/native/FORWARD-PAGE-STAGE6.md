@@ -198,6 +198,7 @@ N08c, N08d. No registered hypothesis added; no ledger edit; no return.
     `toOrdered_quasiIso`, `refinementMap_eq_fromOrdered` (the ordered refinement map is
     `fromOrdered ≫ R_r ≫ toOrdered`), `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`.
   - a7bb9e7e: review items C1/C2 (unused imports in `FullNerve`, `SheafificationComparison`).
+    That commit also dropped a Munkres citation from a docstring (noted at review).
 - N08c (29/29)
   - B-N08c-1 `Cech/TotalComparison.lean` (18 outputs): ea3c8a6e (system, colimit, sheafification,
     sections, total coefficient maps, augmentation); 46249956 (`sectionAugmentation_isIso`: rows of an
@@ -224,8 +225,10 @@ N08c, N08d. No registered hypothesis added; no ledger edit; no return.
 
 Signature probes generated from the three records (`example : ∀ binders, type := @name`) against the
 built modules: N08b 17, N08c 29, N08d 8 outputs, 0 errors; every `#print axioms` within
-`[propext, Classical.choice, Quot.sound]`. Every new public declaration has `#check`/`#print axioms`
-lines in `Lib/AxiomAudit.lean`. Notes: `cone_locally_exact` carries `show … from` ascriptions on the
+`[propext, Classical.choice, Quot.sound]`. Every recorded output and every new public declaration of `TotalComparison`, `Hypercohomology`,
+`TwoBoundary`, `TotalBoundary`, `LocalExactness`, `FullLocalRefinement`, `CycleLift` has `#check`/`#print axioms`
+lines in `Lib/AxiomAudit.lean`; 17 component/API lemmas of `FullAlternation.lean` and `FullNormalization.lean`
+are not probed (corrected at review; probe lines are a hygiene item). Notes: `cone_locally_exact` carries `show … from` ascriptions on the
 `f`-summands (only defeq to the `d`-summand types); recorded preludes' `maxHeartbeats` omitted (seat rule);
 unused recorded hypotheses kept under `set_option linter.unusedVariables false in`
 (`sectionAugmentation_isIso` does not need the bound, `totalComparison` def does not use `hbound`/`hreduced`).
