@@ -6823,3 +6823,22 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.finiteLineImage_zero
 #check @Center.Native.Homology.finiteStalk_zero_above_four
 #print axioms Center.Native.Homology.finiteStalk_zero_above_four
+/-! ## `Center.Native.HomologyApplication` (homology receipts N14a) -/
+#check @Center.Native.Homology.cuspEvaluation_zero
+#print axioms Center.Native.Homology.cuspEvaluation_zero
+#check @Center.Native.Homology.cuspNearbyStalkEquiv_zero
+#print axioms Center.Native.Homology.cuspNearbyStalkEquiv_zero
+#check @Center.Native.Homology.cuspNearbyStalkEquiv_zero_unit
+#print axioms Center.Native.Homology.cuspNearbyStalkEquiv_zero_unit
+#check @Center.Native.Homology.cuspNearby_zero
+#print axioms Center.Native.Homology.cuspNearby_zero
+#check @Center.Native.Homology.cuspUnitSquare_zero
+#print axioms Center.Native.Homology.cuspUnitSquare_zero
+#check @Center.Native.Homology.cuspUnit_zero_bijective
+#print axioms Center.Native.Homology.cuspUnit_zero_bijective
+#check @Center.Native.Homology.cuspStalk_zero_above_four
+#print axioms Center.Native.Homology.cuspStalk_zero_above_four
+#check @Center.Native.Homology.cuspIntegerGerm_zero
+#print axioms Center.Native.Homology.cuspIntegerGerm_zero
+#check @Center.Native.Homology.cuspIntegerGerm_zero_injective
+#print axioms Center.Native.Homology.cuspIntegerGerm_zero_injective

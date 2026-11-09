@@ -12,6 +12,7 @@ import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections
 import Center.Native.TorusInvariants
 import Center.Native.FinitePointSpecialization
 import Center.Native.ForwardSections
+import Center.Native.CuspFibre.NearbyUnit
 
 /-!
 # The native marking data of the homology receipts
@@ -5089,5 +5090,286 @@ theorem finiteCokernelCoordinate_zero_germ
   refine (AddEquiv.symm_apply_eq _).mpr ?_
   rw [AddEquiv.ofBijective_apply, ZMod.lift_coe]
   rfl
+
+/-! ### The cusp at framing zero (textbook P020, P021a) -/
+
+/-- The unit `F → j_* j^* F` of an open `U` on sections over `V` is the restriction to `V ∩ U`. -/
+private theorem nearbyRestrictionUnit_app_eq_map {X : TopCat.{0}} (U : Opens X)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} X) (V : Opens X)
+    (c : op V ⟶ op ((TopCat.Sheaf.OpenRestriction.openImage U).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen U V))) :
+    ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit U).app F).hom.app (op V) =
+      F.presheaf.map c := by
+  have h := TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit_app_comp_nearbyExtensionObjIso_hom
+    U F V
+  rw [TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom] at h
+  have e : (TopCat.Sheaf.OpenRestriction.openImage U).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen U V) = V ⊓ U :=
+    TopologicalSpace.Opens.functor_map_eq_inf U V
+  exact eq_map_of_comp_map_eq F.presheaf _ _ (eqToHom (congrArg op e).symm) _ h c
+
+/-- For opens `U ≤ P`, restriction `Γ(V ∩ P) → Γ(V ∩ U)` compares the two nearby extensions. -/
+private def nearbyExtensionComparison {X : TopCat.{0}} {U P : Opens X} (hUP : U ≤ P)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} X) :
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension P).obj F).presheaf ⟶
+      ((TopCat.Sheaf.OpenRestriction.nearbyExtension U).obj F).presheaf where
+  app V := F.presheaf.map (homOfLE (by
+    have eU : (TopCat.Sheaf.OpenRestriction.openImage U).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen U V.unop) = V.unop ⊓ U :=
+      TopologicalSpace.Opens.functor_map_eq_inf U V.unop
+    have eP : (TopCat.Sheaf.OpenRestriction.openImage P).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen P V.unop) = V.unop ⊓ P :=
+      TopologicalSpace.Opens.functor_map_eq_inf P V.unop
+    show (TopCat.Sheaf.OpenRestriction.openImage U).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen U V.unop) ≤
+      (TopCat.Sheaf.OpenRestriction.openImage P).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen P V.unop)
+    rw [eU, eP]
+    exact inf_le_inf_left _ hUP)).op
+  naturality V W f := by
+    change F.presheaf.map _ ≫ F.presheaf.map _ = F.presheaf.map _ ≫ F.presheaf.map _
+    rw [← Functor.map_comp, ← Functor.map_comp]
+    exact congrArg F.presheaf.map (Subsingleton.elim _ _)
+
+private theorem nearbyRestrictionUnit_comp_comparison {X : TopCat.{0}} {U P : Opens X}
+    (hUP : U ≤ P) (F : TopCat.Sheaf AddCommGrpCat.{0} X) :
+    ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit P).app F).hom ≫
+      nearbyExtensionComparison hUP F =
+      ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit U).app F).hom := by
+  ext V : 2
+  change ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit P).app F).hom.app V ≫
+    F.presheaf.map _ = _
+  rw [nearbyRestrictionUnit_app_eq_map P F V.unop (homOfLE (by
+      have eP : (TopCat.Sheaf.OpenRestriction.openImage P).obj
+          (TopCat.Sheaf.OpenRestriction.preimageOpen P V.unop) = V.unop ⊓ P :=
+        TopologicalSpace.Opens.functor_map_eq_inf P V.unop
+      rw [eP]; exact inf_le_left)).op,
+    nearbyRestrictionUnit_app_eq_map U F V.unop (homOfLE (by
+      have eU : (TopCat.Sheaf.OpenRestriction.openImage U).obj
+          (TopCat.Sheaf.OpenRestriction.preimageOpen U V.unop) = V.unop ⊓ U :=
+        TopologicalSpace.Opens.functor_map_eq_inf U V.unop
+      rw [eU]; exact inf_le_left)).op]
+  exact (F.presheaf.map_comp _ _).symm.trans (congrArg F.presheaf.map (Subsingleton.elim _ _))
+
+private theorem regularOpen_le_nativePuncturedBase : regularOpen ≤ CuspFibre.nativePuncturedBase :=
+  fun _ hy h => cuspPoint_notMem_regularOpen (h ▸ hy)
+
+/-- The complement of the two cone points, an open neighbourhood of the cusp. -/
+private def coneComplement : Opens CompactBaseCat :=
+  ⟨({FinitePoint.Charts.basePoint 0, FinitePoint.Charts.basePoint 1} : Set CompactBase)ᶜ,
+    (Set.toFinite _).isClosed.isOpen_compl⟩
+
+private theorem cusp_mem_coneComplement : cuspPoint ∈ coneComplement := by
+  rintro (h | h)
+  · exact (nativePuncturedBaseData.2.1.ne (show (0 : Fin 3) ≠ 1 by decide)) h
+  · exact (nativePuncturedBaseData.2.1.ne (show (0 : Fin 3) ≠ 2 by decide)) h
+
+private theorem nearbyExtensionComparison_cusp_bijective (r : ℕ) (V : Opens CompactBaseCat)
+    (hV : V ≤ coneComplement) :
+    Function.Bijective ((nearbyExtensionComparison regularOpen_le_nativePuncturedBase
+      (ForwardPage.directImage 0 r)).app (op V)) := by
+  have eU : (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V) = V ⊓ regularOpen :=
+    TopologicalSpace.Opens.functor_map_eq_inf regularOpen V
+  have eP : (TopCat.Sheaf.OpenRestriction.openImage CuspFibre.nativePuncturedBase).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen CuspFibre.nativePuncturedBase V) =
+        V ⊓ CuspFibre.nativePuncturedBase :=
+    TopologicalSpace.Opens.functor_map_eq_inf CuspFibre.nativePuncturedBase V
+  have hle : (TopCat.Sheaf.OpenRestriction.openImage CuspFibre.nativePuncturedBase).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen CuspFibre.nativePuncturedBase V) ≤
+      (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V) := by
+    rw [eU, eP]
+    rintro y ⟨hyV, hyP⟩
+    refine ⟨hyV, ?_⟩
+    by_contra hyU
+    obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hyU
+    fin_cases j
+    · exact hyP rfl
+    · exact hV hyV (Or.inl rfl)
+    · exact hV hyV (Or.inr rfl)
+  have hle' : (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj
+      (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen V) ≤
+      (TopCat.Sheaf.OpenRestriction.openImage CuspFibre.nativePuncturedBase).obj
+        (TopCat.Sheaf.OpenRestriction.preimageOpen CuspFibre.nativePuncturedBase V) := by
+    rw [eU, eP]; exact inf_le_inf_left _ regularOpen_le_nativePuncturedBase
+  have : IsIso (homOfLE hle').op :=
+    ⟨(homOfLE hle).op, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+  exact (ConcreteCategory.isIso_iff_bijective _).mp
+    (inferInstanceAs (IsIso ((ForwardPage.directImage 0 r).presheaf.map (homOfLE hle').op)))
+
+/-- The cusp evaluation `(Rʳ f_* ℤ)_∞ ≃ Hʳ(W; ℤ)` at framing zero. -/
+def cuspEvaluation_zero (r : ℕ) :
+      (TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj cuspPoint : AddCommGrpCat) ≃+ _root_.Center.Native.CuspFibre.Cohomology r :=
+  CuspFibre.nativeStalkEquivAll 0 r
+
+/-- Near the cusp `B° = B ∖ {∞, b₁, b₂}` and `B ∖ {∞}` have the same traces, so the two nearby
+extensions have the same stalk at the cusp. -/
+def cuspNearbyStalkEquiv_zero (b : Fin 5) :
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (ForwardPage.directImage 0 b.val) cuspPoint ≃+
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk CuspFibre.nativePuncturedBase
+        (ForwardPage.directImage 0 b.val) cuspPoint :=
+  (AddEquiv.ofBijective ((TopCat.Presheaf.stalkFunctor (X := CompactBaseCat) AddCommGrpCat.{0} cuspPoint).map
+    (nearbyExtensionComparison regularOpen_le_nativePuncturedBase
+      (ForwardPage.directImage 0 b.val))).hom
+    (stalkFunctor_map_bijective_of_cofinal _ cuspPoint fun V hV =>
+      ⟨V ⊓ coneComplement, inf_le_left, ⟨hV, cusp_mem_coneComplement⟩,
+        nearbyExtensionComparison_cusp_bijective b.val _ inf_le_right⟩)).symm
+
+/-- The comparison carries the stalk unit of `B°` to that of `B ∖ {∞}`. -/
+theorem cuspNearbyStalkEquiv_zero_unit (b : Fin 5)
+      (x : (TopCat.Presheaf.stalk (ForwardPage.directImage 0 b.val).obj cuspPoint : AddCommGrpCat)) :
+      cuspNearbyStalkEquiv_zero b (ForwardPage.stalkUnit 0 b.val cuspPoint x) =
+      TopCat.Sheaf.OpenRestriction.nearbyStalkUnit CuspFibre.nativePuncturedBase
+        (ForwardPage.directImage 0 b.val) cuspPoint x := by
+  refine (AddEquiv.symm_apply_eq _).mpr ?_
+  have h := ConcreteCategory.congr_hom (congrArg (TopCat.Presheaf.stalkFunctor (X := CompactBaseCat) AddCommGrpCat.{0}
+    cuspPoint).map (nearbyRestrictionUnit_comp_comparison regularOpen_le_nativePuncturedBase
+      (ForwardPage.directImage 0 b.val))) x
+  rw [Functor.map_comp] at h
+  exact h.symm
+
+/-- The nearby coordinates at the cusp: `(j_* j^* Rᵇ f_* ℤ)_∞ ≃ (∧ᵇ ℤ⁴)^{T₀}`. -/
+def cuspNearby_zero (b : Fin 5) :
+      TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (ForwardPage.directImage 0 b.val) cuspPoint ≃+ _root_.Center.Native.CuspFibre.Invariants b :=
+  (cuspNearbyStalkEquiv_zero b).trans (CuspFibre.nativeNearbyCoordinates 0 b)
+
+/-- The unit square at the cusp: nearby coordinates of the stalk unit are the native
+specialization of the cusp evaluation. -/
+theorem cuspUnitSquare_zero (b : Fin 5)
+      (x : (TopCat.Presheaf.stalk (ForwardPage.directImage 0 b.val).obj cuspPoint : AddCommGrpCat)) :
+      cuspNearby_zero b (ForwardPage.stalkUnit 0 b.val cuspPoint x) =
+      _root_.Center.Native.CuspFibre.nativeSpecialization b (cuspEvaluation_zero b.val x) := by
+  change CuspFibre.nativeNearbyCoordinates 0 b
+    (cuspNearbyStalkEquiv_zero b (ForwardPage.stalkUnit 0 b.val cuspPoint x)) = _
+  rw [cuspNearbyStalkEquiv_zero_unit]
+  exact CuspFibre.nativeNearbyUnit_eq_specialization 0 b x
+
+/-- The stalk unit at the cusp is bijective in degrees `0, …, 4`. -/
+theorem cuspUnit_zero_bijective (b : Fin 5) :
+      Function.Bijective (ForwardPage.stalkUnit 0 b.val cuspPoint) := by
+  have h : ⇑(ConcreteCategory.hom (ForwardPage.stalkUnit 0 b.val cuspPoint)) =
+      (cuspNearby_zero b).symm ∘ (CuspFibre.nativeSpecialization b) ∘ (cuspEvaluation_zero b.val) := by
+    funext x
+    apply (cuspNearby_zero b).injective
+    rw [Function.comp_apply, Function.comp_apply, AddEquiv.apply_symm_apply]
+    exact cuspUnitSquare_zero b x
+  rw [h]
+  exact (cuspNearby_zero b).symm.bijective.comp
+    ((CuspFibre.nativeSpecialization b).bijective.comp (cuspEvaluation_zero b.val).bijective)
+
+/-- The cusp stalks of `Rʳ f_* ℤ` vanish above degree four. -/
+theorem cuspStalk_zero_above_four (r : ℕ) (hr : 4 < r) :
+      Subsingleton ((TopCat.Presheaf.stalk (ForwardPage.directImage 0 r).obj cuspPoint : AddCommGrpCat)) := by
+  have := CuspFibre.nativeModelHypotheses
+  have h0 : Geometry.Toric.A2.fibreRank r = 0 := by
+    unfold Geometry.Toric.A2.fibreRank
+    split_ifs <;> omega
+  have : Subsingleton (Fin (Geometry.Toric.A2.fibreRank r) → ℤ) := by
+    rw [h0]; infer_instance
+  have : Subsingleton (Geometry.Toric.A2.Hco Geometry.Toric.A2.W r) :=
+    (Geometry.Toric.A2.fibreCohomologyCoordinates r).injective.subsingleton
+  have : Subsingleton (_root_.Center.Native.CuspFibre.Cohomology r) :=
+    (Geometry.Toric.A2.homeomorphPullbackEquiv CuspFibre.nativeFibreEquiv r).injective.subsingleton
+  exact (cuspEvaluation_zero r).injective.subsingleton
+
+/-- The nearby integer germs at the cusp are the multiples of the germ of coordinate `1`. -/
+theorem cuspIntegerGerm_zero (b : Fin 3) (n : ℤ) :
+      (cuspNearby_zero ⟨b.val + 1, by omega⟩ (ForwardPage.nearbyIntegerGerm 0 b cuspPoint n)).val =
+      n • (cuspNearby_zero ⟨b.val + 1, by omega⟩ (ForwardPage.nearbyIntegerGerm 0 b cuspPoint 1)).val := by
+  have h : ForwardPage.nearbyIntegerGerm 0 b cuspPoint n =
+      n • ForwardPage.nearbyIntegerGerm 0 b cuspPoint 1 := by
+    change (ConcreteCategory.hom (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 (b.val + 1))).presheaf.germ ⊤ cuspPoint (by trivial)))
+        ((ForwardPage.nearbyGlobalCoordinate 0 b).symm n) =
+      n • (ConcreteCategory.hom (((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 (b.val + 1))).presheaf.germ ⊤ cuspPoint (by trivial)))
+        ((ForwardPage.nearbyGlobalCoordinate 0 b).symm 1)
+    rw [← map_zsmul, ← map_zsmul, smul_eq_mul, mul_one]
+  rw [h, map_zsmul]
+  rfl
+
+
+/-- Restriction of a section of a principal-cover local system, evaluated at a lifted point. -/
+private theorem localSystem_map_apply {E X M G : Type} [Group G] [TopologicalSpace E]
+    [TopologicalSpace X] [MulAction G E] [AddCommGroup M] [DistribMulAction G M] (p : E → X)
+    (hp : IsQuotientCoveringMap p G) {V W : Opens X} (h : W ≤ V)
+    (t : (PrincipalCoverLocalSystem.sheaf (M := M) p hp).obj.obj (op V))
+    (e : PrincipalCoverLocalSystem.LiftedOpen p W) :
+    (ConcreteCategory.hom ((PrincipalCoverLocalSystem.sheaf (M := M) p hp).presheaf.map
+      (homOfLE h).op) t).1 e = t.1 ⟨e.1, h e.2⟩ :=
+  rfl
+
+/-- A global section of the local system of a principal cover with connected total space that
+vanishes on a nonempty open vanishes. -/
+private theorem localSystem_eq_zero_of_restrict {E X M G : Type} [Group G] [TopologicalSpace E]
+    [TopologicalSpace X] [MulAction G E] [AddCommGroup M] [DistribMulAction G M] (p : E → X)
+    (hp : IsQuotientCoveringMap p G) [ConnectedSpace E] (W : Opens X) (w : W)
+    (t : (PrincipalCoverLocalSystem.sheaf (M := M) p hp).obj.obj (op ⊤))
+    (h : (PrincipalCoverLocalSystem.sheaf (M := M) p hp).presheaf.map
+      (homOfLE (le_top : W ≤ ⊤)).op t = 0) : t = 0 := by
+  obtain ⟨e, he⟩ := hp.surjective w.1
+  have h1 := congrArg (fun u : (PrincipalCoverLocalSystem.sheaf (M := M) p hp).obj.obj (op W) =>
+    u.1 ⟨e, by rw [he]; exact w.2⟩) h
+  simp only at h1
+  rw [localSystem_map_apply] at h1
+  have hconn : ConnectedSpace (PrincipalCoverLocalSystem.LiftedOpen p (⊤ : Opens X)) :=
+    (show Function.Surjective (fun e : E =>
+        (⟨e, trivial⟩ : PrincipalCoverLocalSystem.LiftedOpen p (⊤ : Opens X)))
+      from fun e => ⟨e.1, rfl⟩).connectedSpace (continuous_id.subtype_mk _)
+  apply Subtype.ext
+  apply LocallyConstant.ext
+  intro e'
+  rw [t.1.apply_eq_of_isPreconnected isPreconnected_univ (Set.mem_univ e')
+    (Set.mem_univ ⟨e, trivial⟩)]
+  exact h1
+
+/-- A global section of `Rⁿ⁺¹ f_* ℤ|_{B°}` vanishing on a nonempty open vanishes: it is an
+equivariant locally constant function on the connected regular locus. -/
+private theorem regularSection_eq_zero_of_restrict (n : ℕ) (W : Opens regularOpen) (w : W)
+    (s : (RegularSheaf 0 n).obj.obj (op ⊤))
+    (h : (RegularSheaf 0 n).presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s = 0) : s = 0 := by
+  let θ := regularSheafIso 0 n
+  have hnat := ConcreteCategory.congr_hom (θ.hom.hom.naturality (homOfLE (le_top : W ≤ ⊤)).op) s
+  simp only [ConcreteCategory.comp_apply] at hnat
+  rw [h, map_zero] at hnat
+  have hall : θ.hom.hom.app (op ⊤) s = 0 :=
+    localSystem_eq_zero_of_restrict regularMkOpen isQuotientCoveringMap_regularMkOpen W w _ hnat.symm
+  have hinj : Function.Injective (θ.hom.hom.app (op ⊤)) :=
+    (((TopCat.Sheaf.forget AddCommGrpCat.{0} (TopCat.of regularOpen)).mapIso θ).app
+      (op ⊤)).addCommGroupIsoToAddEquiv.injective
+  exact hinj (hall.trans (map_zero _).symm)
+
+/-- The germ at the cusp of the nearby section with coordinate `1` is not zero. -/
+private theorem cuspIntegerGerm_one_ne_zero (b : Fin 3) :
+    ForwardPage.nearbyIntegerGerm 0 b cuspPoint 1 ≠ 0 := by
+  intro h0
+  obtain ⟨V, hV, hVD, hres⟩ := germ_eq_zero_res
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj
+      (ForwardPage.directImage 0 (b.val + 1))) (by trivial) _ h0
+  obtain ⟨ρ, hρ, hρV⟩ := nativeRadialDisc_cofinal 0 V hV
+  have hres' := res_eq_zero_of_le _ hVD hρV _ hres
+  have hs := regularSection_eq_zero_of_restrict b.val
+    (TopCat.Sheaf.OpenRestriction.preimageOpen regularOpen (nativeRadialDisc 0 ρ))
+    (radialPoint 0 ρ hρ) ((ForwardPage.nearbyGlobalCoordinate 0 b).symm 1) hres'
+  have h1 := nearbyGlobalCoordinate_eq b ((ForwardPage.nearbyGlobalCoordinate 0 b).symm 1)
+  rw [AddEquiv.apply_symm_apply] at h1
+  rw [hs, map_zero] at h1
+  exact one_ne_zero h1
+
+/-- The multiples of the germ of coordinate `1` at the cusp are distinct. -/
+theorem cuspIntegerGerm_zero_injective (b : Fin 3) :
+      Function.Injective (fun n : ℤ =>
+        n • cuspNearby_zero ⟨b.val + 1, by omega⟩ (ForwardPage.nearbyIntegerGerm 0 b cuspPoint 1)) := by
+  intro n m hnm
+  have hv : (cuspNearby_zero ⟨b.val + 1, by omega⟩ (ForwardPage.nearbyIntegerGerm 0 b cuspPoint 1)).val ≠ 0 := by
+    intro hv
+    apply cuspIntegerGerm_one_ne_zero b
+    apply (cuspNearby_zero ⟨b.val + 1, by omega⟩).injective
+    rw [map_zero]
+    exact Subtype.ext hv
+  have h := congrArg Subtype.val hnm
+  simp only [AddSubgroup.coe_zsmul] at h
+  exact smul_left_injective ℤ hv h
 
 end Center.Native.Homology

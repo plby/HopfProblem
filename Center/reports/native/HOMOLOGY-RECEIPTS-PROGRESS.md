@@ -179,7 +179,7 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
 - Done: H09-N09az — `nativeParabolicPeriod`, `nativeParabolicPeriod_eq` (326a26b4): the period
   is the class of `c(wᵢ)` (P018o defines it so; `_eq` is `rfl`, the cocycle hypothesis unused —
   `set_option linter.unusedVariables false in` as for N09aba).
-- Done: H10 (N13a) — the twelve finite-point outputs at framing zero (this commit). Imports
+- Done: H10 (N13a) — the twelve finite-point outputs at framing zero (f43fc9b1). Imports
   `Center.Native.FinitePointSpecialization` and `Center.Native.ForwardSections` added (both record
   modules). Route: the presheaf comparison `Γ(V ∖ {bᵢ}) → Γ(V ∩ B°)` (bijective on the CW cone discs)
   gives `finiteNearbyStalkEquiv_zero` and its unit square with the CW `nearbyUnit`; the CW
@@ -187,4 +187,11 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `index_N35_*`, `line_intersection_N18e/f/g` and `cohomology_vanishing_N11` supply the rest; the
   cokernel coordinate is `ZMod.lift` of the integer-germ classes (kernel by the line image,
   bijective by the cokernel order).
-- Next: H11 (N14a).
+- Done: H11 (N14a) — the nine cusp outputs at framing zero (this commit). Import
+  `Center.Native.CuspFibre.NearbyUnit` added (record module). Route: the comparison of the nearby
+  extensions of `B°` and `B ∖ {∞}` (bijective on neighbourhoods avoiding the cone points), the CF
+  `nativeStalkEquivAll`, `nativeNearbyCoordinates`, `nativeNearbyUnit_eq_specialization`,
+  `nativeSpecialization`; vanishing above four from `fibreCohomologyCoordinates` (rank 0); the
+  germ of coordinate 1 is nonzero because a regular section vanishing near the cusp (a radial
+  punctured disc of N09ay) vanishes on the connected regular locus.
+- Next: H12 (N15).
