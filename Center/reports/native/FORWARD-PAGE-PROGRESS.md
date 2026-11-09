@@ -231,7 +231,8 @@ node listed under Done without a hash is the commit that carries that line.
 Seat `stage6-forward-page-N09-geometry` (Claude Opus 5.5, effort high), branch
 `seat/stage6-forward-page-N09-geometry`, base `9fdf500c` (center/native, verified). Ledger SHA-256
 `fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start; records
-N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step worklist.
+N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step worklist. Receipt:
+`FORWARD-PAGE-STAGE6.md`, section "N09 geometry".
 
 ## Done
 - B-N09a-1r: 824b9529 — `SurfaceCoinvariants.lean` appended: `cellularTopRetwist`,
@@ -245,15 +246,26 @@ N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step wo
 - B-N09-2 (tree paths + labels): 5ec34a5c — `dualTreePaths`, `dualLoop`, `dualLabel`,
   `dualLabel_lift_endpoint` (public helpers `dualGraph`, `dualRoot`, `exists_dualParent`,
   `dualTreePathAux` appear in the exposed body of `dualTreePaths`)
-- B-N09a-2 (partial): d168873f — `dualLabel_path_change`
+- B-N09a-2: d168873f `dualLabel_path_change`; 35b7cebb `dualTreeLabel_connected`; 2cbbb5e5
+  `dualTreeLabel_generates`, `geometricTopQuotientSum_bijective` (B-N09a-2 complete)
+- B-N09c-3 (partial): f086c506 — `principalCoefficientMap`, `principalCoefficientMap_value`
 
 ## In progress
-- B-N09a-2: `dualTreeLabel_connected` (tree edges have label 1; dual graph connected),
-  `dualTreeLabel_generates`, then `geometricTopQuotientSum_bijective`
+- none
 
 ## Next
-- B-N09c-3 `principalCoefficientMap`, `principalCoefficientMap_value` (independent of the comparison)
+- the returned boundaries below, after their Stage-5 decision
 
-## Blocked
-- (none yet recorded by this seat)
-
+## Blocked (returned, see the receipt "Returns")
+- B-N09-2 step 3: `relativeCellularComparison`, `orientedDiscClass`,
+  `relativeCellularComparison_orientedDisc` — Stage 5: the records supply no input for the
+  skeletal relative-cohomology / excision / compact-support computation and Lib/Mathlib have no
+  relative sheaf cohomology; the missing FREE statements are listed in the receipt
+- B-N09b-2: `geometricTopComparison` (literal body applies `relativeCellularComparison`),
+  `geometricTopComparison_independent` (also needs it), `coreOrientation` — Stage 5: an
+  orientation (`ManifoldOrientation.Orientation U 2`, local singular homology generators) from the
+  core needs local homology of the triangulated interior, which no record or Lib supplies
+- B-N09c-3 remainder: `relativeCellularComparison_natural`, `geometricTopComparison_natural`,
+  `geometricTopComparison_restriction_natural`, `geometricTopComparison_leftPairing` — wait on the
+  above
+- B-N09d-3: `geometricTopComparison_rightPairing` — waits on the above

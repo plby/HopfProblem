@@ -281,3 +281,158 @@ What I enjoyed most: the prism identity. Reducing the homotopy between two refin
 single cancellation law for an arbitrary function on tuples, with the off-diagonal terms paired
 by one piecewise bijection and the two diagonals telescoping to the ends of the prism, turned a
 page of sign bookkeeping into a lemma that said what it meant.
+
+## N09 geometry — 2026-11-09T04:54:02+01:00
+Seat `stage6-forward-page-N09-geometry`, model Claude Opus 5.5, effort high (implementation seat).
+Branch `seat/stage6-forward-page-N09-geometry`, base `9fdf500c` (center/native; `git rev-parse HEAD`
+verified before editing). Ledger SHA-256 `fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8`
+(verified; the re-frozen round-2 GO). Records N09–N09d were parsed from the live ledger (headings
+`### N09 — …` at 75463 ff.), not from the pre-amendment extracts. Order: the reviewer's corrected
+7-step worklist (review §"Re-freeze …" 5 = receipt §5).
+
+### Boundaries
+| Boundary (step) | Commit | File | Outputs |
+|---|---|---|---|
+| B-N09a-1r (4, done first) | 824b9529 | `Lib/Topology/Sheaves/Cohomology/SurfaceCoinvariants.lean` (appended) | `cellularTopRetwist`, `cellularTopRetwist_mk`, `topQuotientSum_retwist` |
+| C2 landed restatement (6) | 84e4f5dd | same | binder `N09_naturality` → `hξ` in `topComparison_natural` (lines 591, 613); alpha-equivalent |
+| B-N09-2 part 1 (1) | cf1c9172 | `Lib/Topology/Sheaves/Cohomology/SurfaceTop.lean` (new; `Lib.lean`, `Lib/AxiomAudit.lean`) | `triangleIncidence`, `simplexCentre`, `SurfaceCore` (+ `mk` and 23 fields), `coreFaceCentre`, `coreEdgeCentre`, `dualSource`, `dualTarget`, `dualIncidence`, `dualCrossing`, `dualCrossing_midpoint`, `dualCrossing_halves` |
+| B-N09-2 part 2 (2) | 5ec34a5c | same | `dualTreePaths`, `dualLoop`, `dualLabel`, `dualLabel_lift_endpoint` |
+| B-N09a-2 (4) | d168873f, 35b7cebb, 2cbbb5e5 | same | `dualLabel_path_change`, `dualTreeLabel_connected`, `dualTreeLabel_generates`, `geometricTopQuotientSum_bijective` |
+| B-N09c-3 part (6) | f086c506 | same | `principalCoefficientMap`, `principalCoefficientMap_value` |
+
+24 recorded outputs landed in this seat (3 algebraic + 21 of the 32 geometric, counting
+`SurfaceCore` once), plus the 24 generated constructor/field outputs of `SurfaceCore`; one landed
+restatement. The other 11 geometric outputs are returned (below).
+
+### Focused checks
+- Per boundary: `lake.sh build Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` /
+  `…SurfaceTop` green; a separate importing scratch module (not committed) with
+  `example : ∀ <recorded binders>, <recorded type> := @<name>` for every landed output, generated
+  mechanically from the records' `production_declaration` strings, `#check @…SurfaceCore.<field>`
+  for `mk` and all 23 fields, `rfl` checks of the recorded literal bodies (`triangleIncidence`,
+  `simplexCentre`, `coreFaceCentre`, `coreEdgeCentre`, `dualSource`, `dualTarget`, `dualLoop`;
+  `dualIncidence` is `C.coherent j i`), and `#print axioms`: all within
+  `[propext, Classical.choice, Quot.sound]`.
+- After C2: all 41 landed certificates of N09–N09d plus the 3 new B-N09a-1r certificates
+  re-elaborated against the renamed source (44 examples, exit 0; axioms 41 × the standard three,
+  3 × `[propext, Quot.sound]`).
+
+### Stage-5 open proofs supplied (textbook step they translate)
+- `cellularTopRetwist` (P012a, change of paths; reviewer C1): the diagonal automorphisms `ρ(h i)`
+  on faces and `ρ(h (source e))` on edges intertwine the two coboundaries, so they identify the
+  boundary ranges (`QuotientAddGroup.congr`); `topQuotientSum_retwist` is
+  `transportSum_path_independent`.
+- `dualCrossing` (P012, barycentric dual cells): two straight segments in the space of the complex,
+  centre of the source triangle → centre of the edge → centre of the target triangle, mapped by
+  the inclusion; the edge lies in both adjacent triangles because its incidence there is `∓1`
+  (`SurfaceCore.edge_subset_face`). `dualCrossing_halves` reads off `Path.trans`.
+- `dualTreePaths` (P012, "choose a tree joining the triangle centres"): the breadth-first tree of
+  the dual graph (`SimpleGraph.fromRel` of the adjacency, `SimpleGraph.dist`), rooted at the first
+  triangle; a triangle at distance `n + 1` is reached through a dual edge, possibly reversed, from
+  a triangle at distance `n` (`exists_dualParent`). The connectivity used later is a theorem,
+  not part of the definition; unreachable triangles (none, by `dualTreeLabel_connected`) receive
+  `PathConnectedSpace.somePath`.
+- `dualLabel`, `dualLabel_lift_endpoint`: `fiberEquivGroup` of the endpoint of the lifted dual
+  loop, inverted, so that `lift(dualLoop)(1) = dualLabel⁻¹ • e₀` as recorded.
+- `dualLabel_path_change` (P012a, "changing one path multiplies a coefficient by monodromy"):
+  with `h i` carrying the end of the old lifted path to the end of the new one, uniqueness and
+  equivariance of path lifts give `label' = h_target · label · h_source⁻¹` (private
+  `dualCrossing_lift`: the lifted crossing from the end of the source path ends at
+  `label⁻¹ •` the end of the target path).
+- `dualTreeLabel_connected` (P012, connectivity of the dual graph — implicit in the textbook's
+  "choose a tree"): the triangles reachable from the root and the others give two finite unions of
+  closed triangles covering the interior of the core (every point off the boundary subcomplex lies
+  in a triangle, since a point of a 2-manifold is not isolated); two triangles meet off the
+  boundary only along an interior edge (then they are adjacent, `adjacent_of_edge_subset`) or at
+  a vertex, and at an interior vertex the triangles are linked through the interior edges at that
+  vertex because a punctured chart ball is connected (`vertex_star_connected`, using
+  `locallyEuclidean` and `isConnected_sphere`); the interior is homeomorphic to the connected
+  surface (`interiorHomeomorph`). Tree edges have trivial label: their dual loop is a path
+  followed by its reverse up to reparametrisation of the lift.
+- `dualTreeLabel_generates` (P012, "such loops generate the fundamental group"; reviewer (iii)):
+  proved for arbitrary paths by covering-space theory rather than by presenting `π₁` — each
+  closed triangle lifts (`liftHomotopy` of the radial contraction to the centre) through the end
+  of the lifted path to its centre; across an interior edge the two lifts differ by the inverse
+  label (`triLift_edge`), around an interior vertex the triangles are linked as above
+  (`triLift_consistent`); so the coset modulo `H = ⟨labels⟩` of the deck element carrying a lifted
+  triangle to a point over the interior is well defined and locally constant
+  (`coreCoset_locally`); composing with the endpoint of the lifted deformation
+  `interior_homotopy` gives a locally constant `G`-equivariant map `E → G ⧸ H` on the connected
+  total space, hence `H = G`. Inputs: exactly `IsQuotientCoveringMap p G`, `PathConnectedSpace E`
+  and the `SurfaceCore` fields, as the reviewer required; no new field or hypothesis.
+- `geometricTopQuotientSum_bijective` (P012a, recorded recipe): landed `topQuotientSum_bijective`
+  on the tree labels, transferred to arbitrary paths through `dualLabel_path_change` and
+  `cellularTopRetwist`/`topQuotientSum_retwist`; the later independence theorem is not used.
+- `principalCoefficientMap` (P013): composition of equivariant locally constant sections with the
+  equivariant coefficient homomorphism; `_value` is `rfl`.
+
+Textbook note (for the textbook owner, not edited here): P012's dual-tree elimination assumes the
+dual graph connected and generation by dual loops; the formal proof needs the local fact that at an
+interior vertex of a triangulated 2-manifold the triangles are linked through interior edges (a
+punctured disc is connected). The records name both steps (`dualTreePaths` representation,
+N09a `surface_core_amendment`); a one-paragraph supplement to P012 would make the textbook
+isomorphic to the proof.
+
+### Helpers
+Public, because they occur in exposed bodies: `simplexSegment`, `simplexSegment_mem`,
+`SurfaceCore.crossing`, `SurfaceCore.edge_subset_face`, `SurfaceCore.edgeCentre_mem_face`,
+`SurfaceCore.faceCentre_mem_face`, `triangleIncidence_ne_zero`, `dualGraph`, `dualRoot`,
+`exists_dualParent`, `dualTreePathAux` (all with mathematical docstrings, probed in
+`Lib/AxiomAudit.lean`). Private (56), of which general enough for Lib: the path-lifting identities
+`liftPath_trans_one`, `liftPath_symm_one`, `liftPath_smul_one`, `liftPath_point_congr`;
+`isPreconnected_ball_diff` (punctured planar balls), `exists_punctured_nhds` (connected punctured
+neighbourhoods in a surface), `subset_of_pos_weights` (barycentric support in a simplicial
+complex), `SurfaceCore.exists_open_star`-type local finiteness. Imports beyond the record for proofs:
+`Mathlib.Analysis.Convex.Combination`, `Mathlib.Analysis.Convex.Topology`,
+`Mathlib.Analysis.Normed.Module.Connected`, `Mathlib.Combinatorics.SimpleGraph.Metric`,
+`Mathlib.Tactic.Group`. The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule);
+nothing needs it. `linter.unusedVariables` is off for `dualLoop`, `dualLabel`,
+`geometricTopQuotientSum_bijective`, whose recorded signatures carry unused binders.
+
+### Returns
+- **Stage 5, node N09, B-N09-2 step 3** — `relativeCellularComparison`, `orientedDiscClass`,
+  `relativeCellularComparison_orientedDisc`; and with them N09b `geometricTopComparison` (its
+  literal body applies `relativeCellularComparison`) and `geometricTopComparison_independent`,
+  N09c `relativeCellularComparison_natural`, `geometricTopComparison_natural`,
+  `geometricTopComparison_restriction_natural`, `geometricTopComparison_leftPairing`, N09d
+  `geometricTopComparison_rightPairing`. The statement is not doubted; its proof (P012a: relative
+  skeleta, excision, cells relative to their boundaries, connecting maps = incidence with
+  transport, collar to compact support) needs FREE theorems the records do not supply and
+  Lib/Mathlib do not have: Lib has no relative sheaf cohomology at all. Missing statements, to be
+  recorded as Stage-5 nodes before N09 (sketch types, `j : V ↪ Y` open, `i` its closed
+  complement):
+  (M1) `H^n(Y, j_! j^* F)` long exact sequence of `0 → j_! j^* F → F → i_* i^* F → 0` together with
+  `H^n(Y, i_* G) ≃+ H^n(A, G)` for a closed embedding `i : A ↪ Y`;
+  (M2) excision / collar: for `X` compact Hausdorff, `U ⊆ X` open with a surface core `C`,
+  `H^n(X, j_! L) ≃+ H^n(K, (K ∖ B ↪ K)_! ι^*L)` with `K = C.complex.space`, `B` the boundary
+  subcomplex;
+  (M3) a closed triangle `Δ` with boundary `∂Δ` and constant coefficients `M`:
+  `H^q(Δ, (Δ ∖ ∂Δ ↪ Δ)_! M) = 0` for `q ≠ 2` and `≃+ M` for `q = 2`, normalised by the oriented
+  disc class; the same for edges in degree 1;
+  (M4) the connecting maps of the skeletal filtration are `cellularTopBoundary` with the
+  recorded orientation (`+ρ(label)` at the target, `−1` at the source).
+  Equivalently the single missing theorem is the recorded type of `relativeCellularComparison`
+  with `relativeCellularComparison_orientedDisc` and `_natural`.
+- **Stage 5, node N09b, `coreOrientation`** — a `ManifoldOrientation.Orientation U 2` (local
+  singular-homology generators, locally consistent) determined by the coherent triangle
+  orientations needs `H₂(U, U ∖ {x}; ℤ) ≅ ℤ` generated by the oriented triangle class at points of
+  the open triangles and compatibility across interior edges and vertices (Hatcher 3.3 for
+  simplicial manifolds); neither the records nor Lib supply the local homology of a triangulated
+  surface. Its consumer `geometricTopComparison_independent` is returned above anyway.
+
+### Final checks (at 2cbbb5e5; receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10272 jobs).` No `error`, no `sorryAx`; axiom lines only
+  `[propext, Classical.choice, Quot.sound]` and subsets.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9804 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared →
+  Hopf/Center 0, Center → Hopf 0.
+- `git diff --check 9fdf500c HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+  `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
+  constants, 0 from modules with prefix Hopf` (unchanged, as expected).
+
+Emotional state: +90 (steady flow; the honest stop at the cellular comparison is clean).
+What I enjoyed most: the generation proof. Instead of presenting the fundamental group, the
+cosets modulo the labels glue into a locally constant equivariant map on the total space, and
+connectedness of the cover does the rest — and Fabian's "please have fun" was taken at its word.
