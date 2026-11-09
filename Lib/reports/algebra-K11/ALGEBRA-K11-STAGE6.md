@@ -276,6 +276,16 @@ smooth maps on open subsets of `ℝ⁶`, and a parametrization sends a point to 
 exactly when the point is a limit of points outside the disc. The annular isomorphism of reduced
 spaces repeats the punctured comparison of B05/B08 on the annulus.
 
+### B13 — N13 → `Lib/Topology/Covering/CompactOrbitNeighborhood.lean` (FREE, new module registered in `Lib.lean`)
+
+Output (1): `exists_compactOrbitNeighborhood`. Focused check and `Lib.AxiomAudit` build: `Build
+completed successfully`. Signature comparison: 1/1 pass. `#print axioms`: `[propext,
+Classical.choice, Quot.sound]`.
+
+Proof-route note: a compact neighbourhood `L` of `K` meets only finitely many of its translates;
+for those `g ≠ 1` separate `K` from `gK` by open sets `U_g`, `V_g` and take
+`W = int L ∩ ⋂ (U_g ∩ g⁻¹V_g)`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

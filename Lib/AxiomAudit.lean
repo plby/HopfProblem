@@ -18173,3 +18173,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.properMetricShrinking
 #check @ComplexGeometry.Conifold.exists_closedBall_preimage_subset
 #print axioms ComplexGeometry.Conifold.exists_closedBall_preimage_subset
+
+/-! ## `Lib.Topology.Covering.CompactOrbitNeighborhood` -/
+
+#check @exists_compactOrbitNeighborhood
+#print axioms exists_compactOrbitNeighborhood

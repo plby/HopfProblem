@@ -822,6 +822,7 @@ import Lib.AlgebraicTopology.SingularCochains.IntegralRing
 import Lib.AlgebraicTopology.CellularCohomology.Basic
 import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
 import Lib.Topology.Covering.StabilizerNeighborhood
+import Lib.Topology.Covering.CompactOrbitNeighborhood
 import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
 import Lib.AlgebraicTopology.CellularCohomology.FreeAction
 import Lib.RepresentationTheory.Homological.CellularResolution
