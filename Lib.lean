@@ -1047,6 +1047,7 @@ import Lib.Algebra.Homology.SpectralObject.ThreeColumn
 import Lib.CategoryTheory.Sites.Leray.SingularComparison
 import Lib.CategoryTheory.Sites.Leray.SingularCechCup
 import Lib.CategoryTheory.Sites.Leray.SignedCechCup
+import Lib.CategoryTheory.Sites.Leray.SingularCup
 
 /-!
 # Reusable V10 Section 6 library

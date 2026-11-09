@@ -461,11 +461,12 @@ boundary). A line under Done without a hash is the commit that carries it.
 - N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs): 32e00628
 - N19a B-N19a-1 (`Lib/CategoryTheory/Sites/Leray/SingularCechCup.lean`, new, 7/7): 404bdc97
 - N19a B-N19a-2 (`Lib/CategoryTheory/Sites/Leray/SignedCechCup.lean`, new, 1/1) — N19a complete (8/8): fc6fae1e
-- N19b B-N19b-1 (`SingularCechCup.lean` appended, 2/2: the Čech and singular Leibniz rules)
+- N19b B-N19b-1 (`SingularCechCup.lean` appended, 2/2: the Čech and singular Leibniz rules): a5b3a2b1
+- N19b B-N19b-2 (`Lib/CategoryTheory/Sites/Leray/SingularCup.lean`, new, 7/7) — N19b complete (9/9)
 ## In progress
-- N19b
+- N19c
 ## Next
-- N19c, final gate, receipt
+- final gate, receipt
 ## Blocked
 - the coordinator asked for `git merge --no-ff center/native` (the HasExt instance-name fix in TwoBoundary.lean);
   the merge was refused by the permission system in this session — the full `Lib` build needs it

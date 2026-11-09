@@ -19422,3 +19422,17 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_horizontal_differential
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochains
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochains
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainInclusion
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainInclusion
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_components
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_components
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential_square
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential_square
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
