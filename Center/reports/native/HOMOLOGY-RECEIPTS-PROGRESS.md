@@ -241,3 +241,17 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   No boundary returned to Stage 5 or Stages 1–3.
 - Next (a continuation seat): N19a from `middleZero_zero` and `middleColumn_zero_positive`; then the
   re-frozen fixed-cut nodes and the FP-dependent boundaries as they land.
+
+## N19a — 2026-11-09T13:23:57+01:00
+Seat `stage6-homology-N19a` (Claude Opus 5.5, high), branch `seat/stage6-homology-N19a`, base center/native
+`950c204b` (verified at start). Ledger SHA-256 seen at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= frozen GO), FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (re-freeze candidate), textbook
+`dff56e4e45ea3a45b47b940aaf70507bf57f87ab7ec21ca8a71353e89e57d68a`.
+Readiness recomputed at `950c204b`: H16-N19a ready; H17 (N20a) ready (its suppliers `pageProduct`,
+`literal_d2_leibniz` are landed; it does not consume `source_one_cup_two`); H18 (N21) waits on FP
+`source_one_cup_two` and N18 `targetGenerator_zero`; H24 (N24a) waits on N23 (H20)
+`lowSheafCohomology_zero`.
+- Done: H16-N19a — `middleColumn_zero_allThree` (this commit; a `Fin 3` split over `middleZero_zero`
+  and `middleColumn_zero_positive`).
+- Next: H17 (N20a).

@@ -388,3 +388,15 @@ theorem middleColumn_zero_positive (b : Fin 2) :
     nativeOneApplication nativeTwoApplication ⟨b.val + 1, by omega⟩
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The middle column vanishes in every fibre degree at framing zero:
+`H¹(B, Rᵇ f_* ℤ) = 0` for `b = 0, 1, 2`. -/
+theorem middleColumn_zero_allThree (b : Fin 3) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 b.val) 1) := by
+  rcases b with ⟨_ | k, hk⟩
+  · exact middleZero_zero
+  · exact middleColumn_zero_positive ⟨k, by omega⟩
+
+end Center.Native.Homology
