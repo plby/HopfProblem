@@ -7,6 +7,7 @@ module
 
 public import Mathlib
 public import Lib.AlgebraicTopology.SingularCochains.CapProduct.Relative
+public import Lib.AlgebraicTopology.SingularCochains.Generators
 
 /-!
 # The cup product on singular cohomology
@@ -23,6 +24,10 @@ linear cochains `Cochain X k` of M3 are identified by `toCochain`/`ofCochain`.
 * `SingularCapProduct.cupCocycle`, `SingularCapProduct.cupProduct X k l m h :
     SingularCohomology X k →+ (SingularCohomology X l →+ SingularCohomology X m)`.
 * `SingularCapProduct.cupProduct_cocycleClass` (the value on representatives).
+* `AlgebraicTopology.SingularCochains.cup`: the front/back cup product
+  `(u ⌣ v)(σ) = u(σ|[0, …, b]) v(σ|[b, …, b + d])` of additive integral cochains, natural under
+  pullback, with `cohomologyCup` the induced bilinear map on `integralCohomology`; both agree with
+  the linear-cochain cup product above (`cup_eq_library`, `cohomologyCup_eq_library`).
 
 ## References
 
@@ -276,3 +281,141 @@ theorem cupProduct_cocycleClass (k l m : ℕ) (h : k + l = m) (φ : Cocycle (com
         (cupHomology_coboundary k l m h) φ)
 
 end SingularCapProduct
+
+/-! ### The front/back cup product of additive cochains -/
+
+open TopologicalSpace
+open scoped ContinuousMap
+
+universe u v w
+
+namespace AlgebraicTopology.SingularCochains
+
+/-- The front face `σ|[0, …, b]` of a singular `(b + d)`-simplex. -/
+def frontSimplex {X : Type} [TopologicalSpace X] (b d : ℕ)
+    (σ : TopCat.SingularSmallChains.SingularSimplex X (b + d)) :
+    TopCat.SingularSmallChains.SingularSimplex X b :=
+  σ.comp ⟨stdSimplex.map (fun i : Fin (b + 1) => (⟨i.val, by omega⟩ : Fin (b + d + 1))),
+    stdSimplex.continuous_map _⟩
+
+/-- The back face `σ|[b, …, b + d]` of a singular `(b + d)`-simplex. -/
+def backSimplex {X : Type} [TopologicalSpace X] (b d : ℕ)
+    (σ : TopCat.SingularSmallChains.SingularSimplex X (b + d)) :
+    TopCat.SingularSmallChains.SingularSimplex X d :=
+  σ.comp ⟨stdSimplex.map (fun i : Fin (d + 1) => (⟨b + i.val, by omega⟩ : Fin (b + d + 1))),
+    stdSimplex.continuous_map _⟩
+
+/-- The cup product of integral cochains, `(u ⌣ v)(σ) = u(σ|[0, …, b]) · v(σ|[b, …, b + d])`. -/
+def cup {X : Type} [TopologicalSpace X] (b d : ℕ)
+    (u : AlgebraicTopology.SingularCochains.Cochains X (AddCommGrpCat.of ℤ) b)
+    (v : AlgebraicTopology.SingularCochains.Cochains X (AddCommGrpCat.of ℤ) d) :
+    AlgebraicTopology.SingularCochains.Cochains X (AddCommGrpCat.of ℤ) (b + d) :=
+  AlgebraicTopology.SingularCochains.cochainFromValues (AddCommGrpCat.of ℤ) (b + d)
+    (fun σ => u (TopCat.SingularSmallChains.simplexChain X b (frontSimplex b d σ)) *
+      v (TopCat.SingularSmallChains.simplexChain X d (backSimplex b d σ)))
+
+/-- The value of a cup product on a singular simplex. -/
+theorem cup_simplex {X : Type} [TopologicalSpace X] (b d : ℕ)
+    (u : AlgebraicTopology.SingularCochains.Cochains X (AddCommGrpCat.of ℤ) b)
+    (v : AlgebraicTopology.SingularCochains.Cochains X (AddCommGrpCat.of ℤ) d)
+    (σ : TopCat.SingularSmallChains.SingularSimplex X (b + d)) :
+    cup b d u v (TopCat.SingularSmallChains.simplexChain X (b + d) σ) =
+      u (TopCat.SingularSmallChains.simplexChain X b (frontSimplex b d σ)) *
+      v (TopCat.SingularSmallChains.simplexChain X d (backSimplex b d σ)) :=
+  AlgebraicTopology.SingularCochains.cochainFromValues_simplex _ _ _ _
+
+/-- Pullback along a continuous map commutes with the cup product of cochains. -/
+theorem cup_pullback {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (b d : ℕ)
+    (u : AlgebraicTopology.SingularCochains.Cochains Y (AddCommGrpCat.of ℤ) b)
+    (v : AlgebraicTopology.SingularCochains.Cochains Y (AddCommGrpCat.of ℤ) d) :
+    (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) f).f (b + d) (cup b d u v) =
+      cup b d ((AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) f).f b u)
+        ((AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) f).f d v) := by
+  refine cochain_ext (AddCommGrpCat.of ℤ) (b + d) fun σ => ?_
+  rw [pullback_simplex, cup_simplex]
+  refine Eq.trans ?_ (cup_simplex b d _ _ σ).symm
+  rw [pullback_simplex, pullback_simplex]
+  rfl
+
+/-- Integral singular cohomology `Hⁿ(X; ℤ)` of the additive cochain complex. -/
+abbrev integralCohomology (X : Type) [TopologicalSpace X] (n : ℕ) : Type :=
+  (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).homology n
+
+/-- The cup product `Hᵇ(X; ℤ) × Hᵈ(X; ℤ) → Hᵇ⁺ᵈ(X; ℤ)` as a bilinear map. -/
+def cohomologyCup (X : Type) [TopologicalSpace X] (b d : ℕ) :
+    integralCohomology X b →ₗ[ℤ] integralCohomology X d →ₗ[ℤ] integralCohomology X (b + d) where
+  toFun x := (SingularCapProduct.cupProduct X b d (b + d) rfl x).toIntLinearMap
+  map_add' x y := by
+    ext z
+    exact DFunLike.congr_fun (map_add (SingularCapProduct.cupProduct X b d (b + d) rfl) x y) z
+  map_smul' n x := by
+    ext z
+    exact DFunLike.congr_fun (map_zsmul (SingularCapProduct.cupProduct X b d (b + d) rfl) n x) z
+
+/-- The cohomology cup product is the cup product of `SingularCapProduct`. -/
+theorem cohomologyCup_eq_library (X : Type) [TopologicalSpace X] (b d : ℕ)
+    (x : integralCohomology X b) (y : integralCohomology X d) :
+    cohomologyCup X b d x y = SingularCapProduct.cupProduct X b d (b + d) rfl x y :=
+  rfl
+
+/-- The cup product of additive cochains is the cup product of the underlying linear cochains. -/
+theorem cup_eq_library {X : Type} [TopologicalSpace X] (b d : ℕ)
+    (u : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).X b)
+    (v : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).X d) :
+    cup b d u v = SingularCapProduct.ofCochain (b + d)
+      (SingularCapProduct.cupChain b d (b + d) rfl
+        (SingularCapProduct.toCochain b u) (SingularCapProduct.toCochain d v)) := by
+  have h : SingularCapProduct.toCochain (b + d) (cup b d u v) =
+      SingularCapProduct.cupChain b d (b + d) rfl
+        (SingularCapProduct.toCochain b u) (SingularCapProduct.toCochain d v) := by
+    refine TopCat.SingularSmallChains.chainMap_ext X (b + d) fun σ => ?_
+    refine Eq.trans ?_ (SingularCapProduct.cupChain_simplexChain b d (b + d) rfl _ _ σ).symm
+    exact cochainFromValues_simplex _ _ _ σ
+  exact (SingularCapProduct.ofCochain_toCochain (b + d) (cup b d u v)).symm.trans
+    (congrArg (SingularCapProduct.ofCochain (b + d)) h)
+
+/-- A categorical cycle of the integral cochain complex as a concrete cocycle. -/
+private def cycleCocycle (X : Type) [TopologicalSpace X] (p : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p) :
+    CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p :=
+  CochainCocycle.mkCocycle _ p ((complex X (AddCommGrpCat.of ℤ)).iCycles p a) (by
+    have h := ConcreteCategory.congr_hom ((complex X (AddCommGrpCat.of ℤ)).iCycles_d p (p + 1)) a
+    rw [ConcreteCategory.comp_apply] at h
+    exact h)
+
+/-- The cocycle class of the concrete cocycle of a categorical cycle is its homology class. -/
+private theorem cycleCocycle_class (X : Type) [TopologicalSpace X] (p : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p) :
+    CochainCocycle.cocycleClass _ p (cycleCocycle X p a) =
+      (complex X (AddCommGrpCat.of ℤ)).homologyπ p a := by
+  let S := (complex X (AddCommGrpCat.of ℤ)).sc p
+  have hinj : Function.Injective S.iCycles :=
+    (AddCommGrpCat.mono_iff_injective _).mp inferInstance
+  have h : S.abCyclesIso.inv (CochainCocycle.ofCocycle _ p (cycleCocycle X p a)) = a :=
+    hinj (S.abCyclesIso_inv_apply_iCycles _)
+  change S.homologyπ (S.abCyclesIso.inv (CochainCocycle.ofCocycle _ p (cycleCocycle X p a))) =
+    S.homologyπ a
+  rw [h]
+
+/-- The cup product of two cohomology classes is represented by the cup product of
+representing cocycles. -/
+theorem cohomologyCup_cycles (X : Type) [TopologicalSpace X] (b d : ℕ)
+    (u : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).cycles b)
+    (v : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).cycles d)
+    (w : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).cycles (b + d))
+    (hw : (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).iCycles (b + d) w =
+      cup b d ((AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).iCycles b u)
+        ((AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).iCycles d v)) :
+    cohomologyCup X b d
+      ((AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).homologyπ b u)
+      ((AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).homologyπ d v) =
+      (AlgebraicTopology.SingularCochains.complex X (AddCommGrpCat.of ℤ)).homologyπ (b + d) w := by
+  rw [← cycleCocycle_class, ← cycleCocycle_class, ← cycleCocycle_class, cohomologyCup_eq_library,
+    SingularCapProduct.cupProduct_cocycleClass]
+  congr 1
+  apply Subtype.ext
+  rw [SingularCapProduct.cupCocycle_val]
+  exact ((cup_eq_library b d _ _).symm.trans hw.symm)
+
+end AlgebraicTopology.SingularCochains

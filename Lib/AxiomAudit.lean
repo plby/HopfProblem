@@ -18852,3 +18852,24 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value
+/-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup` (forward-page N19) -/
+#check @AlgebraicTopology.SingularCochains.frontSimplex
+#print axioms AlgebraicTopology.SingularCochains.frontSimplex
+#check @AlgebraicTopology.SingularCochains.backSimplex
+#print axioms AlgebraicTopology.SingularCochains.backSimplex
+#check @AlgebraicTopology.SingularCochains.cup
+#print axioms AlgebraicTopology.SingularCochains.cup
+#check @AlgebraicTopology.SingularCochains.cup_simplex
+#print axioms AlgebraicTopology.SingularCochains.cup_simplex
+#check @AlgebraicTopology.SingularCochains.cup_pullback
+#print axioms AlgebraicTopology.SingularCochains.cup_pullback
+#check @AlgebraicTopology.SingularCochains.integralCohomology
+#print axioms AlgebraicTopology.SingularCochains.integralCohomology
+#check @AlgebraicTopology.SingularCochains.cohomologyCup
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_cycles
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_cycles
+#check @AlgebraicTopology.SingularCochains.cup_eq_library
+#print axioms AlgebraicTopology.SingularCochains.cup_eq_library
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_eq_library

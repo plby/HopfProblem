@@ -340,3 +340,28 @@ N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step wo
   `geometricTopComparison_restriction_natural`, `geometricTopComparison_leftPairing` — wait on the
   above
 - B-N09d-3: `geometricTopComparison_rightPairing` — waits on the above
+
+# Batch 13 — 2026-11-09T05:28:10+01:00
+
+Seat `stage6-forward-page-13` (Claude Opus 5.5, effort high). Branch `seat/stage6-forward-page-13`,
+base `61845e14` (center/native; verified). Ledger SHA-256
+`fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start). Records:
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N19, N20, N20a, N20b, N20c,
+N06b (one commit per node). A node listed under Done without a hash is the commit carrying the line.
+
+## Done
+- N19 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
+
+## In progress
+- N20
+
+## Next
+- N20a, N20b, N20c, N06b; receipt section in FORWARD-PAGE-STAGE6.md; final gate
+
+## Blocked
+- none yet
+
+## Notes
+- Signature probes are generated mechanically from the records' `production_declaration`
+  strings (`example : ∀ binders, type := @name`) in a separate importing scratch file.
+- The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule).
