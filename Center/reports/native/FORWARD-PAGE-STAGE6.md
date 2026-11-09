@@ -1233,7 +1233,8 @@ two recorded ones, `cohomologyOnTypeAdd` (F0) and `cutDisc_contractible` (F2a). 
   declarations (`constructedPullbackUnit_hom`, `pullbackUnit_stalk_isIso`) carry
   `set_option backward.isDefEq.respectTransparency false in`, as the landed
   `OpenRestriction/NearbyRestrictionGerm.lean` does for the same adjunction-unit computation (removing
-  it from the second breaks a `Functor.map_comp` rewrite); no other file sets it.
+  it from the second breaks a `Functor.map_comp` rewrite; the review found the FIRST one unnecessary —
+  the file compiles without it — removal is a part-C hygiene item); no other file sets it.
 
 ### Public helpers (named; FREE, general enough for Lib)
 Kept public because exposed definition bodies need them or a later file uses them, and they are
