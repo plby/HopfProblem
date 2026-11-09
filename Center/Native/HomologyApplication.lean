@@ -147,3 +147,26 @@ theorem zeroInverseImage_restriction_square
   rfl
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The marking `m : F₂ ≃ π₁(B°, b)ᵒᵖ` of the traversal group of the regular base by positive
+peripheral loops with endpoints `a₁`, `a₂`, `a₀`. -/
+def nativeTraversalMarking : {mark : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup (regularMk nativeMarkingBasepoint) //
+      PeriodConvention.regularEndpoint nativeMarkingBasepoint (mark (FreeGroup.of 0)) = a₁ ∧
+      PeriodConvention.regularEndpoint nativeMarkingBasepoint (mark (FreeGroup.of 1)) = a₂ ∧
+      PeriodConvention.regularEndpoint nativeMarkingBasepoint ((mark (FreeGroup.of 0) * mark (FreeGroup.of 1))⁻¹) = a₀ ∧
+      RiemannSurface.IsPositiveMeridian (PeriodConvention.regularCoarseCoordinate (regularMk nativeMarkingBasepoint)) 0
+        (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+          PeriodConvention.regularCoarseCoordinate.continuous⟩ (regularMk nativeMarkingBasepoint) (mark (FreeGroup.of 0))) ∧
+      RiemannSurface.IsPositiveMeridian (PeriodConvention.regularCoarseCoordinate (regularMk nativeMarkingBasepoint)) 1
+        (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+          PeriodConvention.regularCoarseCoordinate.continuous⟩ (regularMk nativeMarkingBasepoint) (mark (FreeGroup.of 1))) ∧
+      RiemannSurface.IsPositiveInfinityMeridian (PeriodConvention.regularCoarseCoordinate (regularMk nativeMarkingBasepoint))
+        (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+          PeriodConvention.regularCoarseCoordinate.continuous⟩ (regularMk nativeMarkingBasepoint)
+          ((mark (FreeGroup.of 0) * mark (FreeGroup.of 1))⁻¹))} :=
+  ⟨Classical.choose (PeriodConvention.marked_regular_meridians nativeMarkingBasepoint),
+      Classical.choose_spec (PeriodConvention.marked_regular_meridians nativeMarkingBasepoint)⟩
+
+end Center.Native.Homology
