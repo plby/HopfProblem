@@ -459,6 +459,31 @@ the section correspondence is built through the given node and exterior isomorph
 the sheaf condition of the target, and an isomorphism between spaces whose sections are functions is
 determined by its map of points.
 
+### B24 — N24a–N24g → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE)
+
+Outputs (42): `Radii` (structure, constructor and 7 fields), `Neighborhood.openImage`,
+`Neighborhood.closedImage`, `compactExterior`, `annularExterior`, `compactExteriorCharts`,
+`compactExterior_manifold`, `compactExterior_compact`, `exteriorCollar`, `exteriorCollarCharts`,
+`exteriorCollar_spec`, `attachingImage`, `attachingMap`, `attachingIso`, `attachingIso_base`,
+`annularLeft`, `annularRight`, `AnnularFilling`, `annularInl`, `annularInr`,
+`originalReconstruction`, `originalAnnularAtlas`, `originalReconstruction_spec`, `annularNodeLeft`,
+`annularNodeRight`, `AnnularNode`, `annularNodeInl`, `annularNodeInr`, `nodeReconstruction`,
+`annularNodeEvaluated`, `nodeReconstructionIso`, `nodeReconstruction_spec`, `annularCollapse`,
+`annularCollapse_square`. `Lib.Geometry.Complex.Conifold.Contraction` build: `Build completed
+successfully`. Signature comparison: 28 of 32 typed comparisons and the `Radii` structure pass;
+`annularExterior`, `compactExteriorCharts`, `attachingImage` and `annularNodeEvaluated` carry the
+section's `[T2Space M]` (returned with N22d/N23a, see Returns). `#print axioms`: `[propext,
+Classical.choice, Quot.sound]` for all 42. New import: `Lib.Geometry.Complex.Transport` (FREE).
+
+Proof-route notes: the compact exterior carries B12's `halfCharts`: off the closed disc bundle of
+radius `r` a chart of `M` followed by `exp` in the first coordinate, and at the boundary an outward
+radial collar of the disc bundle (B12's collar parametrization with the opposite sign and half-width
+`min (r/2) ((ε-r)/2)`), transported to `M` through the biholomorphism of the disc bundle onto its
+image (`Neighborhood.halfTransport`). Smoothness of maps into a set with half-space charts reduces to
+smoothness of their composite with the inclusion (`halfCharts_contMDiffAt_of_val`). The gluings are
+homeomorphisms by `glueHomeomorph`; the original atlas on the filling is B's `pullbackAtlas`; the
+attaching isomorphism composes B12's `annularColumnIso` with `manifoldOpensIso` of the disc bundle.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
@@ -498,3 +523,8 @@ Declarations stated under a transcript `variable` block are re-elaborated verbat
   `collapseEvaluated` are built on it. Delivered verbatim with the section's `[T2Space M]`; all other
   N23 signatures, which mention these constants in their types, compare equal. Requested change:
   record `[T2Space M]` in the three frozen signatures.
+* **B24 / N24a, N24d, N24f → Stage 5** (same cause): `annularExterior` (carrier `(K.closedImage a)ᶜ`,
+  open only when the image of the compact closed disc bundle is closed), `compactExteriorCharts`
+  (without separation the compact exterior can have isolated points, so no half-space charts),
+  `attachingImage` (built on `annularExterior`) and `annularNodeEvaluated` (built on
+  `collapseEvaluated`). Delivered verbatim with the section's `[T2Space M]`.

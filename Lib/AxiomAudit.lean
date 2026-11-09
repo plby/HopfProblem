@@ -18362,3 +18362,90 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorValue
 #check @ComplexGeometry.Conifold.collapse_compact
 #print axioms ComplexGeometry.Conifold.collapse_compact
+
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+
+#check @ComplexGeometry.Conifold.Radii
+#print axioms ComplexGeometry.Conifold.Radii
+#check @ComplexGeometry.Conifold.Neighborhood.openImage
+#print axioms ComplexGeometry.Conifold.Neighborhood.openImage
+#check @ComplexGeometry.Conifold.Neighborhood.closedImage
+#print axioms ComplexGeometry.Conifold.Neighborhood.closedImage
+#check @ComplexGeometry.Conifold.compactExterior
+#print axioms ComplexGeometry.Conifold.compactExterior
+#check @ComplexGeometry.Conifold.annularExterior
+#print axioms ComplexGeometry.Conifold.annularExterior
+#check @ComplexGeometry.Conifold.compactExteriorCharts
+#print axioms ComplexGeometry.Conifold.compactExteriorCharts
+#check @ComplexGeometry.Conifold.compactExterior_manifold
+#print axioms ComplexGeometry.Conifold.compactExterior_manifold
+#check @ComplexGeometry.Conifold.Radii.mk
+#print axioms ComplexGeometry.Conifold.Radii.mk
+#check @ComplexGeometry.Conifold.Radii.a
+#print axioms ComplexGeometry.Conifold.Radii.a
+#check @ComplexGeometry.Conifold.Radii.r
+#print axioms ComplexGeometry.Conifold.Radii.r
+#check @ComplexGeometry.Conifold.Radii.b
+#print axioms ComplexGeometry.Conifold.Radii.b
+#check @ComplexGeometry.Conifold.Radii.positive
+#print axioms ComplexGeometry.Conifold.Radii.positive
+#check @ComplexGeometry.Conifold.Radii.a_r
+#print axioms ComplexGeometry.Conifold.Radii.a_r
+#check @ComplexGeometry.Conifold.Radii.r_b
+#print axioms ComplexGeometry.Conifold.Radii.r_b
+#check @ComplexGeometry.Conifold.Radii.b_ε
+#print axioms ComplexGeometry.Conifold.Radii.b_ε
+#check @ComplexGeometry.Conifold.compactExterior_compact
+#print axioms ComplexGeometry.Conifold.compactExterior_compact
+#check @ComplexGeometry.Conifold.exteriorCollar
+#print axioms ComplexGeometry.Conifold.exteriorCollar
+#check @ComplexGeometry.Conifold.exteriorCollarCharts
+#print axioms ComplexGeometry.Conifold.exteriorCollarCharts
+#check @ComplexGeometry.Conifold.exteriorCollar_spec
+#print axioms ComplexGeometry.Conifold.exteriorCollar_spec
+#check @ComplexGeometry.Conifold.attachingImage
+#print axioms ComplexGeometry.Conifold.attachingImage
+#check @ComplexGeometry.Conifold.attachingMap
+#print axioms ComplexGeometry.Conifold.attachingMap
+#check @ComplexGeometry.Conifold.attachingIso
+#print axioms ComplexGeometry.Conifold.attachingIso
+#check @ComplexGeometry.Conifold.attachingIso_base
+#print axioms ComplexGeometry.Conifold.attachingIso_base
+#check @ComplexGeometry.Conifold.annularLeft
+#print axioms ComplexGeometry.Conifold.annularLeft
+#check @ComplexGeometry.Conifold.annularRight
+#print axioms ComplexGeometry.Conifold.annularRight
+#check @ComplexGeometry.Conifold.AnnularFilling
+#print axioms ComplexGeometry.Conifold.AnnularFilling
+#check @ComplexGeometry.Conifold.annularInl
+#print axioms ComplexGeometry.Conifold.annularInl
+#check @ComplexGeometry.Conifold.annularInr
+#print axioms ComplexGeometry.Conifold.annularInr
+#check @ComplexGeometry.Conifold.originalReconstruction
+#print axioms ComplexGeometry.Conifold.originalReconstruction
+#check @ComplexGeometry.Conifold.originalAnnularAtlas
+#print axioms ComplexGeometry.Conifold.originalAnnularAtlas
+#check @ComplexGeometry.Conifold.originalReconstruction_spec
+#print axioms ComplexGeometry.Conifold.originalReconstruction_spec
+#check @ComplexGeometry.Conifold.annularNodeLeft
+#print axioms ComplexGeometry.Conifold.annularNodeLeft
+#check @ComplexGeometry.Conifold.annularNodeRight
+#print axioms ComplexGeometry.Conifold.annularNodeRight
+#check @ComplexGeometry.Conifold.AnnularNode
+#print axioms ComplexGeometry.Conifold.AnnularNode
+#check @ComplexGeometry.Conifold.annularNodeInl
+#print axioms ComplexGeometry.Conifold.annularNodeInl
+#check @ComplexGeometry.Conifold.annularNodeInr
+#print axioms ComplexGeometry.Conifold.annularNodeInr
+#check @ComplexGeometry.Conifold.nodeReconstruction
+#print axioms ComplexGeometry.Conifold.nodeReconstruction
+#check @ComplexGeometry.Conifold.annularNodeEvaluated
+#print axioms ComplexGeometry.Conifold.annularNodeEvaluated
+#check @ComplexGeometry.Conifold.nodeReconstructionIso
+#print axioms ComplexGeometry.Conifold.nodeReconstructionIso
+#check @ComplexGeometry.Conifold.nodeReconstruction_spec
+#print axioms ComplexGeometry.Conifold.nodeReconstruction_spec
+#check @ComplexGeometry.Conifold.annularCollapse
+#print axioms ComplexGeometry.Conifold.annularCollapse
+#check @ComplexGeometry.Conifold.annularCollapse_square
+#print axioms ComplexGeometry.Conifold.annularCollapse_square

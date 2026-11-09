@@ -34,13 +34,13 @@ Signature transcript (exact Lean of all 242 records):
 - B21 (N21a–N21c) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit 6844102a.
 - B22 (N22a–N22g) → new `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commit 8cc4b556.
 - B23 (N23a–N23i) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 18ab11c8, 1c5abb8a
-  and the final "B23" commit (see `git log`).
+  and b05b1813.
+- B24 (N24a–N24g) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 14b10b67, c3722804
+  and the final "B24" commit (see `git log`).
 
 ## In progress
 
-- B24 in progress (`Contraction.lean`): N24b, N24d, N24e, N24f, N24g and the N24a basics done (WIP
-  commit "B24 part 1"); N24a charts and manifold structure done (WIP "B24 part 2", outer collar
-  parametrization transported through the disc bundle); remaining the collar N24c.
+- B25 next.
 
 ## Next
 
@@ -68,3 +68,5 @@ in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
   Delivered with `[T2Space M]` (source verbatim); details in the receipt.
 - B23/N23a `collapseExteriorOpen`, `collapsePresheaf`, `collapseEvaluated` → Stage 5: same cause as
   N22d (section `[T2Space M]` dropped from the elaborated transcript signatures).
+- B24/N24a, N24d, N24f `annularExterior`, `compactExteriorCharts`, `attachingImage`,
+  `annularNodeEvaluated` → Stage 5: same cause.
