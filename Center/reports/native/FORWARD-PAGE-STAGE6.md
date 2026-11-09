@@ -804,6 +804,9 @@ homomorphism between infinite cyclic groups is injective iff nonzero) and `sub_e
   differentials of `threeColumnPageThreeIsoStable` are proved inline. `hcolumns` is unused in
   `pageThreeZeroIsoKernel` (kept as recorded; `linter.unusedVariables` off for it).
 - N18b: trailing whitespace of the recorded `unitCechMap_refine` declaration removed.
+- N22: the recorded one-line statement of `capCharacter_quotient` is reflowed onto two lines (same tokens;
+  noted at review). `SingularComparison.lean`'s module docstring says "maps of full Čech double complexes" where
+  only their bidegree components are constructed here (the D-equations are N18c/N18d's) — wording item for the polish list.
 - N22b: the record lists `B-N22a` as the previous boundary of the same file; N22a is not in this
   batch and none of its outputs is used, so N22b follows N22 directly. One `erw` (`LinearMap.sub_apply`
   through the `AddCommGrpCat.of` carrier of `Module.Dual`).
