@@ -229,6 +229,7 @@ import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
+import Center.Native.Complex.ConifoldEdge
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 

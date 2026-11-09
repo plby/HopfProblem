@@ -229,6 +229,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.Complex.ConifoldEdge
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5980,3 +5981,16 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
 #check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+
+#check @Center.Native.Complex.ConifoldEdge.signedAction
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction
+#check @Center.Native.Complex.ConifoldEdge.correctedAction_hypotheses
+#print axioms Center.Native.Complex.ConifoldEdge.correctedAction_hypotheses
+#check @Center.Native.Complex.ConifoldEdge.signedAction_units
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_units
+#check @Center.Native.Complex.ConifoldEdge.signedAction_label
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_label
+#check @Center.Native.Complex.ConifoldEdge.signedAction_original
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_original

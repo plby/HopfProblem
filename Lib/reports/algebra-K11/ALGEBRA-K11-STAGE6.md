@@ -317,6 +317,18 @@ which closes `{y | C ⊆ label y}`; conversely the points with the coordinates o
 common edge `⟨e₁, e₂⟩` is the punctured zero section, and its closure is the compact zero section in
 the Hausdorff toric space.
 
+### B16 — N16 → new `Center/Native/Complex/ConifoldEdge.lean` (CHARGED, registered in `Center.lean`)
+
+Outputs (5): `Center.Native.Complex.ConifoldEdge.signedAction`, `correctedAction_hypotheses`,
+`signedAction_units`, `signedAction_label`, `signedAction_original`. Focused check and
+`Center.Proof.AxiomAudit` build (probe import added): `Build completed successfully`. Signature
+comparison: 5/5 pass. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 5.
+
+Proof-route note: `T_m` is the filled toric action of `-m` by definition (`rfl`); its inverse is
+`T_{-m}` by the action laws; finite returns are the proper discontinuity of the C5 filling pulled
+back along `m ↦ -m`, and freeness is its cancellation property. The unit formula is
+`cuspUnit` at `-m` with `mulVec_neg`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
