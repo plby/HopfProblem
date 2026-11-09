@@ -1842,35 +1842,12 @@ def nativeTwoOpenParabolicGeometry : TopCat.Sheaf.Parabolic.TwoOpenParabolicGeom
       slitComponent_cover
     simp only [Opens.mem_iSup, Opens.mem_inf, eq_iff_iff] at h
     exact h
-  overlap_disjoint k l hkl := by
-    change Disjoint (nativeOverlap k) (nativeOverlap l)
-    rw [disjoint_iff, ← SetLike.coe_set_eq]
-    ext u
-    simp only [Opens.coe_inf, Opens.coe_bot, Set.mem_inter_iff, SetLike.mem_coe,
-      Set.mem_empty_iff_false, iff_false, not_and]
-    intro hk hl
-    have h : Disjoint (slitComponent k) (slitComponent l) := slitComponent_disjoint hkl
-    rw [disjoint_iff] at h
-    have : nativeFiniteCoordinate u ∈ (slitComponent k ⊓ slitComponent l : Opens _) := ⟨hk, hl⟩
-    rw [h] at this
-    exact this
   overlap_connected k := by
     have := slitComponent_connected k
     exact (nativeOpenHomeo (slitComponent k)).symm.surjective.connectedSpace
       (nativeOpenHomeo (slitComponent k)).symm.continuous
   points := nativePoints
-  points_injective := nativePuncturedBaseData.2.1
-  complement := nativePuncturedBaseData.2.2
-  disc := nativeDisc
-  point_mem := nativePoints_mem
-  disc_disjoint := nativeDisc_disjoint
-  chart := nativeChart
-  chart_point := nativeChart_point
   smallDisc := nativeSmallDisc
-  smallDisc_le := nativeSmallDisc_le
-  smallDisc_mem := nativeSmallDisc_mem
-  smallDisc_antitone := nativeSmallDisc_antitone
-  smallDisc_chart := mem_nativeSmallDisc
   smallDisc_cofinal := nativeSmallDisc_cofinal
   sector i n s := regularPlaneOpen (planarSector i n s) (isOpen_planarSector i n s)
   sector_le_piece i n s u hu := (mem_slitPiece_iff s _).mpr (planarSector_le_slitSet i n s hu)
@@ -1887,22 +1864,8 @@ def nativeTwoOpenParabolicGeometry : TopCat.Sheaf.Parabolic.TwoOpenParabolicGeom
   sectorOverlap_le_sector i n e s := regularPlaneOpen_mono _ _ (planarSectorOverlap_le_sector i n e s)
   sectorOverlap_le_overlap i n e u hu :=
     (mem_slitComponent_iff _ _).mpr (planarSectorOverlap_le_strip i n e hu)
-  sectorOverlap_cover i n := by
-    ext u
-    simp only [Opens.coe_sup, Opens.coe_inf, Set.mem_union, Set.mem_inter_iff, SetLike.mem_coe]
-    have h := congrArg (fun A : Set ℂ => ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ A)
-      (planarSectorOverlap_cover i n)
-    simp only [Set.mem_union, Set.mem_inter_iff, eq_iff_iff] at h
-    exact h
-  sectorOverlap_disjoint i n := by
-    rw [disjoint_iff, ← SetLike.coe_set_eq]
-    ext u
-    simp only [Opens.coe_inf, Opens.coe_bot, Set.mem_inter_iff, SetLike.mem_coe,
-      Set.mem_empty_iff_false, iff_false, not_and]
-    exact fun h0 h1 => Set.disjoint_left.mp (planarSectorOverlap_disjoint i n) h0 h1
   sectorOverlap_connected i n e := connectedSpace_regularPlaneOpen _ _ (planarSectorOverlap_ne i n e)
     (isConnected_planarSectorOverlap i n e)
-  sectorOverlap_antitone i e _ _ h := regularPlaneOpen_mono _ _ (planarSectorOverlap_antitone i e h)
 
 theorem nativeTwoOpenParabolicGeometry_piece (s : Fin 2) :
     nativeTwoOpenParabolicGeometry.piece s =

@@ -19,13 +19,13 @@ public import Mathlib.Topology.Metrizable.Basic
 
 Let `U = X \ {p₀, p₁, p₂}` and let `L` be an abelian sheaf on `U`.  Two-open parabolic data
 consist of a cover `U = V₀ ∪ V₁` by contractible, locally contractible, metrizable, connected
-opens whose overlap is the disjoint union of three connected opens `O₀, O₁, O₂`; three pairwise
-disjoint chart discs around the punctures with a cofinal family of smaller discs, each punctured
-small disc covered by two connected sectors `Σᵢ,ₙ,ₛ ⊆ Vₛ` whose overlap is two connected pieces
-lying in `O_{e(i,0)}` and `O_{e(i,1)}` for the ordered edges `e(0) = (2, 0)`, `e(1) = (0, 1)`,
-`e(2) = (1, 2)`; and trivializations of `L` on `V₀, V₁` with fibre `M`, giving additive
-coordinates of sections over connected subopens which commute with restriction, in which the
-three transitions from the second coordinate to the first are `1, A, B` with `A = S₁` and
+opens whose overlap is the union of three connected opens `O₀, O₁, O₂`; for each puncture a
+family of open neighbourhoods `Dᵢ,ₙ` cofinal among all its neighbourhoods, each punctured
+`Dᵢ,ₙ ∩ U` covered by two connected sectors `Σᵢ,ₙ,ₛ ⊆ Vₛ`, decreasing in `n`, with two connected
+opens `Σᵢ,ₙ,ₑ` lying in both sectors and in `O_{e(i,0)}`, respectively `O_{e(i,1)}`, for the
+ordered edges `e(0) = (2, 0)`, `e(1) = (0, 1)`, `e(2) = (1, 2)`; and trivializations of `L` on
+`V₀, V₁` with fibre `M`, giving additive coordinates of sections over connected subopens which
+commute with restriction, in which the three transitions from the second coordinate to the first are `1, A, B` with `A = S₁` and
 `B = S₁ S₂` (Hatcher, *Algebraic Topology*, §1.2, the two-slit cover of the twice-punctured
 plane; Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §8.1).
 
@@ -69,8 +69,9 @@ def peripheralEdge (i : Fin 3) : Fin 2 → Fin 3 :=
   ![![2, 0], ![0, 1], ![1, 2]] i
 
 /-- The geometric part of two-open parabolic data on `U = X \ {p₀, p₁, p₂}`: the two covering
-pieces, the three overlap components, the punctures with their chart discs and cofinal small
-discs, and the two sectors of each small punctured disc with their two overlap pieces. -/
+pieces, the three overlap components, the punctures with cofinal families of small open
+neighbourhoods, and the two sectors of each small punctured neighbourhood with two connected
+pieces of their overlap lying in the overlap components of the peripheral edge. -/
 structure TwoOpenParabolicGeometry {X : TopCat.{0}} (U : Opens X) where
   piece : Fin 2 → Opens U
   cover : piece 0 ⊔ piece 1 = ⊤
@@ -81,22 +82,9 @@ structure TwoOpenParabolicGeometry {X : TopCat.{0}} (U : Opens X) where
   overlap : Fin 3 → Opens U
   overlap_le : ∀ k s, overlap k ≤ piece s
   overlap_cover : (⨆ k, overlap k) = piece 0 ⊓ piece 1
-  overlap_disjoint : Pairwise (fun k l => Disjoint (overlap k) (overlap l))
   overlap_connected : ∀ k, ConnectedSpace (overlap k)
   points : Fin 3 → X
-  points_injective : Function.Injective points
-  complement : ∀ x : X, x ∉ U ↔ ∃ i, x = points i
-  disc : Fin 3 → Opens X
-  point_mem : ∀ i, points i ∈ disc i
-  disc_disjoint : Pairwise (fun i j => Disjoint (disc i) (disc j))
-  chart : ∀ i, disc i ≃ₜ (Fin 2 → ℝ)
-  chart_point : ∀ i, chart i ⟨points i, point_mem i⟩ = 0
   smallDisc : Fin 3 → ℕ → Opens X
-  smallDisc_le : ∀ i n, smallDisc i n ≤ disc i
-  smallDisc_mem : ∀ i n, points i ∈ smallDisc i n
-  smallDisc_antitone : ∀ i, Antitone (smallDisc i)
-  smallDisc_chart : ∀ i n (x : disc i),
-    x.val ∈ smallDisc i n ↔ ‖chart i x‖ < 1 / ((n : ℝ) + 1)
   smallDisc_cofinal : ∀ i (V : Opens X), points i ∈ V → ∃ n, smallDisc i n ≤ V
   sector : Fin 3 → ℕ → Fin 2 → Opens U
   sector_le_piece : ∀ i n s, sector i n s ≤ piece s
@@ -107,11 +95,7 @@ structure TwoOpenParabolicGeometry {X : TopCat.{0}} (U : Opens X) where
   sectorOverlap : Fin 3 → ℕ → Fin 2 → Opens U
   sectorOverlap_le_sector : ∀ i n e s, sectorOverlap i n e ≤ sector i n s
   sectorOverlap_le_overlap : ∀ i n e, sectorOverlap i n e ≤ overlap (peripheralEdge i e)
-  sectorOverlap_cover : ∀ i n,
-    sectorOverlap i n 0 ⊔ sectorOverlap i n 1 = sector i n 0 ⊓ sector i n 1
-  sectorOverlap_disjoint : ∀ i n, Disjoint (sectorOverlap i n 0) (sectorOverlap i n 1)
   sectorOverlap_connected : ∀ i n e, ConnectedSpace (sectorOverlap i n e)
-  sectorOverlap_antitone : ∀ i e, Antitone (fun n => sectorOverlap i n e)
 
 /-- The three transitions `1, A = S₁, B = S₁ S₂` from the second coordinate to the first. -/
 def transition {M : Type} [AddCommGroup M]
