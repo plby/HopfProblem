@@ -6078,3 +6078,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.finiteCommonGenerator
 #check @Center.Native.ForwardPage.finiteSpecialization_common_line
 #print axioms Center.Native.ForwardPage.finiteSpecialization_common_line
+/-! ## `Center.Native.ForwardStalks` (forward-page N05) -/
+#check @Center.Native.ForwardPage.cuspEvaluation_bijective
+#print axioms Center.Native.ForwardPage.cuspEvaluation_bijective
+#check @Center.Native.ForwardPage.literalCuspEvaluationPositive_bijective
+#print axioms Center.Native.ForwardPage.literalCuspEvaluationPositive_bijective
+#check @Center.Native.ForwardPage.cuspModelEvaluation
+#print axioms Center.Native.ForwardPage.cuspModelEvaluation
+#check @Center.Native.ForwardPage.cuspModelEvaluation_bijective
+#print axioms Center.Native.ForwardPage.cuspModelEvaluation_bijective

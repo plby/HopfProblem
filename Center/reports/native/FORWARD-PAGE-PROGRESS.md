@@ -58,14 +58,16 @@ first half of N03e. A node listed under Done without a hash is the commit that c
 - N04a: de0684c4 — 14 outputs appended to `Center/Native/ForwardStalks.lean`.
 - N04b: 88f39015 — `finitePullback_kernel`, `finiteSpecialization_kernel`.
 - N04c: 1e50c6df — the cokernel orders.
-- N04d: (this commit) — the common-line intersections and `finiteCommonGenerator`.
+- N04d: d64e8e9d — the common-line intersections and `finiteCommonGenerator`.
+- N05: (this commit) — the cusp evaluation.
 
 ## In progress
-- N05 (next: the cusp evaluation).
+- N03e (next: `directImage_isZero_above_four` in `ForwardPageGeometry.lean`, then the evaluation
+  form and `literalFibre_isZero_of_model` in `ForwardStalks.lean`).
 
 ## Next
-- N03e (two boundaries: `ForwardPageGeometry.lean` then
-  `ForwardStalks.lean`), N05a, N05b.
+- N05a, N05b.
+
 
 ## Blocked
 - none so far. N05a/N05b take their cusp-fibre inputs (`Cusp_N39`, `Cusp_N50_N52`) as explicit

@@ -915,4 +915,39 @@ theorem finiteSpecialization_common_line (i : Fin 2) (b : Fin 3)
       AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) i b) • finiteCommonGenerator i b) :=
   Cone_N35_N48
 
+/-! ## The cusp evaluation -/
+
+/-- The cusp evaluation `e_{0,b} : (F_b)_{p_0} ⟶ Hᵇ(W)` is bijective in every degree (textbook
+P006a, with the bijectivity as the cusp-fibre input). -/
+theorem cuspEvaluation_bijective (ℓ : ℤ) (b : ℕ)
+    (FibreCohomology : AddCommGrpCat.{0})
+    (e : (directImage ℓ b).presheaf.stalk cuspPoint ⟶ FibreCohomology)
+    (Cusp_N48 : Function.Bijective e) : Function.Bijective e :=
+  Cusp_N48
+
+/-- The positive-degree literal evaluation at the cusp is bijective, given bijective restriction
+on a cofinal family of cusp neighbourhoods. -/
+theorem literalCuspEvaluationPositive_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (q : ℕ)
+    (Cusp_N46 : ∀ (U : Opens CompactBase), cuspPoint ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : cuspPoint ∈ V),
+      Function.Bijective (literalFibreOpenEvaluation ℓ C1 cuspPoint (q + 1) V hyV)) :
+    Function.Bijective (literalFibreEvaluationPositive ℓ C1 cuspPoint q) :=
+  literalFibreEvaluationPositive_bijective ℓ C1 cuspPoint q Cusp_N46
+
+/-- The evaluation `(F_b)_{p_0} ⟶ Hᵇ(W; ℤ)` on a model `W` of the cusp fibre. -/
+def cuspModelEvaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) cuspPoint) (b : ℕ) :
+    (directImage ℓ b).presheaf.stalk cuspPoint ⟶ AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0}
+      (TopCat.ConstantSheaf.sheaf (TopCat.of S) IntegralCoefficients) b) :=
+  finiteModelEvaluation ℓ C1 cuspPoint S hS b
+
+/-- The cusp model evaluation is bijective in every degree, given bijective restriction on a
+cofinal family of cusp neighbourhoods. -/
+theorem cuspModelEvaluation_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) cuspPoint) (b : ℕ) (Cusp_N46 : ∀ (U : Opens CompactBase), cuspPoint ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : cuspPoint ∈ V),
+      Function.Bijective (literalFibreOpenEvaluation ℓ C1 cuspPoint b V hyV)) :
+    Function.Bijective (cuspModelEvaluation ℓ C1 S hS b) :=
+  finiteModelEvaluation_bijective ℓ C1 cuspPoint S hS b Cusp_N46
+
 end Center.Native.ForwardPage
