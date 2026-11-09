@@ -786,6 +786,7 @@ import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Lib.AlgebraicTopology.SingularHomology.TorusPascalCoordinates
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 import Lib.AlgebraicTopology.SingularCochains.TorusCup
 import Lib.AlgebraicTopology.SingularCochains.CoefficientIso

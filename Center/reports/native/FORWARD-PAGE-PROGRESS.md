@@ -527,9 +527,10 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - B-R13-F2b (16/16 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellCohomology.lean`, registered in `Lib.lean`),
   in two commits: 0ea946bf (arcs and circle coordinate) and the following one (reversal sign, naturality,
   vanishing, disc)
+- N06c (3/3 outputs, `Lib/AlgebraicTopology/SingularHomology/TorusPascalCoordinates.lean`, registered in `Lib.lean`)
 ## In progress
-- N06c
+- N06b
 ## Next
-- N06b, then the comprehensive gate and the receipt
+- the comprehensive gate and the receipt
 ## Blocked
 - nothing

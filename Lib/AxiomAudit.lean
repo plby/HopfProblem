@@ -20661,3 +20661,11 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.discInterior_vanishing
 #check @TopCat.Sheaf.OrientedSurface.discCoefficientClass_natural
 #print axioms TopCat.Sheaf.OrientedSurface.discCoefficientClass_natural
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.TorusPascalCoordinates` (forward-page N06c, boundary B-N06c) -/
+#check @PeriodTorusHigherHomology.coordinateTorusClass_one_eq
+#print axioms PeriodTorusHigherHomology.coordinateTorusClass_one_eq
+#check @PeriodTorusHigherHomology.coordinateTorusClass_two_eq
+#print axioms PeriodTorusHigherHomology.coordinateTorusClass_two_eq
+#check @PeriodTorusHigherHomology.coordinateTorusClass_three_eq
+#print axioms PeriodTorusHigherHomology.coordinateTorusClass_three_eq
