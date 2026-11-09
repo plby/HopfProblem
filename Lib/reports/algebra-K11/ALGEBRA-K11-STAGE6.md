@@ -481,7 +481,7 @@ radial collar of the disc bundle (B12's collar parametrization with the opposite
 `min (r/2) ((ε-r)/2)`), transported to `M` through the biholomorphism of the disc bundle onto its
 image (`Neighborhood.halfTransport`). Smoothness of maps into a set with half-space charts reduces to
 smoothness of their composite with the inclusion (`halfCharts_contMDiffAt_of_val`). The gluings are
-homeomorphisms by `glueHomeomorph`; the original atlas on the filling is B's `pullbackAtlas`; the
+homeomorphisms by `glueHomeomorph`; the original atlas on the filling is `CuspFilling.pullbackAtlas`; the
 attaching isomorphism composes B12's `annularColumnIso` with `manifoldOpensIso` of the disc bundle.
 
 ## Signature comparison method

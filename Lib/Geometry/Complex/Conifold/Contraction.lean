@@ -3472,3 +3472,194 @@ theorem exteriorCollar_spec (K : Neighborhood E M) (R : Radii K.radius) (δ : �
       rw [Ecol.property.1, collar_scale_norm, h0, add_zero]
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section IsoHolomorphic
+
+variable {F₁ F₂ : Type} [NormedAddCommGroup F₁] [NormedSpace ℂ F₁] [FiniteDimensional ℂ F₁]
+  [NormedAddCommGroup F₂] [NormedSpace ℂ F₂] [FiniteDimensional ℂ F₂]
+  {N₁ N₂ : Type} [TopologicalSpace N₁] [TopologicalSpace N₂]
+
+omit [FiniteDimensional ℂ F₁] in
+/-- The map of points of an isomorphism between open subsets of complex manifolds is holomorphic:
+it pulls back the coordinate functions of the charts. -/
+theorem evaluatedIso_base_hol (a₁ : Atlas F₁ N₁) (a₂ : Atlas F₂ N₂) (U₁ : Opens N₁) (U₂ : Opens N₂)
+    (e : EvaluatedIso ((manifoldEvaluated a₁).restrict U₁) ((manifoldEvaluated a₂).restrict U₂)) :
+    letI := a₁.charts
+    letI := a₂.charts
+    ContMDiff 𝓘(ℂ, F₁) 𝓘(ℂ, F₂) 1
+      (fun x : U₁ => (⟨(e.iso.hom.base x).val, (e.iso.hom.base x).property⟩ : U₂)) := by
+  let := a₁.charts
+  let := a₂.charts
+  have := a₁.manifold
+  have := a₂.manifold
+  let mA := restrictModel (manifoldModel a₁) U₁
+  let mB := restrictModel (manifoldModel a₂) U₂
+  let g : U₁ → U₂ := fun x' => ⟨(e.iso.hom.base x').val, (e.iso.hom.base x').property⟩
+  refine (ComplexManifold.holomorphic_into_open_iff U₂ g).2 fun x => ?_
+  let f : U₁ → N₂ := fun x' => (e.iso.hom.base x').val
+  let c := chartAt F₂ (f x)
+  let V : Opens ((manifoldEvaluated a₂).restrict U₂).Space :=
+    ⟨{z | z.val ∈ c.source}, c.open_source.preimage continuous_subtype_val⟩
+  let XV : Opens N₂ := restrictImage (A := manifoldEvaluated a₂) U₂ V
+  have hXV : ∀ w ∈ XV, w ∈ c.source := by rintro _ ⟨z, hz, rfl⟩; exact hz
+  have hcomp : ∀ ℓ : F₂ →L[ℂ] ℂ, ContMDiffAt 𝓘(ℂ, F₁) 𝓘(ℂ, ℂ) 1 (fun x' => ℓ (c (f x'))) x := by
+    intro ℓ
+    have h1 : ContMDiff 𝓘(ℂ, F₂) 𝓘(ℂ, ℂ) 1 (fun w : XV => ℓ (c w.val)) :=
+      ℓ.contDiff.contMDiff.comp ((contMDiffOn_chart (I := 𝓘(ℂ, F₂)) (n := 1) (x := f x)).comp_contMDiff
+        contMDiff_subtype_val fun w => hXV w.val w.property)
+    let s : ContMDiffMap 𝓘(ℂ, F₂) 𝓘(ℂ, ℂ) XV ℂ ∞ := ⟨_, contMDiff_infty_of_one h1⟩
+    let t := e.iso.hom.c.app (op V) s
+    have hval := e.model_hom mA mB V s
+    let P := (Opens.map e.iso.hom.base).obj V
+    have hxP : x ∈ P := show (e.iso.hom.base x).val ∈ c.source from mem_chart_source F₂ (f x)
+    let XP : Opens N₁ := restrictImage (A := manifoldEvaluated a₁) U₁ P
+    let t' : ContMDiffMap 𝓘(ℂ, F₁) 𝓘(ℂ, ℂ) XP ℂ ∞ := t
+    let P' : Opens U₁ := ⟨{x' : U₁ | x' ∈ P}, P.isOpen⟩
+    let ι : P' → XP := fun x' => ⟨x'.val.val, x'.val, x'.property, rfl⟩
+    have hι : ContMDiff 𝓘(ℂ, F₁) 𝓘(ℂ, F₁) 1 ι := by
+      refine (ComplexManifold.holomorphic_into_open_iff XP ι).2 ?_
+      have e1 : Subtype.val ∘ ι = Subtype.val ∘ (Subtype.val : P' → U₁) := rfl
+      rw [e1]
+      exact contMDiff_subtype_val.comp contMDiff_subtype_val
+    have h2 : ContMDiffAt 𝓘(ℂ, F₁) 𝓘(ℂ, ℂ) 1 (fun x' : P' => t' (ι x')) ⟨x, hxP⟩ :=
+      ((t'.contMDiff.of_le (by exact_mod_cast le_top)).comp hι) _
+    have h3 : ∀ x' : P', t' (ι x') = ℓ (c (f x'.val)) := fun x' => congrFun hval ⟨x'.val, x'.property⟩
+    have h4 : ContMDiffAt 𝓘(ℂ, F₁) 𝓘(ℂ, ℂ) 1 (fun x' : P' => (fun y : U₁ => ℓ (c (f y))) x'.val) ⟨x, hxP⟩ := by
+      have : (fun x' : P' => t' (ι x')) = (fun x' : P' => (fun y : U₁ => ℓ (c (f y))) x'.val) := funext h3
+      rw [← this]; exact h2
+    exact (contMDiffAt_subtype_iff (U := P') (f := fun y : U₁ => ℓ (c (f y))) (x := ⟨x, hxP⟩)).1 h4
+  have hcont : ContinuousAt f x :=
+    ((continuous_subtype_val (p := fun z : N₂ => z ∈ U₂)).comp e.homeo.continuous).continuousAt
+  rw [contMDiffAt_iff_target]
+  refine ⟨hcont, ?_⟩
+  let L : F₂ ≃L[ℂ] (Fin (Module.finrank ℂ F₂) → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp)
+  have hpi : ContMDiffAt 𝓘(ℂ, F₁) 𝓘(ℂ, Fin (Module.finrank ℂ F₂) → ℂ) 1 (fun x' => L (c (f x'))) x := by
+    rw [contMDiffAt_pi_space]
+    intro i
+    exact hcomp ((ContinuousLinearMap.proj i).comp L.toContinuousLinearMap)
+  have := L.symm.contDiff.contMDiff.contMDiffAt.comp x hpi
+  refine this.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x' => ?_)
+  show (extChartAt 𝓘(ℂ, F₂) (f x)) (f x') = L.symm (L (c (f x')))
+  rw [L.symm_apply_apply]
+  rfl
+
+end IsoHolomorphic
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem columnProjection_matrix_proper' :
+    IsProperMap (fun x : ColumnIncidence => (columnProjection x).val) := by
+  have h2 : Topology.IsClosedEmbedding (Subtype.val : Node → Mat) :=
+    (isClosed_eq (Continuous.matrix_det continuous_id) continuous_const).isClosedEmbedding_subtypeVal
+  exact h2.isProperMap.comp columnProjection_proper
+
+/-- The row disc bundle off its zero section. -/
+def puncturedRowDisc (K : Neighborhood E M) : TopologicalSpace.Opens RowIncidence :=
+  ⟨{y | 0 < incidenceNorm true y ∧ incidenceNorm true y < K.radius},
+    (isOpen_lt continuous_const (continuous_incidenceNorm true)).inter
+      (isOpen_lt (continuous_incidenceNorm true) continuous_const)⟩
+
+omit [T2Space M] in
+theorem puncturedRow_ne (K : Neighborhood E M) (y : puncturedRowDisc K) : (rowProjection y.val).val ≠ 0 := by
+  intro h0
+  have h1 : incidenceNorm true y.val = 0 := by
+    show ‖(rowProjection y.val).val‖ = 0
+    rw [h0, norm_zero]
+  linarith [y.property.1]
+
+omit [T2Space M] in
+theorem puncturedRow_mem (K : Neighborhood E M) (y : puncturedRowDisc K) :
+    incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y) ∈ openDisc false K.radius := by
+  show incidenceNorm false _ < K.radius
+  rw [incidenceNorm_inverse]; exact y.property.2
+
+theorem puncturedRow_exterior (K : Neighborhood E M) (y : puncturedRowDisc K) :
+    K.j ⟨incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y), puncturedRow_mem K y⟩ ∈ exterior K := by
+  refine (K.j_mem_curve_iff _).not.2 ?_
+  show (incidenceProjection false (incidenceInverse false (rowProjection y.val) _)).val ≠ 0
+  rw [incidenceInverse_projection]; exact puncturedRow_ne K y
+
+/-- The punctured row disc bundle attached to the exterior through the flop. -/
+def oppositeAttach (K : Neighborhood E M) : puncturedRowDisc K → exterior K :=
+  fun y => ⟨K.j ⟨incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y),puncturedRow_mem K y⟩,
+    puncturedRow_exterior K y⟩
+
+/-- The punctured row disc bundle inside the row disc bundle. -/
+def oppositeInclude (K : Neighborhood E M) : puncturedRowDisc K → openDisc true K.radius := fun y => ⟨y.val,y.property.2⟩
+
+theorem continuous_oppositeAttach (K : Neighborhood E M) : Continuous (oppositeAttach K) := by
+  apply Continuous.subtype_mk
+  refine K.embedding.continuous.comp (Continuous.subtype_mk ?_ _)
+  exact continuous_incidenceInverse_comp false
+    ((continuous_incidenceProjection true).comp continuous_subtype_val) _
+
+theorem oppositeGraph_closed (K : Neighborhood E M) :
+    IsClosed {p : exterior K × openDisc true K.radius | ∃ y : puncturedRowDisc K, oppositeAttach K y = p.1 ∧ oppositeInclude K y = p.2} := by
+  rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
+  rintro ⟨x, z⟩ hxz
+  by_cases hz : 0 < incidenceNorm true z.val
+  · let z' : puncturedRowDisc K := ⟨z.val, hz, z.property⟩
+    have hne : x ≠ oppositeAttach K z' := fun h => hxz ⟨z', h.symm, rfl⟩
+    obtain ⟨U, V, hU, hV, hxU, hzV, hUV⟩ := t2_separation hne
+    let W : Set (openDisc true K.radius) :=
+      {w | 0 < incidenceNorm true w.val ∧ ∀ hw : 0 < incidenceNorm true w.val, oppositeAttach K ⟨w.val, hw, w.property⟩ ∈ V}
+    have hW : IsOpen W := by
+      have h1 : IsOpen {w : openDisc true K.radius | 0 < incidenceNorm true w.val} :=
+        isOpen_lt continuous_const ((continuous_incidenceNorm true).comp continuous_subtype_val)
+      let φ : {w : openDisc true K.radius | 0 < incidenceNorm true w.val} → exterior K :=
+        fun w => oppositeAttach K ⟨w.val.val, w.property, w.val.property⟩
+      have hφ : Continuous φ := (continuous_oppositeAttach K).comp
+        (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _)
+      have h2 : IsOpen (Subtype.val '' (φ ⁻¹' V)) := h1.isOpenMap_subtype_val _ (hV.preimage hφ)
+      convert h2 using 1
+      ext w
+      constructor
+      · rintro ⟨hw, hwV⟩; exact ⟨⟨w, hw⟩, hwV hw, rfl⟩
+      · rintro ⟨w', hw', rfl⟩; exact ⟨w'.property, fun _ => hw'⟩
+    refine Filter.mem_of_superset (prod_mem_nhds (hU.mem_nhds hxU) (hW.mem_nhds ⟨hz, fun _ => hzV⟩)) ?_
+    rintro ⟨x', z''⟩ ⟨hx', hw, hwV⟩ ⟨y, hy1, hy2⟩
+    have hyz : y.val = z''.val := congrArg Subtype.val hy2
+    have h3 : oppositeAttach K y ∈ V := by
+      have : y = ⟨z''.val, hw, z''.property⟩ := Subtype.ext hyz
+      rw [this]; exact hwV hw
+    rw [hy1] at h3
+    exact Set.disjoint_left.1 hUV hx' h3
+  · have hz0 : incidenceNorm true z.val = 0 :=
+      le_antisymm (not_lt.1 hz) (norm_nonneg _)
+    obtain ⟨U, V, hU, hV, hCU, hxV, hUV⟩ := SeparatedNhds.of_isCompact_isCompact K.curve_compact
+      isCompact_singleton (Set.disjoint_singleton_right.2 x.property)
+    let S := discPart K ⟨U, hU⟩
+    have hzS : (fun c : ColumnIncidence => (columnProjection c).val) ⁻¹' {0} ⊆ (S : Set ColumnIncidence) := by
+      intro c hc
+      have h0 : c.val.1.val = 0 := hc
+      have hc' : c = columnZero c.val.2 := Subtype.ext (Prod.ext (Subtype.ext h0) rfl)
+      refine ⟨hc' ▸ columnZero_mem_openDisc K.positive c.val.2, hCU ?_⟩
+      refine ⟨c.val.2, ?_⟩
+      show K.j _ = K.j _
+      congr 1
+      exact Subtype.ext hc'.symm
+    obtain ⟨ρ, hρ, hρS⟩ := exists_closedBall_preimage_subset _ columnProjection_matrix_proper' _ S.isOpen hzS
+    have hN : IsOpen {w : openDisc true K.radius | incidenceNorm true w.val < ρ} :=
+      isOpen_lt ((continuous_incidenceNorm true).comp continuous_subtype_val) continuous_const
+    refine Filter.mem_of_superset (prod_mem_nhds ((hV.preimage continuous_subtype_val).mem_nhds (hxV rfl))
+      (hN.mem_nhds (by show incidenceNorm true z.val < ρ; rw [hz0]; exact hρ))) ?_
+    rintro ⟨x', z''⟩ ⟨hx'V, hz''⟩ ⟨y, hy1, hy2⟩
+    have hyz : y.val = z''.val := congrArg Subtype.val hy2
+    have hnorm : ‖(columnProjection (incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y))).val‖ ≤ ρ := by
+      have := incidenceNorm_inverse false (rowProjection y.val) (puncturedRow_ne K y)
+      have hy' : incidenceNorm true y.val < ρ := by rw [hyz]; exact hz''
+      exact le_of_lt (lt_of_eq_of_lt this (by exact hy'))
+    have hmem := hρS (show (columnProjection (incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y))).val ∈
+      Metric.closedBall 0 ρ by rw [Metric.mem_closedBall, dist_zero_right]; exact hnorm)
+    obtain ⟨hc1, hc2⟩ := hmem
+    have hU' : (oppositeAttach K y).val ∈ U := hc2
+    rw [hy1] at hU'
+    exact Set.disjoint_left.1 hUV hU' hx'V
+
+end ComplexGeometry.Conifold
