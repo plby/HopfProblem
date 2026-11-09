@@ -243,10 +243,11 @@ listed under Done without a hash is the commit that carries that line.
 
 ## Done
 - N10: 1397a185 (`Center/Native/ForwardSections.lean`, new)
-- N10a (same file)
+- N10a: a42b26b3 (same file)
+- N10b (same file)
 
 ## In progress
-- N10b
+- N12 (B-N12-1)
 
 ## Next
 - N12 (B-N12-1 algebra, B-N12-2 sheaf comparison), N12a, N12b, N13, N13a, N13b, N13c
@@ -269,3 +270,6 @@ listed under Done without a hash is the commit that carries that line.
   nearby section with coordinate `n`; its `hpoints` binder is not needed (kept as recorded,
   `linter.unusedVariables` off for that declaration), and likewise `N04b_N05a` in
   `nearbyIntegerGerm_mem_range`.
+- N10b: `sourceCoordinate` is `AddEquiv.ofBijective` of `x ↦ R_b x / k_b` (additive and bijective by
+  the divisibility of every value, from the recorded image); the recorded bodies of
+  `sourceLerayCoordinate`, `sourcePageClass`, `sectionsAtZero` are used verbatim.

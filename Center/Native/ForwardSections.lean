@@ -532,4 +532,98 @@ theorem regularRestriction_range_from_models (ℓ : ℤ) (C1 : ProjectionTopolog
     (fun j n => nearbyIntegerGerm_marked ℓ i j (ν j) (RF_RC_germ_one j) n)
     Cusp_N39 Cone_N35_N48
 
+/-! ## The source coordinates -/
+
+/-- Every value of `R_b` is divisible by `k_b` once its image is `k_b ℤ`. -/
+private theorem regularRestriction_dvd (ℓ : ℤ) (i : Fin 3)
+    (h_range : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+    (x : (directImage ℓ (i.val + 1)).obj.obj (op ⊤)) :
+    (![12, 2, 2] : Fin 3 → ℤ) i ∣ regularRestriction ℓ i x := by
+  have h : regularRestriction ℓ i x ∈ (regularRestriction ℓ i).range := ⟨x, rfl⟩
+  rw [h_range] at h
+  exact Int.mem_zmultiples_iff.mp h
+
+/-- The source coordinate `s_b : Γ(B, F_b) → ℤ`, `R_b(x) = k_b s_b(x)`, from the injectivity and
+the image of `R_b` (textbook P017a). -/
+def sourceCoordinate (ℓ : ℤ) (i : Fin 3)
+    (h_inj : Function.Injective (regularRestriction ℓ i))
+    (h_range : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) :
+    (directImage ℓ (i.val + 1)).obj.obj (op ⊤) ≃+ ℤ :=
+  have hk : (![12, 2, 2] : Fin 3 → ℤ) i ≠ 0 := by fin_cases i <;> decide
+  have hdvd : ∀ x, (![12, 2, 2] : Fin 3 → ℤ) i ∣ regularRestriction ℓ i x :=
+    regularRestriction_dvd ℓ i h_range
+  AddEquiv.ofBijective
+    ({ toFun := fun x => regularRestriction ℓ i x / (![12, 2, 2] : Fin 3 → ℤ) i
+       map_zero' := by simp
+       map_add' := fun x y => by
+         rw [map_add, Int.add_ediv_of_dvd_left (hdvd x)] } :
+      (directImage ℓ (i.val + 1)).obj.obj (op ⊤) →+ ℤ)
+    ⟨fun x y hxy => h_inj (by
+        change regularRestriction ℓ i x / _ = regularRestriction ℓ i y / _ at hxy
+        rw [← Int.mul_ediv_cancel' (hdvd x), ← Int.mul_ediv_cancel' (hdvd y), hxy]),
+      fun n => by
+        obtain ⟨x, hx⟩ : (![12, 2, 2] : Fin 3 → ℤ) i * n ∈ (regularRestriction ℓ i).range := by
+          rw [h_range]
+          exact Int.mem_zmultiples_iff.mpr (dvd_mul_right _ _)
+        refine ⟨x, ?_⟩
+        change regularRestriction ℓ i x / _ = n
+        rw [hx, Int.mul_ediv_cancel_left _ hk]⟩
+
+/-- `R_b(x) = k_b s_b(x)`. -/
+theorem sourceCoordinate_mul (ℓ : ℤ) (i : Fin 3)
+    (h_inj : Function.Injective (regularRestriction ℓ i))
+    (h_range : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+    (x : (directImage ℓ (i.val + 1)).obj.obj (op ⊤)) :
+    ((![12, 2, 2] : Fin 3 → ℤ) i) * sourceCoordinate ℓ i h_inj h_range x =
+      regularRestriction ℓ i x :=
+  show _ * (regularRestriction ℓ i x / _) = _ from
+    Int.mul_ediv_cancel' (regularRestriction_dvd ℓ i h_range x)
+
+/-- `s_b⁻¹(n) = n a_b` with `a_b = s_b⁻¹(1)`. -/
+theorem sourceCoordinate_symm (ℓ : ℤ) (i : Fin 3)
+    (h_inj : Function.Injective (regularRestriction ℓ i))
+    (h_range : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) (n : ℤ) :
+    (sourceCoordinate ℓ i h_inj h_range).symm n =
+      n • (sourceCoordinate ℓ i h_inj h_range).symm 1 := by
+  rw [← map_zsmul, smul_eq_mul, mul_one]
+
+/-- The source coordinate on the Leray term `E₂^{0,b} = H⁰(B, F_b)`. -/
+def sourceLerayCoordinate (ℓ : ℤ) (i : Fin 3)
+    (hinj : Function.Injective (regularRestriction ℓ i))
+    (hrange : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) :
+    toricCuspCap.E₂ ℓ 0 i.succ ≃ₗ[ℤ] ℤ :=
+  ((CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ (i.val + 1)) isTerminalTop).trans
+    (sourceCoordinate ℓ i hinj hrange)).toIntLinearEquiv
+
+/-- The Leray source class of coordinate `n` restricts to `k_b n`. -/
+theorem sourceLerayCoordinate_normalization (ℓ : ℤ) (i : Fin 3)
+    (hinj : Function.Injective (regularRestriction ℓ i))
+    (hrange : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+    (n : ℤ) :
+    regularRestriction ℓ i
+      (CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ (i.val + 1)) isTerminalTop
+        ((sourceLerayCoordinate ℓ i hinj hrange).symm n)) =
+    ((![12, 2, 2] : Fin 3 → ℤ) i) * n := by
+  have h : CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ (i.val + 1)) isTerminalTop
+      ((sourceLerayCoordinate ℓ i hinj hrange).symm n) = (sourceCoordinate ℓ i hinj hrange).symm n := by
+    change CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ (i.val + 1)) isTerminalTop
+      ((CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ (i.val + 1)) isTerminalTop).symm
+        ((sourceCoordinate ℓ i hinj hrange).symm n)) = _
+    exact Equiv.apply_symm_apply _ _
+  rw [h, ← sourceCoordinate_mul ℓ i hinj hrange, AddEquiv.apply_symm_apply]
+
+/-- The source class `a_b` on the second page of the Leray spectral sequence. -/
+def sourcePageClass (ℓ : ℤ) (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction ℓ i))
+    (hrange : ∀ i : Fin 3, (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) (i : Fin 3) :
+    ((toricCuspCap.spectralSequence ℓ).page 2).X (0, i.val + 1) :=
+  (toricCuspCap.pageTwoTermEquivLeray ℓ 0 i.succ).symm
+    ((sourceLerayCoordinate ℓ i (hinj i) (hrange i)).symm 1)
+
+/-- The source coordinates at the framing `ℓ = 0`. -/
+def sectionsAtZero
+    (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction 0 i))
+    (hrange : ∀ i : Fin 3, (regularRestriction 0 i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) :
+    ∀ i : Fin 3, toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ :=
+  fun i => sourceLerayCoordinate 0 i (hinj i) (hrange i)
+
 end Center.Native.ForwardPage

@@ -6474,3 +6474,18 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.regularRestriction_range_from_models
 #check @Center.Native.ForwardPage.nearbyIntegerGerm_marked
 #print axioms Center.Native.ForwardPage.nearbyIntegerGerm_marked
+/-! ## `Center.Native.ForwardSections` (forward-page N10b) -/
+#check @Center.Native.ForwardPage.sourceCoordinate
+#print axioms Center.Native.ForwardPage.sourceCoordinate
+#check @Center.Native.ForwardPage.sourceCoordinate_mul
+#print axioms Center.Native.ForwardPage.sourceCoordinate_mul
+#check @Center.Native.ForwardPage.sourceCoordinate_symm
+#print axioms Center.Native.ForwardPage.sourceCoordinate_symm
+#check @Center.Native.ForwardPage.sourceLerayCoordinate
+#print axioms Center.Native.ForwardPage.sourceLerayCoordinate
+#check @Center.Native.ForwardPage.sourceLerayCoordinate_normalization
+#print axioms Center.Native.ForwardPage.sourceLerayCoordinate_normalization
+#check @Center.Native.ForwardPage.sourcePageClass
+#print axioms Center.Native.ForwardPage.sourcePageClass
+#check @Center.Native.ForwardPage.sectionsAtZero
+#print axioms Center.Native.ForwardPage.sectionsAtZero
