@@ -17906,3 +17906,64 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.southHeight
 #check @ComplexGeometry.Conifold.toricHeightSquare
 #print axioms ComplexGeometry.Conifold.toricHeightSquare
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.RowIncidence
+#print axioms ComplexGeometry.Conifold.RowIncidence
+#check @ComplexGeometry.Conifold.rowAtlas
+#print axioms ComplexGeometry.Conifold.rowAtlas
+#check @ComplexGeometry.Conifold.rowNorth
+#print axioms ComplexGeometry.Conifold.rowNorth
+#check @ComplexGeometry.Conifold.rowSouth
+#print axioms ComplexGeometry.Conifold.rowSouth
+#check @ComplexGeometry.Conifold.rowCharts
+#print axioms ComplexGeometry.Conifold.rowCharts
+#check @ComplexGeometry.Conifold.rowProjection
+#print axioms ComplexGeometry.Conifold.rowProjection
+#check @ComplexGeometry.Conifold.rowProjectionHol
+#print axioms ComplexGeometry.Conifold.rowProjectionHol
+#check @ComplexGeometry.Conifold.rowTotalSpaceComparison
+#print axioms ComplexGeometry.Conifold.rowTotalSpaceComparison
+#check @ComplexGeometry.Conifold.rowZero
+#print axioms ComplexGeometry.Conifold.rowZero
+#check @ComplexGeometry.Conifold.rowZeroFibreHomeomorph
+#print axioms ComplexGeometry.Conifold.rowZeroFibreHomeomorph
+#check @ComplexGeometry.Conifold.rowZero_holomorphic
+#print axioms ComplexGeometry.Conifold.rowZero_holomorphic
+#check @ComplexGeometry.Conifold.rowZeroReducedIso
+#print axioms ComplexGeometry.Conifold.rowZeroReducedIso
+#check @ComplexGeometry.Conifold.rowProjection_properSurjective
+#print axioms ComplexGeometry.Conifold.rowProjection_properSurjective
+#check @ComplexGeometry.Conifold.rowPuncture
+#print axioms ComplexGeometry.Conifold.rowPuncture
+#check @ComplexGeometry.Conifold.puncturedRowInverse
+#print axioms ComplexGeometry.Conifold.puncturedRowInverse
+#check @ComplexGeometry.Conifold.puncturedRowIso
+#print axioms ComplexGeometry.Conifold.puncturedRowIso
+#check @ComplexGeometry.Conifold.rowComplexSmallness
+#print axioms ComplexGeometry.Conifold.rowComplexSmallness
+#check @ComplexGeometry.Conifold.ProjectiveThree
+#print axioms ComplexGeometry.Conifold.ProjectiveThree
+#check @ComplexGeometry.Conifold.projectiveThreeChart
+#print axioms ComplexGeometry.Conifold.projectiveThreeChart
+#check @ComplexGeometry.Conifold.projectiveThreeAtlas
+#print axioms ComplexGeometry.Conifold.projectiveThreeAtlas
+#check @ComplexGeometry.Conifold.projectiveThreeAtlas_spec
+#print axioms ComplexGeometry.Conifold.projectiveThreeAtlas_spec
+#check @ComplexGeometry.Conifold.projectiveQuadricSet
+#print axioms ComplexGeometry.Conifold.projectiveQuadricSet
+#check @ComplexGeometry.Conifold.ProjectiveQuadric
+#print axioms ComplexGeometry.Conifold.ProjectiveQuadric
+#check @ComplexGeometry.Conifold.projectiveQuadricEvaluated
+#print axioms ComplexGeometry.Conifold.projectiveQuadricEvaluated
+#check @ComplexGeometry.Conifold.lineProductAtlas
+#print axioms ComplexGeometry.Conifold.lineProductAtlas
+#check @ComplexGeometry.Conifold.projectiveMatrix
+#print axioms ComplexGeometry.Conifold.projectiveMatrix
+#check @ComplexGeometry.Conifold.segre
+#print axioms ComplexGeometry.Conifold.segre
+#check @ComplexGeometry.Conifold.segreIso
+#print axioms ComplexGeometry.Conifold.segreIso
+#check @ComplexGeometry.Conifold.segreInverse_ordered
+#print axioms ComplexGeometry.Conifold.segreInverse_ordered

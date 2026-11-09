@@ -43,6 +43,10 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   away from `0` and singular at `0` (`nodeSingularLocus`, `reducedOrdinaryNodeGerm`).
 * The height `a d = b c` of the node, holomorphic on the reduced node, equal to `x₀ x₁ x₂` in both
   charts and to the toric height (`toricHeightSquare`).
+* The row incidence variety (transposed resolution), its identification with `O(-1) ⊕ O(-1)`
+  by the two rows, its zero fibre and its punctured isomorphism; projective three-space with its
+  affine charts, the quadric `p₀ p₃ = p₁ p₂` and the Segre isomorphism `ℙ¹ × ℙ¹ ≅` quadric
+  (`segreIso`), whose inverse reads off the column and row lines of a rank-one matrix.
 -/
 
 noncomputable section
@@ -7272,5 +7276,1286 @@ theorem toricHeightSquare {ι : Type u} [Countable ι] (fan : SmoothFan 3 ι)
       rw [dotProduct_sub, dotProduct_add, hdot, hdot, hdot]; norm_num
     simp only [hdot, h3, zpow_one]
     ring
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- Matrices whose rows lie in a line. -/
+abbrev RowIncidence := {p : Node × Line // LinearMap.range (Matrix.toLin' p.1.val.transpose) ≤ p.2.submodule}
+
+section RowTranspose
+
+theorem continuous_transpose_mat : Continuous fun A : Mat => A.transpose :=
+  continuous_id.matrix_transpose
+
+/-- Transposition identifies the row incidence variety with the column incidence variety. -/
+def rowColumnHomeo : RowIncidence ≃ₜ ColumnIncidence where
+  toFun p := ⟨(⟨p.val.1.val.transpose, by rw [Matrix.det_transpose]; exact p.val.1.property⟩,
+    p.val.2), p.property⟩
+  invFun q := ⟨(⟨q.val.1.val.transpose, by rw [Matrix.det_transpose]; exact q.val.1.property⟩,
+    q.val.2), by simpa only [Matrix.transpose_transpose] using q.property⟩
+  left_inv p := Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_transpose _)) rfl)
+  right_inv q := Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_transpose _)) rfl)
+  continuous_toFun := by
+    have hm : Continuous fun p : RowIncidence => p.val.1.val.transpose :=
+      continuous_transpose_mat.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
+    exact Continuous.subtype_mk ((Continuous.subtype_mk hm fun p => by
+      rw [Matrix.det_transpose]; exact p.val.1.property).prodMk
+      (continuous_snd.comp continuous_subtype_val)) fun p => p.property
+  continuous_invFun := by
+    have hm : Continuous fun q : ColumnIncidence => q.val.1.val.transpose :=
+      continuous_transpose_mat.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
+    exact Continuous.subtype_mk ((Continuous.subtype_mk hm fun q => by
+      rw [Matrix.det_transpose]; exact q.val.1.property).prodMk
+      (continuous_snd.comp continuous_subtype_val)) fun q => by
+        show LinearMap.range (Matrix.toLin' q.val.1.val.transpose.transpose) ≤ q.val.2.submodule
+        rw [Matrix.transpose_transpose]; exact q.property
+
+end RowTranspose
+
+/-- The complex structure of the row incidence variety. -/
+def rowAtlas : Atlas (Fin 3 → ℂ) RowIncidence :=
+  ⟨by letI := columnAtlas.charts; exact ManifoldAtlasTransport.chartedSpace rowColumnHomeo.symm, by
+    let _ := columnAtlas.charts
+    have := columnAtlas.manifold
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℂ, Fin 3 → ℂ) 1 rowColumnHomeo.symm⟩
+
+theorem rowColumnHomeo_bihol : Bihol rowAtlas.charts columnAtlas.charts rowColumnHomeo := by
+  let _ := columnAtlas.charts
+  have := columnAtlas.manifold
+  let _ : ChartedSpace (Fin 3 → ℂ) RowIncidence := rowAtlas.charts
+  obtain ⟨D, hD⟩ := ComplexManifold.transport_biholomorph (E := Fin 3 → ℂ) rowColumnHomeo.symm
+  refine ⟨?_, ?_⟩
+  · have h := D.symm.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph_symm, hD, Homeomorph.symm_symm] at h
+    exact h
+  · have h := D.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph, hD] at h
+    exact h
+
+/-- The first chart of the row incidence variety. -/
+def rowNorth (x : Fin 3 → ℂ) : RowIncidence :=
+  ⟨(⟨(columnMatrix₀ x).transpose,by rw [Matrix.det_transpose]; exact columnMatrix₀_det x⟩,
+    Geometry.Toric.A2.projectiveSouth (x 0)),by
+      simpa only [Matrix.transpose_transpose] using columnMatrix₀_range x⟩
+
+/-- The second chart of the row incidence variety. -/
+def rowSouth (x : Fin 3 → ℂ) : RowIncidence :=
+  ⟨(⟨(columnMatrix₁ x).transpose,by rw [Matrix.det_transpose]; exact columnMatrix₁_det x⟩,
+    Geometry.Toric.A2.projectiveNorth (x 0)),by
+      simpa only [Matrix.transpose_transpose] using columnMatrix₁_range x⟩
+
+theorem rowNorth_eq (x : Fin 3 → ℂ) : rowNorth x = rowColumnHomeo.symm (columnNorth x) := rfl
+
+theorem rowSouth_eq (x : Fin 3 → ℂ) : rowSouth x = rowColumnHomeo.symm (columnSouth x) := rfl
+
+theorem columnNorth_eq_homeo (x : Fin 3 → ℂ) : columnNorth x = columnHomeo (chart₀ x) := rfl
+
+theorem columnSouth_eq_homeo (x : Fin 3 → ℂ) : columnSouth x = columnHomeo (chart₁ x) := rfl
+
+theorem rowCharts : T2Space RowIncidence ∧ SecondCountableTopology RowIncidence ∧
+    IsOpenEmbedding rowNorth ∧ IsOpenEmbedding rowSouth ∧
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) rowAtlas.charts rowNorth ∧
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) rowAtlas.charts rowSouth ∧
+    range rowNorth ∪ range rowSouth = univ ∧
+    ∀ x y, rowNorth x = rowSouth y ↔ x 0 ≠ 0 ∧ y = transition x := by
+  obtain ⟨hT2, hSC, hO0, hO1, hH0, hH1, hcov, hmeet⟩ := twoChartManifold
+  let R : TwoChartSpace ≃ₜ RowIncidence := columnHomeo.trans rowColumnHomeo.symm
+  have hR : Bihol twoChartAtlas.charts rowAtlas.charts R :=
+    Bihol.trans _ _ _ columnHomeo_bihol (Bihol.symm _ _ rowColumnHomeo_bihol)
+  have hN : rowNorth = R ∘ chart₀ := rfl
+  have hS : rowSouth = R ∘ chart₁ := rfl
+  refine ⟨R.symm.isEmbedding.t2Space, R.symm.isEmbedding.secondCountableTopology, ?_, ?_, ?_, ?_,
+    ?_, ?_⟩
+  · rw [hN]; exact R.isOpenEmbedding.comp hO0
+  · rw [hS]; exact R.isOpenEmbedding.comp hO1
+  · rw [hN]; exact hol_comp _ _ _ hH0 hR.1
+  · rw [hS]; exact hol_comp _ _ _ hH1 hR.1
+  · rw [hN, hS, range_comp, range_comp, ← image_union, hcov, image_univ, R.range_coe]
+  · intro x y
+    rw [hN, hS]
+    exact R.injective.eq_iff.trans (hmeet x y)
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The projection of the row incidence variety to the node. -/
+def rowProjection (p : RowIncidence) : Node := p.val.1
+
+section RowHolomorphy
+
+attribute [local instance] matSelfCharted
+
+/-- Transposition as a continuous linear map. -/
+def transposeCLM : Mat →L[ℂ] Mat :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun A => A.transpose, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+
+theorem rowMatrix_holomorphic :
+    letI := rowAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun p : RowIncidence => p.val.1.val) := by
+  let _ := rowAtlas.charts
+  let _ := columnAtlas.charts
+  have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 rowColumnHomeo := rowColumnHomeo_bihol.1
+  have h2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun q : ColumnIncidence => q.val.1.val) :=
+    contMDiff_fst.comp columnInclusion_holomorphic
+  have h3 : ContMDiff 𝓘(ℂ, Mat) 𝓘(ℂ, Mat) 1 (fun A : Mat => A.transpose) :=
+    (transposeCLM.contDiff.of_le le_top).contMDiff
+  have := (h3.comp h2).comp h1
+  convert this using 1
+  funext p
+  exact (Matrix.transpose_transpose _).symm
+
+theorem rowLine_holomorphic :
+    letI := rowAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun p : RowIncidence => p.val.2) := by
+  let _ := rowAtlas.charts
+  let _ := columnAtlas.charts
+  have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 rowColumnHomeo := rowColumnHomeo_bihol.1
+  exact columnLine_holomorphic.comp h1
+
+/-- The row resolution map is holomorphic. -/
+def rowProjectionHol : {f : ReducedAnalytic.EvaluatedMap (ReducedAnalytic.manifoldEvaluated rowAtlas)
+    nodeEvaluated // ∀ x, f.map.base x = rowProjection x} := by
+  classical
+  let mA := manifoldModel rowAtlas
+  let mB : FunctionModel nodeEvaluated := subsetModel {A : Mat | A.det = 0}
+  have hc : Continuous rowProjection := continuous_fst.comp continuous_subtype_val
+  let F : (manifoldEvaluated rowAtlas).Space ⟶ nodeEvaluated.Space :=
+    TopCat.ofHom ⟨rowProjection, hc⟩
+  refine ⟨EvaluatedMap.ofModels mA mB F ?_ ?_, fun x => rfl⟩
+  · intro V s
+    letI := rowAtlas.charts
+    haveI := rowAtlas.manifold
+    let U : Opens RowIncidence := (Opens.map F).obj V
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1
+        (fun y : U => s.val ⟨F y.val, y.property⟩) := by
+      intro y
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨F y.val, y.property⟩
+      have hc' : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H y'.val.val.1.val) y :=
+        ((hH.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y
+          ((rowMatrix_holomorphic y.val).comp y (contMDiff_subtype_val y))
+      refine hc'.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | y'.val.val.1.val ∈ W} :=
+        hW.preimage (rowMatrix_holomorphic.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨F y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨F y.val, y.property⟩, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro y a ha
+    exact (evaluateStalk_isUnit_iff {A : Mat | A.det = 0} y a).2 ha
+
+end RowHolomorphy
+
+/-- The row incidence variety is the total space of `O(-1) ⊕ O(-1)` by its two rows. -/
+def rowTotalSpaceComparison : {e : RowIncidence ≃ₜ TautologicalSum //
+    Bihol rowAtlas.charts tautologicalSumAtlas.charts e ∧
+    (∀ p, (e p).val = (p.val.2,p.val.1.val 0,p.val.1.val 1)) ∧
+    ∀ p, (e.symm p).val.1.val = Matrix.of ![p.val.2.1,p.val.2.2]} := by
+  let R : TwoChartSpace ≃ₜ RowIncidence := columnHomeo.trans rowColumnHomeo.symm
+  have hR : Bihol twoChartAtlas.charts rowAtlas.charts R :=
+    Bihol.trans _ _ _ columnHomeo_bihol (Bihol.symm _ _ rowColumnHomeo_bihol)
+  let e : RowIncidence ≃ₜ TautologicalSum := R.symm.trans twoChartTotalSpace
+  have he : Bihol rowAtlas.charts tautologicalSumAtlas.charts e :=
+    Bihol.trans _ _ _ (Bihol.symm _ _ hR) twoChartTotalSpace_spec.1
+  have hval : ∀ p, (e p).val = (p.val.2,p.val.1.val 0,p.val.1.val 1) := by
+    intro p
+    obtain ⟨z, rfl⟩ := R.surjective p
+    have hz : z ∈ range chart₀ ∪ range chart₁ := twoChartManifold.2.2.2.2.2.2.1 ▸ mem_univ z
+    show (twoChartTotalSpace (R.symm (R z))).val = _
+    rw [R.symm_apply_apply]
+    rcases hz with ⟨x, rfl⟩ | ⟨y, rfl⟩
+    · rw [show twoChartTotalSpace (chart₀ x) = sumNorth x from
+        congrFun twoChartTotalSpace_spec.2.1 x]
+      change (sumNorth x).val = ((rowNorth x).val.2, (rowNorth x).val.1.val 0,
+        (rowNorth x).val.1.val 1)
+      refine Prod.ext rfl (Prod.ext ?_ ?_) <;> funext k <;> fin_cases k <;>
+        simp [sumNorth, rowNorth, columnMatrix₀, mul_comm]
+    · rw [show twoChartTotalSpace (chart₁ y) = sumSouth y from
+        congrFun twoChartTotalSpace_spec.2.2 y]
+      change (sumSouth y).val = ((rowSouth y).val.2, (rowSouth y).val.1.val 0,
+        (rowSouth y).val.1.val 1)
+      refine Prod.ext rfl (Prod.ext ?_ ?_) <;> funext k <;> fin_cases k <;>
+        simp [sumSouth, rowSouth, columnMatrix₁, mul_comm]
+  refine ⟨e, he, hval, fun p => ?_⟩
+  have h := hval (e.symm p)
+  rw [e.apply_symm_apply] at h
+  ext i j
+  fin_cases i
+  · exact (congrFun (congrArg (fun q => q.2.1) h) j).symm
+  · exact (congrFun (congrArg (fun q => q.2.2) h) j).symm
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The point of the zero fibre of the row resolution over a line. -/
+def rowZero (l : Line) : RowIncidence := ⟨(⟨0,by simp⟩,l),by simp⟩
+
+theorem rowProjection_eq_zero_iff (p : RowIncidence) :
+    rowProjection p = ⟨0,by simp⟩ ↔ p = rowZero p.val.2 := by
+  constructor
+  · intro h
+    exact Subtype.ext (Prod.ext h rfl)
+  · intro h
+    rw [h]; rfl
+
+/-- The zero fibre of the row resolution is the projective line. -/
+def rowZeroFibreHomeomorph : {e : Line ≃ₜ {p : RowIncidence // rowProjection p = ⟨0,by simp⟩} //
+    (∀ l, (e l).val = rowZero l) ∧ ∀ p, e.symm p = p.val.val.2} :=
+  ⟨{ toFun := fun l => ⟨rowZero l, rfl⟩
+     invFun := fun p => p.val.val.2
+     left_inv := fun _ => rfl
+     right_inv := fun p => Subtype.ext ((rowProjection_eq_zero_iff p.val).1 p.property).symm
+     continuous_toFun := Continuous.subtype_mk (Continuous.subtype_mk
+       (continuous_const.prodMk continuous_id) _) _
+     continuous_invFun := continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val) },
+   fun _ => rfl, fun _ => rfl⟩
+
+theorem rowZero_eq (l : Line) : rowZero l = rowColumnHomeo.symm (columnZero l) :=
+  Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_zero).symm) rfl)
+
+theorem rowZero_holomorphic : Hol (inferInstance : ChartedSpace ℂ Line) rowAtlas.charts rowZero := by
+  have h : rowZero = rowColumnHomeo.symm ∘ columnZero := funext rowZero_eq
+  rw [h]
+  exact hol_comp _ _ _ columnZero_holomorphic.1 rowColumnHomeo_bihol.2
+
+section RowZeroFibre
+
+/-- The zero fibre of the row resolution with its reduced structure is the projective line. -/
+def rowZeroReducedIso : {e : ReducedAnalytic.EvaluatedIso
+    (ReducedAnalytic.manifoldEvaluated (⟨inferInstance,lineIsManifoldOne⟩ : Atlas ℂ Line))
+    (ReducedAnalytic.manifoldSubset rowAtlas {p | rowProjection p = ⟨0,by simp⟩}) //
+      (∀ l, (e.iso.hom.base l).val = rowZero l) ∧ ∀ p, e.iso.inv.base p = p.val.val.2} := by
+  classical
+  let Z0 : Set RowIncidence := {p | rowProjection p = ⟨0,by simp⟩}
+  let la : Atlas ℂ Line := ⟨inferInstance,lineIsManifoldOne⟩
+  let mA := manifoldModel la
+  let mB := manifoldSubsetModel rowAtlas Z0
+  let h := rowZeroFibreHomeomorph.val
+  refine ⟨EvaluatedIso.ofModels mA mB h ?_ ?_, fun _ => rfl, fun _ => rfl⟩
+  · intro V s
+    let U : Opens Line := (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated la).Space)
+      (Y := (manifoldSubset rowAtlas Z0).Space) h).hom).obj V
+    have hsm : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun y : U => s.val ⟨h y.val, y.property⟩) := by
+      intro y
+      letI := rowAtlas.charts
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨h y.val, y.property⟩
+      have hH' : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H W := hH
+      have hz : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 rowZero := rowZero_holomorphic
+      have hc : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H (rowZero y'.val)) y :=
+        (hH'.contMDiffAt (hW.mem_nhds hyW)).comp y ((hz y.val).comp y (contMDiff_subtype_val y))
+      refine hc.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | rowZero y'.val ∈ W} :=
+        hW.preimage (hz.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨h y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨h y.val, y.property⟩, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro V t
+    letI := rowAtlas.charts
+    haveI := rowAtlas.manifold
+    let U : Opens Line := (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated la).Space)
+      (Y := (manifoldSubset rowAtlas Z0).Space) h).hom).obj V
+    let tf : U → ℂ := mA.val _ t
+    have ht : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      have h' : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ tf := t.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    have hmem : ∀ z : V, z.val.val.val.2 ∈ U := fun z => by
+      show h z.val.val.val.2 ∈ V
+      have : h z.val.val.val.2 = z.val := rowZeroFibreHomeomorph.val.apply_symm_apply z.val
+      exact this ▸ z.property
+    let sf : V → ℂ := fun z => tf ⟨z.val.val.val.2, hmem z⟩
+    let W : Opens RowIncidence := ⟨{q | q.val.2 ∈ U},
+      U.isOpen.preimage (continuous_snd.comp continuous_subtype_val)⟩
+    let H : RowIncidence → ℂ := fun q => if hq : q.val.2 ∈ U then tf ⟨q.val.2, hq⟩ else 0
+    have hHW : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H W := by
+      have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => (⟨q.val.val.2, q.property⟩ : U)) :=
+        (ComplexManifold.holomorphic_into_open_iff U _).2
+          (rowLine_holomorphic.comp contMDiff_subtype_val)
+      have hres : (fun q : W => H q.val) = tf ∘ fun q : W => (⟨q.val.val.2, q.property⟩ : U) :=
+        funext fun q => dif_pos q.property
+      have hc : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => H q.val) := by
+        rw [hres]; exact ht.comp hρ
+      intro q hq
+      have h1 : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun q : W => H q.val) ⟨q, hq⟩ := hc _
+      rw [contMDiffAt_subtype_iff] at h1
+      exact h1.contMDiffWithinAt
+    have hsf : sf ∈ manifoldSectionRing rowAtlas Z0 V := fun z =>
+      ⟨W, W.isOpen, hmem z, H, hHW, fun z' hz' => dif_pos hz'⟩
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    rfl
+
+end RowZeroFibre
+
+theorem rowIncidence_closed :
+    IsClosed {p : Node × Line | LinearMap.range (Matrix.toLin' p.1.val.transpose) ≤ p.2.submodule} := by
+  have hT : Continuous fun p : Node × Line =>
+      ((⟨p.1.val.transpose, by rw [Matrix.det_transpose]; exact p.1.property⟩ : Node), p.2) :=
+    (Continuous.subtype_mk (continuous_transpose_mat.comp (continuous_subtype_val.comp continuous_fst))
+      _).prodMk continuous_snd
+  exact columnIncidence_closed.preimage hT
+
+theorem rowProjection_properSurjective : IsProperMap rowProjection ∧ Surjective rowProjection := by
+  refine ⟨?_, fun A => ?_⟩
+  · have h1 : IsProperMap (Subtype.val : RowIncidence → Node × Line) :=
+      rowIncidence_closed.isProperMap_subtypeVal
+    exact isProperMap_fst_of_compactSpace.comp h1
+  · obtain ⟨q, hq⟩ := columnProjection_surjective
+      ⟨A.val.transpose, by rw [Matrix.det_transpose]; exact A.property⟩
+    refine ⟨rowColumnHomeo.symm q, Subtype.ext ?_⟩
+    show q.val.1.val.transpose = A.val
+    have := congrArg Subtype.val hq
+    rw [show q.val.1.val = A.val.transpose from this, Matrix.transpose_transpose]
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The transpose of a point of the node. -/
+def nodeTranspose (A : Node) : Node := ⟨A.val.transpose, by rw [Matrix.det_transpose]; exact A.property⟩
+
+theorem nodeTranspose_ne_zero {A : Node} (h : A.val ≠ 0) : (nodeTranspose A).val ≠ 0 := by
+  intro h'
+  apply h
+  have h2 := congrArg Matrix.transpose h'
+  rw [Matrix.transpose_zero] at h2
+  rw [← Matrix.transpose_transpose A.val]
+  exact h2
+
+/-- The points of the row incidence variety off the zero fibre. -/
+def rowPuncture : TopologicalSpace.Opens RowIncidence :=
+  ⟨{p | p.val.1.val ≠ 0}, isOpen_ne.preimage
+    (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))⟩
+
+/-- The point of the row incidence variety over a nonzero matrix of the node. -/
+def rowLiftOf (A : Node) (hA : A.val ≠ 0) : RowIncidence :=
+  ⟨(A, lineOfMat A.val.transpose), lineOfMat_spec (nodeTranspose A).property (nodeTranspose_ne_zero hA)⟩
+
+theorem rowLiftOf_eq (A : Node) (hA : A.val ≠ 0) :
+    rowLiftOf A hA = rowColumnHomeo.symm (columnLiftOf (nodeTranspose A) (nodeTranspose_ne_zero hA)) :=
+  Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_transpose _).symm) rfl)
+
+/-- Off the zero fibre the row resolution is a homeomorphism. -/
+def puncturedRowInverse : {e : nodePuncture ≃ₜ rowPuncture //
+    (∀ A, rowProjection (e A).val = A.val) ∧ ∀ p, e.symm p = ⟨rowProjection p.val,p.property⟩} :=
+  ⟨{ toFun := fun A => ⟨rowLiftOf A.val A.property, A.property⟩
+     invFun := fun p => ⟨rowProjection p.val, p.property⟩
+     left_inv := fun _ => rfl
+     right_inv := fun p => Subtype.ext (Subtype.ext (Prod.ext rfl
+       (lineOfMat_unique (nodeTranspose p.val.val.1).property
+         (nodeTranspose_ne_zero p.property) p.val.property)))
+     continuous_toFun := by
+       have hT : Continuous fun A : nodePuncture =>
+           (⟨nodeTranspose A.val, nodeTranspose_ne_zero A.property⟩ : nodePuncture) :=
+         Continuous.subtype_mk (Continuous.subtype_mk (continuous_transpose_mat.comp
+           (continuous_subtype_val.comp continuous_subtype_val)) _) _
+       exact Continuous.subtype_mk (Continuous.subtype_mk
+         (continuous_subtype_val.prodMk (continuous_lineOfMat_puncture.comp hT)) _) _
+     continuous_invFun := Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).comp
+       continuous_subtype_val) _ },
+   fun _ => rfl, fun _ => rfl⟩
+
+section PuncturedRowIso
+
+attribute [local instance] matSelfCharted
+
+/-- **Off the zero fibre the row resolution is an isomorphism of reduced spaces.** -/
+def puncturedRowIso : {e : ReducedAnalytic.EvaluatedIso (nodeEvaluated.restrict nodePuncture)
+    ((ReducedAnalytic.manifoldEvaluated rowAtlas).restrict rowPuncture) //
+      ∀ A, e.iso.hom.base A = puncturedRowInverse.val A} := by
+  classical
+  let mA := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated)
+    nodePuncture
+  let mB := restrictModel (manifoldModel rowAtlas) rowPuncture
+  let h := puncturedRowInverse.val
+  let T := rowColumnHomeo
+  let FUc : Opens ((manifoldEvaluated rowAtlas).restrict rowPuncture).Space ⥤
+      Opens (manifoldEvaluated rowAtlas).Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (rowPuncture.isOpen.isOpenEmbedding_subtypeVal
+        (X := (manifoldEvaluated rowAtlas).Space)).isOpenMap
+  let FUn : Opens (nodeEvaluated.restrict nodePuncture).Space ⥤ Opens nodeEvaluated.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (nodePuncture.isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap
+  refine ⟨EvaluatedIso.ofModels mA mB h ?_ ?_, fun _ => rfl⟩
+  · intro V s
+    letI := rowAtlas.charts
+    let _ := columnAtlas.charts
+    have := columnAtlas.manifold
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict nodePuncture).Space)
+      (Y := ((manifoldEvaluated rowAtlas).restrict rowPuncture).Space) h).hom).obj V
+    let Ur : Opens RowIncidence := FUc.obj V
+    let f : Ur → ℂ := (manifoldModel rowAtlas).val Ur s
+    have hf : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f := by
+      have h' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) ∞ f := s.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    let Uc : Opens ColumnIncidence := ⟨T.symm ⁻¹' Ur, Ur.isOpen.preimage T.symm.continuous⟩
+    let fc : Uc → ℂ := fun q => f ⟨T.symm q.val, q.property⟩
+    have hfc : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 fc := by
+      have := rowAtlas.manifold
+      have hTs : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 T.symm := rowColumnHomeo_bihol.2
+      have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1
+          (fun q : Uc => (⟨T.symm q.val, q.property⟩ : Ur)) :=
+        (ComplexManifold.holomorphic_into_open_iff Ur _).2 (hTs.comp contMDiff_subtype_val)
+      exact hf.comp hρ
+    have hz0 : ∀ z : FUn.obj P, z.val.val ≠ 0 := fun z => by
+      obtain ⟨a, _, ha⟩ := z.property
+      rw [← ha]; exact a.property
+    have hzU : ∀ z : FUn.obj P, rowLiftOf z.val (hz0 z) ∈ Ur := fun z => by
+      obtain ⟨a, haP, ha⟩ := z.property
+      have : a = ⟨z.val, hz0 z⟩ := Subtype.ext ha
+      subst this
+      exact ⟨h ⟨z.val, hz0 z⟩, haP, rfl⟩
+    have hzc : ∀ z : FUn.obj P, columnLiftOf (nodeTranspose z.val)
+        (nodeTranspose_ne_zero (hz0 z)) ∈ Uc := fun z => by
+      have e1 := rowLiftOf_eq z.val (hz0 z)
+      show T.symm _ ∈ Ur
+      exact e1 ▸ hzU z
+    let tf : FUn.obj P → ℂ := fun z => f ⟨rowLiftOf z.val (hz0 z), hzU z⟩
+    have htf : tf ∈ sectionRing {A : Mat | A.det = 0} (FUn.obj P) := fun z => by
+      obtain ⟨W, hW, hzW, g, hg, he⟩ := node_localExtension Uc fc hfc (nodeTranspose z.val)
+        (nodeTranspose_ne_zero (hz0 z)) (hzc z)
+      refine ⟨transposeCLM ⁻¹' W, hW.preimage transposeCLM.continuous, hzW, g ∘ transposeCLM,
+        hg.comp (transposeCLM.contDiff.of_le le_top).contDiffOn (fun _ h => h), fun z' hz' => ?_⟩
+      have := he (nodeTranspose z'.val) (nodeTranspose_ne_zero (hz0 z')) (hzc z') hz'
+      refine this.trans (congrArg f (Subtype.ext ?_))
+      exact (rowLiftOf_eq z'.val (hz0 z')).symm
+    exact ⟨⟨tf, htf⟩, rfl⟩
+  · intro V t
+    letI := rowAtlas.charts
+    haveI := rowAtlas.manifold
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict nodePuncture).Space)
+      (Y := ((manifoldEvaluated rowAtlas).restrict rowPuncture).Space) h).hom).obj V
+    let Ur : Opens RowIncidence := FUc.obj V
+    have hqP : ∀ q : Ur, rowProjection q.val ∈ FUn.obj P := fun q => by
+      obtain ⟨a, haV, ha⟩ := q.property
+      refine ⟨h.symm a, ?_, ?_⟩
+      · show h (h.symm a) ∈ V
+        have := h.apply_symm_apply a
+        exact this ▸ haV
+      · show rowProjection a.val = rowProjection q.val
+        rw [← ha]; rfl
+    let sf : Ur → ℂ := fun q => t.val ⟨rowProjection q.val, hqP q⟩
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 sf := by
+      intro y
+      obtain ⟨W, hW, hyW, g, hg, he⟩ := t.property ⟨rowProjection y.val, hqP y⟩
+      have hc' : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : Ur => g y'.val.val.1.val) y :=
+        ((hg.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y
+          ((rowMatrix_holomorphic y.val).comp y (contMDiff_subtype_val y))
+      refine hc'.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : Ur | y'.val.val.1.val ∈ W} :=
+        hW.preimage (rowMatrix_holomorphic.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨rowProjection y'.val, hqP y'⟩ hy').symm
+    exact ⟨by exact ⟨sf, contMDiff_infty_of_one hsm⟩, rfl⟩
+
+end PuncturedRowIso
+
+theorem rowZero_mfderiv_injective :
+    letI := rowAtlas.charts
+    ∀ l : Line, Injective (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) rowZero l) := by
+  intro l
+  let _ := columnAtlas.charts
+  have _ := columnAtlas.manifold
+  let _ := rowAtlas.charts
+  have _ := rowAtlas.manifold
+  have hrz : rowZero = rowColumnHomeo.symm ∘ columnZero := funext rowZero_eq
+  have hz : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1 columnZero := columnZero_holomorphic.1
+  have h1 : MDifferentiableAt 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) columnZero l :=
+    (hz l).mdifferentiableAt one_ne_zero
+  have hh : ContMDiff 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1 rowColumnHomeo.symm := rowColumnHomeo_bihol.2
+  have h2 : MDifferentiableAt 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) rowColumnHomeo.symm (columnZero l) :=
+    (hh _).mdifferentiableAt one_ne_zero
+  have hc := mfderiv_comp l h2 h1
+  have hb := bijective_mfderiv_of_injective rfl rowColumnHomeo.symm hh rowColumnHomeo.symm.injective
+    (columnZero l)
+  intro u v huv
+  rw [hrz] at huv
+  apply columnZero_mfderiv_injective l
+  apply hb.1
+  rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.comp_apply, ← hc]
+  exact huv
+
+theorem rowComplexSmallness :
+    letI := rowAtlas.charts
+    ∀ l : Line, Module.finrank ℂ ((Fin 3 → ℂ) ⧸
+      LinearMap.range (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) rowZero l).toLinearMap) = 2 := by
+  intro l
+  let _ := rowAtlas.charts
+  have hinj := rowZero_mfderiv_injective l
+  let D : ℂ →L[ℂ] (Fin 3 → ℂ) := by exact mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,Fin 3 → ℂ) rowZero l
+  show Module.finrank ℂ ((Fin 3 → ℂ) ⧸ LinearMap.range D.toLinearMap) = 2
+  have hinj' : Injective D := hinj
+  have hr := LinearMap.finrank_range_of_inj (f := D.toLinearMap) hinj'
+  have hq := Submodule.finrank_quotient_add_finrank (LinearMap.range D.toLinearMap)
+  rw [hr, Module.finrank_self, Module.finrank_fin_fun] at hq
+  omega
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- Projective three-space. -/
+abbrev ProjectiveThree := Geometry.Toric.A2.CP 3
+
+section ProjectiveThreeCharts
+
+theorem insertNth_one_ne_zero (i : Fin 4) (x : Fin 3 → ℂ) : (Fin.insertNth i 1 x : Fin 4 → ℂ) ≠ 0 :=
+  fun h => (one_ne_zero : (1 : ℂ) ≠ 0) (by simpa using congrFun h i)
+
+/-- The affine chart `x ↦ [x with 1 inserted at i]`. -/
+def projectiveThreeChart (i : Fin 4) (x : Fin 3 → ℂ) : ProjectiveThree :=
+  Projectivization.mk ℂ (Fin.insertNth i 1 x) (insertNth_one_ne_zero i x)
+
+/-- The affine coordinates of a point in the chart domain `rep i ≠ 0`. -/
+def projectiveThreeCoord (i : Fin 4) (p : ProjectiveThree) : Fin 3 → ℂ :=
+  fun j => p.rep (i.succAbove j) / p.rep i
+
+theorem rep_ratio_mk {v : Fin 4 → ℂ} (hv : v ≠ 0) (a b : Fin 4) (hb : v b ≠ 0) :
+    (Projectivization.mk ℂ v hv).rep a / (Projectivization.mk ℂ v hv).rep b = v a / v b := by
+  obtain ⟨c, hc, h⟩ := rep_projMk hv
+  rw [h]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  field_simp
+
+theorem projectiveThreeCoord_chart (i : Fin 4) (x : Fin 3 → ℂ) :
+    projectiveThreeCoord i (projectiveThreeChart i x) = x := by
+  funext j
+  rw [projectiveThreeCoord, projectiveThreeChart, rep_ratio_mk _ _ _ (by simp)]
+  simp
+
+theorem projectiveThreeChart_rep_ne (i : Fin 4) (x : Fin 3 → ℂ) :
+    (projectiveThreeChart i x).rep i ≠ 0 := by
+  rw [projectiveThreeChart, Ne, rep_projMk_eq_zero_iff]; simp
+
+theorem projectiveThreeChart_coord (i : Fin 4) (p : ProjectiveThree) (hp : p.rep i ≠ 0) :
+    projectiveThreeChart i (projectiveThreeCoord i p) = p := by
+  conv_rhs => rw [← projMk_rep p]
+  rw [projectiveThreeChart, Projectivization.mk_eq_mk_iff']
+  refine ⟨(p.rep i)⁻¹, ?_⟩
+  funext k
+  rcases Fin.eq_self_or_eq_succAbove i k with rfl | ⟨j, rfl⟩
+  · simp [hp]
+  · simp [projectiveThreeCoord, div_eq_inv_mul]
+
+theorem isOpen_rep_ne (i : Fin 4) : IsOpen {p : ProjectiveThree | p.rep i ≠ 0} := by
+  rw [isOpen_CP_iff]
+  have : (Projectivization.mk' ℂ ⁻¹' {p : ProjectiveThree | p.rep i ≠ 0} :
+      Set {v : Fin 4 → ℂ // v ≠ 0}) = {v | v.val i ≠ 0} := by
+    ext v
+    simp only [mem_preimage, mem_setOf_eq, Projectivization.mk'_eq_mk, Ne, rep_projMk_eq_zero_iff]
+  rw [this]
+  exact isOpen_ne.preimage ((continuous_apply i).comp continuous_subtype_val)
+
+theorem continuousOn_projectiveThreeCoord (i : Fin 4) :
+    ContinuousOn (projectiveThreeCoord i) {p | p.rep i ≠ 0} := by
+  rw [isOpenQuotientMap_projMk'.isQuotientMap.continuousOn_isOpen_iff (isOpen_rep_ne i)]
+  have hev : ∀ v ∈ (Projectivization.mk' ℂ ⁻¹' {p : ProjectiveThree | p.rep i ≠ 0} :
+      Set {v : Fin 4 → ℂ // v ≠ 0}),
+      (projectiveThreeCoord i ∘ Projectivization.mk' ℂ) v = fun j => v.val (i.succAbove j) / v.val i := by
+    intro v hv
+    have hvi : v.val i ≠ 0 := by
+      have := hv; simp only [mem_preimage, mem_setOf_eq, Projectivization.mk'_eq_mk, Ne,
+        rep_projMk_eq_zero_iff] at this; exact this
+    funext j
+    simp only [comp_apply, projectiveThreeCoord, Projectivization.mk'_eq_mk]
+    exact rep_ratio_mk v.property _ _ hvi
+  refine ContinuousOn.congr ?_ hev
+  refine continuousOn_pi.2 fun j => ?_
+  refine ContinuousOn.div ((continuous_apply _).comp continuous_subtype_val).continuousOn
+    ((continuous_apply _).comp continuous_subtype_val).continuousOn fun v hv => ?_
+  simpa [Projectivization.mk'_eq_mk, rep_projMk_eq_zero_iff] using hv
+
+theorem continuous_projectiveThreeChart (i : Fin 4) : Continuous (projectiveThreeChart i) :=
+  continuous_projMk (continuous_pi fun k => by
+    rcases Fin.eq_self_or_eq_succAbove i k with rfl | ⟨j, rfl⟩
+    · simp only [Fin.insertNth_apply_same]; exact continuous_const
+    · simp only [Fin.insertNth_apply_succAbove]; exact continuous_apply j) _
+
+/-- The affine charts of projective three-space. -/
+def projectiveThreeChartFamily (i : Fin 4) : OpenPartialHomeomorph ProjectiveThree (Fin 3 → ℂ) :=
+  parametrizationChart (projectiveThreeChart i) (projectiveThreeCoord i) {p | p.rep i ≠ 0}
+    (isOpen_rep_ne i) (projectiveThreeChart_rep_ne i) (projectiveThreeCoord_chart i)
+    (projectiveThreeChart_coord i) (continuous_projectiveThreeChart i)
+    (continuousOn_projectiveThreeCoord i)
+
+theorem projectiveThree_covered (p : ProjectiveThree) :
+    ∃ i, p ∈ (projectiveThreeChartFamily i).source := by
+  by_contra h; push_neg at h
+  apply p.rep_nonzero
+  funext k
+  by_contra hk
+  exact h k hk
+
+theorem projectiveThree_transitions (i k : Fin 4) :
+    ContDiffOn ℂ 1 ((projectiveThreeChartFamily i).symm.trans (projectiveThreeChartFamily k))
+      ((projectiveThreeChartFamily i).symm.trans (projectiveThreeChartFamily k)).source := by
+  let v : (Fin 3 → ℂ) → (Fin 4 → ℂ) := fun x => Fin.insertNth i 1 x
+  have hv : ContDiff ℂ ⊤ v := by
+    refine contDiff_pi.2 fun m => ?_
+    rcases Fin.eq_self_or_eq_succAbove i m with rfl | ⟨j, rfl⟩
+    · simp only [v, Fin.insertNth_apply_same]; exact contDiff_const
+    · simp only [v, Fin.insertNth_apply_succAbove]; exact contDiff_apply ℂ ℂ j
+  have hsrc : ((projectiveThreeChartFamily i).symm.trans (projectiveThreeChartFamily k)).source =
+      {x | v x k ≠ 0} := by
+    ext x
+    simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source, mem_inter_iff,
+      mem_preimage, mem_setOf_eq]
+    show x ∈ univ ∧ (projectiveThreeChart i x).rep k ≠ 0 ↔ _
+    rw [projectiveThreeChart, Ne, rep_projMk_eq_zero_iff]
+    simp [v]
+  rw [hsrc]
+  have hvm : ∀ m, ContDiff ℂ ⊤ (fun x => v x m) := fun m => contDiff_pi.1 hv m
+  refine (contDiffOn_pi.2 fun j => (((hvm (k.succAbove j)).contDiffOn.div (hvm k).contDiffOn
+    fun x hx => hx).of_le le_top)).congr fun x hx => ?_
+  funext j
+  show projectiveThreeCoord k (projectiveThreeChart i x) j = _
+  exact rep_ratio_mk _ _ _ hx
+
+end ProjectiveThreeCharts
+
+/-- The complex structure of projective three-space. -/
+def projectiveThreeAtlas : Atlas (Fin 3 → ℂ) ProjectiveThree :=
+  ⟨ComplexManifold.coverAtlas projectiveThreeChartFamily projectiveThree_covered,
+    ComplexManifold.coverAtlas_isManifold _ _ projectiveThree_transitions⟩
+
+theorem projectiveThreeAtlas_spec :
+    (∀ i : Fin 4, IsOpenEmbedding (projectiveThreeChart i) ∧
+      Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) projectiveThreeAtlas.charts (projectiveThreeChart i) ∧
+      range (projectiveThreeChart i) = {p | p.rep i ≠ 0} ∧
+      ∀ x j, (projectiveThreeChart i x).rep (i.succAbove j) / (projectiveThreeChart i x).rep i = x j) ∧
+    (⋃ i : Fin 4, range (projectiveThreeChart i)) = univ := by
+  have hrange : ∀ i, range (projectiveThreeChart i) = {p | p.rep i ≠ 0} := fun i => by
+    ext p
+    constructor
+    · rintro ⟨x, rfl⟩; exact projectiveThreeChart_rep_ne i x
+    · intro hp; exact ⟨_, projectiveThreeChart_coord i p hp⟩
+  refine ⟨fun i => ⟨?_, ?_, hrange i, fun x j => congrFun (projectiveThreeCoord_chart i x) j⟩, ?_⟩
+  · have : (projectiveThreeChartFamily i).symm.source = univ := rfl
+    exact (projectiveThreeChartFamily i).symm.to_isOpenEmbedding this
+  · let _ := projectiveThreeAtlas.charts
+    have h := (coverAtlas_chart_holomorphic projectiveThreeChartFamily projectiveThree_covered
+      projectiveThree_transitions i).2
+    have ht : (projectiveThreeChartFamily i).target = univ := rfl
+    rw [ht, contMDiffOn_univ] at h
+    exact h
+  · rw [eq_univ_iff_forall]
+    intro p
+    obtain ⟨i, hi⟩ := projectiveThree_covered p
+    exact mem_iUnion.2 ⟨i, (hrange i).symm ▸ hi⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The quadric `p₀ p₃ = p₁ p₂` in projective three-space. -/
+def projectiveQuadricSet : Set ProjectiveThree := {p | p.rep 0*p.rep 3-p.rep 1*p.rep 2=0}
+
+/-- The quadric as a space. -/
+abbrev ProjectiveQuadric := projectiveQuadricSet
+
+/-- The quadric with its reduced structure. -/
+def projectiveQuadricEvaluated : ReducedAnalytic.EvaluatedSpace :=
+  ReducedAnalytic.manifoldSubset projectiveThreeAtlas projectiveQuadricSet
+
+/-- The product complex structure on `ℙ¹ × ℙ¹`. -/
+def lineProductAtlas : Atlas (ℂ × ℂ) (Line × Line) := ⟨prodChartedSpace ℂ Line ℂ Line, by
+  rw [modelWithCornersSelf_prod]
+  exact IsManifold.prod (I := 𝓘(ℂ, ℂ)) (I' := 𝓘(ℂ, ℂ)) Line Line⟩
+
+section Segre
+
+theorem mk_mem_quadric_iff {v : Fin 4 → ℂ} (hv : v ≠ 0) :
+    Projectivization.mk ℂ v hv ∈ projectiveQuadricSet ↔ v 0 * v 3 - v 1 * v 2 = 0 := by
+  obtain ⟨c, hc, h⟩ := rep_projMk hv
+  show (Projectivization.mk ℂ v hv).rep 0 * _ - _ = 0 ↔ _
+  rw [h]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  constructor
+  · intro e
+    have : c ^ 2 * (v 0 * v 3 - v 1 * v 2) = 0 := by linear_combination e
+    exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero 2 hc)
+  · intro e; linear_combination c ^ 2 * e
+
+/-- The outer product `l ⊗ m` in the coordinates `(l₀m₀, l₀m₁, l₁m₀, l₁m₁)`. -/
+def outerVec (l m : Fin 2 → ℂ) : Fin 4 → ℂ := ![l 0 * m 0, l 0 * m 1, l 1 * m 0, l 1 * m 1]
+
+theorem outerVec_ne_zero {l m : Fin 2 → ℂ} (hl : l ≠ 0) (hm : m ≠ 0) : outerVec l m ≠ 0 := by
+  intro h
+  have hl' : l 0 ≠ 0 ∨ l 1 ≠ 0 := by
+    by_contra hc; push_neg at hc
+    exact hl (funext fun i => by fin_cases i; exacts [hc.1, hc.2])
+  have hm' : m 0 ≠ 0 ∨ m 1 ≠ 0 := by
+    by_contra hc; push_neg at hc
+    exact hm (funext fun i => by fin_cases i; exacts [hc.1, hc.2])
+  have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2; have h3 := congrFun h 3
+  simp [outerVec] at h0 h1 h2 h3
+  rcases hl' with hl0 | hl1 <;> rcases hm' with hm0 | hm1 <;> simp_all
+
+theorem outerVec_quadric (l m : Fin 2 → ℂ) :
+    outerVec l m 0 * outerVec l m 3 - outerVec l m 1 * outerVec l m 2 = 0 := by
+  simp [outerVec]; ring
+
+/-- The point of the quadric of a nonzero matrix of the node. -/
+def projectiveMatrix (A : Node) (h : A.val ≠ 0) : ProjectiveQuadric :=
+  ⟨Projectivization.mk ℂ ![A.val 0 0,A.val 0 1,A.val 1 0,A.val 1 1] (by
+    intro h0; apply h; ext i j
+    fin_cases i <;> fin_cases j
+    exacts [congrFun h0 0, congrFun h0 1, congrFun h0 2, congrFun h0 3]),
+    (mk_mem_quadric_iff _).2 (by
+      have := A.property
+      rw [Matrix.det_fin_two] at this
+      simpa using this)⟩
+
+/-- The Segre embedding `ℙ¹ × ℙ¹ → ℙ³`. -/
+def segre (p : Line × Line) : ProjectiveQuadric :=
+  ⟨Projectivization.mk ℂ ![p.1.rep 0*p.2.rep 0,p.1.rep 0*p.2.rep 1,
+    p.1.rep 1*p.2.rep 0,p.1.rep 1*p.2.rep 1] (outerVec_ne_zero p.1.rep_nonzero p.2.rep_nonzero),
+    (mk_mem_quadric_iff _).2 (outerVec_quadric p.1.rep p.2.rep)⟩
+
+theorem segre_mk {l m : Fin 2 → ℂ} (hl : l ≠ 0) (hm : m ≠ 0) :
+    (segre (Projectivization.mk ℂ l hl, Projectivization.mk ℂ m hm)).val =
+      Projectivization.mk ℂ (outerVec l m) (outerVec_ne_zero hl hm) := by
+  obtain ⟨c, hc, h⟩ := rep_projMk hl
+  obtain ⟨d, hd, h'⟩ := rep_projMk hm
+  show Projectivization.mk ℂ (outerVec _ _) _ = _
+  rw [Projectivization.mk_eq_mk_iff']
+  refine ⟨c * d, ?_⟩
+  rw [h, h']
+  funext k; fin_cases k <;> simp [outerVec] <;> ring
+
+end Segre
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section SegreInverse
+
+/-- The index of the entry `(i, k)` among the four homogeneous coordinates. -/
+def entryIndex (i k : Fin 2) : Fin 4 := ⟨2 * i.val + k.val, by omega⟩
+
+/-- The `k`-th column of the matrix `[[v₀, v₁], [v₂, v₃]]`. -/
+def colOf (v : Fin 4 → ℂ) (k : Fin 2) : Fin 2 → ℂ := ![v (entryIndex 0 k), v (entryIndex 1 k)]
+
+/-- The `i`-th row of the matrix `[[v₀, v₁], [v₂, v₃]]`. -/
+def rowOf (v : Fin 4 → ℂ) (i : Fin 2) : Fin 2 → ℂ := ![v (entryIndex i 0), v (entryIndex i 1)]
+
+theorem colOf_ne_zero {v : Fin 4 → ℂ} {i k : Fin 2} (h : v (entryIndex i k) ≠ 0) : colOf v k ≠ 0 := by
+  intro h0; apply h
+  fin_cases i
+  · exact congrFun h0 0
+  · exact congrFun h0 1
+
+theorem rowOf_ne_zero {v : Fin 4 → ℂ} {i k : Fin 2} (h : v (entryIndex i k) ≠ 0) : rowOf v i ≠ 0 := by
+  intro h0; apply h
+  fin_cases k
+  · exact congrFun h0 0
+  · exact congrFun h0 1
+
+theorem colOf_outerVec (l m : Fin 2 → ℂ) (k : Fin 2) : colOf (outerVec l m) k = m k • l := by
+  funext a; fin_cases k <;> fin_cases a <;> simp [colOf, outerVec, entryIndex, mul_comm]
+
+theorem rowOf_outerVec (l m : Fin 2 → ℂ) (i : Fin 2) : rowOf (outerVec l m) i = l i • m := by
+  funext a; fin_cases i <;> fin_cases a <;> simp [rowOf, outerVec, entryIndex]
+
+theorem colOf_smul (c : ℂ) (v : Fin 4 → ℂ) (k : Fin 2) : colOf (c • v) k = c • colOf v k := by
+  funext a; fin_cases a <;> simp [colOf]
+
+theorem rowOf_smul (c : ℂ) (v : Fin 4 → ℂ) (i : Fin 2) : rowOf (c • v) i = c • rowOf v i := by
+  funext a; fin_cases a <;> simp [rowOf]
+
+theorem projMk_smul {w : Fin 2 → ℂ} (hw : w ≠ 0) {c : ℂ} (hc : c ≠ 0) (h : c • w ≠ 0) :
+    Projectivization.mk ℂ (c • w) h = Projectivization.mk ℂ w hw :=
+  (Projectivization.mk_eq_mk_iff' ℂ _ _ h hw).2 ⟨c, rfl⟩
+
+theorem projMk_rep_line (l : Line) {c : ℂ} (h : c • l.rep ≠ 0) :
+    Projectivization.mk ℂ (c • l.rep) h = l := by
+  have hc : c ≠ 0 := fun hc => h (by rw [hc, zero_smul])
+  rw [projMk_smul l.rep_nonzero hc h, projMk_rep]
+
+theorem segre_rep (p : Line × Line) : ∃ c : ℂ, c ≠ 0 ∧
+    (segre p).val.rep = c • outerVec p.1.rep p.2.rep := by
+  obtain ⟨c, hc, h⟩ := rep_projMk (outerVec_ne_zero p.1.rep_nonzero p.2.rep_nonzero)
+  exact ⟨c, hc, h⟩
+
+/-- The retraction near points with a nonzero entry `(i, k)`: the line of the `k`-th column and
+the line of the `i`-th row. -/
+def segreRetraction (i k : Fin 2) (p : ProjectiveThree) (hp : p.rep (entryIndex i k) ≠ 0) :
+    Line × Line :=
+  (Projectivization.mk ℂ (colOf p.rep k) (colOf_ne_zero hp),
+    Projectivization.mk ℂ (rowOf p.rep i) (rowOf_ne_zero hp))
+
+theorem segreRetraction_segre (i k : Fin 2) (q : Line × Line)
+    (hp : (segre q).val.rep (entryIndex i k) ≠ 0) :
+    segreRetraction i k (segre q).val hp = q := by
+  obtain ⟨c, hc, h⟩ := segre_rep q
+  have hcol : colOf (segre q).val.rep k = (c * q.2.rep k) • q.1.rep := by
+    rw [h, colOf_smul, colOf_outerVec, smul_smul]
+  have hrow : rowOf (segre q).val.rep i = (c * q.1.rep i) • q.2.rep := by
+    rw [h, rowOf_smul, rowOf_outerVec, smul_smul]
+  refine Prod.ext ?_ ?_
+  · show Projectivization.mk ℂ (colOf (segre q).val.rep k) _ = q.1
+    simp only [hcol]
+    exact projMk_rep_line q.1 _
+  · show Projectivization.mk ℂ (rowOf (segre q).val.rep i) _ = q.2
+    simp only [hrow]
+    exact projMk_rep_line q.2 _
+
+theorem exists_entry_ne_zero (v : Fin 4 → ℂ) (hv : v ≠ 0) : ∃ i k : Fin 2, v (entryIndex i k) ≠ 0 := by
+  by_contra h; push_neg at h
+  apply hv; funext a
+  fin_cases a
+  · exact h 0 0
+  · exact h 0 1
+  · exact h 1 0
+  · exact h 1 1
+
+theorem segre_injective : Injective segre := by
+  intro q q' hqq'
+  obtain ⟨i, k, hik⟩ := exists_entry_ne_zero _ (segre q).val.rep_nonzero
+  have hik' : (segre q').val.rep (entryIndex i k) ≠ 0 := by rw [← hqq']; exact hik
+  rw [← segreRetraction_segre i k q hik, ← segreRetraction_segre i k q' hik']
+  congr 1 <;> simp only [hqq']
+
+theorem outerVec_col_row (v : Fin 4 → ℂ) (hv : v 0 * v 3 - v 1 * v 2 = 0) (i k : Fin 2) :
+    outerVec (colOf v k) (rowOf v i) = v (entryIndex i k) • v := by
+  funext a
+  fin_cases i <;> fin_cases k <;> fin_cases a <;> simp [outerVec, colOf, rowOf, entryIndex] <;>
+    first | linear_combination hv | linear_combination -hv | ring
+
+end SegreInverse
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section SegreHomeo
+
+theorem segre_surjective : Surjective segre := by
+  intro p
+  obtain ⟨i, k, hik⟩ := exists_entry_ne_zero _ p.val.rep_nonzero
+  refine ⟨(Projectivization.mk ℂ (colOf p.val.rep k) (colOf_ne_zero hik),
+    Projectivization.mk ℂ (rowOf p.val.rep i) (rowOf_ne_zero hik)), Subtype.ext ?_⟩
+  rw [segre_mk]
+  have hq : p.val.rep 0 * p.val.rep 3 - p.val.rep 1 * p.val.rep 2 = 0 := p.property
+  conv_rhs => rw [← projMk_rep p.val]
+  rw [Projectivization.mk_eq_mk_iff']
+  exact ⟨p.val.rep (entryIndex i k), (outerVec_col_row _ hq i k).symm⟩
+
+theorem continuous_segre : Continuous segre := by
+  have hπ := (isOpenQuotientMap_projMk' (n := 1)).prodMap (isOpenQuotientMap_projMk' (n := 1))
+  rw [← hπ.continuous_comp_iff]
+  have : segre ∘ Prod.map (Projectivization.mk' ℂ) (Projectivization.mk' ℂ) =
+      fun q : {v : Fin 2 → ℂ // v ≠ 0} × {v : Fin 2 → ℂ // v ≠ 0} =>
+        (⟨Projectivization.mk ℂ (outerVec q.1.val q.2.val) (outerVec_ne_zero q.1.property q.2.property),
+          (mk_mem_quadric_iff _).2 (outerVec_quadric _ _)⟩ : ProjectiveQuadric) := by
+    funext q
+    exact Subtype.ext (segre_mk q.1.property q.2.property)
+  rw [this]
+  refine Continuous.subtype_mk (continuous_projMk ?_ _) _
+  have h1 : Continuous fun q : {v : Fin 2 → ℂ // v ≠ 0} × {v : Fin 2 → ℂ // v ≠ 0} => q.1.val :=
+    continuous_subtype_val.comp continuous_fst
+  have h2 : Continuous fun q : {v : Fin 2 → ℂ // v ≠ 0} × {v : Fin 2 → ℂ // v ≠ 0} => q.2.val :=
+    continuous_subtype_val.comp continuous_snd
+  refine continuous_pi fun a => ?_
+  fin_cases a <;> simp [outerVec] <;>
+    exact ((continuous_apply _).comp h1).mul ((continuous_apply _).comp h2)
+
+/-- The Segre map as a homeomorphism onto the quadric. -/
+def segreHomeo : (Line × Line) ≃ₜ ProjectiveQuadric :=
+  continuous_segre.homeoOfEquivCompactToT2 (f := Equiv.ofBijective segre ⟨segre_injective, segre_surjective⟩)
+
+theorem segreHomeo_apply (q : Line × Line) : segreHomeo q = segre q := rfl
+
+end SegreHomeo
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section LineOfVector
+
+open Classical in
+/-- The line spanned by a vector (a fixed line for the zero vector). -/
+def lineOf2 (w : Fin 2 → ℂ) : Line := if h : w ≠ 0 then Projectivization.mk ℂ w h else projectiveSouth 0
+
+theorem lineOf2_eq {w : Fin 2 → ℂ} (h : w ≠ 0) : lineOf2 w = Projectivization.mk ℂ w h := dif_pos h
+
+theorem lineOf2_smul {w : Fin 2 → ℂ} (h : w ≠ 0) {c : ℂ} (hc : c ≠ 0) : lineOf2 (c • w) = lineOf2 w := by
+  have h' : c • w ≠ 0 := smul_ne_zero hc h
+  rw [lineOf2_eq h, lineOf2_eq h', projMk_smul h hc h']
+
+variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℂ E H} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem contMDiffAt_lineOf2 {F : M → Fin 2 → ℂ} {x : M}
+    (hF : ContMDiffAt I 𝓘(ℂ, Fin 2 → ℂ) 1 F x) (h0 : F x ≠ 0) :
+    ContMDiffAt I 𝓘(ℂ, ℂ) 1 (lineOf2 ∘ F) x := by
+  have hc : ∀ i, ContMDiffAt I 𝓘(ℂ, ℂ) 1 (fun y => F y i) x := fun i => contMDiffAt_pi_space.1 hF i
+  have hcont : ∀ i, ContinuousAt (fun y => F y i) x := fun i => (hc i).continuousAt
+  have hx : F x 0 ≠ 0 ∨ F x 1 ≠ 0 := by
+    by_contra h; push_neg at h
+    exact h0 (funext fun i => by fin_cases i; exacts [h.1, h.2])
+  have hS : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 projectiveSouth :=
+    projectiveLineCharts_standard.2.2.1.of_le (by exact_mod_cast le_top)
+  have hN : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 projectiveNorth :=
+    projectiveLineCharts_standard.1.of_le (by exact_mod_cast le_top)
+  rcases hx with h | h
+  · have hev : (lineOf2 ∘ F) =ᶠ[𝓝 x] fun y => projectiveSouth (F y 1 / F y 0) := by
+      filter_upwards [(hcont 0).eventually (isOpen_ne.mem_nhds h)] with y hy
+      have hy' : F y ≠ 0 := fun h' => hy (by rw [h']; rfl)
+      simp only [comp_apply, lineOf2_eq hy']
+      exact (projectiveSouth_eq_mk hy).symm
+    exact ((hS _).comp x ((hc 1).div₀ (hc 0) h)).congr_of_eventuallyEq hev
+  · have hev : (lineOf2 ∘ F) =ᶠ[𝓝 x] fun y => projectiveNorth (F y 0 / F y 1) := by
+      filter_upwards [(hcont 1).eventually (isOpen_ne.mem_nhds h)] with y hy
+      have hy' : F y ≠ 0 := fun h' => hy (by rw [h']; rfl)
+      simp only [comp_apply, lineOf2_eq hy']
+      exact (projectiveNorth_eq_mk hy).symm
+    exact ((hN _).comp x ((hc 0).div₀ (hc 1) h)).congr_of_eventuallyEq hev
+
+end LineOfVector
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section SegreHolomorphy
+
+theorem lineProduct_contMDiffAt_iff {F H N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℂ F H} [TopologicalSpace N] [ChartedSpace H N]
+    (f : Line × Line → N) (q : Line × Line) :
+    (letI := lineProductAtlas.charts; ContMDiffAt 𝓘(ℂ, ℂ × ℂ) I 1 f q) ↔
+      ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) I 1 f q := by
+  show (letI := lineProductAtlas.charts; ContMDiffAt 𝓘(ℂ, ℂ × ℂ) I 1 f q) ↔ _
+  rw [modelWithCornersSelf_prod]
+  exact Iff.rfl
+
+theorem lineProduct_contMDiffAt_iff' {F H N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℂ F H} [TopologicalSpace N] [ChartedSpace H N]
+    (f : N → Line × Line) (x : N) :
+    (letI := lineProductAtlas.charts; ContMDiffAt I 𝓘(ℂ, ℂ × ℂ) 1 f x) ↔
+      ContMDiffAt I (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 1 f x := by
+  show (letI := lineProductAtlas.charts; ContMDiffAt I 𝓘(ℂ, ℂ × ℂ) 1 f x) ↔ _
+  rw [modelWithCornersSelf_prod]
+  exact Iff.rfl
+
+theorem segre_chart_contMDiffAt (c₁ c₂ : OpenPartialHomeomorph Line ℂ) (hc₁ : c₁ ∈ atlas ℂ Line)
+    (hc₂ : c₂ ∈ atlas ℂ Line) (j : Fin 4) (P : ℂ → ℂ → Fin 3 → ℂ) (q : Line × Line)
+    (hq : q.1 ∈ c₁.source ∧ q.2 ∈ c₂.source)
+    (hP : ∀ f g : Line × Line → ℂ, ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 f q →
+      ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 g q →
+      ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun q => P (f q) (g q)) q)
+    (hid : ∀ l m, l ∈ c₁.source → m ∈ c₂.source →
+      (segre (l, m)).val = projectiveThreeChart j (P (c₁ l) (c₂ m))) :
+    letI := projectiveThreeAtlas.charts
+    ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun q => (segre q).val) q := by
+  letI := projectiveThreeAtlas.charts
+  have hch : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (projectiveThreeChart j) :=
+    (projectiveThreeAtlas_spec.1 j).2.1
+  have h1 : ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 (fun q : Line × Line => c₁ q.1) q :=
+    ((contMDiffOn_of_mem_maximalAtlas (I := 𝓘(ℂ,ℂ)) (n := 1) (IsManifold.subset_maximalAtlas hc₁)).contMDiffAt
+      (c₁.open_source.mem_nhds hq.1)).comp q contMDiffAt_fst
+  have h2 : ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 (fun q : Line × Line => c₂ q.2) q :=
+    ((contMDiffOn_of_mem_maximalAtlas (I := 𝓘(ℂ,ℂ)) (n := 1) (IsManifold.subset_maximalAtlas hc₂)).contMDiffAt
+      (c₂.open_source.mem_nhds hq.2)).comp q contMDiffAt_snd
+  have hc : ContMDiffAt (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, Fin 3 → ℂ) 1
+      (fun q : Line × Line => projectiveThreeChart j (P (c₁ q.1) (c₂ q.2))) q :=
+    (hch _).comp q (hP _ _ h1 h2)
+  refine hc.congr_of_eventuallyEq ?_
+  have hO : IsOpen (c₁.source ×ˢ c₂.source) := c₁.open_source.prod c₂.open_source
+  filter_upwards [hO.mem_nhds hq] with q' hq'
+  exact hid q'.1 q'.2 hq'.1 hq'.2
+
+theorem segre_holomorphic :
+    letI := projectiveThreeAtlas.charts
+    ContMDiff (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun q => (segre q).val) := by
+  intro q
+  have hS : southChart ∈ atlas ℂ Line := Or.inr rfl
+  have hN : northChart ∈ atlas ℂ Line := Or.inl rfl
+  have hSs : ∀ l, l ∈ southChart.source → ∃ z, l = projectiveSouth z := fun l hl => by
+    rw [southChart_source] at hl; obtain ⟨z, rfl⟩ := hl; exact ⟨z, rfl⟩
+  have hNs : ∀ l, l ∈ northChart.source → ∃ z, l = projectiveNorth z := fun l hl => by
+    rw [northChart_source] at hl; obtain ⟨z, rfl⟩ := hl; exact ⟨z, rfl⟩
+  have hv : ∀ x : Fin 4 → ℂ, ∀ hx : x ≠ 0, ∀ j, ∀ y : Fin 3 → ℂ, x = Fin.insertNth j 1 y →
+      Projectivization.mk ℂ x hx = projectiveThreeChart j y := by
+    intro x hx j y hxy; subst hxy; rfl
+  rcases mem_southChart_or_northChart q.1 with h1 | h1 <;>
+    rcases mem_southChart_or_northChart q.2 with h2 | h2
+  · refine segre_chart_contMDiffAt southChart southChart hS hS 0 (fun z w => ![w, z, z * w]) q
+      ⟨h1, h2⟩ (fun f g hf hg => contMDiffAt_pi_space.2 fun a => ?_) (fun l m hl hm => ?_)
+    · fin_cases a
+      exacts [hg, hf, hf.mul hg]
+    · obtain ⟨z, rfl⟩ := hSs l hl; obtain ⟨w, rfl⟩ := hSs m hm
+      show (segre (Projectivization.mk ℂ ![1, z] _, Projectivization.mk ℂ ![1, w] _)).val = _
+      rw [segre_mk, southChart_projectiveSouth, southChart_projectiveSouth]
+      apply hv
+      funext a; fin_cases a <;> simp [outerVec] <;> rfl
+  · refine segre_chart_contMDiffAt southChart northChart hS hN 1 (fun z w => ![w, z * w, z]) q
+      ⟨h1, h2⟩ (fun f g hf hg => contMDiffAt_pi_space.2 fun a => ?_) (fun l m hl hm => ?_)
+    · fin_cases a
+      exacts [hg, hf.mul hg, hf]
+    · obtain ⟨z, rfl⟩ := hSs l hl; obtain ⟨w, rfl⟩ := hNs m hm
+      show (segre (Projectivization.mk ℂ ![1, z] _, Projectivization.mk ℂ ![w, 1] _)).val = _
+      rw [segre_mk, southChart_projectiveSouth, northChart_projectiveNorth]
+      apply hv
+      funext a; fin_cases a <;> simp [outerVec] <;> rfl
+  · refine segre_chart_contMDiffAt northChart southChart hN hS 2 (fun z w => ![z, z * w, w]) q
+      ⟨h1, h2⟩ (fun f g hf hg => contMDiffAt_pi_space.2 fun a => ?_) (fun l m hl hm => ?_)
+    · fin_cases a
+      exacts [hf, hf.mul hg, hg]
+    · obtain ⟨z, rfl⟩ := hNs l hl; obtain ⟨w, rfl⟩ := hSs m hm
+      show (segre (Projectivization.mk ℂ ![z, 1] _, Projectivization.mk ℂ ![1, w] _)).val = _
+      rw [segre_mk, northChart_projectiveNorth, southChart_projectiveSouth]
+      apply hv
+      funext a; fin_cases a <;> simp [outerVec] <;> rfl
+  · refine segre_chart_contMDiffAt northChart northChart hN hN 3 (fun z w => ![z * w, z, w]) q
+      ⟨h1, h2⟩ (fun f g hf hg => contMDiffAt_pi_space.2 fun a => ?_) (fun l m hl hm => ?_)
+    · fin_cases a
+      exacts [hf.mul hg, hf, hg]
+    · obtain ⟨z, rfl⟩ := hNs l hl; obtain ⟨w, rfl⟩ := hNs m hm
+      show (segre (Projectivization.mk ℂ ![z, 1] _, Projectivization.mk ℂ ![w, 1] _)).val = _
+      rw [segre_mk, northChart_projectiveNorth, northChart_projectiveNorth]
+      apply hv
+      funext a; fin_cases a <;> simp [outerVec] <;> rfl
+
+theorem rep_projectiveThree_scalar (j : Fin 4) (p : ProjectiveThree) (hp : p.rep j ≠ 0) :
+    ∃ c : ℂ, c ≠ 0 ∧ p.rep = c • Fin.insertNth j 1 (projectiveThreeCoord j p) := by
+  have h := projectiveThreeChart_coord j p hp
+  obtain ⟨c, hc, hrep⟩ := rep_projMk (insertNth_one_ne_zero j (projectiveThreeCoord j p))
+  refine ⟨c, hc, ?_⟩
+  conv_lhs => rw [← h]
+  exact hrep
+
+theorem contMDiffAt_lineOf2_select (i k : Fin 2) (sel : (Fin 4 → ℂ) → Fin 2 → ℂ)
+    (hsel : ∀ (c : ℂ) v, sel (c • v) = c • sel v) (hsc : ContDiff ℂ 1 sel)
+    (hne : ∀ v : Fin 4 → ℂ, v (entryIndex i k) ≠ 0 → sel v ≠ 0)
+    (p : ProjectiveThree) (hp : p.rep (entryIndex i k) ≠ 0) :
+    letI := projectiveThreeAtlas.charts
+    ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun p : ProjectiveThree => lineOf2 (sel p.rep)) p := by
+  letI := projectiveThreeAtlas.charts
+  haveI := projectiveThreeAtlas.manifold
+  let j := entryIndex i k
+  have hcj : projectiveThreeChartFamily j ∈ IsManifold.maximalAtlas 𝓘(ℂ, Fin 3 → ℂ) 1 ProjectiveThree :=
+    (contDiffGroupoid 1 𝓘(ℂ, Fin 3 → ℂ)).subset_maximalAtlas ⟨j, rfl⟩
+  have hsrc : (projectiveThreeChartFamily j).source = {p : ProjectiveThree | p.rep j ≠ 0} := rfl
+  have hpj : p ∈ (projectiveThreeChartFamily j).source := hp
+  have hcoord : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (projectiveThreeCoord j) p :=
+    (contMDiffOn_of_mem_maximalAtlas hcj).contMDiffAt
+      ((projectiveThreeChartFamily j).open_source.mem_nhds hpj)
+  let G : (Fin 3 → ℂ) → Fin 2 → ℂ := fun x => sel (Fin.insertNth j 1 x)
+  have hG : ContDiff ℂ 1 G := by
+    refine hsc.comp (contDiff_pi.2 fun m => ?_)
+    rcases Fin.eq_self_or_eq_succAbove j m with rfl | ⟨a, rfl⟩
+    · simp only [Fin.insertNth_apply_same]; exact contDiff_const
+    · simp only [Fin.insertNth_apply_succAbove]; exact contDiff_apply ℂ ℂ a
+  have hGne : ∀ x, G x ≠ 0 := fun x => hne _ (by simp [G, j])
+  have hc := contMDiffAt_lineOf2 ((hG.contMDiff _).comp p hcoord) (hGne _)
+  refine hc.congr_of_eventuallyEq ?_
+  filter_upwards [(projectiveThreeChartFamily j).open_source.mem_nhds hpj] with p' hp'
+  obtain ⟨c, hc0, hrep⟩ := rep_projectiveThree_scalar j p' hp'
+  show lineOf2 (sel p'.rep) = lineOf2 (G (projectiveThreeCoord j p'))
+  rw [hrep, hsel]
+  exact lineOf2_smul (hGne _) hc0
+
+open Classical in
+/-- The retraction onto `ℙ¹ × ℙ¹` near points with a nonzero entry `(i, k)`. -/
+def segreRetractionTotal (i k : Fin 2) (p : ProjectiveThree) : Line × Line :=
+  (lineOf2 (colOf p.rep k), lineOf2 (rowOf p.rep i))
+
+theorem segreRetractionTotal_eq (i k : Fin 2) (p : ProjectiveThree) (hp : p.rep (entryIndex i k) ≠ 0) :
+    segreRetractionTotal i k p = segreRetraction i k p hp :=
+  Prod.ext (lineOf2_eq _) (lineOf2_eq _)
+
+theorem segreRetraction_holomorphic (i k : Fin 2) (p : ProjectiveThree)
+    (hp : p.rep (entryIndex i k) ≠ 0) :
+    letI := projectiveThreeAtlas.charts
+    ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) 1 (segreRetractionTotal i k) p := by
+  have h1 := contMDiffAt_lineOf2_select i k (fun v => colOf v k) (fun c v => colOf_smul c v k)
+    (by
+      refine contDiff_pi.2 fun a => ?_
+      fin_cases a <;> simp [colOf] <;> exact contDiff_apply ℂ ℂ _)
+    (fun v hv => colOf_ne_zero hv) p hp
+  have h2 := contMDiffAt_lineOf2_select i k (fun v => rowOf v i) (fun c v => rowOf_smul c v i)
+    (by
+      refine contDiff_pi.2 fun a => ?_
+      fin_cases a <;> simp [rowOf] <;> exact contDiff_apply ℂ ℂ _)
+    (fun v hv => rowOf_ne_zero hv) p hp
+  letI := projectiveThreeAtlas.charts
+  exact h1.prodMk h2
+
+end SegreHolomorphy
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+theorem segreHomeo_symm_eq (i k : Fin 2) (z : ProjectiveQuadric)
+    (hz : z.val.rep (entryIndex i k) ≠ 0) :
+    segreHomeo.symm z = segreRetractionTotal i k z.val := by
+  have h1 : segre (segreHomeo.symm z) = z := segreHomeo.apply_symm_apply z
+  have hz' : (segre (segreHomeo.symm z)).val.rep (entryIndex i k) ≠ 0 := by rw [h1]; exact hz
+  rw [segreRetractionTotal_eq i k z.val hz]
+  have := segreRetraction_segre i k (segreHomeo.symm z) hz'
+  simp only [h1] at this
+  exact this.symm
+
+/-- **The Segre isomorphism** of `ℙ¹ × ℙ¹` with the quadric `p₀ p₃ = p₁ p₂`, as reduced spaces. -/
+def segreIso : {e : ReducedAnalytic.EvaluatedIso
+    (ReducedAnalytic.manifoldEvaluated lineProductAtlas) projectiveQuadricEvaluated //
+      ∀ p, e.iso.hom.base p = segre p} := by
+  classical
+  let mA := manifoldModel lineProductAtlas
+  let mB := manifoldSubsetModel projectiveThreeAtlas projectiveQuadricSet
+  let h := segreHomeo
+  refine ⟨EvaluatedIso.ofModels mA mB h ?_ ?_, fun _ => rfl⟩
+  · intro V s
+    letI := lineProductAtlas.charts
+    haveI := lineProductAtlas.manifold
+    letI := projectiveThreeAtlas.charts
+    let U : Opens (Line × Line) := (Opens.map (TopCat.isoOfHomeo
+      (X := (manifoldEvaluated lineProductAtlas).Space) (Y := projectiveQuadricEvaluated.Space) h).hom).obj V
+    have hseg : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun q : Line × Line => (segre q).val) :=
+      fun q => (lineProduct_contMDiffAt_iff _ q).2 (segre_holomorphic q)
+    have hsm : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) 1 (fun y : U => s.val ⟨h y.val, y.property⟩) := by
+      intro y
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨h y.val, y.property⟩
+      have hH' : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H W := hH
+      have hc : ContMDiffAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H (segre y'.val).val) y :=
+        (hH'.contMDiffAt (hW.mem_nhds hyW)).comp y ((hseg y.val).comp y (contMDiff_subtype_val y))
+      refine hc.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | (segre y'.val).val ∈ W} :=
+        hW.preimage (hseg.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨h y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨h y.val, y.property⟩, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro V t
+    letI := lineProductAtlas.charts
+    haveI := lineProductAtlas.manifold
+    letI := projectiveThreeAtlas.charts
+    haveI := projectiveThreeAtlas.manifold
+    let U : Opens (Line × Line) := (Opens.map (TopCat.isoOfHomeo
+      (X := (manifoldEvaluated lineProductAtlas).Space) (Y := projectiveQuadricEvaluated.Space) h).hom).obj V
+    let tf : U → ℂ := mA.val _ t
+    have ht : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      have h' : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) ∞ tf := t.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    have hmem : ∀ z : V, h.symm z.val ∈ U := fun z => by
+      show h (h.symm z.val) ∈ V
+      have e1 : h (h.symm z.val) = z.val := h.apply_symm_apply z.val
+      rw [e1]; exact z.property
+    let sf : V → ℂ := fun z => tf ⟨h.symm z.val, hmem z⟩
+    have hsf : sf ∈ manifoldSectionRing projectiveThreeAtlas projectiveQuadricSet V := fun z => by
+      obtain ⟨i, k, hik⟩ := exists_entry_ne_zero _ z.val.val.rep_nonzero
+      let R := segreRetractionTotal i k
+      have hR : ∀ p : ProjectiveThree, p.rep (entryIndex i k) ≠ 0 →
+          ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ × ℂ) 1 R p := fun p hp =>
+        (lineProduct_contMDiffAt_iff' R p).2 (segreRetraction_holomorphic i k p hp)
+      let O : Opens ProjectiveThree := ⟨{p | p.rep (entryIndex i k) ≠ 0 ∧ R p ∈ U}, by
+        rw [isOpen_iff_mem_nhds]
+        intro p hp
+        exact Filter.inter_mem ((isOpen_rep_ne _).mem_nhds hp.1)
+          ((hR p hp.1).continuousAt.preimage_mem_nhds (U.isOpen.mem_nhds hp.2))⟩
+      let H : ProjectiveThree → ℂ := fun p => if hp : R p ∈ U then tf ⟨R p, hp⟩ else 0
+      have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ × ℂ) 1 (fun p : O => (⟨R p.val, p.property.2⟩ : U)) := by
+        refine (ComplexManifold.holomorphic_into_open_iff U _).2 fun p => ?_
+        exact (hR p.val p.property.1).comp p (contMDiff_subtype_val p)
+      have hres : (fun p : O => H p.val) = tf ∘ fun p : O => (⟨R p.val, p.property.2⟩ : U) :=
+        funext fun p => dif_pos p.property.2
+      have hc : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun p : O => H p.val) := by
+        rw [hres]; exact ht.comp hρ
+      have hHO : ContMDiffOn 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 H O := fun p hp => by
+        have h1 : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun p : O => H p.val) ⟨p, hp⟩ := hc _
+        rw [contMDiffAt_subtype_iff] at h1
+        exact h1.contMDiffWithinAt
+      have hRz : ∀ z' : V, z'.val.val.rep (entryIndex i k) ≠ 0 → R z'.val.val = h.symm z'.val :=
+        fun z' hz' => (segreHomeo_symm_eq i k z'.val hz').symm
+      refine ⟨O, O.isOpen, ⟨hik, ?_⟩, H, hHO, fun z' hz' => ?_⟩
+      · rw [hRz z hik]; exact hmem z
+      · show (if hp : R z'.val.val ∈ U then tf ⟨R z'.val.val, hp⟩ else 0) = tf ⟨h.symm z'.val, hmem z'⟩
+        rw [dif_pos hz'.2]
+        exact congrArg tf (Subtype.ext (hRz z' hz'.1))
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show tf y = tf ⟨h.symm (h y.val), _⟩
+    exact congrArg tf (Subtype.ext (h.symm_apply_apply y.val).symm)
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+theorem range_eq_col_line {A : Mat} (hA : A.det = 0) (k : Fin 2) (hk : A.col k ≠ 0) :
+    LinearMap.range (Matrix.toLin' A) = (Projectivization.mk ℂ (A.col k) hk).submodule := by
+  refine le_antisymm (range_le_of_col hA k hk) ?_
+  rw [Projectivization.submodule_mk, Submodule.span_le, Set.singleton_subset_iff]
+  refine ⟨Pi.single k 1, ?_⟩
+  rw [Matrix.toLin'_apply, Matrix.mulVec_single_one]
+
+theorem colOf_matVec (A : Mat) (k : Fin 2) : colOf (matVec A) k = A.col k := by
+  funext a; fin_cases k <;> fin_cases a <;> rfl
+
+theorem rowOf_matVec (A : Mat) (i : Fin 2) : rowOf (matVec A) i = A.transpose.col i := by
+  funext a; fin_cases i <;> fin_cases a <;> rfl
+
+theorem segreInverse_ordered (A : Node) (h : A.val ≠ 0) :
+    let p := segreIso.val.iso.inv.base (projectiveMatrix A h)
+    p.1.submodule = LinearMap.range (Matrix.toLin' A.val) ∧
+    p.2.submodule = LinearMap.range (Matrix.toLin' A.val.transpose) := by
+  intro p
+  have hp : p = segreHomeo.symm (projectiveMatrix A h) := rfl
+  have hne : matVec A.val ≠ 0 := by
+    intro h0; apply h
+    rw [← vecMat_matVec A.val, h0]
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  obtain ⟨c, hc, hrep⟩ := rep_projMk hne
+  have hrep' : (projectiveMatrix A h).val.rep = c • matVec A.val := hrep
+  have hentry : ∃ i k : Fin 2, A.val i k ≠ 0 := by
+    obtain ⟨k, hk⟩ := exists_col_ne_zero h
+    by_contra hcon; push_neg at hcon
+    exact hk (funext fun i => hcon i k)
+  obtain ⟨i, k, hik⟩ := hentry
+  have hrik : (projectiveMatrix A h).val.rep (entryIndex i k) ≠ 0 := by
+    rw [hrep']
+    simp only [Pi.smul_apply, smul_eq_mul]
+    refine mul_ne_zero hc ?_
+    fin_cases i <;> fin_cases k <;> exact hik
+  rw [hp, segreHomeo_symm_eq i k _ hrik]
+  have hcol : A.val.col k ≠ 0 := col_ne_zero_of_entry hik
+  have hrow : A.val.transpose.col i ≠ 0 := fun h0 => hik (congrFun h0 k)
+  have hdT : A.val.transpose.det = 0 := by rw [Matrix.det_transpose]; exact A.property
+  constructor
+  · show (lineOf2 (colOf (projectiveMatrix A h).val.rep k)).submodule = _
+    rw [hrep', colOf_smul, colOf_matVec, lineOf2_smul hcol hc, lineOf2_eq hcol,
+      range_eq_col_line A.property k hcol]
+  · show (lineOf2 (rowOf (projectiveMatrix A h).val.rep i)).submodule = _
+    rw [hrep', rowOf_smul, rowOf_matVec, lineOf2_smul hrow hc, lineOf2_eq hrow,
+      range_eq_col_line hdT i hrow]
 
 end ComplexGeometry.Conifold

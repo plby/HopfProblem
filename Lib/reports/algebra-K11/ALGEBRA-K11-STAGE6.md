@@ -172,6 +172,27 @@ Proof-route note: `toricHeightSquare` is checked on the two charts of the two-ch
 where the toric height is the height character evaluated by the monomial charts (exponents
 `⟨e_last, eᵢ⟩ = 1`, and `1 + 1 - 1` for the third ray of the second cone).
 
+### B08 — N08a–N08h → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (29): the row incidence variety with `rowAtlas`, `rowNorth`, `rowSouth`, `rowCharts`,
+`rowProjection`, `rowProjectionHol`, `rowTotalSpaceComparison`, the row zero fibre
+(`rowZero`, `rowZeroFibreHomeomorph`, `rowZero_holomorphic`, `rowZeroReducedIso`),
+`rowProjection_properSurjective`, `rowPuncture`, `puncturedRowInverse`, `puncturedRowIso`,
+`rowComplexSmallness`; `ProjectiveThree`, `projectiveThreeChart`, `projectiveThreeAtlas`,
+`projectiveThreeAtlas_spec`, `projectiveQuadricSet`, `ProjectiveQuadric`,
+`projectiveQuadricEvaluated`, `lineProductAtlas`, `projectiveMatrix`, `segre`, `segreIso`,
+`segreInverse_ordered`. Focused check and `Lib.AxiomAudit` build: `Build completed successfully`.
+Signature comparison: 26/26 pass. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for
+all 29.
+
+Proof-route notes: the row structure is the column structure transported by transposition
+(`rowColumnHomeo`), so its charts, zero fibre and smallness follow from the column ones; the
+punctured row isomorphism uses the column local extensions composed with transposition.
+Projective three-space gets the four affine charts with rational transitions (`coverAtlas`). The
+Segre map is a continuous bijection from the compact `ℙ¹ × ℙ¹` onto the Hausdorff quadric; near a
+point with a nonzero entry `(i, k)` its inverse is `[v] ↦ ([column k], [row i])`, holomorphic in
+the affine chart of that entry, which gives the holomorphic extensions of the sections.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
