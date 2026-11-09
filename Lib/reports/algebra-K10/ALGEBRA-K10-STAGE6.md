@@ -236,6 +236,35 @@ in `Lib/AxiomAudit.lean`, 52 CHARGED ones in `Center/Proof/AxiomAudit.lean`.
   the nilpotent part `(0, 0, 1/12, 1/12)`), so the attachments agree. N22: a finite jet does not
   determine the marked period family; the marked quotient lifts.
 
+### B07 — N23–N24 (the canonical filling, attachment and relative comparison)
+
+File: `Center/Native/Realization/Analytic.lean` (9 ledger declarations appended after the B06
+part; 19 public outputs probed in `Center/Proof/AxiomAudit.lean`).
+
+- Signatures: 9 ledger declaration headers occur verbatim, and every record field written in the
+  ledger bodies (`quotient := Homeomorph.refl _`, `atlas := intrinsicCapAtlas R`,
+  `punctured := intrinsicPuncture R`, `map := intrinsicAttachment R`, …) is kept literally.
+- Focused check: `lake.sh build Center.Proof.AxiomAudit Center` — `Build completed successfully
+  (9818 jobs)`.
+- Axioms: all 19 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 7/7 resolve.
+- Mathematics. N23: the cap of a canonical radius is a corrected filling — Hausdorff and second
+  countable as an open subspace of the compact assembly; the orbit map is holomorphic; the height
+  is holomorphic and proper, because a sublevel `‖h‖ ≤ ρ < r` is the preimage under the
+  inclusion of the closed set of the assembly lying over the compact disc `|q| ≤ ρ` of the base (a
+  point of the open center over that punctured disc lies in the end, by lifting through the open
+  evaluation and moving the base point into the cusp strip); the height is a product of
+  coordinates in toric charts through local sheets of the orbit map; the puncture is the
+  biholomorphic dense-torus identification and preserves the height. With the native end it is a
+  native attachment (divisor nonempty from a maximal chart point, projection through the cusp
+  disc). The relative choice: at a small filling radius `ρ` of the native correction family, the
+  zero-correction quotient is the natural cap, the relative filled deformation carries it to the
+  correction-one quotient, which is the canonical cap of radius `ρ` by the identity on
+  representatives (equal actions), and on the prescribed annulus the composite is the inverse
+  canonical puncture of the native annular comparison (both are the identity in real period
+  coordinates). N24: the canonical filling is puncture compatible by the dense-torus formula of
+  the puncture.
+
 ## Returns
 
 None so far.

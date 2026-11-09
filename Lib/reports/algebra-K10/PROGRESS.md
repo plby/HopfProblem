@@ -11,13 +11,14 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 - B03 (N09): gluing diagram comparisons (Topology, Manifold appended; Complex new). Commit dac4f7fa.
 - B04 (N10–N13): CompactCompletion (new Lib), Center/Native/Realization/Integral.lean (new). Commit 09224c6e.
 - B05 (N14–N17): PeriodFamily, FiniteQuotient (appended); MarkedGerm, MarkedInput, Affine/Realization, MarkedOpen (new). Commit 4adf5d35.
-- B06 (N18–N22): Toric/Quotient, Cusp/{WholeAttachment,MarkedCap,Assembly,MarkedAttachment,MarkedAssembly}, PeriodFiniteJet (Lib, new); Realization/{PeriodConvention,CanonicalCap} and the first 35 declarations of Realization/Analytic (Center, new). Commit: see git log.
+- B06 (N18–N22): Toric/Quotient, Cusp/{WholeAttachment,MarkedCap,Assembly,MarkedAttachment,MarkedAssembly}, PeriodFiniteJet (Lib, new); Realization/{PeriodConvention,CanonicalCap} and the first 35 declarations of Realization/Analytic (Center, new). Commit 84c0dc7e.
+- B07 (N23–N24): canonical filling, attachment, relative choice and puncture compatibility appended to Realization/Analytic. Commit: see git log.
 
 ## In progress
-- B07 (next in §3 order).
+- B08 (next in §3 order).
 
 ## Next
-- B07 … B11 in ledger order. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
+- B08 … B11 in ledger order. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
 
 ## Blocked / returned
 - none

@@ -6180,3 +6180,43 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms RealizationFunctor.Native.intrinsicRadiusComparison
 #check @RealizationFunctor.Native.intrinsicRadiusComparison_values
 #print axioms RealizationFunctor.Native.intrinsicRadiusComparison_values
+
+/-! ## `Center.Native.Realization.Analytic` (realization functor B07) -/
+#check @RealizationFunctor.Native.canonicalFilling
+#print axioms RealizationFunctor.Native.canonicalFilling
+#check @RealizationFunctor.Native.canonicalAttachment
+#print axioms RealizationFunctor.Native.canonicalAttachment
+#check @RealizationFunctor.Native.CanonicalRelativeChoice
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.mk
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.mk
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.annulus
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.annulus
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.native_radius
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.native_radius
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.annulus_inside
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.annulus_inside
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.comparison
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.comparison
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.height
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.height
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.smooth
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.smooth
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.smooth_symm
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.smooth_symm
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.strata
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.strata
+#check @RealizationFunctor.Native.CanonicalRelativeChoice.annular_formula
+#print axioms RealizationFunctor.Native.CanonicalRelativeChoice.annular_formula
+#check @RealizationFunctor.Native.canonicalRelativeChoice_exists
+#print axioms RealizationFunctor.Native.canonicalRelativeChoice_exists
+#check @RealizationFunctor.Native.canonicalRelativeComparison
+#print axioms RealizationFunctor.Native.canonicalRelativeComparison
+#check @RealizationFunctor.Native.canonicalRelativeComparison_fixed
+#print axioms RealizationFunctor.Native.canonicalRelativeComparison_fixed
+#check @RealizationFunctor.Native.PunctureCompatible
+#print axioms RealizationFunctor.Native.PunctureCompatible
+#check @RealizationFunctor.Native.native_filled_comparison_puncture_exists
+#print axioms RealizationFunctor.Native.native_filled_comparison_puncture_exists
+#check @RealizationFunctor.Native.canonicalFilling_punctureCompatible
+#print axioms RealizationFunctor.Native.canonicalFilling_punctureCompatible

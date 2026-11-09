@@ -958,3 +958,68 @@ Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem : ∀ (δ : ℝ),
   ComplexGeometry.Bihol (ComplexGeometry.gaugeOrbitAtlas Y A hA).charts
     (ComplexGeometry.gaugeOrbitAtlas Y (fun x => 0) ⋯).charts (ComplexGeometry.logarithmicTranslationQuotient Y A hA)
 ```
+
+## B07 reused suppliers (7 names, all resolve at the working head)
+
+```text
+@Center.Native.Complex.C5CorrectedFilling.PunctureCompatible : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} → Center.Native.Complex.C5CorrectedFilling c hc → Prop
+Center.Native.Complex.CuspFilling.NativeFilledComparison : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+Center.Native.Complex.CuspFilling.nativeFilling_punctured : ∀ (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c)
+  (r : ℝ) (hr : 0 < r) (hrD : r ≤ (Center.Native.Complex.nativeCuspPeriodData c hc).radius) (ρ : ℝ)
+  (hρ : ρ ≤ (Center.Native.Complex.CuspFilling.nativeCorrection c hc r hr hrD).radius) (hρ0 : 0 < ρ) (hρr : ρ < r)
+  (ε : ℝ)
+  (A :
+    ComplexGeometry.CuspFilling.FillingData Center.Native.Complex.CuspFilling.nativePeriodicFan
+      (Center.Native.Complex.CuspFilling.nativeCorrection c hc r hr hrD) ρ hρ ε)
+  (ha : 1 ∈ Set.Icc (-ε) (1 + ε)) (t : ↥(ComplexGeometry.ToricOpen 2 ρ))
+  (ht :
+    ↑(ComplexGeometry.CuspFilling.filledHeight Center.Native.Complex.CuspFilling.nativePeriodicFan
+          (ComplexGeometry.CuspFilling.scaledCorrection
+            (Center.Native.Complex.CuspFilling.nativeCorrection c hc r hr hrD) 1)
+          ρ hρ
+          (ComplexGeometry.CuspFilling.filledMk Center.Native.Complex.CuspFilling.nativePeriodicFan
+            (ComplexGeometry.CuspFilling.scaledCorrection
+              (Center.Native.Complex.CuspFilling.nativeCorrection c hc r hr hrD) 1)
+            ρ hρ
+            (ComplexGeometry.CuspFilling.denseTorusPoint Center.Native.Complex.CuspFilling.nativePeriodicFan ρ t))) ≠
+      0),
+  ↑((Center.Native.Complex.CuspFilling.nativeFilling c hc r hr hrD ρ hρ hρ0 hρr ε A ha).punctured
+        ⟨ComplexGeometry.CuspFilling.filledMk Center.Native.Complex.CuspFilling.nativePeriodicFan
+            (ComplexGeometry.CuspFilling.scaledCorrection
+              (Center.Native.Complex.CuspFilling.nativeCorrection c hc r hr hrD) 1)
+            ρ hρ (ComplexGeometry.CuspFilling.denseTorusPoint Center.Native.Complex.CuspFilling.nativePeriodicFan ρ t),
+          ht⟩) =
+    ComplexGeometry.cuspToricMk (Center.Native.Complex.nativeCuspPeriodData c hc) ⟨↑t, ⋯⟩
+Center.Native.Complex.CuspFilling.nativeZeroFilled : ∀ (C : ComplexGeometry.CuspFilling.Correction 2) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius),
+  ρ ≤ 1 →
+    ∀ (ε : ℝ) (A : ComplexGeometry.CuspFilling.FillingData Center.Native.Complex.CuspFilling.nativePeriodicFan C ρ hρ ε)
+      (ha : 0 ∈ Set.Icc (-ε) (1 + ε)),
+      ∃ Z,
+        (∀
+            (x :
+              ComplexGeometry.CuspFilling.Filled Center.Native.Complex.CuspFilling.nativePeriodicFan
+                (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ),
+            Center.Native.ToricCap.capHeight ↑(Z x) =
+              ↑(ComplexGeometry.CuspFilling.filledHeight Center.Native.Complex.CuspFilling.nativePeriodicFan
+                  (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ x)) ∧
+          ComplexGeometry.Bihol (A.atlas 0 ha).charts (Center.Native.Complex.CuspFilling.naturalFilledAtlas ρ).charts
+              Z ∧
+            ∀
+              (x :
+                ComplexGeometry.ToricTube Center.Native.Complex.nativeSmoothFan Center.Native.Complex.nativeFanHeightOne
+                  ρ)
+              (hx : ‖Center.Native.ToricCap.height (Center.Native.Complex.CuspFilling.nativeFanHomeomorph ↑x)‖ < 1),
+              ↑(Z
+                    (ComplexGeometry.CuspFilling.filledMk Center.Native.Complex.CuspFilling.nativePeriodicFan
+                      (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ x)) =
+                Center.Native.ToricCap.capMk ⟨Center.Native.Complex.CuspFilling.nativeFanHomeomorph ↑x, hx⟩
+Center.Native.Complex.CuspFilling.native_filled_comparison_exists : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c),
+  Nonempty (Center.Native.Complex.CuspFilling.NativeFilledComparison c hc)
+Center.Native.Complex.CuspFilling.native_filled_comparison_puncture_exists : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c), Nonempty { D // D.attachment.filling.PunctureCompatible }
+Center.Native.Complex.FixedCarrier.initialComparison : (c : ℂ) →
+  (hc : Center.Native.Complex.AdmissibleConstant c) → Center.Native.Complex.CuspFilling.NativeFilledComparison c hc
+```
