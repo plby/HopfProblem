@@ -19307,36 +19307,12 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_le
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_cover
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_cover
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_disjoint
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_disjoint
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_connected
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_connected
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points_injective
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points_injective
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.complement
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.complement
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.point_mem
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.point_mem
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc_disjoint
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc_disjoint
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart_point
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart_point
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_le
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_le
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_mem
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_mem
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_antitone
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_antitone
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_chart
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_chart
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_cofinal
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_cofinal
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector
@@ -19355,14 +19331,8 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_sector
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_overlap
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_overlap
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_cover
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_cover
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_disjoint
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_disjoint
 #check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_connected
 #print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_connected
-#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_antitone
-#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_antitone
 #check @TopCat.Sheaf.Parabolic.transition
 #print axioms TopCat.Sheaf.Parabolic.transition
 #check @TopCat.Sheaf.Parabolic.constantSection

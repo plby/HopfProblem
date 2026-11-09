@@ -132,3 +132,26 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 - Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
   finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
 - Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
+
+## Parabolic rework — 2026-11-09T11:53:00+01:00
+
+Seat `stage6-parabolic-rework` (Claude Opus 5.5, high), branch `seat/stage6-parabolic-rework`,
+base `center/native` `5bed51636`. Amendment "parabolic data fields; piece swap; P018r"
+(receipt `~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`). Ledgers verified at start:
+HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` (a transient mid-edit state of the consumer-sync amendment, later frozen as 503fdca5…) is a later consumer-sync candidate that does
+not touch N12c — the reviewed GO bytes `d4019b4c…` are its `.before.sync` copy, N12c identical.
+
+- Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 Lib audit probe pairs,
+  the 15 native assignments).
+- Done: (2)+(3) HR N09aab + N09aac — `a32c32ec` (one commit: the public coefficient type names the
+  public geometry). Private `upperTwoOpenParabolicGeometry`; public geometry piece `s` = upper
+  piece `1 - s`; coefficients by `coverCoefficients` with `directLift`, `![1, a₁, a₁ * a₂]`.
+- Done: Unused moves — `70e30546` (35 private declarations incl. the J route and the eight dead
+  helpers → `Unused/Center/Native/HomologyApplication.lean`, `open private` for live helpers).
+- Done: (5) registration + polish — Lib audit in `dac6fe95` (Center audit needs no change);
+  `2b4ec6bb` (`respectTransparency` scoped to six declarations; `sections_injective` → Unused).
+- Done: (4) HR N09aaa — body unchanged, re-elaborated; no commit needed.
+- Done: final gate at `2b4ec6bb` (10339 / 9854 jobs, census PASS 38 <= 1648, closure 118944 / 0);
+  receipt "Parabolic rework" in HOMOLOGY-RECEIPTS-STAGE6.md.
+- Open (coordinator): the square charts keep their consumer (`smallDisc`, `smallDisc_cofinal`,
+  `sector_cover`); P018q defers their plane-square rewrite (≈450–600 lines), not commissioned here.

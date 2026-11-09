@@ -1429,3 +1429,8 @@ Returns: none. Nothing returned to Stage 5 or Stages 1–3; the P012e wording no
 Emotional state: +88 (three boundaries, no return; the generation theorem closed on its first full compile).
 What I enjoyed most: the kites — deleting the tripod from the vertices makes each sheet a disc one can push flat in a single
 line of barycentric arithmetic, and the whole van Kampen argument then fell out of the landed cover.
+## Parabolic rework (N12c field drop) — 2026-11-09T12:09:56+01:00
+FP N12c's 15 retired fields of `TwoOpenParabolicGeometry` were deleted at `dac6fe95` on
+`seat/stage6-parabolic-rework` (the eight FREE parabolic files keep every proof body; docstrings
+updated; 15 Lib audit probe pairs removed); receipt, checks and the native rework in
+`HOMOLOGY-RECEIPTS-STAGE6.md`, section "Parabolic rework — 2026-11-09T12:09:56+01:00".
