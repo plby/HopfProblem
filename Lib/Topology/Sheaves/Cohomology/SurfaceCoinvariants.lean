@@ -685,4 +685,75 @@ theorem transportSum_rightPairing {G M N P : Type u} [Group G] [AddCommGroup M] 
     coinvariantRightPairing ρ σ τ ν hν x hx (transportSum ρ z) = transportSum τ (fun i => ν (z i) x) :=
   transportSum_natural ρ τ (rightCoefficient ν x) (rightCoefficient_equivariant ρ σ τ ν hν x hx) z
 
+/-! ## Change of the face trivialisations -/
+
+/-- Changing the trivialisation at every face by `h i` identifies the top relative cellular
+groups of a labelled graph before and after the corresponding change of labels
+`h (target e) * label e * (h (source e))⁻¹`: a face coefficient is transported by `h i`, an edge
+coefficient by `h (source e)`, and the coboundaries correspond. -/
+def cellularTopRetwist {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u}
+    [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (h : I → G) :
+    cellularTopCohomology ρ source target label ≃+
+      cellularTopCohomology ρ source target
+        (fun e => h (target e) * label e * (h (source e))⁻¹) :=
+  QuotientAddGroup.congr (cellularTopBoundary ρ source target label).range
+    (cellularTopBoundary ρ source target (fun e => h (target e) * label e * (h (source e))⁻¹)).range
+    { toFun := fun z i => (ρ (h i)).toAdd (z i)
+      invFun := fun z i => (ρ (h i)⁻¹).toAdd (z i)
+      left_inv := fun z => by funext i; simp
+      right_inv := fun z => by funext i; simp
+      map_add' := fun x y => by funext i; simp } (by
+    have key : ∀ w : E → M,
+        cellularTopBoundary ρ source target (fun e => h (target e) * label e * (h (source e))⁻¹)
+          (fun e => (ρ (h (source e))).toAdd (w e)) =
+        fun i => (ρ (h i)).toAdd (cellularTopBoundary ρ source target label w i) := by
+      intro w
+      funext i
+      change (∑ e, ((Pi.single (target e) ((ρ (h (target e) * label e * (h (source e))⁻¹)).toAdd
+          ((ρ (h (source e))).toAdd (w e))) : I → M) -
+          (Pi.single (source e) ((ρ (h (source e))).toAdd (w e)) : I → M))) i =
+        (ρ (h i)).toAdd ((∑ e, ((Pi.single (target e) ((ρ (label e)).toAdd (w e)) : I → M) -
+          (Pi.single (source e) (w e) : I → M))) i)
+      rw [Finset.sum_apply, Finset.sum_apply, map_sum]
+      refine Finset.sum_congr rfl fun e _ => ?_
+      simp only [Pi.sub_apply, Pi.single_apply, map_sub]
+      split_ifs with h1 h2 h2 <;> subst_vars <;> simp_all
+    rw [AddMonoidHom.map_range]
+    apply le_antisymm
+    · rintro _ ⟨w, rfl⟩
+      exact ⟨fun e => (ρ (h (source e))).toAdd (w e), key w⟩
+    · rintro _ ⟨w, rfl⟩
+      refine ⟨fun e => (ρ (h (source e))⁻¹).toAdd (w e), ?_⟩
+      change (fun i => (ρ (h i)).toAdd (cellularTopBoundary ρ source target label _ i)) = _
+      rw [← key]
+      congr 1
+      funext e
+      simp)
+
+/-- The re-twisting isomorphism on the class of a family of face coefficients. -/
+theorem cellularTopRetwist_mk {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u}
+    [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (h : I → G) (z : I → M) :
+    cellularTopRetwist ρ source target label h (QuotientAddGroup.mk z) =
+      QuotientAddGroup.mk (fun i => (ρ (h i)).toAdd (z i)) :=
+  rfl
+
+/-- Re-twisting does not change the top transport sum: each face coefficient changes by a
+monodromy translate, which has the same class in the coinvariants. -/
+theorem topQuotientSum_retwist {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u}
+    [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (h : I → G)
+    (x : cellularTopCohomology ρ source target label) :
+    topQuotientSum ρ source target
+      (fun e => h (target e) * label e * (h (source e))⁻¹)
+      (cellularTopRetwist ρ source target label h x) =
+      topQuotientSum ρ source target label x := by
+  obtain ⟨z, rfl⟩ := QuotientAddGroup.mk_surjective x
+  rw [cellularTopRetwist_mk, topQuotientSum_mk, topQuotientSum_mk]
+  exact transportSum_path_independent ρ h z
+
 end TopCat.Sheaf.OrientedSurface

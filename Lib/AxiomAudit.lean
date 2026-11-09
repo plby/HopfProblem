@@ -18729,3 +18729,10 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
+#check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist
+#check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist_mk
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist_mk
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
