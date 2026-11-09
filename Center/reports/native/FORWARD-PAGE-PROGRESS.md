@@ -394,13 +394,26 @@ consumer example), not in its public signatures. Order: N24, N26, N18b, N22, N22
 node). A node listed under Done without a hash is the commit that carries that line.
 
 ## Done
-- N24 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
+- N24: f9dca114 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
+- N26 (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
 
 ## In progress
-- N26
+- N18b
 
 ## Next
-- N18b, N22, N22b
+- N22, N22b
 
 ## Blocked
 - none so far
+
+## Notes
+- The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule).
+- N26 imports additionally `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal` and
+  `…FinitePageStabilization` (landed; the finite filtration and the late-page stabilisation).
+  `pageThreeZeroIsoKernel`/`pageThreeTwoIsoCokernel` elaborate, as recorded, at universe `0`
+  (the `kernel`/`cokernel` instances); the two criteria are universe polymorphic and are proved
+  through exactness of page two (private `pageThree_zero_isZero_iff_mono`, `…_two_isZero_iff_epi`)
+  rather than through the universe-`0` isomorphisms. The iteration from page three to the stable
+  page is the auxiliary `threeColumnPageThreeIsoStable.go` (`let rec`); its zero differentials are
+  proved inline because the recorded `@[expose]` context forbids private helpers in a definition
+  body. `hcolumns` is unused in `pageThreeZeroIsoKernel` (kept as recorded, linter off there).

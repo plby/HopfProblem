@@ -18935,3 +18935,16 @@ is an evidence command rather than library content.
 /-! ## `Lib.Algebra.Ring.Int.Cancellation` (forward-page N24) -/
 #check @Int.eq_of_two_cancellation_equations
 #print axioms Int.eq_of_two_cancellation_equations
+/-! ## `Lib.Algebra.Homology.SpectralObject.ThreeColumn` (forward-page N26) -/
+#check @CategoryTheory.Abelian.SpectralObject.total_subsingleton_iff_stableE
+#print axioms CategoryTheory.Abelian.SpectralObject.total_subsingleton_iff_stableE
+#check @CategoryTheory.Abelian.SpectralObject.threeColumnPageThreeIsoStable
+#print axioms CategoryTheory.Abelian.SpectralObject.threeColumnPageThreeIsoStable
+#check @CategoryTheory.Abelian.SpectralObject.pageThreeZeroIsoKernel
+#print axioms CategoryTheory.Abelian.SpectralObject.pageThreeZeroIsoKernel
+#check @CategoryTheory.Abelian.SpectralObject.pageThreeTwoIsoCokernel
+#print axioms CategoryTheory.Abelian.SpectralObject.pageThreeTwoIsoCokernel
+#check @CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff
+#print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff
+#check @CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
+#print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
