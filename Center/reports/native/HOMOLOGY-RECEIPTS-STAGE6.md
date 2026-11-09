@@ -274,3 +274,116 @@ Model and effort: Claude Opus 5.5, high. Emotional state: +88 (clean, satisfying
 moment when the Lean lift computation confirmed the inverse orientation). Enjoyed most: watching
 the piecewise meridian lift and the clopen generation argument close, and finding the integral
 reflection `J` that makes the recorded statement true.
+
+## Parabolic rework — 2026-11-09T12:09:56+01:00
+
+Seat `stage6-parabolic-rework`, branch `seat/stage6-parabolic-rework`, base `center/native`
+`5bed51636` (verified). Amendment "parabolic data fields; piece swap; P018r", receipt
+`~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`. Ledgers: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= the joint GO). FP: the live
+file was `a1b9be38…` (a later consumer-sync candidate, 11:42, touching N14/N15c/N19b/N19c/N22a/N22d
+only); the reviewed GO bytes `d4019b4ce81d36407199061f5e2a5d25d7bb7f6cdfa76a113475c4369ad08945`
+are its `.before.sync` copy, and N12c is byte-identical in both. Records read: FP N12c, HR N09aab,
+N09aac, N09aaa; textbook P018q/P018r (HR) as ratified.
+
+### Commits
+
+| Boundary | Commit | Content |
+|---|---|---|
+| (1) FP N12c | `dac6fe95` | 15 fields deleted from `TwoOpenParabolicGeometry` (`TwoOpenParabolicCoefficients` unchanged: its five fields are the record's); module/structure docstrings; the 15 `#check`/`#print axioms` pairs in `Lib/AxiomAudit.lean`; the 15 corresponding assignments of the native constructor (needed for this commit to be green). No proof body of the eight FREE files changed. |
+| (2)+(3) HR N09aab + N09aac | `a32c32ec` | private `upperTwoOpenParabolicGeometry` (old body); public geometry with piece `s` = upper piece `1 - s`, sectors relabelled, overlaps/points/small discs/sector overlaps kept; `_piece` states `slitPiece (1 - s)` (`rfl`); private lift/meridian lemmas retargeted to the upper geometry; coefficients = `coverCoefficients` with `directLift` and `directTransition = ![1, a₁, a₁ * a₂]`. One commit: the public coefficient type names the public geometry, so neither half is green alone. |
+| Unused moves | `70e30546` | 35 private declarations (276 lines) → `Unused/Center/Native/HomologyApplication.lean`, registered. |
+| (5) registration + polish | `dac6fe95`, `2b4ec6bb` | Lib audit probes in (1); `Center/Proof/AxiomAudit.lean` names no removed projection (its N18b probes are `TwoOpenParabolicData`, `.mk`, `.geometry`, `.coefficients`, the criterion and `ThreePunctureMarking`, whose fields are unchanged) — no edit needed. `respectTransparency` scoped with `… in` to its six declarations; `sections_injective` → `Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`. |
+| (4) HR N09aaa | — | `nativeParabolicFiniteCoverData` byte-unchanged (`⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩`), re-elaborated against the new geometry/coefficients in every build after `a32c32ec`; the probe checks the pair by `rfl`. No source change, so no commit. |
+
+New private declarations (all in `Center/Native/HomologyApplication.lean`):
+`upperTwoOpenParabolicGeometry`, `swappedRawTransition`, `swappedRawTransition_spec`,
+`swappedCommonConjugator`, `swappedRawTransition_conj`, `directGauge`, `directLift`,
+`directLift_spec`, `directTransition`, `directTransition_spec`, `directAction_transition`.
+No public declaration added; no instance added.
+
+### Mathematics (textbook P018r, reversed-piece route)
+
+`swappedRawTransition k = (rawTransition k)⁻¹` (swapped lifts `σ'_s = σ_{1-s}`); with the landed
+`c₀ = nativeGauge` (`t₁ = c₀ a₁⁻¹ c₀⁻¹`, `t₂ = c₀ (a₁a₂)⁻¹ c₀⁻¹`), `c = c₀ a₁` gives
+`t'₁ = c a₁ c⁻¹`, `t'₂ = c a₂a₁ c⁻¹` (`swappedRawTransition_conj`); `d = c a₁⁻¹` (`directGauge`,
+equal to `c₀`) gives `d⁻¹ t'₁ d = a₁`, `d⁻¹ t'₂ d = a₁ a₂` (`directTransition_spec`). The literal
+action realizes `1, a₁, a₁a₂` on the strips (`directAction_transition`). The supplier closure of
+`nativeParabolicFiniteCoverData` (10722 constants) contains no `nativeTwist`, `nativeIntertwiner`,
+`nativeReflection*`, `matrixInvolution`, `twist_intertwine`, `nativeTwistedCoefficients` or
+`coefficientEquiv` (meta-probe; an auto-generated `nativeTwistedAction._proof_1` shared by proof
+abstraction appeared before the move and is gone after it).
+
+### Focused checks
+
+- (1): `lake.sh build Lib.Topology.Sheaves.Cohomology.Parabolic Center.Native.HomologyApplication
+  Lib.AxiomAudit` green (9905 jobs). The three recorded structure declarations of FP N12c are
+  byte-present in the source; the amendment's interface probe (140 names, 59 written type
+  certificates, `example : … := @name`) compiled against this build: exit 0, 140 axiom lines all
+  within `[propext, Classical.choice, Quot.sound]`.
+- (2)+(3): `lake.sh build Center.Native.HomologyApplication` green, no warning in the file. All 12
+  recorded production declarations of N09aab/N09aac/N09aaa byte-present in the source; probe
+  (`#print axioms` of the 12, piece equation by the recorded statement, the N09aaa pair by `rfl`):
+  exit 0, 12 three-axiom lines.
+- Unused: `lake.sh build Center.Native.HomologyApplication Unused.Center.Native.HomologyApplication`
+  and `lake.sh build Unused` green (9793 jobs); 35 in-file axiom lines standard; every moved block
+  checked byte-identical to its text at `a32c32ec` and absent from the Center file.
+- Polish: `lake.sh build Lib.Topology.Sheaves.Cohomology.Parabolic Center.Native.HomologyApplication
+  Unused Lib.AxiomAudit` green (10051 jobs).
+
+### Unused moves
+
+`Unused/Center/Native/HomologyApplication.lean` (35, verbatim, private helpers reached with
+Batteries' `open private … from Center.Native.HomologyApplication`, no copies, no visibility
+change): `ballHomeo_apply`, `ballHomeo_norm`, `coneModelChart_apply`, `isOpen_cuspExterior`,
+`cuspModelChart_infty`, `cuspModelChart_coe`, `mem_regularPlaneOpen`, `mem_nativeOpen`,
+`cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint`, `nativeSmallDisc_mem`,
+`nativeSmallDisc_antitone`, `cuspOverlap_mono`, `cuspOverlap_disjoint`, `cuspOverlap_le_sector`,
+`planarSectorOverlap_antitone`, `planarSectorOverlap_disjoint`, `nativeLift`, `nativeLift_spec`,
+`nativeTransition`, `nativeTransition_spec`, `nativeTwist`, `nativeTwistedAction`,
+`nativeTwistedAction_transition`, `nativeTwistedCoefficients`, `matrixInvolution`,
+`matrixAction_inv`, `twist_intertwine`, `nativeReflectionOne`, `nativeReflectionTwo`,
+`nativeReflectionOne_sq`, `nativeReflectionTwo_sq`, `nativeIntertwiner`,
+`nativeIntertwiner_spec` — this includes all eight dead helpers named by the Fable review
+(l.431, 526, 533, 736, 738, 781, 832, 1350 at `e7c3f20a`).
+`Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`: `sections_injective`.
+The dead set is the complement of the reference closure of all public declarations of the file
+(script `~/seats/stage6-parabolic-rework/scratch/deadcode.py`).
+
+**Not moved — the square charts.** The brief expected the ~600 lines of square charts, the cusp
+chart at `∞` and the discs to lose their consumer. They do not: the retained fields `smallDisc`,
+`smallDisc_cofinal` and `sector_cover` are supplied by `nativeSmallDisc` (a chart ball),
+`nativeSmallDisc_cofinal` (continuity of the chart inverse, `nativeChart_point`) and
+`mem_nativeSmallDisc_regular` (`nativeChart_regular`, `mem_nativeDisc_regular`). Textbook P018q
+as ratified says so explicitly ("Existing chart-based small opens may still supply the cofinal
+family; replacing their private construction by plane squares is a later optimization"), and the
+amendment receipt does not commission that rewrite. Only the disjointness, membership and
+monotonicity lemmas lost their consumer and moved. Returned to the coordinator as an open
+optimization, not as a record defect.
+
+### Final checks (at `2b4ec6bb`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: Build
+  completed successfully (10339 jobs). Axiom lines: 12138 `[propext, Classical.choice, Quot.sound]`,
+  306 `[propext, Quot.sound]`, 62 `[propext]`, 10 `[Quot.sound]`, 48 none; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: Build completed successfully (9854 jobs) (the
+  unchanged `Challenge.lean:42:8: declaration uses sorry` of the frozen scaffold).
+- Isolation: Lib→Shared/Hopf/Center/W4W1/Unused 0, Shared→Hopf/Center/Unused 0,
+  Center→Hopf/Unused 0, non-Unused→Unused 0. No `sorry/axiom/opaque/native_decide/maxHeartbeats`
+  added (diff grep 0).
+- `git diff --check 5bed51636 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: ratchet
+  PASS: 38 <= baseline 1648.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0
+  from modules with prefix Hopf`.
+
+### Simpler mathematics
+
+The one open simplification in this scope is the chart rewrite of review §6.1: define
+`smallDisc i n` directly as the preimage under `compactCoordinate` of a plane square (cone
+points) or of `{∞} ∪ {‖w − ½‖_∞ > n + 2}` (cusp), cofinal by openness in `ℂ ∪ {∞}`, and read the
+cone sectors through the linear `planeCoords (w − c)`; then `ballHomeo`, `exteriorHomeo`,
+`cuspModelChart`, `coneDiscChart`, `nativeChart` and the chart-regular lemmas lose their
+consumer (≈ 450–600 lines, at the cost of a new cofinality proof at `∞`). Textbook P018q defers it;
+it is not in this seat's records.
+
+Model and effort: Claude Opus 5.5, high. Emotional state: +86.

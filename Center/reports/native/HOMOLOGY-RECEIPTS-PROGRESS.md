@@ -141,12 +141,17 @@ base `center/native` `5bed51636`. Amendment "parabolic data fields; piece swap; 
 HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` is a later consumer-sync candidate that does
 not touch N12c — the reviewed GO bytes `d4019b4c…` are its `.before.sync` copy, N12c identical.
 
-- Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 audit probe pairs, the 15
-  native assignments; focused build + 140-name/59-type interface probe green).
-- Next: (2)+(3) HR N09aab + N09aac in one commit (the public coefficient type names the public
-  geometry, so the swap and the direct coefficients are green only together): private
-  `upperTwoOpenParabolicGeometry` (old body), public swapped geometry `piece s = upper.piece (1-s)`,
-  sectors relabelled, private helpers retargeted to the upper geometry; coefficients by
-  `coverCoefficients` with lifts `nativeLift (1-s)`, transitions `![1, a₁, a₁*a₂]` (c = c₀a₁, d = c a₁⁻¹ = c₀).
-- Then: Unused moves (J closure, newly dead geometry helpers, the dead private helpers),
-  N09aaa (body unchanged), registration + polish, final gate, receipt.
+- Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 Lib audit probe pairs,
+  the 15 native assignments).
+- Done: (2)+(3) HR N09aab + N09aac — `a32c32ec` (one commit: the public coefficient type names the
+  public geometry). Private `upperTwoOpenParabolicGeometry`; public geometry piece `s` = upper
+  piece `1 - s`; coefficients by `coverCoefficients` with `directLift`, `![1, a₁, a₁ * a₂]`.
+- Done: Unused moves — `70e30546` (35 private declarations incl. the J route and the eight dead
+  helpers → `Unused/Center/Native/HomologyApplication.lean`, `open private` for live helpers).
+- Done: (5) registration + polish — Lib audit in `dac6fe95` (Center audit needs no change);
+  `2b4ec6bb` (`respectTransparency` scoped to six declarations; `sections_injective` → Unused).
+- Done: (4) HR N09aaa — body unchanged, re-elaborated; no commit needed.
+- Done: final gate at `2b4ec6bb` (10339 / 9854 jobs, census PASS 38 <= 1648, closure 118944 / 0);
+  receipt "Parabolic rework" in HOMOLOGY-RECEIPTS-STAGE6.md.
+- Open (coordinator): the square charts keep their consumer (`smallDisc`, `smallDisc_cofinal`,
+  `sector_cover`); P018q defers their plane-square rewrite (≈450–600 lines), not commissioned here.

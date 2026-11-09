@@ -1210,3 +1210,10 @@ recorded types agree up to the `by omega` proof terms and `isTerminalTop`). Ever
   (singular edge vs. stalk map at regular points) must be supplied first.
 Emotional state: +85. What I enjoyed most: the moment `verticalClass_cechCup` turned every product question into a question about
 cochains of classes — the Leibniz rule, the congruence and the derivation identity all fell out of one bridge lemma.
+
+## Parabolic rework (N12c field drop) — 2026-11-09T12:09:56+01:00
+
+FP N12c's 15 retired fields of `TwoOpenParabolicGeometry` were deleted at `dac6fe95` on
+`seat/stage6-parabolic-rework` (the eight FREE parabolic files keep every proof body; docstrings
+updated; 15 Lib audit probe pairs removed); receipt, checks and the native rework in
+`HOMOLOGY-RECEIPTS-STAGE6.md`, section "Parabolic rework — 2026-11-09T12:09:56+01:00".
