@@ -28,6 +28,14 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   differential in a complex threefold (`sectionNormalAtlas`), normal bundle isomorphisms with
   `O(-1) ⊕ O(-1)` for the zero section (`originalNormalIso`) and for its image under a holomorphic
   open embedding (`transportedNormalIso`).
+* Reduced complex spaces: the sheaf of locally extendible functions on a subset of a normed space
+  or of a complex manifold, its local reduced stalks and evaluation of germs (`evaluatedSubset`,
+  `manifoldSubset`), holomorphic maps and pullbacks, isomorphisms of evaluated spaces, smooth
+  points and their tangent spaces (`smoothTangent`).
+* The node `det A = 0` and the column incidence variety `{(A, L) | im A ⊆ L}`: its two charts, its
+  identification with the two-chart threefold (`incidenceComparison`), the comparison of its
+  manifold sheaf with its reduced sheaf (`columnSheafComparison`), and the holomorphic projection
+  to the node (`columnProjectionHol`).
 -/
 
 noncomputable section
@@ -3337,5 +3345,2641 @@ def transportedNormalIso (a : Atlas E M) (hd : Module.finrank ℂ E = 3)
     Classical.choose_spec (transportedNormal_exists a hd Ω J hJ hhol hz)⟩
 
 end Transported
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.ReducedAnalytic
+open CategoryTheory Opposite TopologicalSpace
+
+/-- A function on an open subset `U` of `Z ⊆ E` is locally the restriction of a holomorphic
+function on an open subset of `E`. -/
+def LocallyExtendible {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (U : Opens Z) (f : U → ℂ) : Prop :=
+  ∀ x : U, ∃ W : Set E, IsOpen W ∧ x.val.val ∈ W ∧ ∃ h : E → ℂ,
+    ContDiffOn ℂ 1 h W ∧ ∀ y : U, y.val.val ∈ W → h y.val.val = f y
+
+section Sections
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+
+theorem locallyExtendible_const (Z : Set E) (U : Opens Z) (c : ℂ) :
+    LocallyExtendible Z U (fun _ => c) := fun x =>
+  ⟨univ, isOpen_univ, mem_univ _, fun _ => c, contDiffOn_const, fun _ _ => rfl⟩
+
+theorem locallyExtendible_add (Z : Set E) (U : Opens Z) {f g : U → ℂ}
+    (hf : LocallyExtendible Z U f) (hg : LocallyExtendible Z U g) :
+    LocallyExtendible Z U (f + g) := fun x => by
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  obtain ⟨W₂, hW₂, hx₂, h₂, hh₂, he₂⟩ := hg x
+  exact ⟨W₁ ∩ W₂, hW₁.inter hW₂, ⟨hx₁, hx₂⟩, h₁ + h₂,
+    (hh₁.mono inter_subset_left).add (hh₂.mono inter_subset_right),
+    fun y hy => by simp [he₁ y hy.1, he₂ y hy.2]⟩
+
+theorem locallyExtendible_mul (Z : Set E) (U : Opens Z) {f g : U → ℂ}
+    (hf : LocallyExtendible Z U f) (hg : LocallyExtendible Z U g) :
+    LocallyExtendible Z U (f * g) := fun x => by
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  obtain ⟨W₂, hW₂, hx₂, h₂, hh₂, he₂⟩ := hg x
+  exact ⟨W₁ ∩ W₂, hW₁.inter hW₂, ⟨hx₁, hx₂⟩, h₁ * h₂,
+    (hh₁.mono inter_subset_left).mul (hh₂.mono inter_subset_right),
+    fun y hy => by simp [he₁ y hy.1, he₂ y hy.2]⟩
+
+theorem locallyExtendible_neg (Z : Set E) (U : Opens Z) {f : U → ℂ}
+    (hf : LocallyExtendible Z U f) : LocallyExtendible Z U (-f) := fun x => by
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  exact ⟨W₁, hW₁, hx₁, -h₁, hh₁.neg, fun y hy => by simp [he₁ y hy]⟩
+
+end Sections
+
+/-- The ring of locally extendible functions on an open subset of `Z`. -/
+def sectionRing {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (U : Opens Z) : Subring (U → ℂ) where
+  carrier := {f | LocallyExtendible Z U f}
+  zero_mem' := locallyExtendible_const Z U 0
+  one_mem' := locallyExtendible_const Z U 1
+  add_mem' := locallyExtendible_add Z U
+  mul_mem' := locallyExtendible_mul Z U
+  neg_mem' := locallyExtendible_neg Z U
+
+theorem locallyExtendible_restrict {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) {U V : Opens Z} (h : U ≤ V) {f : V → ℂ} (hf : LocallyExtendible Z V f) :
+    LocallyExtendible Z U (fun x => f ⟨x.val, h x.property⟩) := fun x => by
+  obtain ⟨W, hW, hx, g, hg, he⟩ := hf ⟨x.val, h x.property⟩
+  exact ⟨W, hW, hx, g, hg, fun y hy => he ⟨y.val, h y.property⟩ hy⟩
+
+/-- Restriction of locally extendible functions. -/
+def restrict {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) {U V : Opens Z} (h : U ≤ V) : sectionRing Z V →+* sectionRing Z U where
+  toFun f := ⟨fun x => f.val ⟨x.val,h x.property⟩,locallyExtendible_restrict Z h f.property⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- The presheaf of locally extendible functions on `Z`. -/
+def presheaf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) : TopCat.Presheaf CommRingCat (TopCat.of Z) where
+  obj U := CommRingCat.of (sectionRing Z (unop U))
+  map h := CommRingCat.ofHom (restrict Z (leOfHom h.unop))
+  map_id := fun _ => rfl
+  map_comp := fun _ _ => rfl
+
+/-- Local extendibility as a local predicate. -/
+def extendiblePredicate {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (Z : Set E) :
+    TopCat.LocalPredicate (fun _ : TopCat.of Z => ℂ) where
+  pred {U} f := LocallyExtendible Z U f
+  res {U V} i f hf := locallyExtendible_restrict Z (leOfHom i) hf
+  locality {U} f hf x := by
+    obtain ⟨V, hxV, i, hV⟩ := hf x
+    obtain ⟨W, hW, hxW, g, hg, he⟩ := hV ⟨x.val, hxV⟩
+    obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 V.isOpen
+    have hxO : x.val.val ∈ O := by
+      have : x.val ∈ Subtype.val ⁻¹' O := by rw [hOV]; exact hxV
+      exact this
+    refine ⟨W ∩ O, hW.inter hO, ⟨hxW, hxO⟩, g, hg.mono inter_subset_left, fun y hy => ?_⟩
+    have hyV : y.val ∈ (V : Set Z) := by
+      rw [← hOV]; exact hy.2
+    exact he ⟨y.val, hyV⟩ hy.1
+
+theorem presheaf_isSheaf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) : (presheaf Z).IsSheaf := by
+  show CategoryTheory.Presheaf.IsSheaf _ _
+  rw [CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget _ _ (CategoryTheory.forget CommRingCat)]
+  exact TopCat.subpresheafToTypes.isSheaf (extendiblePredicate Z)
+
+/-- The sheaf of locally extendible functions on `Z`. -/
+def sheaf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) : TopCat.Sheaf CommRingCat (TopCat.of Z) := ⟨presheaf Z,presheaf_isSheaf Z⟩
+
+/-- The trace on `Z` of an open subset of the ambient space. -/
+def ambientTrace {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (U : Opens (Set.univ : Set E)) : Opens Z :=
+  ⟨{x | (⟨x.val,Set.mem_univ _⟩ : (Set.univ : Set E)) ∈ U},
+    U.isOpen.preimage (by fun_prop : Continuous fun x : Z => (⟨x.val, Set.mem_univ _⟩ : (Set.univ : Set E)))⟩
+
+section Ambient
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+
+/-- The restriction to `Z` of an ambient locally extendible function. -/
+def ambientSectionRestriction (Z : Set E) (U : Opens (Set.univ : Set E))
+    (s : sectionRing (Set.univ : Set E) U) : sectionRing Z (ambientTrace Z U) :=
+  ⟨fun x => s.val ⟨⟨x.val.val,Set.mem_univ _⟩,x.property⟩, fun x => by
+    obtain ⟨W, hW, hx, h, hh, he⟩ := s.property ⟨⟨x.val.val, Set.mem_univ _⟩, x.property⟩
+    exact ⟨W, hW, hx, h, hh, fun y hy => he ⟨⟨y.val.val, Set.mem_univ _⟩, y.property⟩ hy⟩⟩
+
+/-- `ambientSectionRestriction` as a ring homomorphism. -/
+def ambientRestrictHom (Z : Set E) (U : Opens (Set.univ : Set E)) :
+    sectionRing (Set.univ : Set E) U →+* sectionRing Z (ambientTrace Z U) where
+  toFun := ambientSectionRestriction Z U
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- The inclusion of `Z` into the ambient space. -/
+def ambientInclusion (Z : Set E) : TopCat.of Z ⟶ TopCat.of (Set.univ : Set E) :=
+  TopCat.ofHom ⟨fun x => ⟨x.val, Set.mem_univ _⟩, by fun_prop⟩
+
+/-- Restriction to `Z` as a morphism of presheaves on the ambient space. -/
+def ambientRestriction (Z : Set E) :
+    presheaf (Set.univ : Set E) ⟶
+      (TopCat.Presheaf.pushforward CommRingCat (ambientInclusion Z)).obj (presheaf Z) where
+  app U := CommRingCat.ofHom (ambientRestrictHom Z (unop U))
+  naturality _ _ _ := rfl
+
+end Ambient
+
+/-- Restriction of ambient germs to germs on `Z`. -/
+def ambientGermRestriction {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) :
+    (presheaf (Set.univ : Set E)).stalk ⟨x.val,Set.mem_univ _⟩ →+* (presheaf Z).stalk x :=
+  ((TopCat.Presheaf.stalkFunctor CommRingCat ((ambientInclusion Z) x)).map (ambientRestriction Z) ≫
+    (presheaf Z).stalkPushforward CommRingCat (ambientInclusion Z) x).hom
+
+theorem ambientGermRestriction_germ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (U : Opens (Set.univ : Set E)) (x : Z) (hx : (⟨x.val,Set.mem_univ _⟩ : (Set.univ : Set E)) ∈ U)
+    (s : sectionRing (Set.univ : Set E) U) :
+    ambientGermRestriction Z x ((presheaf (Set.univ : Set E)).germ U ⟨x.val,Set.mem_univ _⟩ hx s) =
+      (presheaf Z).germ (ambientTrace Z U) x hx (ambientSectionRestriction Z U s) := by
+  have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply U ((ambientInclusion Z) x) hx
+    (ambientRestriction Z) s
+  have h2 := congrArg (fun f => f.hom (ambientSectionRestriction Z U s))
+    (TopCat.Presheaf.stalkPushforward_germ CommRingCat (ambientInclusion Z) (presheaf Z) U x hx)
+  exact (congrArg (fun a => (TopCat.Presheaf.stalkPushforward CommRingCat (ambientInclusion Z)
+    (presheaf Z) x).hom a) h1).trans h2
+
+/-- The ideal of ambient germs vanishing on `Z`. -/
+def vanishingIdeal {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) : Ideal ((presheaf (Set.univ : Set E)).stalk ⟨x.val,Set.mem_univ _⟩) :=
+  RingHom.ker (ambientGermRestriction Z x)
+
+theorem section_ext {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {Z : Set E} {U : Opens Z}
+    {f g : sectionRing Z U} (h : ∀ y, f.val y = g.val y) : f = g :=
+  Subtype.ext (funext h)
+
+theorem ambientGermRestriction_surjective {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) : Surjective (ambientGermRestriction Z x) := by
+  intro t
+  obtain ⟨V, hxV, f, rfl⟩ := (presheaf Z).exists_germ_eq t
+  obtain ⟨W, hW, hxW, h, hh, he⟩ := f.property ⟨x, hxV⟩
+  obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 V.isOpen
+  have hxO : x.val ∈ O := by
+    have : x ∈ Subtype.val ⁻¹' O := by rw [hOV]; exact hxV
+    exact this
+  let U : Opens (Set.univ : Set E) :=
+    ⟨{p | p.val ∈ W ∩ O}, (hW.inter hO).preimage continuous_subtype_val⟩
+  let sU : sectionRing (Set.univ : Set E) U :=
+    ⟨fun p => h p.val.val, fun p => ⟨W, hW, p.property.1, h, hh, fun _ _ => rfl⟩⟩
+  have hxU : (⟨x.val, Set.mem_univ _⟩ : (Set.univ : Set E)) ∈ U := ⟨hxW, hxO⟩
+  have hle : ambientTrace Z U ≤ V := fun y hy => by
+    have : y ∈ Subtype.val ⁻¹' O := hy.2
+    rw [hOV] at this; exact this
+  refine ⟨(presheaf (Set.univ : Set E)).germ U _ hxU sU, ?_⟩
+  rw [ambientGermRestriction_germ]
+  refine TopCat.Presheaf.germ_ext (presheaf Z) (ambientTrace Z U) hxU (𝟙 _) (homOfLE hle) ?_
+  apply section_ext
+  intro y
+  exact he ⟨y.val, hle y.property⟩ y.property.1
+
+/-- The stalk of `O_Z` is the ambient stalk modulo the germs vanishing on `Z`. -/
+def stalkQuotientEquiv {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) :
+    ((presheaf (Set.univ : Set E)).stalk ⟨x.val,Set.mem_univ _⟩) ⧸ vanishingIdeal Z x ≃+*
+      (presheaf Z).stalk x :=
+  RingHom.quotientKerEquivOfSurjective (ambientGermRestriction_surjective Z x)
+
+theorem stalkQuotientEquiv_mk {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) (a : (presheaf (Set.univ : Set E)).stalk ⟨x.val,Set.mem_univ _⟩) :
+    stalkQuotientEquiv Z x (Ideal.Quotient.mk _ a) = ambientGermRestriction Z x a := rfl
+
+theorem vanishingIdeal_iff {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) (a : (presheaf (Set.univ : Set E)).stalk ⟨x.val,Set.mem_univ _⟩) :
+    a ∈ vanishingIdeal Z x ↔ ∃ U : Opens (Set.univ : Set E), ∃ hx : (⟨x.val,Set.mem_univ _⟩ : (Set.univ : Set E)) ∈ U,
+      ∃ s : sectionRing (Set.univ : Set E) U, (presheaf (Set.univ : Set E)).germ U ⟨x.val,Set.mem_univ _⟩ hx s = a ∧
+        ∀ y : ambientTrace Z U, (ambientSectionRestriction Z U s).val y = 0 := by
+  constructor
+  · intro ha
+    obtain ⟨U, hxU, s, rfl⟩ := (presheaf (Set.univ : Set E)).exists_germ_eq a
+    have h0 : (presheaf Z).germ (ambientTrace Z U) x hxU (ambientSectionRestriction Z U s) =
+        (presheaf Z).germ (ambientTrace Z U) x hxU 0 := by
+      refine (ambientGermRestriction_germ Z U x hxU s).symm.trans ((RingHom.mem_ker.1 ha).trans ?_)
+      exact (map_zero (ConcreteCategory.hom ((presheaf Z).germ (ambientTrace Z U) x hxU))).symm
+    obtain ⟨V, hxV, iU, iV, hV⟩ := (presheaf Z).germ_eq x hxU hxU _ _ h0
+    obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 V.isOpen
+    have hxO : x.val ∈ O := by
+      have : x ∈ Subtype.val ⁻¹' O := by rw [hOV]; exact hxV
+      exact this
+    let U' : Opens (Set.univ : Set E) := U ⊓ ⟨{p | p.val ∈ O}, hO.preimage continuous_subtype_val⟩
+    have hle : U' ≤ U := inf_le_left
+    refine ⟨U', ⟨hxU, hxO⟩, (presheaf (Set.univ : Set E)).map (homOfLE hle).op s, ?_, fun y => ?_⟩
+    · exact TopCat.Presheaf.germ_res_apply _ _ _ _ _
+    · have hyV : y.val ∈ V := by
+        have : y.val ∈ Subtype.val ⁻¹' O := y.property.2
+        rw [hOV] at this; exact this
+      have := congrArg (fun f : sectionRing Z V => f.val ⟨y.val, hyV⟩) hV
+      exact this
+  · rintro ⟨U, hxU, s, rfl, hs⟩
+    have : ambientSectionRestriction Z U s = 0 := section_ext hs
+    refine RingHom.mem_ker.2 ((ambientGermRestriction_germ Z U x hxU s).trans ?_)
+    rw [this]
+    exact map_zero (ConcreteCategory.hom ((presheaf Z).germ (ambientTrace Z U) x hxU))
+
+section Evaluation
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+
+/-- Evaluation of sections at a point. -/
+def evalSection (Z : Set E) {U : Opens Z} (x : Z) (hx : x ∈ U) : sectionRing Z U →+* ℂ where
+  toFun f := f.val ⟨x, hx⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- Evaluation at `x` on the sections over an open neighbourhood of `x`. -/
+def evalAt (Z : Set E) (x : TopCat.of Z) (U : OpenNhds x) :
+    (presheaf Z).obj (op U.1) ⟶ CommRingCat.of ℂ :=
+  CommRingCat.ofHom (evalSection Z x U.2)
+
+/-- The evaluation cocone over the neighbourhoods of `x`. -/
+def evaluateCocone (Z : Set E) (x : TopCat.of Z) :
+    Limits.Cocone ((OpenNhds.inclusion x).op ⋙ presheaf Z) :=
+  ⟨CommRingCat.of ℂ, ⟨fun U => evalAt Z x (unop U), fun _ _ _ => rfl⟩⟩
+
+/-- Evaluation of germs, as a morphism of rings. -/
+def evaluateStalkHom (Z : Set E) (x : TopCat.of Z) : (presheaf Z).stalk x ⟶ CommRingCat.of ℂ :=
+  Limits.colimit.desc _ (evaluateCocone Z x)
+
+end Evaluation
+
+/-- Evaluation of germs of `O_Z` at their base point. -/
+def evaluateStalk {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) : (presheaf Z).stalk x →+* ℂ := (evaluateStalkHom Z x).hom
+
+theorem evaluateStalk_germ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (U : Opens Z) (x : U) (f : sectionRing Z U) :
+    evaluateStalk Z x.val ((presheaf Z).germ U x.val x.property f) = f.val x := by
+  have h : (presheaf Z).germ U x.val x.property ≫ evaluateStalkHom Z x.val =
+      evalAt Z x.val ⟨U, x.property⟩ := Limits.colimit.ι_desc _ _
+  exact congrArg (fun a => a.hom f) h
+
+theorem evaluateStalk_isUnit_iff {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) (a : (presheaf Z).stalk x) : IsUnit a ↔ evaluateStalk Z x a ≠ 0 := by
+  constructor
+  · intro ha
+    exact (ha.map (evaluateStalk Z x)).ne_zero
+  · intro ha
+    obtain ⟨U, hxU, f, rfl⟩ := (presheaf Z).exists_germ_eq a
+    have hfx : f.val ⟨x, hxU⟩ ≠ 0 := by
+      have := evaluateStalk_germ Z U ⟨x, hxU⟩ f
+      rw [← this]; exact ha
+    obtain ⟨W, hW, hxW, h, hh, he⟩ := f.property ⟨x, hxU⟩
+    have hO : IsOpen (W ∩ h ⁻¹' {0}ᶜ) :=
+      (hh.continuousOn).isOpen_inter_preimage hW isOpen_compl_singleton
+    let V : Opens Z := U ⊓ ⟨Subtype.val ⁻¹' (W ∩ h ⁻¹' {0}ᶜ), hO.preimage continuous_subtype_val⟩
+    have hle : V ≤ U := inf_le_left
+    have hxV : x ∈ V := ⟨hxU, hxW, by
+      show h x.val ≠ 0
+      rw [he ⟨x, hxU⟩ hxW]; exact hfx⟩
+    have hne : ∀ y : V, f.val ⟨y.val, hle y.property⟩ ≠ 0 := fun y => by
+      rw [← he ⟨y.val, hle y.property⟩ y.property.2.1]; exact y.property.2.2
+    let g : sectionRing Z V := ⟨fun y => (f.val ⟨y.val, hle y.property⟩)⁻¹, fun y => by
+      obtain ⟨W', hW', hyW', h', hh', he'⟩ := f.property ⟨y.val, hle y.property⟩
+      have hO' : IsOpen (W' ∩ h' ⁻¹' {0}ᶜ) :=
+        (hh'.continuousOn).isOpen_inter_preimage hW' isOpen_compl_singleton
+      refine ⟨W' ∩ h' ⁻¹' {0}ᶜ, hO', ⟨hyW', ?_⟩, fun z => (h' z)⁻¹,
+        (hh'.mono inter_subset_left).inv (fun z hz => hz.2), fun y' hy' => ?_⟩
+      · show h' y.val.val ≠ 0
+        rw [he' _ hyW']; exact hne y
+      · show (h' y'.val.val)⁻¹ = (f.val ⟨y'.val, hle y'.property⟩)⁻¹
+        rw [he' ⟨y'.val, hle y'.property⟩ hy'.1]⟩
+    let f' : sectionRing Z V := restrict Z hle f
+    have hres : (presheaf Z).germ U x hxU f = (presheaf Z).germ V x hxV f' :=
+      (TopCat.Presheaf.germ_res_apply (presheaf Z) (homOfLE hle) x hxV f).symm
+    have hprod : f' * g = 1 :=
+      section_ext fun y => mul_inv_cancel₀ (hne y)
+    refine IsUnit.of_mul_eq_one ((presheaf Z).germ V x hxV g) ?_
+    rw [hres]
+    exact (map_mul (ConcreteCategory.hom ((presheaf Z).germ V x hxV)) f' g).symm.trans
+      ((congrArg (ConcreteCategory.hom ((presheaf Z).germ V x hxV)) hprod).trans (map_one _))
+
+theorem localReducedStalk {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) (x : Z) :
+    IsLocalRing ((presheaf Z).stalk x) ∧ IsReduced ((presheaf Z).stalk x) ∧
+      ∀ a : (presheaf Z).stalk x, IsUnit a ↔ evaluateStalk Z x a ≠ 0 := by
+  have hu := evaluateStalk_isUnit_iff Z x
+  refine ⟨?_, ?_, hu⟩
+  · have : Nontrivial ((presheaf Z).stalk x) := ⟨⟨0, 1, fun h => by
+      have := congrArg (evaluateStalk Z x) h
+      simp at this⟩⟩
+    refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
+    by_cases ha : evaluateStalk Z x a = 0
+    · right; rw [hu, map_sub, map_one, ha]; simp
+    · left; exact (hu a).2 ha
+  · refine ⟨fun a ha => ?_⟩
+    obtain ⟨n, hn⟩ := ha
+    obtain ⟨U, hxU, f, rfl⟩ := (presheaf Z).exists_germ_eq a
+    have h0 : (presheaf Z).germ U x hxU (f ^ n) = (presheaf Z).germ U x hxU 0 := by
+      rw [map_pow, hn, map_zero]
+    obtain ⟨V, hxV, iU, iV, hV⟩ := (presheaf Z).germ_eq x hxU hxU _ _ h0
+    have hfV : (presheaf Z).map iU.op f = 0 := section_ext fun y => by
+      have := congrArg (fun g : sectionRing Z V => g.val y) hV
+      exact eq_zero_of_pow_eq_zero this
+    rw [← TopCat.Presheaf.germ_res_apply (presheaf Z) iU x hxV, hfV, map_zero]
+
+/-- A zero set of finitely many holomorphic functions on an open subset of `ℂⁿ`. -/
+structure ZeroModel where
+  dimension : ℕ
+  equations : ℕ
+  domain : Opens (Fin dimension → ℂ)
+  defining : (Fin dimension → ℂ) → (Fin equations → ℂ)
+  holomorphic : ContDiffOn ℂ 1 defining domain
+
+/-- The zero set of a zero model. -/
+def ZeroModel.support (Z : ZeroModel) : Set (Fin Z.dimension → ℂ) :=
+  {x | x ∈ Z.domain ∧ Z.defining x = 0}
+
+/-- The zero set of a zero model, as a space. -/
+abbrev ZeroModel.Space (Z : ZeroModel) := Z.support
+
+theorem zeroModelTopology (Z : ZeroModel) :
+    T2Space Z.Space ∧ SecondCountableTopology Z.Space ∧ LocallyCompactSpace Z.Space := by
+  refine ⟨inferInstance, inferInstance, ?_⟩
+  have hlc : IsLocallyClosed Z.support := by
+    refine ((isLocallyClosed_tfae Z.support).out 2 0).1 fun x hx => ?_
+    refine ⟨Z.domain, Z.domain.isOpen.mem_nhds hx.1, ?_⟩
+    have hc : Continuous ((Z.domain : Set (Fin Z.dimension → ℂ)).restrict Z.defining) :=
+      Z.holomorphic.continuousOn.restrict
+    have : @Subtype.val _ (· ∈ (Z.domain : Set (Fin Z.dimension → ℂ))) ⁻¹' Z.support =
+        ((Z.domain : Set (Fin Z.dimension → ℂ)).restrict Z.defining) ⁻¹' {0} := by
+      ext p
+      simp [ZeroModel.support]
+      rfl
+    rw [this]
+    exact isClosed_singleton.preimage hc
+  exact hlc.locallyCompactSpace
+
+/-- `Z ⊆ E` with its sheaf of locally extendible functions, as a locally ringed space. -/
+def locallyRingedSpace {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) : AlgebraicGeometry.LocallyRingedSpace where
+  carrier := TopCat.of Z
+  presheaf := presheaf Z
+  IsSheaf := presheaf_isSheaf Z
+  isLocalRing := fun x => (localReducedStalk Z x).1
+
+/-- A locally ringed space with evaluation of germs at their base points. -/
+structure EvaluatedSpace where
+  ringed : AlgebraicGeometry.LocallyRingedSpace
+  evaluate : ∀ x : ringed.toTopCat, ringed.presheaf.stalk x →+* ℂ
+
+/-- The underlying space of an evaluated space. -/
+abbrev EvaluatedSpace.Space (A : EvaluatedSpace) := A.ringed.toTopCat
+
+/-- `Z ⊆ E` as an evaluated space. -/
+def evaluatedSubset {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (Z : Set E) : EvaluatedSpace := ⟨locallyRingedSpace Z,evaluateStalk Z⟩
+
+/-- The restriction of an evaluated space to an open subset. -/
+def EvaluatedSpace.restrict (A : EvaluatedSpace) (U : Opens A.Space) : EvaluatedSpace where
+  ringed := A.ringed.restrict (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+    U.isOpen.isOpenEmbedding_subtypeVal
+  evaluate x := (A.evaluate x.val).comp
+    (A.ringed.restrictStalkIso (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      U.isOpen.isOpenEmbedding_subtypeVal x).hom.hom
+
+/-- A morphism of locally ringed spaces compatible with evaluation. -/
+structure EvaluatedMap (A B : EvaluatedSpace) where
+  map : A.ringed ⟶ B.ringed
+  evaluation : ∀ (x : A.Space) (a : B.ringed.presheaf.stalk (map.base x)),
+    A.evaluate x (map.toHom.stalkMap x a) = B.evaluate (map.base x) a
+
+/-- An isomorphism of locally ringed spaces compatible with evaluation. -/
+structure EvaluatedIso (A B : EvaluatedSpace) where
+  iso : A.ringed ≅ B.ringed
+  evaluation_hom : ∀ (x : A.Space) (a : B.ringed.presheaf.stalk (iso.hom.base x)),
+    A.evaluate x (iso.hom.toHom.stalkMap x a) = B.evaluate (iso.hom.base x) a
+  evaluation_inv : ∀ (x : B.Space) (a : A.ringed.presheaf.stalk (iso.inv.base x)),
+    B.evaluate x (iso.inv.toHom.stalkMap x a) = A.evaluate (iso.inv.base x) a
+
+/-- Holomorphic maps between subsets of normed spaces: continuous maps that are locally
+restrictions of holomorphic maps of the ambient spaces. -/
+def Hol {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] (Z : Set E) (W : Set F) (f : Z → W) : Prop :=
+  Continuous f ∧ ∀ x : Z, ∃ V : Set E, IsOpen V ∧ x.val ∈ V ∧ ∃ g : E → F,
+    ContDiffOn ℂ 1 g V ∧ ∀ y : Z, y.val ∈ V → g y.val = (f y).val
+
+theorem locallyExtendible_pullback {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (Z : Set E) (W : Set F) (f : Z → W) (hf : Hol Z W f) (U : Opens W) (s : sectionRing W U) :
+    LocallyExtendible Z (U.comap ⟨f,hf.1⟩) (fun x => s.val ⟨f x.val,x.property⟩) := fun x => by
+  obtain ⟨V, hV, hxV, g, hg, hge⟩ := hf.2 x.val
+  obtain ⟨W', hW', hxW', h, hh, hhe⟩ := s.property ⟨f x.val, x.property⟩
+  have hO : IsOpen (V ∩ g ⁻¹' W') := hg.continuousOn.isOpen_inter_preimage hV hW'
+  refine ⟨V ∩ g ⁻¹' W', hO, ⟨hxV, ?_⟩, h ∘ g, hh.comp (hg.mono inter_subset_left)
+    (fun y hy => hy.2), fun y hy => ?_⟩
+  · show g x.val.val ∈ W'
+    rw [hge x.val hxV]; exact hxW'
+  · have h1 := hge y.val hy.1
+    have h2 : (f y.val).val ∈ W' := by rw [← h1]; exact hy.2
+    show h (g y.val.val) = s.val ⟨f y.val, y.property⟩
+    rw [h1]
+    exact hhe ⟨f y.val, y.property⟩ h2
+
+/-- Pullback of locally extendible functions along a holomorphic map. -/
+def pullback {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    (Z : Set E) (W : Set F) (f : Z → W) (hf : Hol Z W f) (U : Opens W) :
+    sectionRing W U →+* sectionRing Z (U.comap ⟨f,hf.1⟩) where
+  toFun s := ⟨fun x => s.val ⟨f x.val,x.property⟩,locallyExtendible_pullback Z W f hf U s⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- Biholomorphisms between subsets of normed spaces. -/
+def Bihol {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] (Z : Set E) (W : Set F) (e : Z ≃ₜ W) : Prop :=
+  Hol Z W e ∧ Hol W Z e.symm
+
+theorem hol_comp {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G] [NormedSpace ℂ G]
+    (Z : Set E) (W : Set F) (V : Set G) (f : Z → W) (g : W → V)
+    (hf : Hol Z W f) (hg : Hol W V g) : Hol Z V (g ∘ f) := by
+  refine ⟨hg.1.comp hf.1, fun x => ?_⟩
+  obtain ⟨V₁, hV₁, hx₁, g₁, hg₁, he₁⟩ := hf.2 x
+  obtain ⟨V₂, hV₂, hx₂, g₂, hg₂, he₂⟩ := hg.2 (f x)
+  have hO : IsOpen (V₁ ∩ g₁ ⁻¹' V₂) := hg₁.continuousOn.isOpen_inter_preimage hV₁ hV₂
+  refine ⟨V₁ ∩ g₁ ⁻¹' V₂, hO, ⟨hx₁, ?_⟩, g₂ ∘ g₁, hg₂.comp (hg₁.mono inter_subset_left)
+    (fun y hy => hy.2), fun y hy => ?_⟩
+  · show g₁ x.val ∈ V₂
+    rw [he₁ x hx₁]; exact hx₂
+  · have h1 := he₁ y hy.1
+    have h2 : (f y).val ∈ V₂ := by rw [← h1]; exact hy.2
+    show g₂ (g₁ y.val) = (g (f y)).val
+    rw [h1]
+    exact he₂ (f y) h2
+
+theorem pullback_comp {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
+    (Z : Set E) (W : Set F) (V : Set G) (f : Z → W) (g : W → V)
+    (hf : Hol Z W f) (hg : Hol W V g) (U : Opens V) :
+    pullback Z V (g ∘ f) (hol_comp Z W V f g hf hg) U =
+      (pullback Z W f hf (U.comap ⟨g,hg.1⟩)).comp (pullback W V g hg U) := rfl
+
+theorem hol_id {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (Z : Set E) :
+    Hol Z Z id :=
+  ⟨continuous_id, fun _ => ⟨univ, isOpen_univ, mem_univ _, id, contDiffOn_id, fun _ _ => rfl⟩⟩
+
+theorem pullback_id {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    (Z : Set E) (U : Opens Z) : pullback Z Z id (hol_id Z) U = RingHom.id _ := rfl
+
+section Tools
+
+/-- In finite dimension a complex `C¹` atlas is a `C^∞` atlas. -/
+
+theorem isManifold_infty_of_one {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ,E) 1 M] : IsManifold 𝓘(ℂ,E) ∞ M := by
+  apply isManifold_of_contDiffOn
+  intro e e' he he'
+  have h := (contDiffGroupoid 1 𝓘(ℂ,E)).compatible he he'
+  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid] at h
+  have h1 := h.1
+  simp only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, range_id, inter_univ,
+    preimage_id_eq, id_eq, Function.id_comp, Function.comp_id] at h1 ⊢
+  exact ComplexManifold.contDiffOn_infty_of_one (e.symm ≫ₕ e').open_source h1
+
+/-- In finite dimension a holomorphic map between complex manifolds is `C^∞`. -/
+theorem contMDiff_infty_of_one {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    {M N : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) 1 M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ,F) 1 N] {f : M → N}
+    (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f) : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) ∞ f := by
+  have := isManifold_infty_of_one (E := E) (M := M)
+  have := isManifold_infty_of_one (E := F) (M := N)
+  rw [contMDiff_iff] at hf ⊢
+  refine ⟨hf.1, fun x y => ?_⟩
+  have hO : IsOpen ((extChartAt 𝓘(ℂ,E) x).target ∩
+      (extChartAt 𝓘(ℂ,E) x).symm ⁻¹' (f ⁻¹' (extChartAt 𝓘(ℂ,F) y).source)) :=
+    (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x)
+      ((isOpen_extChartAt_source y).preimage hf.1)
+  exact ComplexManifold.contDiffOn_infty_of_one hO (hf.2 x y)
+
+theorem EvaluatedSpace.evaluate_specializes (A : EvaluatedSpace) {x x' : A.Space} (h : x = x')
+    (a : A.ringed.presheaf.stalk x') :
+    A.evaluate x (A.ringed.presheaf.stalkSpecializes (specializes_of_eq h) a) = A.evaluate x' a := by
+  subst h
+  rw [TopCat.Presheaf.stalkSpecializes_refl]
+  rfl
+
+/-- An isomorphism of locally ringed spaces whose stalk maps commute with evaluation is an
+isomorphism of evaluated spaces: compatibility of the inverse is automatic. -/
+def EvaluatedIso.ofHom (A B : EvaluatedSpace) (e : A.ringed ≅ B.ringed)
+    (h : ∀ (x : A.Space) (a : B.ringed.presheaf.stalk (e.hom.base x)),
+      A.evaluate x (e.hom.toHom.stalkMap x a) = B.evaluate (e.hom.base x) a) :
+    EvaluatedIso A B where
+  iso := e
+  evaluation_hom := h
+  evaluation_inv y a := by
+    have hx : e.hom.base (e.inv.base y) = y := by simp
+    let x := e.inv.base y
+    have hx' : x = e.inv.base (e.hom.base x) := by simp [x]
+    let c := e.inv.stalkMap (e.hom.base x)
+      (A.ringed.presheaf.stalkSpecializes (specializes_of_eq hx'.symm) a)
+    have hc : e.hom.stalkMap x c = a := by
+      simp only [c, AlgebraicGeometry.LocallyRingedSpace.stalkMap_inv_hom_apply,
+        TopCat.Presheaf.stalkSpecializes_comp_apply]
+      rw [TopCat.Presheaf.stalkSpecializes_refl]
+      rfl
+    have h1 := AlgebraicGeometry.LocallyRingedSpace.stalkMap_hom_inv_apply e y c
+    have h2 := h x c
+    calc B.evaluate y (e.inv.toHom.stalkMap y a)
+        = B.evaluate y (e.inv.stalkMap y (e.hom.stalkMap x c)) := by rw [hc]; rfl
+      _ = B.evaluate y (B.ringed.presheaf.stalkSpecializes _ c) := by rw [h1]
+      _ = B.evaluate (e.hom.base x) c := B.evaluate_specializes hx.symm c
+      _ = A.evaluate x (e.hom.stalkMap x c) := h2.symm
+      _ = A.evaluate x a := by rw [hc]
+
+end Tools
+
+/-- An isomorphism of evaluated spaces from a homeomorphism and compatible ring isomorphisms of
+sections commuting with evaluation of germs. -/
+def EvaluatedIso.ofSections (A B : EvaluatedSpace) (h : A.Space ≃ₜ B.Space)
+    (φ : ∀ V : Opens B.Space, B.ringed.presheaf.obj (op V) ≅
+      A.ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo h).hom).obj V)))
+    (hnat : ∀ {V W : Opens B.Space} (i : W ⟶ V), B.ringed.presheaf.map i.op ≫ (φ W).hom =
+      (φ V).hom ≫ A.ringed.presheaf.map ((Opens.map (TopCat.isoOfHomeo h).hom).map i).op)
+    (hev : ∀ (V : Opens B.Space) (x : A.Space) (hx : h x ∈ V) (s : B.ringed.presheaf.obj (op V)),
+      A.evaluate x (A.ringed.presheaf.germ _ x hx ((φ V).hom s)) =
+        B.evaluate (h x) (B.ringed.presheaf.germ V (h x) hx s)) :
+    EvaluatedIso A B :=
+  EvaluatedIso.ofHom A B
+    (AlgebraicGeometry.LocallyRingedSpace.isoOfSheafedSpaceIso
+      (AlgebraicGeometry.SheafedSpace.isoMk
+        (AlgebraicGeometry.PresheafedSpace.isoOfComponents (TopCat.isoOfHomeo h)
+          (NatIso.ofComponents (fun V => (φ V.unop).symm) (fun {V W} f => by
+            change _ ≫ (φ W.unop).inv = (φ V.unop).inv ≫ _
+            have hf := hnat f.unop
+            rw [Quiver.Hom.op_unop] at hf
+            rw [Iso.comp_inv_eq, Category.assoc, hf, Iso.inv_hom_id_assoc]
+            rfl)))))
+    (fun x a => by
+      obtain ⟨V, hV, s, rfl⟩ := B.ringed.presheaf.exists_germ_eq a
+      exact (congrArg (A.evaluate x)
+        (AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply _ V x hV s)).trans (hev V x hV s))
+
+theorem EvaluatedIso.ofSections_base (A B : EvaluatedSpace) (h : A.Space ≃ₜ B.Space) (φ) (hnat)
+    (hev) (x : A.Space) : (EvaluatedIso.ofSections A B h φ hnat hev).iso.hom.base x = h x := rfl
+
+/-- A complex manifold as an evaluated space: its sheaf of holomorphic functions with evaluation of
+germs. -/
+def manifoldEvaluated {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) : EvaluatedSpace :=
+  letI := a.charts
+  { ringed := ChartedSpace.locallyRingedSpace 𝓘(ℂ,E) M
+    evaluate := smoothSheafCommRing.eval 𝓘(ℂ,E) 𝓘(ℂ,ℂ) M ℂ }
+
+section ManifoldComparison
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {M : Type} [TopologicalSpace M]
+
+/-- Pulling a locally extendible function back along a holomorphic map into an open subset of `E`
+gives a holomorphic function. -/
+theorem locallyExtendible_comp_holomorphic (Ω : Opens E) (V : Opens Ω) {s : V → ℂ}
+    (hs : LocallyExtendible (Ω : Set E) V s) {N : Type} [TopologicalSpace N] [ChartedSpace E N]
+    [IsManifold 𝓘(ℂ,E) 1 N] (g : N → V)
+    (hg : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) 1 (fun y => ((g y).val.val : E))) :
+    ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 (s ∘ g) := by
+  intro y
+  obtain ⟨W, hW, hyW, h, hh, he⟩ := hs (g y)
+  have hev : (fun y' => h ((g y').val.val)) =ᶠ[𝓝 y] s ∘ g := by
+    filter_upwards [(hW.preimage hg.continuous).mem_nhds hyW] with y' hy'
+    exact he (g y') hy'
+  have hc : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 (fun y' => h ((g y').val.val)) y :=
+    ((hh.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y (hg y)
+  exact hc.congr_of_eventuallyEq hev.symm
+
+/-- A holomorphic function on an open subset of `E`, read through a holomorphic map defined on that
+open subset, is locally extendible. -/
+theorem locallyExtendible_of_holomorphic (Ω : Opens E) (V : Opens Ω) (f : V → ℂ)
+    (hf : ∀ O : Opens E, ∀ hO : ∀ z ∈ O, ∃ hz : z ∈ Ω, (⟨z, hz⟩ : Ω) ∈ V,
+      ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 (fun w : O => f ⟨⟨w.val, (hO w.val w.property).1⟩,
+        (hO w.val w.property).2⟩)) :
+    LocallyExtendible (Ω : Set E) V f := by
+  classical
+  intro x
+  let W : Set E := {z | ∃ hz : z ∈ Ω, (⟨z, hz⟩ : Ω) ∈ V}
+  have hWo : IsOpen W := by
+    have h1 : IsOpen (Subtype.val '' (V : Set Ω)) := Ω.isOpen.isOpenMap_subtype_val _ V.isOpen
+    convert h1 using 1
+    ext z
+    constructor
+    · rintro ⟨hz, hv⟩; exact ⟨⟨z, hz⟩, hv, rfl⟩
+    · rintro ⟨p, hp, rfl⟩; exact ⟨p.property, hp⟩
+  let O : Opens E := ⟨W, hWo⟩
+  have hO : ∀ z ∈ O, ∃ hz : z ∈ Ω, (⟨z, hz⟩ : Ω) ∈ V := fun z hz => hz
+  let h : E → ℂ := fun z => if hz : z ∈ W then f ⟨⟨z, hz.1⟩, hz.2⟩ else 0
+  have hres : (fun w : O => h w.val) = fun w : O => f ⟨⟨w.val, (hO w.val w.property).1⟩,
+      (hO w.val w.property).2⟩ := funext fun w => dif_pos w.property
+  have hc := hf O hO
+  rw [← hres] at hc
+  refine ⟨W, hWo, ⟨x.val.property, x.property⟩, h, fun z hz => ?_, fun y hy => ?_⟩
+  · have h1 : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 (fun w : O => h w.val) ⟨z, hz⟩ := hc _
+    rw [contMDiffAt_subtype_iff] at h1
+    exact (contMDiffAt_iff_contDiffAt.1 h1).contDiffWithinAt
+  · show h y.val.val = f y
+    simp only [h, dif_pos hy]
+    rfl
+
+end ManifoldComparison
+
+/-- The ring isomorphism between locally extendible functions on an open subset of `Ω` and
+holomorphic functions on its preimage under a biholomorphism `e : M ≃ Ω`. -/
+def manifoldSectionEquiv {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] (a : Atlas E M)
+    (Ω : Opens E) (e : M ≃ₜ Ω)
+    (he : _root_.ComplexGeometry.Bihol a.charts (inferInstance : ChartedSpace E Ω) e)
+    (V : Opens Ω) :
+    letI := a.charts
+    sectionRing (Ω : Set E) V ≃+*
+      ContMDiffMap 𝓘(ℂ,E) 𝓘(ℂ,ℂ) (⟨e ⁻¹' V, V.isOpen.preimage e.continuous⟩ : Opens M) ℂ ∞ :=
+  letI := a.charts
+  haveI := a.manifold
+  let U : Opens M := ⟨e ⁻¹' V, V.isOpen.preimage e.continuous⟩
+  { toFun := fun s => ⟨fun y => s.val ⟨e y.val, y.property⟩,
+      contMDiff_infty_of_one (locallyExtendible_comp_holomorphic Ω V s.property (N := U)
+        (fun y => ⟨e y.val, y.property⟩)
+        (contMDiff_subtype_val.comp (he.1.comp contMDiff_subtype_val)))⟩
+    invFun := fun φ => ⟨fun x => φ.1 ⟨e.symm x.val, by
+        show e (e.symm x.val) ∈ V
+        rw [e.apply_symm_apply]; exact x.property⟩,
+      locallyExtendible_of_holomorphic Ω V _ fun O hO => by
+        have hOΩ : O ≤ Ω := fun z hz => (hO z hz).1
+        let ρ : O → U := fun w => ⟨e.symm ⟨w.val, (hO w.val w.property).1⟩, by
+          show e (e.symm _) ∈ V
+          rw [e.apply_symm_apply]; exact (hO w.val w.property).2⟩
+        have hρ : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,E) 1 ρ :=
+          (ComplexManifold.holomorphic_into_open_iff U ρ).2
+            (he.2.comp (contMDiff_inclusion hOΩ))
+        exact (φ.2.of_le (by exact_mod_cast le_top)).comp hρ⟩
+    left_inv := fun s => Subtype.ext (funext fun x =>
+      congrArg s.val (Subtype.ext (e.apply_symm_apply x.val)))
+    right_inv := fun φ => Subtype.ext (funext fun y =>
+      congrArg φ.1 (Subtype.ext (e.symm_apply_apply y.val)))
+    map_mul' := fun _ _ => rfl
+    map_add' := fun _ _ => rfl }
+
+theorem manifoldEvaluated_germ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
+    [TopologicalSpace M] (a : Atlas E M) (U : Opens M) (x : M) (hx : x ∈ U) :
+    letI := a.charts
+    ∀ f : (smoothSheafCommRing 𝓘(ℂ,E) 𝓘(ℂ,ℂ) M ℂ).presheaf.obj (op U),
+    smoothSheafCommRing.eval 𝓘(ℂ,E) 𝓘(ℂ,ℂ) M ℂ x
+      ((smoothSheafCommRing 𝓘(ℂ,E) 𝓘(ℂ,ℂ) M ℂ).presheaf.germ U x hx f) = f ⟨x, hx⟩ := by
+  let _ := a.charts
+  intro f
+  exact smoothSheafCommRing.eval_germ U x hx f
+
+/-- A complex manifold biholomorphic to an open subset `Ω` of `E` is isomorphic, as an evaluated
+space, to `Ω` with its sheaf of locally extendible functions. -/
+def manifoldSheafComparison {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] (a : Atlas E M)
+    (Ω : Opens E) (e : M ≃ₜ Ω)
+    (he : _root_.ComplexGeometry.Bihol a.charts (inferInstance : ChartedSpace E Ω) e) :
+    EvaluatedIso (manifoldEvaluated a) (evaluatedSubset (Ω : Set E)) :=
+  letI := a.charts
+  EvaluatedIso.ofSections (manifoldEvaluated a) (evaluatedSubset (Ω : Set E)) e
+    (fun V => by exact (manifoldSectionEquiv a Ω e he V).toCommRingCatIso)
+    (fun _ => rfl)
+    (fun V x hx s => (manifoldEvaluated_germ a _ x hx _).trans
+      (evaluateStalk_germ (Ω : Set E) V ⟨e x, hx⟩ s).symm)
+
+theorem manifoldSheafComparison_base {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] (a : Atlas E M)
+    (Ω : Opens E) (e : M ≃ₜ Ω)
+    (he : _root_.ComplexGeometry.Bihol a.charts (inferInstance : ChartedSpace E Ω) e) (x : M) :
+    (manifoldSheafComparison a Ω e he).iso.hom.base x = e x := rfl
+
+section Transport
+
+variable (A : EvaluatedSpace) {X : Type} [TopologicalSpace X] (e : X ≃ₜ A.Space)
+
+/-- The map of stalks from the transported presheaf at `x` to the original stalk at `e x`. -/
+def transportStalkMap (x : TopCat.of X) :
+    ((TopCat.Presheaf.pushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+      A.ringed.presheaf).stalk x ⟶ A.ringed.presheaf.stalk (e x) :=
+  ((TopCat.Presheaf.pushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+      A.ringed.presheaf).stalkSpecializes (specializes_of_eq (e.symm_apply_apply x)) ≫
+    A.ringed.presheaf.stalkPushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) (e x)
+
+theorem transportStalkMap_germ (x : TopCat.of X)
+    (W : Opens (TopCat.of X)) (hx : x ∈ W) (s) :
+    (transportStalkMap A e x).hom
+      (((TopCat.Presheaf.pushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+        A.ringed.presheaf).germ W x hx s) =
+      A.ringed.presheaf.germ ((Opens.map (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj W) (e x)
+        (show e.symm (e x) ∈ W by rw [e.symm_apply_apply]; exact hx) s := by
+  have h1 := congrArg (fun g => g.hom s) (TopCat.Presheaf.germ_stalkSpecializes
+    ((TopCat.Presheaf.pushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+      A.ringed.presheaf) hx (specializes_of_eq (e.symm_apply_apply x)))
+  have h2 := congrArg (fun g => g.hom s) (TopCat.Presheaf.stalkPushforward_germ CommRingCat
+    (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) A.ringed.presheaf W (e x)
+    (show e.symm (e x) ∈ W by rw [e.symm_apply_apply]; exact hx))
+  exact (congrArg (A.ringed.presheaf.stalkPushforward CommRingCat
+    (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) (e x)).hom h1).trans h2
+
+end Transport
+
+/-- Transport of an evaluated space along a homeomorphism. -/
+def transportEvaluated (A : EvaluatedSpace) {X : Type} [TopologicalSpace X] (e : X ≃ₜ A.Space) : EvaluatedSpace where
+  ringed :=
+    { carrier := TopCat.of X
+      presheaf := (TopCat.Presheaf.pushforward CommRingCat (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj A.ringed.presheaf
+      IsSheaf := TopCat.Sheaf.pushforward_sheaf_of_sheaf _ A.ringed.IsSheaf
+      isLocalRing := fun x => by
+        obtain ⟨y, rfl⟩ : ∃ y, e.symm y = x := ⟨e x, e.symm_apply_apply x⟩
+        have hi := TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing CommRingCat
+          (f := TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) e.symm.isInducing A.ringed.presheaf y
+        let g := (asIso (A.ringed.presheaf.stalkPushforward CommRingCat
+          (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) y)).commRingCatIsoToRingEquiv
+        have : Nontrivial (((TopCat.Presheaf.pushforward CommRingCat
+            (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj A.ringed.presheaf).stalk
+            ((TopCat.ofHom ⟨e.symm,e.symm.continuous⟩) y)) :=
+          g.symm.injective.nontrivial
+        exact IsLocalRing.of_surjective' g.symm.toRingHom g.symm.surjective }
+  evaluate x := (A.evaluate (e x)).comp (transportStalkMap A e x).hom
+
+theorem transport_preimage_eq (A : EvaluatedSpace) {X : Type} [TopologicalSpace X]
+    (e : X ≃ₜ A.Space) (V : Opens A.Space) :
+    (Opens.map (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+      ((Opens.map (TopCat.isoOfHomeo (X := TopCat.of X) (Y := A.Space) e).hom).obj V) = V := by
+  ext a
+  show e (e.symm a) ∈ V ↔ a ∈ V
+  rw [e.apply_symm_apply]
+
+/-- A transported evaluated space is isomorphic to the original one. -/
+def transportEvaluatedIso (A : EvaluatedSpace) {X : Type} [TopologicalSpace X] (e : X ≃ₜ A.Space) :
+    EvaluatedIso (transportEvaluated A e) A :=
+  EvaluatedIso.ofSections (transportEvaluated A e) A e
+    (fun V => A.ringed.presheaf.mapIso (eqToIso (congrArg op (transport_preimage_eq A e V).symm)))
+    (fun {V W} i => by
+      simp only [Functor.mapIso_hom, eqToIso.hom]
+      show _ = _ ≫ A.ringed.presheaf.map _
+      rw [← Functor.map_comp]
+      exact (A.ringed.presheaf.map_comp _ _).symm.trans
+        (congrArg A.ringed.presheaf.map (Subsingleton.elim _ _)))
+    (fun V x hx s => by
+      have h := transportStalkMap_germ A e x
+        ((Opens.map (TopCat.isoOfHomeo (X := TopCat.of X) (Y := A.Space) e).hom).obj V) hx
+        ((A.ringed.presheaf.mapIso
+          (eqToIso (congrArg op (transport_preimage_eq A e V).symm))).hom s)
+      refine (congrArg (A.evaluate (e x)) h).trans (congrArg (A.evaluate (e x)) ?_)
+      have hle : (Opens.map (TopCat.ofHom ⟨e.symm,e.symm.continuous⟩)).obj
+          ((Opens.map (TopCat.isoOfHomeo (X := TopCat.of X) (Y := A.Space) e).hom).obj V) ≤ V :=
+        le_of_eq (transport_preimage_eq A e V)
+      have hm : (A.ringed.presheaf.mapIso
+          (eqToIso (congrArg op (transport_preimage_eq A e V).symm))).hom =
+          A.ringed.presheaf.map (homOfLE hle).op := congrArg A.ringed.presheaf.map (Subsingleton.elim _ _)
+      rw [hm]
+      exact TopCat.Presheaf.germ_res_apply _ _ _ _ _)
+
+theorem transportEvaluatedIso_base (A : EvaluatedSpace) {X : Type} [TopologicalSpace X] (e : X ≃ₜ A.Space) (x : X) :
+    (transportEvaluatedIso A e).iso.hom.base x = e x := rfl
+
+/-- Reduced complex analytic spaces: Hausdorff, second countable, and locally isomorphic to zero
+sets of holomorphic functions with their reduced structure. -/
+def IsReducedAnalytic (A : EvaluatedSpace) : Prop :=
+  T2Space A.Space ∧ SecondCountableTopology A.Space ∧
+  ∀ x : A.Space, ∃ U : Opens A.Space, x ∈ U ∧ ∃ Z : ZeroModel,
+    Nonempty (EvaluatedIso (A.restrict U) (evaluatedSubset Z.support))
+
+/-- `x` is a smooth point of dimension `d`. -/
+def Smooth (A : EvaluatedSpace) (d : ℕ) (x : A.Space) : Prop :=
+  ∃ U : Opens A.Space, x ∈ U ∧ ∃ Ω : Opens (Fin d → ℂ),
+    Nonempty (EvaluatedIso (A.restrict U) (evaluatedSubset (Ω : Set (Fin d → ℂ))))
+
+/-- The points which are smooth of no dimension. -/
+def singularLocus (A : EvaluatedSpace) : Set A.Space := {x | ∀ d : ℕ, ¬ Smooth A d x}
+
+/-- Isomorphic germs of evaluated spaces at given points. -/
+def PointedGermIso (A B : EvaluatedSpace) (a : A.Space) (b : B.Space) : Prop :=
+  ∃ U : Opens A.Space, ∃ V : Opens B.Space, ∃ ha : a ∈ U, ∃ hb : b ∈ V,
+    ∃ e : EvaluatedIso (A.restrict U) (B.restrict V), e.iso.hom.base ⟨a,ha⟩ = ⟨b,hb⟩
+
+section Values
+
+theorem EvaluatedIso.hom_value {A B : EvaluatedSpace} (e : EvaluatedIso A B) (V : Opens B.Space)
+    (x : A.Space) (hx : e.iso.hom.base x ∈ V) (s : B.ringed.presheaf.obj (op V)) :
+    A.evaluate x (A.ringed.presheaf.germ ((Opens.map e.iso.hom.base).obj V) x hx
+      (e.iso.hom.c.app (op V) s)) = B.evaluate (e.iso.hom.base x) (B.ringed.presheaf.germ V _ hx s) := by
+  rw [← AlgebraicGeometry.LocallyRingedSpace.stalkMap_germ_apply]
+  exact e.evaluation_hom x _
+
+theorem EvaluatedIso.inv_value {A B : EvaluatedSpace} (e : EvaluatedIso A B) (V : Opens A.Space)
+    (y : B.Space) (hy : e.iso.inv.base y ∈ V) (s : A.ringed.presheaf.obj (op V)) :
+    B.evaluate y (B.ringed.presheaf.germ ((Opens.map e.iso.inv.base).obj V) y hy
+      (e.iso.inv.c.app (op V) s)) = A.evaluate (e.iso.inv.base y) (A.ringed.presheaf.germ V _ hy s) := by
+  rw [← AlgebraicGeometry.LocallyRingedSpace.stalkMap_germ_apply]
+  exact e.evaluation_inv y _
+
+theorem EvaluatedSpace.restrict_evaluate_germ (A : EvaluatedSpace) (U : Opens A.Space)
+    (W : Opens (A.restrict U).Space) (y : (A.restrict U).Space) (hy : y ∈ W)
+    (t : (A.restrict U).ringed.presheaf.obj (op W)) :
+    (A.restrict U).evaluate y ((A.restrict U).ringed.presheaf.germ W y hy t) =
+      A.evaluate y.val (A.ringed.presheaf.germ
+        ((U.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap.functor.obj W) y.val
+        ⟨y, hy, rfl⟩ t) :=
+  congrArg (A.evaluate y.val) (AlgebraicGeometry.LocallyRingedSpace.restrictStalkIso_hom_eq_germ_apply
+    A.ringed (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+    U.isOpen.isOpenEmbedding_subtypeVal W y hy t)
+
+/-- A coordinate function as a section. -/
+def coordSection {m : ℕ} (Z : Set (Fin m → ℂ)) (W : Opens Z) (i : Fin m) : sectionRing Z W :=
+  ⟨fun z => z.val.val i, fun _ => ⟨univ, isOpen_univ, mem_univ _, fun v => v i,
+    (contDiff_apply ℂ ℂ i).contDiffOn, fun _ _ => rfl⟩⟩
+
+end Values
+
+theorem smoothTangent (n d : ℕ) (Z : Set (Fin n → ℂ)) (x : Z)
+    (hs : Smooth (evaluatedSubset Z) d x) :
+    ∃ U : Opens Z, ∃ hx : x ∈ U, ∃ Ω : Opens (Fin d → ℂ),
+    ∃ e : EvaluatedIso ((evaluatedSubset Z).restrict U) (evaluatedSubset (Ω : Set (Fin d → ℂ))),
+    ∃ φ : (Fin d → ℂ) → (Fin n → ℂ),
+      (∀ y : Ω, φ y.val = (e.iso.inv.base y).val.val) ∧
+      ContDiffOn ℂ 1 φ Ω ∧
+      let p := (e.iso.hom.base ⟨x,hx⟩).val
+      Injective (fderiv ℂ φ p) ∧
+      Module.finrank ℂ (LinearMap.range (fderiv ℂ φ p).toLinearMap) = d ∧
+      ∀ γ : ℂ → (Fin n → ℂ), ContDiffAt ℂ 1 γ 0 → γ 0 = x.val →
+        (∀ᶠ t in nhds (0 : ℂ), γ t ∈ Z) →
+        fderiv ℂ γ 0 1 ∈ LinearMap.range (fderiv ℂ φ p).toLinearMap := by
+  classical
+  obtain ⟨U, hxU, Ω, ⟨e⟩⟩ := hs
+  let A := (evaluatedSubset Z).restrict U
+  let B := evaluatedSubset (Ω : Set (Fin d → ℂ))
+  let FU : Opens A.Space ⥤ Opens (evaluatedSubset Z).Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (U.isOpen.isOpenEmbedding_subtypeVal (X := (evaluatedSubset Z).Space)).isOpenMap
+  -- the coordinates of `Z`, read on `Ω`
+  let tI : Fin n → sectionRing (Ω : Set (Fin d → ℂ)) ((Opens.map e.iso.inv.base).obj ⊤) :=
+    fun i => by exact e.iso.inv.c.app (op ⊤) (coordSection Z (FU.obj ⊤) i)
+  have hvalI : ∀ (y : B.Space) (i : Fin n),
+      (tI i).val ⟨y, trivial⟩ = (e.iso.inv.base y).val.val i := fun y i => by
+    have h1 := e.inv_value ⊤ y trivial (coordSection Z (FU.obj ⊤) i)
+    have h2 := evaluateStalk_germ (Ω : Set (Fin d → ℂ)) ((Opens.map e.iso.inv.base).obj ⊤)
+      ⟨y, trivial⟩ (tI i)
+    have h3 := (evaluatedSubset Z).restrict_evaluate_germ U ⊤ (e.iso.inv.base y) trivial
+      (coordSection Z (FU.obj ⊤) i)
+    have h4 := evaluateStalk_germ Z (FU.obj ⊤) ⟨(e.iso.inv.base y).val, ⟨_, trivial, rfl⟩⟩
+      (coordSection Z (FU.obj ⊤) i)
+    exact h2.symm.trans (h1.trans (h3.trans h4))
+  -- the coordinates of `Ω`, read on `U`
+  let sJ : Fin d → sectionRing Z (FU.obj ((Opens.map e.iso.hom.base).obj ⊤)) :=
+    fun j => by exact e.iso.hom.c.app (op ⊤) (coordSection (Ω : Set (Fin d → ℂ)) ⊤ j)
+  have hvalJ : ∀ (z : A.Space) (j : Fin d),
+      (sJ j).val ⟨z.val, ⟨z, trivial, rfl⟩⟩ = (e.iso.hom.base z).val j := fun z j => by
+    have h1 := e.hom_value ⊤ z trivial (coordSection (Ω : Set (Fin d → ℂ)) ⊤ j)
+    have h2 := (evaluatedSubset Z).restrict_evaluate_germ U ((Opens.map e.iso.hom.base).obj ⊤) z
+      trivial (sJ j)
+    have h3 := evaluateStalk_germ Z (FU.obj ((Opens.map e.iso.hom.base).obj ⊤))
+      ⟨z.val, ⟨z, trivial, rfl⟩⟩ (sJ j)
+    have h4 := evaluateStalk_germ (Ω : Set (Fin d → ℂ)) ⊤ ⟨e.iso.hom.base z, trivial⟩
+      (coordSection (Ω : Set (Fin d → ℂ)) ⊤ j)
+    exact h3.symm.trans (h2.symm.trans (h1.trans h4))
+  -- a holomorphic left inverse of the parametrization near `x`
+  choose W hW hxW g hg hge using fun j => (sJ j).property ⟨x, ⟨⟨x, hxU⟩, trivial, rfl⟩⟩
+  let Wall : Set (Fin n → ℂ) := ⋂ j, W j
+  have hWall : IsOpen Wall := isOpen_iInter_of_finite hW
+  have hxWall : x.val ∈ Wall := mem_iInter.2 hxW
+  let G : (Fin n → ℂ) → (Fin d → ℂ) := fun z j => g j z
+  have hG : ContDiffOn ℂ 1 G Wall := contDiffOn_pi.2 fun j => (hg j).mono (iInter_subset _ j)
+  have hP : ∀ z : A.Space, z.val.val ∈ Wall → G z.val.val = (e.iso.hom.base z).val := fun z hz =>
+    funext fun j => (hge j ⟨z.val, ⟨z, trivial, rfl⟩⟩ (mem_iInter.1 hz j)).trans (hvalJ z j)
+  -- the parametrization
+  let φ : (Fin d → ℂ) → (Fin n → ℂ) := fun w =>
+    if h : w ∈ Ω then (e.iso.inv.base ⟨w, h⟩).val.val else 0
+  have hφ : ∀ y : B.Space, φ y.val = (e.iso.inv.base y).val.val := fun y => by
+    show (if h : y.val ∈ Ω then (e.iso.inv.base ⟨y.val, h⟩).val.val else 0) = _
+    rw [dif_pos (show y.val ∈ Ω from y.property)]
+    rfl
+  have hφc : ContDiffOn ℂ 1 φ Ω := by
+    intro w hw
+    refine ContDiffAt.contDiffWithinAt ?_
+    rw [contDiffAt_pi]
+    intro i
+    obtain ⟨W', hW', hwW', h', hh', he'⟩ := (tI i).property ⟨⟨w, hw⟩, trivial⟩
+    have hev : h' =ᶠ[𝓝 w] fun w' => φ w' i := by
+      filter_upwards [(Ω.isOpen.inter hW').mem_nhds ⟨hw, hwW'⟩] with w' hw'
+      exact (he' ⟨⟨w', hw'.1⟩, trivial⟩ hw'.2).trans ((hvalI ⟨w', hw'.1⟩ i).trans
+        (congrFun (hφ ⟨w', hw'.1⟩) i).symm)
+    exact (hh'.contDiffAt (hW'.mem_nhds hwW')).congr_of_eventuallyEq hev.symm
+  have hφG : ∀ z : A.Space, φ (e.iso.hom.base z).val = z.val.val := fun z => by
+    rw [hφ]
+    simp
+  have hhi : ∀ y, e.iso.hom.base (e.iso.inv.base y) = y := fun y => by simp
+  refine ⟨U, hxU, Ω, e, φ, hφ, hφc, ?_⟩
+  intro p
+  have hp : p ∈ Ω := (e.iso.hom.base ⟨x, hxU⟩).property
+  have hφp : φ p = x.val := hφG ⟨x, hxU⟩
+  have hφd : DifferentiableAt ℂ φ p :=
+    (hφc.contDiffAt (Ω.isOpen.mem_nhds hp)).differentiableAt one_ne_zero
+  have hGd : ∀ z ∈ Wall, DifferentiableAt ℂ G z := fun z hz =>
+    (hG.contDiffAt (hWall.mem_nhds hz)).differentiableAt one_ne_zero
+  have hφW : φ p ∈ Wall := by rw [hφp]; exact hxWall
+  have hGφ : G ∘ φ =ᶠ[𝓝 p] id := by
+    filter_upwards [Ω.isOpen.mem_nhds hp, hφd.continuousAt.preimage_mem_nhds
+      (hWall.mem_nhds hφW)] with w hw hw'
+    have hw2 : (e.iso.inv.base ⟨w, hw⟩).val.val ∈ Wall := by
+      rw [← hφ ⟨w, hw⟩]; exact hw'
+    have h1 := hP (e.iso.inv.base ⟨w, hw⟩) hw2
+    show G (φ w) = w
+    rw [hφ ⟨w, hw⟩, h1]
+    exact congrArg Subtype.val (hhi ⟨w, hw⟩)
+  have hcomp : (fderiv ℂ G (φ p)).comp (fderiv ℂ φ p) = ContinuousLinearMap.id ℂ _ := by
+    rw [← fderiv_comp p (hGd _ hφW) hφd, hGφ.fderiv_eq, fderiv_id]
+  have hinj : Injective (fderiv ℂ φ p) := fun u v huv => by
+    have h1 := DFunLike.congr_fun hcomp u
+    have h2 := DFunLike.congr_fun hcomp v
+    simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.coe_id', id_eq] at h1 h2
+    rw [← h1, ← h2, huv]
+  refine ⟨hinj, ?_, ?_⟩
+  · rw [LinearMap.finrank_range_of_inj hinj]
+    simp
+  · intro γ hγ hγ0 hγZ
+    obtain ⟨O, hO, hOU⟩ := isOpen_induced_iff.1 U.isOpen
+    have hxO : x.val ∈ O := by
+      have : x ∈ Subtype.val ⁻¹' O := (Set.ext_iff.1 hOU x).2 hxU
+      exact this
+    have hγ0' : γ 0 ∈ O ∩ Wall := by rw [hγ0]; exact ⟨hxO, hxWall⟩
+    have hev : γ =ᶠ[𝓝 0] φ ∘ (G ∘ γ) := by
+      filter_upwards [hγZ, hγ.continuousAt.preimage_mem_nhds ((hO.inter hWall).mem_nhds hγ0')]
+        with t ht ht'
+      have hzU : (⟨γ t, ht⟩ : Z) ∈ U := by
+        exact (Set.ext_iff.1 hOU _).1 ht'.1
+      let z : A.Space := ⟨⟨γ t, ht⟩, hzU⟩
+      have h1 := hP z ht'.2
+      show γ t = φ (G (γ t))
+      rw [show G (γ t) = (e.iso.hom.base z).val from h1, hφG z]
+    have hG0 : (G ∘ γ) 0 = p := by
+      show G (γ 0) = p
+      rw [hγ0]; exact hP ⟨x, hxU⟩ hxWall
+    have hGγd : DifferentiableAt ℂ (G ∘ γ) 0 :=
+      (hGd _ (hγ0 ▸ hxWall)).comp 0 (hγ.differentiableAt one_ne_zero)
+    have hφd' : DifferentiableAt ℂ φ ((G ∘ γ) 0) := by rw [hG0]; exact hφd
+    rw [hev.fderiv_eq, fderiv_comp 0 hφd' hGγd, hG0]
+    exact ⟨fderiv ℂ (G ∘ γ) 0 1, rfl⟩
+
+section FunctionModels
+
+/-- A description of the sections of an evaluated space as functions: an injective ring
+homomorphism to functions on each open set, compatible with restriction and with evaluation of
+germs. -/
+structure FunctionModel (A : EvaluatedSpace) where
+  val : ∀ V : Opens A.Space, A.ringed.presheaf.obj (op V) →+* (V → ℂ)
+  injective : ∀ V, Injective (val V)
+  restrict : ∀ {V W : Opens A.Space} (i : W ⟶ V) (s : A.ringed.presheaf.obj (op V)),
+    val W (A.ringed.presheaf.map i.op s) = fun x => val V s ⟨x.val, i.le x.property⟩
+  evaluate : ∀ (V : Opens A.Space) (x : A.Space) (hx : x ∈ V) (s : A.ringed.presheaf.obj (op V)),
+    A.evaluate x (A.ringed.presheaf.germ V x hx s) = val V s ⟨x, hx⟩
+
+/-- Sections of `evaluatedSubset Z` are functions. -/
+def subsetModel {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (Z : Set E) :
+    FunctionModel (evaluatedSubset Z) where
+  val V := (sectionRing Z V).subtype
+  injective V := Subtype.val_injective
+  restrict _ _ := rfl
+  evaluate V x hx s := evaluateStalk_germ Z V ⟨x, hx⟩ s
+
+/-- Sections of a complex manifold are functions. -/
+def manifoldModel {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
+    [TopologicalSpace M] (a : Atlas E M) : FunctionModel (manifoldEvaluated a) where
+  val V := by
+    letI := a.charts
+    exact { toFun := fun s => s.1
+            map_one' := rfl
+            map_mul' := (fun _ _ => rfl)
+            map_zero' := rfl
+            map_add' := (fun _ _ => rfl) }
+  injective V := fun _ _ h => Subtype.ext h
+  restrict _ _ := rfl
+  evaluate V x hx s := by exact manifoldEvaluated_germ a V x hx s
+
+/-- Sections of a restriction are functions, given a function model of the original space. -/
+def restrictModel {A : EvaluatedSpace} (m : FunctionModel A) (U : Opens A.Space) :
+    FunctionModel (A.restrict U) where
+  val W :=
+    { toFun := fun s y => m.val ((U.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap.functor.obj W) s
+        ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩
+      map_one' := by funext y; exact congrFun (map_one (m.val _)) _
+      map_mul' := fun s t => by funext y; exact congrFun (map_mul (m.val _) s t) _
+      map_zero' := by funext y; exact congrFun (map_zero (m.val _)) _
+      map_add' := fun s t => by funext y; exact congrFun (map_add (m.val _) s t) _ }
+  injective W := by
+    intro s t hst
+    apply m.injective
+    funext z
+    obtain ⟨y, hy, hyz⟩ := z.property
+    have := congrFun hst ⟨y, hy⟩
+    have hz : z = ⟨y.val, ⟨y, hy, rfl⟩⟩ := Subtype.ext hyz.symm
+    rw [hz]
+    exact this
+  restrict {V W} i s := by
+    funext y
+    exact congrFun (m.restrict ((U.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap.functor.map i) s)
+      ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩
+  evaluate W y hy s :=
+    ((A.restrict_evaluate_germ U W y hy s).trans
+      (m.evaluate ((U.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap.functor.obj W)
+        y.val ⟨y, hy, rfl⟩ s))
+
+end FunctionModels
+
+section OfModels
+
+variable {A B : EvaluatedSpace} (mA : FunctionModel A) (mB : FunctionModel B)
+
+section Pullback
+
+variable (F : A.Space ⟶ B.Space)
+  (hBA : ∀ (V : Opens B.Space) (s : B.ringed.presheaf.obj (op V)),
+    ∃ t : A.ringed.presheaf.obj (op ((Opens.map F).obj V)),
+      mA.val _ t = fun y => mB.val V s ⟨F y.val, y.property⟩)
+
+/-- Pullback of sections along `F`, read through the function models. -/
+def modelPullback (V : Opens B.Space) :
+    B.ringed.presheaf.obj (op V) →+* A.ringed.presheaf.obj (op ((Opens.map F).obj V)) where
+  toFun s := Classical.choose (hBA V s)
+  map_one' := mA.injective _ (by
+    rw [Classical.choose_spec (hBA V 1), map_one, map_one]; rfl)
+  map_mul' s t := mA.injective _ (by
+    rw [Classical.choose_spec (hBA V (s * t)), map_mul, map_mul, Classical.choose_spec (hBA V s),
+      Classical.choose_spec (hBA V t)]; rfl)
+  map_zero' := mA.injective _ (by
+    rw [Classical.choose_spec (hBA V 0), map_zero, map_zero]; rfl)
+  map_add' s t := mA.injective _ (by
+    rw [Classical.choose_spec (hBA V (s + t)), map_add, map_add, Classical.choose_spec (hBA V s),
+      Classical.choose_spec (hBA V t)]; rfl)
+
+theorem modelPullback_val (V : Opens B.Space) (s : B.ringed.presheaf.obj (op V)) :
+    mA.val _ (modelPullback mA mB F hBA V s) = fun y => mB.val V s ⟨F y.val, y.property⟩ :=
+  Classical.choose_spec (hBA V s)
+
+theorem modelPullback_naturality {V W : Opens B.Space} (i : W ⟶ V) (s : B.ringed.presheaf.obj (op V)) :
+    modelPullback mA mB F hBA W (B.ringed.presheaf.map i.op s) =
+      A.ringed.presheaf.map ((Opens.map F).map i).op (modelPullback mA mB F hBA V s) := by
+  apply mA.injective
+  rw [modelPullback_val, mA.restrict, modelPullback_val, mB.restrict]
+
+theorem modelPullback_evaluate (V : Opens B.Space) (x : A.Space) (hx : F x ∈ V)
+    (s : B.ringed.presheaf.obj (op V)) :
+    A.evaluate x (A.ringed.presheaf.germ _ x hx (modelPullback mA mB F hBA V s)) =
+      B.evaluate (F x) (B.ringed.presheaf.germ V (F x) hx s) := by
+  have h1 := mA.evaluate _ x hx (modelPullback mA mB F hBA V s)
+  rw [modelPullback_val] at h1
+  exact h1.trans (mB.evaluate V (F x) hx s).symm
+
+end Pullback
+
+section Iso
+
+variable (h : A.Space ≃ₜ B.Space)
+  (hBA : ∀ (V : Opens B.Space) (s : B.ringed.presheaf.obj (op V)),
+    ∃ t : A.ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo h).hom).obj V)),
+      mA.val _ t = fun y => mB.val V s ⟨(TopCat.isoOfHomeo h).hom y.val, y.property⟩)
+  (hAB : ∀ (V : Opens B.Space) (t : A.ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo h).hom).obj V))),
+    ∃ s : B.ringed.presheaf.obj (op V),
+      mA.val _ t = fun y => mB.val V s ⟨(TopCat.isoOfHomeo h).hom y.val, y.property⟩)
+
+include hAB in
+theorem modelPullback_bijective (V : Opens B.Space) :
+    Bijective (modelPullback mA mB (TopCat.isoOfHomeo h).hom hBA V) := by
+  constructor
+  · intro s t hst
+    have h1 := congrArg (mA.val _) hst
+    rw [modelPullback_val, modelPullback_val] at h1
+    apply mB.injective
+    funext z
+    have hm : h.symm z.val ∈ (Opens.map (TopCat.isoOfHomeo h).hom).obj V := by
+      show h (h.symm z.val) ∈ V
+      rw [h.apply_symm_apply]; exact z.property
+    have := congrFun h1 ⟨h.symm z.val, hm⟩
+    have hz : (⟨(TopCat.isoOfHomeo h).hom (h.symm z.val), hm⟩ : V) = z :=
+      Subtype.ext (h.apply_symm_apply z.val)
+    rw [hz] at this
+    exact this
+  · intro t
+    obtain ⟨s, hs⟩ := hAB V t
+    exact ⟨s, mA.injective _ ((modelPullback_val mA mB _ hBA V s).trans hs.symm)⟩
+
+include hAB in
+/-- An isomorphism of evaluated spaces from a homeomorphism under which the sections, read as
+functions, correspond. -/
+def EvaluatedIso.ofModels : EvaluatedIso A B :=
+  EvaluatedIso.ofSections A B h
+    (fun V => (RingEquiv.ofBijective (modelPullback mA mB (TopCat.isoOfHomeo h).hom hBA V)
+      (modelPullback_bijective mA mB h hBA hAB V)).toCommRingCatIso)
+    (fun {V W} i => by
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro s
+      exact modelPullback_naturality mA mB _ hBA i s)
+    (fun V x hx s => modelPullback_evaluate mA mB _ hBA V x hx s)
+
+theorem EvaluatedIso.ofModels_base (x : A.Space) :
+    (EvaluatedIso.ofModels mA mB h hBA hAB).iso.hom.base x = h x := rfl
+
+end Iso
+
+section Map
+
+variable (F : A.Space ⟶ B.Space)
+  (hBA : ∀ (V : Opens B.Space) (s : B.ringed.presheaf.obj (op V)),
+    ∃ t : A.ringed.presheaf.obj (op ((Opens.map F).obj V)),
+      mA.val _ t = fun y => mB.val V s ⟨F y.val, y.property⟩)
+  (hunit : ∀ (y : B.Space) (a : B.ringed.presheaf.stalk y), B.evaluate y a ≠ 0 → IsUnit a)
+
+include hunit in
+/-- A morphism of evaluated spaces from a continuous map pulling sections back to sections, when
+germs with nonzero value are units in the target. -/
+def EvaluatedMap.ofModels : EvaluatedMap A B :=
+  let c : B.ringed.presheaf ⟶ (TopCat.Presheaf.pushforward CommRingCat F).obj A.ringed.presheaf :=
+    { app := fun V => CommRingCat.ofHom (modelPullback mA mB F hBA V.unop)
+      naturality := fun {V W} i => by
+        apply CommRingCat.hom_ext
+        apply RingHom.ext
+        intro s
+        exact modelPullback_naturality mA mB F hBA i.unop s }
+  have hev : ∀ (x : A.Space) (a : B.ringed.presheaf.stalk (F x)),
+      A.evaluate x ((AlgebraicGeometry.PresheafedSpace.Hom.stalkMap
+        (X := A.ringed.toPresheafedSpace) (Y := B.ringed.toPresheafedSpace) ⟨F, c⟩ x) a) =
+        B.evaluate (F x) a := fun x a => by
+    obtain ⟨V, hV, s, rfl⟩ := B.ringed.presheaf.exists_germ_eq a
+    exact (congrArg (A.evaluate x)
+      (AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply _ V x hV s)).trans
+      (modelPullback_evaluate mA mB F hBA V x hV s)
+  { map := ⟨⟨F, c⟩, fun x => ⟨fun a ha => by
+      apply hunit
+      rw [← hev x a]
+      exact (ha.map (A.evaluate x)).ne_zero⟩⟩
+    evaluation := hev }
+
+theorem EvaluatedMap.ofModels_base (x : A.Space) :
+    (EvaluatedMap.ofModels mA mB F hBA hunit).map.base x = F x := rfl
+
+end Map
+
+end OfModels
+
+end ComplexGeometry.ReducedAnalytic
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2
+
+/-- `2 × 2` complex matrices. -/
+abbrev Mat := Matrix (Fin 2) (Fin 2) ℂ
+
+/-- The node `det A = 0`. -/
+abbrev Node := {A : Mat // A.det = 0}
+
+/-- The node with its reduced structure. -/
+def nodeEvaluated : ReducedAnalytic.EvaluatedSpace := ReducedAnalytic.evaluatedSubset {A : Mat | A.det = 0}
+
+theorem mem_south_submodule_iff (z : ℂ) (v : Fin 2 → ℂ) :
+    v ∈ (projectiveSouth z).submodule ↔ v 1 = z * v 0 := by
+  constructor
+  · intro hv
+    rw [eq_of_mem_projectiveSouth z v hv]
+    simp [mul_comm]
+  · intro hv
+    have : v = v 0 • ![1, z] := by
+      funext i; fin_cases i <;> simp [hv, mul_comm]
+    rw [this]
+    exact mem_projectiveSouth_submodule z (v 0)
+
+theorem mem_north_submodule_iff (w : ℂ) (v : Fin 2 → ℂ) :
+    v ∈ (projectiveNorth w).submodule ↔ v 0 = w * v 1 := by
+  constructor
+  · intro hv
+    rw [eq_of_mem_projectiveNorth w v hv]
+    simp [mul_comm]
+  · intro hv
+    have : v = v 1 • ![w, 1] := by
+      funext i; fin_cases i <;> simp [hv, mul_comm]
+    rw [this]
+    exact mem_projectiveNorth_submodule w (v 1)
+
+theorem isClosed_lineIncidence : IsClosed {p : Line × (Fin 2 → ℂ) | p.2 ∈ p.1.submodule} := by
+  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
+  intro p hp
+  rcases mem_range_projectiveNorth_or_south p.1 with hN | hS
+  · refine ⟨{q | q.1 ∈ range projectiveNorth ∧ q.2 0 - northChart q.1 * q.2 1 ≠ 0}, ?_, ?_, ?_⟩
+    · rintro q ⟨hq, hq'⟩ hmem
+      have hmem : q.2 ∈ q.1.submodule := hmem
+      rw [← northChart_north_of_mem hq] at hmem
+      exact hq' (sub_eq_zero.2 ((mem_north_submodule_iff _ _).1 hmem))
+    · have hc : ContinuousOn (fun q : Line × (Fin 2 → ℂ) => q.2 0 - northChart q.1 * q.2 1)
+          (Prod.fst ⁻¹' range projectiveNorth) :=
+        (continuous_apply 0 |>.comp continuous_snd).continuousOn.sub
+          ((continuousOn_northChart.comp continuous_fst.continuousOn (fun _ h => h)).mul
+            (continuous_apply 1 |>.comp continuous_snd).continuousOn)
+      exact hc.isOpen_inter_preimage (isOpen_range_projectiveNorth.preimage continuous_fst)
+        isOpen_compl_singleton
+    · refine ⟨hN, fun h => hp ?_⟩
+      show p.2 ∈ p.1.submodule
+      rw [← northChart_north_of_mem hN, mem_north_submodule_iff]
+      exact sub_eq_zero.1 h
+  · refine ⟨{q | q.1 ∈ range projectiveSouth ∧ q.2 1 - southChart q.1 * q.2 0 ≠ 0}, ?_, ?_, ?_⟩
+    · rintro q ⟨hq, hq'⟩ hmem
+      have hmem : q.2 ∈ q.1.submodule := hmem
+      rw [← southChart_south_of_mem hq] at hmem
+      exact hq' (sub_eq_zero.2 ((mem_south_submodule_iff _ _).1 hmem))
+    · have hc : ContinuousOn (fun q : Line × (Fin 2 → ℂ) => q.2 1 - southChart q.1 * q.2 0)
+          (Prod.fst ⁻¹' range projectiveSouth) :=
+        (continuous_apply 1 |>.comp continuous_snd).continuousOn.sub
+          ((continuousOn_southChart.comp continuous_fst.continuousOn (fun _ h => h)).mul
+            (continuous_apply 0 |>.comp continuous_snd).continuousOn)
+      exact hc.isOpen_inter_preimage (isOpen_range_projectiveSouth.preimage continuous_fst)
+        isOpen_compl_singleton
+    · refine ⟨hS, fun h => hp ?_⟩
+      show p.2 ∈ p.1.submodule
+      rw [← southChart_south_of_mem hS, mem_south_submodule_iff]
+      exact sub_eq_zero.1 h
+
+theorem range_toLin'_le_iff (A : Mat) (l : Line) :
+    LinearMap.range (Matrix.toLin' A) ≤ l.submodule ↔ ∀ j : Fin 2, A.col j ∈ l.submodule := by
+  constructor
+  · intro h j
+    have := h ⟨Pi.single j 1, rfl⟩
+    rwa [Matrix.toLin'_apply, Matrix.mulVec_single_one] at this
+  · rintro h _ ⟨v, rfl⟩
+    rw [Matrix.toLin'_apply, Matrix.mulVec_eq_sum]
+    exact Submodule.sum_mem _ fun j _ => by
+      rw [op_smul_eq_smul]; exact Submodule.smul_mem _ _ (h j)
+
+/-- Matrices with values in a line. -/
+abbrev ColumnIncidence := {p : Node × Line // LinearMap.range (Matrix.toLin' p.1.val) ≤ p.2.submodule}
+
+theorem columnIncidence_closed :
+    IsClosed {p : Node × Line | LinearMap.range (Matrix.toLin' p.1.val) ≤ p.2.submodule} := by
+  have : {p : Node × Line | LinearMap.range (Matrix.toLin' p.1.val) ≤ p.2.submodule} =
+      ⋂ j : Fin 2, (fun p : Node × Line => (p.2, p.1.val.col j)) ⁻¹'
+        {q : Line × (Fin 2 → ℂ) | q.2 ∈ q.1.submodule} := by
+    ext p
+    simp only [mem_setOf_eq, mem_iInter, mem_preimage]
+    exact range_toLin'_le_iff p.1.val p.2
+  rw [this]
+  refine isClosed_iInter fun j => isClosed_lineIncidence.preimage ?_
+  have hcol : Continuous fun A : Mat => A.col j := by
+    show Continuous fun A : Mat => fun i => A i j
+    exact continuous_pi fun i => continuous_id.matrix_elem i j
+  exact continuous_snd.prodMk (hcol.comp (continuous_subtype_val.comp continuous_fst))
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.ReducedAnalytic
+open CategoryTheory Opposite TopologicalSpace
+
+section ManifoldSubsetSections
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
+
+/-- Functions on an open subset of `Z ⊆ M` which are locally restrictions of holomorphic functions
+on open subsets of `M`. -/
+def ManifoldExtendible (a : Atlas E M) (Z : Set M) (U : Opens Z) (f : U → ℂ) : Prop :=
+  ∀ x : U, ∃ W : Set M, IsOpen W ∧ x.val.val ∈ W ∧ ∃ h : M → ℂ,
+    HolOn a.charts (inferInstance : ChartedSpace ℂ ℂ) h W ∧
+      ∀ y : U, y.val.val ∈ W → h y.val.val = f y
+
+theorem manifoldExtendible_const (a : Atlas E M) (Z : Set M) (U : Opens Z) (c : ℂ) :
+    ManifoldExtendible a Z U (fun _ => c) := fun _ =>
+  ⟨univ, isOpen_univ, mem_univ _, fun _ => c, by
+    letI := a.charts; exact contMDiffOn_const, fun _ _ => rfl⟩
+
+theorem manifoldExtendible_add (a : Atlas E M) (Z : Set M) (U : Opens Z) {f g : U → ℂ}
+    (hf : ManifoldExtendible a Z U f) (hg : ManifoldExtendible a Z U g) :
+    ManifoldExtendible a Z U (f + g) := fun x => by
+  letI := a.charts
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  obtain ⟨W₂, hW₂, hx₂, h₂, hh₂, he₂⟩ := hg x
+  refine ⟨W₁ ∩ W₂, hW₁.inter hW₂, ⟨hx₁, hx₂⟩, h₁ + h₂, ?_, fun y hy => by
+    simp [he₁ y hy.1, he₂ y hy.2]⟩
+  exact (show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h₁ W₁ from hh₁).mono inter_subset_left |>.add
+    ((show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h₂ W₂ from hh₂).mono inter_subset_right)
+
+theorem manifoldExtendible_mul (a : Atlas E M) (Z : Set M) (U : Opens Z) {f g : U → ℂ}
+    (hf : ManifoldExtendible a Z U f) (hg : ManifoldExtendible a Z U g) :
+    ManifoldExtendible a Z U (f * g) := fun x => by
+  letI := a.charts
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  obtain ⟨W₂, hW₂, hx₂, h₂, hh₂, he₂⟩ := hg x
+  refine ⟨W₁ ∩ W₂, hW₁.inter hW₂, ⟨hx₁, hx₂⟩, h₁ * h₂, ?_, fun y hy => by
+    simp [he₁ y hy.1, he₂ y hy.2]⟩
+  exact (show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h₁ W₁ from hh₁).mono inter_subset_left |>.mul
+    ((show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h₂ W₂ from hh₂).mono inter_subset_right)
+
+theorem manifoldExtendible_neg (a : Atlas E M) (Z : Set M) (U : Opens Z) {f : U → ℂ}
+    (hf : ManifoldExtendible a Z U f) : ManifoldExtendible a Z U (-f) := fun x => by
+  letI := a.charts
+  obtain ⟨W₁, hW₁, hx₁, h₁, hh₁, he₁⟩ := hf x
+  exact ⟨W₁, hW₁, hx₁, -h₁, (show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h₁ W₁ from hh₁).neg,
+    fun y hy => by simp [he₁ y hy]⟩
+
+theorem manifoldExtendible_restrict (a : Atlas E M) (Z : Set M) {U V : Opens Z} (h : U ≤ V)
+    {f : V → ℂ} (hf : ManifoldExtendible a Z V f) :
+    ManifoldExtendible a Z U (fun x => f ⟨x.val, h x.property⟩) := fun x => by
+  obtain ⟨W, hW, hx, g, hg, he⟩ := hf ⟨x.val, h x.property⟩
+  exact ⟨W, hW, hx, g, hg, fun y hy => he ⟨y.val, h y.property⟩ hy⟩
+
+end ManifoldSubsetSections
+
+/-- The ring of locally extendible functions on an open subset of a subset of a complex
+manifold. -/
+def manifoldSectionRing {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) (U : Opens Z) : Subring (U → ℂ) where
+  carrier := {f | ∀ x : U, ∃ W : Set M, IsOpen W ∧ x.val.val ∈ W ∧ ∃ h : M → ℂ,
+    HolOn a.charts (inferInstance : ChartedSpace ℂ ℂ) h W ∧
+      ∀ y : U, y.val.val ∈ W → h y.val.val = f y}
+  zero_mem' := manifoldExtendible_const a Z U 0
+  one_mem' := manifoldExtendible_const a Z U 1
+  add_mem' := manifoldExtendible_add a Z U
+  mul_mem' := manifoldExtendible_mul a Z U
+  neg_mem' := manifoldExtendible_neg a Z U
+
+/-- Restriction of locally extendible functions. -/
+def manifoldRestrict {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) {U V : Opens Z} (h : U ≤ V) :
+    manifoldSectionRing a Z V →+* manifoldSectionRing a Z U where
+  toFun f := ⟨fun x => f.val ⟨x.val,h x.property⟩,manifoldExtendible_restrict a Z h f.property⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- The presheaf of locally extendible functions on a subset of a complex manifold. -/
+def manifoldSubsetPresheaf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) :
+    TopCat.Presheaf CommRingCat (TopCat.of Z) where
+  obj U := CommRingCat.of (manifoldSectionRing a Z (unop U))
+  map h := CommRingCat.ofHom (manifoldRestrict a Z (leOfHom h.unop))
+  map_id := fun _ => rfl
+  map_comp := fun _ _ => rfl
+
+section ManifoldSubsetSheaf
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
+
+/-- Local extendibility in a manifold as a local predicate. -/
+def manifoldExtendiblePredicate (a : Atlas E M) (Z : Set M) :
+    TopCat.LocalPredicate (fun _ : TopCat.of Z => ℂ) where
+  pred {U} f := ManifoldExtendible a Z U f
+  res {U V} i f hf := manifoldExtendible_restrict a Z (leOfHom i) hf
+  locality {U} f hf x := by
+    obtain ⟨V, hxV, i, hV⟩ := hf x
+    obtain ⟨W, hW, hxW, g, hg, he⟩ := hV ⟨x.val, hxV⟩
+    obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 V.isOpen
+    have hxO : x.val.val ∈ O := by
+      have : x.val ∈ Subtype.val ⁻¹' O := by rw [hOV]; exact hxV
+      exact this
+    refine ⟨W ∩ O, hW.inter hO, ⟨hxW, hxO⟩, g, ?_, fun y hy => ?_⟩
+    · letI := a.charts
+      exact (show ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 g W from hg).mono inter_subset_left
+    · have hyV : y.val ∈ (V : Set Z) := by
+        rw [← hOV]; exact hy.2
+      exact he ⟨y.val, hyV⟩ hy.1
+
+theorem manifoldSubsetPresheaf_isSheaf (a : Atlas E M) (Z : Set M) :
+    (manifoldSubsetPresheaf a Z).IsSheaf := by
+  show CategoryTheory.Presheaf.IsSheaf _ _
+  rw [CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget _ _ (CategoryTheory.forget CommRingCat)]
+  exact TopCat.subpresheafToTypes.isSheaf (manifoldExtendiblePredicate a Z)
+
+theorem manifoldSection_ext {a : Atlas E M} {Z : Set M} {U : Opens Z}
+    {f g : manifoldSectionRing a Z U} (h : ∀ y, f.val y = g.val y) : f = g :=
+  Subtype.ext (funext h)
+
+/-- Evaluation at a point on sections over a neighbourhood. -/
+def manifoldEvalSection (a : Atlas E M) (Z : Set M) {U : Opens Z} (x : Z) (hx : x ∈ U) :
+    manifoldSectionRing a Z U →+* ℂ where
+  toFun f := f.val ⟨x, hx⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- The evaluation cocone over the neighbourhoods of `x`. -/
+def manifoldEvaluateCocone (a : Atlas E M) (Z : Set M) (x : TopCat.of Z) :
+    Limits.Cocone ((OpenNhds.inclusion x).op ⋙ manifoldSubsetPresheaf a Z) :=
+  ⟨CommRingCat.of ℂ, ⟨fun U => CommRingCat.ofHom (manifoldEvalSection a Z x (unop U).2),
+    fun _ _ _ => rfl⟩⟩
+
+/-- Evaluation of germs. -/
+def manifoldEvaluateStalk (a : Atlas E M) (Z : Set M) (x : TopCat.of Z) :
+    (manifoldSubsetPresheaf a Z).stalk x →+* ℂ :=
+  (Limits.colimit.desc _ (manifoldEvaluateCocone a Z x)).hom
+
+theorem manifoldEvaluateStalk_germ (a : Atlas E M) (Z : Set M) (U : Opens Z) (x : U)
+    (f : manifoldSectionRing a Z U) :
+    manifoldEvaluateStalk a Z x.val ((manifoldSubsetPresheaf a Z).germ U x.val x.property f) =
+      f.val x := by
+  have h : (manifoldSubsetPresheaf a Z).germ U x.val x.property ≫
+      Limits.colimit.desc _ (manifoldEvaluateCocone a Z x.val) =
+      CommRingCat.ofHom (manifoldEvalSection a Z x.val x.property) := Limits.colimit.ι_desc _ _
+  exact congrArg (fun a => a.hom f) h
+
+theorem manifoldEvaluateStalk_isUnit_iff (a : Atlas E M) (Z : Set M) (x : Z)
+    (s : (manifoldSubsetPresheaf a Z).stalk x) :
+    IsUnit s ↔ manifoldEvaluateStalk a Z x s ≠ 0 := by
+  constructor
+  · intro hs
+    exact (hs.map (manifoldEvaluateStalk a Z x)).ne_zero
+  · intro hs
+    letI := a.charts
+    obtain ⟨U, hxU, f, rfl⟩ := (manifoldSubsetPresheaf a Z).exists_germ_eq s
+    have hfx : f.val ⟨x, hxU⟩ ≠ 0 := by
+      have := manifoldEvaluateStalk_germ a Z U ⟨x, hxU⟩ f
+      rw [← this]; exact hs
+    obtain ⟨W, hW, hxW, h, hh, he⟩ := f.property ⟨x, hxU⟩
+    have hh' : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h W := hh
+    have hO : IsOpen (W ∩ h ⁻¹' {0}ᶜ) :=
+      hh'.continuousOn.isOpen_inter_preimage hW isOpen_compl_singleton
+    let V : Opens Z := U ⊓ ⟨Subtype.val ⁻¹' (W ∩ h ⁻¹' {0}ᶜ), hO.preimage continuous_subtype_val⟩
+    have hle : V ≤ U := inf_le_left
+    have hxV : x ∈ V := ⟨hxU, hxW, by
+      show h x.val ≠ 0
+      rw [he ⟨x, hxU⟩ hxW]; exact hfx⟩
+    have hne : ∀ y : V, f.val ⟨y.val, hle y.property⟩ ≠ 0 := fun y => by
+      rw [← he ⟨y.val, hle y.property⟩ y.property.2.1]; exact y.property.2.2
+    let g : manifoldSectionRing a Z V := ⟨fun y => (f.val ⟨y.val, hle y.property⟩)⁻¹, fun y => by
+      obtain ⟨W', hW', hyW', h', hh₁, he'⟩ := f.property ⟨y.val, hle y.property⟩
+      have hh₂ : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,ℂ) 1 h' W' := hh₁
+      have hO' : IsOpen (W' ∩ h' ⁻¹' {0}ᶜ) :=
+        hh₂.continuousOn.isOpen_inter_preimage hW' isOpen_compl_singleton
+      refine ⟨W' ∩ h' ⁻¹' {0}ᶜ, hO', ⟨hyW', ?_⟩, fun z => (h' z)⁻¹,
+        (hh₂.mono inter_subset_left).inv₀ (fun z hz => hz.2), fun y' hy' => ?_⟩
+      · show h' y.val.val ≠ 0
+        rw [he' _ hyW']; exact hne y
+      · show (h' y'.val.val)⁻¹ = (f.val ⟨y'.val, hle y'.property⟩)⁻¹
+        rw [he' ⟨y'.val, hle y'.property⟩ hy'.1]⟩
+    let f' : manifoldSectionRing a Z V := manifoldRestrict a Z hle f
+    have hres : (manifoldSubsetPresheaf a Z).germ U x hxU f =
+        (manifoldSubsetPresheaf a Z).germ V x hxV f' :=
+      (TopCat.Presheaf.germ_res_apply (manifoldSubsetPresheaf a Z) (homOfLE hle) x hxV f).symm
+    have hprod : f' * g = 1 := manifoldSection_ext fun y => mul_inv_cancel₀ (hne y)
+    refine IsUnit.of_mul_eq_one ((manifoldSubsetPresheaf a Z).germ V x hxV g) ?_
+    rw [hres]
+    exact (map_mul (ConcreteCategory.hom ((manifoldSubsetPresheaf a Z).germ V x hxV)) f' g).symm.trans
+      ((congrArg (ConcreteCategory.hom ((manifoldSubsetPresheaf a Z).germ V x hxV)) hprod).trans
+        (map_one _))
+
+theorem manifoldSubset_localRing (a : Atlas E M) (Z : Set M) (x : Z) :
+    IsLocalRing ((manifoldSubsetPresheaf a Z).stalk x) := by
+  have hu := manifoldEvaluateStalk_isUnit_iff a Z x
+  have : Nontrivial ((manifoldSubsetPresheaf a Z).stalk x) := ⟨⟨0, 1, fun h => by
+    have := congrArg (manifoldEvaluateStalk a Z x) h
+    simp at this⟩⟩
+  refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun s => ?_
+  by_cases hs : manifoldEvaluateStalk a Z x s = 0
+  · right; rw [hu, map_sub, map_one, hs]; simp
+  · left; exact (hu s).2 hs
+
+end ManifoldSubsetSheaf
+
+/-- A subset of a complex manifold with its sheaf of locally extendible functions. -/
+def manifoldSubset {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) : EvaluatedSpace where
+  ringed :=
+    { carrier := TopCat.of Z
+      presheaf := manifoldSubsetPresheaf a Z
+      IsSheaf := manifoldSubsetPresheaf_isSheaf a Z
+      isLocalRing := manifoldSubset_localRing a Z }
+  evaluate := manifoldEvaluateStalk a Z
+
+theorem manifoldSubset_evaluateGerm {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) (U : Opens Z) (x : U) (s : manifoldSectionRing a Z U) :
+    (manifoldSubset a Z).evaluate x.val ((manifoldSubsetPresheaf a Z).germ U x.val x.property s) = s.val x :=
+  manifoldEvaluateStalk_germ a Z U x s
+
+/-- Sections of `manifoldSubset a Z` are functions. -/
+def manifoldSubsetModel {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {M : Type} [TopologicalSpace M] (a : Atlas E M) (Z : Set M) :
+    FunctionModel (manifoldSubset a Z) where
+  val V := (manifoldSectionRing a Z V).subtype
+  injective V := Subtype.val_injective
+  restrict _ _ := rfl
+  evaluate V x hx s := manifoldEvaluateStalk_germ a Z V ⟨x, hx⟩ s
+
+end ComplexGeometry.ReducedAnalytic
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2
+
+/-- Matrices of the ambient space with values in a line. -/
+abbrev AmbientColumnIncidence := {p : Mat × Line // LinearMap.range (Matrix.toLin' p.1) ≤ p.2.submodule}
+
+/-- The product complex structure on `Mat × ℙ¹`. -/
+def ambientIncidenceAtlas : Atlas (Mat × ℂ) (Mat × Line) :=
+  ⟨prodChartedSpace Mat Mat ℂ Line, by
+    refine @isManifold_of_contDiffOn ℂ _ (Mat × ℂ) _ _ (Mat × ℂ) _ 𝓘(ℂ, Mat × ℂ) 1
+      (Mat × Line) _ (prodChartedSpace Mat Mat ℂ Line) (fun e e' he he' => ?_)
+    obtain ⟨f, hf, g, hg, rfl⟩ := he
+    obtain ⟨f', hf', g', hg', rfl⟩ := he'
+    have hf1 : f = OpenPartialHomeomorph.refl Mat := mem_singleton_iff.1 hf
+    have hf2 : f' = OpenPartialHomeomorph.refl Mat := mem_singleton_iff.1 hf'
+    subst hf1 hf2
+    have hgg := (contDiffGroupoid ω 𝓘(ℂ,ℂ)).compatible hg hg'
+    rw [contDiffGroupoid, mem_groupoid_of_pregroupoid] at hgg
+    have h1 := hgg.1
+    simp only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+      range_id, inter_univ, preimage_id_eq, Function.id_comp, Function.comp_id] at h1
+    simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+      range_id, inter_univ, preimage_id_eq, Function.id_comp, Function.comp_id]
+    have key : ContDiffOn ℂ 1 (fun p : Mat × ℂ => (p.1, (g.symm ≫ₕ g') p.2))
+        {p | p.2 ∈ (g.symm ≫ₕ g').source} :=
+      contDiffOn_fst.prodMk ((h1.of_le (by exact_mod_cast le_top)).comp contDiffOn_snd
+        (fun p hp => hp))
+    refine ContDiffOn.congr (key.mono fun p hp => ?_) fun p hp => rfl
+    exact ⟨hp.1.2, hp.2.2⟩⟩
+
+/-- The column incidence variety as a reduced subspace of `Mat × ℙ¹`. -/
+def ambientIncidenceEvaluated : ReducedAnalytic.EvaluatedSpace :=
+  ReducedAnalytic.manifoldSubset ambientIncidenceAtlas
+    {p : Mat × Line | LinearMap.range (Matrix.toLin' p.1) ≤ p.2.submodule}
+
+theorem det_eq_zero_of_range_le {A : Mat} {l : Line}
+    (h : LinearMap.range (Matrix.toLin' A) ≤ l.submodule) : A.det = 0 := by
+  have hc := (range_toLin'_le_iff A l).1 h
+  have hl : l.submodule = Submodule.span ℂ {l.rep} := by
+    conv_lhs => rw [← projMk_rep l]
+    exact Projectivization.submodule_mk _ _
+  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (hl ▸ hc 0)
+  obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.1 (hl ▸ hc 1)
+  have h00 : A 0 0 = a * l.rep 0 := by
+    have := congrFun ha 0; simp [Matrix.col] at this; exact this.symm
+  have h10 : A 1 0 = a * l.rep 1 := by
+    have := congrFun ha 1; simp [Matrix.col] at this; exact this.symm
+  have h01 : A 0 1 = b * l.rep 0 := by
+    have := congrFun hb 0; simp [Matrix.col] at this; exact this.symm
+  have h11 : A 1 1 = b * l.rep 1 := by
+    have := congrFun hb 1; simp [Matrix.col] at this; exact this.symm
+  rw [Matrix.det_fin_two, h00, h10, h01, h11]
+  ring
+
+/-- The column incidence variety inside `Node × ℙ¹` and inside `Mat × ℙ¹`. -/
+def incidenceCarrierEquiv : ColumnIncidence ≃ₜ AmbientColumnIncidence where
+  toFun p := ⟨(p.val.1.val,p.val.2),p.property⟩
+  invFun p := ⟨(⟨p.val.1,det_eq_zero_of_range_le p.property⟩,p.val.2),p.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val)).prodMk
+      (continuous_snd.comp continuous_subtype_val)
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact (Continuous.subtype_mk (continuous_fst.comp continuous_subtype_val) _).prodMk
+      (continuous_snd.comp continuous_subtype_val)
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2
+
+section MatrixCharts
+
+/-- `Mat` as a chart of itself. -/
+@[instance_reducible]
+def matSelfCharted :
+    @ChartedSpace Mat PseudoMetricSpace.toUniformSpace.toTopologicalSpace Mat
+      instTopologicalSpaceMatrix :=
+  @chartedSpaceSelf Mat instTopologicalSpaceMatrix
+
+attribute [local instance] matSelfCharted
+
+instance matSelfManifold : IsManifold 𝓘(ℂ, Mat) ω Mat := by
+  exact instIsManifoldModelSpace
+
+theorem holOn_ambient_iff (H : Mat × Line → ℂ) (W : Set (Mat × Line)) :
+    HolOn ambientIncidenceAtlas.charts (inferInstance : ChartedSpace ℂ ℂ) H W ↔
+      ContMDiffOn (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 H W := by
+  show (letI := ambientIncidenceAtlas.charts; ContMDiffOn 𝓘(ℂ, Mat × ℂ) 𝓘(ℂ, ℂ) 1 H W) ↔ _
+  rw [modelWithCornersSelf_prod]
+  exact Iff.rfl
+
+/-- The entries of a matrix as continuous linear maps. -/
+def entryCLM (i j : Fin 2) : Mat →L[ℂ] ℂ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun A => A i j, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+
+theorem contDiff_entry (i j : Fin 2) : ContDiff ℂ ⊤ (fun A : Mat => A i j) := (entryCLM i j).contDiff
+
+/-- A matrix from its entries, as a continuous linear map. -/
+def ofEntriesCLM : (Fin 2 → Fin 2 → ℂ) →L[ℂ] Mat :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun f => Matrix.of f, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+
+theorem contDiff_mat_of {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {f : F → Mat}
+    (h : ∀ i j, ContDiff ℂ ⊤ (fun x => f x i j)) : ContDiff ℂ ⊤ f := by
+  have : f = fun x => ofEntriesCLM (fun i j => f x i j) := rfl
+  rw [this]
+  exact ofEntriesCLM.contDiff.comp (contDiff_pi.2 fun i => contDiff_pi.2 fun j => h i j)
+
+theorem southChart_eq_div {l : Line} (hl : l.rep 0 ≠ 0) : southChart l = l.rep 1 / l.rep 0 := by
+  have hS : l ∈ range projectiveSouth := (mem_range_projectiveSouth l).2 hl
+  have hl' := southChart_south_of_mem hS
+  obtain ⟨c, hc, hrep⟩ := rep_projMk (v := ![1, southChart l]) (by simp)
+  have : l.rep = c • ![1, southChart l] := by
+    conv_lhs => rw [← hl']
+    exact hrep
+  rw [this]
+  simp [hc]
+
+theorem northChart_eq_div {l : Line} (hl : l.rep 1 ≠ 0) : northChart l = l.rep 0 / l.rep 1 := by
+  have hN : l ∈ range projectiveNorth := (mem_range_projectiveNorth l).2 hl
+  have hl' := northChart_north_of_mem hN
+  obtain ⟨c, hc, hrep⟩ := rep_projMk (v := ![northChart l, 1]) (by simp)
+  have : l.rep = c • ![northChart l, 1] := by
+    conv_lhs => rw [← hl']
+    exact hrep
+  rw [this]
+  simp [hc]
+
+theorem contMDiff_pair {f : (Fin 3 → ℂ) → Mat} (hf : ContDiff ℂ ⊤ f) {g : (Fin 3 → ℂ) → Line}
+    (hg : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 g) :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1 (fun x => (f x, g x)) :=
+  ((hf.of_le le_top).contMDiff).prodMk hg
+
+theorem contMDiff_projectiveSouth_coord :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun x : Fin 3 → ℂ => projectiveSouth (x 0)) :=
+  (projectiveLineCharts_standard.2.2.1.of_le (by exact_mod_cast le_top)).comp
+    ((contDiff_apply ℂ ℂ (0 : Fin 3)).contMDiff)
+
+theorem contMDiff_projectiveNorth_coord :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun x : Fin 3 → ℂ => projectiveNorth (x 0)) :=
+  (projectiveLineCharts_standard.1.of_le (by exact_mod_cast le_top)).comp
+    ((contDiff_apply ℂ ℂ (0 : Fin 3)).contMDiff)
+
+theorem contMDiffOn_chartCoords (c : OpenPartialHomeomorph Line ℂ) (hc : c ∈ atlas ℂ Line)
+    (i : Fin 2) :
+    ContMDiffOn (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, Fin 3 → ℂ) 1
+      (fun p : Mat × Line => ![c p.2, p.1 i 0, p.1 i 1]) (Prod.snd ⁻¹' c.source) := by
+  have hc1 : ContMDiffOn (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1 (fun p : Mat × Line => c p.2)
+      (Prod.snd ⁻¹' c.source) :=
+    ((contMDiffOn_of_mem_maximalAtlas (I := 𝓘(ℂ,ℂ)) (n := 1)
+      (IsManifold.subset_maximalAtlas hc)).comp contMDiff_snd.contMDiffOn (fun _ h => h))
+  have he : ∀ k : Fin 2, ContMDiffOn (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 𝓘(ℂ, ℂ) 1
+      (fun p : Mat × Line => p.1 i k) (Prod.snd ⁻¹' c.source) := fun k =>
+    (((contDiff_entry i k).of_le le_top).contMDiff.comp contMDiff_fst).contMDiffOn
+  refine contMDiffOn_pi_space.2 fun m => ?_
+  fin_cases m
+  · exact hc1
+  · exact he 0
+  · exact he 1
+
+end MatrixCharts
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2
+
+/-- The matrix of the first chart. -/
+def columnMatrix₀ (x : Fin 3 → ℂ) : Mat := !![x 1,x 2;x 0*x 1,x 0*x 2]
+
+theorem columnMatrix₀_det (x : Fin 3 → ℂ) : (columnMatrix₀ x).det = 0 := by
+  rw [Matrix.det_fin_two]; simp [columnMatrix₀]; ring
+
+theorem columnMatrix₀_range (x : Fin 3 → ℂ) :
+    LinearMap.range (Matrix.toLin' (columnMatrix₀ x)) ≤ (projectiveSouth (x 0)).submodule := by
+  refine (range_toLin'_le_iff _ _).2 fun j => (mem_south_submodule_iff _ _).2 ?_
+  fin_cases j <;> simp [columnMatrix₀, Matrix.col]
+
+theorem contDiff_columnMatrix₀ : ContDiff ℂ ⊤ columnMatrix₀ :=
+  contDiff_mat_of fun i j => by
+    fin_cases i <;> fin_cases j <;> simp [columnMatrix₀] <;> fun_prop
+
+/-- The first chart of the column incidence variety. -/
+def columnNorth (x : Fin 3 → ℂ) : ColumnIncidence :=
+  ⟨(⟨columnMatrix₀ x,columnMatrix₀_det x⟩,Geometry.Toric.A2.projectiveSouth (x 0)),columnMatrix₀_range x⟩
+
+/-- The open set of the column incidence variety where the line is not vertical. -/
+def columnNorthOpen : TopologicalSpace.Opens AmbientColumnIncidence :=
+  ⟨{p | p.val.2.rep 0 ≠ 0}, by
+    have : {p : AmbientColumnIncidence | p.val.2.rep 0 ≠ 0} =
+        (fun p : AmbientColumnIncidence => p.val.2) ⁻¹' range projectiveSouth := by
+      ext p; simp only [mem_setOf_eq, mem_preimage, mem_range_projectiveSouth]
+    rw [this]
+    exact isOpen_range_projectiveSouth.preimage (continuous_snd.comp continuous_subtype_val)⟩
+
+theorem rep_projectiveSouth_zero (z : ℂ) : (projectiveSouth z).rep 0 ≠ 0 :=
+  (mem_range_projectiveSouth _).1 ⟨z, rfl⟩
+
+theorem rep_projectiveNorth_one (z : ℂ) : (projectiveNorth z).rep 1 ≠ 0 :=
+  (mem_range_projectiveNorth _).1 ⟨z, rfl⟩
+
+theorem columnMatrix₀_eq_of_mem {A : Mat} {l : Line}
+    (h : LinearMap.range (Matrix.toLin' A) ≤ l.submodule) (hl : l.rep 0 ≠ 0) :
+    columnMatrix₀ ![southChart l, A 0 0, A 0 1] = A ∧
+      projectiveSouth (southChart l) = l := by
+  have hS : l ∈ range projectiveSouth := (mem_range_projectiveSouth l).2 hl
+  have hl' := southChart_south_of_mem hS
+  have hc := (range_toLin'_le_iff A l).1 h
+  rw [← hl'] at hc
+  have h0 := (mem_south_submodule_iff _ _).1 (hc 0)
+  have h1 := (mem_south_submodule_iff _ _).1 (hc 1)
+  refine ⟨?_, hl'⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp_all [columnMatrix₀, Matrix.col]
+
+/-- The first chart as a homeomorphism onto its open image. -/
+def columnNorthHomeo : (Set.univ : Set (Fin 3 → ℂ)) ≃ₜ columnNorthOpen where
+  toFun x := ⟨incidenceCarrierEquiv (columnNorth x.val), rep_projectiveSouth_zero (x.val 0)⟩
+  invFun p := ⟨![southChart p.val.val.2, p.val.val.1 0 0, p.val.val.1 0 1], mem_univ _⟩
+  left_inv x := by
+    apply Subtype.ext
+    funext i
+    fin_cases i <;> simp [columnNorth, incidenceCarrierEquiv, columnMatrix₀,
+      southChart_projectiveSouth]
+  right_inv p := by
+    have h := columnMatrix₀_eq_of_mem p.val.property p.property
+    apply Subtype.ext; apply Subtype.ext
+    exact Prod.ext h.1 h.2
+  continuous_toFun := by
+    have hN : Continuous columnNorth :=
+      Continuous.subtype_mk ((Continuous.subtype_mk contDiff_columnMatrix₀.continuous _).prodMk
+        (continuous_projectiveSouth.comp (continuous_apply 0))) _
+    exact Continuous.subtype_mk (incidenceCarrierEquiv.continuous.comp
+      (hN.comp continuous_subtype_val)) _
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    have hs : Continuous fun p : columnNorthOpen => southChart p.val.val.2 := by
+      refine continuousOn_southChart.comp_continuous
+        (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)) fun p => ?_
+      exact (mem_range_projectiveSouth _).2 p.property
+    refine continuous_pi fun m => ?_
+    fin_cases m
+    · exact hs
+    · exact (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).matrix_elem 0 0
+    · exact (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).matrix_elem 0 1
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section ChartTransfer
+
+attribute [local instance] matSelfCharted
+
+theorem holOn_comp_chart (H : Mat × Line → ℂ) (W : Set (Mat × Line)) (hW : IsOpen W)
+    (hH : HolOn ambientIncidenceAtlas.charts (inferInstance : ChartedSpace ℂ ℂ) H W)
+    (Φ : (Fin 3 → ℂ) → Mat × Line)
+    (hΦ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1 Φ) :
+    IsOpen (Φ ⁻¹' W) ∧ ContDiffOn ℂ 1 (H ∘ Φ) (Φ ⁻¹' W) := by
+  refine ⟨hW.preimage hΦ.continuous, ?_⟩
+  have h1 := ((holOn_ambient_iff H W).1 hH).comp hΦ.contMDiffOn (fun _ h => h)
+  exact contMDiffOn_iff_contDiffOn.1 h1
+
+theorem holOn_of_chart (c : OpenPartialHomeomorph Line ℂ) (hc : c ∈ atlas ℂ Line) (i : Fin 2)
+    (T : (Fin 3 → ℂ) → ℂ) (W₀ : Set (Fin 3 → ℂ)) (hW₀ : IsOpen W₀) (hT : ContDiffOn ℂ 1 T W₀) :
+    let Ψ := fun p : Mat × Line => ![c p.2, p.1 i 0, p.1 i 1]
+    IsOpen (Prod.snd ⁻¹' c.source ∩ Ψ ⁻¹' W₀) ∧
+      HolOn ambientIncidenceAtlas.charts (inferInstance : ChartedSpace ℂ ℂ) (T ∘ Ψ)
+        (Prod.snd ⁻¹' c.source ∩ Ψ ⁻¹' W₀) := by
+  intro Ψ
+  have hΨ := contMDiffOn_chartCoords c hc i
+  refine ⟨hΨ.continuousOn.isOpen_inter_preimage (c.open_source.preimage continuous_snd) hW₀, ?_⟩
+  refine (holOn_ambient_iff _ _).2 ?_
+  exact (hT.contMDiffOn).comp (hΨ.mono inter_subset_left) (fun _ h => h.2)
+
+theorem contMDiff_columnChart₀ :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1
+      (fun x => (columnMatrix₀ x, projectiveSouth (x 0))) :=
+  contMDiff_pair contDiff_columnMatrix₀ contMDiff_projectiveSouth_coord
+
+end ChartTransfer
+
+/-- The inverse of the first chart: coordinates `(z, a, b)` of a point with matrix
+`[[a, b], [z a, z b]]` and line `[1 : z]`. -/
+def columnNorthIso :
+    {e : ReducedAnalytic.EvaluatedIso
+      (ReducedAnalytic.evaluatedSubset (Set.univ : Set (Fin 3 → ℂ)))
+      (ambientIncidenceEvaluated.restrict columnNorthOpen) //
+        (∀ x, (e.iso.hom.base ⟨x,Set.mem_univ _⟩).val = incidenceCarrierEquiv (columnNorth x)) ∧
+        ∀ p, (e.iso.inv.base p).val =
+          ![p.val.val.2.rep 1 / p.val.val.2.rep 0,p.val.val.1 0 0,p.val.val.1 0 1]} := by
+  classical
+  let Inc : Set (Mat × Line) := {p | LinearMap.range (Matrix.toLin' p.1) ≤ p.2.submodule}
+  let mA := subsetModel (Set.univ : Set (Fin 3 → ℂ))
+  let mB := restrictModel (manifoldSubsetModel ambientIncidenceAtlas Inc :
+    FunctionModel ambientIncidenceEvaluated) columnNorthOpen
+  have hS : southChart ∈ atlas ℂ Line := Or.inr rfl
+  refine ⟨EvaluatedIso.ofModels mA mB columnNorthHomeo ?_ ?_, fun x => rfl, fun p => ?_⟩
+  · -- sections of the incidence variety pull back to holomorphic functions
+    intro V s
+    refine ⟨⟨fun y => mB.val V s ⟨columnNorthHomeo y.val, y.property⟩, fun y => ?_⟩, rfl⟩
+    let q := columnNorthHomeo y.val
+    obtain ⟨W, hW, hqW, H, hH, he⟩ := s.property ⟨q.val, ⟨q, y.property, rfl⟩⟩
+    obtain ⟨hO, hC⟩ := holOn_comp_chart H W hW hH _ contMDiff_columnChart₀
+    exact ⟨_, hO, hqW, H ∘ fun x => (columnMatrix₀ x, projectiveSouth (x 0)), hC,
+      fun y' hy' => he ⟨(columnNorthHomeo y'.val).val, ⟨_, y'.property, rfl⟩⟩ hy'⟩
+  · -- holomorphic functions extend to the ambient space through the chart inverse
+    intro V t
+    let FV : Opens ambientIncidenceEvaluated.Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)
+        (columnNorthOpen.isOpen.isOpenEmbedding_subtypeVal
+          (X := ambientIncidenceEvaluated.Space)).isOpenMap).obj V
+    have hq : ∀ z : FV,
+        z.val ∈ columnNorthOpen := fun z => by
+      obtain ⟨a, _, ha⟩ := z.property; rw [← ha]; exact a.property
+    have hqV : ∀ z : FV,
+        (⟨z.val, hq z⟩ : columnNorthOpen) ∈ V := fun z => by
+      obtain ⟨a, haV, ha⟩ := z.property
+      have : a = ⟨z.val, hq z⟩ := Subtype.ext ha
+      exact this ▸ haV
+    have hmem : ∀ q : columnNorthOpen, q ∈ V →
+        columnNorthHomeo.symm q ∈ (Opens.map (TopCat.isoOfHomeo
+          (X := (evaluatedSubset (Set.univ : Set (Fin 3 → ℂ))).Space)
+          (Y := (ambientIncidenceEvaluated.restrict columnNorthOpen).Space)
+          columnNorthHomeo).hom).obj V :=
+      fun q hq' => by
+        show columnNorthHomeo (columnNorthHomeo.symm q) ∈ V
+        rw [Homeomorph.apply_symm_apply]; exact hq'
+    let sf := fun z : FV =>
+      t.val ⟨columnNorthHomeo.symm ⟨z.val, hq z⟩, hmem _ (hqV z)⟩
+    have hsf : sf ∈ manifoldSectionRing ambientIncidenceAtlas Inc FV := fun z => by
+      obtain ⟨W₀, hW₀, hzW₀, T, hT, he⟩ := t.property ⟨columnNorthHomeo.symm ⟨z.val, hq z⟩,
+        hmem _ (hqV z)⟩
+      obtain ⟨hO, hH⟩ := holOn_of_chart southChart hS 0 T W₀ hW₀ hT
+      refine ⟨_, hO, ⟨?_, hzW₀⟩, _, hH, fun z' hz' => ?_⟩
+      · show z.val.val.2 ∈ southChart.source
+        rw [southChart_source]; exact (mem_range_projectiveSouth _).2 (hq z)
+      · exact he ⟨columnNorthHomeo.symm ⟨z'.val, hq z'⟩, hmem _ (hqV z')⟩ hz'.2
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show t.val y = t.val ⟨columnNorthHomeo.symm ⟨(columnNorthHomeo y.val).val, _⟩, _⟩
+    refine congrArg t.val (Subtype.ext ?_)
+    exact (columnNorthHomeo.symm_apply_apply y.val).symm
+  · show (columnNorthHomeo.symm p).val = _
+    funext m
+    fin_cases m
+    · exact southChart_eq_div p.property
+    · rfl
+    · rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The matrix of the second chart. -/
+def columnMatrix₁ (x : Fin 3 → ℂ) : Mat := !![x 0*x 1,x 0*x 2;x 1,x 2]
+
+theorem columnMatrix₁_det (x : Fin 3 → ℂ) : (columnMatrix₁ x).det = 0 := by
+  rw [Matrix.det_fin_two]; simp [columnMatrix₁]; ring
+
+theorem columnMatrix₁_range (x : Fin 3 → ℂ) :
+    LinearMap.range (Matrix.toLin' (columnMatrix₁ x)) ≤ (projectiveNorth (x 0)).submodule := by
+  refine (range_toLin'_le_iff _ _).2 fun j => (mem_north_submodule_iff _ _).2 ?_
+  fin_cases j <;> simp [columnMatrix₁, Matrix.col]
+
+theorem contDiff_columnMatrix₁ : ContDiff ℂ ⊤ columnMatrix₁ :=
+  contDiff_mat_of fun i j => by
+    fin_cases i <;> fin_cases j <;> simp [columnMatrix₁] <;> fun_prop
+
+/-- The second chart of the column incidence variety. -/
+def columnSouth (x : Fin 3 → ℂ) : ColumnIncidence :=
+  ⟨(⟨columnMatrix₁ x,columnMatrix₁_det x⟩,Geometry.Toric.A2.projectiveNorth (x 0)),columnMatrix₁_range x⟩
+
+/-- The open set of the column incidence variety where the line is not horizontal. -/
+def columnSouthOpen : TopologicalSpace.Opens AmbientColumnIncidence :=
+  ⟨{p | p.val.2.rep 1 ≠ 0}, by
+    have : {p : AmbientColumnIncidence | p.val.2.rep 1 ≠ 0} =
+        (fun p : AmbientColumnIncidence => p.val.2) ⁻¹' range projectiveNorth := by
+      ext p; simp only [mem_setOf_eq, mem_preimage, mem_range_projectiveNorth]
+    rw [this]
+    exact isOpen_range_projectiveNorth.preimage (continuous_snd.comp continuous_subtype_val)⟩
+
+
+theorem columnMatrix₁_eq_of_mem {A : Mat} {l : Line}
+    (h : LinearMap.range (Matrix.toLin' A) ≤ l.submodule) (hl : l.rep 1 ≠ 0) :
+    columnMatrix₁ ![northChart l, A 1 0, A 1 1] = A ∧
+      projectiveNorth (northChart l) = l := by
+  have hS : l ∈ range projectiveNorth := (mem_range_projectiveNorth l).2 hl
+  have hl' := northChart_north_of_mem hS
+  have hc := (range_toLin'_le_iff A l).1 h
+  rw [← hl'] at hc
+  have h0 := (mem_north_submodule_iff _ _).1 (hc 0)
+  have h1 := (mem_north_submodule_iff _ _).1 (hc 1)
+  refine ⟨?_, hl'⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp_all [columnMatrix₁, Matrix.col]
+
+/-- The second chart as a homeomorphism onto its open image. -/
+def columnSouthHomeo : (Set.univ : Set (Fin 3 → ℂ)) ≃ₜ columnSouthOpen where
+  toFun x := ⟨incidenceCarrierEquiv (columnSouth x.val), rep_projectiveNorth_one (x.val 0)⟩
+  invFun p := ⟨![northChart p.val.val.2, p.val.val.1 1 0, p.val.val.1 1 1], mem_univ _⟩
+  left_inv x := by
+    apply Subtype.ext
+    funext i
+    fin_cases i <;> simp [columnSouth, incidenceCarrierEquiv, columnMatrix₁,
+      northChart_projectiveNorth]
+  right_inv p := by
+    have h := columnMatrix₁_eq_of_mem p.val.property p.property
+    apply Subtype.ext; apply Subtype.ext
+    exact Prod.ext h.1 h.2
+  continuous_toFun := by
+    have hN : Continuous columnSouth :=
+      Continuous.subtype_mk ((Continuous.subtype_mk contDiff_columnMatrix₁.continuous _).prodMk
+        (continuous_projectiveNorth.comp (continuous_apply 0))) _
+    exact Continuous.subtype_mk (incidenceCarrierEquiv.continuous.comp
+      (hN.comp continuous_subtype_val)) _
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    have hs : Continuous fun p : columnSouthOpen => northChart p.val.val.2 := by
+      refine continuousOn_northChart.comp_continuous
+        (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)) fun p => ?_
+      exact (mem_range_projectiveNorth _).2 p.property
+    refine continuous_pi fun m => ?_
+    fin_cases m
+    · exact hs
+    · exact (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).matrix_elem 1 0
+    · exact (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).matrix_elem 1 1
+
+section ChartTransferSouth
+
+attribute [local instance] matSelfCharted
+
+theorem contMDiff_columnChart₁ :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1
+      (fun x => (columnMatrix₁ x, projectiveNorth (x 0))) :=
+  contMDiff_pair contDiff_columnMatrix₁ contMDiff_projectiveNorth_coord
+
+end ChartTransferSouth
+
+/-- The second chart and its inverse: coordinates `(w, a, b)` of a point with matrix
+`[[w a, w b], [a, b]]` and line `[w : 1]`. -/
+def columnSouthIso :
+    {e : ReducedAnalytic.EvaluatedIso
+      (ReducedAnalytic.evaluatedSubset (Set.univ : Set (Fin 3 → ℂ)))
+      (ambientIncidenceEvaluated.restrict columnSouthOpen) //
+        (∀ x, (e.iso.hom.base ⟨x,Set.mem_univ _⟩).val = incidenceCarrierEquiv (columnSouth x)) ∧
+        ∀ p, (e.iso.inv.base p).val =
+          ![p.val.val.2.rep 0 / p.val.val.2.rep 1,p.val.val.1 1 0,p.val.val.1 1 1]} := by
+  classical
+  let Inc : Set (Mat × Line) := {p | LinearMap.range (Matrix.toLin' p.1) ≤ p.2.submodule}
+  let mA := subsetModel (Set.univ : Set (Fin 3 → ℂ))
+  let mB := restrictModel (manifoldSubsetModel ambientIncidenceAtlas Inc :
+    FunctionModel ambientIncidenceEvaluated) columnSouthOpen
+  have hS : northChart ∈ atlas ℂ Line := Or.inl rfl
+  refine ⟨EvaluatedIso.ofModels mA mB columnSouthHomeo ?_ ?_, fun x => rfl, fun p => ?_⟩
+  · -- sections of the incidence variety pull back to holomorphic functions
+    intro V s
+    refine ⟨⟨fun y => mB.val V s ⟨columnSouthHomeo y.val, y.property⟩, fun y => ?_⟩, rfl⟩
+    let q := columnSouthHomeo y.val
+    obtain ⟨W, hW, hqW, H, hH, he⟩ := s.property ⟨q.val, ⟨q, y.property, rfl⟩⟩
+    obtain ⟨hO, hC⟩ := holOn_comp_chart H W hW hH _ contMDiff_columnChart₁
+    exact ⟨_, hO, hqW, H ∘ fun x => (columnMatrix₁ x, projectiveNorth (x 0)), hC,
+      fun y' hy' => he ⟨(columnSouthHomeo y'.val).val, ⟨_, y'.property, rfl⟩⟩ hy'⟩
+  · -- holomorphic functions extend to the ambient space through the chart inverse
+    intro V t
+    let FV : Opens ambientIncidenceEvaluated.Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)
+        (columnSouthOpen.isOpen.isOpenEmbedding_subtypeVal
+          (X := ambientIncidenceEvaluated.Space)).isOpenMap).obj V
+    have hq : ∀ z : FV,
+        z.val ∈ columnSouthOpen := fun z => by
+      obtain ⟨a, _, ha⟩ := z.property; rw [← ha]; exact a.property
+    have hqV : ∀ z : FV,
+        (⟨z.val, hq z⟩ : columnSouthOpen) ∈ V := fun z => by
+      obtain ⟨a, haV, ha⟩ := z.property
+      have : a = ⟨z.val, hq z⟩ := Subtype.ext ha
+      exact this ▸ haV
+    have hmem : ∀ q : columnSouthOpen, q ∈ V →
+        columnSouthHomeo.symm q ∈ (Opens.map (TopCat.isoOfHomeo
+          (X := (evaluatedSubset (Set.univ : Set (Fin 3 → ℂ))).Space)
+          (Y := (ambientIncidenceEvaluated.restrict columnSouthOpen).Space)
+          columnSouthHomeo).hom).obj V :=
+      fun q hq' => by
+        show columnSouthHomeo (columnSouthHomeo.symm q) ∈ V
+        rw [Homeomorph.apply_symm_apply]; exact hq'
+    let sf := fun z : FV =>
+      t.val ⟨columnSouthHomeo.symm ⟨z.val, hq z⟩, hmem _ (hqV z)⟩
+    have hsf : sf ∈ manifoldSectionRing ambientIncidenceAtlas Inc FV := fun z => by
+      obtain ⟨W₀, hW₀, hzW₀, T, hT, he⟩ := t.property ⟨columnSouthHomeo.symm ⟨z.val, hq z⟩,
+        hmem _ (hqV z)⟩
+      obtain ⟨hO, hH⟩ := holOn_of_chart northChart hS 1 T W₀ hW₀ hT
+      refine ⟨_, hO, ⟨?_, hzW₀⟩, _, hH, fun z' hz' => ?_⟩
+      · show z.val.val.2 ∈ northChart.source
+        rw [northChart_source]; exact (mem_range_projectiveNorth _).2 (hq z)
+      · exact he ⟨columnSouthHomeo.symm ⟨z'.val, hq z'⟩, hmem _ (hqV z')⟩ hz'.2
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show t.val y = t.val ⟨columnSouthHomeo.symm ⟨(columnSouthHomeo y.val).val, _⟩, _⟩
+    refine congrArg t.val (Subtype.ext ?_)
+    exact (columnSouthHomeo.symm_apply_apply y.val).symm
+  · show (columnSouthHomeo.symm p).val = _
+    funext m
+    fin_cases m
+    · exact northChart_eq_div p.property
+    · rfl
+    · rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section IncidenceHomeo
+
+theorem columnNorth_transition (x : Fin 3 → ℂ) (hx : x 0 ≠ 0) :
+    columnNorth x = columnSouth (transition x) := by
+  apply Subtype.ext
+  apply Prod.ext
+  · apply Subtype.ext
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [columnNorth, columnSouth, columnMatrix₀, columnMatrix₁,
+      transition] <;> field_simp
+  · show projectiveSouth (x 0) = projectiveNorth (transition x 0)
+    rw [projectiveNorthSouth _ (by simp [transition, hx])]
+    simp [transition]
+
+theorem columnNorth_inv (q : ColumnIncidence) (h : q.val.2.rep 0 ≠ 0) :
+    columnNorth ![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1] = q := by
+  have h' := columnMatrix₀_eq_of_mem q.property h
+  exact Subtype.ext (Prod.ext (Subtype.ext h'.1) h'.2)
+
+theorem columnSouth_inv (q : ColumnIncidence) (h : q.val.2.rep 1 ≠ 0) :
+    columnSouth ![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1] = q := by
+  have h' := columnMatrix₁_eq_of_mem q.property h
+  exact Subtype.ext (Prod.ext (Subtype.ext h'.1) h'.2)
+
+theorem columnNorth_injective : Injective columnNorth := by
+  intro x y h
+  have := congrArg (fun q : ColumnIncidence =>
+    (![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1] : Fin 3 → ℂ)) h
+  have hx := congrArg Subtype.val (columnNorthHomeo.symm_apply_apply ⟨x, mem_univ _⟩)
+  have hy := congrArg Subtype.val (columnNorthHomeo.symm_apply_apply ⟨y, mem_univ _⟩)
+  exact hx.symm.trans (this.trans hy)
+
+theorem columnSouth_injective : Injective columnSouth := by
+  intro x y h
+  have := congrArg (fun q : ColumnIncidence =>
+    (![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1] : Fin 3 → ℂ)) h
+  have hx := congrArg Subtype.val (columnSouthHomeo.symm_apply_apply ⟨x, mem_univ _⟩)
+  have hy := congrArg Subtype.val (columnSouthHomeo.symm_apply_apply ⟨y, mem_univ _⟩)
+  exact hx.symm.trans (this.trans hy)
+
+theorem columnNorth_eq_columnSouth (x y : Fin 3 → ℂ) (h : columnNorth x = columnSouth y) :
+    x 0 ≠ 0 ∧ y = transition x := by
+  have hl : projectiveSouth (x 0) = projectiveNorth (y 0) := congrArg (fun q => q.val.2) h
+  have hA : columnMatrix₀ x = columnMatrix₁ y := congrArg (fun q => q.val.1.val) h
+  have hsrc : projectiveSouth (x 0) ∈ northChart.source := by
+    rw [hl, northChart_source]; exact ⟨_, rfl⟩
+  obtain ⟨hx0, hxy⟩ := northChart_projectiveSouth hsrc
+  rw [hl, northChart_projectiveNorth] at hxy
+  refine ⟨hx0, ?_⟩
+  have h01 := congrFun (congrFun hA 0) 0
+  have h02 := congrFun (congrFun hA 0) 1
+  simp [columnMatrix₀, columnMatrix₁] at h01 h02
+  funext i
+  fin_cases i
+  · simp [transition, hxy]
+  · show y 1 = transition x 1
+    simp only [transition]
+    simp [h01, hxy, hx0]
+  · show y 2 = transition x 2
+    simp only [transition]
+    simp [h02, hxy, hx0]
+
+theorem continuous_columnNorth : Continuous columnNorth :=
+  Continuous.subtype_mk ((Continuous.subtype_mk contDiff_columnMatrix₀.continuous _).prodMk
+    (continuous_projectiveSouth.comp (continuous_apply 0))) _
+
+theorem continuous_columnSouth : Continuous columnSouth :=
+  Continuous.subtype_mk ((Continuous.subtype_mk contDiff_columnMatrix₁.continuous _).prodMk
+    (continuous_projectiveNorth.comp (continuous_apply 0))) _
+
+/-- The map from the two-chart carrier to the incidence variety. -/
+def columnLift : TwoChartSpace → ColumnIncidence :=
+  Glue.lift columnNorth columnSouth (fun q => columnNorth_transition q.val q.property)
+
+theorem columnLift_injective : Injective columnLift :=
+  Glue.lift_injective _ _ _ columnNorth_injective columnSouth_injective fun x y h => by
+    obtain ⟨hx, rfl⟩ := columnNorth_eq_columnSouth x y h
+    exact ⟨⟨x, hx⟩, rfl, rfl⟩
+
+open Classical in
+/-- The inverse of `columnLift`, chart by chart. -/
+def columnInv (q : ColumnIncidence) : TwoChartSpace :=
+  if q.val.2.rep 0 ≠ 0 then chart₀ ![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1]
+  else chart₁ ![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1]
+
+theorem columnLift_columnInv (q : ColumnIncidence) : columnLift (columnInv q) = q := by
+  unfold columnInv
+  split_ifs with h
+  · exact columnNorth_inv q h
+  · have h1 : q.val.2.rep 1 ≠ 0 := by
+      have := q.val.2.rep_nonzero
+      intro h1; apply this; funext i; fin_cases i
+      · simpa using h
+      · exact h1
+    exact columnSouth_inv q h1
+
+theorem columnInv_eq₀ (q : ColumnIncidence) (h : q.val.2.rep 0 ≠ 0) :
+    columnInv q = chart₀ ![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1] :=
+  columnLift_injective ((columnLift_columnInv q).trans (columnNorth_inv q h).symm)
+
+theorem columnInv_eq₁ (q : ColumnIncidence) (h : q.val.2.rep 1 ≠ 0) :
+    columnInv q = chart₁ ![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1] :=
+  columnLift_injective ((columnLift_columnInv q).trans (columnSouth_inv q h).symm)
+
+theorem continuous_columnInv : Continuous columnInv := by
+  rw [continuous_iff_continuousAt]
+  intro q
+  have hq : q.val.2.rep 0 ≠ 0 ∨ q.val.2.rep 1 ≠ 0 := by
+    by_contra hc
+    push_neg at hc
+    apply q.val.2.rep_nonzero
+    funext i; fin_cases i
+    · simpa using hc.1
+    · simpa using hc.2
+  have hcoords : ∀ (c : OpenPartialHomeomorph Line ℂ) (i : Fin 2),
+      ContinuousOn (fun q : ColumnIncidence => (![c q.val.2, q.val.1.val i 0, q.val.1.val i 1] :
+        Fin 3 → ℂ)) {q | q.val.2 ∈ c.source} := fun c i => by
+    refine continuousOn_pi.2 fun m => ?_
+    fin_cases m
+    · exact c.continuousOn.comp (continuous_snd.comp continuous_subtype_val).continuousOn
+        (fun _ h => h)
+    · exact ((continuous_subtype_val.comp (continuous_fst.comp
+        continuous_subtype_val)).matrix_elem i 0).continuousOn
+    · exact ((continuous_subtype_val.comp (continuous_fst.comp
+        continuous_subtype_val)).matrix_elem i 1).continuousOn
+  rcases hq with h | h
+  · have hO : IsOpen {q : ColumnIncidence | q.val.2 ∈ southChart.source} :=
+      southChart.open_source.preimage (continuous_snd.comp continuous_subtype_val)
+    have hm : q ∈ {q : ColumnIncidence | q.val.2 ∈ southChart.source} := by
+      show q.val.2 ∈ southChart.source
+      rw [southChart_source]; exact (mem_range_projectiveSouth _).2 h
+    have hev : columnInv =ᶠ[𝓝 q] fun q =>
+        chart₀ ![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1] := by
+      filter_upwards [hO.mem_nhds hm] with q' hq'
+      have : q'.val.2.rep 0 ≠ 0 := by
+        have : q'.val.2 ∈ range projectiveSouth := by rw [← southChart_source]; exact hq'
+        exact (mem_range_projectiveSouth _).1 this
+      exact columnInv_eq₀ q' this
+    refine ContinuousAt.congr ?_ hev.symm
+    exact (twoChartManifold.2.2.1.continuous.continuousAt).comp
+      ((hcoords southChart 0).continuousAt (hO.mem_nhds hm))
+  · have hO : IsOpen {q : ColumnIncidence | q.val.2 ∈ northChart.source} :=
+      northChart.open_source.preimage (continuous_snd.comp continuous_subtype_val)
+    have hm : q ∈ {q : ColumnIncidence | q.val.2 ∈ northChart.source} := by
+      show q.val.2 ∈ northChart.source
+      rw [northChart_source]; exact (mem_range_projectiveNorth _).2 h
+    have hev : columnInv =ᶠ[𝓝 q] fun q =>
+        chart₁ ![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1] := by
+      filter_upwards [hO.mem_nhds hm] with q' hq'
+      have : q'.val.2.rep 1 ≠ 0 := by
+        have : q'.val.2 ∈ range projectiveNorth := by rw [← northChart_source]; exact hq'
+        exact (mem_range_projectiveNorth _).1 this
+      exact columnInv_eq₁ q' this
+    refine ContinuousAt.congr ?_ hev.symm
+    exact (twoChartManifold.2.2.2.1.continuous.continuousAt).comp
+      ((hcoords northChart 1).continuousAt (hO.mem_nhds hm))
+
+/-- The two-chart carrier is homeomorphic to the column incidence variety. -/
+def columnHomeo : TwoChartSpace ≃ₜ ColumnIncidence where
+  toFun := columnLift
+  invFun := columnInv
+  left_inv z := columnLift_injective (columnLift_columnInv (columnLift z))
+  right_inv := columnLift_columnInv
+  continuous_toFun := Glue.continuous_lift _ _ _ continuous_columnNorth continuous_columnSouth
+  continuous_invFun := continuous_columnInv
+
+end IncidenceHomeo
+
+/-- The complex structure of the column incidence variety, from the two charts. -/
+def columnAtlas : Atlas (Fin 3 → ℂ) ColumnIncidence :=
+  ⟨by letI := twoChartAtlas.charts; exact ManifoldAtlasTransport.chartedSpace columnHomeo, by
+    let _ := twoChartAtlas.charts
+    have := twoChartAtlas.manifold
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℂ, Fin 3 → ℂ) 1 columnHomeo⟩
+
+theorem columnHomeo_bihol : Bihol twoChartAtlas.charts columnAtlas.charts columnHomeo := by
+  let _ := twoChartAtlas.charts
+  have := twoChartAtlas.manifold
+  let _ : ChartedSpace (Fin 3 → ℂ) ColumnIncidence := columnAtlas.charts
+  obtain ⟨D, hD⟩ := ComplexManifold.transport_biholomorph (E := Fin 3 → ℂ) columnHomeo
+  refine ⟨?_, ?_⟩
+  · have h := D.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph, hD] at h
+    exact h
+  · have h := D.symm.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph_symm, hD] at h
+    exact h
+
+/-- **The column incidence variety is the two-chart threefold.** -/
+def incidenceComparison : {e : TwoChartSpace ≃ₜ ColumnIncidence //
+    Bihol twoChartAtlas.charts columnAtlas.charts e ∧
+    e ∘ chart₀ = columnNorth ∧ e ∘ chart₁ = columnSouth} :=
+  ⟨columnHomeo, columnHomeo_bihol, rfl, rfl⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section IncidenceHolomorphy
+
+attribute [local instance] matSelfCharted
+
+/-- A map out of the two-chart carrier is holomorphic when it is holomorphic in both charts. -/
+theorem twoChart_holomorphic_of_charts {F H N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace H] (I : ModelWithCorners ℂ F H) [TopologicalSpace N] [ChartedSpace H N]
+    (G : TwoChartSpace → N)
+    (h0 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) I 1 (G ∘ chart₀))
+    (h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) I 1 (G ∘ chart₁)) :
+    letI := twoChartAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) I 1 G := by
+  letI := twoChartAtlas.charts
+  intro z
+  have hz : z ∈ range chart₀ ∪ range chart₁ := twoChartManifold.2.2.2.2.2.2.1 ▸ mem_univ z
+  rcases hz with ⟨x, rfl⟩ | ⟨y, rfl⟩
+  · have hx := chart₀_localDiffeomorph x
+    have hev : G =ᶠ[𝓝 (chart₀ x)] (G ∘ chart₀) ∘ hx.localInverse := by
+      filter_upwards [hx.localInverse_eventuallyEq_right] with w hw
+      simp only [comp_apply] at hw ⊢
+      rw [hw]; rfl
+    exact ((h0 _).comp _ hx.localInverse_contMDiffAt).congr_of_eventuallyEq hev
+  · have hy := chart₁_localDiffeomorph y
+    have hev : G =ᶠ[𝓝 (chart₁ y)] (G ∘ chart₁) ∘ hy.localInverse := by
+      filter_upwards [hy.localInverse_eventuallyEq_right] with w hw
+      simp only [comp_apply] at hw ⊢
+      rw [hw]; rfl
+    exact ((h1 _).comp _ hy.localInverse_contMDiffAt).congr_of_eventuallyEq hev
+
+theorem contMDiff_columnChart₁' :
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1
+      (fun x => (columnMatrix₁ x, projectiveNorth (x 0))) :=
+  contMDiff_pair contDiff_columnMatrix₁ contMDiff_projectiveNorth_coord
+
+/-- The inclusion of the column incidence variety into `Mat × ℙ¹`. -/
+def columnInclusion (q : ColumnIncidence) : Mat × Line := (q.val.1.val, q.val.2)
+
+theorem columnInclusion_holomorphic :
+    letI := columnAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1 columnInclusion := by
+  let _ := columnAtlas.charts
+  let _ := twoChartAtlas.charts
+  have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) (𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)) 1
+      (columnInclusion ∘ columnHomeo) :=
+    twoChart_holomorphic_of_charts _ _ contMDiff_columnChart₀ contMDiff_columnChart₁'
+  have h2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 columnHomeo.symm := columnHomeo_bihol.2
+  have := h1.comp h2
+  convert this using 1
+  funext q
+  simp
+
+theorem columnNorth_holomorphic :
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts columnNorth :=
+  hol_comp _ _ _ twoChartManifold.2.2.2.2.1 columnHomeo_bihol.1
+
+theorem columnSouth_holomorphic :
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts columnSouth :=
+  hol_comp _ _ _ twoChartManifold.2.2.2.2.2.1 columnHomeo_bihol.1
+
+/-- A holomorphic function on an open subset of the incidence variety extends holomorphically to
+a neighbourhood in `Mat × ℙ¹` of each point of a chart domain. -/
+theorem columnIncidence_localExtension (c : OpenPartialHomeomorph Line ℂ) (hc : c ∈ atlas ℂ Line)
+    (i : Fin 2) (φ : (Fin 3 → ℂ) → ColumnIncidence)
+    (hφ : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts φ)
+    (hinv : ∀ q : ColumnIncidence, q.val.2 ∈ c.source →
+      φ ![c q.val.2, q.val.1.val i 0, q.val.1.val i 1] = q)
+    (U : Opens ColumnIncidence) (t : U → ℂ)
+    (ht : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 t)
+    (q : U) (hq : q.val.val.2 ∈ c.source) :
+    ∃ W : Set (Mat × Line), IsOpen W ∧ columnInclusion q.val ∈ W ∧ ∃ H : Mat × Line → ℂ,
+      HolOn ambientIncidenceAtlas.charts (inferInstance : ChartedSpace ℂ ℂ) H W ∧
+      ∀ q' : U, columnInclusion q'.val ∈ W → H (columnInclusion q'.val) = t q' := by
+  classical
+  letI := columnAtlas.charts
+  haveI := columnAtlas.manifold
+  have hφc : Continuous φ := hφ.continuous
+  let O : Opens (Fin 3 → ℂ) := ⟨φ ⁻¹' U, U.isOpen.preimage hφc⟩
+  let T : (Fin 3 → ℂ) → ℂ := fun x => if hx : φ x ∈ U then t ⟨φ x, hx⟩ else 0
+  have hT : ContDiffOn ℂ 1 T O := by
+    have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1
+        (fun w : O => (⟨φ w.val, w.property⟩ : U)) :=
+      (ComplexManifold.holomorphic_into_open_iff U _).2 (hφ.comp contMDiff_subtype_val)
+    have hres : (fun w : O => T w.val) = t ∘ fun w : O => (⟨φ w.val, w.property⟩ : U) :=
+      funext fun w => dif_pos w.property
+    have hc' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun w : O => T w.val) := by
+      rw [hres]; exact ht.comp hρ
+    intro w hw
+    have h1 : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun w : O => T w.val) ⟨w, hw⟩ := hc' _
+    rw [contMDiffAt_subtype_iff] at h1
+    exact (contMDiffAt_iff_contDiffAt.1 h1).contDiffWithinAt
+  obtain ⟨hO, hH⟩ := holOn_of_chart c hc i T O O.isOpen hT
+  refine ⟨_, hO, ⟨hq, ?_⟩, _, hH, fun q' hq' => ?_⟩
+  · show φ ![c q.val.val.2, q.val.val.1.val i 0, q.val.val.1.val i 1] ∈ U
+    rw [hinv q.val hq]; exact q.property
+  · have hq'' := hinv q'.val hq'.1
+    show T ![c q'.val.val.2, q'.val.val.1.val i 0, q'.val.val.1.val i 1] = t q'
+    have hm : φ ![c q'.val.val.2, q'.val.val.1.val i 0, q'.val.val.1.val i 1] ∈ U := by
+      rw [hq'']; exact q'.property
+    simp only [T, dif_pos hm]
+    congr 1
+    exact Subtype.ext hq''
+
+end IncidenceHolomorphy
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section SheafComparison
+
+attribute [local instance] matSelfCharted
+
+theorem rep_ne_zero_of_mem_southChart {l : Line} (h : l ∈ southChart.source) : l.rep 0 ≠ 0 := by
+  rw [southChart_source] at h; exact (mem_range_projectiveSouth _).1 h
+
+theorem rep_ne_zero_of_mem_northChart {l : Line} (h : l ∈ northChart.source) : l.rep 1 ≠ 0 := by
+  rw [northChart_source] at h; exact (mem_range_projectiveNorth _).1 h
+
+theorem mem_southChart_or_northChart (l : Line) : l ∈ southChart.source ∨ l ∈ northChart.source := by
+  rw [southChart_source, northChart_source]
+  rcases mem_range_projectiveNorth_or_south l with h | h
+  · exact Or.inr h
+  · exact Or.inl h
+
+/-- **The sheaf of the incidence manifold is the reduced sheaf of the incidence variety.** -/
+def columnSheafComparison :
+    {e : ReducedAnalytic.EvaluatedIso (ReducedAnalytic.manifoldEvaluated columnAtlas)
+      ambientIncidenceEvaluated // ∀ x, e.iso.hom.base x = incidenceCarrierEquiv x} := by
+  classical
+  let Inc : Set (Mat × Line) := {p | LinearMap.range (Matrix.toLin' p.1) ≤ p.2.submodule}
+  let mA := manifoldModel columnAtlas
+  let mB : FunctionModel ambientIncidenceEvaluated := manifoldSubsetModel ambientIncidenceAtlas Inc
+  have hS : southChart ∈ atlas ℂ Line := Or.inr rfl
+  have hN : northChart ∈ atlas ℂ Line := Or.inl rfl
+  refine ⟨EvaluatedIso.ofModels mA mB incidenceCarrierEquiv ?_ ?_, fun x => rfl⟩
+  · intro V s
+    letI := columnAtlas.charts
+    haveI := columnAtlas.manifold
+    let U : Opens ColumnIncidence :=
+      (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated columnAtlas).Space)
+        (Y := ambientIncidenceEvaluated.Space) incidenceCarrierEquiv).hom).obj V
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1
+        (fun y : U => s.val ⟨incidenceCarrierEquiv y.val, y.property⟩) := by
+      intro y
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨incidenceCarrierEquiv y.val, y.property⟩
+      have hH' := (holOn_ambient_iff H W).1 hH
+      have hc : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H (columnInclusion y'.val)) y :=
+        (hH'.contMDiffAt (hW.mem_nhds hyW)).comp y
+          ((columnInclusion_holomorphic y.val).comp y (contMDiff_subtype_val y))
+      refine hc.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | columnInclusion y'.val ∈ W} :=
+        hW.preimage (columnInclusion_holomorphic.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨incidenceCarrierEquiv y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨incidenceCarrierEquiv y.val, y.property⟩,
+      contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro V t
+    letI := columnAtlas.charts
+    haveI := columnAtlas.manifold
+    let U : Opens ColumnIncidence :=
+      (Opens.map (TopCat.isoOfHomeo (X := (manifoldEvaluated columnAtlas).Space)
+        (Y := ambientIncidenceEvaluated.Space) incidenceCarrierEquiv).hom).obj V
+    let tf : U → ℂ := mA.val _ t
+    have ht : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      have h' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) ∞ tf := t.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    have hmem : ∀ z : V, incidenceCarrierEquiv.symm z.val ∈ U := fun z => by
+      show incidenceCarrierEquiv (incidenceCarrierEquiv.symm z.val) ∈ V
+      have := incidenceCarrierEquiv.apply_symm_apply z.val
+      exact this ▸ z.property
+    let sf : V → ℂ := fun z => tf ⟨incidenceCarrierEquiv.symm z.val, hmem z⟩
+    have hsf : sf ∈ manifoldSectionRing ambientIncidenceAtlas Inc V := fun z => by
+      let q : U := ⟨incidenceCarrierEquiv.symm z.val, hmem z⟩
+      have key : ∀ (c : OpenPartialHomeomorph Line ℂ) (hc : c ∈ atlas ℂ Line) (i : Fin 2)
+          (φ : (Fin 3 → ℂ) → ColumnIncidence)
+          (hφ : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts φ)
+          (hinv : ∀ q : ColumnIncidence, q.val.2 ∈ c.source →
+            φ ![c q.val.2, q.val.1.val i 0, q.val.1.val i 1] = q),
+          q.val.val.2 ∈ c.source →
+          ∃ W : Set (Mat × Line), IsOpen W ∧ z.val.val ∈ W ∧ ∃ H : Mat × Line → ℂ,
+            HolOn ambientIncidenceAtlas.charts (inferInstance : ChartedSpace ℂ ℂ) H W ∧
+            ∀ z' : V, z'.val.val ∈ W → H z'.val.val = sf z' := by
+        intro c hc i φ hφ hinv hq
+        obtain ⟨W, hW, hqW, H, hH, he⟩ :=
+          columnIncidence_localExtension c hc i φ hφ hinv U tf ht q hq
+        exact ⟨W, hW, hqW, H, hH, fun z' hz' => he ⟨incidenceCarrierEquiv.symm z'.val, hmem z'⟩ hz'⟩
+      rcases mem_southChart_or_northChart q.val.val.2 with h | h
+      · exact key southChart hS 0 columnNorth columnNorth_holomorphic
+          (fun q hq => columnNorth_inv q (rep_ne_zero_of_mem_southChart hq)) h
+      · exact key northChart hN 1 columnSouth columnSouth_holomorphic
+          (fun q hq => columnSouth_inv q (rep_ne_zero_of_mem_northChart hq)) h
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show tf y = tf ⟨incidenceCarrierEquiv.symm (incidenceCarrierEquiv y.val), _⟩
+    exact congrArg tf (Subtype.ext (incidenceCarrierEquiv.symm_apply_apply y.val).symm)
+
+end SheafComparison
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The projection of the incidence variety to the node. -/
+def columnProjection (p : ColumnIncidence) : Node := p.val.1
+
+section Projection
+
+attribute [local instance] matSelfCharted
+
+/-- **The resolution map is holomorphic**, as a morphism of evaluated spaces. -/
+def columnProjectionHol :
+    {f : ReducedAnalytic.EvaluatedMap (ReducedAnalytic.manifoldEvaluated columnAtlas) nodeEvaluated //
+      ∀ x, f.map.base x = columnProjection x} := by
+  classical
+  let mA := manifoldModel columnAtlas
+  let mB : FunctionModel nodeEvaluated := subsetModel {A : Mat | A.det = 0}
+  have hc : Continuous columnProjection := continuous_fst.comp continuous_subtype_val
+  let F : (manifoldEvaluated columnAtlas).Space ⟶ nodeEvaluated.Space :=
+    TopCat.ofHom ⟨columnProjection, hc⟩
+  refine ⟨EvaluatedMap.ofModels mA mB F ?_ ?_, fun x => rfl⟩
+  · intro V s
+    letI := columnAtlas.charts
+    haveI := columnAtlas.manifold
+    let U : Opens ColumnIncidence := (Opens.map F).obj V
+    have hmat : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun q : ColumnIncidence => q.val.1.val) :=
+      contMDiff_fst.comp columnInclusion_holomorphic
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1
+        (fun y : U => s.val ⟨F y.val, y.property⟩) := by
+      intro y
+      obtain ⟨W, hW, hyW, H, hH, he⟩ := s.property ⟨F y.val, y.property⟩
+      have hc' : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => H y'.val.val.1.val) y :=
+        ((hH.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y
+          ((hmat y.val).comp y (contMDiff_subtype_val y))
+      refine hc'.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | y'.val.val.1.val ∈ W} :=
+        hW.preimage (hmat.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨F y'.val, y'.property⟩ hy').symm
+    exact ⟨by exact ⟨fun y => s.val ⟨F y.val, y.property⟩, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro y a ha
+    exact (evaluateStalk_isUnit_iff {A : Mat | A.det = 0} y a).2 ha
+
+end Projection
+
+theorem columnProjection_charts :
+    (∀ x, (columnProjection (columnNorth x)).val = columnMatrix₀ x) ∧
+    ∀ x, (columnProjection (columnSouth x)).val = columnMatrix₁ x := by constructor <;> intro x <;> rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section NodeModel
+
+/-- The entries of a `2 × 2` matrix as a vector. -/
+def matVec (A : Mat) : Fin 4 → ℂ := ![A 0 0, A 0 1, A 1 0, A 1 1]
+
+/-- The `2 × 2` matrix with given entries. -/
+def vecMat (y : Fin 4 → ℂ) : Mat := !![y 0, y 1; y 2, y 3]
+
+theorem vecMat_matVec (A : Mat) : vecMat (matVec A) = A := by
+  ext i j; fin_cases i <;> fin_cases j <;> rfl
+
+theorem matVec_vecMat (y : Fin 4 → ℂ) : matVec (vecMat y) = y := by
+  funext i; fin_cases i <;> rfl
+
+theorem contDiff_matVec : ContDiff ℂ ⊤ matVec := by
+  refine contDiff_pi.2 fun m => ?_
+  fin_cases m
+  · exact contDiff_entry 0 0
+  · exact contDiff_entry 0 1
+  · exact contDiff_entry 1 0
+  · exact contDiff_entry 1 1
+
+theorem contDiff_vecMat : ContDiff ℂ ⊤ vecMat :=
+  contDiff_mat_of fun i j => by
+    fin_cases i <;> fin_cases j <;> simp [vecMat] <;> exact contDiff_apply ℂ ℂ _
+
+/-- The node as a zero model in `ℂ⁴`. -/
+def nodeZeroModel : ZeroModel where
+  dimension := 4
+  equations := 1
+  domain := ⊤
+  defining y := ![y 0 * y 3 - y 1 * y 2]
+  holomorphic := by
+    refine (contDiff_pi.2 fun m => ?_).contDiffOn
+    fin_cases m
+    simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_fin_one]
+    fun_prop
+
+theorem mem_nodeZeroModel_iff (A : Mat) : matVec A ∈ nodeZeroModel.support ↔ A.det = 0 := by
+  show (matVec A ∈ (⊤ : Opens (Fin 4 → ℂ)) ∧
+    (![matVec A 0 * matVec A 3 - matVec A 1 * matVec A 2] : Fin 1 → ℂ) = 0) ↔ _
+  rw [Matrix.det_fin_two]
+  constructor
+  · rintro ⟨-, h⟩
+    simpa [matVec] using congrFun h 0
+  · intro h
+    refine ⟨trivial, ?_⟩
+    funext m; fin_cases m
+    simpa [matVec] using h
+
+theorem det_vecMat_of_mem (y : nodeZeroModel.support) : (vecMat y.val).det = 0 := by
+  have hy := y.property
+  rw [← matVec_vecMat y.val] at hy
+  exact (mem_nodeZeroModel_iff _).1 hy
+
+/-- The node is homeomorphic to its zero model. -/
+def nodeHomeo : (nodeEvaluated.restrict ⊤).Space ≃ₜ nodeZeroModel.support where
+  toFun p := ⟨matVec p.val.val, (mem_nodeZeroModel_iff _).2 p.val.property⟩
+  invFun y := ⟨⟨vecMat y.val, det_vecMat_of_mem y⟩, trivial⟩
+  left_inv p := Subtype.ext (Subtype.ext (vecMat_matVec _))
+  right_inv y := Subtype.ext (matVec_vecMat _)
+  continuous_toFun := Continuous.subtype_mk (contDiff_matVec.continuous.comp
+    (continuous_subtype_val.comp continuous_subtype_val)) _
+  continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk
+    (contDiff_vecMat.continuous.comp continuous_subtype_val) _) _
+
+end NodeModel
+
+theorem node_isReducedAnalytic : ReducedAnalytic.IsReducedAnalytic nodeEvaluated := by
+  classical
+  refine ⟨inferInstanceAs (T2Space {A : Mat // A.det = 0}),
+    @TopologicalSpace.Subtype.secondCountableTopology Mat _ {A : Mat | A.det = 0}
+      (inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → ℂ))), fun x => ?_⟩
+  refine ⟨⊤, trivial, nodeZeroModel, ⟨?_⟩⟩
+  let mA := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated) ⊤
+  let mB := subsetModel nodeZeroModel.support
+  let FU : Opens (nodeEvaluated.restrict ⊤).Space ⥤ Opens nodeEvaluated.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      ((⊤ : Opens nodeEvaluated.Space).isOpen.isOpenEmbedding_subtypeVal
+        (X := nodeEvaluated.Space)).isOpenMap
+  refine EvaluatedIso.ofModels mA mB nodeHomeo ?_ ?_
+  · intro V s
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict ⊤).Space)
+      (Y := (evaluatedSubset nodeZeroModel.support).Space) nodeHomeo).hom).obj V
+    have hpt : ∀ z : FU.obj P, ∃ a : (nodeEvaluated.restrict ⊤).Space, a ∈ P ∧ a.val = z.val :=
+      fun z => z.property
+    have hmem : ∀ z : FU.obj P,
+        (⟨matVec z.val.val, (mem_nodeZeroModel_iff _).2 z.val.property⟩ : nodeZeroModel.support) ∈ V :=
+      fun z => by
+        obtain ⟨a, ha, haz⟩ := hpt z
+        have : nodeHomeo a = ⟨matVec z.val.val, (mem_nodeZeroModel_iff _).2 z.val.property⟩ :=
+          Subtype.ext (congrArg (fun w : nodeEvaluated.Space => matVec w.val) haz)
+        exact this ▸ ha
+    let tf : FU.obj P → ℂ := fun z =>
+      s.val ⟨⟨matVec z.val.val, (mem_nodeZeroModel_iff _).2 z.val.property⟩, hmem z⟩
+    have htf : tf ∈ sectionRing {A : Mat | A.det = 0} (FU.obj P) := fun z => by
+      obtain ⟨W, hW, hzW, h, hh, he⟩ := s.property
+        ⟨⟨matVec z.val.val, (mem_nodeZeroModel_iff _).2 z.val.property⟩, hmem z⟩
+      exact ⟨matVec ⁻¹' W, hW.preimage contDiff_matVec.continuous, hzW, h ∘ matVec,
+        hh.comp (contDiff_matVec.of_le le_top).contDiffOn (fun _ h => h),
+        fun z' hz' => he ⟨⟨matVec z'.val.val, (mem_nodeZeroModel_iff _).2 z'.val.property⟩,
+          hmem z'⟩ hz'⟩
+    exact ⟨⟨tf, htf⟩, rfl⟩
+  · intro V t
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict ⊤).Space)
+      (Y := (evaluatedSubset nodeZeroModel.support).Space) nodeHomeo).hom).obj V
+    have hP : ∀ w : V, nodeHomeo.symm w.val ∈ P := fun w => by
+      show nodeHomeo (nodeHomeo.symm w.val) ∈ V
+      have := nodeHomeo.apply_symm_apply w.val
+      exact this ▸ w.property
+    let pt : V → FU.obj P := fun w => ⟨(nodeHomeo.symm w.val).val, ⟨_, hP w, rfl⟩⟩
+    let tv : FU.obj P → ℂ := fun z => t.val z
+    let sf : V → ℂ := fun w => tv (pt w)
+    have hsf : sf ∈ sectionRing (nodeZeroModel.support) V := fun w => by
+      obtain ⟨W, hW, hwW, g, hg, he⟩ := t.property (pt w)
+      exact ⟨vecMat ⁻¹' W, hW.preimage contDiff_vecMat.continuous, hwW, g ∘ vecMat,
+        hg.comp (contDiff_vecMat.of_le le_top).contDiffOn (fun _ h => h),
+        fun w' hw' => he (pt w') hw'⟩
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show tv ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩ = tv (pt ⟨nodeHomeo y.val, y.property⟩)
+    congr 1
+    apply Subtype.ext
+    show y.val.val = (nodeHomeo.symm (nodeHomeo y.val)).val
+    rw [nodeHomeo.symm_apply_apply]
 
 end ComplexGeometry.Conifold

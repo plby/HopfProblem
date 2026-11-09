@@ -90,6 +90,41 @@ inverse comes from the injectivity theorem of B01 (`bijective_mfderiv_of_injecti
 neither Hausdorffness nor second countability). The transported case uses the differential of the
 open embedding along the zero section and the local inverses of the embedding.
 
+### B04 — N04a–N04m → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (92, including generated structure constructors and projections): the reduced sheaf of a
+subset of a normed space (`sectionRing`, `presheaf`, `sheaf`), the stalk comparison with the
+ambient stalk modulo the vanishing ideal, evaluation of germs and local reduced stalks, zero
+models, evaluated spaces, maps and isomorphisms, holomorphic maps and pullbacks of subsets, the
+manifold sheaf comparison and transport of evaluated spaces, reduced analytic spaces, smooth points
+and `smoothTangent`, the node and its reducedness, the column incidence variety (closedness, its
+reduced structure as a subset of `Mat × ℙ¹`, its two charts and their isomorphisms, the atlas and
+its identification with the two-chart threefold, the sheaf comparison, the holomorphic projection).
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` — `Build completed
+successfully`; `lake.sh build Lib.AxiomAudit` — `Build completed successfully`. Signature
+comparison: 70 typed comparisons + 4 structures (textual) pass; an altered `smoothTangent` is
+rejected. `#print axioms` of the 92 outputs: `[propext, Classical.choice, Quot.sound]`.
+
+Proof-route notes:
+* The sheaf property of locally extendible functions is the sheaf property of a local predicate
+  (`TopCat.subpresheafToTypes.isSheaf`) after forgetting to types.
+* Isomorphisms of evaluated spaces are built from homeomorphisms and ring isomorphisms of sections
+  (`EvaluatedIso.ofSections`); for spaces whose sections are functions (`FunctionModel`: subsets,
+  manifolds, restrictions) it suffices that composition with the homeomorphism matches sections
+  in both directions (`EvaluatedIso.ofModels`, and `EvaluatedMap.ofModels` for morphisms, the local
+  condition coming from "a germ is a unit iff its value is nonzero"). Compatibility of the inverse
+  with evaluation is automatic (`EvaluatedIso.ofHom`).
+* `smoothTangent`: the parametrization is read off from the coordinate sections pulled back along
+  the inverse isomorphism; a holomorphic left inverse near `x` comes from the coordinate sections of
+  `Ω` pulled back along the isomorphism, which gives injectivity of `dφ` and the curve statement by
+  the chain rule.
+* `Mat` carries the Frobenius norm of the header; its topology agrees with the matrix topology only
+  up to unfolding, so the chart computations on `Mat × ℙ¹` use a local instance `matSelfCharted`
+  and the identity `𝓘(ℂ, Mat × ℂ) = 𝓘(ℂ, Mat).prod 𝓘(ℂ, ℂ)` (`holOn_ambient_iff`).
+* `columnAtlas` is the two-chart structure transported along the homeomorphism
+  `TwoChartSpace ≃ ColumnIncidence` glued from the two charts (`columnHomeo`).
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

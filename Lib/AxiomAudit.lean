@@ -17650,3 +17650,190 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.transportedNormalIso
 #check @ComplexGeometry.Conifold.transportedNormalMap_derivative
 #print axioms ComplexGeometry.Conifold.transportedNormalMap_derivative
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.ReducedAnalytic.LocallyExtendible
+#print axioms ComplexGeometry.ReducedAnalytic.LocallyExtendible
+#check @ComplexGeometry.ReducedAnalytic.sectionRing
+#print axioms ComplexGeometry.ReducedAnalytic.sectionRing
+#check @ComplexGeometry.ReducedAnalytic.restrict
+#print axioms ComplexGeometry.ReducedAnalytic.restrict
+#check @ComplexGeometry.ReducedAnalytic.presheaf
+#print axioms ComplexGeometry.ReducedAnalytic.presheaf
+#check @ComplexGeometry.ReducedAnalytic.presheaf_isSheaf
+#print axioms ComplexGeometry.ReducedAnalytic.presheaf_isSheaf
+#check @ComplexGeometry.ReducedAnalytic.sheaf
+#print axioms ComplexGeometry.ReducedAnalytic.sheaf
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction
+#check @ComplexGeometry.ReducedAnalytic.vanishingIdeal
+#print axioms ComplexGeometry.ReducedAnalytic.vanishingIdeal
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction_surjective
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction_surjective
+#check @ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv
+#print axioms ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv
+#check @ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv_mk
+#print axioms ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv_mk
+#check @ComplexGeometry.ReducedAnalytic.ambientTrace
+#print axioms ComplexGeometry.ReducedAnalytic.ambientTrace
+#check @ComplexGeometry.ReducedAnalytic.ambientSectionRestriction
+#print axioms ComplexGeometry.ReducedAnalytic.ambientSectionRestriction
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction_germ
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction_germ
+#check @ComplexGeometry.ReducedAnalytic.vanishingIdeal_iff
+#print axioms ComplexGeometry.ReducedAnalytic.vanishingIdeal_iff
+#check @ComplexGeometry.ReducedAnalytic.evaluateStalk
+#print axioms ComplexGeometry.ReducedAnalytic.evaluateStalk
+#check @ComplexGeometry.ReducedAnalytic.evaluateStalk_germ
+#print axioms ComplexGeometry.ReducedAnalytic.evaluateStalk_germ
+#check @ComplexGeometry.ReducedAnalytic.localReducedStalk
+#print axioms ComplexGeometry.ReducedAnalytic.localReducedStalk
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.support
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.support
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.Space
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.Space
+#check @ComplexGeometry.ReducedAnalytic.zeroModelTopology
+#print axioms ComplexGeometry.ReducedAnalytic.zeroModelTopology
+#check @ComplexGeometry.ReducedAnalytic.locallyRingedSpace
+#print axioms ComplexGeometry.ReducedAnalytic.locallyRingedSpace
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.Space
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.Space
+#check @ComplexGeometry.ReducedAnalytic.evaluatedSubset
+#print axioms ComplexGeometry.ReducedAnalytic.evaluatedSubset
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.restrict
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.restrict
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.mk
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.mk
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.dimension
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.dimension
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.equations
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.equations
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.domain
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.domain
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.defining
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.defining
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.holomorphic
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.holomorphic
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.ringed
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.ringed
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.evaluate
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.evaluate
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.map
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.map
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.evaluation
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.evaluation
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.iso
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.iso
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_hom
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_hom
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_inv
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_inv
+#check @ComplexGeometry.ReducedAnalytic.Hol
+#print axioms ComplexGeometry.ReducedAnalytic.Hol
+#check @ComplexGeometry.ReducedAnalytic.pullback
+#print axioms ComplexGeometry.ReducedAnalytic.pullback
+#check @ComplexGeometry.ReducedAnalytic.Bihol
+#print axioms ComplexGeometry.ReducedAnalytic.Bihol
+#check @ComplexGeometry.ReducedAnalytic.hol_comp
+#print axioms ComplexGeometry.ReducedAnalytic.hol_comp
+#check @ComplexGeometry.ReducedAnalytic.pullback_comp
+#print axioms ComplexGeometry.ReducedAnalytic.pullback_comp
+#check @ComplexGeometry.ReducedAnalytic.hol_id
+#print axioms ComplexGeometry.ReducedAnalytic.hol_id
+#check @ComplexGeometry.ReducedAnalytic.pullback_id
+#print axioms ComplexGeometry.ReducedAnalytic.pullback_id
+#check @ComplexGeometry.ReducedAnalytic.manifoldEvaluated
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldEvaluated
+#check @ComplexGeometry.ReducedAnalytic.manifoldSheafComparison
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSheafComparison
+#check @ComplexGeometry.ReducedAnalytic.manifoldSheafComparison_base
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSheafComparison_base
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluated
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluated
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluatedIso
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluatedIso
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluatedIso_base
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluatedIso_base
+#check @ComplexGeometry.ReducedAnalytic.IsReducedAnalytic
+#print axioms ComplexGeometry.ReducedAnalytic.IsReducedAnalytic
+#check @ComplexGeometry.ReducedAnalytic.Smooth
+#print axioms ComplexGeometry.ReducedAnalytic.Smooth
+#check @ComplexGeometry.ReducedAnalytic.singularLocus
+#print axioms ComplexGeometry.ReducedAnalytic.singularLocus
+#check @ComplexGeometry.ReducedAnalytic.PointedGermIso
+#print axioms ComplexGeometry.ReducedAnalytic.PointedGermIso
+#check @ComplexGeometry.ReducedAnalytic.smoothTangent
+#print axioms ComplexGeometry.ReducedAnalytic.smoothTangent
+#check @ComplexGeometry.Conifold.Mat
+#print axioms ComplexGeometry.Conifold.Mat
+#check @ComplexGeometry.Conifold.Node
+#print axioms ComplexGeometry.Conifold.Node
+#check @ComplexGeometry.Conifold.nodeEvaluated
+#print axioms ComplexGeometry.Conifold.nodeEvaluated
+#check @ComplexGeometry.Conifold.node_isReducedAnalytic
+#print axioms ComplexGeometry.Conifold.node_isReducedAnalytic
+#check @ComplexGeometry.Conifold.ColumnIncidence
+#print axioms ComplexGeometry.Conifold.ColumnIncidence
+#check @ComplexGeometry.Conifold.columnIncidence_closed
+#print axioms ComplexGeometry.Conifold.columnIncidence_closed
+#check @ComplexGeometry.ReducedAnalytic.manifoldSectionRing
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSectionRing
+#check @ComplexGeometry.ReducedAnalytic.manifoldRestrict
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldRestrict
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubsetPresheaf
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubsetPresheaf
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubset
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubset
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubset_evaluateGerm
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubset_evaluateGerm
+#check @ComplexGeometry.Conifold.AmbientColumnIncidence
+#print axioms ComplexGeometry.Conifold.AmbientColumnIncidence
+#check @ComplexGeometry.Conifold.ambientIncidenceAtlas
+#print axioms ComplexGeometry.Conifold.ambientIncidenceAtlas
+#check @ComplexGeometry.Conifold.ambientIncidenceEvaluated
+#print axioms ComplexGeometry.Conifold.ambientIncidenceEvaluated
+#check @ComplexGeometry.Conifold.incidenceCarrierEquiv
+#print axioms ComplexGeometry.Conifold.incidenceCarrierEquiv
+#check @ComplexGeometry.Conifold.columnMatrix₀
+#print axioms ComplexGeometry.Conifold.columnMatrix₀
+#check @ComplexGeometry.Conifold.columnNorth
+#print axioms ComplexGeometry.Conifold.columnNorth
+#check @ComplexGeometry.Conifold.columnNorthOpen
+#print axioms ComplexGeometry.Conifold.columnNorthOpen
+#check @ComplexGeometry.Conifold.columnNorthIso
+#print axioms ComplexGeometry.Conifold.columnNorthIso
+#check @ComplexGeometry.Conifold.columnMatrix₁
+#print axioms ComplexGeometry.Conifold.columnMatrix₁
+#check @ComplexGeometry.Conifold.columnSouth
+#print axioms ComplexGeometry.Conifold.columnSouth
+#check @ComplexGeometry.Conifold.columnSouthOpen
+#print axioms ComplexGeometry.Conifold.columnSouthOpen
+#check @ComplexGeometry.Conifold.columnSouthIso
+#print axioms ComplexGeometry.Conifold.columnSouthIso
+#check @ComplexGeometry.Conifold.columnAtlas
+#print axioms ComplexGeometry.Conifold.columnAtlas
+#check @ComplexGeometry.Conifold.incidenceComparison
+#print axioms ComplexGeometry.Conifold.incidenceComparison
+#check @ComplexGeometry.Conifold.columnSheafComparison
+#print axioms ComplexGeometry.Conifold.columnSheafComparison
+#check @ComplexGeometry.Conifold.columnProjection
+#print axioms ComplexGeometry.Conifold.columnProjection
+#check @ComplexGeometry.Conifold.columnProjectionHol
+#print axioms ComplexGeometry.Conifold.columnProjectionHol
+#check @ComplexGeometry.Conifold.columnProjection_charts
+#print axioms ComplexGeometry.Conifold.columnProjection_charts

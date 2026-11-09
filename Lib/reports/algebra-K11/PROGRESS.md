@@ -12,11 +12,13 @@ Signature transcript (exact Lean of all 242 records):
 - B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit 7bcd1098.
 - B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit b0315575.
 - B03 (N03a–N03f, 36 of 39 outputs) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` —
-  commit: see `git log` ("B03").
+  commit e119442b.
+- B04 (N04a–N04m) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit: see
+  `git log` ("B04").
 
 ## In progress
 
-- B04.
+- B05.
 
 ## Next
 
