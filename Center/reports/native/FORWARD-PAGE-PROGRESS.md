@@ -513,3 +513,18 @@ B-N12h, B-N12-criterion, B-N13c-restatement (one commit per boundary). A boundar
 - comprehensive gate green; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Parabolic criterion"
 - nothing — all nine boundaries done
 - HR items 10–14 (another seat)
+# Fixed cut A — 2026-11-09T10:03:33+01:00
+Branch `seat/stage6-fixed-cut-A` from center/native @ `00010019a` (verified at start). Ledger FP
+`d7c397ed533073a657a27db04997d75148745c8d5c76612f24b496e18a866c81`, HR
+`f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (both verified at start). Records:
+`grep -n '^### R13-F0'` … `'^### R13-F2b'`, `'^### N06c'`, `'^### N06b'` in the FP ledger. Mathematics: memo R13 §3.5
+with its Stage-2 review §3; textbook P012b/P012c. Order: B-R13-F0, B-R13-F1, B-R13-F2a, B-R13-F2b, N06c, N06b.
+Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/gen_probe.py`.
+## Done
+- B-R13-F0 (13/13 outputs, `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean`, registered in `Lib.lean`)
+## In progress
+- B-R13-F1
+## Next
+- B-R13-F2a, B-R13-F2b, N06c, N06b
+## Blocked
+- nothing
