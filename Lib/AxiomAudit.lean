@@ -17723,6 +17723,21 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.exists_local_lift_of_exact
 #check @TopCat.Sheaf.exists_local_cone_primitive
 #print axioms TopCat.Sheaf.exists_local_cone_primitive
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary` (forward-page N08d) -/
+#check @CochainComplex.mappingCone.shiftedHom_comp_triangle_mor₃
+#print axioms CochainComplex.mappingCone.shiftedHom_comp_triangle_mor₃
+#check @CochainComplex.mappingCone.equivHomShift_symm_liftCocycle_comp_descShortComplex
+#print axioms CochainComplex.mappingCone.equivHomShift_symm_liftCocycle_comp_descShortComplex
+#check @DerivedCategory.shiftedHom_map_comp_triangleOfSESδ
+#print axioms DerivedCategory.shiftedHom_map_comp_triangleOfSESδ
+#check @CategoryTheory.InjectiveResolution.shortExact_hom'
+#print axioms CategoryTheory.InjectiveResolution.shortExact_hom'
+#check @CategoryTheory.InjectiveResolution.extMk_comp_extClass
+#print axioms CategoryTheory.InjectiveResolution.extMk_comp_extClass
+#check @CategoryTheory.Abelian.extConnecting_apply
+#print axioms CategoryTheory.Abelian.extConnecting_apply
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere

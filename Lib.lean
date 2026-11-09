@@ -616,6 +616,7 @@ import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
 import Lib.Topology.Sheaves.Cohomology.Cech.TotalComparison
 import Lib.Topology.Sheaves.LocalExactness
 import Lib.Topology.Sheaves.Cohomology.Cech.Hypercohomology
+import Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
