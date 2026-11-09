@@ -810,21 +810,19 @@ theorem constantEval_restrict (A : AddCommGrpCat) (x : B) (W W' : Opens B) (h : 
   rw [constantEval_apply, constantEval_apply]
   exact TopCat.ConstantSheaf.sectionValue_restrict (X := TopCat.of B) (A := A) (homOfLE h) z ⟨x, hx⟩
 
-/-- The tensor product of two additive maps into a tensor product over `ℤ`. -/
-def tensorAddHom {M N U V : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup U] [Module ℤ U]
-    [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) : M ⊗[ℤ] N →+ U ⊗[ℤ] V :=
-  TensorProduct.liftAddHom
-    { toFun := fun m => ((TensorProduct.mk ℤ U V (a m)).toAddMonoidHom).comp b
-      map_zero' := by ext n; simp
-      map_add' := fun m m' => by ext n; simp }
-    (fun r m n => by
-      change a (r • m) ⊗ₜ[ℤ] b n = a m ⊗ₜ[ℤ] b (r • n)
-      rw [map_zsmul, map_zsmul]
-      exact (map_zsmul (AddMonoidHom.mk' (fun u : U => u ⊗ₜ[ℤ] b n) fun u u' => TensorProduct.add_tmul u u' (b n)) r (a m)).trans
-        (map_zsmul (AddMonoidHom.mk' (fun v : V => a m ⊗ₜ[ℤ] v) fun v v' => TensorProduct.tmul_add (a m) v v') r (b n)).symm)
+/-- An additive map between `ℤ`-modules is `ℤ`-linear. -/
+def intLinear {M U : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup U] [Module ℤ U] (a : M →+ U) : M →ₗ[ℤ] U where
+  toFun := a
+  map_add' := map_add a
+  map_smul' r m := map_intCast_smul a ℤ ℤ r m
 
-theorem tensorAddHom_tmul {M N U V : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup U] [Module ℤ U]
-    [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) (m : M) (n : N) :
+/-- The tensor product of two additive maps into a tensor product over `ℤ`. -/
+def tensorAddHom {M N U V : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module ℤ N]
+    [AddCommGroup U] [Module ℤ U] [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) : M ⊗[ℤ] N →+ U ⊗[ℤ] V :=
+  (TensorProduct.map (intLinear a) (intLinear b)).toAddMonoidHom
+
+theorem tensorAddHom_tmul {M N U V : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module ℤ N]
+    [AddCommGroup U] [Module ℤ U] [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) (m : M) (n : N) :
     tensorAddHom a b (m ⊗ₜ[ℤ] n) = a m ⊗ₜ[ℤ] b n := rfl
 
 include hp in
@@ -873,6 +871,68 @@ theorem constantSection_local (A : AddCommGrpCat) (W : Opens B) (x : B) (hx : x 
   obtain ⟨y', hy', hyy'⟩ := y.property
   have : (⟨y.val, hW' y.property⟩ : W) = y' := Subtype.ext hyy'.symm
   rw [this]; exact hy'
+
+section LocalConstants
+
+variable {M : Type} [AddCommGroup M] [DistribMulAction G M]
+variable (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val)
+
+/-- The section with constant value `m` along the section `σ`. -/
+def localConst (W : Opens B) (hW : W ≤ W₀) (m : M) : equivariantSections (M := M) p hp W :=
+  (sectionTrivializationValues p hp W₀ σ hσ W hW).symm (LocallyConstant.const W m)
+
+theorem localConst_add (W : Opens B) (hW : W ≤ W₀) (m m' : M) :
+    localConst p hp W₀ σ hσ W hW (m + m') = localConst p hp W₀ σ hσ W hW m + localConst p hp W₀ σ hσ W hW m' := by
+  unfold localConst
+  rw [← map_add]
+  rfl
+
+theorem localConst_zero (W : Opens B) (hW : W ≤ W₀) :
+    localConst (M := M) p hp W₀ σ hσ W hW 0 = 0 := by
+  unfold localConst
+  exact map_zero _
+
+theorem localConst_values (W : Opens B) (hW : W ≤ W₀) (m : M) (x : W) :
+    sectionTrivializationValues p hp W₀ σ hσ W hW (localConst p hp W₀ σ hσ W hW m) x = m := by
+  unfold localConst
+  rw [AddEquiv.apply_symm_apply]; rfl
+
+theorem localConst_restrict (W W' : Opens B) (hW : W ≤ W₀) (h : W' ≤ W) (m : M) :
+    restrict (M := M) p hp h (localConst p hp W₀ σ hσ W hW m) = localConst p hp W₀ σ hσ W' (h.trans hW) m := by
+  apply (sectionTrivializationValues p hp W₀ σ hσ W' (h.trans hW)).injective
+  refine LocallyConstant.ext fun x => ?_
+  rw [localConst_values]
+  show (localConst p hp W₀ σ hσ W hW m).val ⟨σ ⟨x.val, _⟩, _⟩ = m
+  exact localConst_values p hp W₀ σ hσ W hW m ⟨x.val, h x.property⟩
+
+theorem localConst_eval (W : Opens B) (hW : W ≤ W₀) (m : M) (e : E) (he : p e ∈ W)
+    (hσe : σ ⟨p e, hW he⟩ = e) : (localConst p hp W₀ σ hσ W hW m).val ⟨e, he⟩ = m := by
+  have h : (localConst p hp W₀ σ hσ W hW m).val ⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ = m :=
+    localConst_values p hp W₀ σ hσ W hW m ⟨p e, he⟩
+  have hq : (⟨e, he⟩ : LiftedOpen p W) = ⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ :=
+    Subtype.ext hσe.symm
+  rw [hq]; exact h
+
+theorem local_eq_localConst (W : Opens B) (hW : W ≤ W₀) (a : equivariantSections (M := M) p hp W)
+    (x₀ : B) (hx₀ : x₀ ∈ W) :
+    ∃ (W' : Opens B) (h : W' ≤ W), x₀ ∈ W' ∧ restrict (M := M) p hp h a =
+      localConst p hp W₀ σ hσ W' (h.trans hW) (sectionTrivializationValues p hp W₀ σ hσ W hW a ⟨x₀, hx₀⟩) := by
+  set f := sectionTrivializationValues p hp W₀ σ hσ W hW a
+  let F : Set W := {y | f y = f ⟨x₀, hx₀⟩}
+  have hF : IsOpen F := f.isLocallyConstant.isOpen_fiber _
+  let W' : Opens B := ⟨Subtype.val '' F, W.isOpen.isOpenMap_subtype_val F hF⟩
+  have hW' : W' ≤ W := by rintro _ ⟨y, -, rfl⟩; exact y.property
+  refine ⟨W', hW', ⟨⟨x₀, hx₀⟩, rfl, rfl⟩, ?_⟩
+  apply (sectionTrivializationValues p hp W₀ σ hσ W' (hW'.trans hW)).injective
+  refine LocallyConstant.ext fun y => ?_
+  rw [localConst_values]
+  obtain ⟨y', hy', hyy'⟩ := y.property
+  show a.val ⟨σ ⟨y.val, _⟩, _⟩ = f ⟨x₀, hx₀⟩
+  have : (⟨y.val, hW' y.property⟩ : W) = y' := Subtype.ext hyy'.symm
+  rw [← hy', ← this]
+  rfl
+
+end LocalConstants
 
 section Scalar
 
@@ -971,6 +1031,150 @@ theorem scalarStalkMap_surjective (e : E) : Function.Surjective (scalarStalkMap 
     obtain ⟨b, rfl⟩ := hy
     exact ⟨a + b, map_add _ a b⟩
 
+/-- Constant tensors over a neighbourhood trivialized by a section of the cover. -/
+def scalarTheta (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W : Opens B) (hW : W ≤ W₀) :
+    RightComplex U →+ ScalarTensor p hp ρ W :=
+  letI := representationAction ρ
+  tensorAddHom
+    ({ toFun := fun u => localConst (M := U) p hp W₀ σ hσ W hW u
+       map_zero' := localConst_zero (M := U) p hp W₀ σ hσ W hW
+       map_add' := localConst_add p hp W₀ σ hσ W hW } : U →+ (representationSheaf p hp ρ).presheaf.obj (op W))
+    ((TopCat.ConstantSheaf.unit (TopCat.of B) (AddCommGrpCat.of ℂ)).app (op W)).hom
+
+theorem scalarTheta_tmul (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W : Opens B) (hW : W ≤ W₀)
+    (u : U) (z : ℂ) :
+    letI := representationAction ρ
+    scalarTheta p hp ρ W₀ σ hσ W hW (u ⊗ₜ[ℤ] z) =
+      (localConst (M := U) p hp W₀ σ hσ W hW u : (representationSheaf p hp ρ).presheaf.obj (op W)) ⊗ₜ[ℤ]
+        (TopCat.ConstantSheaf.unit (TopCat.of B) (AddCommGrpCat.of ℂ)).app (op W) z := rfl
+
+theorem scalarTheta_restrict (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W W' : Opens B)
+    (hW : W ≤ W₀) (h : W' ≤ W) (y : RightComplex U) :
+    scalarRestrict p hp ρ W' W h (scalarTheta p hp ρ W₀ σ hσ W hW y) = scalarTheta p hp ρ W₀ σ hσ W' (h.trans hW) y := by
+  letI := representationAction ρ
+  induction y using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul u z =>
+    rw [scalarTheta_tmul, scalarTheta_tmul]
+    refine (scalarRestrict_tmul p hp ρ W' W h _ _).trans (congrArg₂ (· ⊗ₜ[ℤ] ·) ?_ ?_)
+    · exact localConst_restrict p hp W₀ σ hσ W W' hW h u
+    · exact ConcreteCategory.congr_hom ((TopCat.ConstantSheaf.unit (TopCat.of B) (AddCommGrpCat.of ℂ)).naturality
+        (homOfLE h).op).symm z
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+theorem scalar_local_claim (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (e : E) (he₀ : p e ∈ W₀)
+    (hσe : σ ⟨p e, he₀⟩ = e) (W : Opens B) (hW : W ≤ W₀) (he : p e ∈ W) (t : ScalarTensor p hp ρ W) :
+    ∃ (W' : Opens B) (h : W' ≤ W) (_ : p e ∈ W'),
+      scalarRestrict p hp ρ W' W h t = scalarTheta p hp ρ W₀ σ hσ W' (h.trans hW) (scalarEval p hp ρ e W he t) := by
+  letI := representationAction ρ
+  induction t using TensorProduct.induction_on with
+  | zero => exact ⟨W, le_rfl, he, by rw [map_zero, map_zero, map_zero]⟩
+  | tmul a d =>
+    obtain ⟨W₁, h₁, he₁, ha⟩ := local_eq_localConst (M := U) p hp W₀ σ hσ W hW a (p e) he
+    obtain ⟨W₂, h₂, he₂, hd⟩ := constantSection_local (AddCommGrpCat.of ℂ) W (p e) he d
+    refine ⟨W₁ ⊓ W₂, inf_le_left.trans h₁, ⟨he₁, he₂⟩, ?_⟩
+    have hval : sectionTrivializationValues p hp W₀ σ hσ W hW a ⟨p e, he⟩ = a.val ⟨e, he⟩ := by
+      show a.val ⟨σ ⟨p e, hW he⟩, _⟩ = _
+      rw [show (⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ : LiftedOpen p W) = ⟨e, he⟩ from
+        Subtype.ext hσe]
+    have hA : (representationSheaf p hp ρ).presheaf.map (homOfLE (inf_le_left.trans h₁ : W₁ ⊓ W₂ ≤ W)).op a =
+        localConst (M := U) p hp W₀ σ hσ (W₁ ⊓ W₂) ((inf_le_left.trans h₁).trans hW) (a.val ⟨e, he⟩) := by
+      have h1 := congrArg (restrict (M := U) p hp (inf_le_left : W₁ ⊓ W₂ ≤ W₁)) ha
+      rw [localConst_restrict, hval] at h1
+      exact h1
+    have hD : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.map
+        (homOfLE (inf_le_left.trans h₁ : W₁ ⊓ W₂ ≤ W)).op d =
+        (TopCat.ConstantSheaf.unit (TopCat.of B) (AddCommGrpCat.of ℂ)).app (op (W₁ ⊓ W₂))
+          (TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℂ) W d ⟨p e, he⟩) := by
+      have h2 := congrArg ((TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.map
+        (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op) hd
+      refine Eq.trans ?_ (h2.trans ?_)
+      · exact (ConcreteCategory.congr_hom ((TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.map_comp
+          (homOfLE h₂).op (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op) d)
+      · exact (ConcreteCategory.congr_hom ((TopCat.ConstantSheaf.unit (TopCat.of B) (AddCommGrpCat.of ℂ)).naturality
+          (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op) _).symm
+    rw [scalarEval_tmul, scalarTheta_tmul, constantEval_apply]
+    exact (scalarRestrict_tmul p hp ρ (W₁ ⊓ W₂) W _ a d).trans (congrArg₂ (· ⊗ₜ[ℤ] ·) hA hD)
+  | add x y hx hy =>
+    obtain ⟨W₁, h₁, he₁, hx'⟩ := hx
+    obtain ⟨W₂, h₂, he₂, hy'⟩ := hy
+    refine ⟨W₁ ⊓ W₂, inf_le_left.trans h₁, ⟨he₁, he₂⟩, ?_⟩
+    have r1 : scalarRestrict p hp ρ (W₁ ⊓ W₂) W (inf_le_left.trans h₁) x =
+        scalarRestrict p hp ρ (W₁ ⊓ W₂) W₁ inf_le_left (scalarRestrict p hp ρ W₁ W h₁ x) :=
+      (ConcreteCategory.congr_hom ((tensorPresheaf (representationSheaf p hp ρ)
+        (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).map_comp (homOfLE h₁).op
+          (homOfLE (inf_le_left : W₁ ⊓ W₂ ≤ W₁)).op) x)
+    have r2 : scalarRestrict p hp ρ (W₁ ⊓ W₂) W (inf_le_left.trans h₁) y =
+        scalarRestrict p hp ρ (W₁ ⊓ W₂) W₂ inf_le_right (scalarRestrict p hp ρ W₂ W h₂ y) :=
+      (ConcreteCategory.congr_hom ((tensorPresheaf (representationSheaf p hp ρ)
+        (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).map_comp (homOfLE h₂).op
+          (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op) y)
+    rw [map_add, r1, r2, hx', hy', scalarTheta_restrict, scalarTheta_restrict, map_add, map_add]
+
+theorem scalarStalkMap_injective (e : E) : Function.Injective (scalarStalkMap p hp ρ e) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  obtain ⟨W₀, σ, hσ, he₀, hσe⟩ := exists_local_section p hp e
+  obtain ⟨W'', hW'', t, rfl⟩ := (tensorPresheaf (representationSheaf p hp ρ)
+    (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).exists_germ_eq x
+  have hW : p e ∈ W'' ⊓ W₀ := ⟨hW'', he₀⟩
+  obtain ⟨W', h, he', hrest⟩ := scalar_local_claim p hp ρ W₀ σ hσ e he₀ hσe (W'' ⊓ W₀) inf_le_right hW
+    (scalarRestrict p hp ρ (W'' ⊓ W₀) W'' inf_le_left t)
+  have hz : scalarEval p hp ρ e (W'' ⊓ W₀) hW (scalarRestrict p hp ρ (W'' ⊓ W₀) W'' inf_le_left t) = 0 :=
+    (scalarEval_restrict p hp ρ e _ _ inf_le_left hW t).trans ((scalarStalkMap_germ p hp ρ e W'' hW'' t).symm.trans hx)
+  rw [hz, map_zero] at hrest
+  have h1 := TopCat.Presheaf.germ_res_apply (tensorPresheaf (representationSheaf p hp ρ)
+    (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))) (homOfLE (h.trans inf_le_left)) (p e) he' t
+  rw [← h1]
+  have h2 : (tensorPresheaf (representationSheaf p hp ρ)
+      (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).map (homOfLE (h.trans inf_le_left)).op t = 0 :=
+    (ConcreteCategory.congr_hom ((tensorPresheaf (representationSheaf p hp ρ)
+      (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).map_comp (homOfLE (inf_le_left : W'' ⊓ W₀ ≤ W'')).op
+        (homOfLE h).op) t).trans hrest
+  rw [h2, map_zero]
+
 end Scalar
+
+section ScalarIso
+
+variable {U : Type} [AddCommGroup U] [Module ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U))
+
+/-- The comparison data of the scalar extension. -/
+def scalarComparison :
+    letI := representationAction (complexifiedRepresentation ρ)
+    StalkComparisonData (M := RightComplex U) p hp
+      (tensorSheaf (representationSheaf p hp ρ) (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))) :=
+  letI := representationAction (complexifiedRepresentation ρ)
+  sheafifiedComparison p hp _ (scalarStalkMap p hp ρ)
+    (fun V t => by
+      have hfun : (fun e : LiftedOpen p V => scalarStalkMap p hp ρ e.1 ((tensorPresheaf (representationSheaf p hp ρ)
+          (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ))).germ V (p e.1) e.2 t)) =
+          fun e => scalarEval p hp ρ e.1 V e.2 t := funext fun e => scalarStalkMap_germ p hp ρ e.1 V e.2 t
+      rw [hfun]; exact scalarEval_isLocallyConstant p hp ρ V t)
+    (fun V t g e =>
+      (scalarStalkMap_germ p hp ρ (g • e.1) V _ t).trans ((scalarEval_equivariant p hp ρ V t g e).trans
+        (congrArg (complexifiedRepresentation ρ g) (scalarStalkMap_germ p hp ρ e.1 V e.2 t).symm)))
+
+/-- Tensoring a local system with the constant sheaf `ℂ` complexifies it. -/
+def scalarSheafIso :
+    tensorSheaf (representationSheaf p hp ρ) (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)) ≅
+      representationSheaf p hp (complexifiedRepresentation ρ) :=
+  letI := representationAction (complexifiedRepresentation ρ)
+  @asIso _ _ _ _ (scalarComparison p hp ρ).hom
+    (sheafifiedComparison_isIso p hp _ (scalarStalkMap p hp ρ) _ _
+      fun e => ⟨scalarStalkMap_injective p hp ρ e, scalarStalkMap_surjective p hp ρ e⟩)
+
+theorem scalarSheafIso_value
+    (V : Opens B) (s : (representationSheaf p hp ρ).presheaf.obj (op V))
+    (z : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.obj (op V)) (e : LiftedOpen p V) :
+    (((scalarSheafIso p hp ρ).hom.hom.app (op V) (tensorSection _ _ V s z)).val e) =
+      s.val e ⊗ₜ[ℤ] TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℂ) V z ⟨p e.val,e.property⟩ := by
+  letI := representationAction (complexifiedRepresentation ρ)
+  show (((scalarComparison p hp ρ).hom.hom.app (op V) (tensorSection _ _ V s z)).val e) = _
+  exact (sheafifiedComparison_unit p hp _ (scalarStalkMap p hp ρ) _ _ V (s ⊗ₜ[ℤ] z) e).trans
+    (scalarStalkMap_germ p hp ρ e.1 V e.2 (s ⊗ₜ[ℤ] z))
+
+end ScalarIso
+
 
 end PrincipalCoverLocalSystem
