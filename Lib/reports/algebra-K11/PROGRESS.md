@@ -39,10 +39,12 @@ Signature transcript (exact Lean of all 242 records):
   and aa2a2021.
 - B25 (N25a–N25f) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits 54a4376a, 8e912fa6,
   a9654821 and the final "B25" commit (see `git log`).
+- B26 (N26a–N26g, N26j) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits fb456fb8,
+  296425ed, 55f886a8, d6b4d822 and the final "B26" commit.
 
 ## In progress
 
-- B26 in progress: N26a–N26c done (WIP commit "B26 part 1"); next N26d–N26g (naturality), N26j (shrinking).
+- B27 next.
 
 ## Next
 

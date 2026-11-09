@@ -5381,11 +5381,8 @@ local notation "Ksmall" => restrictNeighborhood K ε hε hK
 
 theorem restrictNeighborhood_j (x : openDisc false ε) :
     (Ksmall).j x = K.j ⟨x.val,lt_of_lt_of_le x.property hK⟩ := rfl
-omit [T2Space M] in
 theorem restrictNeighborhood_section : (Ksmall).section = K.section := rfl
-omit [T2Space M] in
 theorem restrictNeighborhood_curve : (Ksmall).curve = K.curve := rfl
-omit [T2Space M] in
 theorem restrictNeighborhood_collapseRel : (Ksmall).collapseRel = K.collapseRel := rfl
 
 omit [T2Space M] in
@@ -5427,13 +5424,17 @@ theorem shrinkChart_domain :
     refine ⟨collapse Ksmall ((Ksmall).j ⟨y.val, hyε⟩), ⟨_, ⟨⟨y.val, hyε⟩, rfl⟩, rfl⟩, ?_⟩
     rw [hz']; rfl
 
+omit [T2Space M] in
+theorem shrinkChart_mem (z : nodeChartDomain Ksmall) : shrinkCollapse K ε hε hK z.val ∈ nodeChartDomain K := by
+  obtain ⟨_, ⟨_, ⟨x, rfl⟩, hm⟩⟩ := z
+  let x' : openDisc false K.radius := ⟨x.val, lt_of_lt_of_le x.property hK⟩
+  refine ⟨K.j x', ⟨x', rfl⟩, ?_⟩
+  subst hm
+  rfl
+
 /-- The node chart domain of the restricted neighbourhood in that of the neighbourhood. -/
 def shrinkChartInclusion : nodeChartDomain Ksmall → nodeChartDomain K :=
-  fun z => ⟨shrinkCollapse K ε hε hK z.val,by
-    have h : shrinkCollapse K ε hε hK z.val ∈ shrinkCollapse K ε hε hK '' (nodeChartDomain Ksmall : Set (Collapse Ksmall)) :=
-      ⟨z.val, z.property, rfl⟩
-    rw [shrinkChart_domain] at h
-    exact h.1⟩
+  fun z => ⟨shrinkCollapse K ε hε hK z.val,shrinkChart_mem K ε hε hK z⟩
 
 /-- The smaller node ball in the larger. -/
 def shrinkNodeBallInclusion : nodeBall ε → nodeBall K.radius :=
@@ -5776,5 +5777,172 @@ theorem shrinkNode_pieces (R : Radii K.radius) (S : Radii ε) :
         ((originalReconstruction Ksmall S).symm (originalReconstruction K R w))))
     rw [Homeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
     rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+set_option linter.unusedSectionVars false
+
+variable (K : Neighborhood E M) (ε : ℝ) (hε : 0 < ε) (hK : ε ≤ K.radius)
+local notation "Ksmall" => restrictNeighborhood K ε hε hK
+
+theorem shrinkCollapse_node (z : Collapse Ksmall) (hz : z ∈ nodeChartDomain Ksmall) :
+    shrinkCollapse K ε hε hK z =
+      ((collapseNodeChart K).symm (shrinkNodeBallInclusion K ε hK (collapseNodeChart Ksmall ⟨z, hz⟩))).val := by
+  exact (congrArg (fun w : nodeChartDomain Ksmall => shrinkCollapse K ε hε hK w.val)
+    ((collapseNodeChart Ksmall).symm_apply_apply ⟨z, hz⟩)).symm.trans (shrink_chart_symm K ε hε hK _).symm
+
+theorem shrink_hBA (W : Opens (collapseEvaluated K).Space) (s : (collapseEvaluated K).ringed.presheaf.obj (op W)) :
+    ∃ t : (collapseEvaluated Ksmall).ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo
+        (X := (collapseEvaluated Ksmall).Space) (Y := (collapseEvaluated K).Space) (shrinkCollapse K ε hε hK)).hom).obj W)),
+      (collapseModel Ksmall).val _ t = fun y => (collapseModel K).val W s
+        ⟨(TopCat.isoOfHomeo (X := (collapseEvaluated Ksmall).Space) (Y := (collapseEvaluated K).Space)
+          (shrinkCollapse K ε hε hK)).hom y.val, y.property⟩ := by
+  let H := shrinkCollapse K ε hε hK
+  let W₀ : Opens (Collapse K) := W
+  let Q : Opens (Collapse Ksmall) := ⟨H ⁻¹' (W₀ : Set (Collapse K)), W₀.isOpen.preimage H.continuous⟩
+  let s' : collapseSectionRing K W₀ := s
+  have hle : collapseNodeOpen Ksmall Q ≤ collapseNodeOpen K W₀ := fun A hA => by
+    refine ⟨lt_of_lt_of_le hA.1 hK, ?_⟩
+    have h := hA.2
+    show ((collapseNodeChart K).symm (shrinkNodeBallInclusion K ε hK ⟨A, hA.1⟩)).val ∈ W₀
+    rw [shrink_chart_symm]; exact h
+  let f : collapseNodeOpen Ksmall Q → ℂ := fun A => s'.val.1 ⟨A.val, hle A.property⟩
+  have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen Ksmall Q) :=
+    locallyExtendible_restrict _ hle s'.property.1
+  let g : collapseExteriorOpen Ksmall Q → ℂ := s'.val.2
+  have hg := s'.property.2.1
+  have hcompat : ∀ x : openDisc false ε, ∀ hx : (Ksmall).j x ∈ collapseExteriorOpen Ksmall Q,
+      f ⟨columnProjection x.val, projection_mem_collapseNodeOpen Ksmall x hx.2⟩ = g ⟨(Ksmall).j x, hx⟩ :=
+    fun x hx => s'.property.2.2 ⟨x.val, lt_of_lt_of_le x.property hK⟩ hx
+  let t : collapseSectionRing Ksmall Q := ⟨(f, g), hf, hg, hcompat⟩
+  refine ⟨t, funext fun z => ?_⟩
+  show collapseSectionValue Ksmall Q t z = collapseSectionValue K W₀ s' ⟨H z.val, z.property⟩
+  have hzW : H z.val ∈ W₀ := z.property
+  by_cases hn : z.val ∈ nodeChartDomain Ksmall
+  · refine (collapseSectionValue_node Ksmall Q t z hn).trans ?_
+    have hHz := shrinkCollapse_node K ε hε hK z.val hn
+    rw [collapseSectionValue_congr K W₀ s' hHz hzW (hHz ▸ hzW)]
+    exact (collapseSectionValue_chartSymm K W₀ s' ⟨_, _, hHz ▸ hzW⟩).symm
+  · have hz' := mem_collapseExterior_of_not_mem Ksmall hn
+    refine (collapseSectionValue_exterior Ksmall Q t z hz').trans ?_
+    let m := ((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).val
+    have hm : collapse Ksmall m = z.val := by
+      show collapse Ksmall ((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).val = z.val
+      rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]
+    have hHz : H z.val = collapse K m := by rw [← hm]; rfl
+    rw [collapseSectionValue_congr K W₀ s' hHz hzW (hHz ▸ hzW)]
+    exact (collapseSectionValue_off K W₀ s' m ⟨((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).property,
+      hHz ▸ hzW⟩).symm
+
+theorem shrink_hAB (W : Opens (collapseEvaluated K).Space)
+    (t : (collapseEvaluated Ksmall).ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo
+        (X := (collapseEvaluated Ksmall).Space) (Y := (collapseEvaluated K).Space) (shrinkCollapse K ε hε hK)).hom).obj W))) :
+    ∃ s : (collapseEvaluated K).ringed.presheaf.obj (op W),
+      (collapseModel Ksmall).val _ t = fun y => (collapseModel K).val W s
+        ⟨(TopCat.isoOfHomeo (X := (collapseEvaluated Ksmall).Space) (Y := (collapseEvaluated K).Space)
+          (shrinkCollapse K ε hε hK)).hom y.val, y.property⟩ := by
+  classical
+  let := K.atlas.charts
+  have := K.atlas.manifold
+  let H := shrinkCollapse K ε hε hK
+  let W₀ : Opens (Collapse K) := W
+  let Q : Opens (Collapse Ksmall) := ⟨H ⁻¹' (W₀ : Set (Collapse K)), W₀.isOpen.preimage H.continuous⟩
+  let t' : collapseSectionRing Ksmall Q := t
+  have hsmall : ∀ A : collapseNodeOpen K W₀, ‖A.val.val‖ < ε → A.val ∈ collapseNodeOpen Ksmall Q := fun A hA => by
+    refine ⟨hA, ?_⟩
+    exact cast (congrArg (· ∈ W₀) (shrink_chart_symm K ε hε hK ⟨A.val, hA⟩)) A.property.2
+  have hne : ∀ A : collapseNodeOpen K W₀, ¬ ‖A.val.val‖ < ε → A.val.val ≠ 0 := fun A hA h0 => by
+    rw [h0, norm_zero] at hA; exact hA hε
+  have hlift : ∀ (A : collapseNodeOpen K W₀) (h0 : A.val.val ≠ 0),
+      K.j ⟨columnLiftOf A.val h0, A.property.1⟩ ∈ collapseExteriorOpen K W₀ := fun A h0 => by
+    refine ⟨(K.j_mem_curve_iff _).not.2 h0, ?_⟩
+    have e : collapse K (K.j ⟨columnLiftOf A.val h0, A.property.1⟩) =
+        ((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).val :=
+      (congrArg Subtype.val (collapseNodeChart_symm_projection K ⟨columnLiftOf A.val h0, A.property.1⟩)).symm
+    rw [e]; exact A.property.2
+  let g : collapseExteriorOpen K W₀ → ℂ := t'.val.2
+  have hg : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 g := t'.property.2.1
+  let f : collapseNodeOpen K W₀ → ℂ := fun A =>
+    if h : ‖A.val.val‖ < ε then t'.val.1 ⟨A.val, hsmall A h⟩ else g ⟨_, hlift A (hne A h)⟩
+  have hfl : ∀ (A : collapseNodeOpen K W₀) (h0 : A.val.val ≠ 0), f A = g ⟨_, hlift A h0⟩ := fun A h0 => by
+    by_cases h : ‖A.val.val‖ < ε
+    · show (if h : ‖A.val.val‖ < ε then t'.val.1 ⟨A.val, hsmall A h⟩ else g ⟨_, hlift A (hne A h)⟩) = _
+      rw [dif_pos h]
+      have hx : (Ksmall).j ⟨columnLiftOf A.val h0, h⟩ ∈ collapseExteriorOpen Ksmall Q := hlift A h0
+      exact t'.property.2.2 ⟨columnLiftOf A.val h0, h⟩ hx
+    · show (if h : ‖A.val.val‖ < ε then t'.val.1 ⟨A.val, hsmall A h⟩ else g ⟨_, hlift A (hne A h)⟩) = _
+      rw [dif_neg h]
+  have hfs : ∀ (A : collapseNodeOpen K W₀) (h : ‖A.val.val‖ < ε), f A = t'.val.1 ⟨A.val, hsmall A h⟩ :=
+    fun A h => by
+      show (if h : ‖A.val.val‖ < ε then t'.val.1 ⟨A.val, hsmall A h⟩ else g ⟨_, hlift A (hne A h)⟩) = _
+      rw [dif_pos h]
+  have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K W₀) := by
+    intro A0
+    by_cases h : ‖A0.val.val‖ < ε
+    · obtain ⟨V, hV, hAV, φ, hφ, hφe⟩ := t'.property.1 ⟨A0.val, hsmall A0 h⟩
+      refine ⟨V ∩ {B : Mat | ‖B‖ < ε}, hV.inter (isOpen_lt continuous_norm continuous_const), ⟨hAV, h⟩,
+        φ, hφ.mono Set.inter_subset_left, fun B hB => ?_⟩
+      refine (hφe ⟨B.val, hsmall B hB.2⟩ hB.1).trans ?_
+      show _ = (if h : ‖B.val.val‖ < ε then t'.val.1 ⟨B.val, hsmall B h⟩ else g ⟨_, hlift B (hne B h)⟩)
+      rw [dif_pos (show ‖B.val.val‖ < ε from hB.2)]
+    · let Uc := discPart K (collapseExteriorOpen K W₀)
+      let fc : Uc → ℂ := fun q => g ⟨K.j ⟨q.val, q.property.1⟩, q.property.2⟩
+      have hfc : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 fc := by
+        let := columnAtlas.charts
+        have := columnAtlas.manifold
+        have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1
+            (fun q : Uc => (⟨K.j ⟨q.val, q.property.1⟩, q.property.2⟩ : collapseExteriorOpen K W₀)) :=
+          (ComplexManifold.holomorphic_into_open_iff _ _).2
+            ((K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp
+              (contMDiff_inclusion (discPart_le K (collapseExteriorOpen K W₀))))
+        exact hg.comp h1
+      have h0 := hne A0 h
+      obtain ⟨V, hV, hAV, φ, hφ, hφe⟩ :=
+        node_localExtension Uc fc hfc A0.val h0 ⟨A0.property.1, hlift A0 h0⟩
+      refine ⟨V ∩ {B : Mat | B ≠ 0}, hV.inter isOpen_ne, ⟨hAV, h0⟩, φ, hφ.mono Set.inter_subset_left,
+        fun B hB => ?_⟩
+      exact (hφe B.val hB.2 ⟨B.property.1, hlift B hB.2⟩ hB.1).trans (hfl B hB.2).symm
+  have hcompat : ∀ x : openDisc false K.radius, ∀ hx : K.j x ∈ collapseExteriorOpen K W₀,
+      f ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩ = g ⟨K.j x, hx⟩ := by
+    intro x hx
+    have h0 : (columnProjection x.val).val ≠ 0 := fun h0 => hx.1 ((K.j_mem_curve_iff x).2 h0)
+    refine (hfl _ h0).trans ?_
+    congr 1
+    apply Subtype.ext
+    show K.j _ = K.j x
+    congr 1
+    exact Subtype.ext (columnLiftOf_eq _ h0 x.val rfl)
+  refine ⟨(⟨(f, g), hf, hg, hcompat⟩ : collapseSectionRing K W₀), funext fun z => ?_⟩
+  show collapseSectionValue Ksmall Q t' z = collapseSectionValue K W₀ ⟨(f, g), hf, hg, hcompat⟩ ⟨H z.val, z.property⟩
+  have hzW : H z.val ∈ W₀ := z.property
+  by_cases hn : z.val ∈ nodeChartDomain Ksmall
+  · refine (collapseSectionValue_node Ksmall Q t' z hn).trans ?_
+    have hHz := shrinkCollapse_node K ε hε hK z.val hn
+    rw [collapseSectionValue_congr K W₀ _ hHz hzW (hHz ▸ hzW)]
+    refine Eq.trans ?_ (collapseSectionValue_chartSymm K W₀ ⟨(f, g), hf, hg, hcompat⟩ ⟨_, _, hHz ▸ hzW⟩).symm
+    have hlt : ‖(collapseNodeChart Ksmall ⟨z.val, hn⟩).val.val‖ < ε := (collapseNodeChart Ksmall ⟨z.val, hn⟩).property
+    exact (hfs ⟨(collapseNodeChart Ksmall ⟨z.val, hn⟩).val, _⟩ hlt).symm
+  · have hz' := mem_collapseExterior_of_not_mem Ksmall hn
+    refine (collapseSectionValue_exterior Ksmall Q t' z hz').trans ?_
+    let m := ((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).val
+    have hm : collapse Ksmall m = z.val := by
+      show collapse Ksmall ((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).val = z.val
+      rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]
+    have hHz : H z.val = collapse K m := by rw [← hm]; rfl
+    rw [collapseSectionValue_congr K W₀ _ hHz hzW (hHz ▸ hzW)]
+    exact (collapseSectionValue_off K W₀ ⟨(f, g), hf, hg, hcompat⟩ m
+      ⟨((exteriorHomeomorph Ksmall).symm ⟨z.val, hz'⟩).property, hHz ▸ hzW⟩).symm
+
+/-- The contracted spaces of the neighbourhood and of its restriction are isomorphic. -/
+def shrinkCollapseIso : ReducedAnalytic.EvaluatedIso (collapseEvaluated Ksmall) (collapseEvaluated K) :=
+  EvaluatedIso.ofModels (collapseModel Ksmall) (collapseModel K) (shrinkCollapse K ε hε hK)
+    (shrink_hBA K ε hε hK) (shrink_hAB K ε hε hK)
+
+theorem shrinkCollapseIso_base :
+    ((shrinkCollapseIso K ε hε hK).iso.hom.base : Collapse Ksmall → Collapse K) = shrinkCollapse K ε hε hK := rfl
 
 end ComplexGeometry.Conifold

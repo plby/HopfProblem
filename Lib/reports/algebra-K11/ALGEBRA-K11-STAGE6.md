@@ -507,6 +507,48 @@ gluing; properness is local on the target (`IsOpenCover.isClosedMap_iff_restrict
 resolution over the node part, the exterior homeomorphism elsewhere) with compact fibres (the zero
 section over the collapsed point, single points elsewhere).
 
+### B26 — N26a–N26g, N26j → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE)
+
+Outputs (78): the base data (`BaseData` and its fields, `collapsedBase`, `collapsedBase_local`,
+`collapsedBase_square`, `oppositeBase`, `annularOppositeBase`, `oppositeBase_spec`), the
+identifications of neighbourhoods (`NeighborhoodEquiv` and its fields, `attaching_natural`,
+`collapseNaturality`, `collapseNaturality_spec`, `oppositeNaturality`, `annularNaturality`,
+`oppositeNaturality_spec`, `base_naturality`), and the change and shrinking of radii
+(`changeRadii` … `shrinkNode_pieces`, 46 declarations). `Lib.Geometry.Complex.Conifold.Contraction`
+build: `Build completed successfully`. Signature comparison: 55 comparisons and 2 structures, 54
+pass as generated. The remaining one, `shrinkNodeBallInclusion`, fails only because the generator
+replaces the transcript's `def` body with `sorry`, so `hK` drops out of the generated signature.
+The transcript `def` elaborated with its own body (`scratch/check/B26nb.lean`) matches the production
+constant. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 78.
+
+Proof-route notes:
+
+- An identification of neighbourhoods preserves the curve: column points over `0` go to column
+  points over `0` because the node automorphism fixes `0`. It therefore descends to a homeomorphism
+  of the contracted spaces.
+- Sections pull back on both pieces:
+  - On the node part, by the evaluated isomorphism of the node (`model_hom`).
+  - On the exterior part, by composing with the biholomorphism.
+  - On the overlap, the compatibilities match through `column_square`.
+- `EvaluatedIso.ofModels` then gives `collapseNaturality`. Its uniqueness is `evaluatedIso_ext`.
+- The flops are identified on the two pieces:
+  - On the exterior, by the biholomorphism.
+  - On the row disc bundle, by the row identification.
+  - The attaching maps agree by `column_lift`.
+- Holomorphy comes from `holomorphic_glue_iff`. The inverse is the forward map of `V.symm`.
+- Restricting a neighbourhood to a smaller radius leaves the section, the curve and the relation
+  unchanged definitionally, so the contracted spaces are the same type.
+- The isomorphism of contracted spaces (`shrinkCollapseIso`) extends a node section of the smaller
+  ball to the larger ball:
+  - Outside radius `ε`, by the exterior function through the column lift.
+  - Local extendibility there comes from `node_localExtension`.
+- The inverse of `shrinkOpposite` is holomorphic on the row disc bundle by a local argument on two
+  open pieces:
+  - Below `ε`, it is the row inclusion.
+  - Off the zero section, it is the exterior inclusion composed with the attaching map, through the
+    punctured flop.
+  - Each piece uses `contMDiffAt_of_comp_isLocalDiffeomorphAt` with `open_inclusion`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
