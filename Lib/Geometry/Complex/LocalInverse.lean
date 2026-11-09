@@ -1654,13 +1654,12 @@ theorem chart_representation (f : M → N) (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,
 
 end Manifold
 
-/-- **Injective derivative in equal dimensions.** An injective holomorphic map between complex
-manifolds of the same dimension has bijective differential at every point. -/
-theorem injectiveDerivativeEqualDimensions
+/-- An injective holomorphic map between complex manifolds of the same dimension has bijective
+differential at every point; the statement is local in charts. -/
+theorem bijective_mfderiv_of_injective
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    {M : Type w} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
-    {N : Type t} [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]
+    {M : Type w} [TopologicalSpace M] {N : Type t} [TopologicalSpace N]
     [ChartedSpace E M] [ChartedSpace F N]
     [IsManifold 𝓘(ℂ,E) 1 M] [IsManifold 𝓘(ℂ,F) 1 N]
     (hdim : Module.finrank ℂ E = Module.finrank ℂ F)
@@ -1676,25 +1675,23 @@ theorem injectiveDerivativeEqualDimensions
   rw [hmf]
   exact bijective_of_injective_of_finrank_eq hdim _ hinj
 
-/-- **The local biholomorphic instance.** An injective holomorphic map between complex manifolds
-of the same dimension is a local biholomorphism: in charts it has invertible differential, and
-the holomorphic inverse function theorem gives the local inverses. -/
-theorem localBiholomorphicInstance
+/-- A holomorphic map whose differential is bijective at every point is a local biholomorphism:
+in charts the holomorphic inverse function theorem applies. -/
+theorem isLocalDiffeomorph_of_bijective_mfderiv
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    {M : Type w} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
-    {N : Type t} [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]
+    {M : Type w} [TopologicalSpace M] {N : Type t} [TopologicalSpace N]
     [ChartedSpace E M] [ChartedSpace F N]
     [IsManifold 𝓘(ℂ,E) 1 M] [IsManifold 𝓘(ℂ,F) 1 N]
-    (hdim : Module.finrank ℂ E = Module.finrank ℂ F)
-    (f : M → N) (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f) (hi : Injective f) :
+    (f : M → N) (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f)
+    (hb : ∀ x, Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x)) :
     IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f := by
   intro x
   obtain ⟨W, hW, hxW, hWt, hWs, hg, hmf⟩ := chart_representation f hf x
   set ex := chartAt E x
   set ey := chartAt F (f x)
   set g := ey ∘ f ∘ ex.symm
-  have hbij := injectiveDerivativeEqualDimensions hdim f hf hi x
+  have hbij := hb x
   rw [hmf] at hbij
   set e : E ≃L[ℂ] F := (LinearEquiv.ofBijective (fderiv ℂ g (ex x) : E →ₗ[ℂ] F)
     hbij).toContinuousLinearEquiv
@@ -1748,6 +1745,35 @@ theorem localBiholomorphicInstance
   · rw [show Ψ.toPartialEquiv.source = Ψ.source from rfl, hΨs]
     exact ⟨mem_chart_source E x, hxφ⟩
   · exact hfeq
+
+/-- **Injective derivative in equal dimensions.** An injective holomorphic map between complex
+manifolds of the same dimension has bijective differential at every point. -/
+theorem injectiveDerivativeEqualDimensions
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    {M : Type w} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    {N : Type t} [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]
+    [ChartedSpace E M] [ChartedSpace F N]
+    [IsManifold 𝓘(ℂ,E) 1 M] [IsManifold 𝓘(ℂ,F) 1 N]
+    (hdim : Module.finrank ℂ E = Module.finrank ℂ F)
+    (f : M → N) (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f) (hi : Injective f) (x : M) :
+    Bijective (mfderiv 𝓘(ℂ,E) 𝓘(ℂ,F) f x) := by
+  exact bijective_mfderiv_of_injective hdim f hf hi x
+
+/-- **The local biholomorphic instance.** An injective holomorphic map between complex manifolds
+of the same dimension is a local biholomorphism: in charts it has invertible differential, and
+the holomorphic inverse function theorem gives the local inverses. -/
+theorem localBiholomorphicInstance
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    {M : Type w} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    {N : Type t} [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]
+    [ChartedSpace E M] [ChartedSpace F N]
+    [IsManifold 𝓘(ℂ,E) 1 M] [IsManifold 𝓘(ℂ,F) 1 N]
+    (hdim : Module.finrank ℂ E = Module.finrank ℂ F)
+    (f : M → N) (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f) (hi : Injective f) :
+    IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,F) 1 f := by
+  exact isLocalDiffeomorph_of_bijective_mfderiv f hf (bijective_mfderiv_of_injective hdim f hf hi)
 
 /-- **The inverse on the actual image.** An injective holomorphic map between complex manifolds
 of the same dimension is a biholomorphism onto its open image. -/

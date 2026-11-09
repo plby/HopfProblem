@@ -10,19 +10,13 @@ Signature transcript (exact Lean of all 242 records):
 ## Done
 
 - B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit 7bcd1098.
-- B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit: see `git log` ("B02").
+- B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit b0315575.
+- B03 (N03a–N03f, 36 of 39 outputs) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` —
+  commit: see `git log` ("B03").
 
 ## In progress
 
-- B03 (N03a–N03f). Development file (not yet in the repo):
-  `/home/goblin/seats/stage6-algebra-K11/scratch/dev/B03.lean` (imports the built LocalModel; at
-  commit time its body is appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean`). Done there:
-  N03a–N03e, `NormalFiber`, `normalQuotientMap` (+ north/south). Remaining: the general section
-  normal bundle (`sectionNormalAtlas` etc.) and the original/transported normal isomorphisms.
-  Planned return to Stage 5: `sectionTangentAtlas`, `sectionTangentAtlas_spec`,
-  `normalProjection_submersion` (N03f) — stated for an arbitrary complex normed `E`; an atlas on the
-  pulled-back tangent bundle needs `C¹` transition derivatives, available only for finite-dimensional
-  `E` (C¹ ⇒ C^∞); request `[FiniteDimensional ℂ E]` (all uses have `finrank E = 3`).
+- B04.
 
 ## Next
 
@@ -39,4 +33,6 @@ Signature transcript (exact Lean of all 242 records):
 
 ## Blocked / returned
 
-(none)
+- B03/N03f `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion` →
+  Stage 5: stated without `[FiniteDimensional ℂ E]`; request that hypothesis (details in the
+  receipt). Nothing in the packet consumes them.

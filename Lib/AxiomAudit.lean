@@ -17575,3 +17575,78 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.ambientTwoConeMap
 #check @ComplexGeometry.Conifold.ambientTwoConeMap_spec
 #print axioms ComplexGeometry.Conifold.ambientTwoConeMap_spec
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.Line
+#print axioms ComplexGeometry.Conifold.Line
+#check @ComplexGeometry.Conifold.LineFiber
+#print axioms ComplexGeometry.Conifold.LineFiber
+#check @ComplexGeometry.Conifold.Tautological
+#print axioms ComplexGeometry.Conifold.Tautological
+#check @ComplexGeometry.Conifold.tautologicalAtlas
+#print axioms ComplexGeometry.Conifold.tautologicalAtlas
+#check @ComplexGeometry.Conifold.tautologicalNorth
+#print axioms ComplexGeometry.Conifold.tautologicalNorth
+#check @ComplexGeometry.Conifold.tautologicalSouth
+#print axioms ComplexGeometry.Conifold.tautologicalSouth
+#check @ComplexGeometry.Conifold.tautologicalCharts
+#print axioms ComplexGeometry.Conifold.tautologicalCharts
+#check @ComplexGeometry.Conifold.TautologicalSum
+#print axioms ComplexGeometry.Conifold.TautologicalSum
+#check @ComplexGeometry.Conifold.tautologicalSumAtlas
+#print axioms ComplexGeometry.Conifold.tautologicalSumAtlas
+#check @ComplexGeometry.Conifold.sumNorth
+#print axioms ComplexGeometry.Conifold.sumNorth
+#check @ComplexGeometry.Conifold.sumSouth
+#print axioms ComplexGeometry.Conifold.sumSouth
+#check @ComplexGeometry.Conifold.tautologicalSumCharts
+#print axioms ComplexGeometry.Conifold.tautologicalSumCharts
+#check @ComplexGeometry.Conifold.twoChartTotalSpace
+#print axioms ComplexGeometry.Conifold.twoChartTotalSpace
+#check @ComplexGeometry.Conifold.twoChartTotalSpace_spec
+#print axioms ComplexGeometry.Conifold.twoChartTotalSpace_spec
+#check @ComplexGeometry.Conifold.zeroSection
+#print axioms ComplexGeometry.Conifold.zeroSection
+#check @ComplexGeometry.Conifold.zeroSection_spec
+#print axioms ComplexGeometry.Conifold.zeroSection_spec
+#check @ComplexGeometry.Conifold.compactZeroSection
+#print axioms ComplexGeometry.Conifold.compactZeroSection
+#check @ComplexGeometry.Conifold.NormalFiber
+#print axioms ComplexGeometry.Conifold.NormalFiber
+#check @ComplexGeometry.Conifold.normalQuotientMap
+#print axioms ComplexGeometry.Conifold.normalQuotientMap
+#check @ComplexGeometry.Conifold.normalQuotientMap_north
+#print axioms ComplexGeometry.Conifold.normalQuotientMap_north
+#check @ComplexGeometry.Conifold.normalQuotientMap_south
+#print axioms ComplexGeometry.Conifold.normalQuotientMap_south
+#check @ComplexGeometry.Conifold.SectionNormalFiber
+#print axioms ComplexGeometry.Conifold.SectionNormalFiber
+#check @ComplexGeometry.Conifold.SectionNormalTotal
+#print axioms ComplexGeometry.Conifold.SectionNormalTotal
+#check @ComplexGeometry.Conifold.SectionTangentTotal
+#print axioms ComplexGeometry.Conifold.SectionTangentTotal
+#check @ComplexGeometry.Conifold.sectionTangentTopology
+#print axioms ComplexGeometry.Conifold.sectionTangentTopology
+#check @ComplexGeometry.Conifold.normalProjection
+#print axioms ComplexGeometry.Conifold.normalProjection
+#check @ComplexGeometry.Conifold.sectionNormalTopology
+#print axioms ComplexGeometry.Conifold.sectionNormalTopology
+#check @ComplexGeometry.Conifold.sectionNormalAtlas
+#print axioms ComplexGeometry.Conifold.sectionNormalAtlas
+#check @ComplexGeometry.Conifold.originalNormalAtlas
+#print axioms ComplexGeometry.Conifold.originalNormalAtlas
+#check @ComplexGeometry.Conifold.originalNormalTotalMap
+#print axioms ComplexGeometry.Conifold.originalNormalTotalMap
+#check @ComplexGeometry.Conifold.originalNormalIso
+#print axioms ComplexGeometry.Conifold.originalNormalIso
+#check @ComplexGeometry.Conifold.transportedSection
+#print axioms ComplexGeometry.Conifold.transportedSection
+#check @ComplexGeometry.Conifold.transportedNormalMap
+#print axioms ComplexGeometry.Conifold.transportedNormalMap
+#check @ComplexGeometry.Conifold.transportedNormalAtlas
+#print axioms ComplexGeometry.Conifold.transportedNormalAtlas
+#check @ComplexGeometry.Conifold.transportedNormalIso
+#print axioms ComplexGeometry.Conifold.transportedNormalIso
+#check @ComplexGeometry.Conifold.transportedNormalMap_derivative
+#print axioms ComplexGeometry.Conifold.transportedNormalMap_derivative

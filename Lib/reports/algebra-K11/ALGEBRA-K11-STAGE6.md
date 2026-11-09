@@ -60,12 +60,53 @@ real cones; the common-face equality is proved through the edge cone `⟨e₁, e
 of both cones, and the gluing relation of the toric space; the two-chart carrier is identified with
 the subfan space by the holomorphic gluing theorem of `Lib.Geometry.Complex.Gluing`.
 
+### B03 — N03a–N03f → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE), partly returned
+
+Outputs delivered (36 of 39): `O(-1)` and `O(-1) ⊕ O(-1)` with their atlases and charts, the
+identification of the two-chart threefold with `O(-1) ⊕ O(-1)`, the zero section and its
+compactness, `NormalFiber`, `normalQuotientMap` (+ north/south chart formulas), the section normal
+bundle (`SectionNormalFiber`, `SectionNormalTotal`, `SectionTangentTotal`, the two topologies,
+`normalProjection`, `sectionNormalAtlas`), `originalNormalAtlas`, `originalNormalTotalMap`,
+`originalNormalIso`, `transportedSection`, `transportedNormalMap`, `transportedNormalAtlas`,
+`transportedNormalIso`, `transportedNormalMap_derivative`.
+Returned (3): `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion` — see
+Returns.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` — `Build completed
+successfully`; `lake.sh build Lib.AxiomAudit` — `Build completed successfully`. Signature
+comparison: 31 comparisons generated, all pass except the three returned names (unknown
+identifiers); a deliberately altered `transportedNormalMap_derivative` is rejected. `#print axioms`
+of the 36 outputs: `[propext, Classical.choice, Quot.sound]`.
+
+Proof-route notes: `sectionNormalAtlas` is built directly from normal charts — around `s l`, a chart
+of `M` and a frame completing the tangent direction of the curve give the chart
+`(l', [w]) ↦ (z(l'), ρ(l')w)` of the normal total space, where `ρ(l')` is the projection to the
+complementary coordinates along the curve direction; the transitions are holomorphic because the
+chart transition derivative is (finite-dimensional, so `C¹ ⇒ C^∞`). The normal bundle isomorphisms
+come from one general statement (`normalBundle_biholomorphic`): a fibrewise linear map that is the
+differential of a holomorphic `ℂ²×ℂ²`-valued map near the curve and is bijective onto
+`L ⊕ L` is a biholomorphism of the normal total space onto `O(-1) ⊕ O(-1)`; holomorphy of the
+inverse comes from the injectivity theorem of B01 (`bijective_mfderiv_of_injective`, which needs
+neither Hausdorffness nor second countability). The transported case uses the differential of the
+open embedding along the zero section and the local inverses of the embedding.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
 `example : ∀ binders, type := @name` for every transcript theorem/definition, and compares
 structure declarations textually; a deliberately altered statement is rejected (sanity check).
+Declarations stated under a transcript `variable` block are re-elaborated verbatim as
+`name_tc … := sorry` (in the scratch comparison file only) and compared by
+`example : type_of% @name_tc := @name`, so the variable inclusion rule is the same on both sides.
 
 ## Returns
 
-None so far.
+* **B03 / N03f → Stage 5** (type/API mismatch): `sectionTangentAtlas`, `sectionTangentAtlas_spec`,
+  `normalProjection_submersion`. They are stated for an arbitrary complex normed space `E`
+  (no `[FiniteDimensional ℂ E]`, no completeness). An atlas on the pulled-back tangent bundle
+  `s*TM` needs `C¹` (holomorphic) dependence of the chart transition derivatives on the base point;
+  for a `C¹` atlas this is available from `C¹ ⇒ C^∞` only in finite dimension, and for incomplete `E`
+  the statement can fail. Requested change: add `[FiniteDimensional ℂ E]` (or the hypothesis
+  `Module.finrank ℂ E = 3`, as in `sectionNormalAtlas`) to the three declarations. Every use in the
+  packet has `finrank E = 3`, and no other output of the packet consumes them: `sectionNormalAtlas`
+  and the normal isomorphisms are delivered without them.
