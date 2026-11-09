@@ -17738,6 +17738,113 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.extConnecting_apply
 #check @TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
 #print axioms TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary` (forward-page N08d) -/
+#check @TopologicalSpace.OpenCover.FullCech.sheafTotalComparison
+#print axioms TopologicalSpace.OpenCover.FullCech.sheafTotalComparison
+#check @TopologicalSpace.OpenCover.FullCech.twoTotalBoundary_compare
+#print axioms TopologicalSpace.OpenCover.FullCech.twoTotalBoundary_compare
+#check @TopologicalSpace.OpenCover.FullCech.sectionSequence
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionSequence
+#check @TopologicalSpace.OpenCover.FullCech.sectionSequence_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionSequence_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.degreewise_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.degreewise_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.sections_injective_of_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.sections_injective_of_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.exists_sections_eq_of_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_sections_eq_of_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.exists_refinement_coefficientMap_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_refinement_coefficientMap_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact
+#check @TopologicalSpace.OpenCover.FullCech.isSectionwiseShortExact_of_shortExact
+#print axioms TopologicalSpace.OpenCover.FullCech.isSectionwiseShortExact_of_shortExact
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficient_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficient_injective
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_totalCoefficient_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_totalCoefficient_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficient_totalCoefficient
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficient_totalCoefficient
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_refinement_totalCoefficient_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_refinement_totalCoefficient_eq
+#check @TopologicalSpace.OpenCover.FullCech.hom_f_d_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.hom_f_d_apply
+#check @TopologicalSpace.OpenCover.FullCech.d_d_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.d_d_apply
+#check @TopologicalSpace.OpenCover.FullCech.iCycles_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.iCycles_injective
+#check @TopologicalSpace.OpenCover.FullCech.d_iCycles_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.d_iCycles_apply
+#check @TopologicalSpace.OpenCover.FullCech.exists_iCycles_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_iCycles_eq
+#check @TopologicalSpace.OpenCover.FullCech.homologyπ_eq_of_sub
+#print axioms TopologicalSpace.OpenCover.FullCech.homologyπ_eq_of_sub
+#check @TopologicalSpace.OpenCover.FullCech.homologyMap_homologyπ_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.homologyMap_homologyπ_apply
+#check @TopologicalSpace.OpenCover.FullCech.iCycles_cyclesMap_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.iCycles_cyclesMap_apply
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp_apply
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_refl_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_refl_apply
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_totalCoefficientMap_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_totalCoefficientMap_apply
+#check @TopologicalSpace.OpenCover.FullCech.toRefinedTotal_homologyMap_refinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.toRefinedTotal_homologyMap_refinementMap
+#check @TopologicalSpace.OpenCover.FullCech.exists_refinementMap_sub_eq_d
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_refinementMap_sub_eq_d
+#check @TopologicalSpace.OpenCover.FullCech.IsBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.IsBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficientMap_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalCoefficientMap_injective
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_refinement_totalCoefficientMap_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_refinement_totalCoefficientMap_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_totalCoefficientMap_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_totalCoefficientMap_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.d_eq_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.d_eq_zero
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_isBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_isBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.refine
+#print axioms TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.refine
+#check @TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.add
+#print axioms TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.add
+#check @TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.of_refinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.IsBoundaryLift.of_refinementMap
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.toRefinedTotal_eq_of_isBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.toRefinedTotal_eq_of_isBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_boundaryValue
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.exists_boundaryValue
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue_eq
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue_eq_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryValue_eq_zero
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundaryCycles
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundaryCycles
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary_homologyπ
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary_homologyπ
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary_naturality
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.coverBoundary_naturality
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryCocone
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.boundaryCocone
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalBoundary
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalBoundary
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.toRefinedTotal_comp_totalBoundary
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.toRefinedTotal_comp_totalBoundary
+#check @TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalBoundary_apply_of_isBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.IsSectionwiseShortExact.totalBoundary_apply_of_isBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary
+#print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary
+#check @TopologicalSpace.OpenCover.FullCech.toRefinedTotal_comp_refinedTotalBoundary
+#print axioms TopologicalSpace.OpenCover.FullCech.toRefinedTotal_comp_refinedTotalBoundary
+#check @TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_apply_of_isBoundaryLift
+#print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_apply_of_isBoundaryLift
+#check @TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_representative
+#print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalBoundary_representative
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
