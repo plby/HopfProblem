@@ -452,3 +452,20 @@ node). A node listed under Done without a hash is the commit that carries that l
   `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
   `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
   cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
+# Batch 11 — 2026-11-09T06:29:28+01:00
+Branch `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start).
+Ledger SHA-256 seen at start: `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff`; records verified
+against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+Scope: N14, N14a, N15, N15a, N15c (one commit per node). A line under Done without a hash is the commit
+that carries it.
+- N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended): 53ba0583
+- N14a (B-N14a, 2/2 outputs, `Ext/CochainTransgressionHomology.lean` appended): d035d214
+- N15 (B-N15, 21/21 outputs, `Lib/Algebra/Homology/MappingFibreSections.lean` new, registered in `Lib.lean`): 6fb6b2c9
+- N15a (B-N15a, 6/6 outputs, same file appended): 8977329a
+- final gate green (at 8977329a), receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Batch 11"
+- nothing — scope complete except N15c (blocked)
+- N15c once N15b has landed (outside this seat)
+- N15c: waiting on supplier Stage 6 (N15b). The record's signatures name
+  `CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv` and
+  `CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary` (N15b outputs, dependency boundaries
+  B-N15b-1/B-N15b-2), which do not exist at 655924a8; N15b is out of scope (Stage-5 amendment of N11/N11a).

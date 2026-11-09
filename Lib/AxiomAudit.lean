@@ -1767,6 +1767,11 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.ExtTransgression.cyclesFirst_extClass_comp_homologyπ
 #check CategoryTheory.Abelian.ExtTransgression.cochainTransgression_comp_homologyπ
 #print axioms CategoryTheory.Abelian.ExtTransgression.cochainTransgression_comp_homologyπ
+/-! forward-page N14a -/
+#check @CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.positiveClass
+#print axioms CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.positiveClass
+#check @CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.connectingTwo_eq_positiveClass
+#print axioms CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.connectingTwo_eq_positiveClass
 
 /-! ## `Lib.Algebra.Homology.DerivedCategory.Ext.HomologyTwoStepResolutionExtend` -/
 
@@ -18919,6 +18924,37 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.extConnecting_apply
 #check @TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
 #print axioms TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare
+/-! forward-page N14 -/
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift_eq_two_boundaries
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift_eq_two_boundaries
+#check @TopologicalSpace.OpenCover.SetOpenCover.refinedLift_compare
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.refinedLift_compare
+#check @TopologicalSpace.OpenCover.SetOpenCover.homologyRefinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.homologyRefinedLift
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_differential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_differential_apply
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_coefficientMap_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_coefficientMap_apply
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_isCocycle
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_isCocycle
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_eq
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_congr
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_congr
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined_refine
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined_refine
+#check @TopologicalSpace.OpenCover.SetOpenCover.TwoLiftRepresentative
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.TwoLiftRepresentative
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource_surjective
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource_surjective
+#check @TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction_eq_refinedLift
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction_eq_refinedLift
 /-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary` (forward-page N08d) -/
 #check @TopologicalSpace.OpenCover.FullCech.sheafTotalComparison
 #print axioms TopologicalSpace.OpenCover.FullCech.sheafTotalComparison
@@ -19386,3 +19422,61 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap_refine
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
+/-! ## `Lib.Algebra.Homology.MappingFibreSections` (forward-page N15) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.differential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.differential
+#check @CategoryTheory.CochainComplex.MappingFibre.complex
+#print axioms CategoryTheory.CochainComplex.MappingFibre.complex
+#check @CategoryTheory.CochainComplex.MappingFibre.inclusion
+#print axioms CategoryTheory.CochainComplex.MappingFibre.inclusion
+#check @CategoryTheory.CochainComplex.MappingFibre.edge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge
+#check @CategoryTheory.CochainComplex.MappingFibre.edge_injective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge_injective
+#check @CategoryTheory.CochainComplex.MappingFibre.inclusion_isCocycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.inclusion_isCocycle
+#check @CategoryTheory.CochainComplex.MappingFibre.edge_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.sections
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sections
+#check @CategoryTheory.CochainComplex.MappingFibre.restriction
+#print axioms CategoryTheory.CochainComplex.MappingFibre.restriction
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionCoupling
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionCoupling
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionCoupling_square
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionCoupling_square
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreComplex
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreComplex
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction_pair
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction_pair
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_zero
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_zero
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_succ
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_succ
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_d_succ
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_d_succ
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSections_zero
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSections_zero
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge_injective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge_injective
+#check @CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
+#print axioms CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
+/-! forward-page N15a -/
+#check @CategoryTheory.CochainComplex.MappingFibre.liftDifference
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftDifference
+#check @CategoryTheory.CochainComplex.MappingFibre.liftFirstDifferential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftFirstDifferential
+#check @CategoryTheory.CochainComplex.MappingFibre.projection_isCocycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.projection_isCocycle
+#check @CategoryTheory.CochainComplex.MappingFibre.liftRepresentative
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftRepresentative
+#check @CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
+#check @CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
