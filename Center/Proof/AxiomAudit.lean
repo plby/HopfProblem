@@ -6032,3 +6032,32 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.literalFibreEvaluation_germ
 #check @Center.Native.ForwardPage.finiteModelEvaluation_germ
 #print axioms Center.Native.ForwardPage.finiteModelEvaluation_germ
+/-! ## `Center.Native.ForwardStalks` (forward-page N04a) -/
+#check @Center.Native.ForwardPage.finiteUnit_square
+#print axioms Center.Native.ForwardPage.finiteUnit_square
+#check @Center.Native.ForwardPage.monodromyInvariants
+#print axioms Center.Native.ForwardPage.monodromyInvariants
+#check @Center.Native.ForwardPage.singularModelCohomology
+#print axioms Center.Native.ForwardPage.singularModelCohomology
+#check @Center.Native.ForwardPage.markedSpecialization
+#print axioms Center.Native.ForwardPage.markedSpecialization
+#check @Center.Native.ForwardPage.markedSpecialization_val
+#print axioms Center.Native.ForwardPage.markedSpecialization_val
+#check @Center.Native.ForwardPage.finiteMonodromy
+#print axioms Center.Native.ForwardPage.finiteMonodromy
+#check @Center.Native.ForwardPage.finiteSpecialization
+#print axioms Center.Native.ForwardPage.finiteSpecialization
+#check @Center.Native.ForwardPage.modelSingularEvaluationPositive
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationPositive
+#check @Center.Native.ForwardPage.finiteMarkedUnit_square
+#print axioms Center.Native.ForwardPage.finiteMarkedUnit_square
+#check @Center.Native.ForwardPage.modelSingularEvaluationZero
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationZero
+#check @Center.Native.ForwardPage.modelSingularEvaluationZero_bijective
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationZero_bijective
+#check @Center.Native.ForwardPage.modelSingularEvaluation
+#print axioms Center.Native.ForwardPage.modelSingularEvaluation
+#check @Center.Native.ForwardPage.modelSingularEvaluation_succ
+#print axioms Center.Native.ForwardPage.modelSingularEvaluation_succ
+#check @Center.Native.ForwardPage.finiteMarkedUnit_all_degrees
+#print axioms Center.Native.ForwardPage.finiteMarkedUnit_all_degrees

@@ -53,15 +53,15 @@ Order: N04, N04a, N04b, N04c, N04d, N05, N03e, N05a, N05b (one commit per node).
 first half of N03e. A node listed under Done without a hash is the commit that carries that line.
 
 ## Done
-- N04: (this commit) — `Center/Native/ForwardStalks.lean` created with the 25 recorded outputs;
+- N04: 7927cd07 — `Center/Native/ForwardStalks.lean` created with the 25 recorded outputs;
   registered in `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`.
+- N04a: (this commit) — 14 outputs appended to `Center/Native/ForwardStalks.lean`.
 
 ## In progress
-- N04a (next: `finiteUnit_square`, `monodromyInvariants`, …, `finiteMarkedUnit_all_degrees`
-  appended to `Center/Native/ForwardStalks.lean`).
+- N04b (next: `finitePullback_kernel`, `finiteSpecialization_kernel`).
 
 ## Next
-- N04b, N04c, N04d, N05, N03e (two boundaries: `ForwardPageGeometry.lean` then
+- N04c, N04d, N05, N03e (two boundaries: `ForwardPageGeometry.lean` then
   `ForwardStalks.lean`), N05a, N05b.
 
 ## Blocked
@@ -87,3 +87,9 @@ first half of N03e. A node listed under Done without a hash is the commit that c
   `U` since the unit `u : ℤ_B ⟶ f_* ℤ_X` is an isomorphism; both sides are the constant class of
   `t(y)`, compared through the neighbourhood comparison in degree zero,
   `neighborhoodCohomologyEquiv_zero_eq`).
+- N04a open proofs (Stage 5 `sorry`): the invariance of `markedSpecialization` (`π ∘ g⁻¹ = π`,
+  so `g • π^* x = (π ∘ g⁻¹)^* x = π^* x` by functoriality of singular pullback), and
+  `modelSingularEvaluationZero_bijective` (the model fibre is path connected: connected as the
+  fibre, locally path connected as locally contractible; a singular `0`-cocycle is constant, its
+  values at two points agreeing by the coboundary condition on the `1`-simplex of a path, so the
+  constant `0`-cochains represent `H⁰_sing(S; ℤ)` faithfully — `constantClass_bijective`).

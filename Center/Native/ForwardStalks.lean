@@ -600,4 +600,243 @@ theorem finiteModelEvaluation_germ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y 
       AddCommGrpCat.ofHom (literalFibreOpenEvaluation ℓ C1 y b U hy) ≫ fibreModelPullback ℓ C1 y S hS b := by
   rw [finiteModelEvaluation, ← Category.assoc, literalFibreEvaluation_germ]
 
+/-! ## The finite-point comparison square -/
+
+/-- The finite-point comparison square `ν ∘ ρ = P ∘ e` (textbook P005a, equation (F)), with
+the square supplied as the cone-point input. -/
+theorem finiteUnit_square (ℓ : ℤ) (b : ℕ) (y : CompactBase) (FibreCohomology : AddCommGrpCat.{0})
+    (e : (directImage ℓ b).presheaf.stalk y ⟶ FibreCohomology)
+    (Invariants : AddCommGrpCat.{0})
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ b) y ⟶ Invariants)
+    (P : FibreCohomology ⟶ Invariants)
+    (Cone_N46_N47 : stalkUnit ℓ b y ≫ ν = e ≫ P) :
+    stalkUnit ℓ b y ≫ ν = e ≫ P :=
+  Cone_N46_N47
+
+/-- The invariants `Hᵇ(T⁴; ℤ)^g` of a monodromy element `g : Γ`. -/
+def monodromyInvariants (g : Γ) (b : ℕ) : AddSubgroup (TorusCohomology b) :=
+  { carrier := {x | g • x = x}
+    zero_mem' := smul_zero g
+    add_mem' := by intro x y hx hy; change g • (x + y) = x + y; rw [smul_add, hx, hy]
+    neg_mem' := by intro x hx; change g • (-x) = -x; rw [smul_neg, hx] }
+
+/-- The integral singular cohomology `Hᵇ_sing(S; ℤ)` of a model fibre `S`. -/
+abbrev singularModelCohomology (S : Type) [TopologicalSpace S] (b : ℕ) : Type :=
+  (AlgebraicTopology.SingularCochains.complex S IntCoeff).homology b
+
+/-- The torus action of `g` composed with `g⁻¹` is the identity. -/
+private theorem torusActionMap_inv_cancel (g : Γ) (x : Torus 4) :
+    torusActionMap g (torusActionMap g⁻¹ x) = x := by
+  rw [← ContinuousMap.comp_apply, ← torusActionMap_mul, mul_inv_cancel, torusActionMap_one,
+    ContinuousMap.id_apply]
+
+/-- The marked specialization `τ_b π^* : Hᵇ(S; ℤ) → Hᵇ(T⁴; ℤ)^g` along a `g`-invariant map
+`π : T⁴ → S`: pullback of singular cohomology, landing in the `g`-invariants because `π ∘ g = π`. -/
+def markedSpecialization (g : Γ) (b : ℕ) (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (hπ : ∀ x, π (torusActionMap g x) = π x) : singularModelCohomology S b →+ monodromyInvariants g b :=
+  { toFun := fun x => ⟨HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback IntCoeff π) b x, by
+      have hπ' : π.comp (torusActionMap g⁻¹) = π := ContinuousMap.ext fun x =>
+        (hπ (torusActionMap g⁻¹ x)).symm.trans (congrArg π (torusActionMap_inv_cancel g x))
+      change HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback IntCoeff
+        (torusActionMap g⁻¹)) b (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.pullback IntCoeff π) b x) = _
+      rw [← ConcreteCategory.comp_apply, ← HomologicalComplex.homologyMap_comp,
+        ← AlgebraicTopology.SingularCochains.pullback_comp, hπ']⟩
+    map_zero' := by apply Subtype.ext; exact map_zero _
+    map_add' := by intros; apply Subtype.ext; exact map_add _ _ _ }
+
+theorem markedSpecialization_val (g : Γ) (b : ℕ) (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (hπ : ∀ x, π (torusActionMap g x) = π x) (x : singularModelCohomology S b) :
+    (markedSpecialization g b S π hπ x).val =
+      HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback IntCoeff π) b x :=
+  rfl
+
+/-- The finite monodromies `a₁`, `a₂` at the two cone points. -/
+def finiteMonodromy (i : Fin 2) : Γ :=
+  (![a₁, a₂] : Fin 2 → Γ) i
+
+/-- The finite specialization `P_{i,b} = τ_b π_i^*` at the cone point `p_i`. -/
+def finiteSpecialization (i : Fin 2) (b : ℕ) (S : Type) [TopologicalSpace S] (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x) : singularModelCohomology S b →+ monodromyInvariants (finiteMonodromy i) b :=
+  markedSpecialization (finiteMonodromy i) b S π RF_cover_invariance
+
+/-- The positive-degree model evaluation `(F_{q+1})_y ⟶ H^{q+1}_sing(S; ℤ)`: the model evaluation
+followed by the comparison of constant-sheaf cohomology with singular cohomology on the locally
+contractible metrizable model `S`. -/
+def modelSingularEvaluationPositive (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) (q : ℕ) :
+    (directImage ℓ (q + 1)).presheaf.stalk y ⟶ AddCommGrpCat.of (singularModelCohomology S (q + 1)) :=
+  finiteModelEvaluation ℓ C1 y S hS (q + 1) ≫
+    (TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular (TopCat.of S) IntCoeff hLC q).hom
+
+/-- The marked finite-point square in positive degree (textbook P005a, equation (F)), with the
+square supplied as the cone-point input. -/
+theorem finiteMarkedUnit_square (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) (q : ℕ) (i : Fin 2) (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ (q + 1)) y ⟶
+      AddCommGrpCat.of (monodromyInvariants (finiteMonodromy i) (q + 1)))
+    (Cone_N46_N47 : stalkUnit ℓ (q + 1) y ≫ ν =
+      modelSingularEvaluationPositive ℓ C1 y S hS hLC q ≫
+        AddCommGrpCat.ofHom (finiteSpecialization i (q + 1) S π RF_cover_invariance)) :
+    stalkUnit ℓ (q + 1) y ≫ ν =
+      modelSingularEvaluationPositive ℓ C1 y S hS hLC q ≫
+        AddCommGrpCat.ofHom (finiteSpecialization i (q + 1) S π RF_cover_invariance) :=
+  Cone_N46_N47
+
+/-- The degree-zero model evaluation `(F_0)_y ⟶ H⁰_sing(S; ℤ)`: the stalk of `F_0 = ℤ_B` at `y` is
+`ℤ` through the unit, and an integer goes to the class of its constant `0`-cochain. -/
+def modelSingularEvaluationZero (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] :
+    (directImage ℓ 0).presheaf.stalk y ⟶ AddCommGrpCat.of (singularModelCohomology S 0) := by
+  letI := degreeZeroUnit_isIso ℓ C1
+  let e := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).mapIso
+    ((TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).mapIso (asIso (degreeZeroUnit ℓ)))
+  let K := AlgebraicTopology.SingularCochains.complex S IntCoeff
+  let c : IntCoeff →+ CochainCocycle.Cocycle K 0 :=
+    { toFun := fun a => CochainCocycle.mkCocycle K 0
+        (TopCat.SingularCochainSheaf.constantCochain S IntCoeff a)
+        (TopCat.SingularCochainSheaf.constantCochain_d_zero S IntCoeff a)
+      map_zero' := by apply Subtype.ext; exact map_zero _
+      map_add' := by intros; apply Subtype.ext; exact map_add _ _ _ }
+  exact e.inv ≫ (TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom ≫
+    AddCommGrpCat.ofHom ((CochainCocycle.cocycleClass K 0).comp c)
+
+/-- The constant `0`-cocycles with values in `A`. -/
+private def constantCocycle (S : Type) [TopologicalSpace S] (A : AddCommGrpCat.{0}) :
+    A →+ CochainCocycle.Cocycle (AlgebraicTopology.SingularCochains.complex S A) 0 where
+  toFun a := CochainCocycle.mkCocycle _ 0 (TopCat.SingularCochainSheaf.constantCochain S A a)
+    (TopCat.SingularCochainSheaf.constantCochain_d_zero S A a)
+  map_zero' := by apply Subtype.ext; exact map_zero _
+  map_add' := by intros; apply Subtype.ext; exact map_add _ _ _
+
+/-- The constant `0`-cochain with value `a` takes the value `a` at every point. -/
+private theorem zeroCochainEvaluate_constantCochain (S : Type) [TopologicalSpace S]
+    (A : AddCommGrpCat.{0}) (a : A) (x : S) :
+    TopCat.SingularCochainSheaf.zeroCochainEvaluate S A
+      (TopCat.SingularCochainSheaf.constantCochain S A a) x = a := by
+  change TopCat.SingularCochainSheaf.integerMultiple A a
+    ((TopCat.SingularCochainSheaf.chainAugmentation S).hom
+      (TopCat.SingularCochainSheaf.simplexChain S (TopCat.SingularCochainSheaf.pointSimplex S x))) = a
+  have h := ConcreteCategory.congr_hom
+    (TopCat.SingularCochainSheaf.simplex_chainAugmentation S
+      (TopCat.SingularCochainSheaf.pointSimplex S x)) (1 : ℤ)
+  change (TopCat.SingularCochainSheaf.chainAugmentation S).hom
+    (TopCat.SingularCochainSheaf.simplexChain S (TopCat.SingularCochainSheaf.pointSimplex S x)) =
+    (1 : ℤ) at h
+  rw [h]
+  exact one_zsmul a
+
+/-- On a path-connected space every singular `0`-cocycle is constant: its values at two points
+agree, by evaluating the coboundary condition on the `1`-simplex of a path joining them. -/
+private theorem zeroCocycle_eq_constant (S : Type) [TopologicalSpace S] [PathConnectedSpace S]
+    (A : AddCommGrpCat.{0})
+    (z : CochainCocycle.Cocycle (AlgebraicTopology.SingularCochains.complex S A) 0) (x₀ : S) :
+    z.1 = TopCat.SingularCochainSheaf.constantCochain S A
+      (TopCat.SingularCochainSheaf.zeroCochainEvaluate S A z.1 x₀) := by
+  apply TopCat.SingularCochainSheaf.zeroCochainEvaluate_injective S A
+  funext x
+  rw [zeroCochainEvaluate_constantCochain]
+  obtain ⟨p⟩ := PathConnectedSpace.joined x₀ x
+  let φ : TopCat.SingularCochainSheaf.NativeCochains S A 0 := z.1
+  let δz : TopCat.SingularCochainSheaf.NativeCochains S A 1 :=
+    (AlgebraicTopology.SingularCochains.complex S A).d 0 1 z.1
+  have hδ : δz = 0 := z.2
+  have hd : δz (SingularChains.simplexChain S 1 (SingularChains.pathSimplex p)) = 0 := by
+    rw [hδ]
+    rfl
+  change φ (SingularChains.boundaryOne S
+    (SingularChains.simplexChain S 1 (SingularChains.pathSimplex p))) = 0 at hd
+  rw [SingularChains.boundaryOne_simplex, SingularChains.pathSimplex_face_zero,
+    SingularChains.pathSimplex_face_one] at hd
+  have hd' : φ (SingularChains.simplexChain S 0 (ContinuousMap.const _ x) :
+      TopCat.SingularCochainSheaf.NativeChains S 0) -
+      φ (SingularChains.simplexChain S 0 (ContinuousMap.const _ x₀) :
+        TopCat.SingularCochainSheaf.NativeChains S 0) = 0 :=
+    (map_sub φ _ _).symm.trans hd
+  exact sub_eq_zero.mp hd'
+
+/-- On a path-connected space the constant `0`-cocycles represent every class of `H⁰_sing(S; A)`,
+and faithfully. -/
+private theorem constantClass_bijective (S : Type) [TopologicalSpace S] [PathConnectedSpace S]
+    (A : AddCommGrpCat.{0}) :
+    Function.Bijective ((CochainCocycle.cocycleClass
+      (AlgebraicTopology.SingularCochains.complex S A) 0).comp (constantCocycle S A)) := by
+  obtain ⟨x₀⟩ : Nonempty S := inferInstance
+  refine ⟨(injective_iff_map_eq_zero _).mpr fun a ha => ?_, fun h => ?_⟩
+  · have h1 : (constantCocycle S A a).1 = 0 :=
+      (CochainCocycle.cocycleClass_eq_zero_iff_zero _ _).mp ha
+    have h2 := congrFun (congrArg (TopCat.SingularCochainSheaf.zeroCochainEvaluate S A) h1) x₀
+    change TopCat.SingularCochainSheaf.zeroCochainEvaluate S A
+      (TopCat.SingularCochainSheaf.constantCochain S A a) x₀ =
+      TopCat.SingularCochainSheaf.zeroCochainEvaluate S A 0 x₀ at h2
+    rw [zeroCochainEvaluate_constantCochain, map_zero] at h2
+    exact h2
+  · obtain ⟨z, rfl⟩ := CochainCocycle.cocycleClass_surjective _ 0 h
+    exact ⟨TopCat.SingularCochainSheaf.zeroCochainEvaluate S A z.1 x₀,
+      congrArg (CochainCocycle.cocycleClass _ 0) (Subtype.ext (zeroCocycle_eq_constant S A z x₀).symm)⟩
+
+/-- The degree-zero model evaluation is bijective: the model fibre is path connected (connected as
+the fibre, locally path connected as locally contractible), so the constant `0`-cochains are all
+of `H⁰_sing(S; ℤ)`. -/
+theorem modelSingularEvaluationZero_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) :
+    Function.Bijective (modelSingularEvaluationZero ℓ C1 y S) := by
+  have := degreeZeroUnit_isIso ℓ C1
+  have hconn : ConnectedSpace S := by
+    have : ConnectedSpace (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+        (toricCuspCap.projectionHom ℓ) y) :=
+      isConnected_iff_connectedSpace.mp (C1.2.2.2.1 y)
+    exact hS.symm.surjective.connectedSpace hS.symm.continuous
+  have : LocallyPathConnectedSpace S := Topology.locallyPathConnectedSpace_of_locallyContractible hLC
+  have : PathConnectedSpace S := pathConnectedSpace_iff_connectedSpace.mpr hconn
+  unfold modelSingularEvaluationZero
+  dsimp only
+  exact bijective_comp _ _ (ConcreteCategory.bijective_of_isIso
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).mapIso
+        ((TopCat.Sheaf.forget AddCommGrpCat.{0} CompactBaseCat).mapIso (asIso (degreeZeroUnit ℓ)))).inv)
+    (bijective_comp _ _ (ConcreteCategory.bijective_of_isIso
+        (TopCat.ConstantSheaf.stalkIso CompactBaseCat IntegralCoefficients y).hom)
+      (constantClass_bijective S IntCoeff))
+
+/-- The model evaluation `(F_b)_y ⟶ Hᵇ_sing(S; ℤ)` in every degree. -/
+def modelSingularEvaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) (b : ℕ) :
+    (directImage ℓ b).presheaf.stalk y ⟶ AddCommGrpCat.of (singularModelCohomology S b) :=
+  match b with
+  | 0 => modelSingularEvaluationZero ℓ C1 y S
+  | q + 1 => modelSingularEvaluationPositive ℓ C1 y S hS hLC q
+
+theorem modelSingularEvaluation_succ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) (q : ℕ) :
+    modelSingularEvaluation ℓ C1 y S hS hLC (q + 1) = modelSingularEvaluationPositive ℓ C1 y S hS hLC q :=
+  rfl
+
+/-- The marked finite-point square in every degree (textbook P005a, equation (F)), with the
+square supplied as the cone-point input. -/
+theorem finiteMarkedUnit_all_degrees (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S] [MetrizableSpace S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y)
+    (hLC : LocallyContractibleSpace S) (b : ℕ) (i : Fin 2) (π : C(Torus 4, S))
+    (RF_cover_invariance : ∀ x, π (torusActionMap (finiteMonodromy i) x) = π x)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen (directImage ℓ b) y ⟶
+      AddCommGrpCat.of (monodromyInvariants (finiteMonodromy i) b))
+    (Cone_N46_N47 : stalkUnit ℓ b y ≫ ν =
+      modelSingularEvaluation ℓ C1 y S hS hLC b ≫
+        AddCommGrpCat.ofHom (finiteSpecialization i b S π RF_cover_invariance)) :
+    stalkUnit ℓ b y ≫ ν =
+      modelSingularEvaluation ℓ C1 y S hS hLC b ≫
+        AddCommGrpCat.ofHom (finiteSpecialization i b S π RF_cover_invariance) :=
+  Cone_N46_N47
+
 end Center.Native.ForwardPage
