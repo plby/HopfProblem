@@ -471,13 +471,14 @@ without a hash is the commit that carries that line.
 - B-N12e: 83338abe (`Lib/Topology/Sheaves/Cohomology/TwoOpenIntegerExtensions.lean`)
 - B-N12f: ab47c554 (`Lib/Topology/Sheaves/Cohomology/ParabolicLocalSplitting.lean`)
 - B-N12h: 89dde342 (`Lib/Topology/Sheaves/Cohomology/ParabolicGluing.lean`)
-- B-N12-criterion (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- B-N12-criterion: 677bdc4a (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- B-N13c-restatement (`Center/Native/ForwardMiddleColumn.lean`)
 
 ## In progress
-- B-N13c-restatement
+- comprehensive gate
 
 ## Next
-- comprehensive gate, receipt in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+- receipt in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 
 ## Blocked
 - none

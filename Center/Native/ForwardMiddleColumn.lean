@@ -126,10 +126,10 @@ theorem middleColumn_subsingleton (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     (hρ₂ : ∀ (j : Fin 3) (x : Fin 6 → ℤ),
       (ρ₂ (AddEquiv.Parabolic.punctureLoop j)).toAdd x =
         (wedge2 ((![T₀, T₁, T₂] : Fin 3 → Matrix (Fin 4) (Fin 4) ℤ) j)).mulVec x)
-    (N12_one : nearbyMiddleCohomology ℓ 1 ≃+
-        AddEquiv.Parabolic.parabolicQuotient ρ₁)
-    (N12_two : nearbyMiddleCohomology ℓ 2 ≃+
-        AddEquiv.Parabolic.parabolicQuotient ρ₂)
+    (N12_one : Subsingleton (AddEquiv.Parabolic.parabolicQuotient ρ₁) →
+        Subsingleton (nearbyMiddleCohomology ℓ 1))
+    (N12_two : Subsingleton (AddEquiv.Parabolic.parabolicQuotient ρ₂) →
+        Subsingleton (nearbyMiddleCohomology ℓ 2))
     (b : Fin 3) : Subsingleton (CategoryTheory.Sheaf.H.{0} (directImage ℓ b.val) 1) := by
   -- the middle column through the short exact sequence `0 → F_b → j_* L_b → Q_b → 0`
   have hses : ∀ b' : Fin 2,
@@ -181,7 +181,7 @@ theorem middleColumn_subsingleton (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     have hq := parabolicQuotient_subsingleton ρ₁ hAD
     have hG : Subsingleton (CategoryTheory.Sheaf.H.{0}
         ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ 1)) 1) :=
-      N12_one.injective.subsingleton
+      N12_one hq
     exact hses 0 hG
   | 2 =>
     -- `A₂ = D₂ = ℤ γu`
@@ -212,7 +212,7 @@ theorem middleColumn_subsingleton (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     have hq := parabolicQuotient_subsingleton ρ₂ hAD
     have hG : Subsingleton (CategoryTheory.Sheaf.H.{0}
         ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ 2)) 1) :=
-      N12_two.injective.subsingleton
+      N12_two hq
     exact hses 1 hG
 
 end Center.Native.ForwardPage
