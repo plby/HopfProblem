@@ -11,7 +11,9 @@ import Unused.Topology.Gluing.OpenEmbedding
 
 The smoothness of `Glue.shrinkHomeomorph` and of `Glue.compareShrunk`, from
 `Lib.Geometry.Manifold.Gluing.OpenEmbedding`; nothing uses them.  Moved here verbatim, together
-with verbatim copies of the two private lemmas of that file which their proofs use.
+with verbatim copies of the two private lemmas of that file which their proofs use.  Also the
+unused private charted structure `RealizationFunctor.Glue.emptyCharts` on an empty space, moved
+verbatim from the same module.
 -/
 
 noncomputable section
@@ -173,6 +175,25 @@ theorem compareShrunk_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
         rw [← inl_eq_inr, hΦsl]
 
 end Glue
+
+namespace RealizationFunctor
+
+namespace Glue
+
+/-- An empty space carries a (vacuous) charted structure. -/
+@[instance_reducible]
+private def emptyCharts (H A : Type*) [TopologicalSpace H] [TopologicalSpace A] [IsEmpty A] :
+    ChartedSpace H A where
+  atlas := ∅
+  chartAt a := isEmptyElim a
+  mem_chart_source a := isEmptyElim a
+  chart_mem_atlas a := isEmptyElim a
+
+#print axioms emptyCharts
+
+end Glue
+
+end RealizationFunctor
 
 end
 

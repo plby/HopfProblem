@@ -11,6 +11,8 @@ import Unused.Topology.Sheaves.ConstantCohomologyNaturality
 import Unused.Topology.Sheaves.Cohomology.Cech.FullAlternation
 import Unused.CategoryTheory.Sites.Leray.MultiplicativeD2
 import Unused.CategoryTheory.Sites.Leray.RefinedCupDerivation
+import Unused.Geometry.Manifold.Toric.MarkedRealization
+import Unused.Geometry.Complex.Cusp.MarkedAssembly
 
 /-!
 # Further modules of the `Unused` tree
@@ -33,4 +35,9 @@ This file registers further modules of `Unused` (same rules as `Unused.lean`, wh
   (`cast_add_cech`, `cast_zsmul_cech`, `cechCupTo_eq_cast`, `verticalClass_castS`,
   `castS_isVerticalCocycle`, `classToRefined_castS`).
 * `Unused.CategoryTheory.Sites.Leray.RefinedCupDerivation`: `castC_rfl`.
+* `Unused.Geometry.Manifold.Toric.MarkedRealization`: the private `realMap_eq_realEquiv`.
+* `Unused.Geometry.Complex.Cusp.MarkedAssembly`: the private `endOpen_isOpen`.
+
+The private charted structure `RealizationFunctor.Glue.emptyCharts` was added to the existing
+module `Unused.Geometry.Manifold.Gluing.OpenEmbedding`.
 -/

@@ -285,13 +285,6 @@ private theorem realCoordinates_monodromy (D : CuspDatum K ι) (x : RealSpace K)
     rw [← cast_mulVec]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
 
-private theorem realMap_eq_realEquiv {L : Type u} [AddCommGroup L] (e : K ≃+ L) (x : RealSpace K) :
-    realMap e.toAddMonoidHom x = realEquiv e x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul r k => rw [realMap_apply_tmul, realEquiv_apply_tmul]; rfl
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 private theorem realCoordinates_continuous (D : CuspDatum K ι) :
     Continuous (realCoordinates D) :=
   IsModuleTopology.continuous_of_linearMap (realCoordinates D).toLinearMap
