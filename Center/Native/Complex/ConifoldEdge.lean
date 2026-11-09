@@ -889,7 +889,7 @@ theorem columnZero_mem_capSheetDomain {c : ℂ} {hc : AdmissibleConstant c} (A :
 /-- A radius of a closed disc bundle mapped into the cap. -/
 def capSheetRadius {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
     (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (hε : 0 < ε)
-    (hW : closedDisc false ε ⊆ sheetDomain W) :
+    (_hW : closedDisc false ε ⊆ sheetDomain W) :
     {ε' : ℝ // 0 < ε' ∧ ε' < ε ∧ closedDisc false ε' ⊆ capSheetDomain A W} := by
   have hz : (fun x : ColumnIncidence => (columnProjection x).val) ⁻¹' {0} ⊆ (capSheetDomain A W : Set ColumnIncidence) := by
     intro x hx
