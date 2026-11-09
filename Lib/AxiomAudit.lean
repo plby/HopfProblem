@@ -18248,3 +18248,9 @@ is an evidence command rather than library content.
 #print axioms FiniteCyclicTotal.truncIso_inv
 #check FiniteCyclicTotal.exists_finite_truncation
 #print axioms FiniteCyclicTotal.exists_finite_truncation
+/-! ## `Lib.Geometry.Complex.Surface.Covering` (path-cover covering) -/
+#check @RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+#print axioms RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+/-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison` (pullback) -/
+#check @PrincipalCoverLocalSystem.StalkComparisonData.pullback
+#print axioms PrincipalCoverLocalSystem.StalkComparisonData.pullback
