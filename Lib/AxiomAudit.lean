@@ -18932,3 +18932,6 @@ is an evidence command rather than library content.
 #print axioms PeriodTorusHigherHomology.evaluationMarking_exteriorCohomology
 #check @PeriodTorusHigherHomology.subtorusEvaluation_zero
 #print axioms PeriodTorusHigherHomology.subtorusEvaluation_zero
+/-! ## `Lib.Algebra.Ring.Int.Cancellation` (forward-page N24) -/
+#check @Int.eq_of_two_cancellation_equations
+#print axioms Int.eq_of_two_cancellation_equations

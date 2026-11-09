@@ -381,3 +381,26 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
   the N20b proof: N20b/N20c are obtained by transport of the landed torus ring
   (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a was
   returned, not implemented (see Blocked).
+
+# Forward-page Stage 6 — Batch 14-prep — 2026-11-09T06:02:40+01:00
+
+Branch `seat/stage6-forward-page-14`, base `c99b8cde` (seat/stage6-forward-page-13; verified at
+start). Ledger SHA-256 seen at start
+`e9440bb89255115a933d4b9a8f9635350f059d30624aa9fc8bc180015e1d44d3` (the N12/N13c/N08 amendment is
+in progress); the five records were compared with the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
+differs only in the instantiated consumer contexts (the `N12_one`/`N12_two` binders of the
+consumer example), not in its public signatures. Order: N24, N26, N18b, N22, N22b (one commit per
+node). A node listed under Done without a hash is the commit that carries that line.
+
+## Done
+- N24 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
+
+## In progress
+- N26
+
+## Next
+- N18b, N22, N22b
+
+## Blocked
+- none so far
