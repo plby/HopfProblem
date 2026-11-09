@@ -83,9 +83,13 @@ node listed under Done without a hash is the commit that carries that line.
   `topQuotientSum_natural`, `topComparison_natural`, `leftCoefficient_equivariant`,
   `coinvariantLeftPairing`, `coinvariantLeftPairing_mk`), `SurfacePairing.lean` new (B-N09c-2
   complete: `SheafBilinear`, `leftSectionMorphism`); B-N09c-3 open, see Blocked.
+- N09d, partial: `SurfaceCoinvariants.lean` appended (B-N09d-1 complete: `rightCoefficient`,
+  `rightCoefficient_equivariant`, `coinvariantRightPairing`, `coinvariantRightPairing_mk`,
+  `transportSum_rightPairing`), `SurfacePairing.lean` appended (B-N09d-2 complete:
+  `rightSectionMorphism`); B-N09d-3 open, see Blocked.
 
 ## Next
-- N09d B-N09d-1/2 (the algebraic boundaries, which
+- nothing further in this batch is reachable without the two blocked inputs (the algebraic boundaries, which
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked

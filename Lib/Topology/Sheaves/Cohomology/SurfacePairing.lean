@@ -58,4 +58,23 @@ def leftSectionMorphism {Y : TopCat.{u}} (F G H : TopCat.Sheaf AddCommGrpCat.{u}
         rw [h, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
         congr 2 } }
 
+/-- Pairing with a fixed global section of the second factor is a morphism of sheaves from the
+first factor to the target. -/
+def rightSectionMorphism {Y : TopCat.{u}} (F G H : TopCat.Sheaf AddCommGrpCat.{u} Y)
+    (μ : SheafBilinear F G H) (y : G.obj.obj (op ⊤)) : F ⟶ H :=
+  { hom :=
+    { app := fun V => AddCommGrpCat.ofHom
+        ((μ.val V.unop).flip (G.obj.map (homOfLE (show V.unop ≤ ⊤ from le_top)).op y)).toAddMonoidHom
+      naturality := by
+        intro V W i
+        apply AddCommGrpCat.hom_ext
+        refine AddMonoidHom.ext fun x => ?_
+        change μ.val W.unop (F.obj.map i x) (G.obj.map (homOfLE (show W.unop ≤ ⊤ from le_top)).op y) =
+          H.obj.map i (μ.val V.unop x (G.obj.map (homOfLE (show V.unop ≤ ⊤ from le_top)).op y))
+        have h := μ.property W.unop V.unop i.unop x
+          (G.obj.map (homOfLE (show V.unop ≤ ⊤ from le_top)).op y)
+        rw [Quiver.Hom.op_unop] at h
+        rw [h, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
+        congr 3 } }
+
 end CategoryTheory.Sheaf.Leray.SingularComparison

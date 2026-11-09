@@ -17534,3 +17534,17 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants`,
+`Lib.Topology.Sheaves.Cohomology.SurfacePairing` (forward-page N09d, boundaries B-N09d-1, B-N09d-2) -/
+#check @TopCat.Sheaf.OrientedSurface.rightCoefficient
+#print axioms TopCat.Sheaf.OrientedSurface.rightCoefficient
+#check @TopCat.Sheaf.OrientedSurface.rightCoefficient_equivariant
+#print axioms TopCat.Sheaf.OrientedSurface.rightCoefficient_equivariant
+#check @TopCat.Sheaf.OrientedSurface.coinvariantRightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantRightPairing
+#check @TopCat.Sheaf.OrientedSurface.coinvariantRightPairing_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantRightPairing_mk
+#check @TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism

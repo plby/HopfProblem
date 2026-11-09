@@ -639,4 +639,50 @@ theorem coinvariantLeftPairing_mk {G M N P : Type u} [Group G] [AddCommGroup M] 
     coinvariantLeftPairing ρ σ τ μ hμ x hx (coinvariantQuotient ρ m) = coinvariantQuotient τ (μ x m) :=
   rfl
 
+/-! ## Right pairings on coinvariants -/
+
+/-- Pairing with a fixed element on the right, as a homomorphism. -/
+def rightCoefficient {M N P : Type u} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ν : M →+ N →+ P) (x : N) : M →+ P where
+  toFun m := ν m x
+  map_zero' := by simp
+  map_add' a b := DFunLike.congr_fun (map_add ν a b) x
+
+/-- Pairing with an invariant element on the right is equivariant. -/
+theorem rightCoefficient_equivariant {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (ν : M →+ N →+ P)
+    (hν : ∀ g m n, ν ((ρ g).toAdd m) ((σ g).toAdd n) = (τ g).toAdd (ν m n))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) (g : G) (m : M) :
+    rightCoefficient ν x ((ρ g).toAdd m) = (τ g).toAdd (rightCoefficient ν x m) := by
+  have h := hν g m x
+  rw [hx g] at h
+  exact h
+
+/-- The map on coinvariants induced by pairing with an invariant element on the right. -/
+def coinvariantRightPairing {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (ν : M →+ N →+ P)
+    (hν : ∀ g m n, ν ((ρ g).toAdd m) ((σ g).toAdd n) = (τ g).toAdd (ν m n))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) : coinvariants ρ →+ coinvariants τ :=
+  coinvariantMap ρ τ (rightCoefficient ν x) (rightCoefficient_equivariant ρ σ τ ν hν x hx)
+
+/-- The right pairing on coinvariants on the class of an element. -/
+theorem coinvariantRightPairing_mk {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (ν : M →+ N →+ P)
+    (hν : ∀ g m n, ν ((ρ g).toAdd m) ((σ g).toAdd n) = (τ g).toAdd (ν m n))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) (m : M) :
+    coinvariantRightPairing ρ σ τ ν hν x hx (coinvariantQuotient ρ m) = coinvariantQuotient τ (ν m x) :=
+  rfl
+
+/-- The right pairing on coinvariants is compatible with the transport sum. -/
+theorem transportSum_rightPairing {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (ν : M →+ N →+ P)
+    (hν : ∀ g m n, ν ((ρ g).toAdd m) ((σ g).toAdd n) = (τ g).toAdd (ν m n))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) {I : Type u} [Fintype I] (z : I → M) :
+    coinvariantRightPairing ρ σ τ ν hν x hx (transportSum ρ z) = transportSum τ (fun i => ν (z i) x) :=
+  transportSum_natural ρ τ (rightCoefficient ν x) (rightCoefficient_equivariant ρ σ τ ν hν x hx) z
+
 end TopCat.Sheaf.OrientedSurface
