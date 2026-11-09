@@ -72,9 +72,13 @@ node listed under Done without a hash is the commit that carries that line.
   `extensionToPushforward_stalk_isIso`, `monodromyRelations`, `coinvariants`, `coinvariantQuotient`,
   `coinvariantQuotient_monodromy`, `cellularTopBoundary`, `cellularTopCohomology`); B-N09-2
   (`SurfaceTop.lean`) open, see Blocked.
+- N09a, partial: `SurfaceCoinvariants.lean` appended (B-N09a-1 complete: `transportSum`,
+  `transportSum_boundary`, `topQuotientSum`, `topQuotientSum_mk`, `topQuotientSum_bijective`,
+  `topQuotientSumEquiv`, `transportSum_path_independent`, `coinvariantMap`, `coinvariantMap_mk`,
+  `transportSum_natural`); B-N09a-2 open, see Blocked.
 
 ## Next
-- N09a B-N09a-1, N09b B-N09b-1, N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
+- N09b B-N09b-1, N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked

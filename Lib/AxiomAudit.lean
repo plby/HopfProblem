@@ -17482,3 +17482,24 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopBoundary
 #check @TopCat.Sheaf.OrientedSurface.cellularTopCohomology
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopCohomology
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1) -/
+#check @TopCat.Sheaf.OrientedSurface.transportSum
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum
+#check @TopCat.Sheaf.OrientedSurface.transportSum_boundary
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_boundary
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_mk
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_mk
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_bijective
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSumEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSumEquiv
+#check @TopCat.Sheaf.OrientedSurface.transportSum_path_independent
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_path_independent
+#check @TopCat.Sheaf.OrientedSurface.coinvariantMap
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantMap
+#check @TopCat.Sheaf.OrientedSurface.coinvariantMap_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantMap_mk
+#check @TopCat.Sheaf.OrientedSurface.transportSum_natural
+#print axioms TopCat.Sheaf.OrientedSurface.transportSum_natural

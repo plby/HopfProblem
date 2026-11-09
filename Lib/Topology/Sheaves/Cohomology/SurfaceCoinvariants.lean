@@ -245,4 +245,226 @@ abbrev cellularTopCohomology {G M : Type u} [Group G] [AddCommGroup M]
     (source target : E → I) (label : E → G) : Type u :=
   (I → M) ⧸ (cellularTopBoundary ρ source target label).range
 
+/-! ## The transport sum and the top quotient of a labelled graph -/
+
+/-- The sum of the classes of the components of a family in the coinvariants. -/
+def transportSum {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I : Type u} [Fintype I] : (I → M) →+ coinvariants ρ where
+  toFun z := ∑ i, coinvariantQuotient ρ (z i)
+  map_zero' := by simp
+  map_add' x y := by simp only [Pi.add_apply, map_add, Finset.sum_add_distrib]
+
+/-- The transport sum of a single face. -/
+private theorem transportSum_single {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I : Type u} [Fintype I] [DecidableEq I] (i : I) (m : M) :
+    transportSum ρ (Pi.single i m) = coinvariantQuotient ρ m := by
+  change ∑ j, coinvariantQuotient ρ ((Pi.single i m : I → M) j) = _
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro j _ hj
+    rw [Pi.single_eq_of_ne hj, map_zero]
+  · intro h
+    exact absurd (Finset.mem_univ i) h
+
+/-- The transport sum vanishes on relative cellular coboundaries. -/
+theorem transportSum_boundary {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (z : E → M) :
+    transportSum ρ (cellularTopBoundary ρ source target label z) = 0 := by
+  change transportSum ρ (∑ e, (Pi.single (target e) ((ρ (label e)).toAdd (z e)) -
+    Pi.single (source e) (z e))) = 0
+  rw [map_sum]
+  refine Finset.sum_eq_zero fun e _ => ?_
+  rw [map_sub, transportSum_single, transportSum_single, coinvariantQuotient_monodromy, sub_self]
+
+/-- The transport sum on the top relative cellular group. -/
+def topQuotientSum {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) : cellularTopCohomology ρ source target label →+ coinvariants ρ :=
+  QuotientAddGroup.lift (cellularTopBoundary ρ source target label).range (transportSum ρ)
+    (by rintro _ ⟨z, rfl⟩; exact transportSum_boundary ρ source target label z)
+
+/-- The top transport sum on the class of a family. -/
+theorem topQuotientSum_mk {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (z : I → M) :
+    topQuotientSum ρ source target label (QuotientAddGroup.mk z) = ∑ i, coinvariantQuotient ρ (z i) :=
+  rfl
+
+/-- The coboundary of a single edge. -/
+private theorem cellularTopBoundary_single {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    [DecidableEq E] (source target : E → I) (label : E → G) (e : E) (m : M) :
+    cellularTopBoundary ρ source target label (Pi.single e m) =
+      Pi.single (target e) ((ρ (label e)).toAdd m) - Pi.single (source e) m := by
+  change ∑ e', ((Pi.single (target e') ((ρ (label e')).toAdd ((Pi.single e m : E → M) e')) : I → M) -
+    (Pi.single (source e') ((Pi.single e m : E → M) e') : I → M)) = _
+  rw [Finset.sum_eq_single e]
+  · simp
+  · intro e' _ hne
+    simp [Pi.single_eq_of_ne hne]
+  · intro h
+    exact absurd (Finset.mem_univ e) h
+
+/-- When the edges of trivial label connect the faces and the labels generate the group, the
+transport sum identifies the top relative cellular group with the coinvariants: the edges of
+trivial label move every face coefficient to a base face, and the labelled edges then realise
+every monodromy relation at that face. -/
+theorem topQuotientSum_bijective {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤) :
+    Function.Bijective (topQuotientSum ρ source target label) := by
+  classical
+  obtain ⟨i₀⟩ := ‹Nonempty I›
+  set R : AddSubgroup (I → M) := (cellularTopBoundary ρ source target label).range with hR
+  have hedge : ∀ (e : E) (m : M),
+      Pi.single (target e) ((ρ (label e)).toAdd m) - Pi.single (source e) m ∈ R :=
+    fun e m => ⟨Pi.single e m, cellularTopBoundary_single ρ source target label e m⟩
+  have hstep : ∀ a b : I, (∃ e : E, label e = 1 ∧
+      ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) →
+      ∀ m : M, Pi.single b m - Pi.single a m ∈ R := by
+    rintro a b ⟨e, he1, hab⟩ m
+    have h := hedge e m
+    have h1 : (ρ (label e)).toAdd m = m := by rw [he1]; simp
+    rw [h1] at h
+    rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact h
+    · rw [← neg_sub]
+      exact R.neg_mem h
+  have hconn : ∀ a b : I, Relation.ReflTransGen (fun a b => ∃ e : E, label e = 1 ∧
+      ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) a b →
+      ∀ m : M, Pi.single b m - Pi.single a m ∈ R := by
+    intro a b hab m
+    induction hab with
+    | refl => rw [sub_self]; exact R.zero_mem
+    | tail _ hbc ih =>
+      have := R.add_mem (hstep _ _ hbc m) ih
+      rwa [sub_add_sub_cancel] at this
+  have hcollapse : ∀ z : I → M, z - Pi.single i₀ (∑ i, z i) ∈ R := by
+    intro z
+    have hz : z - Pi.single i₀ (∑ i, z i) = ∑ i, (Pi.single i (z i) - Pi.single i₀ (z i)) := by
+      rw [Finset.sum_sub_distrib, Finset.univ_sum_single]
+      congr 1
+      exact map_sum (AddMonoidHom.single (fun _ : I => M) i₀) z Finset.univ
+    rw [hz]
+    exact R.sum_mem fun i _ => hconn i₀ i (htree i₀ i) (z i)
+  have hgen : ∀ g : G, ∀ m : M, Pi.single i₀ ((ρ g).toAdd m - m) ∈ R := by
+    let S : Subgroup G :=
+      { carrier := {g | ∀ m : M, Pi.single i₀ ((ρ g).toAdd m - m) ∈ R}
+        one_mem' := by
+          intro m
+          have h1 : (ρ (1 : G)).toAdd m = m := by simp
+          rw [h1, sub_self, Pi.single_zero]
+          exact R.zero_mem
+        mul_mem' := by
+          intro g h hg hh m
+          have hmul : (ρ (g * h)).toAdd m = (ρ g).toAdd ((ρ h).toAdd m) := by simp
+          have := R.add_mem (hg ((ρ h).toAdd m)) (hh m)
+          rwa [← Pi.single_add, sub_add_sub_cancel, ← hmul] at this
+        inv_mem' := by
+          intro g hg m
+          have hinv : (ρ g).toAdd ((ρ g⁻¹).toAdd m) = m := by simp
+          have := R.neg_mem (hg ((ρ g⁻¹).toAdd m))
+          rwa [hinv, ← Pi.single_neg, neg_sub] at this }
+    have hS : Subgroup.closure (Set.range label) ≤ S := by
+      refine (Subgroup.closure_le S).2 ?_
+      rintro _ ⟨e, rfl⟩ m
+      have h1 := hedge e m
+      have h2 := hconn i₀ (target e) (htree i₀ (target e)) ((ρ (label e)).toAdd m)
+      have h3 := hconn i₀ (source e) (htree i₀ (source e)) m
+      have := R.add_mem (R.sub_mem h1 h2) h3
+      rw [Pi.single_sub]
+      convert this using 1
+      abel
+    intro g m
+    have hg : g ∈ Subgroup.closure (Set.range label) := by
+      rw [hgenerate]
+      exact Subgroup.mem_top g
+    exact hS hg m
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨z, rfl⟩ := QuotientAddGroup.mk_surjective x
+    rw [topQuotientSum_mk] at hx
+    have hsum : coinvariantQuotient ρ (∑ i, z i) = 0 := by
+      rw [map_sum]
+      exact hx
+    have hrel : (∑ i, z i) ∈ monodromyRelations ρ := (QuotientAddGroup.eq_zero_iff _).1 hsum
+    have hsingle : ∀ x ∈ monodromyRelations ρ, Pi.single i₀ x ∈ R := by
+      intro x hx
+      refine AddSubgroup.closure_induction (p := fun x _ => Pi.single i₀ x ∈ R) ?_ ?_ ?_ ?_ hx
+      · rintro _ ⟨g, m, rfl⟩
+        exact hgen g m
+      · rw [Pi.single_zero]
+        exact R.zero_mem
+      · intro x y _ _ hx hy
+        rw [Pi.single_add]
+        exact R.add_mem hx hy
+      · intro x _ hx
+        rw [Pi.single_neg]
+        exact R.neg_mem hx
+    have hz : z ∈ R := by
+      have := R.add_mem (hcollapse z) (hsingle _ hrel)
+      rwa [sub_add_cancel] at this
+    exact (QuotientAddGroup.eq_zero_iff z).2 hz
+  · intro y
+    obtain ⟨m, rfl⟩ := QuotientAddGroup.mk_surjective y
+    refine ⟨QuotientAddGroup.mk (Pi.single i₀ m), ?_⟩
+    rw [topQuotientSum_mk, Finset.sum_eq_single i₀]
+    · simp [coinvariantQuotient]
+    · intro j _ hj
+      rw [Pi.single_eq_of_ne hj, map_zero]
+    · intro h
+      exact absurd (Finset.mem_univ i₀) h
+
+/-- The transport sum as an isomorphism between the top relative cellular group and the
+coinvariants. -/
+def topQuotientSumEquiv {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤) :
+    cellularTopCohomology ρ source target label ≃+ coinvariants ρ :=
+  AddEquiv.ofBijective (topQuotientSum ρ source target label)
+    (topQuotientSum_bijective ρ source target label htree hgenerate)
+
+/-- The transport sum does not depend on the transport of the individual coefficients. -/
+theorem transportSum_path_independent {G M : Type u} [Group G] [AddCommGroup M]
+    (ρ : G →* Multiplicative (M ≃+ M)) {I : Type u} [Fintype I]
+    (paths : I → G) (z : I → M) :
+    transportSum ρ (fun i => (ρ (paths i)).toAdd (z i)) = transportSum ρ z := by
+  change ∑ i, coinvariantQuotient ρ ((ρ (paths i)).toAdd (z i)) = ∑ i, coinvariantQuotient ρ (z i)
+  exact Finset.sum_congr rfl fun i _ => coinvariantQuotient_monodromy ρ (paths i) (z i)
+
+/-- The map on coinvariants induced by an equivariant homomorphism. -/
+def coinvariantMap {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (f : M →+ N) (hf : ∀ g x, f ((ρ g).toAdd x) = (σ g).toAdd (f x)) : coinvariants ρ →+ coinvariants σ :=
+  QuotientAddGroup.map (monodromyRelations ρ) (monodromyRelations σ) f (by
+    refine (AddSubgroup.closure_le _).2 ?_
+    rintro _ ⟨g, m, rfl⟩
+    rw [SetLike.mem_coe, AddSubgroup.mem_comap, map_sub, hf]
+    exact AddSubgroup.subset_closure ⟨g, f m, rfl⟩)
+
+/-- The induced map on coinvariants on the class of an element. -/
+theorem coinvariantMap_mk {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (f : M →+ N) (hf : ∀ g x, f ((ρ g).toAdd x) = (σ g).toAdd (f x)) (x : M) :
+    coinvariantMap ρ σ f hf (coinvariantQuotient ρ x) = coinvariantQuotient σ (f x) :=
+  rfl
+
+/-- The transport sum is natural in equivariant homomorphisms. -/
+theorem transportSum_natural {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (f : M →+ N) (hf : ∀ g x, f ((ρ g).toAdd x) = (σ g).toAdd (f x)) {I : Type u} [Fintype I] (z : I → M) :
+    coinvariantMap ρ σ f hf (transportSum ρ z) = transportSum σ (fun i => f (z i)) := by
+  change coinvariantMap ρ σ f hf (∑ i, coinvariantQuotient ρ (z i)) =
+    ∑ i, coinvariantQuotient σ (f (z i))
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ => coinvariantMap_mk ρ σ f hf (z i)
+
 end TopCat.Sheaf.OrientedSurface
