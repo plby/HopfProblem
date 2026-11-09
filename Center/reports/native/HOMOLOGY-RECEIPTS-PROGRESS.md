@@ -14,10 +14,11 @@ hash is the commit that carries that line.
 - H04 (N04, `Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean`): 2912991d
 - H05 (N05, `Lib/Algebra/Homology/DerivedCategory/KInjectiveCohomology.lean`, `Lib/CategoryTheory/Sites/Leray/ResolutionAbutment.lean`): b5788cde
 - H06 (N06, `Lib/Algebra/Homology/SpectralSequence/UnitFirstDifferential.lean`): 0be68316
-- H07 (N07, `Lib/Algebra/Homology/SpectralSequence/ThreeColumnProducts.lean`)
+- H07 (N07, `Lib/Algebra/Homology/SpectralSequence/ThreeColumnProducts.lean`): de1747e9
+- H08 (N08, `Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean`)
 
 ## In progress
-- H08 (N08)
+- H09-N09aa (N09aa)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

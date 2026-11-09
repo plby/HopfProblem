@@ -17507,3 +17507,6 @@ is an evidence command rather than library content.
 /-! ## `Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts` -/
 #check @CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` (Theorem C) -/
+#check @PoincareDuality.homology_two_to_five_of_cap_surjective
+#print axioms PoincareDuality.homology_two_to_five_of_cap_surjective
