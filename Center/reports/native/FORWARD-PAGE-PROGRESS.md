@@ -529,9 +529,11 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
   vanishing, disc)
 - N06c (3/3 outputs, `Lib/AlgebraicTopology/SingularHomology/TorusPascalCoordinates.lean`, registered in `Lib.lean`)
 - N06b (3/3 re-indexed outputs `markedTorusEvaluation_coordinates_1/_2/_3`, `Center/Native/ForwardTorusMarking.lean`)
+- N06b commit: b3472e5f; N06c commit: f156da73; F2b second commit: 0ee5cfea
+- comprehensive gate green at b3472e5f; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Fixed cut A"
 ## In progress
-- comprehensive gate
+- nothing
 ## Next
-- the receipt section in `FORWARD-PAGE-STAGE6.md`
+- nothing in part A; parts B/C (F3a–F6, N11/N11a, HR adapters, Unused sweep) belong to other seats
 ## Blocked
 - nothing
