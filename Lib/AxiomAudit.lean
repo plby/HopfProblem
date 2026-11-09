@@ -17611,6 +17611,44 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_independent
 #check @TopologicalSpace.OpenCover.FullCech.cone_locally_exact
 #print axioms TopologicalSpace.OpenCover.FullCech.cone_locally_exact
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficient_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficient_apply
+#check @TopologicalSpace.OpenCover.FullCech.refineTotal_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.refineTotal_apply
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_of_forall_lt
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_of_forall_lt
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_totalDifferential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_totalDifferential_apply
+#check @TopologicalSpace.OpenCover.FullCech.refineTotal_totalDifferential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.refineTotal_totalDifferential_apply
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficient_totalDifferential_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficient_totalDifferential_apply
+#check @TopologicalSpace.OpenCover.FullCech.refineTotal_totalCoefficient
+#print axioms TopologicalSpace.OpenCover.FullCech.refineTotal_totalCoefficient
+#check @TopologicalSpace.OpenCover.FullCech.refineTotal_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.refineTotal_comp
+#check @TopologicalSpace.OpenCover.FullCech.IsConeLocallyExact
+#print axioms TopologicalSpace.OpenCover.FullCech.IsConeLocallyExact
+#check @TopologicalSpace.OpenCover.FullCech.exists_refinement_cone_coboundary
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_refinement_cone_coboundary
+#check @TopologicalSpace.OpenCover.FullCech.totalCycleClass
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCycleClass
+#check @TopologicalSpace.OpenCover.FullCech.totalCycleClass_surjective
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCycleClass_surjective
+#check @TopologicalSpace.OpenCover.FullCech.totalCycleClass_eq_zero_iff
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCycleClass_eq_zero_iff
+#check @TopologicalSpace.OpenCover.FullCech.totalCycleClass_eq_of_sub
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCycleClass_eq_of_sub
+#check @TopologicalSpace.OpenCover.FullCech.homologyMap_totalCycleClass
+#print axioms TopologicalSpace.OpenCover.FullCech.homologyMap_totalCycleClass
+#check @TopologicalSpace.OpenCover.FullCech.exists_refinement_lift
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_refinement_lift
+#check @TopologicalSpace.OpenCover.FullCech.exists_refinement_eq_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_refinement_eq_zero
+#check @TopologicalSpace.OpenCover.FullCech.isConeLocallyExact
+#print axioms TopologicalSpace.OpenCover.FullCech.isConeLocallyExact
+#check @TopologicalSpace.OpenCover.FullCech.totalComparison_isIso
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_isIso
 /-! ## `Lib.Topology.Sheaves.LocalExactness` (forward-page N08c) -/
 #check @CochainComplex.mappingCone_acyclic
 #print axioms CochainComplex.mappingCone_acyclic

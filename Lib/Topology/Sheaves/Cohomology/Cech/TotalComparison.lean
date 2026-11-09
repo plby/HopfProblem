@@ -9,6 +9,7 @@ module
 public import Lib.Algebra.Homology.HomologicalComplex.CycleLift
 public import Lib.Topology.Sheaves.Cohomology.Cech.DirectedSystem
 public import Lib.Topology.Sheaves.Cohomology.Cech.FlasqueAcyclic
+public import Lib.Topology.Sheaves.Cohomology.Cech.FullLocalRefinement
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
 public import Lib.Topology.Sheaves.Cohomology.FlasqueAcyclic
@@ -39,6 +40,7 @@ Tag 01FP).
 * `cohomologySystem`, `refinedTotalCohomology`, `toRefinedTotal`
 * `sheafifiedComplex`, `underlyingComplex`, `sheafificationUnit`
 * `sectionsIntegerComplex`, `sectionsIntegerMap`, `totalCoefficientMap`, `sectionAugmentation`
+* `IsConeLocallyExact`, `totalCycleClass`
 
 ## Main results
 
@@ -47,6 +49,11 @@ Tag 01FP).
   are exact with kernel the global sections in Čech degree zero.
 * `cone_locally_exact`: for a quasi-isomorphism `g : K^sh → J` the mapping cone of `g ∘ η_K` is
   locally exact on sections.
+* `exists_refinement_cone_coboundary`: on a paracompact Hausdorff space, for a morphism `f : K → L`
+  of bounded below complexes vanishing on the empty open with locally exact mapping cone, every
+  cocycle of the cone of `Tot C(𝒰, f)` becomes a cone coboundary after refinement.
+* `totalComparison_isIso`: on a compact Hausdorff space the comparison
+  `H^n_ref(K) → H^n(Γ(X, J))` is an isomorphism.
 -/
 
 @[expose] public noncomputable section
@@ -1022,5 +1029,570 @@ theorem cone_locally_exact {X : TopCat.{u}} (K : CochainComplex (TopCat.Presheaf
     refine (map_map_apply' _ (homOfLE h₃) (homOfLE h₂) _ a').symm.trans ?_
     refine (congrArg ((A.X q).obj.map (homOfLE h₃).op) hk'.symm).trans ?_
     exact (NatTrans.naturality_apply (η.f q) _ k').symm
+
+/-! ## Components of total cochains -/
+
+/-- The Čech-degree-`b` component of a change of coefficients of total cochains. -/
+theorem totalCoefficient_apply {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L) (n : ℤ)
+    (z : totalTerm U K n) (b : ℕ) :
+    totalCoefficient U f n z b = coefficientMap U (f.f (n - b)) b (z b) := by
+  induction z using DirectSum.induction_on with
+  | zero => rw [map_zero, DirectSum.zero_apply, DirectSum.zero_apply, map_zero]
+  | of a v =>
+    rw [totalCoefficient, DirectSum.toAddMonoid_of]
+    change DirectSum.of (fun i : ℕ => cochains U (L.X (n - i)) i) a
+      (coefficientMap U (f.f (n - a)) a v) b = _
+    obtain rfl | hab := eq_or_ne a b
+    · rw [DirectSum.of_eq_same, DirectSum.of_eq_same]
+    · rw [DirectSum.of_eq_of_ne _ _ _ hab.symm, DirectSum.of_eq_of_ne _ _ _ hab.symm, map_zero]
+  | add x y hx hy => rw [map_add, DirectSum.add_apply, hx, hy, DirectSum.add_apply, map_add]
+
+/-- The Čech-degree-`b` component of the pullback of a total cochain along a refinement. -/
+theorem refineTotal_apply {X : TopCat.{u}} {ι κ : Type u} {U : ι → Opens X} {V : κ → Opens X}
+    (r : TopologicalSpace.OpenCover.Refinement V U)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (z : totalTerm U K n) (b : ℕ) :
+    refineTotal r K n z b = refine r (K.X (n - b)) b (z b) := by
+  induction z using DirectSum.induction_on with
+  | zero => rw [map_zero, DirectSum.zero_apply, DirectSum.zero_apply, map_zero]
+  | of a v =>
+    rw [refineTotal, DirectSum.toAddMonoid_of]
+    change DirectSum.of (fun i : ℕ => cochains V (K.X (n - i)) i) a
+      (refine r (K.X (n - a)) a v) b = _
+    obtain rfl | hab := eq_or_ne a b
+    · rw [DirectSum.of_eq_same, DirectSum.of_eq_same]
+    · rw [DirectSum.of_eq_of_ne _ _ _ hab.symm, DirectSum.of_eq_of_ne _ _ _ hab.symm, map_zero]
+  | add x y hx hy => rw [map_add, DirectSum.add_apply, hx, hy, DirectSum.add_apply, map_add]
+
+/-- If the components of a total cochain vanish below Čech degree `b`, the Čech-degree-`b`
+component of its total differential is `(-1)^b` times the differential of the complex applied to
+its Čech-degree-`b` component. -/
+theorem totalDifferential_apply_of_forall_lt {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n)
+    (b : ℕ) (hz : ∀ c, c < b → z c = 0) :
+    totalDifferential U K n z b =
+      (-1 : ℤ) ^ b • coefficientMap U (K.d (n - b) (n + 1 - b)) b (z b) := by
+  rcases b with _ | b
+  · rw [totalDifferential_apply_zero, pow_zero, one_smul]
+  · rw [totalDifferential_apply_succ, hz b (by omega), map_zero, map_zero, zero_add]
+
+/-- The total differential squares to zero, on elements. -/
+theorem totalDifferential_totalDifferential_apply {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n) :
+    totalDifferential U K (n + 1) (totalDifferential U K n z) = 0 :=
+  DFunLike.congr_fun (totalDifferential_totalDifferential U K n) z
+
+/-- Pullback along a refinement commutes with the total differential, on elements. -/
+theorem refineTotal_totalDifferential_apply {X : TopCat.{u}} {ι κ : Type u} {U : ι → Opens X}
+    {V : κ → Opens X} (r : TopologicalSpace.OpenCover.Refinement V U)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n) :
+    refineTotal r K (n + 1) (totalDifferential U K n z) =
+      totalDifferential V K n (refineTotal r K n z) :=
+  DFunLike.congr_fun (refineTotal_totalDifferential r K n) z
+
+/-- Change of coefficients commutes with the total differential, on elements. -/
+theorem totalCoefficient_totalDifferential_apply {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L) (n : ℤ)
+    (z : totalTerm U K n) :
+    totalCoefficient U f (n + 1) (totalDifferential U K n z) =
+      totalDifferential U L n (totalCoefficient U f n z) :=
+  DFunLike.congr_fun (totalCoefficient_totalDifferential U f n) z
+
+/-- Pullback along a refinement commutes with change of coefficients of total cochains. -/
+theorem refineTotal_totalCoefficient {X : TopCat.{u}} {ι κ : Type u} {U : ι → Opens X}
+    {V : κ → Opens X} (r : TopologicalSpace.OpenCover.Refinement V U)
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L) (n : ℤ)
+    (z : totalTerm U K n) :
+    refineTotal r L n (totalCoefficient U f n z) = totalCoefficient V f n (refineTotal r K n z) := by
+  refine DFinsupp.ext fun b => ?_
+  rw [refineTotal_apply, totalCoefficient_apply, totalCoefficient_apply, refineTotal_apply]
+  exact DFunLike.congr_fun (refine_coefficientMap r (K.X (n - b)) b (L.X (n - b)) (f.f (n - b)))
+    (z b)
+
+/-- Pullback of total cochains along a composite refinement is the composite of the pullbacks. -/
+theorem refineTotal_comp {X : TopCat.{u}} {ι κ ν : Type u} {U : ι → Opens X} {V : κ → Opens X}
+    {W : ν → Opens X} (r : TopologicalSpace.OpenCover.Refinement V U)
+    (s : TopologicalSpace.OpenCover.Refinement W V)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n) :
+    refineTotal (r.comp s) K n z = refineTotal s K n (refineTotal r K n z) := by
+  refine DFinsupp.ext fun b => ?_
+  rw [refineTotal_apply, refineTotal_apply, refineTotal_apply]
+  exact (DFunLike.congr_fun (refine_comp r s (K.X (n - b)) b) (z b)).symm
+
+/-- `(-1)^a • (-1)^a • g = g`. -/
+private theorem neg_one_pow_smul_smul {G : Type*} [AddCommGroup G] (a : ℕ) (g : G) :
+    (-1 : ℤ) ^ a • (-1 : ℤ) ^ a • g = g := by
+  rw [smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
+
+/-! ## The staircase -/
+
+/-- Local exactness on sections of the mapping cone of a morphism `f : K → L` of complexes of
+presheaves: if `k ∈ K^p(V)` and `l ∈ L^q(V)`, `p = q + 1`, satisfy `d k = 0` and `f k + d l = 0`,
+then near every point of `V` there are `k' ∈ K^q` and `l' ∈ L^{q-1}` with `k = -d k'` and
+`l = f k' + d l'`. -/
+def IsConeLocallyExact {X : TopCat.{u}}
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L) : Prop :=
+  ∀ (p q r t : ℤ), p = q + 1 → r = p + 1 → q = t + 1 →
+    ∀ (V : Opens X) (k : (K.X p).obj (op V)) (l : (L.X q).obj (op V)),
+      (K.d p r).app (op V) k = 0 → (f.f p).app (op V) k + (L.d q p).app (op V) l = 0 →
+      ∀ x : X, x ∈ V → ∃ (W : Opens X) (hWV : W ≤ V), x ∈ W ∧
+        ∃ (k' : (K.X q).obj (op W)) (l' : (L.X t).obj (op W)),
+          (K.X p).map (homOfLE hWV).op k = -((K.d q p).app (op W) k') ∧
+          (L.X q).map (homOfLE hWV).op l = (f.f q).app (op W) k' + (L.d t q).app (op W) l'
+
+/-- One step of the staircase: a cone cocycle vanishing below Čech degree `a` is, after one
+refinement, the sum of a cone coboundary placed in Čech degree `a` and a cone cocycle vanishing
+below Čech degree `a + 1`. -/
+private theorem staircase_step {X : TopCat.{u}} [ParacompactSpace X] [T2Space X]
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L)
+    (hf : IsConeLocallyExact f)
+    (hKbot : ∀ i (x : (K.X i).obj (op ⊥)), x = 0) (hLbot : ∀ i (x : (L.X i).obj (op ⊥)), x = 0)
+    (m : ℤ) (a : ℕ)
+    (ih : ∀ (U : TopologicalSpace.OpenCover.SetOpenCover X)
+      (y : totalTerm U.family K (m + 1 + 1)) (z : totalTerm U.family L (m + 1)),
+      totalDifferential U.family K (m + 1 + 1) y = 0 →
+      totalCoefficient U.family f (m + 1 + 1) y + totalDifferential U.family L (m + 1) z = 0 →
+      (∀ b, b < a + 1 → y b = 0) → (∀ b, b < a + 1 → z b = 0) →
+      ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+        (r : TopologicalSpace.OpenCover.Refinement V.family U.family)
+        (y' : totalTerm V.family K (m + 1)) (z' : totalTerm V.family L m),
+        refineTotal r K (m + 1 + 1) y = -totalDifferential V.family K (m + 1) y' ∧
+        refineTotal r L (m + 1) z =
+          totalCoefficient V.family f (m + 1) y' + totalDifferential V.family L m z')
+    (U : TopologicalSpace.OpenCover.SetOpenCover X)
+    (y : totalTerm U.family K (m + 1 + 1)) (z : totalTerm U.family L (m + 1))
+    (hy : totalDifferential U.family K (m + 1 + 1) y = 0)
+    (hyz : totalCoefficient U.family f (m + 1 + 1) y + totalDifferential U.family L (m + 1) z = 0)
+    (hya : ∀ b, b < a → y b = 0) (hza : ∀ b, b < a → z b = 0) :
+    ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+      (r : TopologicalSpace.OpenCover.Refinement V.family U.family)
+      (y' : totalTerm V.family K (m + 1)) (z' : totalTerm V.family L m),
+      refineTotal r K (m + 1 + 1) y = -totalDifferential V.family K (m + 1) y' ∧
+      refineTotal r L (m + 1) z =
+        totalCoefficient V.family f (m + 1) y' + totalDifferential V.family L m z' := by
+  have h1 : coefficientMap U.family (K.d (m + 1 + 1 - a) (m + 1 + 1 + 1 - a)) a (y a) = 0 := by
+    have e := totalDifferential_apply_of_forall_lt U.family K (m + 1 + 1) y a hya
+    rw [hy, DirectSum.zero_apply] at e
+    rw [← neg_one_pow_smul_smul a (coefficientMap _ _ a (y a)), ← e, smul_zero]
+  have h2 : coefficientMap U.family (f.f (m + 1 + 1 - a)) a (y a) +
+      (-1 : ℤ) ^ a • coefficientMap U.family (L.d (m + 1 - a) (m + 1 + 1 - a)) a (z a) = 0 := by
+    have e : (totalCoefficient U.family f (m + 1 + 1) y +
+        totalDifferential U.family L (m + 1) z) a = (0 : totalTerm U.family L (m + 1 + 1)) a := by
+      rw [hyz]
+    rwa [DirectSum.add_apply, totalCoefficient_apply,
+      totalDifferential_apply_of_forall_lt U.family L (m + 1) z a hza, DirectSum.zero_apply] at e
+  obtain ⟨V, r, hV⟩ := TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_forall_tuple U a
+    (fun i W => ∃ h : W ≤ IndexTuple.intersection U.family i,
+      ∃ (k' : (K.X (m + 1 - a)).obj (op W)) (l' : (L.X (m - a)).obj (op W)),
+        (K.X (m + 1 + 1 - a)).map (homOfLE h).op (y a i) =
+          -((K.d (m + 1 - a) (m + 1 + 1 - a)).app (op W) k') ∧
+        (L.X (m + 1 - a)).map (homOfLE h).op ((-1 : ℤ) ^ a • z a i) =
+          (f.f (m + 1 - a)).app (op W) k' + (L.d (m - a) (m + 1 - a)).app (op W) l')
+    (by
+      rintro i W W' hW'W ⟨h, k', l', e1, e2⟩
+      refine ⟨hW'W.trans h, (K.X _).map (homOfLE hW'W).op k',
+        (L.X _).map (homOfLE hW'W).op l', ?_, ?_⟩
+      · refine (map_map_apply' _ (homOfLE hW'W) (homOfLE h) _ _).symm.trans ?_
+        rw [e1, map_neg, NatTrans.naturality_apply]
+      · refine (map_map_apply' _ (homOfLE hW'W) (homOfLE h) _ _).symm.trans ?_
+        rw [e2, map_add, NatTrans.naturality_apply, NatTrans.naturality_apply])
+    (by
+      intro i x hx
+      obtain ⟨W, hWV, hxW, k', l', e1, e2⟩ := hf (m + 1 + 1 - a) (m + 1 - a)
+        (m + 1 + 1 + 1 - a) (m - a) (by omega) (by omega) (by omega) _ (y a i)
+        ((-1 : ℤ) ^ a • z a i) (congrFun h1 i) (by rw [map_zsmul]; exact congrFun h2 i) x hx
+      exact ⟨W, hxW, hWV, hWV, k', l', e1, e2⟩)
+    (by
+      intro i
+      refine ⟨bot_le, 0, 0, ?_, ?_⟩
+      · rw [map_zero, neg_zero]
+        exact hKbot _ _
+      · rw [map_zero, map_zero, add_zero]
+        exact hLbot _ _)
+  choose hle k' l' e1 e2 using hV
+  obtain ⟨ya, hyadef⟩ : ∃ w : totalTerm V.family K (m + 1),
+      w = DirectSum.of (fun i : ℕ => cochains V.family (K.X (m + 1 - i)) i) a
+        ((-1 : ℤ) ^ a • k') := ⟨_, rfl⟩
+  obtain ⟨za, hzadef⟩ : ∃ w : totalTerm V.family L m,
+      w = DirectSum.of (fun i : ℕ => cochains V.family (L.X (m - i)) i) a l' := ⟨_, rfl⟩
+  have hya_a : ya a = (-1 : ℤ) ^ a • k' := by rw [hyadef, DirectSum.of_eq_same]
+  have hya_ne : ∀ b, b ≠ a → ya b = 0 := fun b hb => by rw [hyadef, DirectSum.of_eq_of_ne _ _ _ hb]
+  have hza_a : za a = l' := by rw [hzadef, DirectSum.of_eq_same]
+  have hza_ne : ∀ b, b ≠ a → za b = 0 := fun b hb => by rw [hzadef, DirectSum.of_eq_of_ne _ _ _ hb]
+  obtain ⟨y1, hy1def⟩ : ∃ w : totalTerm V.family K (m + 1 + 1),
+      w = refineTotal r K (m + 1 + 1) y + totalDifferential V.family K (m + 1) ya := ⟨_, rfl⟩
+  obtain ⟨z1, hz1def⟩ : ∃ w : totalTerm V.family L (m + 1),
+      w = refineTotal r L (m + 1) z - totalCoefficient V.family f (m + 1) ya -
+        totalDifferential V.family L m za := ⟨_, rfl⟩
+  have hy1 : totalDifferential V.family K (m + 1 + 1) y1 = 0 := by
+    rw [hy1def, map_add, ← refineTotal_totalDifferential_apply, hy, map_zero, zero_add]
+    exact totalDifferential_totalDifferential_apply _ _ _ _
+  have hyz1 : totalCoefficient V.family f (m + 1 + 1) y1 +
+      totalDifferential V.family L (m + 1) z1 = 0 := by
+    have e : refineTotal r L (m + 1 + 1) (totalCoefficient U.family f (m + 1 + 1) y) +
+        refineTotal r L (m + 1 + 1) (totalDifferential U.family L (m + 1) z) = 0 := by
+      rw [← map_add, hyz, map_zero]
+    rw [refineTotal_totalCoefficient, refineTotal_totalDifferential_apply] at e
+    rw [hy1def, hz1def, map_add, map_sub, map_sub, totalCoefficient_totalDifferential_apply,
+      totalDifferential_totalDifferential_apply, sub_zero]
+    refine Eq.trans ?_ e
+    abel
+  have hy1a : y1 a = 0 := by
+    rw [hy1def, DirectSum.add_apply, refineTotal_apply,
+      totalDifferential_apply_of_forall_lt V.family K (m + 1) ya a
+        (fun c hc => hya_ne c (by omega)), hya_a]
+    funext j
+    change (K.X _).map (homOfLE (hle j)).op (y a (r.index ∘ j)) +
+      (-1 : ℤ) ^ a • (K.d _ _).app _ (((-1 : ℤ) ^ a • k') j) = 0
+    rw [Pi.smul_apply, map_zsmul, neg_one_pow_smul_smul, e1 j, neg_add_cancel]
+  have hz1a : z1 a = 0 := by
+    rw [hz1def, DirectSum.sub_apply, DirectSum.sub_apply, refineTotal_apply,
+      totalCoefficient_apply, hya_a,
+      totalDifferential_apply_of_forall_lt V.family L m za a (fun c hc => hza_ne c (by omega)),
+      hza_a]
+    funext j
+    change (L.X _).map (homOfLE (hle j)).op (z a (r.index ∘ j)) -
+      (f.f _).app _ (((-1 : ℤ) ^ a • k') j) - (-1 : ℤ) ^ a • (L.d _ _).app _ (l' j) = 0
+    have e := e2 j
+    rw [map_zsmul] at e
+    rw [Pi.smul_apply, map_zsmul,
+      ← neg_one_pow_smul_smul a ((L.X _).map (homOfLE (hle j)).op (z a (r.index ∘ j))), e,
+      smul_add]
+    abel
+  have hy1b : ∀ b, b < a + 1 → y1 b = 0 := by
+    intro b hb
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hb with hb | hb
+    · rw [hy1def, DirectSum.add_apply, refineTotal_apply, hya b hb, map_zero, zero_add,
+        totalDifferential_apply_of_forall_lt V.family K (m + 1) ya b
+          (fun c hc => hya_ne c (by omega)), hya_ne b (by omega), map_zero, smul_zero]
+    · rw [hb]
+      exact hy1a
+  have hz1b : ∀ b, b < a + 1 → z1 b = 0 := by
+    intro b hb
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hb with hb | hb
+    · rw [hz1def, DirectSum.sub_apply, DirectSum.sub_apply, refineTotal_apply, hza b hb,
+        map_zero, totalCoefficient_apply, hya_ne b (by omega), map_zero,
+        totalDifferential_apply_of_forall_lt V.family L m za b
+          (fun c hc => hza_ne c (by omega)), hza_ne b (by omega), map_zero, smul_zero,
+        sub_zero, sub_zero]
+    · rw [hb]
+      exact hz1a
+  obtain ⟨W, s, y', z', f1, f2⟩ := ih V y1 z1 hy1 hyz1 hy1b hz1b
+  refine ⟨W, r.comp s, refineTotal s K (m + 1) ya + y', refineTotal s L m za + z', ?_, ?_⟩
+  · have hr : refineTotal r K (m + 1 + 1) y = y1 - totalDifferential V.family K (m + 1) ya := by
+      rw [hy1def, add_sub_cancel_right]
+    rw [refineTotal_comp, hr, map_sub, f1, refineTotal_totalDifferential_apply, map_add]
+    abel
+  · have hr : refineTotal r L (m + 1) z = z1 + totalCoefficient V.family f (m + 1) ya +
+        totalDifferential V.family L m za := by
+      rw [hz1def]
+      abel
+    rw [refineTotal_comp, hr, map_add, map_add, f2, refineTotal_totalCoefficient,
+      refineTotal_totalDifferential_apply, map_add, map_add]
+    abel
+
+/-- A full Čech cochain with values in a presheaf all of whose sections vanish is zero. -/
+private theorem cochains_eq_zero {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (P : TopCat.Presheaf AddCommGrpCat.{u} X) (a : ℕ)
+    (hP : ∀ (W : Opens X) (x : P.obj (op W)), x = 0) (z : cochains U P a) : z = 0 :=
+  funext fun _ => hP _ _
+
+/-- **The staircase.** Let `f : K → L` be a morphism of bounded below complexes of presheaves on a
+paracompact Hausdorff space, vanishing on the empty open, whose mapping cone is locally exact on
+sections. For every cocycle `(y, z) ∈ Tot^{m+2}(𝒰, K) × Tot^{m+1}(𝒰, L)` of the cone of the total
+complexes (`D y = 0`, `f y + D z = 0`) there are a refinement `r : 𝒱 → 𝒰` and
+`(y', z') ∈ Tot^{m+1}(𝒱, K) × Tot^m(𝒱, L)` with `r^* y = -D y'` and `r^* z = f y' + D z'`.
+The proof is an ascending induction on the lowest Čech degree, which is bounded since the complexes
+are bounded below. -/
+theorem exists_refinement_cone_coboundary {X : TopCat.{u}} [ParacompactSpace X] [T2Space X]
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L)
+    (hf : IsConeLocallyExact f) (bK bL : ℤ)
+    (hK : ∀ i, i < bK → ∀ (W : Opens X) (x : (K.X i).obj (op W)), x = 0)
+    (hL : ∀ i, i < bL → ∀ (W : Opens X) (x : (L.X i).obj (op W)), x = 0)
+    (hKbot : ∀ i (x : (K.X i).obj (op ⊥)), x = 0) (hLbot : ∀ i (x : (L.X i).obj (op ⊥)), x = 0)
+    (m : ℤ) (U : TopologicalSpace.OpenCover.SetOpenCover X)
+    (y : totalTerm U.family K (m + 1 + 1)) (z : totalTerm U.family L (m + 1))
+    (hy : totalDifferential U.family K (m + 1 + 1) y = 0)
+    (hyz : totalCoefficient U.family f (m + 1 + 1) y + totalDifferential U.family L (m + 1) z = 0) :
+    ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+      (r : TopologicalSpace.OpenCover.Refinement V.family U.family)
+      (y' : totalTerm V.family K (m + 1)) (z' : totalTerm V.family L m),
+      refineTotal r K (m + 1 + 1) y = -totalDifferential V.family K (m + 1) y' ∧
+      refineTotal r L (m + 1) z =
+        totalCoefficient V.family f (m + 1) y' + totalDifferential V.family L m z' := by
+  have key : ∀ k a : ℕ, (m + 2 - min bK bL).toNat < a + k →
+      ∀ (U : TopologicalSpace.OpenCover.SetOpenCover X)
+        (y : totalTerm U.family K (m + 1 + 1)) (z : totalTerm U.family L (m + 1)),
+        totalDifferential U.family K (m + 1 + 1) y = 0 →
+        totalCoefficient U.family f (m + 1 + 1) y + totalDifferential U.family L (m + 1) z = 0 →
+        (∀ b, b < a → y b = 0) → (∀ b, b < a → z b = 0) →
+        ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+          (r : TopologicalSpace.OpenCover.Refinement V.family U.family)
+          (y' : totalTerm V.family K (m + 1)) (z' : totalTerm V.family L m),
+          refineTotal r K (m + 1 + 1) y = -totalDifferential V.family K (m + 1) y' ∧
+          refineTotal r L (m + 1) z =
+            totalCoefficient V.family f (m + 1) y' + totalDifferential V.family L m z' := by
+    intro k
+    induction k with
+    | zero =>
+      intro a ha U y z _ _ hya hza
+      have hy0 : y = 0 := by
+        refine DFinsupp.ext fun b => ?_
+        by_cases hb : b < a
+        · exact hya b hb
+        · exact cochains_eq_zero _ _ _ (hK _ (by omega)) _
+      have hz0 : z = 0 := by
+        refine DFinsupp.ext fun b => ?_
+        by_cases hb : b < a
+        · exact hza b hb
+        · exact cochains_eq_zero _ _ _ (hL _ (by omega)) _
+      refine ⟨U, TopologicalSpace.OpenCover.Refinement.refl U.family, 0, 0, ?_, ?_⟩
+      · rw [hy0, map_zero, map_zero, neg_zero]
+      · rw [hz0, map_zero, map_zero, map_zero, add_zero]
+    | succ k ih =>
+      intro a ha
+      exact staircase_step f hf hKbot hLbot m a (ih (a + 1) (by omega))
+  exact key ((m + 2 - min bK bL).toNat + 1) 0 (by omega) U y z hy hyz
+    (fun b hb => absurd hb (Nat.not_lt_zero _)) (fun b hb => absurd hb (Nat.not_lt_zero _))
+
+/-! ## Cycle classes in total cohomology -/
+
+/-- The difference of two cocycle classes is the class of the difference. -/
+private theorem shortCycleClass_sub' (S : ShortComplex AddCommGrpCat.{u}) (z z' : S.X₂)
+    (hz : S.g z = 0) (hz' : S.g z' = 0) (hzz' : S.g (z - z') = 0) :
+    ShortComplex.shortCycleClass S z hz - ShortComplex.shortCycleClass S z' hz' =
+      ShortComplex.shortCycleClass S (z - z') hzz' := by
+  unfold ShortComplex.shortCycleClass
+  rw [← map_sub, ← map_sub]
+  rfl
+
+/-- The class of a total cocycle in the total cohomology. -/
+def totalCycleClass {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (q : ℤ)
+    (x : totalTerm U K (q + 1)) (hx : totalDifferential U K (q + 1) x = 0) :
+    (totalComplex U K).homology (q + 1) :=
+  ShortComplex.shortCycleClass ((totalComplex U K).sc (q + 1)) x (by
+    change (totalComplex U K).d (q + 1) ((ComplexShape.up ℤ).next (q + 1)) x = 0
+    rw [CochainComplex.next, totalComplex_d]
+    exact hx)
+
+/-- Every total cohomology class is the class of a total cocycle. -/
+theorem totalCycleClass_surjective {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (q : ℤ)
+    (w : (totalComplex U K).homology (q + 1)) :
+    ∃ (x : totalTerm U K (q + 1)) (hx : totalDifferential U K (q + 1) x = 0),
+      totalCycleClass U K q x hx = w := by
+  obtain ⟨x, hx, rfl⟩ := ShortComplex.shortCycleClass_surjective _ w
+  have hx' : totalDifferential U K (q + 1) x = 0 := by
+    change (totalComplex U K).d (q + 1) ((ComplexShape.up ℤ).next (q + 1)) x = 0 at hx
+    rw [CochainComplex.next, totalComplex_d] at hx
+    exact hx
+  exact ⟨x, hx', rfl⟩
+
+/-- The class of a total cocycle vanishes exactly when it is a total coboundary. -/
+theorem totalCycleClass_eq_zero_iff {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (q : ℤ)
+    (x : totalTerm U K (q + 1)) (hx : totalDifferential U K (q + 1) x = 0) :
+    totalCycleClass U K q x hx = 0 ↔ ∃ b : totalTerm U K q, totalDifferential U K q b = x := by
+  refine (ShortComplex.shortCycleClass_eq_zero_iff _ _ _).trans ?_
+  change (∃ a : (totalComplex U K).X ((ComplexShape.up ℤ).prev (q + 1)),
+    (totalComplex U K).d ((ComplexShape.up ℤ).prev (q + 1)) (q + 1) a = x) ↔ _
+  rw [CochainComplex.prev, add_sub_cancel_right, totalComplex_d]
+  rfl
+
+/-- Two total cocycles differing by a total coboundary have the same class. -/
+theorem totalCycleClass_eq_of_sub {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (q : ℤ)
+    (x x' : totalTerm U K (q + 1)) (hx : totalDifferential U K (q + 1) x = 0)
+    (hx' : totalDifferential U K (q + 1) x' = 0) (b : totalTerm U K q)
+    (hb : totalDifferential U K q b = x - x') :
+    totalCycleClass U K q x hx = totalCycleClass U K q x' hx' := by
+  rw [← sub_eq_zero]
+  have hsub : totalCycleClass U K q x hx - totalCycleClass U K q x' hx' =
+      totalCycleClass U K q (x - x') (by rw [map_sub, hx, hx', sub_zero]) := by
+    exact shortCycleClass_sub' _ _ _ _ _ _
+  rw [hsub, totalCycleClass_eq_zero_iff]
+  exact ⟨b, hb⟩
+
+/-- A morphism of total complexes sends the class of a total cocycle to the class of its image. -/
+theorem homologyMap_totalCycleClass {X : TopCat.{u}} {ι κ : Type u} {U : ι → Opens X}
+    {V : κ → Opens X} {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ}
+    (φ : totalComplex U K ⟶ totalComplex V L) (q : ℤ)
+    (x : totalTerm U K (q + 1)) (hx : totalDifferential U K (q + 1) x = 0)
+    (hφx : totalDifferential V L (q + 1) (φ.f (q + 1) x) = 0) :
+    HomologicalComplex.homologyMap φ (q + 1) (totalCycleClass U K q x hx) =
+      totalCycleClass V L q (φ.f (q + 1) x) hφx :=
+  ShortComplex.shortHomologyMap_cycleClass
+    ((HomologicalComplex.shortComplexFunctor _ _ (q + 1)).map φ) x _ _
+
+/-! ## Consequences of the staircase on total cohomology -/
+
+/-- Every total cohomology class with values in `L` becomes, after refinement, the image of a
+total cohomology class with values in `K`. -/
+theorem exists_refinement_lift {X : TopCat.{u}} [ParacompactSpace X] [T2Space X]
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L)
+    (hf : IsConeLocallyExact f) (bK bL : ℤ)
+    (hK : ∀ i, i < bK → ∀ (W : Opens X) (x : (K.X i).obj (op W)), x = 0)
+    (hL : ∀ i, i < bL → ∀ (W : Opens X) (x : (L.X i).obj (op W)), x = 0)
+    (hKbot : ∀ i (x : (K.X i).obj (op ⊥)), x = 0) (hLbot : ∀ i (x : (L.X i).obj (op ⊥)), x = 0)
+    (q : ℤ) (U : TopologicalSpace.OpenCover.SetOpenCover X)
+    (w : (totalComplex U.family L).homology (q + 1)) :
+    ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+      (r : TopologicalSpace.OpenCover.Refinement V.family U.family)
+      (c : (totalComplex V.family K).homology (q + 1)),
+      HomologicalComplex.homologyMap (totalCoefficientMap f V) (q + 1) c =
+        HomologicalComplex.homologyMap (refinementMap r L) (q + 1) w := by
+  obtain ⟨z, hz, rfl⟩ := totalCycleClass_surjective U.family L q w
+  obtain ⟨V, r, y', z', e1, e2⟩ := exists_refinement_cone_coboundary f hf bK bL hK hL hKbot hLbot
+    q U 0 z (map_zero _) (by rw [map_zero, zero_add]; exact hz)
+  have hy' : totalDifferential V.family K (q + 1) y' = 0 := by
+    rw [map_zero] at e1
+    exact neg_eq_zero.mp e1.symm
+  have hFy : totalDifferential V.family L (q + 1) ((totalCoefficientMap f V).f (q + 1) y') = 0 := by
+    change totalDifferential V.family L (q + 1) (totalCoefficient V.family f (q + 1) y') = 0
+    rw [← totalCoefficient_totalDifferential_apply, hy', map_zero]
+  have hRz : totalDifferential V.family L (q + 1) ((refinementMap r L).f (q + 1) z) = 0 := by
+    change totalDifferential V.family L (q + 1) (refineTotal r L (q + 1) z) = 0
+    rw [← refineTotal_totalDifferential_apply, hz, map_zero]
+  refine ⟨V, r, totalCycleClass V.family K q y' hy', ?_⟩
+  rw [homologyMap_totalCycleClass _ _ _ _ hFy, homologyMap_totalCycleClass _ _ _ _ hRz]
+  refine totalCycleClass_eq_of_sub _ _ _ _ _ _ _ (-z') ?_
+  change totalDifferential V.family L q (-z') =
+    totalCoefficient V.family f (q + 1) y' - refineTotal r L (q + 1) z
+  rw [e2, map_neg]
+  abel
+
+/-- A total cohomology class with values in `K` whose image with values in `L` vanishes becomes
+zero after refinement. -/
+theorem exists_refinement_eq_zero {X : TopCat.{u}} [ParacompactSpace X] [T2Space X]
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (f : K ⟶ L)
+    (hf : IsConeLocallyExact f) (bK bL : ℤ)
+    (hK : ∀ i, i < bK → ∀ (W : Opens X) (x : (K.X i).obj (op W)), x = 0)
+    (hL : ∀ i, i < bL → ∀ (W : Opens X) (x : (L.X i).obj (op W)), x = 0)
+    (hKbot : ∀ i (x : (K.X i).obj (op ⊥)), x = 0) (hLbot : ∀ i (x : (L.X i).obj (op ⊥)), x = 0)
+    (m : ℤ) (U : TopologicalSpace.OpenCover.SetOpenCover X)
+    (c : (totalComplex U.family K).homology (m + 1 + 1))
+    (hc : HomologicalComplex.homologyMap (totalCoefficientMap f U) (m + 1 + 1) c = 0) :
+    ∃ (V : TopologicalSpace.OpenCover.SetOpenCover X)
+      (r : TopologicalSpace.OpenCover.Refinement V.family U.family),
+      HomologicalComplex.homologyMap (refinementMap r K) (m + 1 + 1) c = 0 := by
+  obtain ⟨x, hx, rfl⟩ := totalCycleClass_surjective U.family K (m + 1) c
+  have hFx : totalDifferential U.family L (m + 1 + 1)
+      ((totalCoefficientMap f U).f (m + 1 + 1) x) = 0 := by
+    change totalDifferential U.family L (m + 1 + 1) (totalCoefficient U.family f (m + 1 + 1) x) = 0
+    rw [← totalCoefficient_totalDifferential_apply, hx, map_zero]
+  rw [homologyMap_totalCycleClass _ _ _ _ hFx] at hc
+  obtain ⟨b, hb⟩ := (totalCycleClass_eq_zero_iff _ _ _ _ _).mp hc
+  obtain ⟨V, r, y', z', e1, -⟩ := exists_refinement_cone_coboundary f hf bK bL hK hL hKbot hLbot
+    m U x (-b) hx (by
+      rw [map_neg, hb]
+      exact add_neg_cancel _)
+  have hRx : totalDifferential V.family K (m + 1 + 1) ((refinementMap r K).f (m + 1 + 1) x) = 0 := by
+    change totalDifferential V.family K (m + 1 + 1) (refineTotal r K (m + 1 + 1) x) = 0
+    rw [← refineTotal_totalDifferential_apply, hx, map_zero]
+  refine ⟨V, r, (homologyMap_totalCycleClass _ _ _ _ hRx).trans
+    ((totalCycleClass_eq_zero_iff _ _ _ _ _).mpr ⟨-y', ?_⟩)⟩
+  change totalDifferential V.family K (m + 1) (-y') = refineTotal r K (m + 1 + 1) x
+  rw [e1, map_neg]
+
+/-- An element of a zero abelian group is zero. -/
+private theorem eq_zero_of_isZero' {G : AddCommGrpCat.{u}} (h : IsZero G) (x : G) : x = 0 := by
+  have e := ConcreteCategory.congr_hom (h.eq_of_src (𝟙 G) 0) x
+  simpa using e
+
+/-- The mapping cone of `g ∘ η_K` is locally exact on sections. -/
+theorem isConeLocallyExact {X : TopCat.{u}} (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J)
+    [QuasiIso g] :
+    IsConeLocallyExact (sheafificationUnit K ≫
+      ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g) := by
+  intro p q r t hp hr ht V k l hk hkl x hx
+  obtain rfl : p = q + 1 := hp
+  obtain rfl : r = q + 2 := by omega
+  obtain rfl : t = q - 1 := by omega
+  exact cone_locally_exact K J g q V k l hk hkl x hx
+
+/-- For a bounded below complex `K` of presheaves vanishing on the empty open, on a compact
+Hausdorff space, and a bounded below injective resolution `g : K^sh → J`, the comparison
+`H^n_ref(K) → H^n(Γ(X, J))` is an isomorphism. Surjectivity: the augmentation of a cocycle of global
+sections becomes, after refinement, the image of a total cocycle of `K` up to a total coboundary.
+Injectivity: a total cocycle of `K` whose image is a coboundary becomes a coboundary after
+refinement. Both follow from the staircase `exists_refinement_cone_coboundary` applied to
+`g ∘ η_K`, whose mapping cone is locally exact. -/
+theorem totalComparison_isIso {X : TopCat.{u}} [CompactSpace X] [T2Space X] (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (bound : ℤ) (hbound : ∀ n, n < bound → IsZero (K.X n))
+    (hreduced : ∀ n, IsZero ((K.X n).obj (op ⊥)))
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J) [QuasiIso g]
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ) :
+    IsIso (totalComparison K bound hbound hreduced J g Jbound hJbound hinjective n) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 + 1 := ⟨n - 2, by omega⟩
+  have hf := isConeLocallyExact K J g
+  have hK : ∀ i, i < bound → ∀ (W : Opens X) (x : (K.X i).obj (op W)), x = 0 :=
+    fun i hi W x => eq_zero_of_isZero' ((hbound i hi).obj (op W)) x
+  have hL : ∀ i, i < Jbound → ∀ (W : Opens X)
+      (x : ((((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+        (ComplexShape.up ℤ)).obj J).X i).obj (op W)), x = 0 :=
+    fun i hi W x => eq_zero_of_isZero'
+      (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).map_isZero (hJbound i hi)).obj (op W)) x
+  have hKbot : ∀ i (x : (K.X i).obj (op ⊥)), x = 0 := fun i x => eq_zero_of_isZero' (hreduced i) x
+  have hLbot : ∀ i (x : ((((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+      (ComplexShape.up ℤ)).obj J).X i).obj (op ⊥)), x = 0 :=
+    fun i x => eq_zero_of_isZero' (TopCat.Sheaf.isTerminalOfEmpty (J.X i)).isZero x
+  have hcover : ∀ (U : TopologicalSpace.OpenCover.SetOpenCover X)
+      (c : (totalComplex U.family K).homology (m + 1 + 1)),
+      totalComparison K bound hbound hreduced J g Jbound hJbound hinjective (m + 1 + 1)
+        (colimit.ι (cohomologySystem K (m + 1 + 1)) U c) =
+      @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1))
+        (sectionAugmentation_isIso J Jbound hJbound hinjective U (m + 1 + 1))
+        (HomologicalComplex.homologyMap (totalCoefficientMap (sheafificationUnit K ≫
+          ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+            (ComplexShape.up ℤ)).map g) U) (m + 1 + 1) c) := fun U c =>
+    ConcreteCategory.congr_hom (totalComparison_on_cover K bound hbound hreduced J g Jbound
+      hJbound hinjective (m + 1 + 1) U) c
+  rw [ConcreteCategory.isIso_iff_bijective]
+  constructor
+  · apply (injective_iff_map_eq_zero
+      (totalComparison K bound hbound hreduced J g Jbound hJbound hinjective (m + 1 + 1)).hom).mpr
+    intro e he
+    obtain ⟨U, c, rfl⟩ := Concrete.colimit_exists_rep (cohomologySystem K (m + 1 + 1)) e
+    have hiso := sectionAugmentation_isIso J Jbound hJbound hinjective U (m + 1 + 1)
+    have hFc : HomologicalComplex.homologyMap (totalCoefficientMap (sheafificationUnit K ≫
+        ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+          (ComplexShape.up ℤ)).map g) U) (m + 1 + 1) c = 0 := by
+      have e := congrArg (HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1))
+        ((hcover U c).symm.trans he)
+      have key : ∀ y, HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1)
+          (inv (HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1)) y) = y :=
+        fun y => by rw [← ConcreteCategory.comp_apply, IsIso.inv_hom_id, ConcreteCategory.id_apply]
+      rw [map_zero] at e
+      exact (key _).symm.trans e
+    obtain ⟨V, r, hr⟩ := exists_refinement_eq_zero _ hf bound Jbound hK hL hKbot hLbot m U c hFc
+    have hUV : U ≤ V := ⟨r⟩
+    rw [← colimit.w_apply (cohomologySystem K (m + 1 + 1)) (homOfLE hUV) c]
+    change colimit.ι (cohomologySystem K (m + 1 + 1)) V (HomologicalComplex.homologyMap
+      (refinementMap (TopologicalSpace.OpenCover.SetOpenCover.refinementOfLE
+        (homOfLE hUV).le) K) (m + 1 + 1) c) = 0
+    rw [homologyMap_refinementMap_eq _ r, hr]
+    exact map_zero _
+  · intro c
+    let U : TopologicalSpace.OpenCover.SetOpenCover X :=
+      TopologicalSpace.OpenCover.SetOpenCover.singletonTop
+    obtain ⟨V, r, d, hd⟩ := exists_refinement_lift _ hf bound Jbound hK hL hKbot hLbot (m + 1) U
+      (HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1) c)
+    have haug : HomologicalComplex.homologyMap (refinementMap r (underlyingComplex J)) (m + 1 + 1)
+        (HomologicalComplex.homologyMap (sectionAugmentation J U) (m + 1 + 1) c) =
+        HomologicalComplex.homologyMap (sectionAugmentation J V) (m + 1 + 1) c := by
+      rw [← ConcreteCategory.comp_apply, ← HomologicalComplex.homologyMap_comp,
+        sectionAugmentation_refinementMap]
+    refine ⟨colimit.ι (cohomologySystem K (m + 1 + 1)) V d, ?_⟩
+    have hiso := sectionAugmentation_isIso J Jbound hJbound hinjective V (m + 1 + 1)
+    have key : ∀ y, inv (HomologicalComplex.homologyMap (sectionAugmentation J V) (m + 1 + 1))
+        (HomologicalComplex.homologyMap (sectionAugmentation J V) (m + 1 + 1) y) = y :=
+      fun y => by rw [← ConcreteCategory.comp_apply, IsIso.hom_inv_id, ConcreteCategory.id_apply]
+    refine (hcover V d).trans ?_
+    refine Eq.trans ?_ (key c)
+    exact congrArg _ (hd.trans haug)
 
 end TopologicalSpace.OpenCover.FullCech
