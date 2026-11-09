@@ -5946,3 +5946,49 @@ theorem shrinkCollapseIso_base :
     ((shrinkCollapseIso K ε hε hK).iso.hom.base : Collapse Ksmall → Collapse K) = shrinkCollapse K ε hε hK := rfl
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section OrdinaryNode
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem collapseNodeChart_collapsedPoint (K : Neighborhood E M) :
+    (collapseNodeChart K ⟨collapsedPoint K, collapsedPoint_mem_nodeChartDomain K⟩).val.val = 0 := by
+  let x0 : nodeBall K.radius := ⟨⟨0, by simp⟩, by
+    show ‖(0 : Mat)‖ < K.radius
+    simpa using K.positive⟩
+  have h : (collapseNodeChart K).symm x0 = ⟨collapsedPoint K, collapsedPoint_mem_nodeChartDomain K⟩ := by
+    apply Subtype.ext
+    obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K x0.val x0.property
+    exact hyc.trans ((collapse_eq_collapsedPoint_iff K _).2 ((K.j_mem_curve_iff y).2 (by rw [hy])))
+  rw [← h, Homeomorph.apply_symm_apply]
+
+/-- At the collapsed point the contracted space is the ordinary double point. -/
+theorem collapse_ordinaryNode (K : Neighborhood E M) :
+    PointedGermIso (collapseEvaluated K) (evaluatedSubset quadraticHypersurface)
+      (collapsedPoint K) ⟨0, quadric_zero_mem⟩ := by
+  let q := quadraticReducedIso.val
+  let q' := q.restrictModels (subsetModel quadraticHypersurface) (subsetModel {A : Mat | A.det = 0})
+    (nodeBall K.radius)
+  have h0 : (q.iso.hom.base ⟨0, quadric_zero_mem⟩).val = 0 := by
+    refine (quadraticReducedIso.property.1 ⟨0, quadric_zero_mem⟩).trans ?_
+    ext i j; fin_cases i <;> fin_cases j <;> simp [quadraticSubstitution]
+  have hb : (⟨0, quadric_zero_mem⟩ : (evaluatedSubset quadraticHypersurface).Space) ∈
+      (Opens.map q.iso.hom.base).obj (nodeBall K.radius) := by
+    show ‖(q.iso.hom.base ⟨0, quadric_zero_mem⟩).val‖ < K.radius
+    rw [h0]; simpa using K.positive
+  refine ⟨nodeChartDomain K, _, collapsedPoint_mem_nodeChartDomain K, hb,
+    (collapseNodeIso K).trans q'.symm, ?_⟩
+  have hx : collapseNodeChart K ⟨collapsedPoint K, collapsedPoint_mem_nodeChartDomain K⟩ =
+      q'.iso.hom.base ⟨_, hb⟩ := by
+    apply Subtype.ext; apply Subtype.ext
+    exact (collapseNodeChart_collapsedPoint K).trans h0.symm
+  show q'.iso.inv.base (collapseNodeChart K ⟨collapsedPoint K, collapsedPoint_mem_nodeChartDomain K⟩) = _
+  rw [hx]
+  exact q'.hom_inv_base _
+
+end OrdinaryNode
+
+end ComplexGeometry.Conifold

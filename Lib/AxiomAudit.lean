@@ -18883,3 +18883,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.exchangeColumnInvolution_spec
 #check @ComplexGeometry.Conifold.exchangeDoesNotExtendFlop
 #print axioms ComplexGeometry.Conifold.exchangeDoesNotExtendFlop
+
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+
+#check @ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
+#print axioms ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
+#check @ComplexGeometry.Conifold.collapse_ordinaryNode
+#print axioms ComplexGeometry.Conifold.collapse_ordinaryNode

@@ -52,10 +52,12 @@ Signature transcript (exact Lean of all 242 records):
 - B33 (N33a–N33i) → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED) — the "B33" commit.
 - B34 (N34a–N34j) → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED) — the "B34" commit.
 - B35 (N35a–N35e) → `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE) — the "B35" commit.
+- B36 (N36a–N36b) → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED), plus the FREE helper
+  `collapse_ordinaryNode` in `Contraction.lean` — the "B36" commit.
 
 ## In progress
 
-- B36 next.
+- All boundaries B01–B36 done; final checks.
 
 ## Next
 

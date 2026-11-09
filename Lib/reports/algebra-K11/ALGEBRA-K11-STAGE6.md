@@ -744,6 +744,35 @@ Proof-route notes:
     Hausdorff line.
   - The involution `F` plays no role in this statement.
 
+### B36 — N36a–N36b → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED)
+
+Outputs: the structure `NativeConifoldCertificate` (69 fields; with `mk` and the projections, 71
+names) and `nativeConifoldCertificate`. One FREE helper is appended to
+`Lib/Geometry/Complex/Conifold/Contraction.lean`:
+`collapse_ordinaryNode`, with its lemma `collapseNodeChart_collapsedPoint`. It states that at the
+collapsed point the contracted space is pointed-germ isomorphic to the quadric
+`∑ yᵢ² = 0` at `0`. Build: `Build completed successfully`. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 72 Center names and both Lib helpers.
+
+Signature comparison:
+- The generator compares structures only as text. The production structure replaces the
+  transcript's `by sorry` membership proofs with real proofs, so the text differs. The structure
+  was therefore compared semantically instead:
+  - The transcript structure was elaborated as `NativeConifoldCertificate_tc`.
+  - Both `fun c => ⟨c.f₁, …, c.f₆₉⟩` maps were checked, production to transcript and back.
+    Both elaborate, so the parameters agree and all 69 field types are definitionally equal.
+  - The field names and their order agree.
+- `nativeConifoldCertificate`: 1/1 `type_of%` comparison passes.
+
+Proof-route notes:
+- Each field is the corresponding earlier output (B16–B35) specialized to `nativeNeighborhood`
+  and `nativeRadii`.
+- The ordinary node is the one new argument. Compose:
+  - the node-chart isomorphism `collapseNodeIso` (collapse near the curve ≅ node ball);
+  - the inverse of the restriction of `quadraticReducedIso` to the node ball.
+  - The collapsed point goes to the node `0` (`nodeChart_symm_exists`), and the node `0` to the
+    quadric point `0`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

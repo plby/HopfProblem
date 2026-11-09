@@ -935,3 +935,190 @@ theorem nativePairing_square (u : U_V) (v : U_Lambda) :
 end NativeComparisons
 
 end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry ComplexGeometry.Conifold _root_.Center.Native _root_.Center.Native.ProjectorExchangeCore
+open _root_.PrincipalCoverLocalSystem PrincipalCoverLocalSystem CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace FixedCarrier
+/-- The data certifying the native conifold edge of the fixed carrier. -/
+structure NativeConifoldCertificate (D : AnalyticCenterData) (b₀ : regularOpen) (e_ref : regularMkOpen ⁻¹' {b₀}) where
+  selected_data : D = selectedAnalyticCenterData
+  radius_positive : 0 < nativeNeighborhood.radius
+  neighborhood_embedding : IsOpenEmbedding nativeNeighborhood.j
+  neighborhood_holomorphic : Hol (openDiscAtlas false nativeNeighborhood.radius).charts D.atlas nativeNeighborhood.j
+  selected_neighborhood (x : openDisc false nativeNeighborhood.radius) :
+    nativeNeighborhood.j x = selectedAnalyticCenterData.beta (capNeighborhoodMap selectedComparison selectedSheet selectedRadius.val selectedRadius.property.1 selectedRadius.property.2 x)
+  curve_embedding : IsEmbedding nativeCurve
+  curve_holomorphic : Hol (inferInstance : ChartedSpace ℂ Line) D.atlas nativeCurve
+  curve_value (l : Line) : nativeCurve l = nativeNeighborhood.j ⟨columnZero l,columnZero_mem_openDisc nativeNeighborhood.positive l⟩
+  curve_compact : IsCompact (range nativeCurve)
+  normal_section : transportedSection nativeNormalDomain nativeNormalMap nativeNormal_zero = nativeCurve
+  normal_holomorphic : Bihol
+    (transportedNormalAtlas nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain nativeNormalMap nativeNormal_embedding nativeNormal_hol nativeNormal_zero).charts
+    tautologicalSumAtlas.charts nativeNormalIso.val
+  normal_derivative (l : Line) (v : Fin 3 → ℂ) :
+    letI := (restrictComplexAtlas twoChartAtlas nativeNormalDomain).charts
+    letI := nativeNeighborhood.atlas.charts
+    transportedNormalMap nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain nativeNormalMap nativeNormal_embedding nativeNormal_hol nativeNormal_zero l
+      (Submodule.Quotient.mk (mfderiv 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,E₃) nativeNormalMap ⟨zeroSection l,nativeNormal_zero ⟨l,rfl⟩⟩ v)) =
+      normalQuotientMap l (Submodule.Quotient.mk v)
+  collapse_equivalence (x y : closedCenter.Space 0) : nativeCollapse x = nativeCollapse y ↔ x = y ∨ x ∈ range nativeCurve ∧ y ∈ range nativeCurve
+  node_chart (x : openDisc false nativeNeighborhood.radius) :
+    (collapseNodeChart nativeNeighborhood ⟨nativeCollapse (nativeNeighborhood.j x),nativeNeighborhood.j x,⟨x,rfl⟩,rfl⟩).val = columnProjection x.val
+  sheaf_representation : nativeCollapseEvaluated.ringed.presheaf = collapsePresheaf nativeNeighborhood
+  analytic : ReducedAnalytic.IsReducedAnalytic nativeCollapseEvaluated
+  contraction_value (x : closedCenter.Space 0) : nativeCollapseHolomorphic.map.base x = nativeCollapse x
+  contraction_surjective : Surjective nativeCollapse
+  contraction_proper : IsProperMap nativeCollapse
+  singular : ReducedAnalytic.singularLocus nativeCollapseEvaluated = {collapsedPoint nativeNeighborhood}
+  ordinary_node : ReducedAnalytic.PointedGermIso nativeCollapseEvaluated (ReducedAnalytic.evaluatedSubset quadraticHypersurface)
+    (collapsedPoint nativeNeighborhood) ⟨0,by simp [quadraticHypersurface]⟩
+  radii : 0 < nativeRadii.a ∧ nativeRadii.a < nativeRadii.r ∧ nativeRadii.r < nativeRadii.b ∧ nativeRadii.b < nativeNeighborhood.radius
+  exterior_compact : IsCompact (compactExterior nativeNeighborhood nativeRadii)
+  exterior_manifold : letI := compactExteriorCharts nativeNeighborhood nativeRadii
+    IsManifold (𝓡∂ 6) ∞ (compactExterior nativeNeighborhood nativeRadii)
+  exterior_boundary : letI := compactExteriorCharts nativeNeighborhood nativeRadii
+    ∀ x : compactExterior nativeNeighborhood nativeRadii, (chartAt (EuclideanHalfSpace 6) x x).val 0 = 0 ↔
+      ∃ y : openDisc false nativeNeighborhood.radius, incidenceNorm false y.val = nativeRadii.r ∧ nativeNeighborhood.j y = x.val
+  collar (δ : ℝ) (hδ : 0 < δ) (hδR : δ < min (nativeRadii.r-nativeRadii.a) (nativeRadii.b-nativeRadii.r)) :
+    letI := exteriorCollarCharts nativeNeighborhood nativeRadii δ hδ
+    letI := compactExteriorCharts nativeNeighborhood nativeRadii
+    IsOpenEmbedding (exteriorCollar nativeNeighborhood nativeRadii δ hδ hδR) ∧
+    ContMDiff (𝓘(ℝ,RModel 5).prod (𝓡∂ 1)) (𝓡∂ 6) ∞ (exteriorCollar nativeNeighborhood nativeRadii δ hδ hδR)
+  attaching (A : nodeAnnulus nativeRadii.a nativeRadii.b) :
+    ((attachingIso nativeNeighborhood nativeRadii).iso.hom.base A).val = nativeNeighborhood.j ⟨incidenceInverse false A.val (nodeAnnulus_ne_zero nativeRadii.positive A),
+      attaching_mem_disc nativeNeighborhood nativeRadii A⟩
+  original_reconstruction : Bihol (originalAnnularAtlas nativeNeighborhood nativeRadii).charts D.atlas nativeOriginalReconstruction
+  original_exterior (x : annularExterior nativeNeighborhood nativeRadii) : nativeOriginalReconstruction (annularInl false nativeNeighborhood nativeRadii x) = x.val
+  original_incidence (y : openDisc false nativeRadii.b) : nativeOriginalReconstruction (annularInr false nativeNeighborhood nativeRadii y) = nativeNeighborhood.j ⟨y.val,openDisc_b_le nativeNeighborhood nativeRadii y.property⟩
+  target_exterior (x : annularExterior nativeNeighborhood nativeRadii) : nativeTargetReconstruction.iso.hom.base (annularNodeInl nativeNeighborhood nativeRadii x) = nativeCollapse x.val
+  target_node (A : nodeBall nativeRadii.b) : nativeTargetReconstruction.iso.hom.base (annularNodeInr nativeNeighborhood nativeRadii A) = ((collapseNodeChart nativeNeighborhood).symm ⟨A.val,nodeBall_b_le nativeNeighborhood nativeRadii A.property⟩).val
+  collapse_square : nodeReconstruction nativeNeighborhood nativeRadii ∘ annularCollapse nativeNeighborhood nativeRadii = nativeCollapse ∘ nativeOriginalReconstruction
+  opposite_compact : CompactSpace NativeOpposite
+  opposite_hausdorff : T2Space NativeOpposite
+  opposite_secondCountable : SecondCountableTopology NativeOpposite
+  opposite_reconstruction : Bihol (oppositeAnnularAtlas nativeNeighborhood nativeRadii).charts (oppositeAtlas nativeNeighborhood).charts (oppositeReconstruction nativeNeighborhood nativeRadii)
+  opposite_proper : IsProperMap nativeOppositeCollapse
+  opposite_holomorphic (x : NativeOpposite) : nativeOppositeHolomorphic.map.base x = nativeOppositeCollapse x
+  opposite_exterior (x : annularExterior nativeNeighborhood nativeRadii) : nativeOppositeCollapse (annularInl true nativeNeighborhood nativeRadii x) = nativeCollapse x.val
+  opposite_incidence (y : openDisc true nativeRadii.b) : nativeOppositeCollapse (annularInr true nativeNeighborhood nativeRadii y) = ((collapseNodeChart nativeNeighborhood).symm ⟨rowProjection y.val,
+      show incidenceNorm true y.val < nativeNeighborhood.radius from lt_trans y.property nativeRadii.b_ε⟩).val
+  base : nativeCollapsedBase.map.base ∘ nativeCollapse = D.centerProjection
+  opposite_base : nativeOppositeBase = nativeCollapsedBase.map.base ∘ nativeOppositeCollapse
+  link : letI := spinorQuotientAtlas.charts; letI := linkAtlas.charts; letI := sphereProductAtlas.charts
+    ∀ x : Link, linkSphereProduct.val x = quaternionLink (linkFactorization.val.symm x)
+  boundary_link (row : Bool) (r : ℝ) (hr : 0 < r) :
+    letI := (discBoundaryAtlas row r hr).charts; letI := linkAtlas.charts
+    ∀ x : discBoundary row r, ((boundaryLink row r hr).val x).val.val = (r⁻¹ : ℂ) • (incidenceProjection row x.val).val
+  spinor_basis (v : U_V) (z : ℂ) (i : Fin 2) : coreCoordinates (v ⊗ₜ[ℤ] z) i = (basisV.repr v i : ℂ)*z
+  integral_embedding (v : U_V) : (coreIntegralIso v).val = v ⊗ₜ[ℤ] (1:ℂ)
+  integral_discrete : DiscreteTopology (range integralRealEmbedding)
+  dual (l : CoreIntegralDual) (v : U_V) (z w : ℂ) : coreDualExtension (l ⊗ₜ[ℤ] z) (v ⊗ₜ[ℤ] w) = z*w*(l v : ℂ)
+  tensor (s v : CoreSpinor) (l : Module.Dual ℂ CoreSpinor) : coreTensorEvaluation (s ⊗ₜ[ℂ] l) v = l v • s
+  incidence (x : coreDisc nativeNeighborhood.radius) : decoratedNeighborhoodMap x = nativeNeighborhood.j ⟨coreIncidenceMap x.val,x.property⟩
+  norm_square (A : Module.End ℂ CoreSpinor) : ‖A‖^2 = ∑ i : Fin 2, ∑ j : Fin 2, Complex.normSq (coreMatrix A i j)
+  height_square (x : coreDisc nativeNeighborhood.radius) : markedCuspCoordinate (D.centerProjection (decoratedNeighborhoodMap x)) = coreHeight x.val.val.1
+  annulus_square (A : coreAnnulus) : decoratedAttachingMap A = attachingMap nativeNeighborhood nativeRadii ⟨coreNodeMap A.val,A.property⟩
+  integral_system : cokernel.π nativeFlagInclusion ≫ nativeQuotientIso.hom = nativeQuotientHom
+  reference (U : Opens regularOpen) (hb : b₀ ∈ U) (s : equivariantSections (M := V0) regularMkOpen isQuotientCoveringMap_regularMkOpen U) :
+    (nativeReference e_ref).hom (nativeCoreSheaf.presheaf.germ U b₀ hb (nativeQuotientHom.hom.app (op U) s)) = qV (s.val ⟨e_ref.val,fiberLift_mem regularMkOpen e_ref U hb⟩)
+  transport (δ : FundamentalGroup regularOpen b₀) (v : U_V) :
+    (nativeReference e_ref).hom ((nativeTransport e_ref δ).hom ((nativeReference e_ref).inv v)) =
+      (actionV (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e_ref δ) : Module.End ℤ U_V) v
+  generators : g3 (basisV 0) = -basisV 0-basisV 1 ∧ g3 (basisV 1) = basisV 0 ∧ g4 (basisV 0) = basisV 1 ∧ g4 (basisV 1) = -basisV 0
+  row (δ : FundamentalGroup regularOpen b₀) (l : Module.Dual ℂ CoreSpinor) (s : CoreSpinor) :
+    complexDualRepresentation (complexifiedRepresentation nativeCoreRepresentation) (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e_ref δ) l s =
+      l ((complexifiedRepresentation nativeCoreRepresentation (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e_ref δ)).symm s)
+  comparison (U : Opens regularOpen) (s : nativeCoreSheaf.presheaf.obj (op U)) : nativeIntegralComparison.hom.hom.app (op U) s = s
+  scalar_comparison (U : Opens regularOpen) (s : nativeComplexSheaf.presheaf.obj (op U)) : nativeComplexComparison.hom.hom.app (op U) s = s
+  dual_comparison (U : Opens regularOpen) (s : nativeComplexRowSheaf.presheaf.obj (op U)) : nativeDualComparison.hom.hom.app (op U) s = s
+  reference_marking : nativeReferenceComparison (basisV 0) = basisV 0 ∧ nativeReferenceComparison (basisV 1) = basisV 1 ∧
+    nativeOrientationValue (nativeReferenceComparison (basisV 0)) (nativeReferenceComparison (basisV 1)) = nativeOrientationValue (basisV 0) (basisV 1)
+  primitive_lines : (LinearMap.range P).map nativeReferenceComparison.toLinearMap = LinearMap.range P ∧
+    (LinearMap.ker P).map nativeReferenceComparison.toLinearMap = LinearMap.ker P ∧
+    (LinearMap.range n).map nativeReferenceComparison.toLinearMap = LinearMap.range n ∧
+    (LinearMap.ker n).map nativeReferenceComparison.toLinearMap = LinearMap.ker n
+  reference_operators (T : Module.End ℤ U_V) (hT : T ∈ ({P,F,n} : Set (Module.End ℤ U_V))) : nativeReferenceComparison.toLinearMap ∘ₗ T = T ∘ₗ nativeReferenceComparison.toLinearMap
+  pairing_square (u : U_V) (v : U_Lambda) : evaluation (nativeReferenceComparison u) (nativeLambdaComparison v) = evaluation u v
+  operators : n^2=0 ∧ P^2=P ∧ F^2=1 ∧ F*P*F=1-P ∧ gInf=1-n
+  determinant (q : Fin 4 → ℂ) : coreMatrix (coreCoordinateMap q) = idDiagonalExchange ℂ (q 0) (q 1) (q 2) (q 3) ∧ LinearMap.det (coreCoordinateMap q) = q 0^2-q 1^2-q 2^2+q 3^2
+  determinant_inverse (A : Module.End ℂ CoreSpinor) : coreCoordinateMap.symm A = ![(coreMatrix A 0 0+coreMatrix A 1 1)/2,(coreMatrix A 0 0-coreMatrix A 1 1)/2,(coreMatrix A 0 1+coreMatrix A 1 0)/2,(coreMatrix A 1 0-coreMatrix A 0 1)/2]
+end Center.Native.Complex.ConifoldEdge
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry ComplexGeometry.Conifold _root_.Center.Native _root_.Center.Native.ProjectorExchangeCore
+open _root_.PrincipalCoverLocalSystem CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace FixedCarrier
+set_option linter.defProp false in
+/-- The certificate of the native conifold edge at a reference lift. -/
+def nativeConifoldCertificate (b₀ : regularOpen) (e_ref : regularMkOpen ⁻¹' {b₀}) : NativeConifoldCertificate selectedAnalyticCenterData b₀ e_ref where
+  selected_data := rfl
+  radius_positive := nativeNeighborhood.positive
+  neighborhood_embedding := nativeNeighborhood.embedding
+  neighborhood_holomorphic := nativeNeighborhood.holomorphic
+  selected_neighborhood _ := rfl
+  curve_embedding := nativeCurve_spec.1
+  curve_holomorphic := nativeCurve_spec.2.2.1
+  curve_value := nativeCurve_spec.2.2.2
+  curve_compact := nativeCurve_spec.2.1
+  normal_section := nativeNormalSection
+  normal_holomorphic := nativeNormalIso.property.1
+  normal_derivative l v := transportedNormalMap_derivative nativeNeighborhood.atlas nativeNeighborhood.dimension
+    nativeNormalDomain nativeNormalMap nativeNormal_embedding nativeNormal_hol nativeNormal_zero l v
+  collapse_equivalence x y := (collapse_equations nativeNeighborhood x y).1
+  node_chart := nativeCollapse_spec.2.2.2.2.2
+  sheaf_representation := rfl
+  analytic := nativeCollapse_spec.2.2.1
+  contraction_value := nativeCollapse_spec.2.2.2.2.1
+  contraction_surjective := nativeCollapse_spec.2.1
+  contraction_proper := nativeCollapse_spec.1
+  singular := nativeCollapse_spec.2.2.2.1
+  ordinary_node := collapse_ordinaryNode nativeNeighborhood
+  radii := ⟨nativeRadii.positive, nativeRadii.a_r, nativeRadii.r_b, nativeRadii.b_ε⟩
+  exterior_compact := compactExterior_compact nativeNeighborhood nativeRadii
+  exterior_manifold := (compactExterior_manifold nativeNeighborhood nativeRadii).1
+  exterior_boundary := (compactExterior_manifold nativeNeighborhood nativeRadii).2.2.2
+  collar δ hδ hδR := ⟨(exteriorCollar_spec nativeNeighborhood nativeRadii δ hδ hδR).1,
+    (exteriorCollar_spec nativeNeighborhood nativeRadii δ hδ hδR).2.1⟩
+  attaching A := attachingIso_base nativeNeighborhood nativeRadii A
+  original_reconstruction := nativeOriginalReconstruction_spec.1
+  original_exterior := nativeOriginalReconstruction_spec.2.1
+  original_incidence := nativeOriginalReconstruction_spec.2.2
+  target_exterior := nativeTargetReconstruction_spec.1
+  target_node := nativeTargetReconstruction_spec.2
+  collapse_square := (annularCollapse_square nativeNeighborhood nativeRadii).1
+  opposite_compact := nativeOpposite_spec.1
+  opposite_hausdorff := (oppositeReconstruction_spec nativeNeighborhood nativeRadii).2.2.2.1
+  opposite_secondCountable := (oppositeReconstruction_spec nativeNeighborhood nativeRadii).2.2.2.2.1
+  opposite_reconstruction := (oppositeReconstruction_spec nativeNeighborhood nativeRadii).1
+  opposite_proper := nativeOpposite_spec.2.1
+  opposite_holomorphic := nativeOpposite_spec.2.2.1
+  opposite_exterior := nativeOpposite_spec.2.2.2.1
+  opposite_incidence := nativeOpposite_spec.2.2.2.2
+  base := nativeBase_square.1
+  opposite_base := nativeBase_square.2.1
+  link := linkSphereProduct.property.1
+  boundary_link row r hr := (boundaryLink row r hr).property.1
+  spinor_basis := coreCoordinates_tmul
+  integral_embedding := coreIntegralIso_value
+  integral_discrete := coreIntegral_discrete.1
+  dual l v z w := coreDualExtension_tmul l z w v
+  tensor s v l := coreTensorEvaluation_tmul s l v
+  incidence _ := rfl
+  norm_square := coreHilbertSchmidt_norm
+  height_square := decoratedHeight_square
+  annulus_square := decoratedAnnulus_square
+  integral_system := nativeQuotientIso_square
+  reference U hb s := nativeReference_quotientGerm e_ref U hb s
+  transport δ v := nativeTransport_value e_ref δ v
+  generators := ⟨core_g3_u, core_g3_w, core_g4_u, core_g4_w⟩
+  row δ l s := nativeRowTransport_value e_ref δ l s
+  comparison := nativeIntegralComparison_value
+  scalar_comparison := nativeComplexComparison_value
+  dual_comparison := nativeDualComparison_value
+  reference_marking := ⟨rfl, rfl, rfl⟩
+  primitive_lines := ⟨nativePrimitiveLines_preserved.1, nativePrimitiveLines_preserved.2.1,
+    nativePrimitiveLines_preserved.2.2.1, nativePrimitiveLines_preserved.2.2.2.1⟩
+  reference_operators := nativeSelectedOperators_square
+  pairing_square := nativePairing_square
+  operators := nativeCore_operators.2.2.2
+  determinant q := (coreCoordinateMap_formula q).2
+  determinant_inverse := coreCoordinateMap_inverse
+end Center.Native.Complex.ConifoldEdge
