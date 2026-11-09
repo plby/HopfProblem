@@ -20569,3 +20569,61 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.topCokernelMap_mk
 #check @TopCat.Sheaf.OrientedSurface.topCokernelEquiv_natural
 #print axioms TopCat.Sheaf.OrientedSurface.topCokernelEquiv_natural
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutCellModels` (forward-page R13-F2a, boundary B-R13-F2a) -/
+#check @TopCat.Sheaf.OrientedSurface.CutInterval
+#print axioms TopCat.Sheaf.OrientedSurface.CutInterval
+#check @TopCat.Sheaf.OrientedSurface.CutDisc
+#print axioms TopCat.Sheaf.OrientedSurface.CutDisc
+#check @TopCat.Sheaf.OrientedSurface.CutCircle
+#print axioms TopCat.Sheaf.OrientedSurface.CutCircle
+#check @TopCat.Sheaf.OrientedSurface.cutIntervalInterior
+#print axioms TopCat.Sheaf.OrientedSurface.cutIntervalInterior
+#check @TopCat.Sheaf.OrientedSurface.cutDiscInterior
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscInterior
+#check @TopCat.Sheaf.OrientedSurface.cutDiscCentre
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscCentre
+#check @TopCat.Sheaf.OrientedSurface.cutVertex
+#print axioms TopCat.Sheaf.OrientedSurface.cutVertex
+#check @TopCat.Sheaf.OrientedSurface.cutBoundaryInclusion
+#print axioms TopCat.Sheaf.OrientedSurface.cutBoundaryInclusion
+#check @TopCat.Sheaf.OrientedSurface.cutArc
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc
+#check @TopCat.Sheaf.OrientedSurface.cutReflection
+#print axioms TopCat.Sheaf.OrientedSurface.cutReflection
+#check @TopCat.Sheaf.OrientedSurface.cutReflection_value
+#print axioms TopCat.Sheaf.OrientedSurface.cutReflection_value
+#check @TopCat.Sheaf.OrientedSurface.cutBoundaryInclusion_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.cutBoundaryInclusion_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.cutArc_closedEmbedding
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_closedEmbedding
+#check @TopCat.Sheaf.OrientedSurface.cutArc_zero
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_zero
+#check @TopCat.Sheaf.OrientedSurface.cutArc_one
+#print axioms TopCat.Sheaf.OrientedSurface.cutArc_one
+#check @TopCat.Sheaf.OrientedSurface.cutDisc_contractible
+#print axioms TopCat.Sheaf.OrientedSurface.cutDisc_contractible
+#check @TopCat.Sheaf.OrientedSurface.cutDisc_locallyContractible
+#print axioms TopCat.Sheaf.OrientedSurface.cutDisc_locallyContractible
+#check @TopCat.Sheaf.OrientedSurface.cutCircle_locallyContractible
+#print axioms TopCat.Sheaf.OrientedSurface.cutCircle_locallyContractible
+#check @TopCat.Sheaf.OrientedSurface.cutRadial
+#print axioms TopCat.Sheaf.OrientedSurface.cutRadial
+#check @TopCat.Sheaf.OrientedSurface.cellConstant
+#print axioms TopCat.Sheaf.OrientedSurface.cellConstant
+#check @TopCat.Sheaf.OrientedSurface.cellConstantMap
+#print axioms TopCat.Sheaf.OrientedSurface.cellConstantMap
+#check @TopCat.Sheaf.OrientedSurface.cellInteriorExtension
+#print axioms TopCat.Sheaf.OrientedSurface.cellInteriorExtension
+#check @TopCat.Sheaf.OrientedSurface.cellInteriorMap
+#print axioms TopCat.Sheaf.OrientedSurface.cellInteriorMap
+#check @TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology
+#check @TopCat.Sheaf.OrientedSurface.intervalEndpointClass
+#print axioms TopCat.Sheaf.OrientedSurface.intervalEndpointClass
+#check @TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_boundary
+#print axioms TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_boundary
+#check @TopCat.Sheaf.OrientedSurface.intervalInterior_vanishing
+#print axioms TopCat.Sheaf.OrientedSurface.intervalInterior_vanishing
+#check @TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
