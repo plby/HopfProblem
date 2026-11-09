@@ -6643,3 +6643,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedCapCharacter
 #check @Center.Native.ForwardPage.markedCharacterClassesFromCap
 #print axioms Center.Native.ForwardPage.markedCharacterClassesFromCap
+/-! ## `Center.Native.ForwardClutching` (forward-page N22b) -/
+#check @Center.Native.ForwardPage.overlapCharacter_equation
+#print axioms Center.Native.ForwardPage.overlapCharacter_equation
+#check @Center.Native.ForwardPage.overlapCohomology_equation
+#print axioms Center.Native.ForwardPage.overlapCohomology_equation
+#check @Center.Native.ForwardPage.markedOverlapCharacter_equation
+#print axioms Center.Native.ForwardPage.markedOverlapCharacter_equation
+#check @Center.Native.ForwardPage.markedOverlapCohomology_equation
+#print axioms Center.Native.ForwardPage.markedOverlapCohomology_equation

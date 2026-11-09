@@ -397,14 +397,15 @@ node). A node listed under Done without a hash is the commit that carries that l
 - N24: f9dca114 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
 - N26: 4b31dc3b (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
 - N18b: 2ee791f3 (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
-- N22 (`Center/Native/ForwardClutching.lean`, new; registered in `Center.lean`, probed in
-  `Center/Proof/AxiomAudit.lean`)
+- N22: 3c373450 (`Center/Native/ForwardClutching.lean`, new; registered in `Center.lean`,
+  probed in `Center/Proof/AxiomAudit.lean`)
+- N22b (same file)
 
 ## In progress
-- N22b
+- final gate, receipt
 
 ## Next
-- final gate, receipt
+- N19a–c, N22a, N22c and later nodes (outside this seat)
 
 ## Blocked
 - none so far
@@ -430,3 +431,10 @@ node). A node listed under Done without a hash is the commit that carries that l
   have first coordinate `0`) is `AddSubgroup.closure_le`. Imports `Center.Native.ToricClosed`,
   `…ForwardPageGeometry`, `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup`
   (`integralCohomology`) and `…H1Character` (`h1ClassOfPi1`), as recorded.
+- N22b: the record names `B-N22a` as the previous boundary of the same file; N22a is not in this
+  batch and none of its outputs is used, so N22b is appended directly after N22. The four
+  theorems rest on one private group lemma `sub_eq_mul_of_eqOn_ker` (two characters agreeing on
+  `ker θ` and differing by `c` on `μ` with `θ μ = 1` differ by `c θ`) and the private
+  `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
+  `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
+  cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
