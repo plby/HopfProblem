@@ -3553,4 +3553,12 @@ theorem nativeParabolicMonodromy_eq :
   change ((hF.fundamentalGroupToMulOpposite _ γ).unop)⁻¹ = _
   rw [hdeck]
 
+/-! ### The coefficient action through the endpoints (textbook P018i) -/
+
+/-- The free group acts on `Hⁿ⁺¹(T⁴; ℤ)` through the endpoint homomorphism, equation (18i). -/
+theorem nativeParabolicCoefficientAction_eq
+    (n : ℕ) (g : FreeGroup (Fin 2)) (v : TorusCohomology (n + 1)) :
+    g • v = nativeParabolicEndpoint g • v :=
+  rfl
+
 end Center.Native.Homology

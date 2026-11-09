@@ -153,5 +153,6 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   homeomorphism (`deckMonodromyHom_homeomorph_comp`) to the path cover, whose monodromy from the
   base point ends at the path class; for this the private `monodromy_base` of
   Lib/Geometry/Complex/Surface/Covering.lean is exposed by the public wrapper
-  `RiemannSurface.pathCover_monodromy_base` (no proof term there changes).
-- Next: H09-N09ar.
+  `RiemannSurface.pathCover_monodromy_base` (no proof term there changes) (f659bb13).
+- Done: H09-N09ar — `nativeParabolicCoefficientAction_eq` (this commit; `rfl`).
+- Next: H09-N09at.
