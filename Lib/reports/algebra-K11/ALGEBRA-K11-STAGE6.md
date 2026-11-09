@@ -359,6 +359,24 @@ diagonal cones. The shear by `-m` moves height-one points by `-B₀ m`, so B17's
 `correctedAction_orbitClosure` gives the translation, and B15's `orbitClosures_intersect` the
 disjointness.
 
+### B19 — N19a–N19f → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED)
+
+Outputs (24): `NativeTube`, `nativeIncidenceMap`, `FillingSheet` (structure and fields),
+`fillingSheet`, `sheetDomain`, `sheetRadius`, `fillingQuotient`, `sheetLift`, `fillingImage`,
+`fillingSheetIso`, `fillingNeighborhoodMap`, `fillingNeighborhoodMap_spec`, `sheetClosedImage`,
+`sheetClosedImage_compact`, `smallerDisc_in_sheet`, `fillingTwoChartDomain`, `fillingTwoChartMap`,
+`fillingNormalIso`, `fillingNeighborhood_height`. Focused check and `Center.Proof.AxiomAudit`
+build: `Build completed successfully`. Signature comparison: 18 typed comparisons and the
+`FillingSheet` structure pass. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 24.
+
+Proof-route notes: the sheet is B13's neighbourhood of the compact zero section (disjoint from its
+translates by B18) cut down to the open image of the column resolution. The sheet map to the
+filling is injective because two points of an orbit in the sheet differ by the identity, so it is a
+bijective holomorphic map in equal dimensions and B01's local biholomorphism theorem with
+`diffeomorphOfBijective` makes it a biholomorphism; the sheet radius comes from B12's proper
+shrinking along the projection to the node; the height formula is B07's `toricHeightSquare`; the
+normal bundle is B03's `transportedNormalIso`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

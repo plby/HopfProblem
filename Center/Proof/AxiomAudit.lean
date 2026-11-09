@@ -6019,3 +6019,54 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_translate
 #check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint
 #print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint
+
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+
+#check @Center.Native.Complex.ConifoldEdge.NativeTube
+#print axioms Center.Native.Complex.ConifoldEdge.NativeTube
+#check @Center.Native.Complex.ConifoldEdge.nativeIncidenceMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIncidenceMap
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet
+#check @Center.Native.Complex.ConifoldEdge.fillingSheet
+#print axioms Center.Native.Complex.ConifoldEdge.fillingSheet
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.mk
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.mk
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.W
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.W
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.contains
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.contains
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.inside
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.inside
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.disjoint
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.disjoint
+#check @Center.Native.Complex.ConifoldEdge.sheetDomain
+#print axioms Center.Native.Complex.ConifoldEdge.sheetDomain
+#check @Center.Native.Complex.ConifoldEdge.sheetRadius
+#print axioms Center.Native.Complex.ConifoldEdge.sheetRadius
+#check @Center.Native.Complex.ConifoldEdge.fillingQuotient
+#print axioms Center.Native.Complex.ConifoldEdge.fillingQuotient
+#check @Center.Native.Complex.ConifoldEdge.sheetLift
+#print axioms Center.Native.Complex.ConifoldEdge.sheetLift
+#check @Center.Native.Complex.ConifoldEdge.fillingImage
+#print axioms Center.Native.Complex.ConifoldEdge.fillingImage
+#check @Center.Native.Complex.ConifoldEdge.fillingSheetIso
+#print axioms Center.Native.Complex.ConifoldEdge.fillingSheetIso
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap_spec
+#check @Center.Native.Complex.ConifoldEdge.sheetClosedImage
+#print axioms Center.Native.Complex.ConifoldEdge.sheetClosedImage
+#check @Center.Native.Complex.ConifoldEdge.sheetClosedImage_compact
+#print axioms Center.Native.Complex.ConifoldEdge.sheetClosedImage_compact
+#check @Center.Native.Complex.ConifoldEdge.smallerDisc_in_sheet
+#print axioms Center.Native.Complex.ConifoldEdge.smallerDisc_in_sheet
+#check @Center.Native.Complex.ConifoldEdge.fillingTwoChartDomain
+#print axioms Center.Native.Complex.ConifoldEdge.fillingTwoChartDomain
+#check @Center.Native.Complex.ConifoldEdge.fillingTwoChartMap
+#print axioms Center.Native.Complex.ConifoldEdge.fillingTwoChartMap
+#check @Center.Native.Complex.ConifoldEdge.fillingNormalIso
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNormalIso
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
