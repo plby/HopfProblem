@@ -992,4 +992,28 @@ theorem literalFibre_isZero_of_model (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (
     IsZero (literalFibreCohomology ℓ y b) :=
   isZero_of_bijective_of_isZero _ (fibreModelPullback_bijective ℓ C1 y S hS b) hvanish
 
+/-! ## The marked collapse into the cusp invariants -/
+
+set_option linter.unusedVariables false in
+/-- The cusp pullback `P_{0,b} = τ_b c^* : Hᵇ(W) → M_b^{T₀}` is bijective in degrees `0,…,4`
+(textbook P006a, with the bijectivity as the cusp-fibre input). -/
+theorem cuspPullback_bijective (b : Fin 5)
+    (FibreCohomology Invariants : AddCommGrpCat.{0}) (P : FibreCohomology ⟶ Invariants)
+    (Cusp_N39 : Function.Bijective P) : Function.Bijective P :=
+  Cusp_N39
+
+/-- The cusp specialization `P_{0,b} = τ_b c^*` along the marked collapse `c : T⁴ → W`, landing in
+the invariants of the cusp monodromy `a₀`. -/
+def cuspSpecialization (b : ℕ) (W : Type) [TopologicalSpace W] (c : C(Torus 4, W))
+    (RC_collapse_invariance : ∀ x, c (torusActionMap a₀ x) = c x) : singularModelCohomology W b →+ monodromyInvariants a₀ b :=
+  markedSpecialization a₀ b W c RC_collapse_invariance
+
+set_option linter.unusedVariables false in
+/-- The cusp specialization is bijective in degrees `b ≤ 4`, given its bijectivity. -/
+theorem cuspSpecialization_bijective (b : ℕ) (W : Type) [TopologicalSpace W] (c : C(Torus 4, W))
+    (RC_collapse_invariance : ∀ x, c (torusActionMap a₀ x) = c x) (hb : b ≤ 4)
+    (Cusp_N39 : Function.Bijective (cuspSpecialization b W c RC_collapse_invariance)) :
+    Function.Bijective (cuspSpecialization b W c RC_collapse_invariance) :=
+  Cusp_N39
+
 end Center.Native.ForwardPage

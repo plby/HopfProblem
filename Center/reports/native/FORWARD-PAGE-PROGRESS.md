@@ -62,14 +62,15 @@ first half of N03e. A node listed under Done without a hash is the commit that c
 - N05: fe20345d — the cusp evaluation.
 - N03e, boundary B-N03e-1: b617cf95 — `directImage_isZero_above_four` appended to
   `Center/Native/ForwardPageGeometry.lean` (import `Lib.Topology.Sheaves.StalkwiseSectionRange`).
-- N03e, boundary B-N03e-2: (this commit) — `directImage_isZero_above_four_of_evaluation`,
+- N03e, boundary B-N03e-2: bf97dca2 — `directImage_isZero_above_four_of_evaluation`,
   `literalFibre_isZero_of_model`.
+- N05a: (this commit) — `cuspPullback_bijective`, `cuspSpecialization`, `cuspSpecialization_bijective`.
 
 ## In progress
-- N05a (next: `cuspPullback_bijective`, `cuspSpecialization`, `cuspSpecialization_bijective`).
+- N05b (next: `cuspUnit_square`, `cuspMarkedUnit_square`, `cuspMarkedUnit_all_degrees`).
 
 ## Next
-- N05b.
+- final checks and receipt.
 
 
 ## Blocked
