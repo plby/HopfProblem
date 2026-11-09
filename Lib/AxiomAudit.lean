@@ -18218,3 +18218,35 @@ is an evidence command rather than library content.
 #print axioms FiniteCyclicTotal.truncIso_inv
 #check FiniteCyclicTotal.exists_finite_truncation
 #print axioms FiniteCyclicTotal.exists_finite_truncation
+/-! ## Selected round trip, `Lib.Topology.Gluing.OpenEmbedding` (K9 N08) -/
+#check @Topology.secondCountable_of_two_openEmbeddings
+#print axioms Topology.secondCountable_of_two_openEmbeddings
+/-! ## Selected round trip, `Lib.Logic.Equiv.NormalForm` (K9 N10) -/
+#check @Equiv.selectedGraphEquiv
+#print axioms Equiv.selectedGraphEquiv
+#check @Equiv.quotient_maps_inverse
+#print axioms Equiv.quotient_maps_inverse
+#check @Equiv.quotientEquivOfInverseModulo
+#print axioms Equiv.quotientEquivOfInverseModulo
+#check @Equiv.normalFormTransition
+#print axioms Equiv.normalFormTransition
+#check @Equiv.normalFormTransition_parameter
+#print axioms Equiv.normalFormTransition_parameter
+#check @Equiv.normalFormTransition_comp
+#print axioms Equiv.normalFormTransition_comp
+#check @Equiv.normalFormTransition_self
+#print axioms Equiv.normalFormTransition_self
+#check @Equiv.normalFormTransition_unique
+#print axioms Equiv.normalFormTransition_unique
+#check @Equiv.normalForm_fibre
+#print axioms Equiv.normalForm_fibre
+/-! ## Selected round trip, `Lib.LinearAlgebra.SquareZero.AffinePolynomial` (K9 N14) -/
+#check @LinearMap.squareZeroAffinePolynomial
+#print axioms LinearMap.squareZeroAffinePolynomial
+#check @LinearMap.squareZeroAffinePolynomial_recurrence
+#print axioms LinearMap.squareZeroAffinePolynomial_recurrence
+#check @LinearMap.squareZeroAffinePolynomial_quotient
+#print axioms LinearMap.squareZeroAffinePolynomial_quotient
+/-! ## Selected round trip, `Lib.Analysis.Complex.ExponentialCover` (K9 N36) -/
+#check @ComplexGeometry.exp_two_pi_I_add_int
+#print axioms ComplexGeometry.exp_two_pi_I_add_int

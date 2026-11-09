@@ -189,6 +189,7 @@ import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Geometry.Complex.Surface.Compact
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.Complex.ExponentialCover
+import Lib.Logic.Equiv.NormalForm
 import Lib.Analysis.Complex.Osgood
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Odd
 import Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct
@@ -905,6 +906,7 @@ import Lib.GroupTheory.AffineLatticeExtension.Basic
 import Lib.GroupTheory.AffineLatticeExtension.Classification
 import Lib.Algebra.MarkedLatticeExtensions.Quotients
 import Lib.LinearAlgebra.SquareZero.Quotient
+import Lib.LinearAlgebra.SquareZero.AffinePolynomial
 import Lib.LinearAlgebra.ExteriorPower.VolumeDuality
 import Lib.RepresentationTheory.MarkedExtensionCohomology
 

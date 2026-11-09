@@ -331,6 +331,14 @@ theorem exterior_strip_representative (C α : ℝ) (hC : 0 < C) :
     apply Subtype.ext
     rw [hn, hn0]; simp
 
+/-- The exponential `e^{2πic}` is invariant under integer translations of `c`:
+`e^{2πi(c+z)} = e^{2πic} e^{2πiz} = e^{2πic}`. -/
+theorem exp_two_pi_I_add_int (c : ℂ) (z : ℤ) :
+    Complex.exp (2 * Real.pi * Complex.I * (c + (z : ℂ))) =
+      Complex.exp (2 * Real.pi * Complex.I * c) := by
+  rw [mul_add, Complex.exp_add, mul_comm (2 * Real.pi * Complex.I) (z : ℂ),
+    Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
 end ComplexGeometry
 
 end
