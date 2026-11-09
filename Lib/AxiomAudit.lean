@@ -18852,3 +18852,83 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value
+/-! ## `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup` (forward-page N19) -/
+#check @AlgebraicTopology.SingularCochains.frontSimplex
+#print axioms AlgebraicTopology.SingularCochains.frontSimplex
+#check @AlgebraicTopology.SingularCochains.backSimplex
+#print axioms AlgebraicTopology.SingularCochains.backSimplex
+#check @AlgebraicTopology.SingularCochains.cup
+#print axioms AlgebraicTopology.SingularCochains.cup
+#check @AlgebraicTopology.SingularCochains.cup_simplex
+#print axioms AlgebraicTopology.SingularCochains.cup_simplex
+#check @AlgebraicTopology.SingularCochains.cup_pullback
+#print axioms AlgebraicTopology.SingularCochains.cup_pullback
+#check @AlgebraicTopology.SingularCochains.integralCohomology
+#print axioms AlgebraicTopology.SingularCochains.integralCohomology
+#check @AlgebraicTopology.SingularCochains.cohomologyCup
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_cycles
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_cycles
+#check @AlgebraicTopology.SingularCochains.cup_eq_library
+#print axioms AlgebraicTopology.SingularCochains.cup_eq_library
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCup`, `…CoefficientIso` (forward-page N20) -/
+#check @PeriodTorusHigherHomology.periodClass
+#print axioms PeriodTorusHigherHomology.periodClass
+#check @PeriodTorusHigherHomology.periodClass_evaluation
+#print axioms PeriodTorusHigherHomology.periodClass_evaluation
+#check @PeriodTorusHigherHomology.periodClass_unique
+#print axioms PeriodTorusHigherHomology.periodClass_unique
+#check @AlgebraicTopology.SingularCochains.coefficientMap
+#print axioms AlgebraicTopology.SingularCochains.coefficientMap
+#check @AlgebraicTopology.SingularCochains.coefficientIso
+#print axioms AlgebraicTopology.SingularCochains.coefficientIso
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCupProduct`, `Lib.AlgebraicTopology.SingularCohomology.Torus` (forward-page N20b) -/
+#check @PeriodTorusHigherHomology.periodCup
+#print axioms PeriodTorusHigherHomology.periodCup
+#check @PeriodTorusHigherHomology.periodCup_succ
+#print axioms PeriodTorusHigherHomology.periodCup_succ
+#check @PeriodTorusHigherHomology.periodCup_zero
+#print axioms PeriodTorusHigherHomology.periodCup_zero
+#check @PeriodTorusHigherHomology.exteriorCohomology
+#print axioms PeriodTorusHigherHomology.exteriorCohomology
+#check @PeriodTorusHigherHomology.exteriorCohomology_ιMulti
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_ιMulti
+#check @PeriodTorusHigherHomology.exteriorCohomology_cup
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_cup
+#check @PeriodTorusHigherHomology.exteriorCohomology_natural
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_natural
+#check @PeriodTorusHigherHomology.cohomologyGRing
+#print axioms PeriodTorusHigherHomology.cohomologyGRing
+#check @PeriodTorusHigherHomology.gradedExteriorCohomology
+#print axioms PeriodTorusHigherHomology.gradedExteriorCohomology
+#check @PeriodTorusHigherHomology.gradedExteriorCohomology_component
+#print axioms PeriodTorusHigherHomology.gradedExteriorCohomology_component
+#check @PeriodTorusHigherHomology.exteriorAlgebraCohomology
+#print axioms PeriodTorusHigherHomology.exteriorAlgebraCohomology
+#check @PeriodTorusHigherHomology.gradedCohomology_mul_components
+#print axioms PeriodTorusHigherHomology.gradedCohomology_mul_components
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusEvaluation` (forward-page N20c) -/
+#check @PeriodTorusHigherHomology.determinantCoordinateMap
+#print axioms PeriodTorusHigherHomology.determinantCoordinateMap
+#check @PeriodTorusHigherHomology.determinantCoordinateMap_bijective
+#print axioms PeriodTorusHigherHomology.determinantCoordinateMap_bijective
+#check @PeriodTorusHigherHomology.zeroDegreePointEvaluation
+#print axioms PeriodTorusHigherHomology.zeroDegreePointEvaluation
+#check @PeriodTorusHigherHomology.subtorusEvaluation
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation
+#check @PeriodTorusHigherHomology.subtorusEvaluation_succ
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_succ
+#check @PeriodTorusHigherHomology.determinantCoordinate
+#print axioms PeriodTorusHigherHomology.determinantCoordinate
+#check @PeriodTorusHigherHomology.determinantCoordinate_ιMulti
+#print axioms PeriodTorusHigherHomology.determinantCoordinate_ιMulti
+#check @PeriodTorusHigherHomology.subtorusEvaluation_exteriorCohomology
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_exteriorCohomology
+#check @PeriodTorusHigherHomology.evaluationMarking
+#print axioms PeriodTorusHigherHomology.evaluationMarking
+#check @PeriodTorusHigherHomology.evaluationMarking_exteriorCohomology
+#print axioms PeriodTorusHigherHomology.evaluationMarking_exteriorCohomology
+#check @PeriodTorusHigherHomology.subtorusEvaluation_zero
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_zero

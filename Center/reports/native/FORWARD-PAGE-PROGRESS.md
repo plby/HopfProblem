@@ -340,3 +340,44 @@ N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step wo
   `geometricTopComparison_restriction_natural`, `geometricTopComparison_leftPairing` — wait on the
   above
 - B-N09d-3: `geometricTopComparison_rightPairing` — waits on the above
+
+# Batch 13 — 2026-11-09T05:28:10+01:00
+
+Seat `stage6-forward-page-13` (Claude Opus 5.5, effort high). Branch `seat/stage6-forward-page-13`,
+base `61845e14` (center/native; verified). Ledger SHA-256
+`fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start). Records:
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N19, N20, N20a, N20b, N20c,
+N06b (one commit per node). A node listed under Done without a hash is the commit carrying the line.
+
+## Done
+- N19: da47c0e5 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
+- N20: 330ca0a5 (`Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean`, new; 5 outputs)
+- N20b: 7de291ad (`Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean`, new; 12 outputs)
+- N20c: d786088d (`Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean`, new; 11 outputs)
+- N06b: 138c1a53, 6 of 9 outputs (`Center/Native/ForwardTorusMarking.lean`, new): torusCoefficientEquiv,
+  markedExteriorCohomology, markedTorusEvaluation, markedTorusEvaluation_cup,
+  markedTorusEvaluation_subtorus, markedTorusVector
+
+## In progress
+- nothing — batch 13 complete (final gate green; receipt in FORWARD-PAGE-STAGE6.md)
+
+## Next
+- N19a–c (waiting on N18b), Stage-5 decisions on the returns below
+
+## Blocked (returned, see the receipt "Returns")
+- N06b `markedTorusEvaluation_coordinates_1/_2/_3`: false as typed — the determinant
+  coordinates are indexed by the Pascal enumeration of the coordinate subtori (reverse
+  lexicographic), the right-hand sides by the lexicographic `coordinateH1Equiv` /
+  `coordinateTorusH2Coordinates` / `coordinateTorusH3Coordinates`; formal disproof of `_1` in
+  the receipt. Returned to Stage 5.
+- N20a (generic finite-CW Künneth): not implemented; its only consumer N20b is proved without it
+  (census rank 2). Returned for the dependency amendment / owner decision.
+
+## Notes
+- Signature probes are generated mechanically from the records' `production_declaration`
+  strings (`example : ∀ binders, type := @name`) in a separate importing scratch file.
+- The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule).
+- N20a (`Kunneth.crossProduct_bijective`, generic finite-CW Künneth, Hatcher 3.15) is not used by
+  the N20b proof: N20b/N20c are obtained by transport of the landed torus ring
+  (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a was
+  returned, not implemented (see Blocked).

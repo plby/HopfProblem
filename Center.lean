@@ -236,6 +236,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.ForwardTorusMarking
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts

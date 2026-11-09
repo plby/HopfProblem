@@ -604,3 +604,130 @@ Emotional state: +90 (steady flow; the honest stop at the cellular comparison is
 What I enjoyed most: the generation proof. Instead of presenting the fundamental group, the
 cosets modulo the labels glue into a locally constant equivariant map on the total space, and
 connectedness of the cover does the rest — and Fabian's "please have fun" was taken at its word.
+
+## Batch 13 — 2026-11-09T05:57:14+01:00
+
+Seat `stage6-forward-page-13`, model Claude Opus 5.5, effort high (implementation seat).
+Branch `seat/stage6-forward-page-13`, base `61845e14` (`git rev-parse HEAD` verified before
+editing). Ledger SHA-256 `fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8`
+(verified; records checked against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`).
+
+Every boundary: focused `lake.sh build <destination module(s)>` green; a separate importing
+scratch file (not committed) with `example : ∀ <recorded binders>, <recorded type> := @<name>`
+for every landed output, generated mechanically from the records' `production_declaration`
+strings, `rfl` checks of the recorded literal bodies where they are definitions
+(`cohomologyCup_eq_library`, the `mul`/`one` of `cohomologyGRing` = `cohomologyCup` /
+`periodCup r 0 Fin.elim0`, `determinantCoordinate`, `evaluationMarking`,
+`markedExteriorCohomology`, `markedTorusEvaluation`, `markedTorusVector`), and `#print axioms`:
+all within `[propext, Classical.choice, Quot.sound]`. No new registered hypothesis; no
+`sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats`.
+
+| Node | Commit | Destination | Recorded public outputs |
+|---|---|---|---|
+| N19 | da47c0e5 | `Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean` (appended) | `AlgebraicTopology.SingularCochains.{frontSimplex, backSimplex, cup, cup_simplex, cup_pullback, integralCohomology, cohomologyCup, cohomologyCup_cycles, cup_eq_library, cohomologyCup_eq_library}` |
+| N20 | 330ca0a5 | `Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean` (new) | `PeriodTorusHigherHomology.{periodClass, periodClass_evaluation, periodClass_unique}`, `AlgebraicTopology.SingularCochains.{coefficientMap, coefficientIso}` |
+| N20a | — | `Lib/AlgebraicTopology/SingularCochains/Kunneth.lean` | returned (below) |
+| N20b | 7de291ad | `Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean` (new) | `PeriodTorusHigherHomology.{periodCup, periodCup_succ, periodCup_zero, exteriorCohomology, exteriorCohomology_ιMulti, exteriorCohomology_cup, exteriorCohomology_natural, cohomologyGRing, gradedExteriorCohomology, gradedExteriorCohomology_component, exteriorAlgebraCohomology, gradedCohomology_mul_components}` |
+| N20c | d786088d | `Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean` (new) | `PeriodTorusHigherHomology.{determinantCoordinateMap, determinantCoordinateMap_bijective, zeroDegreePointEvaluation, subtorusEvaluation, subtorusEvaluation_succ, determinantCoordinate, determinantCoordinate_ιMulti, subtorusEvaluation_exteriorCohomology, evaluationMarking, evaluationMarking_exteriorCohomology, subtorusEvaluation_zero}` |
+| N06b (6 of 9) | 138c1a53 | `Center/Native/ForwardTorusMarking.lean` (new) | `Center.Native.ForwardPage.{torusCoefficientEquiv, markedExteriorCohomology, markedTorusEvaluation, markedTorusEvaluation_cup, markedTorusEvaluation_subtorus, markedTorusVector}`; `markedTorusEvaluation_coordinates_{1,2,3}` returned |
+
+44 of the 50 recorded outputs landed (38 FREE in `Lib`, 6 CHARGED in `Center`; 6 returned — count corrected at review). New modules
+registered in `Lib.lean` / `Center.lean`, probed in `Lib/AxiomAudit.lean` /
+`Center/Proof/AxiomAudit.lean`. All helpers are `private`; general enough for Lib, if wanted:
+`dualVector` (`Hom(ℤʳ, ℤ) ≃ ℤʳ`, `x ↦ (x eⱼ)ⱼ`, with `sum_dualVector` and `dualVector_dualMap`:
+the dual of a matrix map is the transpose), `exteriorDualVector` (`exteriorPower.map` of a linear
+equivalence as an equivalence), `wedgeMul` / `wedgeMul_ιMulti` (the exterior product of
+`⋀ⁱ` and `⋀ʲ` as a bilinear map, on wedges `Fin.append`), `cycleCocycle(_class)` (a duplicate,
+for the module file `Cup.lean`, of the legacy `SingularIntegralCohomology.categoricalCocycle(_class)`).
+
+Proof routes (census rank 2: reuse of the landed torus ring, no generic Künneth). N19: the
+front/back cochain of `cochainFromValues`; naturality by `pullback_simplex`; agreement with
+`SingularCapProduct.cupChain` on simplices; on cohomology by `cupProduct_cocycleClass`.
+N20: `periodClass` is the recorded inverse of `cohomologyEvaluationAlong` in the period
+coordinates `(coordinateH1Equiv r).symm`; evaluation and uniqueness by injectivity of that
+isomorphism and `coordinateH1_apply`. N20b: the period class of `x` is the character class of
+`(x eⱼ)ⱼ` (`periodClass_unique`, `characterClass_period`, `evaluation_eq_localUCT`); `periodCup`
+is defined recursively (unit class, then `cupProduct 1 b (b+1)`), and its total image is the
+ordered product of character classes, hence `periodCup = orderedCup` of the coordinate vectors;
+`exteriorCohomology = ⋀ᵇ(dualVector) ≫ gradedMarking r b` (Hatcher 3.16 as landed in
+`SingularIntegralCohomology.gradedMarking`); cup on wedges via `Fin.append` and
+`List.ofFn_fin_append` in the total ring; naturality from `gradedMarking_natural` and
+`dualVector_dualMap`. `cohomologyGRing` is `SingularIntegralCohomology.gradedRing (torus r)`
+(its `mul` is `cohomologyCup` and its `one` is `periodCup r 0 Fin.elim0` definitionally);
+`gradedExteriorCohomology` is `DirectSum.congrAddEquiv` of `Φ`, multiplicative by
+`exteriorPower.linearMap_ext` twice and `exteriorCohomology_cup`. N20c: `β_b` is evaluation on
+the Pascal coordinate classes in every degree (degree 0 through `asIsoHomologyπ` and the point
+cycle), these classes are the landed `coordinateClass` of `coordinateIndexEquiv`, so `β_b` is the
+coordinate map of `coordinateCohomologyBasis` (bijective), and `β_b Φ = d_b` is
+`determinant_period` against `pairingDual_ιMulti_ιMulti` (transposed determinant);
+`d_b` bijective as `β_b ∘ Φ`. N06b: `torusCoefficientEquiv` agrees with the landed
+`coefficientNormalization` (equal cochain maps), so `markedTorusEvaluation_subtorus` is
+`coefficientNormalization_evaluation`; `markedTorusEvaluation_cup` is
+`evaluationMarking_exteriorCohomology`.
+
+### Returns
+
+- **Stage 5, node N06b, `markedTorusEvaluation_coordinates_1`, `_2`, `_3` — false as typed.**
+  The left-hand side `determinantCoordinate 4 b (markedTorusEvaluation b x) i` is, by
+  `markedTorusEvaluation_subtorus`, the value of `x` on `coordinateTorusClass 4 b i`, whose index
+  is the Pascal enumeration `coordinateEmbedding`; the right-hand sides use the lexicographic
+  coordinates `coordinateH1Equiv 4` (b = 1) and `coordinateTorusH2Coordinates` /
+  `coordinateTorusH3Coordinates` (`pairIndices`, `tripleIndices`). Evaluated at HEAD:
+  Pascal `(4,1)`: `[3, 2, 1, 0]`; `(4,2)`: `[23, 13, 12, 03, 02, 01]`; `(4,3)`: `[123, 023, 013, 012]`;
+  lexicographic pairs `[01, 02, 03, 12, 13, 23]`, triples `[012, 013, 023, 123]` — the reversal.
+  Formal disproof of `_1` (scratch, compiles, axioms the standard three; copy at
+  `/home/goblin/seats/stage6-forward-page-13/disproveN06b.lean`):
+  `theorem markedTorusEvaluation_coordinates_1_false : ¬ ∀ x : TorusCohomology 1, <recorded statement>`
+  (take `x` dual to the functional `v ↦ v 0`: the left side at index 0 is the period on `e₃`, i.e.
+  `0`, the right side is `1`). `_2`, `_3` fail by the same index reversal. Repair (certified at
+  review, `/home/goblin/seats/review-stage6-forward-page-13/repairN06b.lean`, standard axioms): re-index
+  the right-hand sides by `Fin.rev` — `LHS i = dualCoords <lex coords> (torusCohomologyDual (b-1) x)
+  (Fin.rev i)` for b = 1, 2, 3 — with NO orientation signs, because `productTorusTopClass_two/_three`
+  are already the ordered Pontryagin products of the coordinate period loops, so the Pascal subtorus
+  class and the lexicographic Pontryagin basis vector coincide. Three FREE bridge lemmas
+  `coordinateTorusClass 4 b i = <lex>.symm (Pi.single (Fin.rev i) 1)` belong in Lib. Stage-5 amendment
+  pending. Consumers N23–N23e are later seats'.
+- **N20a (`Kunneth.crossProduct`, `crossProduct_tmul`, `crossProduct_bijective`) — not
+  implemented; returned for the dependency amendment of census rank 2 / owner decision.** Its only
+  recorded consumer is N20b (`consumer.exact_later_declarations = []`), which is proved here by
+  transport of the landed torus ring without it. `crossProduct_bijective` is the generic
+  cohomology Künneth theorem for finite CW complexes with free finitely generated cohomology
+  (Hatcher 3.15); nothing of it (cellular excision for CW pairs, cross product compatible with
+  connecting maps) exists at HEAD, so it would be a large dead library development in this graph.
+  Landing only `crossProduct` / `crossProduct_tmul` without the theorem was not done.
+
+### Deviations of form (no type, name, visibility or dependency change)
+
+- `set_option maxHeartbeats 4000000` of the recorded preludes omitted (not needed).
+- Imports beyond the recorded sets (landed FREE modules, proofs only): `Cup.lean` adds
+  nothing beyond the recorded minimal set (`…SingularCochains.Generators` is recorded — corrected at review);
+  `TorusCupProduct` adds `…SingularCochains.TorusExterior` (with `IntegralRing`);
+  `TorusEvaluation` as recorded plus the proposed files; `ForwardTorusMarking` adds
+  `…IntegralRing.CoefficientComparison`.
+- N20b/N20c do not use N20a (ordered predecessor in the record): census rank 2 route.
+- N06b landed partially (6 of 9 outputs) in one commit; the three returned outputs are absent.
+- Bodies differ from the Stage-5 probe bodies only where those were `sorry` or a proof; the
+  recorded literal definitions are kept verbatim (`frontSimplex`, `backSimplex`, `cup`,
+  `cohomologyCup`, `periodClass`, `coefficientMap`, `coefficientIso`, `determinantCoordinateMap`,
+  `zeroDegreePointEvaluation`, `subtorusEvaluation`, `determinantCoordinate`, `evaluationMarking`,
+  `exteriorAlgebraCohomology`, `torusCoefficientEquiv`, `markedExteriorCohomology`,
+  `markedTorusEvaluation`, `markedTorusVector`); `cohomologyGRing` is the landed graded ring of
+  `torus r` (same `mul` and `one` as recorded, definitionally).
+
+### Final checks (at 138c1a53; receipt commit follows)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10283 jobs).` No `error`, no `sorryAx`; axiom lines only
+  `[propext, Classical.choice, Quot.sound]` and subsets; no warning from the new files.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9811 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared →
+  Hopf/Center 0, Center → Hopf 0.
+- `git diff --check 61845e14 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+  `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
+  constants, 0 from modules with prefix Hopf` (unchanged, as expected).
+
+Emotional state: +88 (the landed torus ring carried almost everything; one clean, checkable
+return instead of a forced proof).
+What I enjoyed most: watching the Pascal enumeration come out of `#eval` as `[3, 2, 1, 0]` —
+the moment a suspicious index convention turned into a six-line disproof.
