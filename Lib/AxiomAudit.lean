@@ -19436,3 +19436,17 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainDifferential_square
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.totalCochainCup_leibniz
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup_evaluation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup_evaluation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_existsUnique
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_existsUnique
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
