@@ -66,6 +66,9 @@ import Unused.Center.Native.Complex.SignedAnnulus
 import Unused.Center.Native.Complex.InitialDiscrepancy
 import Unused.RepresentationTheory.ParabolicCocycles
 import Unused.Center.Native.ForwardMiddle
+import Unused.Center.Native.CuspFibre.NearbyChart
+import Unused.Center.Native.CuspFibre.NearbySections
+import Unused.Center.Native.CuspFibre.NearbyUnit
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -227,6 +230,11 @@ builds it explicitly with `lake build Unused`.
 * `Unused.Center.Native.ForwardMiddle`: the germ of a nearby global section as the integer germ of
   its coordinate (`germ_eq_nearbyIntegerGerm`), a private lemma of `Center.Native.ForwardMiddle`
   moved verbatim (same receipt).
+* `Unused.Center.Native.CuspFibre.{NearbyChart,NearbySections,NearbyUnit}`: five definitional
+  value lemmas of the native cusp chart (`cuspPreimageHomeo_val`, `cuspChart_total_val`,
+  `cuspChart_base`), of the native sector values (`nativeSectorValue_restrict`) and of the model
+  tube homeomorphism (`modelTubeHomeo_val`), moved verbatim from the three files of the same names
+  (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

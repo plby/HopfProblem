@@ -323,10 +323,6 @@ def modelTubeHomeo (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
     show ‖_root_.Geometry.Toric.A2.q p‖ < ε ↔ ‖ToricCap.capHeight (nativeCapEquiv p)‖ < ε
     rw [nativeCapEquiv_q]).trans (nativeTubeHomeo ℓ ε hε)
 
-theorem modelTubeHomeo_val (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) (p : _root_.Geometry.Toric.A2.TubeAt ε) :
-    (modelTubeHomeo ℓ ε hε p).1 = toricCuspCap.capInclusion ℓ (nativeCapEquiv p.1) :=
-  rfl
-
 instance nativeTube_metric (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
     MetrizableSpace ((Opens.map (toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε)) :=
   (nativeTubeHomeo_local_topology ℓ ε hε).1
