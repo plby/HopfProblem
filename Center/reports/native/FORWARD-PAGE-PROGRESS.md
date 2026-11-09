@@ -528,9 +528,10 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
   in two commits: 0ea946bf (arcs and circle coordinate) and the following one (reversal sign, naturality,
   vanishing, disc)
 - N06c (3/3 outputs, `Lib/AlgebraicTopology/SingularHomology/TorusPascalCoordinates.lean`, registered in `Lib.lean`)
+- N06b (3/3 re-indexed outputs `markedTorusEvaluation_coordinates_1/_2/_3`, `Center/Native/ForwardTorusMarking.lean`)
 ## In progress
-- N06b
+- comprehensive gate
 ## Next
-- the comprehensive gate and the receipt
+- the receipt section in `FORWARD-PAGE-STAGE6.md`
 ## Blocked
 - nothing

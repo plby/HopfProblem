@@ -9,6 +9,7 @@ import Lib.AlgebraicTopology.SingularCochains.CoefficientIso
 import Lib.AlgebraicTopology.SingularCochains.TorusCupProduct
 import Lib.AlgebraicTopology.SingularCochains.TorusEvaluation
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
+import Lib.AlgebraicTopology.SingularHomology.TorusPascalCoordinates
 
 /-!
 # The cup marking of the fibre torus and its evaluation coordinate
@@ -19,7 +20,8 @@ isomorphism `Φ : ⋀ᵇ Hom(ℤ⁴, ℤ) ≅ Hᵇ(T⁴; ℤ)` gives the marked 
 and the evaluation coordinate `τ_b = d_b⁻¹ β_b` gives the marked evaluation
 `TorusCohomology b → ⋀ᵇ Hom(ℤ⁴, ℤ)`, with `τ_b Φ = id` in every degree, including `b = 4`
 (textbook P009b, P016a).  In positive degree the determinant coordinates of the marked evaluation
-are the universal-coefficient values on the coordinate subtori.
+are the universal-coefficient values on the coordinate subtori; in degrees one to three these are
+the lexicographic dual coordinates at the reversed index `Fin.rev i`.
 -/
 
 noncomputable section
@@ -88,5 +90,50 @@ theorem markedTorusEvaluation_subtorus (q : ℕ) (x : TorusCohomology (q + 1)) (
 /-- The determinant coordinate vector `d_b τ_b : Hᵇ(T⁴; ULift ℤ) → ℤ^(4 choose b)`. -/
 def markedTorusVector (b : ℕ) : TorusCohomology b →ₗ[ℤ] (Fin ((4 : ℕ).choose b) → ℤ) :=
   (PeriodTorusHigherHomology.determinantCoordinate 4 b).toLinearMap.comp (markedTorusEvaluation b)
+
+private theorem markedTorusEvaluation_coordinates_1_value (x : TorusCohomology 1)
+    (i : Fin ((4 : ℕ).choose 1)) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 1 (markedTorusEvaluation 1 x) i =
+      dualCoords (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 4).symm (torusCohomologyDual 0 x)
+        (Fin.rev i) := by
+  rw [markedTorusEvaluation_subtorus, dualCoords_apply, LinearEquiv.symm_symm]
+  exact congrArg _ (PeriodTorusHigherHomology.coordinateTorusClass_one_eq i)
+
+private theorem markedTorusEvaluation_coordinates_2_value (x : TorusCohomology 2)
+    (i : Fin ((4 : ℕ).choose 2)) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 2 (markedTorusEvaluation 2 x) i =
+      dualCoords _root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates (torusCohomologyDual 1 x)
+        (Fin.rev i) := by
+  rw [markedTorusEvaluation_subtorus, dualCoords_apply]
+  exact congrArg _ (PeriodTorusHigherHomology.coordinateTorusClass_two_eq i)
+
+private theorem markedTorusEvaluation_coordinates_3_value (x : TorusCohomology 3)
+    (i : Fin ((4 : ℕ).choose 3)) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 3 (markedTorusEvaluation 3 x) i =
+      dualCoords _root_.PeriodTorusHigherHomology.coordinateTorusH3Coordinates (torusCohomologyDual 2 x)
+        (Fin.rev i) := by
+  rw [markedTorusEvaluation_subtorus, dualCoords_apply]
+  exact congrArg _ (PeriodTorusHigherHomology.coordinateTorusClass_three_eq i)
+
+/-- In degree one the marked evaluation coordinates are the dual coordinates of the period
+loops, at the reversed index. -/
+theorem markedTorusEvaluation_coordinates_1 (x : TorusCohomology 1) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 1 (markedTorusEvaluation 1 x) =
+      dualCoords (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 4).symm (torusCohomologyDual 0 x) ∘ Fin.rev :=
+  funext fun i => markedTorusEvaluation_coordinates_1_value x i
+
+/-- In degree two the marked evaluation coordinates are the lexicographic dual coordinates, at
+the reversed index. -/
+theorem markedTorusEvaluation_coordinates_2 (x : TorusCohomology 2) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 2 (markedTorusEvaluation 2 x) =
+      dualCoords _root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates (torusCohomologyDual 1 x) ∘ Fin.rev :=
+  funext fun i => markedTorusEvaluation_coordinates_2_value x i
+
+/-- In degree three the marked evaluation coordinates are the lexicographic dual coordinates, at
+the reversed index. -/
+theorem markedTorusEvaluation_coordinates_3 (x : TorusCohomology 3) :
+    PeriodTorusHigherHomology.determinantCoordinate 4 3 (markedTorusEvaluation 3 x) =
+      dualCoords _root_.PeriodTorusHigherHomology.coordinateTorusH3Coordinates (torusCohomologyDual 2 x) ∘ Fin.rev :=
+  funext fun i => markedTorusEvaluation_coordinates_3_value x i
 
 end Center.Native.ForwardPage
