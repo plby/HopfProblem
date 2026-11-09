@@ -353,16 +353,25 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
 - N19: da47c0e5 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
 - N20: 330ca0a5 (`Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean`, new; 5 outputs)
 - N20b: 7de291ad (`Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean`, new; 12 outputs)
-- N20c (`Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean`, new; 11 outputs)
+- N20c: d786088d (`Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean`, new; 11 outputs)
+- N06b, 6 of 9 outputs (`Center/Native/ForwardTorusMarking.lean`, new): torusCoefficientEquiv,
+  markedExteriorCohomology, markedTorusEvaluation, markedTorusEvaluation_cup,
+  markedTorusEvaluation_subtorus, markedTorusVector
 
 ## In progress
-- N06b (N20a deferred: see Notes)
+- receipt, final gate
 
 ## Next
-- N20c, N06b, then N20a; receipt section in FORWARD-PAGE-STAGE6.md; final gate
+- receipt section in FORWARD-PAGE-STAGE6.md; final gate
 
-## Blocked
-- none yet
+## Blocked (returned, see the receipt "Returns")
+- N06b `markedTorusEvaluation_coordinates_1/_2/_3`: false as typed — the determinant
+  coordinates are indexed by the Pascal enumeration of the coordinate subtori (reverse
+  lexicographic), the right-hand sides by the lexicographic `coordinateH1Equiv` /
+  `coordinateTorusH2Coordinates` / `coordinateTorusH3Coordinates`; formal disproof of `_1` in
+  the receipt. Returned to Stage 5.
+- N20a (generic finite-CW Künneth): not implemented; its only consumer N20b is proved without it
+  (census rank 2). Returned for the dependency amendment / owner decision.
 
 ## Notes
 - Signature probes are generated mechanically from the records' `production_declaration`

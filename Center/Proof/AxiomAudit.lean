@@ -232,6 +232,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.ForwardTorusMarking
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
@@ -6615,3 +6616,16 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.nearbyMiddleCohomology
 #check @Center.Native.ForwardPage.middleColumn_subsingleton
 #print axioms Center.Native.ForwardPage.middleColumn_subsingleton
+/-! ## `Center.Native.ForwardTorusMarking` (forward-page N06b; coordinates_1–3 returned) -/
+#check @Center.Native.ForwardPage.torusCoefficientEquiv
+#print axioms Center.Native.ForwardPage.torusCoefficientEquiv
+#check @Center.Native.ForwardPage.markedExteriorCohomology
+#print axioms Center.Native.ForwardPage.markedExteriorCohomology
+#check @Center.Native.ForwardPage.markedTorusEvaluation
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation
+#check @Center.Native.ForwardPage.markedTorusEvaluation_cup
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation_cup
+#check @Center.Native.ForwardPage.markedTorusEvaluation_subtorus
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation_subtorus
+#check @Center.Native.ForwardPage.markedTorusVector
+#print axioms Center.Native.ForwardPage.markedTorusVector
