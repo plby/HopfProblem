@@ -233,4 +233,47 @@ theorem IsPoincareDuality.cohomology_isTorsionFree_of_dim_four [PathConnectedSpa
 
 end DimFour
 
+
+/-! ### Vanishing homology of a closed oriented six-manifold -/
+
+/-- **Theorem C.** A closed oriented six-manifold whose four cap maps `H^k(M) → H_{6-k}(M)`,
+`k = 1, …, 4`, are surjective and with `H¹(M) = H²(M) = H³(M) = 0` has `H_k(M) = 0` for
+`2 ≤ k ≤ 5`: surjectivity from zero groups gives `H₅ = H₄ = H₃ = 0`; then `H₃` is projective and
+`H₄ = 0`, so `H⁴(M) ≅ Hom(H₄(M), ℤ) = 0` by universal coefficients, and surjectivity in degree
+four gives `H₂ = 0`. -/
+theorem homology_two_to_five_of_cap_surjective {M : Type} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 6)) M] [T2Space M] [CompactSpace M]
+    (μ : ManifoldOrientation.Orientation M 6)
+    (h15 : Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 1 5 (by norm_num)))
+    (h24 : Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 2 4 (by norm_num)))
+    (h33 : Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 3 3 (by norm_num)))
+    (h42 : Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 4 2 (by norm_num)))
+    (h1 : Subsingleton (RelativeSingularCohomology.SingularCohomology M 1))
+    (h2 : Subsingleton (RelativeSingularCohomology.SingularCohomology M 2))
+    (h3 : Subsingleton (RelativeSingularCohomology.SingularCohomology M 3)) :
+    ∀ k : ℕ, 1 < k → k < 6 → Subsingleton (SingularMayerVietoris.SingularHomology M k) := by
+  have H5 : Subsingleton (SingularHomology M 5) := h15.subsingleton
+  have H4 : Subsingleton (SingularHomology M 4) := h24.subsingleton
+  have H3 : Subsingleton (SingularHomology M 3) := h33.subsingleton
+  have : Module.Projective ℤ (SingularHomology M 3) := projective_of_subsingleton
+  have C4 : Subsingleton (SingularCohomology M 4) := cohomology_succ_subsingleton M 3 H4
+  have H2 : Subsingleton (SingularHomology M 2) := h42.subsingleton
+  intro k hk1 hk6
+  interval_cases k
+  · exact H2
+  · exact H3
+  · exact H4
+  · exact H5
+
+
+/-- The surjective halves of Poincaré duality used by Theorem C: for a closed oriented
+six-manifold satisfying duality, the cap maps `H^k(M) → H_{6-k}(M)`, `k = 1, …, 4`, are
+surjective. -/
+theorem fourCapSurjections_of_isPoincareDuality {M : Type} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 6)) M] [T2Space M] [CompactSpace M]
+    (μ : ManifoldOrientation.Orientation M 6)
+    (hD : PoincareDuality.IsPoincareDuality (by norm_num : 2 ≤ 6) μ) :
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 1 5 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 2 4 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 3 3 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 4 2 (by norm_num)) :=
+  ⟨(hD.bijective 1 5 _).2, (hD.bijective 2 4 _).2, (hD.bijective 3 3 _).2, (hD.bijective 4 2 _).2⟩
+
 end PoincareDuality

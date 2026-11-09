@@ -707,7 +707,7 @@ private theorem pathCoverAtlas_hol [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ
 
 
 /-- Prepending loops at the base point: the deck action on the path cover. -/
-private abbrev prependAction (b : B) : MulAction (FundamentalGroup B b)ᵐᵒᵖ (PathCover b) where
+abbrev prependAction (b : B) : MulAction (FundamentalGroup B b)ᵐᵒᵖ (PathCover b) where
   smul a z := ⟨z.1, a.unop.trans z.2⟩
   one_smul z := by
     change (⟨z.1, Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.refl b) z.2⟩ :
@@ -924,6 +924,12 @@ private theorem pathConnectedSpace_pathCover [ChartedSpace ℂ B] {b : B}
       (cov.liftPathQuotient γ ⟨pathCoverBase b, rfl⟩)
     exact hf ▸ ⟨Γ⟩
   exact ⟨⟨pathCoverBase b⟩, fun z w => (hj z).symm.trans (hj w)⟩
+
+/-- The path cover of a connected Riemann surface is a principal covering for the action of
+the opposite fundamental group by prepending loops at the base point. -/
+theorem isQuotientCoveringMap_pathCoverProjection [ChartedSpace ℂ B] [ConnectedSpace B] (b : B) :
+    IsQuotientCoveringMap (pathCoverProjection b) (FundamentalGroup B b)ᵐᵒᵖ :=
+  isQuotientCoveringMap_projection b (pathCoverProjection_surjective b)
 
 theorem universal_path_cover [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
     [ConnectedSpace B] (b : B) :

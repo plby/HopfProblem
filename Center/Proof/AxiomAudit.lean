@@ -232,6 +232,9 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.HomologyTopology
+import Center.Native.HomologyApplication
+import Center.Native.HomologyReceipts
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
 
@@ -5985,6 +5988,79 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
 #check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+/-! ## `Center.Native.HomologyTopology` (homology receipts N01) -/
+#check @Center.Native.Homology.nativeTopology_zero
+#print axioms Center.Native.Homology.nativeTopology_zero
+/-! ## `Center.Native.HomologyTopology` (homology receipts N01a) -/
+#check @Center.Native.Homology.isConnected_fibre_zero
+#print axioms Center.Native.Homology.isConnected_fibre_zero
+#check @Center.Native.Homology.projectionTopology_zero
+#print axioms Center.Native.Homology.projectionTopology_zero
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aa) -/
+#check @Center.Native.Homology.nativeMarkingBasepoint
+#print axioms Center.Native.Homology.nativeMarkingBasepoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aba) -/
+#check @Center.Native.Homology.nativePuncturedBaseData
+#print axioms Center.Native.Homology.nativePuncturedBaseData
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ad) -/
+#check @Center.Native.Homology.zeroInverseImageOpen
+#print axioms Center.Native.Homology.zeroInverseImageOpen
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ae) -/
+#check @Center.Native.Homology.zeroInverseImageOpen_coe
+#print axioms Center.Native.Homology.zeroInverseImageOpen_coe
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09af) -/
+#check @Center.Native.Homology.zeroInverseImage_restriction_square
+#print axioms Center.Native.Homology.zeroInverseImage_restriction_square
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ag) -/
+#check @Center.Native.Homology.nativeTraversalMarking
+#print axioms Center.Native.Homology.nativeTraversalMarking
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ah) -/
+#check @Center.Native.Homology.nativeParabolicEndpoint
+#print axioms Center.Native.Homology.nativeParabolicEndpoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aha) -/
+#check @Center.Native.Homology.nativeParabolicEndpoint_surjective
+#print axioms Center.Native.Homology.nativeParabolicEndpoint_surjective
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aj) -/
+#check @Center.Native.Homology.NativeParabolicCover
+#print axioms Center.Native.Homology.NativeParabolicCover
+#check @Center.Native.Homology.nativeParabolicDeckAction
+#print axioms Center.Native.Homology.nativeParabolicDeckAction
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ak) -/
+#check @Center.Native.Homology.nativeParabolicProjection
+#print axioms Center.Native.Homology.nativeParabolicProjection
+#check @Center.Native.Homology.nativeParabolicCovering
+#print axioms Center.Native.Homology.nativeParabolicCovering
+#check @Center.Native.Homology.nativeParabolicBasepoint
+#print axioms Center.Native.Homology.nativeParabolicBasepoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09al) -/
+#check @Center.Native.Homology.nativeIntermediate_equivariant
+#print axioms Center.Native.Homology.nativeIntermediate_equivariant
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ala) -/
+#check @Center.Native.Homology.nativeIntermediate_over
+#print axioms Center.Native.Homology.nativeIntermediate_over
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09alb) -/
+#check @Center.Native.Homology.nativeParabolicBasepoint_eq
+#print axioms Center.Native.Homology.nativeParabolicBasepoint_eq
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09an) -/
+#check @Center.Native.Homology.nativeFundamentalMarking
+#print axioms Center.Native.Homology.nativeFundamentalMarking
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aq) -/
+#check @Center.Native.Homology.nativeParabolicCoefficientAction
+#print axioms Center.Native.Homology.nativeParabolicCoefficientAction
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N22) -/
+#check @Center.Native.Homology.totalCohomologyAddEquiv_zero
+#print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero
+#check @Center.Native.Homology.totalCohomologyAddEquiv_zero_toEquiv
+#print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero_toEquiv
+#check @Center.Native.Homology.independentLowTotal_zero
+#print axioms Center.Native.Homology.independentLowTotal_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N24b) -/
+#check @Center.Native.Homology.nativeEuclideanChart
+#print axioms Center.Native.Homology.nativeEuclideanChart
+#check @Center.Native.Homology.nativeOrientation_zero
+#print axioms Center.Native.Homology.nativeOrientation_zero
+#check @Center.Native.Homology.nativeFourCapSurjections
+#print axioms Center.Native.Homology.nativeFourCapSurjections
 /-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N01) -/
 #check @Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
 #print axioms Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse

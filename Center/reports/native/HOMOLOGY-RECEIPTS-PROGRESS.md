@@ -1,0 +1,103 @@
+# Homology receipts Stage 6 — progress
+
+Branch `seat/stage6-homology-receipts`, base `83efa81164fdc91a848c6bd41be0b10e0bdbfc8a` (center/native,
+verified at start). center/native merged in three times: `1640da61` (Poincaré duality) as `70d734b3`,
+`6b4a4c2e` (cusp-fibre stalk packet CF N32–N52, K9) as `ca7f1f9f`, and `f68e5459` (forward-page batch 8
+`e450bc6c`, batch 9 partial) as `a511967b`. Current supplier base: center/native `f68e5459`.
+Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md`, SHA-256
+`8890f1156a24d1ad23da5f63c4a40d7c35ed7f6ae630fe76f0cd3191c320c3e2` (verified at start,
+2026-11-09T00:44+01:00). Signature skeletons (with `sorry`, never committed):
+`/home/goblin/seats/align-homology-receipts-2/scratch/*_InterfaceCheck.lean.txt`.
+Worklist: ledger §3, boundaries in the §3 `order`; one commit per boundary.
+
+## Done (boundary, node, commit, file)
+- H01 (N01): 427db512 — Center/Native/HomologyTopology.lean
+- H02 (N01a): 48c4e73d — Center/Native/HomologyTopology.lean (helper `isConnected_fibre_zero`)
+- H03 (N03): 941a49b1 — Lib/AlgebraicTopology/SingularHomology/SimplyConnectedCohomology.lean, Lib/Topology/Sheaves/SingularCochainSheaf/SimplyConnected.lean
+- H04 (N04): 2912991d — Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean
+- H05 (N05): b5788cde — Lib/Algebra/Homology/DerivedCategory/KInjectiveCohomology.lean, Lib/CategoryTheory/Sites/Leray/ResolutionAbutment.lean
+- H06 (N06): 0be68316 — Lib/Algebra/Homology/SpectralSequence/UnitFirstDifferential.lean (Theorem A)
+- H07 (N07): de1747e9 — Lib/Algebra/Homology/SpectralSequence/ThreeColumnProducts.lean (Theorem B)
+- H08 (N08): d0b6332a — Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean (Theorem C)
+- H09-N09aa (N09aa): 15b3026f — Center/Native/HomologyApplication.lean
+- H09-N09aba (N09aba): 3a18e9fb — same (helpers `basePoint_zero_ne_one`, `cuspPoint_notMem_regularOpen`, `basePoint_notMem_regularOpen`)
+- H09-N09ad (N09ad): 4353523b — same
+- H09-N09ae (N09ae): 8354b10d — same
+- H09-N09af (N09af): 323e1408 — same
+- H09-N09ag (N09ag): 6d39613b — same
+- H09-N09ah (N09ah): d9401f11 — same
+- H09-N09aha (N09aha): bf330fe1 — same
+- H09-N09aj (N09aj): ee040c6e — same
+- H09-N09ak (N09ak): dcedbbca — same; Lib/Geometry/Complex/Surface/Covering.lean: `prependAction` made public, new wrapper `RiemannSurface.isQuotientCoveringMap_pathCoverProjection`
+- H09-N09al (N09al): 0dd73413 — same
+- H09-N09ala (N09ala): af7ea33c — same
+- H09-N09alb (N09alb): da18575d — same
+- H09-N09an (N09an): e40e6867 — same
+- H09-N09aq (N09aq): 40f33ec4 — same
+- H09-N09as (N09as): 3dd2c075 — Lib/Topology/Sheaves/PrincipalCoverLocalSystem/Comparison.lean
+- H19 (N22): 55ec14f7 — Center/Native/HomologyReceipts.lean
+- H23 (N24): 2621da18 — Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean
+- H25 (N24b): 186b458f — Center/Native/HomologyReceipts.lean
+
+## In progress
+- nothing; every boundary whose suppliers are on this branch is committed.
+
+## Next (for a continuation seat)
+- As suppliers land on center/native: merge center/native into this branch (`git merge --no-ff`),
+  rebuild, then continue in §3 order with the first waiting boundary below (H09-N09abb once
+  FP N09 lands; H09-N09ai/ao once FP N12 lands; …). The fragments of
+  `Center/Native/HomologyApplication.lean` and `Center/Native/HomologyReceipts.lean` are plain
+  sections appended per node; the skeleton files above give the recorded signatures.
+- H26 (N25) and H27 (N26, the final `closedCenter_homologyReceipts`) come last; then add the
+  Placeholders-free endpoint wrapper and run the closure counts (brief).
+
+## Blocked (supplier waits; supplier boundaries not complete on this branch at `a511967b`)
+Missing or incomplete supplier boundaries: forward-page FP N09 (4/6 outputs missing), N09b, N09c
+(2/6 missing), N09d (1/5 missing), N10 (5/6 missing), N10a, N10b, N11, N11a, N12 (9/10 missing),
+N21b, N23, N23a, N23b, N23c, N23d, N23e, N25b. Landed since the start and no longer waits:
+PD N21 (P-1), CF N48, CF N52, FP N03e, N04, N04a, N05a. No boundary became ready through them alone:
+each remaining boundary also waits on an FP node above. Per boundary (computed at `a511967b`):
+- H09-N09abb: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via —
+- H09-N09ab: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via H09-N09abb
+- H09-N09ac: waiting on supplier Stage 6 (FP:N09); direct FP:N09; via H09-N09ab
+- H09-N09ai: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via —
+- H09-N09ao: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via —
+- H09-N09ap: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao
+- H09-N09ar: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ai
+- H09-N09at: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ar
+- H09-N09au: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09at
+- H09-N09av: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09at
+- H09-N09aw: waiting on supplier Stage 6 (FP:N12); direct —; via H09-N09ao
+- H09-N09ax: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ai, H09-N09ao, H09-N09ap, H09-N09at, H09-N09av, H09-N09aw
+- H09-N09ay: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao, H09-N09at, H09-N09au, H09-N09av, H09-N09ax
+- H09-N09az: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ao, H09-N09ap, H09-N09at, H09-N09ax
+- H09-N09aaa: waiting on supplier Stage 6 (FP:N12); direct FP:N12; via H09-N09ai, H09-N09ao, H09-N09ap, H09-N09ar, H09-N09at, H09-N09aw
+- H10: waiting on supplier Stage 6 (FP:N10, FP:N12); direct FP:N10; via H09-N09at, H09-N09ay
+- H11: waiting on supplier Stage 6 (FP:N10, FP:N12); direct FP:N10; via H09-N09at, H09-N09ay
+- H12: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H10, H11
+- H13: waiting on supplier Stage 6 (FP:N10, FP:N10b, FP:N12); direct FP:N10, FP:N10b; via H10, H11
+- H14: waiting on supplier Stage 6 (FP:N10, FP:N11, FP:N12); direct FP:N11; via H10, H11, H12
+- H16: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H09-N09aaa, H09-N09ap, H09-N09at, H09-N09az, H10, H11, H12
+- H15: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N11, FP:N11a, FP:N23; via H09-N09ab, H09-N09ac, H09-N09at, H09-N09av, H12, H13, H14
+- H17: waiting on supplier Stage 6 (FP:N12, FP:N23); direct FP:N23; via H09-N09at, H09-N09av
+- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23); direct FP:N21b, FP:N23; via H12, H13, H15, H17
+- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
+- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H20
+- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H24
+- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H26
+No boundary was returned to Stage 5 or Stages 1–3.
+
+## Notes
+- The recorded preludes carry `set_option maxHeartbeats 4000000`; the seat rules forbid
+  `maxHeartbeats` in committed files, so it is omitted (no declaration needs it).
+- Universe-parameter order is part of the certificate: where a file's `universe` line differs
+  from the recorded `universe u v w uF uG`, the new declarations sit in a reopened namespace with
+  the recorded universe line (N05 in KInjectiveCohomology.lean, N09as in Comparison.lean).
+- Type certificates were compared with `#check` (pp.universes, pp.proofs) against every recorded
+  `destination_type_certificate`, modulo auxiliary `_proof_N` names and `Bool.true`/`true`.
+- N09aba: `set_option linter.unusedVariables false in` for the recorded subtype binder `s`.
+- N09aj, N24b: the class-valued definitions carry `@[instance_reducible]` (Lean's reducibility
+  warning); N09aq likewise.
+- N09ak needed the path-cover principal-covering theorem, private in
+  `Lib/Geometry/Complex/Surface/Covering.lean`; `prependAction` was made public and a public
+  wrapper `RiemannSurface.isQuotientCoveringMap_pathCoverProjection` added (no proof term changed).

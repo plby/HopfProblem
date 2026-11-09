@@ -17543,6 +17543,36 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
 #check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
 #print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
+/-! ## `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology` -/
+#check @PoincareDuality.simplyConnected_lowCohomology
+#print axioms PoincareDuality.simplyConnected_lowCohomology
+/-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected` -/
+#check @TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
+#print axioms TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
+/-! ## `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal` (bottom stable endpoint) -/
+#check @CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup
+#print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup
+#check @CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
+#print axioms CategoryTheory.Abelian.SpectralObject.finalGradedPieceAddEquivSubgroup_apply
+/-! ## `Lib.Algebra.Homology.DerivedCategory.KInjectiveCohomology`, `Lib.CategoryTheory.Sites.Leray.ResolutionAbutment` (additive comparisons) -/
+#check @DerivedCategory.homEquivCoyonedaHomologyOfIsKInjective_add
+#print axioms DerivedCategory.homEquivCoyonedaHomologyOfIsKInjective_add
+#check @DerivedCategory.homAddEquivCoyonedaHomologyOfIsKInjective
+#print axioms DerivedCategory.homAddEquivCoyonedaHomologyOfIsKInjective
+#check @CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv_add
+#print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv_add
+#check @CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv
+#print axioms CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyAddEquiv
+/-! ## `Lib.Algebra.Homology.SpectralSequence.UnitFirstDifferential` -/
+#check @CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
+#print axioms CategoryTheory.Abelian.SpectralObject.firstDifferential_bijective_of_lowTotal
+/-! ## `Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts` -/
+#check @CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
+#print axioms CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` (Theorem C) -/
+#check @PoincareDuality.homology_two_to_five_of_cap_surjective
+#print axioms PoincareDuality.homology_two_to_five_of_cap_surjective
+
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris` -/
 #check PoincareDuality.relCohomologyMap_congr
 #print axioms PoincareDuality.relCohomologyMap_congr
@@ -18218,6 +18248,15 @@ is an evidence command rather than library content.
 #print axioms FiniteCyclicTotal.truncIso_inv
 #check FiniteCyclicTotal.exists_finite_truncation
 #print axioms FiniteCyclicTotal.exists_finite_truncation
+/-! ## `Lib.Geometry.Complex.Surface.Covering` (path-cover covering) -/
+#check @RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+#print axioms RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+/-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison` (pullback) -/
+#check @PrincipalCoverLocalSystem.StalkComparisonData.pullback
+#print axioms PrincipalCoverLocalSystem.StalkComparisonData.pullback
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` (four cap surjections) -/
+#check @PoincareDuality.fourCapSurjections_of_isPoincareDuality
+#print axioms PoincareDuality.fourCapSurjections_of_isPoincareDuality
 /-! ## Selected round trip, `Lib.Topology.Gluing.OpenEmbedding` (K9 N08) -/
 #check @Topology.secondCountable_of_two_openEmbeddings
 #print axioms Topology.secondCountable_of_two_openEmbeddings

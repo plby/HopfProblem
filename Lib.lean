@@ -423,6 +423,7 @@ import Lib.AlgebraicTopology.SingularHomology.CirclePaths
 import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
 import Lib.AlgebraicTopology.SingularHomology.FirstHurewicz
 import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology
+import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.AlgebraicTopology.SingularHomology.LocalDegreeNeighborhoods
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient
@@ -779,6 +780,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.ComparisonPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.ZeroComparison
 import Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing
+import Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected
 import Lib.Topology.Sheaves.SingularCochainSheaf.Pullback.FiniteClosedPositive
 import Lib.Topology.Sheaves.ConstantProductPositiveFibreIndependence
 import Lib.Topology.Sheaves.Cohomology.FlasqueAcyclic
@@ -822,6 +824,8 @@ import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.OuterIndexMinimal
 import Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
 import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
 import Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse
+import Lib.Algebra.Homology.SpectralSequence.UnitFirstDifferential
+import Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts
 import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
 import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
 import Lib.Geometry.Toric.A2.Model

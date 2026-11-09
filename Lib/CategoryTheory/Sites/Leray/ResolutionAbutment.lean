@@ -33,6 +33,9 @@ spectral sequence of the composite `Γ(Y, −) ∘ f_*`).  That `f_*` preserves 
 is right adjoint to the exact inverse image `f⁻¹`, is Weibel 2.3.10 (Hartshorne III.8.1's
 standing remark).
 
+The comparison is additive (`resolutionPostnikovTotalCohomologyEquiv_add`) and is promoted to an
+additive equivalence `resolutionPostnikovTotalCohomologyAddEquiv`.
+
 It is the abutment-object comparison, not by itself a convergence theorem.  In particular, it
 does not construct an `E_∞` page, a finite filtration on `Hⁿ(X,F)`, or identify associated
 graded pieces.  Those data are not fields of Mathlib's current `SpectralSequence` structure.
@@ -169,5 +172,43 @@ def resolutionPostnikovTotalCohomologyEquiv {F : AbelianSheaf X}
       CategoryTheory.Sheaf.H.{u} F n :=
   (resolutionPostnikovTotalIso f I (n : ℤ)).addCommGroupIsoToAddEquiv.toEquiv.trans
     (resolutionDerivedHomCohomologyEquiv f I n)
+
+/-- The abutment comparison `resolutionPostnikovTotalCohomologyEquiv` is additive: each of its
+constituents (the total-interval isomorphism, composition with an isomorphism, the K-injective
+comparison, the integral-sheaf pushforward isomorphism and the Ext comparison) is. -/
+theorem resolutionPostnikovTotalCohomologyEquiv_add {X Y : TopCat.{u}} (f : X ⟶ Y) {F : CategoryTheory.Sheaf.Leray.AbelianSheaf X}
+    (I : InjectiveResolution F) (n : ℕ)
+    (x y : (((CategoryTheory.Sheaf.Leray.resolutionPostnikovSpectralObject f I).H (n : ℤ)).obj
+      (CategoryTheory.ComposableArrows.mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤))))) :
+    CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv f I n (x + y) = CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv f I n x + CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv f I n y := by
+  let K := mappedExtendedResolution f I
+  let eK : K ≅ (pushedResolution f I).extend ComplexShape.embeddingUpNat :=
+    mappedExtendedResolutionIso f I
+  let _ : CategoryTheory.Localization.HasSmallLocalizedShiftedHom.{u + 1}
+      (HomologicalComplex.quasiIso (AbelianSheaf Y) (.up ℤ)) ℤ
+      ((CochainComplex.singleFunctor (AbelianSheaf Y) 0).obj (TopCat.ConstantSheaf.integralSheaf Y)) K :=
+    fun _ _ => CategoryTheory.Localization.hasSmallLocalizedHom_of_isLocalization
+      (HomologicalComplex.quasiIso (AbelianSheaf Y) (.up ℤ)) DerivedCategory.Q
+  let α := (shiftFunctor (DerivedCategory (AbelianSheaf Y)) (n : ℤ)).mapIso
+      (DerivedCategory.Q.mapIso eK)
+  let a₁ : (integralDerivedObject Y ⟶ (pushedResolutionDerivedObject f I)⟦(n : ℤ)⟧) ≃+
+      (integralDerivedObject Y ⟶ (DerivedCategory.Q.obj K)⟦(n : ℤ)⟧) :=
+    { α.homToEquiv.symm with map_add' := fun a b => Preadditive.add_comp _ _ _ _ _ _ }
+  let A : (((resolutionPostnikovSpectralObject f I).H (n : ℤ)).obj
+      (ComposableArrows.mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤)))) ≃+ CategoryTheory.Sheaf.H.{u} F n :=
+    (resolutionPostnikovTotalIso f I (n : ℤ)).addCommGroupIsoToAddEquiv.trans
+      (a₁.trans ((DerivedCategory.homAddEquivCoyonedaHomologyOfIsKInjective.{u + 1}
+        (TopCat.ConstantSheaf.integralSheaf Y) K (n : ℤ)).trans
+        ((integralCoyonedaPushforwardHomologyIso f I.cochainComplex (n : ℤ)).addCommGroupIsoToAddEquiv.trans
+          (I.coyonedaHomologyExtAddEquiv (TopCat.ConstantSheaf.integralSheaf X) n))))
+  have h : ⇑(resolutionPostnikovTotalCohomologyEquiv f I n) = ⇑A := rfl
+  rw [h, map_add]
+/-- `resolutionPostnikovTotalCohomologyEquiv` as an additive equivalence. -/
+def resolutionPostnikovTotalCohomologyAddEquiv {X Y : TopCat.{u}} (f : X ⟶ Y) {F : CategoryTheory.Sheaf.Leray.AbelianSheaf X}
+    (I : InjectiveResolution F) (n : ℕ) :
+    (((CategoryTheory.Sheaf.Leray.resolutionPostnikovSpectralObject f I).H (n : ℤ)).obj
+      (CategoryTheory.ComposableArrows.mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ⊤)))) ≃+ CategoryTheory.Sheaf.H.{u} F n :=
+  { CategoryTheory.Sheaf.Leray.resolutionPostnikovTotalCohomologyEquiv f I n with
+    map_add' := resolutionPostnikovTotalCohomologyEquiv_add f I n }
 
 end CategoryTheory.Sheaf.Leray
