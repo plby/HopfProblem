@@ -19399,6 +19399,75 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_disjoint
 #check @TopCat.Sheaf.Parabolic.radialSectorOverlap_mono
 #print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_mono
+/-! ## `Lib.Topology.Sheaves.Cohomology.IntegerExtensions` (forward-page N12d, boundary B-N12d) -/
+#check @TopCat.Sheaf.Parabolic.IntegerExtension
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.mk
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.mk
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.middle
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.middle
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.injection
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.injection
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.projection
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.projection
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.zero
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.zero
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.exact
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.exact
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.class
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.class
+#check @TopCat.Sheaf.Parabolic.integerOne
+#print axioms TopCat.Sheaf.Parabolic.integerOne
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.Lift
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.Lift
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.Lift.mk
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.Lift.mk
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.Lift.value
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.Lift.value
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.Lift.projection_eq
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.Lift.projection_eq
+#check @TopCat.Sheaf.Parabolic.directImage
+#print axioms TopCat.Sheaf.Parabolic.directImage
+#check @TopCat.Sheaf.Parabolic.restrictionCounit
+#print axioms TopCat.Sheaf.Parabolic.restrictionCounit
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.mk
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.mk
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.extension
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.extension
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.middleIso
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.middleIso
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.kernelIso
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.kernelIso
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.kernelIso_hom
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.kernelIso_hom
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.injection_eq
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.injection_eq
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.quotientIso
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.quotientIso
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.quotient_one
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.quotient_one
+#check @TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.projection_eq
+#print axioms TopCat.Sheaf.Parabolic.RestrictedIntegerExtension.projection_eq
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.exists_class
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.exists_class
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.class_eq_zero_of_retraction
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.class_eq_zero_of_retraction
+#check @TopCat.Sheaf.Parabolic.IntegerExtension.lift_of_class_eq_zero
+#print axioms TopCat.Sheaf.Parabolic.IntegerExtension.lift_of_class_eq_zero
+#check @TopCat.Sheaf.Parabolic.integerExtension_lift_of_hOne_subsingleton
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_lift_of_hOne_subsingleton
+#check @TopCat.Sheaf.Parabolic.integerExtension_localLift
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_localLift
+#check @TopCat.Sheaf.Parabolic.integerExtension_retraction_of_lift
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_retraction_of_lift
+#check @TopCat.Sheaf.Parabolic.restrictionCounit_isIso
+#print axioms TopCat.Sheaf.Parabolic.restrictionCounit_isIso
+#check @TopCat.Sheaf.Parabolic.integerExtension_restrict
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_restrict
+#check @TopCat.Sheaf.Parabolic.integerExtension_restrict_class
+#print axioms TopCat.Sheaf.Parabolic.integerExtension_restrict_class
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist

@@ -465,13 +465,14 @@ without a hash is the commit that carries that line.
 
 ## Done
 - B-N12-geometry: 60816c00 (`Lib/Topology/Sheaves/Cohomology/ParabolicGeometry.lean`)
-- B-N12c (`Lib/Topology/Sheaves/Cohomology/TwoOpenParabolicData.lean`)
+- B-N12c: 9ec2dfd2 (`Lib/Topology/Sheaves/Cohomology/TwoOpenParabolicData.lean`)
+- B-N12d (`Lib/Topology/Sheaves/Cohomology/IntegerExtensions.lean`)
 
 ## In progress
-- B-N12d
+- B-N12g
 
 ## Next
-- B-N12g, B-N12e, B-N12f, B-N12h, B-N12-criterion, B-N13c-restatement
+- B-N12e, B-N12f, B-N12h, B-N12-criterion, B-N13c-restatement
 
 ## Blocked
 - none
