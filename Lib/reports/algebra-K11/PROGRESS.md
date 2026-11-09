@@ -27,16 +27,20 @@ Signature transcript (exact Lean of all 242 records):
   commit 7212f314.
 - B15 (N15a–N15g) → new `Lib/Geometry/Complex/Toric/OrbitStrata.lean` — commit daad5793.
 - B16 (N16) → new `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit fb71232f.
-- B17 (N17a–N17c) → `Lib/Geometry/Complex/Toric/OrbitStrata.lean` — commit: see `git log` ("B17").
+- B17 (N17a–N17c) → `Lib/Geometry/Complex/Toric/OrbitStrata.lean` — commit d8a54bbe.
+- B18 (N18a–N18e) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — commit: see `git log` ("B18").
 
 ## In progress
 
-- B18 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+- B19 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next
 
 - B04 … B36 in ledger §3 order.
+
+Signature checks of Center boundaries: drop the transcript's `ConifoldEdgeInterfaceCheck.` prefix
+in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
 
 ## Tools (seat scratch, not in the repo)
 

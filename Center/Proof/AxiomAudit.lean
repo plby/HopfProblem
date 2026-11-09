@@ -5994,3 +5994,28 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.signedAction_label
 #check @Center.Native.Complex.ConifoldEdge.signedAction_original
 #print axioms Center.Native.Complex.ConifoldEdge.signedAction_original
+
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeData
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeData
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeData_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeData_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeMap
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeMap_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCone
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCone
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_zero
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_zero
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_height
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_height
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_noCommonCone
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_noCommonCone
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_translate
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_translate
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint

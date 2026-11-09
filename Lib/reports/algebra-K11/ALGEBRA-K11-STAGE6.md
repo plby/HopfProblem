@@ -341,6 +341,24 @@ vanishes exactly where the sheared character does; the shear pullback maps the c
 image cone onto those of the source cone (its inverse is the shear by `-ℓ`), so the basis-free
 vanishing face is carried by the real shear; orbit closures are `{y | C ⊆ label y}` by B15.
 
+### B18 — N18a–N18e → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED)
+
+Outputs (11): `nativeTwoConeData`, `nativeTwoConeData_basis`, `nativeTwoConeMap`,
+`nativeTwoConeMap_spec`, `nativeDiagonalCone`, `nativeDiagonalCurve`, `nativeDiagonalCurve_zero`,
+`nativeDiagonalCurve_height`, `nativeDiagonal_noCommonCone`, `nativeDiagonal_translate`,
+`nativeDiagonal_disjoint` (namespace `Center.Native.Complex.ConifoldEdge`). Focused check and
+`Center.Proof.AxiomAudit` build: `Build completed successfully`. Signature comparison: 11/11 pass
+(the transcript's `ConifoldEdgeInterfaceCheck.` mirror namespaces in `open` lines read as the
+production namespaces). `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 11.
+
+Proof-route notes: the two cones are the up and down triangles at the origin; their common edge is
+the diagonal cone at `0`, so B15's `commonEdgeClosure` gives the zero section. A height-one lattice
+point of a native triangle cone is one of its three vertices (the barycentric coordinates are
+integers), and each triangle has a single pair of vertices on an antidiagonal, which separates the
+diagonal cones. The shear by `-m` moves height-one points by `-B₀ m`, so B17's
+`correctedAction_orbitClosure` gives the translation, and B15's `orbitClosures_intersect` the
+disjointness.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
