@@ -20627,3 +20627,37 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.intervalInterior_vanishing
 #check @TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
 #print axioms TopCat.Sheaf.OrientedSurface.intervalInteriorCohomology_natural
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutCellCohomology` (forward-page R13-F2b, boundary B-R13-F2b) -/
+#check @TopCat.Sheaf.OrientedSurface.orientedCutArc
+#print axioms TopCat.Sheaf.OrientedSurface.orientedCutArc
+#check @TopCat.Sheaf.OrientedSurface.arcInteriorSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.arcInteriorSheaf
+#check @TopCat.Sheaf.OrientedSurface.arcToCircle
+#print axioms TopCat.Sheaf.OrientedSurface.arcToCircle
+#check @TopCat.Sheaf.OrientedSurface.arcInteriorCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.arcInteriorCohomology
+#check @TopCat.Sheaf.OrientedSurface.circleCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.circleCohomology
+#check @TopCat.Sheaf.OrientedSurface.orientedArc_transfer
+#print axioms TopCat.Sheaf.OrientedSurface.orientedArc_transfer
+#check @TopCat.Sheaf.OrientedSurface.circleCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.circleCohomology_natural
+#check @TopCat.Sheaf.OrientedSurface.circleCohomology_vanishing
+#print axioms TopCat.Sheaf.OrientedSurface.circleCohomology_vanishing
+#check @TopCat.Sheaf.OrientedSurface.discBoundarySheafIso
+#print axioms TopCat.Sheaf.OrientedSurface.discBoundarySheafIso
+#check @TopCat.Sheaf.OrientedSurface.discBoundaryCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.discBoundaryCohomology
+#check @TopCat.Sheaf.OrientedSurface.discCoefficientClass
+#print axioms TopCat.Sheaf.OrientedSurface.discCoefficientClass
+#check @TopCat.Sheaf.OrientedSurface.discCoefficientClass_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.discCoefficientClass_bijective
+#check @TopCat.Sheaf.OrientedSurface.discInteriorCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.discInteriorCohomology
+#check @TopCat.Sheaf.OrientedSurface.discInteriorCohomology_class
+#print axioms TopCat.Sheaf.OrientedSurface.discInteriorCohomology_class
+#check @TopCat.Sheaf.OrientedSurface.discInterior_vanishing
+#print axioms TopCat.Sheaf.OrientedSurface.discInterior_vanishing
+#check @TopCat.Sheaf.OrientedSurface.discCoefficientClass_natural
+#print axioms TopCat.Sheaf.OrientedSurface.discCoefficientClass_natural

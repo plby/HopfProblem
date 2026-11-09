@@ -1413,9 +1413,11 @@ theorem circleBoundary_range (M : AddCommGrpCat.{0}) :
       rw [zero_sub, eq_neg_of_add_eq_zero_right hz']
 
 /-- The arc counits are onto `H¹` of the constant perimeter sheaf. -/
-theorem circleArcMap_cohomology_surjective (M : AddCommGrpCat.{0}) :
-    Function.Surjective (CategoryTheory.Sheaf.H.map (circleArcMap M) 1) :=
-  cohomologyMap_f_surjective (circleSequence_shortExact M) 1 (circleVertexSheaf_vanishing M 1 one_pos)
+theorem circleArcMap_cohomology_surjective (M : AddCommGrpCat.{0})
+    (z : CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) 1) :
+    ∃ w : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1,
+      CategoryTheory.Sheaf.H.map (circleArcMap M) 1 w = z :=
+  cohomologyMap_f_surjective (circleSequence_shortExact M) 1 (circleVertexSheaf_vanishing M 1 one_pos) z
 
 /-- The kernel of the arc counits on `H¹` is the kernel of the sum of the arc coordinates. -/
 theorem circleArcMap_cohomology_ker (M : AddCommGrpCat.{0}) :
@@ -1428,7 +1430,7 @@ arc sheaves. -/
 def circleCoordinate (M : AddCommGrpCat.{0}) :
     CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) 1 →+ M :=
   AddMonoidHom.liftOfSurjective (CategoryTheory.Sheaf.H.map (circleArcMap M) 1)
-    (circleArcMap_cohomology_surjective M) ⟨circleSum M, (circleArcMap_cohomology_ker M).le⟩
+    (fun z => circleArcMap_cohomology_surjective M z) ⟨circleSum M, (circleArcMap_cohomology_ker M).le⟩
 
 theorem circleCoordinate_arcs (M : AddCommGrpCat.{0})
     (z : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1) :
@@ -1474,5 +1476,824 @@ theorem orientedArc_transfer_true (e : Fin 3) (M : AddCommGrpCat.{0}) (m : M) :
       (cohomologyMap_comp _ _ 1 _)
   exact (congrArg (circleCohomology M) h2).trans ((circleCohomology_arcs M _).trans
     ((circleSum_ι M e _).trans (AddEquiv.apply_symm_apply _ _)))
+
+/-! ## Reversal of the interval -/
+
+/-- The reflection of the interval is an involution. -/
+theorem cutIntervalReflection_apply_apply (t : CutInterval) :
+    cutIntervalReflection (cutIntervalReflection t) = t :=
+  unitInterval.symm_symm t
+
+/-- The reflection preserves the interior of the interval. -/
+theorem cutIntervalReflection_mem_iff (t : CutInterval) :
+    cutIntervalReflection t ∈ cutIntervalInterior ↔ t ∈ cutIntervalInterior := by
+  change 0 < ((unitInterval.symm t : CutInterval) : ℝ) ∧ ((unitInterval.symm t : CutInterval) : ℝ) < 1 ↔
+    0 < (t : ℝ) ∧ (t : ℝ) < 1
+  rw [unitInterval.coe_symm_eq]
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+
+/-- The reflection exchanges the endpoints. -/
+theorem cutIntervalReflection_endpoint (i : Fin 2) :
+    cutIntervalReflection (cutIntervalEndpoint i) = cutIntervalEndpoint (1 - i) := by
+  fin_cases i
+  · exact unitInterval.symm_zero
+  · exact unitInterval.symm_one
+
+/-- The interval sequence pushed forward along the reflection. -/
+abbrev reflectedIntervalSequence (M : AddCommGrpCat.{0}) :=
+  (intervalSequence M).map (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutIntervalReflection)
+
+theorem reflectedIntervalSequence_shortExact (M : AddCommGrpCat.{0}) :
+    (reflectedIntervalSequence M).ShortExact :=
+  TopCat.FiniteClosedPushforward.pushforward_shortExact cutIntervalReflection
+    cutIntervalReflection_isClosedEmbedding.isClosedMap
+    (closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding)
+    _ (closedComplementSequence_shortExact cutIntervalInterior _)
+
+/-- The restriction of constant interval sheaves along the reflection. -/
+abbrev reflectionRestriction (M : AddCommGrpCat.{0}) :
+    cellConstant (TopCat.of CutInterval) M ⟶
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutIntervalReflection).obj
+        (cellConstant (TopCat.of CutInterval) M) :=
+  TopCat.ConstantSheaf.pushforwardHom M cutIntervalReflection
+
+/-- The restriction of constant interval sheaves along the reflection is an isomorphism. -/
+theorem reflectionRestriction_isIso (M : AddCommGrpCat.{0}) : IsIso (reflectionRestriction M) := by
+  have hst : ∀ x : TopCat.of CutInterval, IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
+      (reflectionRestriction M).hom) := by
+    intro x
+    obtain ⟨y, rfl⟩ : ∃ y, cutIntervalReflection y = x :=
+      ⟨cutIntervalReflection x, cutIntervalReflection_apply_apply x⟩
+    exact pushforwardHom_stalk_isIso cutIntervalReflection
+      cutIntervalReflection_isClosedEmbedding.isInducing M y
+  exact @TopCat.Presheaf.isIso_of_stalkFunctor_map_iso _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hst
+
+/-- The interior extension followed by restriction along the reflection and the reflected
+endpoint restriction vanishes. -/
+theorem reflection_condition (M : AddCommGrpCat.{0}) :
+    (intervalSequence M).f ≫ reflectionRestriction M ≫ (reflectedIntervalSequence M).g = 0 := by
+  apply sheafHom_eq_zero_of_stalk
+  intro t
+  change (stalkAt t).map ((intervalSequence M).f ≫ reflectionRestriction M ≫
+    (reflectedIntervalSequence M).g) = 0
+  rw [(stalkAt t).map_comp]
+  by_cases ht : t ∈ cutIntervalInterior
+  · obtain ⟨y, rfl⟩ : ∃ y, cutIntervalReflection y = t :=
+      ⟨cutIntervalReflection t, cutIntervalReflection_apply_apply t⟩
+    have hy : y ∈ cutIntervalInterior := (cutIntervalReflection_mem_iff y).mp ht
+    exact (pushforward_stalk_isZero_of_image cutIntervalReflection
+      cutIntervalReflection_isClosedEmbedding _ y (intervalSequence_X₃_stalk M y hy)).eq_of_tgt _ _
+  · exact (openExtension_stalk_outside cutIntervalInterior _ t ht).eq_of_src _ _
+
+/-- The reflection of the interior extension of the interval. -/
+def reflectionInterior (M : AddCommGrpCat.{0}) :
+    (intervalSequence M).X₁ ⟶ (reflectedIntervalSequence M).X₁ :=
+  ((reflectedIntervalSequence_shortExact M).fIsKernel.lift
+    (KernelFork.ofι ((intervalSequence M).f ≫ reflectionRestriction M)
+      ((Category.assoc _ _ _).trans (reflection_condition M))))
+
+theorem reflectionInterior_comm (M : AddCommGrpCat.{0}) :
+    reflectionInterior M ≫ (reflectedIntervalSequence M).f =
+      (intervalSequence M).f ≫ reflectionRestriction M :=
+  (reflectedIntervalSequence_shortExact M).fIsKernel.fac _ WalkingParallelPair.zero
+
+/-- The reflection of the endpoint sheaf of the interval. -/
+def reflectionEndpoints (M : AddCommGrpCat.{0}) :
+    (intervalSequence M).X₃ ⟶ (reflectedIntervalSequence M).X₃ :=
+  (CokernelCofork.IsColimit.desc' (closedComplementSequence_shortExact cutIntervalInterior
+    (cellConstant (TopCat.of CutInterval) M)).gIsCokernel
+    (reflectionRestriction M ≫ (reflectedIntervalSequence M).g) (reflection_condition M)).1
+
+theorem reflectionEndpoints_comm (M : AddCommGrpCat.{0}) :
+    (intervalSequence M).g ≫ reflectionEndpoints M =
+      reflectionRestriction M ≫ (reflectedIntervalSequence M).g :=
+  (CokernelCofork.IsColimit.desc' (closedComplementSequence_shortExact cutIntervalInterior
+    (cellConstant (TopCat.of CutInterval) M)).gIsCokernel
+    (reflectionRestriction M ≫ (reflectedIntervalSequence M).g) (reflection_condition M)).2
+
+/-- The reflection of the interval as a morphism of short exact sequences. -/
+def intervalReflection (M : AddCommGrpCat.{0}) :
+    intervalSequence M ⟶ reflectedIntervalSequence M where
+  τ₁ := reflectionInterior M
+  τ₂ := reflectionRestriction M
+  τ₃ := reflectionEndpoints M
+  comm₁₂ := reflectionInterior_comm M
+  comm₂₃ := (reflectionEndpoints_comm M).symm
+
+/-- The endpoint values of the endpoint class with prescribed values. -/
+theorem intervalEndpointValues_class (M : AddCommGrpCat.{0}) (b : Fin 2 → M) :
+    intervalEndpointValues M (CategoryTheory.Sheaf.H.equiv₀ (intervalSequence M).X₃ isTerminalTop
+      (intervalEndpointClass M b)) = b := by
+  change intervalEndpointValues M ((CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop)
+    ((CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop).symm ((intervalEndpointEquiv M).symm b))) = b
+  rw [AddEquiv.apply_symm_apply]
+  exact (intervalEndpointEquiv M).apply_symm_apply b
+
+/-- The reflection exchanges the two endpoint values of an endpoint class. -/
+theorem intervalReflection_endpointClass (M : AddCommGrpCat.{0}) (b : Fin 2 → M) :
+    TopCat.FiniteClosedPushforward.cohomologyEquiv cutIntervalReflection
+        cutIntervalReflection_isClosedEmbedding.isClosedMap
+        (closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding)
+        (intervalSequence M).X₃ 0
+        (CategoryTheory.Sheaf.H.map (reflectionEndpoints M) 0 (intervalEndpointClass M b)) =
+      intervalEndpointClass M (fun i => b (1 - i)) := by
+  let ha := cutIntervalReflection_isClosedEmbedding.isClosedMap
+  let hfin := closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding
+  let w := CategoryTheory.Sheaf.H.map (reflectionEndpoints M) 0 (intervalEndpointClass M b)
+  let z := TopCat.FiniteClosedPushforward.cohomologyEquiv cutIntervalReflection ha hfin
+    (intervalSequence M).X₃ 0 w
+  change z = _
+  refine (intervalEndpointClass_values M z).symm.trans (congrArg (intervalEndpointClass M) ?_)
+  have e1 : CategoryTheory.Sheaf.H.equiv₀ (intervalSequence M).X₃ isTerminalTop z =
+      (reflectionEndpoints M).hom.app (op ⊤)
+        (CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop (intervalEndpointClass M b)) :=
+    (cohomologyEquiv_equiv₀ cutIntervalReflection ha hfin _ w).trans
+      (CategoryTheory.Sheaf.H.equiv₀_naturality isTerminalTop (reflectionEndpoints M) _).symm
+  funext i
+  refine (congrArg (closedComplementValue cutIntervalInterior M (cutIntervalEndpoint i)
+    (cutIntervalEndpoint_not_mem i)) e1).trans ?_
+  have hat : cutIntervalReflection (cutIntervalEndpoint i) ∉ cutIntervalInterior := by
+    rw [cutIntervalReflection_endpoint]; exact cutIntervalEndpoint_not_mem _
+  refine (closedComplementValue_pushforward cutIntervalInterior M cutIntervalReflection
+    (reflectionEndpoints M) (reflectionEndpoints_comm M) (cutIntervalEndpoint i)
+    (cutIntervalEndpoint_not_mem i) hat _).trans ?_
+  refine (closedComplementValue_congr cutIntervalInterior M (cutIntervalReflection_endpoint i) hat
+    (cutIntervalEndpoint_not_mem _) _).trans ?_
+  exact congrFun (intervalEndpointValues_class M b) (1 - i)
+
+/-- Reversing the interval negates its endpoint-difference coordinate. -/
+theorem intervalReflection_sign (M : AddCommGrpCat.{0})
+    (y : CategoryTheory.Sheaf.H.{0} (cellInteriorExtension cutIntervalInterior M) 1) :
+    intervalInteriorCohomology M (TopCat.FiniteClosedPushforward.cohomologyEquiv
+        cutIntervalReflection cutIntervalReflection_isClosedEmbedding.isClosedMap
+        (closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding)
+        (intervalSequence M).X₁ 1 (CategoryTheory.Sheaf.H.map (reflectionInterior M) 1 y)) =
+      -intervalInteriorCohomology M y := by
+  obtain ⟨b, rfl⟩ := intervalBoundaryMap_surjective M y
+  let hS := closedComplementSequence_shortExact cutIntervalInterior
+    (cellConstant (TopCat.of CutInterval) M)
+  have n1 := cohomologyBoundary_natural hS (reflectedIntervalSequence_shortExact M)
+    (intervalReflection M) 0 (intervalEndpointClass M b)
+  change intervalInteriorCohomology M (TopCat.FiniteClosedPushforward.cohomologyEquiv _ _ _ _ 1
+    (CategoryTheory.Sheaf.H.map (intervalReflection M).τ₁ 1
+      (cohomologyBoundary hS 0 (intervalEndpointClass M b)))) =
+    -intervalInteriorCohomology M (cohomologyBoundary hS 0 (intervalEndpointClass M b))
+  rw [← n1]
+  refine (congrArg (intervalInteriorCohomology M) (cohomologyEquiv_boundary cutIntervalReflection
+    cutIntervalReflection_isClosedEmbedding.isClosedMap
+    (closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding) hS
+    (reflectedIntervalSequence_shortExact M) 0 _)).trans ?_
+  refine (congrArg (fun x => intervalInteriorCohomology M (cohomologyBoundary hS 0 x))
+    (intervalReflection_endpointClass M b)).trans ?_
+  refine (intervalInteriorCohomology_boundary M _).trans ?_
+  refine Eq.trans ?_ (congrArg Neg.neg (intervalInteriorCohomology_boundary M b)).symm
+  change b 0 - b 1 = -(b 1 - b 0)
+  abel
+
+/-! ## The reversed arcs -/
+
+/-- The reversal of an arc sheaf: the pushforward along the positive edge of the reflection of
+the interval interior extension. -/
+def arcReversal (e : Fin 3) (M : AddCommGrpCat.{0}) :
+    arcInteriorSheaf e true M ⟶ arcInteriorSheaf e false M :=
+  (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map (reflectionInterior M)
+
+/-- Reversal is compatible with the extension counits of the two orientations. -/
+theorem arcReversal_comp_arcToCircle (e : Fin 3) (M : AddCommGrpCat.{0}) :
+    arcReversal e M ≫ arcToCircle e false M = arcToCircle e true M := by
+  have hρ := reflectionRestriction_isIso M
+  have hρ' : IsIso ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map
+      (reflectionRestriction M)) := Functor.map_isIso _ _
+  apply arcInteriorSheaf_hom_ext' e true M
+  rw [arcToCircle_comp_arcRestriction]
+  apply (cancel_mono ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map
+    (reflectionRestriction M))).mp
+  have hcomp : arcRestriction e true M ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0}
+      (arcMap e true)).map (reflectionRestriction M) = arcRestriction e false M :=
+    TopCat.ConstantSheaf.pushforwardHom_comp M cutIntervalReflection (arcMap e true)
+  have hP := arcToCircle_comp_arcRestriction e false M
+  have hcomm : arcReversal e M ≫ arcInclusion e false M = arcInclusion e true M ≫
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map (reflectionRestriction M) :=
+    ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map_comp _ _).symm.trans
+      ((congrArg (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map
+        (reflectionInterior_comm M)).trans
+        ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e true)).map_comp _ _))
+  exact (Category.assoc _ _ _).trans ((Category.assoc _ _ _).trans
+    ((congrArg (fun φ => arcReversal e M ≫ arcToCircle e false M ≫ φ) hcomp).trans
+      ((congrArg (fun φ => arcReversal e M ≫ φ) hP).trans hcomm)))
+
+/-- The finite closed pushforward equivalences compose. -/
+theorem cohomologyEquiv_comp {X Y Z : TopCat.{0}} [T2Space X] [T2Space Y] (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hf : IsClosedMap f) (hff : ∀ y : Y, (f ⁻¹' ({y} : Set Y)).Finite)
+    (hg : IsClosedMap g) (hgf : ∀ z : Z, (g ⁻¹' ({z} : Set Z)).Finite)
+    (hfg : IsClosedMap (f ≫ g)) (hfgf : ∀ z : Z, ((f ≫ g) ⁻¹' ({z} : Set Z)).Finite)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} X) (n : ℕ)
+    (w : CategoryTheory.Sheaf.H.{0} ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (f ≫ g)).obj F) n) :
+    TopCat.FiniteClosedPushforward.cohomologyEquiv (f ≫ g) hfg hfgf F n w =
+      TopCat.FiniteClosedPushforward.cohomologyEquiv f hf hff F n
+        (TopCat.FiniteClosedPushforward.cohomologyEquiv g hg hgf
+          ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} f).obj F) n w) := by
+  apply (TopCat.FiniteClosedPushforward.cohomologyEquiv (f ≫ g) hfg hfgf F n).symm.injective
+  rw [AddEquiv.symm_apply_apply, TopCat.FiniteClosedPushforward.cohomologyEquiv_symm_apply,
+    ← TopCat.FiniteClosedPushforward.cohomologyForward_comp f g hf hff hg hgf hfg hfgf,
+    TopCat.FiniteClosedPushforward.cohomologyForward_equiv]
+  exact (TopCat.FiniteClosedPushforward.cohomologyForward_equiv g hg hgf
+    ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} f).obj F) n w).symm
+
+/-- Reversal negates the arc coordinate. -/
+theorem arcReversal_coordinate (e : Fin 3) (M : AddCommGrpCat.{0})
+    (y : CategoryTheory.Sheaf.H.{0} (arcInteriorSheaf e true M) 1) :
+    arcInteriorCohomology e false M (CategoryTheory.Sheaf.H.map (arcReversal e M) 1 y) =
+      -arcInteriorCohomology e true M y := by
+  let hr := cutIntervalReflection_isClosedEmbedding.isClosedMap
+  let hrf := closedEmbedding_finite_fibres _ cutIntervalReflection_isClosedEmbedding
+  let ha := (orientedCutArc_isClosedEmbedding e true).isClosedMap
+  let haf := closedEmbedding_finite_fibres (arcMap e true) (orientedCutArc_isClosedEmbedding e true)
+  have h1 := cohomologyEquiv_comp cutIntervalReflection (arcMap e true) hr hrf ha haf
+    (orientedCutArc_isClosedEmbedding e false).isClosedMap
+    (closedEmbedding_finite_fibres (arcMap e false) (orientedCutArc_isClosedEmbedding e false))
+    (cellInteriorExtension cutIntervalInterior M) 1
+    (CategoryTheory.Sheaf.H.map (arcReversal e M) 1 y)
+  have h2 := TopCat.FiniteClosedPushforward.cohomologyEquiv_naturality (arcMap e true) ha haf
+    (reflectionInterior M) 1 y
+  change intervalInteriorCohomology M (TopCat.FiniteClosedPushforward.cohomologyEquiv
+    (cutIntervalReflection ≫ arcMap e true) _ _ (cellInteriorExtension cutIntervalInterior M) 1
+      (CategoryTheory.Sheaf.H.map (arcReversal e M) 1 y)) = _
+  rw [h1]
+  refine (congrArg (fun x => intervalInteriorCohomology M (TopCat.FiniteClosedPushforward.cohomologyEquiv
+    cutIntervalReflection hr hrf (cellInteriorExtension cutIntervalInterior M) 1 x)) h2).trans ?_
+  exact intervalReflection_sign M _
+
+/-- The oriented arc transfer: the extension counit of an oriented arc sends the interval
+coordinate `m` to the circle coordinate `m` if the arc follows the cyclic order and `-m`
+otherwise. -/
+theorem orientedArc_transfer (e : Fin 3) (positive : Bool) (M : AddCommGrpCat.{0}) (m : M) :
+    circleCohomology M (CategoryTheory.Sheaf.H.map (arcToCircle e positive M) 1
+      ((arcInteriorCohomology e positive M).symm m)) = if positive then m else -m := by
+  cases positive
+  · let y := (arcInteriorCohomology e true M).symm (-m)
+    have hy : CategoryTheory.Sheaf.H.map (arcReversal e M) 1 y =
+        (arcInteriorCohomology e false M).symm m := by
+      apply (arcInteriorCohomology e false M).injective
+      exact (arcReversal_coordinate e M y).trans ((congrArg Neg.neg
+        ((arcInteriorCohomology e true M).apply_symm_apply (-m))).trans
+          ((neg_neg m).trans ((arcInteriorCohomology e false M).apply_symm_apply m).symm))
+    have h2 : CategoryTheory.Sheaf.H.map (arcToCircle e false M) 1
+        ((arcInteriorCohomology e false M).symm m) =
+        CategoryTheory.Sheaf.H.map (arcToCircle e true M) 1 y :=
+      (congrArg (CategoryTheory.Sheaf.H.map (arcToCircle e false M) 1) hy.symm).trans
+        ((cohomologyMap_comp _ _ 1 y).symm.trans
+          (congrArg (fun φ => CategoryTheory.Sheaf.H.map φ 1 y) (arcReversal_comp_arcToCircle e M)))
+    exact (congrArg (circleCohomology M) h2).trans (orientedArc_transfer_true e M (-m))
+  · exact orientedArc_transfer_true e M m
+
+/-! ## Coefficient naturality and vanishing on the perimeter -/
+
+/-- The canonical map from a constant sheaf to the pushforward of a constant sheaf is natural in
+the coefficient group. -/
+theorem pushforwardHom_coefficient {Y X : TopCat.{0}} (a : Y ⟶ X) {M N : AddCommGrpCat.{0}}
+    (f : M ⟶ N) :
+    cellConstantMap X f ≫ TopCat.ConstantSheaf.pushforwardHom N a =
+      TopCat.ConstantSheaf.pushforwardHom M a ≫
+        (TopCat.Sheaf.pushforward AddCommGrpCat.{0} a).map (cellConstantMap Y f) := by
+  apply CategoryTheory.Sheaf.hom_ext
+  apply CategoryTheory.sheafify_hom_ext (Opens.grothendieckTopology X) _ _
+    ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} a).obj (cellConstant Y N)).property
+  have hX := toSheafify_naturality (Opens.grothendieckTopology X) ((Functor.const (Opens X)ᵒᵖ).map f)
+  have hY := toSheafify_naturality (Opens.grothendieckTopology Y) ((Functor.const (Opens Y)ᵒᵖ).map f)
+  have hN := TopCat.ConstantSheaf.unit_pushforwardHom N a
+  have hM := TopCat.ConstantSheaf.unit_pushforwardHom M a
+  change TopCat.ConstantSheaf.unit X M ≫ (cellConstantMap X f).hom ≫
+      (TopCat.ConstantSheaf.pushforwardHom N a).hom =
+    TopCat.ConstantSheaf.unit X M ≫ (TopCat.ConstantSheaf.pushforwardHom M a).hom ≫
+      (TopCat.Presheaf.pushforward AddCommGrpCat.{0} a).map (cellConstantMap Y f).hom
+  have e1 : TopCat.ConstantSheaf.unit X M ≫ (cellConstantMap X f).hom =
+      (Functor.const (Opens X)ᵒᵖ).map f ≫ TopCat.ConstantSheaf.unit X N := hX.symm
+  have e2 : (Functor.const (Opens X)ᵒᵖ).map f ≫ TopCat.ConstantSheaf.rawPushforwardHom N a =
+      TopCat.ConstantSheaf.rawPushforwardHom M a ≫
+        (TopCat.Presheaf.pushforward AddCommGrpCat.{0} a).map ((Functor.const (Opens Y)ᵒᵖ).map f) :=
+    rfl
+  have e3 : TopCat.ConstantSheaf.unit Y M ≫ (cellConstantMap Y f).hom =
+      (Functor.const (Opens Y)ᵒᵖ).map f ≫ TopCat.ConstantSheaf.unit Y N := hY.symm
+  let P := TopCat.Presheaf.pushforward AddCommGrpCat.{0} a
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (congrArg (· ≫ (TopCat.ConstantSheaf.pushforwardHom N a).hom) e1).trans ?_
+  refine (Category.assoc _ _ _).trans ?_
+  refine (congrArg ((Functor.const (Opens X)ᵒᵖ).map f ≫ ·) hN).trans ?_
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (congrArg (· ≫ P.map (TopCat.ConstantSheaf.unit Y N)) e2).trans ?_
+  refine (Category.assoc _ _ _).trans ?_
+  refine (congrArg (TopCat.ConstantSheaf.rawPushforwardHom M a ≫ ·) (P.map_comp _ _).symm).trans ?_
+  refine (congrArg (fun φ => TopCat.ConstantSheaf.rawPushforwardHom M a ≫ P.map φ) e3.symm).trans ?_
+  refine (congrArg (TopCat.ConstantSheaf.rawPushforwardHom M a ≫ ·) (P.map_comp _ _)).trans ?_
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (congrArg (· ≫ P.map (cellConstantMap Y f).hom) hM.symm).trans ?_
+  exact Category.assoc _ _ _
+
+/-- The coefficient map on an arc sheaf. -/
+def arcCoefficientMap (e : Fin 3) (positive : Bool) {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    arcInteriorSheaf e positive M ⟶ arcInteriorSheaf e positive N :=
+  (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e positive)).map
+    (cellInteriorMap cutIntervalInterior f)
+
+/-- Morphisms from an arc sheaf to a constant perimeter sheaf are determined by their
+restriction to the arc. -/
+theorem arcInteriorSheaf_hom_ext'' (e : Fin 3) (positive : Bool) {M N : AddCommGrpCat.{0}}
+    {φ ψ : arcInteriorSheaf e positive M ⟶ cellConstant (TopCat.of CutCircle) N}
+    (h : φ ≫ arcRestriction e positive N = ψ ≫ arcRestriction e positive N) : φ = ψ := by
+  have := arcRestriction_restriction_isIso e positive N
+  apply arcInteriorSheaf_hom_ext
+  rw [← cancel_mono ((restriction (cutArcInterior e)).map (arcRestriction e positive N)),
+    ← Functor.map_comp, ← Functor.map_comp, h]
+
+/-- The arc counit is natural in the coefficient group. -/
+theorem arcToCircle_natural (e : Fin 3) (positive : Bool) {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    arcCoefficientMap e positive f ≫ arcToCircle e positive N =
+      arcToCircle e positive M ≫ cellConstantMap (TopCat.of CutCircle) f := by
+  apply arcInteriorSheaf_hom_ext'' e positive
+  have h1 := (closedComplementSequenceMap cutIntervalInterior
+    (cellConstantMap (TopCat.of CutInterval) f)).comm₁₂
+  have h2 : arcCoefficientMap e positive f ≫ arcInclusion e positive N =
+      arcInclusion e positive M ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0}
+        (arcMap e positive)).map (cellConstantMap (TopCat.of CutInterval) f) :=
+    ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e positive)).map_comp _ _).symm.trans
+      ((congrArg (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e positive)).map h1).trans
+        ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e positive)).map_comp _ _))
+  refine (Category.assoc _ _ _).trans ((congrArg (arcCoefficientMap e positive f ≫ ·)
+    (arcToCircle_comp_arcRestriction e positive N)).trans (h2.trans ?_))
+  refine Eq.trans ?_ (Category.assoc _ _ _).symm
+  refine Eq.trans ?_ (congrArg (arcToCircle e positive M ≫ ·)
+    (pushforwardHom_coefficient (arcMap e positive) f)).symm
+  exact (congrArg (· ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (arcMap e positive)).map
+    (cellConstantMap (TopCat.of CutInterval) f)) (arcToCircle_comp_arcRestriction e positive M)).symm.trans
+    (Category.assoc _ _ _)
+
+/-- The coefficient map on the sum of the arc sheaves. -/
+def circleArcsMap {M N : AddCommGrpCat.{0}} (f : M ⟶ N) : circleArcs M ⟶ circleArcs N :=
+  biproduct.map fun e => arcCoefficientMap e true f
+
+theorem circleArcι_comp_circleArcMap (M : AddCommGrpCat.{0}) (e : Fin 3) :
+    circleArcι M e ≫ circleArcMap M = arcToCircle e true M :=
+  biproduct.ι_desc _ _
+
+theorem circleArcι_comp_circleArcsMap {M N : AddCommGrpCat.{0}} (f : M ⟶ N) (e : Fin 3) :
+    circleArcι M e ≫ circleArcsMap f = arcCoefficientMap e true f ≫ circleArcι N e := by
+  unfold circleArcι circleArcsMap
+  exact biproduct.ι_map _ _
+
+theorem circleArcsMap_comp {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    circleArcsMap f ≫ circleArcMap N = circleArcMap M ≫ cellConstantMap (TopCat.of CutCircle) f := by
+  apply biproduct.hom_ext'
+  intro e
+  have h1 : circleArcι M e ≫ circleArcsMap f ≫ circleArcMap N = arcCoefficientMap e true f ≫
+      arcToCircle e true N :=
+    (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ circleArcMap N)
+      (circleArcι_comp_circleArcsMap f e)).trans ((Category.assoc _ _ _).trans
+        (congrArg (arcCoefficientMap e true f ≫ ·) (circleArcι_comp_circleArcMap N e))))
+  have h2 : circleArcι M e ≫ circleArcMap M ≫ cellConstantMap (TopCat.of CutCircle) f =
+      arcToCircle e true M ≫ cellConstantMap (TopCat.of CutCircle) f :=
+    (Category.assoc _ _ _).symm.trans (congrArg (· ≫ cellConstantMap (TopCat.of CutCircle) f)
+      (circleArcι_comp_circleArcMap M e))
+  exact h1.trans ((arcToCircle_natural e true f).trans h2.symm)
+
+/-- The coefficient map of vertex sequences of the perimeter. -/
+def circleSequenceMap {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    circleSequence M ⟶ circleSequence N where
+  τ₁ := circleArcsMap f
+  τ₂ := cellConstantMap (TopCat.of CutCircle) f
+  τ₃ := (closedComplementSequenceMap cutCircleOpenEdges (cellConstantMap (TopCat.of CutCircle) f)).τ₃
+  comm₁₂ := circleArcsMap_comp f
+  comm₂₃ := (closedComplementSequenceMap cutCircleOpenEdges
+    (cellConstantMap (TopCat.of CutCircle) f)).comm₂₃
+
+/-- The arc coordinates are natural in the coefficient group. -/
+theorem arcInteriorCohomology_natural (e : Fin 3) (positive : Bool) {M N : AddCommGrpCat.{0}}
+    (f : M ⟶ N) (y : CategoryTheory.Sheaf.H.{0} (arcInteriorSheaf e positive M) 1) :
+    arcInteriorCohomology e positive N (CategoryTheory.Sheaf.H.map (arcCoefficientMap e positive f) 1 y) =
+      f (arcInteriorCohomology e positive M y) := by
+  exact (congrArg (intervalInteriorCohomology N)
+    (TopCat.FiniteClosedPushforward.cohomologyEquiv_naturality (arcMap e positive)
+      (orientedCutArc_isClosedEmbedding e positive).isClosedMap
+      (closedEmbedding_finite_fibres (arcMap e positive) (orientedCutArc_isClosedEmbedding e positive))
+      (cellInteriorMap cutIntervalInterior f) 1 y)).trans (intervalInteriorCohomology_natural f _)
+
+/-- The sum of the arc coordinates is natural in the coefficient group. -/
+theorem circleArcsMap_comp_circleArcπ {M N : AddCommGrpCat.{0}} (f : M ⟶ N) (e : Fin 3) :
+    circleArcsMap f ≫ circleArcπ N e = circleArcπ M e ≫ arcCoefficientMap e true f := by
+  unfold circleArcπ circleArcsMap
+  exact biproduct.map_π _ e
+
+theorem circleArcCoordinates_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N)
+    (z : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1) (e : Fin 3) :
+    circleArcCoordinates N (CategoryTheory.Sheaf.H.map (circleArcsMap f) 1 z) e =
+      f (circleArcCoordinates M z e) := by
+  have h2 : CategoryTheory.Sheaf.H.map (circleArcπ N e) 1
+      (CategoryTheory.Sheaf.H.map (circleArcsMap f) 1 z) =
+      CategoryTheory.Sheaf.H.map (arcCoefficientMap e true f) 1
+        (CategoryTheory.Sheaf.H.map (circleArcπ M e) 1 z) :=
+    (cohomologyMap_comp _ _ 1 z).symm.trans
+      ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ 1 z)
+        (circleArcsMap_comp_circleArcπ f e)).trans (cohomologyMap_comp _ _ 1 z))
+  exact (congrArg (arcInteriorCohomology e true N) h2).trans
+    (arcInteriorCohomology_natural e true f _)
+
+/-- The sum of the arc coordinates is natural in the coefficient group. -/
+theorem circleSum_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N)
+    (z : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1) :
+    circleSum N (CategoryTheory.Sheaf.H.map (circleArcsMap f) 1 z) = f (circleSum M z) :=
+  (circleSum_apply N _).trans ((Finset.sum_congr rfl fun e _ =>
+    circleArcCoordinates_natural f z e).trans ((map_sum (ConcreteCategory.hom f) _ _).symm.trans
+      (congrArg f (circleSum_apply M z)).symm))
+
+/-- Naturality of the circle coordinate, for a class with a given lift to the arc sheaves. -/
+theorem circleCohomology_natural_of_lift {M N : AddCommGrpCat.{0}} (f : M ⟶ N)
+    (z : CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) 1)
+    (w : CategoryTheory.Sheaf.H.{0} (circleArcs M) 1)
+    (hw : CategoryTheory.Sheaf.H.map (circleArcMap M) 1 w = z) :
+    circleCohomology N (CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1 z) =
+      f (circleCohomology M z) := by
+  have h : CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1
+      (CategoryTheory.Sheaf.H.map (circleArcMap M) 1 w) =
+      CategoryTheory.Sheaf.H.map (circleArcMap N) 1 (CategoryTheory.Sheaf.H.map (circleArcsMap f) 1 w) :=
+    (cohomologyMap_comp (circleArcMap M) (cellConstantMap (TopCat.of CutCircle) f) 1 w).symm.trans
+      ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ 1 w) (circleArcsMap_comp f).symm).trans
+        (cohomologyMap_comp (circleArcsMap f) (circleArcMap N) 1 w))
+  refine (congrArg (fun z => circleCohomology N
+    (CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1 z)) hw.symm).trans ?_
+  refine (congrArg (circleCohomology N) h).trans ?_
+  refine (circleCohomology_arcs N _).trans ?_
+  refine (circleSum_natural f w).trans ?_
+  exact congrArg f ((circleCohomology_arcs M w).symm.trans (congrArg (circleCohomology M) hw))
+
+/-- The circle coordinate is natural in the coefficient group. -/
+theorem circleCohomology_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N)
+    (z : CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) 1) :
+    circleCohomology N (CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1 z) =
+      f (circleCohomology M z) :=
+  circleCohomology_natural_of_lift f z _ (circleArcMap_cohomology_surjective M z).choose_spec
+
+/-- The constant sheaf on the perimeter has no cohomology above degree one. -/
+theorem circleCohomology_vanishing (M : AddCommGrpCat.{0}) (n : ℕ) (hn : 1 < n) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) n) := by
+  have h3 := circleVertexSheaf_vanishing M n (by omega)
+  have h1 := circleArcs_vanishing M n hn
+  constructor
+  intro y y'
+  have hz : ∀ y : CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) n, y = 0 := by
+    intro y
+    obtain ⟨x, hx⟩ := cohomology_exact_two (circleSequence_shortExact M) y
+      (@Subsingleton.elim _ h3 _ _)
+    exact hx.symm.trans ((congrArg (CategoryTheory.Sheaf.H.map (circleSequence M).f n)
+      (@Subsingleton.elim _ h1 x 0)).trans (map_zero _))
+  exact (hz y).trans (hz y').symm
+
+/-! ## The disc -/
+
+/-- The cohomology isomorphism induced by an isomorphism of sheaves. -/
+def cohomologyIsoEquiv {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0} X} (e : F ≅ G)
+    (n : ℕ) : CategoryTheory.Sheaf.H.{0} F n ≃+ CategoryTheory.Sheaf.H.{0} G n where
+  toFun := CategoryTheory.Sheaf.H.map e.hom n
+  invFun := CategoryTheory.Sheaf.H.map e.inv n
+  left_inv x := (cohomologyMap_comp _ _ n x).symm.trans
+    ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ n x) e.hom_inv_id).trans (cohomologyMap_id n x))
+  right_inv x := (cohomologyMap_comp _ _ n x).symm.trans
+    ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ n x) e.inv_hom_id).trans (cohomologyMap_id n x))
+  map_add' := map_add _
+
+theorem cohomologyIsoEquiv_apply {X : TopCat.{0}} {F G : TopCat.Sheaf AddCommGrpCat.{0} X} (e : F ≅ G)
+    (n : ℕ) (x : CategoryTheory.Sheaf.H.{0} F n) :
+    cohomologyIsoEquiv e n x = CategoryTheory.Sheaf.H.map e.hom n x :=
+  rfl
+
+/-- A point of the triangle off its interior lies on the perimeter. -/
+theorem cutDisc_mem_boundary (x : CutDisc) (hx : x ∉ cutDiscInterior) : ∃ i, x.val i = 0 := by
+  by_contra h
+  exact hx fun i => lt_of_le_of_ne (x.property.1 i) (fun h' => not_exists.mp h i h'.symm)
+
+/-- The interior of the triangle misses the perimeter. -/
+theorem cutDiscInterior_not_mem_range (x : CutDisc) (hx : x ∈ cutDiscInterior) :
+    x ∉ Set.range cutBoundaryInclusion := by
+  rintro ⟨c, rfl⟩
+  obtain ⟨i, hi⟩ := c.property
+  exact lt_irrefl _ (hi ▸ hx i)
+
+/-- The boundary sequence of the triangle. -/
+abbrev discSequence (M : AddCommGrpCat.{0}) :=
+  closedComplementSequence cutDiscInterior (cellConstant (TopCat.of CutDisc) M)
+
+theorem discSequence_shortExact (M : AddCommGrpCat.{0}) : (discSequence M).ShortExact :=
+  closedComplementSequence_shortExact cutDiscInterior _
+
+/-- Restriction of the constant triangle sheaf to the perimeter. -/
+abbrev discBoundaryRestriction (M : AddCommGrpCat.{0}) :
+    cellConstant (TopCat.of CutDisc) M ⟶
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).obj
+        (cellConstant (TopCat.of CutCircle) M) :=
+  TopCat.ConstantSheaf.pushforwardHom M cutBoundaryInclusion
+
+theorem discBoundary_condition (M : AddCommGrpCat.{0}) :
+    (discSequence M).f ≫ discBoundaryRestriction M = 0 := by
+  apply sheafHom_eq_zero_of_stalk
+  intro x
+  change (stalkAt x).map ((discSequence M).f ≫ discBoundaryRestriction M) = 0
+  refine ((stalkAt x).map_comp _ _).trans ?_
+  by_cases hx : x ∈ cutDiscInterior
+  · exact (pushforward_stalk_isZero_of_not_mem_range cutBoundaryInclusion
+      cutBoundaryInclusion_closedEmbedding _ x (cutDiscInterior_not_mem_range x hx)).eq_of_tgt _ _
+  · exact (openExtension_stalk_outside cutDiscInterior _ x hx).eq_of_src _ _
+
+/-- The comparison of the closed-complement sheaf of the triangle with the pushforward of the
+constant perimeter sheaf, induced on cokernels by restriction of constant sheaves. -/
+def discBoundaryMap (M : AddCommGrpCat.{0}) :
+    (discSequence M).X₃ ⟶ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).obj
+      (cellConstant (TopCat.of CutCircle) M) :=
+  (CokernelCofork.IsColimit.desc' (discSequence_shortExact M).gIsCokernel
+    (discBoundaryRestriction M) (discBoundary_condition M)).1
+
+theorem discBoundaryMap_comm (M : AddCommGrpCat.{0}) :
+    (discSequence M).g ≫ discBoundaryMap M = discBoundaryRestriction M :=
+  (CokernelCofork.IsColimit.desc' (discSequence_shortExact M).gIsCokernel
+    (discBoundaryRestriction M) (discBoundary_condition M)).2
+
+theorem discBoundaryMap_isIso (M : AddCommGrpCat.{0}) : IsIso (discBoundaryMap M) := by
+  have hst : ∀ x : TopCat.of CutDisc, IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
+      (discBoundaryMap M).hom) := by
+    intro x
+    by_cases hx : x ∈ cutDiscInterior
+    · exact isIso_of_source_target_iso_zero _
+        (closedComplement_pushforward_stalk_inside cutDiscInterior _ x hx).isoZero
+        (pushforward_stalk_isZero_of_not_mem_range cutBoundaryInclusion
+          cutBoundaryInclusion_closedEmbedding _ x (cutDiscInterior_not_mem_range x hx)).isoZero
+    · obtain ⟨i, hi⟩ := cutDisc_mem_boundary x hx
+      let c : CutCircle := ⟨x, i, hi⟩
+      have hc : cutBoundaryInclusion c = x := rfl
+      have hg := closedComplementUnit_stalk_outside cutDiscInterior
+        (cellConstant (TopCat.of CutDisc) M) x hx
+      have hρ := pushforwardHom_stalk_isIso cutBoundaryInclusion
+        cutBoundaryInclusion_closedEmbedding.isInducing M c
+      have h := congrArg (fun φ => (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map φ.hom)
+        (discBoundaryMap_comm M)
+      have hcomp : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
+          (discSequence M).g.hom ≫ (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} x).map
+            (discBoundaryMap M).hom) := by
+        rw [← Functor.map_comp]
+        exact (congrArg IsIso h).mpr hρ
+      exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ hg hcomp
+  exact @TopCat.Presheaf.isIso_of_stalkFunctor_map_iso _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hst
+
+/-- The closed-complement sheaf of the triangle is the pushforward of the constant perimeter
+sheaf. -/
+def discBoundarySheafIso (M : AddCommGrpCat.{0}) :
+    (closedComplementSequence cutDiscInterior (cellConstant (TopCat.of CutDisc) M)).X₃ ≅
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).obj
+        (cellConstant (TopCat.of CutCircle) M) :=
+  @asIso _ _ _ _ (discBoundaryMap M) (discBoundaryMap_isIso M)
+
+/-- The perimeter cohomology of the closed-complement sheaf of the triangle, in any degree. -/
+def discBoundaryCohomologyIn (M : AddCommGrpCat.{0}) (n : ℕ) :
+    CategoryTheory.Sheaf.H.{0}
+      (closedComplementSequence cutDiscInterior (cellConstant (TopCat.of CutDisc) M)).X₃ n ≃+
+        CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) n :=
+  (cohomologyIsoEquiv (discBoundarySheafIso M) n).trans
+    (TopCat.FiniteClosedPushforward.cohomologyEquiv cutBoundaryInclusion
+      cutBoundaryInclusion_closedEmbedding.isClosedMap
+      (closedEmbedding_finite_fibres _ cutBoundaryInclusion_closedEmbedding)
+      (cellConstant (TopCat.of CutCircle) M) n)
+
+/-- The first perimeter cohomology of the closed-complement sheaf of the triangle. -/
+def discBoundaryCohomology (M : AddCommGrpCat.{0}) :
+    CategoryTheory.Sheaf.H.{0}
+      (closedComplementSequence cutDiscInterior (cellConstant (TopCat.of CutDisc) M)).X₃ 1 ≃+
+        CategoryTheory.Sheaf.H.{0} (cellConstant (TopCat.of CutCircle) M) 1 :=
+  discBoundaryCohomologyIn M 1
+
+/-- The disc coefficient class: the connecting map of the boundary sequence applied to the
+circle class with coordinate `m`. -/
+def discCoefficientClass (M : AddCommGrpCat.{0}) :
+    M →+ CategoryTheory.Sheaf.H.{0} (cellInteriorExtension cutDiscInterior M) 2 :=
+  (cohomologyBoundary (closedComplementSequence_shortExact cutDiscInterior
+      (cellConstant (TopCat.of CutDisc) M)) 1).comp
+    ((discBoundaryCohomology M).symm.toAddMonoidHom.comp (circleCohomology M).symm.toAddMonoidHom)
+
+/-- The constant triangle sheaf has no cohomology in positive degrees. -/
+theorem discConstant_vanishing (M : AddCommGrpCat.{0}) (n : ℕ) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (discSequence M).X₂ (n + 1)) :=
+  TopCat.SingularCochainSheaf.constantSheafCohomology_succ_subsingleton_of_contractible
+    (TopCat.of CutDisc) M cutDisc_locallyContractible n
+
+/-- The connecting map of the boundary sequence of the triangle is bijective in degree one. -/
+theorem discBoundary_bijective (M : AddCommGrpCat.{0}) :
+    Function.Bijective (cohomologyBoundary (discSequence_shortExact M) 1) := by
+  have h1 := discConstant_vanishing M 0
+  have h2 := discConstant_vanishing M 1
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨y, hy⟩ := cohomology_exact_three (discSequence_shortExact M) x hx
+    rw [← hy, @Subsingleton.elim _ h1 y 0, map_zero]
+  · intro z
+    exact cohomology_exact_one (discSequence_shortExact M) z (@Subsingleton.elim _ h2 _ _)
+
+theorem discCoefficientClass_bijective (M : AddCommGrpCat.{0}) :
+    Function.Bijective (discCoefficientClass M) :=
+  (discBoundary_bijective M).comp
+    ((discBoundaryCohomology M).symm.bijective.comp (circleCohomology M).symm.bijective)
+
+/-- The second cohomology of the interior extension on the triangle, with the coordinate
+inverse to the disc coefficient class. -/
+def discInteriorCohomology (M : AddCommGrpCat.{0}) :
+    CategoryTheory.Sheaf.H.{0} (cellInteriorExtension cutDiscInterior M) 2 ≃+ M :=
+  (AddEquiv.ofBijective (discCoefficientClass M) (discCoefficientClass_bijective M)).symm
+
+theorem discInteriorCohomology_class (M : AddCommGrpCat.{0}) (m : M) :
+    discInteriorCohomology M (discCoefficientClass M m) = m :=
+  (AddEquiv.ofBijective (discCoefficientClass M) (discCoefficientClass_bijective M)).symm_apply_apply m
+
+/-- The perimeter is connected: it is the union of three edges, consecutive ones meeting at a
+vertex. -/
+theorem cutCircle_connected : ConnectedSpace CutCircle := by
+  have hrange : ∀ e : Fin 3, _root_.IsConnected (Set.range (cutArc e)) := fun e =>
+    isConnected_range (cutArc e).continuous
+  have hcover : Set.range (cutArc 0) ∪ Set.range (cutArc 1) ∪ Set.range (cutArc 2) = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro z
+    rcases cutCircle_vertex_or_edge z with ⟨i, rfl⟩ | ⟨e, he⟩
+    · fin_cases i
+      · exact Or.inl (Or.inl ⟨0, cutArc_zero 0⟩)
+      · exact Or.inl (Or.inr ⟨0, cutArc_zero 1⟩)
+      · exact Or.inr ⟨0, cutArc_zero 2⟩
+    · obtain ⟨t, _, ht⟩ := exists_orientedCutArc_eq e true z he
+      fin_cases e
+      · exact Or.inl (Or.inl ⟨t, ht⟩)
+      · exact Or.inl (Or.inr ⟨t, ht⟩)
+      · exact Or.inr ⟨t, ht⟩
+  have h01 : (Set.range (cutArc 0) ∩ Set.range (cutArc 1)).Nonempty :=
+    ⟨cutVertex 1, ⟨1, cutArc_one 0⟩, ⟨0, cutArc_zero 1⟩⟩
+  have h12 : ((Set.range (cutArc 0) ∪ Set.range (cutArc 1)) ∩ Set.range (cutArc 2)).Nonempty :=
+    ⟨cutVertex 2, Or.inr ⟨1, cutArc_one 1⟩, ⟨0, cutArc_zero 2⟩⟩
+  have hconn := _root_.IsConnected.union h12 (_root_.IsConnected.union h01 (hrange 0) (hrange 1))
+    (hrange 2)
+  rw [hcover] at hconn
+  exact connectedSpace_iff_univ.mpr hconn
+
+/-- On the triangle, the restriction of constant global sections to the closed complement is
+injective. -/
+theorem discRestriction_zero_injective (M : AddCommGrpCat.{0}) :
+    Function.Injective (CategoryTheory.Sheaf.H.map (discSequence M).g 0) := by
+  rw [injective_iff_map_eq_zero]
+  intro y hy
+  have hD : ConnectedSpace (TopCat.of CutDisc) := inferInstanceAs (ConnectedSpace CutDisc)
+  obtain ⟨m, hm⟩ := cellConstant_global_surjective (TopCat.of CutDisc) M
+    (CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop y)
+  have e1 : (discSequence M).g.hom.app (op ⊤)
+      ((TopCat.ConstantSheaf.unit (TopCat.of CutDisc) M).app (op ⊤) m) = 0 :=
+    (congrArg ((discSequence M).g.hom.app (op ⊤)) hm).trans
+      ((CategoryTheory.Sheaf.H.equiv₀_naturality isTerminalTop (discSequence M).g y).trans
+        ((congrArg (CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop) hy).trans (map_zero _)))
+  have e2 := congrArg (fun ψ => ψ.hom.app (op ⊤)
+    ((TopCat.ConstantSheaf.unit (TopCat.of CutDisc) M).app (op ⊤) m)) (discBoundaryMap_comm M)
+  have e3 : (TopCat.ConstantSheaf.unit (TopCat.of CutCircle) M).app
+      (op ((Opens.map cutBoundaryInclusion).obj ⊤)) m = 0 :=
+    (TopCat.ConstantSheaf.pushforwardHom_app_unit M cutBoundaryInclusion ⊤ m).symm.trans
+      (e2.symm.trans ((congrArg ((discBoundaryMap M).hom.app (op ⊤)) e1).trans (map_zero _)))
+  have hm0 : m = 0 :=
+    TopCat.ConstantSheaf.unit_app_injective (TopCat.of CutCircle) M
+      ((Opens.map cutBoundaryInclusion).obj ⊤) ⟨cutVertex 0, Set.mem_univ _⟩
+      (e3.trans (map_zero _).symm)
+  apply (CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop).injective
+  exact hm.symm.trans ((congrArg _ hm0).trans ((map_zero _).trans (map_zero _).symm))
+
+/-- On the triangle, every global section of the closed-complement sheaf is the restriction of a
+constant section. -/
+theorem discRestriction_zero_surjective (M : AddCommGrpCat.{0}) :
+    Function.Surjective (CategoryTheory.Sheaf.H.map (discSequence M).g 0) := by
+  intro x
+  have hC : ConnectedSpace (TopCat.of CutCircle) := cutCircle_connected
+  have hiso := discBoundaryMap_isIso M
+  let s := CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop x
+  obtain ⟨m, hm⟩ := TopCat.ConstantSheaf.unit_app_surjective (TopCat.of CutCircle) M
+    ((Opens.map cutBoundaryInclusion).obj ⊤) (by
+      change _root_.IsPreconnected (cutBoundaryInclusion ⁻¹' Set.univ)
+      rw [Set.preimage_univ]; exact isPreconnected_univ)
+    ((discBoundaryMap M).hom.app (op ⊤) s)
+  have e2 := congrArg (fun ψ => ψ.hom.app (op ⊤)
+    ((TopCat.ConstantSheaf.unit (TopCat.of CutDisc) M).app (op ⊤) m)) (discBoundaryMap_comm M)
+  have e3 : (discBoundaryMap M).hom.app (op ⊤) ((discSequence M).g.hom.app (op ⊤)
+      ((TopCat.ConstantSheaf.unit (TopCat.of CutDisc) M).app (op ⊤) m)) =
+      (discBoundaryMap M).hom.app (op ⊤) s :=
+    e2.trans ((TopCat.ConstantSheaf.pushforwardHom_app_unit M cutBoundaryInclusion ⊤ m).trans hm)
+  have hinj : Function.Injective ((discBoundaryMap M).hom.app (op ⊤)) := by
+    intro a b hab
+    have hi := ConcreteCategory.congr_hom (congrArg (fun ψ => ψ.hom.app (op ⊤))
+      (@IsIso.hom_inv_id _ _ _ _ (discBoundaryMap M) hiso))
+    exact (hi a).symm.trans ((congrArg _ hab).trans (hi b))
+  have e4 := hinj e3
+  refine ⟨(CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop).symm
+    ((TopCat.ConstantSheaf.unit (TopCat.of CutDisc) M).app (op ⊤) m), ?_⟩
+  refine (CategoryTheory.Sheaf.H.equiv₀_symm_naturality isTerminalTop (discSequence M).g _).trans ?_
+  exact (congrArg _ e4).trans ((CategoryTheory.Sheaf.H.equiv₀ _ isTerminalTop).symm_apply_apply x)
+
+/-- The interior extension on the triangle has cohomology only in degree two. -/
+theorem discInterior_vanishing (M : AddCommGrpCat.{0}) (n : ℕ) (hn : n ≠ 2) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (cellInteriorExtension cutDiscInterior M) n) := by
+  let hS := discSequence_shortExact M
+  rcases n with _ | _ | _ | k
+  · constructor
+    intro x y
+    apply cohomologyMap_f_zero_injective hS
+    apply discRestriction_zero_injective M
+    exact (@cohomologyMap_f_g _ (discSequence M) 0 x).trans
+      (@cohomologyMap_f_g _ (discSequence M) 0 y).symm
+  · constructor
+    intro x y
+    have h1 := discConstant_vanishing M 0
+    have hz : ∀ z : CategoryTheory.Sheaf.H.{0} (discSequence M).X₁ 1, z = 0 := by
+      intro z
+      obtain ⟨w, hw⟩ := cohomology_exact_one hS z (@Subsingleton.elim _ h1 _ _)
+      obtain ⟨v, hv⟩ := discRestriction_zero_surjective M w
+      rw [← hw, ← hv]
+      exact cohomologyBoundary_map_g hS v
+    exact (hz x).trans (hz y).symm
+  · exact absurd rfl hn
+  · constructor
+    intro x y
+    have h3 := discConstant_vanishing M (k + 2)
+    have hcv := circleCohomology_vanishing M (k + 2) (by omega)
+    have hc : Subsingleton (CategoryTheory.Sheaf.H.{0} (discSequence M).X₃ (k + 2)) :=
+      (discBoundaryCohomologyIn M (k + 2)).injective.subsingleton
+    have hz : ∀ z : CategoryTheory.Sheaf.H.{0} (discSequence M).X₁ (k + 3), z = 0 := by
+      intro z
+      obtain ⟨w, hw⟩ := cohomology_exact_one hS z (@Subsingleton.elim _ h3 _ _)
+      rw [← hw, @Subsingleton.elim _ hc w 0, map_zero]
+    exact (hz x).trans (hz y).symm
+
+/-- The coefficient map of the closed-complement sheaves of the triangle. -/
+abbrev discEndpointMap {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    (discSequence M).X₃ ⟶ (discSequence N).X₃ :=
+  (closedComplementSequenceMap cutDiscInterior (cellConstantMap (TopCat.of CutDisc) f)).τ₃
+
+theorem discBoundaryMap_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N) :
+    discEndpointMap f ≫ discBoundaryMap N =
+      discBoundaryMap M ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).map
+        (cellConstantMap (TopCat.of CutCircle) f) := by
+  have he := (discSequence_shortExact M).epi_g
+  apply (cancel_epi (discSequence M).g).mp
+  have h1 : (discSequence M).g ≫ discEndpointMap f =
+      cellConstantMap (TopCat.of CutDisc) f ≫ (discSequence N).g :=
+    (closedComplementSequenceMap cutDiscInterior (cellConstantMap (TopCat.of CutDisc) f)).comm₂₃.symm
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (congrArg (· ≫ discBoundaryMap N) h1).trans ?_
+  refine (Category.assoc _ _ _).trans ?_
+  refine (congrArg (cellConstantMap (TopCat.of CutDisc) f ≫ ·) (discBoundaryMap_comm N)).trans ?_
+  refine (pushforwardHom_coefficient cutBoundaryInclusion f).trans ?_
+  refine Eq.trans ?_ (Category.assoc _ _ _)
+  exact congrArg (· ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).map
+    (cellConstantMap (TopCat.of CutCircle) f)) (discBoundaryMap_comm M).symm
+
+theorem discBoundaryCohomology_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N)
+    (x : CategoryTheory.Sheaf.H.{0} (discSequence M).X₃ 1) :
+    discBoundaryCohomology N (CategoryTheory.Sheaf.H.map (discEndpointMap f) 1 x) =
+      CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1
+        (discBoundaryCohomology M x) := by
+  have h1 : CategoryTheory.Sheaf.H.map (discBoundaryMap N) 1
+      (CategoryTheory.Sheaf.H.map (discEndpointMap f) 1 x) =
+      CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} cutBoundaryInclusion).map
+        (cellConstantMap (TopCat.of CutCircle) f)) 1 (CategoryTheory.Sheaf.H.map (discBoundaryMap M) 1 x) :=
+    (cohomologyMap_comp _ _ 1 x).symm.trans
+      ((congrArg (fun φ => CategoryTheory.Sheaf.H.map φ 1 x) (discBoundaryMap_natural f)).trans
+        (cohomologyMap_comp _ _ 1 x))
+  exact (congrArg (TopCat.FiniteClosedPushforward.cohomologyEquiv cutBoundaryInclusion
+      cutBoundaryInclusion_closedEmbedding.isClosedMap
+      (closedEmbedding_finite_fibres _ cutBoundaryInclusion_closedEmbedding)
+      (cellConstant (TopCat.of CutCircle) N) 1) h1).trans
+    (TopCat.FiniteClosedPushforward.cohomologyEquiv_naturality cutBoundaryInclusion
+      cutBoundaryInclusion_closedEmbedding.isClosedMap
+      (closedEmbedding_finite_fibres _ cutBoundaryInclusion_closedEmbedding)
+      (cellConstantMap (TopCat.of CutCircle) f) 1 _)
+
+/-- The disc coefficient class is natural in the coefficient group. -/
+theorem discCoefficientClass_natural {M N : AddCommGrpCat.{0}} (f : M ⟶ N) (m : M) :
+    CategoryTheory.Sheaf.H.map (cellInteriorMap cutDiscInterior f) 2 (discCoefficientClass M m) =
+      discCoefficientClass N (f m) := by
+  have hc : CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1
+      ((circleCohomology M).symm m) = (circleCohomology N).symm (f m) := by
+    apply (circleCohomology N).injective
+    exact (circleCohomology_natural f _).trans ((congrArg f ((circleCohomology M).apply_symm_apply m)).trans
+      ((circleCohomology N).apply_symm_apply (f m)).symm)
+  have hb : ∀ y, CategoryTheory.Sheaf.H.map (discEndpointMap f) 1 ((discBoundaryCohomology M).symm y) =
+      (discBoundaryCohomology N).symm (CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1 y) := by
+    intro y
+    apply (discBoundaryCohomology N).injective
+    exact (discBoundaryCohomology_natural f _).trans
+      ((congrArg (CategoryTheory.Sheaf.H.map (cellConstantMap (TopCat.of CutCircle) f) 1)
+        ((discBoundaryCohomology M).apply_symm_apply y)).trans
+        ((discBoundaryCohomology N).apply_symm_apply _).symm)
+  have hn := cohomologyBoundary_natural (discSequence_shortExact M) (discSequence_shortExact N)
+    (closedComplementSequenceMap cutDiscInterior (cellConstantMap (TopCat.of CutDisc) f)) 1
+    ((discBoundaryCohomology M).symm ((circleCohomology M).symm m))
+  refine hn.symm.trans ?_
+  refine (congrArg (cohomologyBoundary (discSequence_shortExact N) 1) (hb _)).trans ?_
+  exact congrArg (fun y => cohomologyBoundary (discSequence_shortExact N) 1
+    ((discBoundaryCohomology N).symm y)) hc
 
 end TopCat.Sheaf.OrientedSurface
