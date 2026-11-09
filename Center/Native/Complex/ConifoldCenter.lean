@@ -379,4 +379,123 @@ def decoratedAttachingMap (A : coreAnnulus) : _root_.Center.Native.closedCenter.
 theorem decoratedAnnulus_square (A : coreAnnulus) :
     decoratedAttachingMap A = attachingMap nativeNeighborhood nativeRadii ⟨coreNodeMap A.val,A.property⟩ := rfl
 
+/-- The integral core inside its complexification. -/
+def integralCoreEmbedding : U_V →ₗ[ℤ] CoreSpinor :=
+  { toFun := fun v => v ⊗ₜ[ℤ] (1:ℂ),
+    map_add' := fun v w => TensorProduct.add_tmul v w 1,
+    map_smul' := fun m v => (TensorProduct.smul_tmul' m v 1).symm }
+
+/-- The integer lattice of the core: integral coordinates. -/
+def coreIntegerLattice : Submodule ℤ CoreSpinor where
+  carrier := {s | ∃ z : Fin 2 → ℤ, coreCoordinates s = fun i => (z i : ℂ)}
+  zero_mem' := ⟨0, by rw [map_zero]; funext i; simp⟩
+  add_mem' := by
+    rintro a b ⟨z, hz⟩ ⟨w, hw⟩
+    exact ⟨z + w, by rw [map_add, hz, hw]; funext i; simp⟩
+  smul_mem' := by
+    rintro m a ⟨z, hz⟩
+    refine ⟨m • z, ?_⟩
+    rw [map_zsmul, hz]; funext i; simp
+
+theorem integralCore_coordinates (v : U_V) : coreCoordinates (integralCoreEmbedding v) = fun i => ((basisV.repr v i : ℤ) : ℂ) := by
+  funext i
+  show coreCoordinates (v ⊗ₜ[ℤ] (1:ℂ)) i = _
+  rw [coreCoordinates_tmul, mul_one]
+
+/-- The integral core in the integer lattice. -/
+def coreIntegralMap : U_V →ₗ[ℤ] coreIntegerLattice where
+  toFun v := ⟨integralCoreEmbedding v, ⟨fun i => basisV.repr v i, integralCore_coordinates v⟩⟩
+  map_add' v w := Subtype.ext (map_add integralCoreEmbedding v w)
+  map_smul' m v := Subtype.ext (map_smul integralCoreEmbedding m v)
+
+theorem coreIntegralMap_val (v : U_V) : (coreIntegralMap v).val = integralCoreEmbedding v := rfl
+
+theorem coreIntegralMap_bijective : Function.Bijective coreIntegralMap := by
+  constructor
+  · intro v w h
+    have h1 : coreCoordinates (integralCoreEmbedding v) = coreCoordinates (integralCoreEmbedding w) := by
+      rw [← coreIntegralMap_val, ← coreIntegralMap_val, h]
+    rw [integralCore_coordinates, integralCore_coordinates] at h1
+    apply basisV.repr.injective
+    ext i
+    exact_mod_cast congrFun h1 i
+  · intro s
+    obtain ⟨z, hz⟩ := s.property
+    refine ⟨basisV.equivFun.symm z, Subtype.ext (coreCoordinates.injective ?_)⟩
+    rw [coreIntegralMap_val, integralCore_coordinates, hz]
+    funext i
+    rw [← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply]
+
+/-- The integral core is the integer lattice. -/
+def coreIntegralIso : U_V ≃ₗ[ℤ] coreIntegerLattice := LinearEquiv.ofBijective coreIntegralMap coreIntegralMap_bijective
+
+theorem coreIntegralIso_value (v : U_V) : (coreIntegralIso v).val = integralCoreEmbedding v := rfl
+
+theorem coreIntegralIso_basis (i : Fin 2) : (coreIntegralIso (basisV i)).val = coreBasis i := by
+  rw [coreIntegralIso_value, coreBasis_tmul]; rfl
+
+/-- The real structure of the core. -/
+abbrev coreRealModule : Module ℝ CoreSpinor := Module.compHom CoreSpinor (algebraMap ℝ ℂ)
+
+attribute [instance] coreRealModule
+
+theorem coreReal_smul (r : ℝ) (s : CoreSpinor) : r • s = (r : ℂ) • s := rfl
+
+/-- The real plane of the core: real coordinates. -/
+def coreRealPlane : Submodule ℝ CoreSpinor where
+  carrier := {s | ∀ i, (coreCoordinates s i).im = 0}
+  zero_mem' := fun i => by simp
+  add_mem' := fun ha hb i => by simp [ha i, hb i]
+  smul_mem' := fun r s hs i => by
+    rw [coreReal_smul, map_smul, Pi.smul_apply, smul_eq_mul, Complex.mul_im, hs i]
+    simp
+
+/-- The integral core in the real plane. -/
+def integralRealEmbedding (v : U_V) : coreRealPlane :=
+  ⟨integralCoreEmbedding v,fun i => by simp [integralCore_coordinates]⟩
+
+theorem coreIntegral_discrete : DiscreteTopology (range integralRealEmbedding) ∧
+    Submodule.span ℝ (range integralCoreEmbedding) = coreRealPlane := by
+  refine ⟨?_, ?_⟩
+  · refine DiscreteTopology.of_forall_le_dist one_pos fun x y hxy => ?_
+    obtain ⟨_, ⟨v, rfl⟩⟩ := x
+    obtain ⟨_, ⟨w, rfl⟩⟩ := y
+    have hvw : v ≠ w := fun h => hxy (by subst h; rfl)
+    obtain ⟨i, hi⟩ : ∃ i, basisV.repr v i ≠ basisV.repr w i := by
+      by_contra hc; push Not at hc
+      exact hvw (basisV.repr.injective (Finsupp.ext hc))
+    rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm]
+    show (1:ℝ) ≤ ‖integralCoreEmbedding v - integralCoreEmbedding w‖
+    have hn : ‖integralCoreEmbedding v - integralCoreEmbedding w‖ =
+        ‖coreEuclidean (integralCoreEmbedding v - integralCoreEmbedding w)‖ := rfl
+    rw [hn]
+    have hc : ‖(coreEuclidean (integralCoreEmbedding v - integralCoreEmbedding w)) i‖ ≤
+        ‖coreEuclidean (integralCoreEmbedding v - integralCoreEmbedding w)‖ := PiLp.norm_apply_le _ i
+    refine le_trans ?_ hc
+    have he : (coreEuclidean (integralCoreEmbedding v - integralCoreEmbedding w)) i =
+        ((basisV.repr v i - basisV.repr w i : ℤ) : ℂ) := by
+      show coreCoordinates (integralCoreEmbedding v - integralCoreEmbedding w) i = _
+      rw [map_sub, Pi.sub_apply, integralCore_coordinates, integralCore_coordinates]
+      push_cast; ring
+    rw [he, Complex.norm_intCast]
+    exact_mod_cast Int.one_le_abs (sub_ne_zero.2 hi)
+  · apply le_antisymm
+    · rw [Submodule.span_le]
+      rintro _ ⟨v, rfl⟩
+      exact (integralRealEmbedding v).property
+    · intro s hs
+      have hsum : s = ∑ i, ((coreCoordinates s i).re : ℝ) • integralCoreEmbedding (basisV i) := by
+        apply coreCoordinates.injective
+        funext j
+        rw [map_sum, Finset.sum_apply]
+        simp only [coreReal_smul, map_smul, Pi.smul_apply, integralCore_coordinates, Module.Basis.repr_self,
+          Finsupp.single_apply, smul_eq_mul]
+        rw [Finset.sum_eq_single j]
+        · simp only [↓reduceIte, Int.cast_one, mul_one]
+          exact Complex.ext (by simp) (by simp [hs j])
+        · intro b _ hb; simp [hb]
+        · intro h; exact absurd (Finset.mem_univ j) h
+      rw [hsum]
+      exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨basisV i, rfl⟩)
+
 end Center.Native.Complex.ConifoldEdge

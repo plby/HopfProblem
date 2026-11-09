@@ -596,6 +596,29 @@ Proof-route notes: this reuses the landed core of `ProjectorExchangeCore`: `nati
 `orientationV_sign`. The only new identity, `n² = 0`, is checked on the matrix through
 `toMatrixAlgEquiv`.
 
+### B29 — N29a–N29k → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED)
+
+Outputs (58): the complexified core `CoreSpinor` … `coreIntegral_discrete`. `ConifoldCenter`
+imports `Lib.LinearAlgebra.TensorProduct.RightComplexification` (ledger import list). Build:
+`Build completed successfully`. Signature comparison: 52/52 pass. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 58.
+
+Proof-route notes:
+- The coordinates, extended basis, dual extension and tensor evaluation specialize B28F at
+  `basisV`. The north and south tensor formulas expand by bilinearity into matrix units.
+- The core node, line and column resolution are homeomorphic to the node, `ℙ¹` and the column
+  resolution:
+  - the matrix map is an isometry for the induced norm;
+  - the projective map of the coordinate isomorphism is continuous for both quotient topologies;
+  - ranges and lines correspond through `Submodule.map_le_map_iff_of_injective`.
+- `coreColumnAtlas` is the pulled-back atlas, so `coreIncidenceIso` is biholomorphic by transport.
+- The decorated neighbourhood map is the native neighbourhood map composed with this
+  identification. Its height square is the node-height clause of `nativeChartRadius`.
+- The Hilbert–Schmidt norm is `Matrix.frobenius_norm_def`.
+- The integral lattice is the image of `v ↦ v ⊗ 1`. It is discrete because distinct points differ
+  by at least `1` in an integral coordinate. It spans the real plane over `ℝ` by its real
+  coordinates.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
