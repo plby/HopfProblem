@@ -636,6 +636,10 @@ import Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.SurfaceTop
+import Lib.Topology.Sheaves.Cohomology.OpenClosedSequence
+import Lib.Topology.Sheaves.Cohomology.ShortExactTopCokernel
+import Lib.Topology.Sheaves.Cohomology.CutCellModels
+import Lib.Topology.Sheaves.Cohomology.CutCellCohomology
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact
@@ -782,6 +786,7 @@ import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Lib.AlgebraicTopology.SingularHomology.TorusPascalCoordinates
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 import Lib.AlgebraicTopology.SingularCochains.TorusCup
 import Lib.AlgebraicTopology.SingularCochains.CoefficientIso

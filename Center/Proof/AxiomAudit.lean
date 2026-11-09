@@ -6713,7 +6713,7 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.nearbyMiddleCohomology
 #check @Center.Native.ForwardPage.middleColumn_subsingleton
 #print axioms Center.Native.ForwardPage.middleColumn_subsingleton
-/-! ## `Center.Native.ForwardTorusMarking` (forward-page N06b; coordinates_1–3 returned) -/
+/-! ## `Center.Native.ForwardTorusMarking` (forward-page N06b; coordinates_1–3 re-indexed by `Fin.rev`) -/
 #check @Center.Native.ForwardPage.torusCoefficientEquiv
 #print axioms Center.Native.ForwardPage.torusCoefficientEquiv
 #check @Center.Native.ForwardPage.markedExteriorCohomology
@@ -6726,6 +6726,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedTorusEvaluation_subtorus
 #check @Center.Native.ForwardPage.markedTorusVector
 #print axioms Center.Native.ForwardPage.markedTorusVector
+#check @Center.Native.ForwardPage.markedTorusEvaluation_coordinates_1
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation_coordinates_1
+#check @Center.Native.ForwardPage.markedTorusEvaluation_coordinates_2
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation_coordinates_2
+#check @Center.Native.ForwardPage.markedTorusEvaluation_coordinates_3
+#print axioms Center.Native.ForwardPage.markedTorusEvaluation_coordinates_3
 /-! ## `Center.Native.ForwardClutching` (forward-page N22) -/
 #check @Center.Native.ForwardPage.markedCharacterClasses
 #print axioms Center.Native.ForwardPage.markedCharacterClasses

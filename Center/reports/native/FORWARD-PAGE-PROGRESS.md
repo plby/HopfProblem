@@ -538,3 +538,23 @@ node). A line under Done without a hash is the commit that carries it.
   `constantSheafCohomologyIsoSingular` route), on which `regularSectionsEquivInt` and hence `regularRestriction` /
   `sourceCoordinate` are built. No predecessor (N03*, N04, N10, N10b, N16, N18b, N18c, N19, N20, N22) and no landed
   declaration supplies this compatibility, and the record's hypotheses `hinj hrange hstalk hO hN` do not imply it.
+# Fixed cut A — 2026-11-09T10:03:33+01:00
+Branch `seat/stage6-fixed-cut-A` from center/native @ `00010019a` (verified at start). Ledger FP
+`d7c397ed533073a657a27db04997d75148745c8d5c76612f24b496e18a866c81`, HR
+`f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (both verified at start). Records:
+`grep -n '^### R13-F0'` … `'^### R13-F2b'`, `'^### N06c'`, `'^### N06b'` in the FP ledger. Mathematics: memo R13 §3.5
+with its Stage-2 review §3; textbook P012b/P012c. Order: B-R13-F0, B-R13-F1, B-R13-F2a, B-R13-F2b, N06c, N06b.
+Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/gen_probe.py`.
+- B-R13-F0 (13/13 outputs, `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean`, registered in `Lib.lean`): 4f869821
+- B-R13-F1 (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean`, registered in `Lib.lean`): dc27c06d
+- B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`): b5e52aaa
+- B-R13-F2b (16/16 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellCohomology.lean`, registered in `Lib.lean`),
+  in two commits: 0ea946bf (arcs and circle coordinate) and the following one (reversal sign, naturality,
+  vanishing, disc)
+- N06c (3/3 outputs, `Lib/AlgebraicTopology/SingularHomology/TorusPascalCoordinates.lean`, registered in `Lib.lean`)
+- N06b (3/3 re-indexed outputs `markedTorusEvaluation_coordinates_1/_2/_3`, `Center/Native/ForwardTorusMarking.lean`)
+- N06b commit: b3472e5f; N06c commit: f156da73; F2b second commit: 0ee5cfea
+- comprehensive gate green at b3472e5f; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Fixed cut A"
+- nothing
+- nothing in part A; parts B/C (F3a–F6, N11/N11a, HR adapters, Unused sweep) belong to other seats
+- nothing

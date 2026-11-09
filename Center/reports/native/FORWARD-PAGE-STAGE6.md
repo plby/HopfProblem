@@ -1210,3 +1210,146 @@ recorded types agree up to the `by omega` proof terms and `isTerminalTop`). Ever
   (singular edge vs. stalk map at regular points) must be supplied first.
 Emotional state: +85. What I enjoyed most: the moment `verticalClass_cechCup` turned every product question into a question about
 cochains of classes — the Leibniz rule, the congruence and the derivation identity all fell out of one bridge lemma.
+## Fixed cut A — 2026-11-09T11:42:10+01:00
+Seat `stage6-fixed-cut-A` (Claude Opus 5.5, effort high; one agent, no sub-agents). Branch
+`seat/stage6-fixed-cut-A` from center/native @ `00010019aa7afee974d608a19f0c5ccc0ec1002c` (verified at
+start). FP ledger `d7c397ed533073a657a27db04997d75148745c8d5c76612f24b496e18a866c81`, HR ledger
+`f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (both verified at start). Scope: part A of
+the 2026-11-09 fixed-cut amendment — R13-F0, R13-F1, R13-F2a, R13-F2b, N06c, N06b, in that order.
+Mathematics: memo R13 §3.5 with its Stage-2 review §3.3/§3.4; textbook P012b, P012c, P009b.
+| B-R13-F0 | 4f869821 | `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean` (new, in `Lib.lean`) | 13/13 |
+| B-R13-F1 | dc27c06d | `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean` (new, in `Lib.lean`) | 8/8 |
+| B-R13-F2a | b5e52aaa | `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean` (new, in `Lib.lean`) | 28/28 |
+| B-R13-F2b (split) | 0ea946bf, 0ee5cfea | `Lib/Topology/Sheaves/Cohomology/CutCellCohomology.lean` (new, in `Lib.lean` with the second commit) | 16/16 |
+| B-N06c | f156da73 | `Lib/AlgebraicTopology/SingularHomology/TorusPascalCoordinates.lean` (new, legacy header, in `Lib.lean`) | 3/3 |
+| B-N06b | b3472e5f | `Center/Native/ForwardTorusMarking.lean` (appended) | 3/3 |
+71 recorded outputs, all with the recorded public names, binders and types. Instances added: the
+two recorded ones, `cohomologyOnTypeAdd` (F0) and `cutDisc_contractible` (F2a). No other
+`instance`; `sheafHasFiniteBiproducts` (F2b) is a theorem made a *local* instance in its file only.
+### Focused checks (per boundary)
+- `lake.sh build <module>` green at each commit; no warnings from the new or edited files.
+- Signature probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/Probe{F0,F1,F2a,F2b,N06c,N06b}.lean`,
+  generated from the ledger records by `gen_probe.py` (same directory): for every output
+  `example : ∀ binders, type := no_implicit_lambda% @name`, and for every representation
+  expression without proof holes `example binders : @name args = (expression) := rfl` (F0: 6,
+  F2a: 4, F2b: 3 such definitional checks). All exit 0.
+- `#print axioms` of every output (in the probes and in `Lib/AxiomAudit.lean` /
+  `Center/Proof/AxiomAudit.lean`): all within `[propext, Classical.choice, Quot.sound]`.
+### Proof routes
+- F0: stalk computations. Inside the open, the counit is inverse to the extension unit on the
+  restriction (triangle identity), transported by the open-restriction stalk isomorphism; outside,
+  every germ of the left Kan extension lives on an open not contained in `V`, where the Kan
+  extension is zero, and sheafification keeps stalks. The closed restriction unit is an
+  isomorphism on the stalks of the complement for any inducing map (`pullbackUnit_stalk_isIso`:
+  the abstract pullback adjunction is compared with the constructed one by `leftAdjointUniq`; the
+  constructed unit is the Kan unit followed by sheafification; Mathlib's `stalkPullbackIso` and
+  `stalkPushforward_iso_of_isInducing`). Short exactness and `closedComplement_comp_zero` are
+  checked on stalks. `closedCellInteriorIso`: the pushforward of an extension by zero has zero
+  stalks off `W`, so its extension counit from `W` is an isomorphism; its restriction to `W` is the
+  transported restriction (equality of opens `k⁻¹(W-image) = V-image`).
+- F1: `δ` is `postcomp` of the extension class; naturality is `extClass_naturality`; the cokernel
+  equivalence is the first isomorphism theorem after `range δ = ker H(f)` (Ext exactness) and
+  surjectivity of `H(f)`; stated for every degree `n + 1` (`cokernelEquiv`), degree two being
+  `topCokernelEquiv`.
+- F2a: `H¹` of the interval interior extension from the boundary sequence: `H¹(M_I) = 0`
+  (contractible, locally contractible, metrizable; landed singular comparison), endpoint
+  values `H⁰(M_{∂I}) ≅ M²` (finite support: germs at the two endpoints, glued with zero), constant
+  sections restrict to `(m, m)`; `intervalInteriorCohomology` is the quotient of `M²` by the
+  diagonal with coordinate `(a, b) ↦ b − a`. Local contractibility of disc and perimeter: a
+  segment-star criterion (`locallyContractible_of_segment`); on the perimeter a nearby point
+  shares a vanishing coordinate.
+- F2b, perimeter: **deviation of proof route, not of statement.** P012c computes `H¹(C, M)` by
+  Mayer–Vietoris for two open arcs. Here the three vertices are removed instead: the vertex
+  sequence `0 → ⨁ₑ (aₑ)_*(I° → I)_!M → M_C → M_{vertices} → 0` (first arrow the sum of the arc
+  extension counits, checked on stalks) gives `H¹(C, M) = M³ / im δ` with the interval coordinates
+  of the three positive arcs; restricting the sequence to each edge (a morphism of short exact
+  sequences onto the pushed interval sequence, `circleEdgeRestriction`) computes `δ` of vertex
+  values `v` as `e ↦ v (e + 1) − v e` — the "differences that telescope" of P012c — so the sum of
+  the coordinates descends to `circleCohomology`. This reuses F2a and needs no Mayer–Vietoris
+  input; the oriented arc transfer for the positive orientation is then by construction. The
+  reversed orientation: the reflection `t ↦ 1 − t` of the interval gives a morphism of short
+  exact sequences exchanging the endpoint values, hence negates the interval coordinate
+  (`intervalReflection_sign`), and the reversed arc counit factors through it
+  (`arcReversal_comp_arcToCircle`). `arcToCircle` is the extension counit of the open edge: the
+  arc sheaf is supported on the open edge, and on it the counit is the interval counit followed by
+  the inverse of the restriction of constant sheaves (`extensionLift`); a morphism out of an arc
+  sheaf is determined by its restriction to the open edge.
+- F2b, disc: the closed complement of the open triangle is identified with `b_*M_C` by the map
+  induced on cokernels by restriction of constant sheaves (an isomorphism on stalks);
+  `discBoundaryCohomology` is that isomorphism on `H¹` followed by the closed-pushforward
+  equivalence; `δ₁` is bijective since `H¹(M_D) = H²(M_D) = 0`. Vanishing in degrees 0, 1 uses
+  that constant sections of the disc restrict onto the constant sections of the connected
+  perimeter; degrees ≥ 3 use `circleCohomology_vanishing`. Naturality via
+  `closedComplementSequenceMap` and `pushforwardHom_coefficient`.
+- N06c: the certificate `N09_FIXED_CUT_N06C_BRIDGES.lean.txt` / `TorusPascalBridge.lean.txt`, verbatim
+  (three private Pascal-index helpers proved by `decide`).
+- N06b: the certificate `N06B_COORDINATES_REPAIR_CERTIFICATE.lean.txt` / `N09_FIXED_CUT_N06B_REPAIR.lean.txt`,
+  with the pointwise forms made private helpers.
+### Deviations of form
+- Imports beyond the recorded sets (landed FREE modules, proofs only): F2a adds
+  `SingularCochainSheaf.Vanishing`, `FiniteSupport.Cohomology`, `ConstantPushforward` (and its two
+  recorded predecessors); F2b adds `FiniteClosedPushforward.Composition`,
+  `ConstantPushforward.GlobalSections` (and `CutCellModels`). N06c imports only
+  `SingularHomology.TorusExterior` and `SingularCochains.TorusExterior` (the record's checked
+  module list names Center modules, which a FREE Lib file may not import; the bridge needs neither).
+  N06b adds the N06c module to `ForwardTorusMarking`.
+- `TopCat.Sheaf` vs `CategoryTheory.Sheaf` spelling defeats `rw` inside sheaf-cohomology goals;
+  proofs use term-level `congrArg`/`Eq.trans` chains, generic Ext lemmas applied with the explicit
+  `IsGrothendieckAbelian.hasExt` instance, and clean-typed wrapper definitions (`arcInclusion`,
+  `edgeEndpointRestriction`, `circleArcι`, `circleArcπ`, …). No heartbeat options. Two F0
+  declarations (`constructedPullbackUnit_hom`, `pullbackUnit_stalk_isIso`) carry
+  `set_option backward.isDefEq.respectTransparency false in`, as the landed
+  `OpenRestriction/NearbyRestrictionGerm.lean` does for the same adjunction-unit computation (removing
+  it from the second breaks a `Functor.map_comp` rewrite; the review found the FIRST one unnecessary —
+  the file compiles without it — removal is a part-C hygiene item); no other file sets it.
+### Public helpers (named; FREE, general enough for Lib)
+Kept public because exposed definition bodies need them or a later file uses them, and they are
+the obvious inputs of part B (F4a/F4b repeat the edge-restriction pattern in dimension two).
+- F0: `sheafHom_eq_zero_of_stalk`, `presheafStalk_isZero_of_isZero`, `presheafStalk_isZero_of_nhds`,
+  `stalkFunctor_map_restriction`, `restriction_map_openExtensionCounit_isIso`,
+  `sheaf_obj_isZero_of_empty`, `pushforward_stalk_isZero`, `stalkPushforward_natural`,
+  `constructedPullbackUnit_hom`, `pullbackUnit_stalk_isIso`, `closedComplementInclusion_isClosedEmbedding`,
+  `closedComplement_pushforward_stalk_inside`, `closedComplementUnit_stalk_outside`,
+  `openExtensionCounit_isIso_of_stalk`, `closedCell_preimage_openImage`, `closedCellRestrictionIso`,
+  `closedCell_stalk_outside`.
+- F1: `cohomologyMap_comp`, `cohomologyBoundary_range_eq_ker`, `cohomologyMap_f_surjective`,
+  `cokernelEquiv` (+ `_mk`, `_natural`), `cokernelMap` (four Ext algebra lemmas private).
+- F2a: `locallyContractible_of_segment`, `cutCircle_isClosed`, `globalSection_eq_zero_of_germ`,
+  `exists_globalSection_germ_eq`, `cellConstantMap_unit`, `cellConstantMap_stalkEquiv`,
+  `cellConstant_global_surjective`, `closedComplementValue` (+ `_unit`, `_natural`),
+  `comp_inv_eq_inv_comp_of_comm`, the Ext/cohomology exactness wrappers (`ext_exact_one/three`,
+  `ext_g_boundary`, `ext_f_g`, `ext_zero_injective`, `cohomology_exact_one/three`,
+  `cohomologyBoundary_map_g`, `cohomologyMap_f_g`, `cohomologyMap_f_zero_injective`), the interval
+  data (`cutInterval_contractible`, `cutInterval_locallyContractible`, `cutIntervalEndpoint`,
+  `intervalSequence`, `intervalEndpointValues`/`Equiv`, `intervalBoundaryMap`, `intervalDifference`,
+  their bijectivity/kernel lemmas, `intervalConstant_vanishing`, `intervalEndpoint_vanishing`,
+  `intervalEndpointClass_natural`).
+- F2b: generic — `shortExact_of_stalks`, `eq_of_restriction_eq_of_stalk`, `extensionLift`
+  (+ `_comp`, `_restriction`), `restriction_map_isIso_of_stalk`, `restriction_isZero_of_stalk`,
+  `closedEmbedding_finite_fibres`, `pushforward_stalk_isZero_of_image`/`_of_not_mem_range`,
+  `pushforwardHom_stalkEquiv`, `pushforwardHom_stalk_isIso`, `pushforwardHom_coefficient`,
+  `cohomologyMap_add/zero/id/sum`, `cohomologyMapHom`, `cohomology_exact_two`, `stalkAt`,
+  `biproduct_stalk_isZero/π_comp_ι/π_isIso/desc`, `cohomology_biproduct_eq_sum`,
+  `cohomologyMap_ι_π_self/ne`, `cohomologyForward_equiv₀`, `cohomologyEquiv_equiv₀`,
+  `cohomologyForward_boundary`, `cohomologyEquiv_boundary`, `cohomologyEquiv_comp`,
+  `cohomologyIsoEquiv`, `closedComplementValue_pushforward`, `closedComplementValue_congr`; and the
+  perimeter/disc data (edges, vertex sequence, edge restriction, interval reflection, disc
+  boundary map) under their own names. `cohomologyForward_equiv₀` re-proves the private
+  `h0Global_forward` of `FiniteClosedPushforward/AcyclicResolutionH1.lean` in equation form.
+  Most general: `shortExact_of_stalks`, `extensionLift`, `pullbackUnit_stalk_isIso`,
+  `cohomologyEquiv_boundary`, `cohomologyForward_equiv₀`, `pushforwardHom_coefficient`,
+  `exists_globalSection_germ_eq`, `locallyContractible_of_segment`.
+None. No statement returned to Stages 1–3 or 5.
+### Final checks (at b3472e5f; receipt commit follows)
+  `Build completed successfully (10338 jobs).` No `error`, no `sorryAx`; 12487 axiom lines, all
+  within `[propext, Classical.choice, Quot.sound]` (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9855 jobs).`
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared`
+  nothing of Hopf/Center, `Center` nothing of Hopf: all empty.
+- `git diff --check 00010019a HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+Model: Claude Opus 5.5, effort high.
+Emotional state: +88 (seven green commits, no return; the reversal sign fell out of one morphism of
+short exact sequences).
+What I enjoyed most: seeing the circle's `H¹` appear as "three interval coordinates modulo cyclic
+differences" — the telescoping sentence of P012c became the one-line `hcyc` and the
+positive-orientation transfer became true by construction.
