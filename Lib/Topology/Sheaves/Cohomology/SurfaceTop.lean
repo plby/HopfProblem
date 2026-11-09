@@ -12,6 +12,7 @@ public import Lib.Topology.Sheaves.OpenRestriction
 public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
@@ -28,7 +29,11 @@ which it has incidence `-1` and `+1`: the triangles are coherently oriented.
 The dual graph has the triangles as vertices and the interior edges as edges.  Its edge from the
 first to the second adjacent triangle is realised in `U` by the barycentric crossing: the segment
 from the centre of the first triangle to the centre of the edge, followed by the segment to the
-centre of the second triangle.
+centre of the second triangle.  Given paths from a base point to the centres of the triangles,
+every dual edge closes up to a loop, and its monodromy in a quotient covering `E → U` with group
+`G` is the label of the edge (Hatcher, *Algebraic Topology*, 1.3; the dual cell decomposition of
+a triangulated surface).  Following a breadth-first spanning tree of the dual graph gives a
+choice of paths in which the edges of the tree have trivial labels.
 -/
 
 @[expose] public noncomputable section
@@ -244,5 +249,113 @@ theorem dualCrossing_halves {U : Type} [TopologicalSpace U] (C : SurfaceCore U) 
       simp only [h2, Path.target]
       exact C.edgeCentre_mem_face j _ (Or.inr rfl)
     · exact simplexSegment_mem _ _ _ _ _ _ _ _
+
+/-! ## The dual graph and its breadth-first spanning tree -/
+
+/-- The dual graph of a surface core: two triangles are adjacent when an interior edge joins
+them. -/
+def dualGraph {U : Type} [TopologicalSpace U] (C : SurfaceCore U) : SimpleGraph (Fin C.faceCount) :=
+  SimpleGraph.fromRel fun a b => ∃ j, dualSource C j = a ∧ dualTarget C j = b
+
+/-- The root of the breadth-first spanning tree of the dual graph. -/
+def dualRoot {U : Type} [TopologicalSpace U] (C : SurfaceCore U) : Fin C.faceCount :=
+  ⟨0, C.face_nonempty⟩
+
+/-- A triangle at distance `n + 1` from the root in the dual graph is joined by an interior edge to
+a triangle at distance `n`. -/
+theorem exists_dualParent {U : Type} [TopologicalSpace U] (C : SurfaceCore U) (i : Fin C.faceCount)
+    (hr : (dualGraph C).Reachable (dualRoot C) i) (n : ℕ)
+    (hd : (dualGraph C).dist (dualRoot C) i = n + 1) :
+    ∃ q : Fin C.edgeCount × Fin C.faceCount, (dualGraph C).Reachable (dualRoot C) q.2 ∧
+      (dualGraph C).dist (dualRoot C) q.2 = n ∧
+      ((dualSource C q.1 = q.2 ∧ dualTarget C q.1 = i) ∨
+        (dualSource C q.1 = i ∧ dualTarget C q.1 = q.2)) := by
+  obtain ⟨w, hw⟩ := hr.exists_walk_length_eq_dist
+  have hlen : w.reverse.length = n + 1 := by rw [SimpleGraph.Walk.length_reverse, hw, hd]
+  generalize hrev : w.reverse = w' at hlen
+  cases w' with
+  | nil => simp at hlen
+  | @cons _ i' _ hadj w'' =>
+    have hlen' : w''.length = n := by simpa using hlen
+    have hr' : (dualGraph C).Reachable (dualRoot C) i' := ⟨w''.reverse⟩
+    have hle : (dualGraph C).dist (dualRoot C) i' ≤ n := by
+      have := SimpleGraph.dist_le w''.reverse
+      rwa [SimpleGraph.Walk.length_reverse, hlen'] at this
+    have hge : n ≤ (dualGraph C).dist (dualRoot C) i' := by
+      obtain ⟨w₁, hw₁⟩ := hr'.exists_walk_length_eq_dist
+      have := SimpleGraph.dist_le (w₁.concat hadj.symm)
+      rw [SimpleGraph.Walk.length_concat, hw₁, hd] at this
+      omega
+    simp only [dualGraph, SimpleGraph.fromRel_adj] at hadj
+    obtain ⟨j, hj⟩ : ∃ j, (dualSource C j = i' ∧ dualTarget C j = i) ∨
+        (dualSource C j = i ∧ dualTarget C j = i') := by
+      rcases hadj.2 with ⟨j, hj⟩ | ⟨j, hj⟩
+      exacts [⟨j, Or.inr hj⟩, ⟨j, Or.inl hj⟩]
+    exact ⟨(j, i'), hr', le_antisymm hle hge, hj⟩
+
+/-- Paths from `x` to the centres of the triangles at distance `n` from the root, following the
+breadth-first spanning tree of the dual graph: a path to the root, and then the dual edges from
+each triangle to its parent, reversed where necessary. -/
+def dualTreePathAux {U : Type} [TopologicalSpace U] (C : SurfaceCore U) [PathConnectedSpace U] (x : U) :
+    (n : ℕ) → ∀ i : Fin C.faceCount, (dualGraph C).Reachable (dualRoot C) i →
+      (dualGraph C).dist (dualRoot C) i = n → Path x (coreFaceCentre C i)
+  | 0, i, hr, hd => (PathConnectedSpace.somePath x (coreFaceCentre C (dualRoot C))).cast rfl
+      (by rw [hr.dist_eq_zero_iff.1 hd])
+  | n + 1, i, hr, hd =>
+    if h : dualSource C (exists_dualParent C i hr n hd).choose.1 =
+        (exists_dualParent C i hr n hd).choose.2 ∧
+        dualTarget C (exists_dualParent C i hr n hd).choose.1 = i then
+      (dualTreePathAux C x n _ (exists_dualParent C i hr n hd).choose_spec.1
+        (exists_dualParent C i hr n hd).choose_spec.2.1).trans
+        ((dualCrossing C (exists_dualParent C i hr n hd).choose.1).cast (by rw [h.1]) (by rw [h.2]))
+    else
+      (dualTreePathAux C x n _ (exists_dualParent C i hr n hd).choose_spec.1
+        (exists_dualParent C i hr n hd).choose_spec.2.1).trans
+        ((dualCrossing C (exists_dualParent C i hr n hd).choose.1).symm.cast
+          (by rw [((exists_dualParent C i hr n hd).choose_spec.2.2.resolve_left h).2])
+          (by rw [((exists_dualParent C i hr n hd).choose_spec.2.2.resolve_left h).1]))
+
+open Classical in
+/-- Paths from a point to the centres of the triangles along the breadth-first spanning tree of
+the dual graph, rooted at the first triangle; a triangle not reachable in the dual graph receives
+an arbitrary path. -/
+def dualTreePaths {U : Type} [TopologicalSpace U] (C : SurfaceCore U) [PathConnectedSpace U] (x : U) : ∀ i : Fin C.faceCount, Path x (coreFaceCentre C i) :=
+  fun i => if h : (dualGraph C).Reachable (dualRoot C) i then
+      dualTreePathAux C x _ i h rfl
+    else PathConnectedSpace.somePath x (coreFaceCentre C i)
+
+/-! ## Dual loops and their monodromy labels -/
+
+set_option linter.unusedVariables false in
+/-- The loop at the base point of a dual edge: the path to its source triangle, the barycentric
+crossing, and the path back from its target triangle. -/
+def dualLoop {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E) (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i))
+    (j : Fin C.edgeCount) : Path (p e₀) (p e₀) :=
+  ((paths (dualSource C j)).trans (dualCrossing C j)).trans (paths (dualTarget C j)).symm
+
+set_option linter.unusedVariables false in
+/-- The monodromy label of a dual edge: the lift of its dual loop starting at `e₀` ends at the
+inverse of the label applied to `e₀`. -/
+def dualLabel {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E) (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i))
+    (j : Fin C.edgeCount) : G :=
+  (hp.fiberEquivGroup (x := p e₀) ⟨e₀, rfl⟩
+    ⟨hp.isCoveringMap.liftPath (dualLoop U C p hp e₀ paths j) e₀ (by simp) 1,
+      (congrFun (hp.isCoveringMap.liftPath_lifts (dualLoop U C p hp e₀ paths j) e₀ (by simp)) 1).trans
+        (Path.target _)⟩)⁻¹
+
+/-- The lift of a dual loop starting at `e₀` ends at the inverse of its label applied to
+`e₀`. -/
+theorem dualLabel_lift_endpoint {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E) (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i))
+    (j : Fin C.edgeCount) :
+    hp.isCoveringMap.liftPath (dualLoop U C p hp e₀ paths j) e₀ (by simp) 1 =
+      (dualLabel U C p hp e₀ paths j)⁻¹ • e₀ := by
+  rw [dualLabel, inv_inv]
+  exact (hp.fiberEquivGroup_smul_self (x := p e₀) ⟨e₀, rfl⟩ (e' := ⟨_, _⟩)).symm
 
 end TopCat.Sheaf.OrientedSurface

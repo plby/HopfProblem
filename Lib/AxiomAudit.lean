@@ -18759,3 +18759,19 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
 #check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
 #print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#check @TopCat.Sheaf.OrientedSurface.dualGraph
+#print axioms TopCat.Sheaf.OrientedSurface.dualGraph
+#check @TopCat.Sheaf.OrientedSurface.dualRoot
+#print axioms TopCat.Sheaf.OrientedSurface.dualRoot
+#check @TopCat.Sheaf.OrientedSurface.exists_dualParent
+#print axioms TopCat.Sheaf.OrientedSurface.exists_dualParent
+#check @TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#check @TopCat.Sheaf.OrientedSurface.dualTreePaths
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePaths
+#check @TopCat.Sheaf.OrientedSurface.dualLoop
+#print axioms TopCat.Sheaf.OrientedSurface.dualLoop
+#check @TopCat.Sheaf.OrientedSurface.dualLabel
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
