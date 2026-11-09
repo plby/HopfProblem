@@ -18866,3 +18866,20 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.projectiveConjugation
 #check @ComplexGeometry.Conifold.segreTransport
 #print axioms ComplexGeometry.Conifold.segreTransport
+
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+
+#check @ComplexGeometry.Conifold.no_fixedExchange_allLines
+#print axioms ComplexGeometry.Conifold.no_fixedExchange_allLines
+#check @ComplexGeometry.Conifold.integralMatrixFamily_constant
+#print axioms ComplexGeometry.Conifold.integralMatrixFamily_constant
+#check @ComplexGeometry.Conifold.imaginaryLine_integralIntersection
+#print axioms ComplexGeometry.Conifold.imaginaryLine_integralIntersection
+#check @ComplexGeometry.Conifold.exchangeLinearEquiv
+#print axioms ComplexGeometry.Conifold.exchangeLinearEquiv
+#check @ComplexGeometry.Conifold.exchangeColumnInvolution
+#print axioms ComplexGeometry.Conifold.exchangeColumnInvolution
+#check @ComplexGeometry.Conifold.exchangeColumnInvolution_spec
+#print axioms ComplexGeometry.Conifold.exchangeColumnInvolution_spec
+#check @ComplexGeometry.Conifold.exchangeDoesNotExtendFlop
+#print axioms ComplexGeometry.Conifold.exchangeDoesNotExtendFlop

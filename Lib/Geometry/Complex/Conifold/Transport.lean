@@ -647,4 +647,199 @@ theorem segreTransport (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (l η :
   · simp [outerVec, Matrix.mul_apply, Fin.sum_univ_two, e1, e2]
     field_simp
 
+theorem lineProjector_mk_apply (x : Fin 2 → ℂ) (hx : x ≠ 0) (i j : Fin 2) :
+    lineProjector (Projectivization.mk ℂ x hx) i j =
+      x i * (starRingEnd ℂ) (x j) / (Geometry.Toric.A2.vecNormSq x : ℂ) := rfl
+
+theorem no_fixedExchange_allLines (F : Mat) (hF : F*F=1) :
+    ¬ ∀ l : Line, F * lineProjector l * F = 1-lineProjector l := by
+  have _ := hF
+  intro H
+  have entry : ∀ (x : Fin 2 → ℂ) (hx : x ≠ 0) (i j : Fin 2),
+      ∑ k, ∑ m, F i k * (x k * (starRingEnd ℂ) (x m) / (Geometry.Toric.A2.vecNormSq x : ℂ)) * F m j =
+        (1 : Mat) i j - x i * (starRingEnd ℂ) (x j) / (Geometry.Toric.A2.vecNormSq x : ℂ) := by
+    intro x hx i j
+    have h := congrFun (congrFun (H (Projectivization.mk ℂ x hx)) i) j
+    simp only [Matrix.mul_apply, Matrix.sub_apply, lineProjector_mk_apply, Finset.sum_mul] at h
+    rw [← h, Finset.sum_comm]
+  have n0 : Geometry.Toric.A2.vecNormSq (![1, 0] : Fin 2 → ℂ) = 1 := by
+    simp [Geometry.Toric.A2.vecNormSq, Fin.sum_univ_two]
+  have n1 : Geometry.Toric.A2.vecNormSq (![0, 1] : Fin 2 → ℂ) = 1 := by
+    simp [Geometry.Toric.A2.vecNormSq, Fin.sum_univ_two]
+  have n2 : Geometry.Toric.A2.vecNormSq (![1, 1] : Fin 2 → ℂ) = 2 := by
+    simp [Geometry.Toric.A2.vecNormSq, Fin.sum_univ_two]; norm_num
+  have n3 : Geometry.Toric.A2.vecNormSq (![1, Complex.I] : Fin 2 → ℂ) = 2 := by
+    simp [Geometry.Toric.A2.vecNormSq, Fin.sum_univ_two]; norm_num
+  have h0 : (![1, 0] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 0
+  have h1 : (![0, 1] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 1
+  have h2 : (![1, 1] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 0
+  have h3 : (![1, Complex.I] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 0
+  have ea := entry _ h0 0 0
+  have ed := entry _ h1 1 1
+  have eb := entry _ h2 0 1
+  have ei := entry _ h3 0 1
+  simp only [Fin.sum_univ_two, n0, n1, n2, n3] at ea ed eb ei
+  simp at ea ed eb ei
+  have ha : F 0 0 = 0 := by simpa using ea
+  have hd : F 1 1 = 0 := by simpa using ed
+  rw [ha, hd] at eb ei
+  have hb : F 0 1 * F 0 1 = -1 := by linear_combination 2 * eb
+  have : Complex.I = 0 := by linear_combination (-1 : ℂ) * ei + Complex.I / 2 * hb
+  exact Complex.I_ne_zero this
+
+theorem integralMatrixFamily_constant
+    {X : Type u} [TopologicalSpace X] [PreconnectedSpace X]
+    {m : Type v} [Fintype m] {n : Type w} [Fintype n]
+    (f : X → Matrix m n ℤ) (hf : Continuous f) (x y : X) : f x=f y := by
+  have h1 : DiscreteTopology (n → ℤ) := inferInstance
+  have h2 : DiscreteTopology (m → n → ℤ) := @Pi.discreteTopology m (fun _ => n → ℤ) _ _ (fun _ => h1)
+  exact @PreconnectedSpace.constant X _ (m → n → ℤ) _ h2 inferInstance f hf x y
+
+theorem imaginaryLine_integralIntersection :
+    ((Submodule.span ℂ {![1,Complex.I]} : Submodule ℂ (Fin 2 → ℂ)) : Set (Fin 2 → ℂ)) ∩
+      range (fun v : Fin 2 → ℤ => (fun i => (v i : ℂ))) = {0} := by
+  ext x
+  simp only [Set.mem_inter_iff, SetLike.mem_coe, Set.mem_range, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨hx, v, rfl⟩
+    obtain ⟨z, hz⟩ := Submodule.mem_span_singleton.mp hx
+    have e0 := congrFun hz 0
+    have e1 := congrFun hz 1
+    simp at e0 e1
+    have hv1 : ((v 1 : ℂ)).im = 0 := Complex.intCast_im _
+    rw [← e1, e0] at hv1
+    simp at hv1
+    have hv0 : v 0 = 0 := by exact_mod_cast hv1
+    have hz0 : z = 0 := by rw [e0, hv0]; simp
+    funext i
+    fin_cases i
+    · simp [hv0]
+    · simp [← e1, hz0]
+  · rintro rfl
+    exact ⟨Submodule.zero_mem _, 0, by funext i; simp⟩
+
+/-- An involution of the plane as a linear automorphism. -/
+def exchangeLinearEquiv (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ) :=
+  { F with invFun := F, left_inv := fun x => LinearMap.congr_fun hF x, right_inv := fun x => LinearMap.congr_fun hF x }
+
+/-- The involution of the column resolution induced by an involution of the plane. -/
+def exchangeColumnInvolution (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) : ColumnIncidence ≃ₜ ColumnIncidence :=
+  (columnTransport (exchangeLinearEquiv F hF)).val
+
+theorem exchangeLinearEquiv_symm_matrix (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) :
+    LinearMap.toMatrix' (exchangeLinearEquiv F hF).symm.toLinearMap = LinearMap.toMatrix' F :=
+  congrArg LinearMap.toMatrix' (LinearMap.ext fun _ => rfl)
+
+theorem exchangeLinearEquiv_matrix (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) :
+    LinearMap.toMatrix' (exchangeLinearEquiv F hF).toLinearMap = LinearMap.toMatrix' F :=
+  congrArg LinearMap.toMatrix' (LinearMap.ext fun _ => rfl)
+
+theorem exchange_matrix_sq (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) :
+    LinearMap.toMatrix' F * LinearMap.toMatrix' F = 1 := by
+  rw [← LinearMap.toMatrix'_mul, hF, LinearMap.toMatrix'_one]
+
+theorem exchangeColumnInvolution_val (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) (x : ColumnIncidence) :
+    (exchangeColumnInvolution F hF x).val =
+      (conjugateNode (exchangeLinearEquiv F hF) x.val.1,
+        Projectivization.map (exchangeLinearEquiv F hF).toLinearMap (exchangeLinearEquiv F hF).injective x.val.2) :=
+  (columnTransport (exchangeLinearEquiv F hF)).property.2 x
+
+theorem exchangeColumnInvolution_spec (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) :
+    Bihol columnAtlas.charts columnAtlas.charts (exchangeColumnInvolution F hF) ∧
+    Involutive (exchangeColumnInvolution F hF) ∧
+    ∀ x, (columnProjection (exchangeColumnInvolution F hF x)).val = LinearMap.toMatrix' F * (columnProjection x).val * LinearMap.toMatrix' F := by
+  have hnode : ∀ x : ColumnIncidence, (columnProjection (exchangeColumnInvolution F hF x)).val =
+      LinearMap.toMatrix' F * (columnProjection x).val * LinearMap.toMatrix' F := fun x => by
+    show (exchangeColumnInvolution F hF x).val.1.val = _
+    rw [exchangeColumnInvolution_val]
+    show LinearMap.toMatrix' (exchangeLinearEquiv F hF).toLinearMap * x.val.1.val *
+      LinearMap.toMatrix' (exchangeLinearEquiv F hF).symm.toLinearMap = _
+    rw [exchangeLinearEquiv_matrix, exchangeLinearEquiv_symm_matrix]
+    rfl
+  refine ⟨(columnTransport (exchangeLinearEquiv F hF)).property.1, fun x => ?_, hnode⟩
+  apply Subtype.ext
+  apply Prod.ext
+  · apply Subtype.ext
+    show (columnProjection (exchangeColumnInvolution F hF (exchangeColumnInvolution F hF x))).val = x.val.1.val
+    rw [hnode, hnode]
+    show LinearMap.toMatrix' F * (LinearMap.toMatrix' F * x.val.1.val * LinearMap.toMatrix' F) *
+      LinearMap.toMatrix' F = x.val.1.val
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, exchange_matrix_sq F hF, Matrix.one_mul, Matrix.mul_assoc,
+      exchange_matrix_sq F hF, Matrix.mul_one]
+  · rw [exchangeColumnInvolution_val, exchangeColumnInvolution_val]
+    induction x.val.2 using Projectivization.ind with
+    | h v hv =>
+      rw [Projectivization.map_mk, Projectivization.map_mk]
+      show Projectivization.mk ℂ ((exchangeLinearEquiv F hF) ((exchangeLinearEquiv F hF) v)) _ = _
+      congr 1
+      exact LinearMap.congr_fun hF v
+
+theorem exchangeDoesNotExtendFlop (F : Module.End ℂ (Fin 2 → ℂ)) (hF : F*F=1) :
+    ¬ ∃ f : ColumnIncidence → RowIncidence, Continuous f ∧
+      (∀ x, rowProjection (f x) = columnProjection x) ∧
+      ∀ x : columnPuncture, f x.val = (puncturedFlop x).val := by
+  have _ := hF
+  rintro ⟨f, hf, -, hext⟩
+  have h0 : (![1, 0] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 0
+  have h1 : (![0, 1] : Fin 2 → ℂ) ≠ 0 := fun h => by simpa using congrFun h 1
+  let e0 : Line := Projectivization.mk ℂ ![1, 0] h0
+  let e1 : Line := Projectivization.mk ℂ ![0, 1] h1
+  have hcol : ∀ (M : Mat) (v : Fin 2 → ℂ) (hv : v ≠ 0), (∀ j, ∃ c : ℂ, c • v = M.col j) →
+      LinearMap.range (Matrix.toLin' M) ≤ (Projectivization.mk ℂ v hv).submodule := fun M v hv h =>
+    (range_toLin'_le_iff _ _).2 fun j => by
+      rw [Projectivization.submodule_mk]
+      exact Submodule.mem_span_singleton.2 (h j)
+  -- two curves in the column resolution through the same point of the zero fibre
+  let A : ℂ → Mat := fun t => !![t, 0; 0, 0]
+  let B : ℂ → Mat := fun t => !![0, t; 0, 0]
+  have hAdet : ∀ t, (A t).det = 0 := fun t => by simp [A, Matrix.det_fin_two_of]
+  have hBdet : ∀ t, (B t).det = 0 := fun t => by simp [B, Matrix.det_fin_two_of]
+  have hAinc : ∀ t, LinearMap.range (Matrix.toLin' (A t)) ≤ e0.submodule := fun t =>
+    hcol _ _ h0 fun j => ⟨A t 0 j, by funext i; fin_cases j <;> fin_cases i <;> simp [A, Matrix.col]⟩
+  have hBinc : ∀ t, LinearMap.range (Matrix.toLin' (B t)) ≤ e0.submodule := fun t =>
+    hcol _ _ h0 fun j => ⟨B t 0 j, by funext i; fin_cases j <;> fin_cases i <;> simp [B, Matrix.col]⟩
+  let γA : ℂ → ColumnIncidence := fun t => ⟨(⟨A t, hAdet t⟩, e0), hAinc t⟩
+  let γB : ℂ → ColumnIncidence := fun t => ⟨(⟨B t, hBdet t⟩, e0), hBinc t⟩
+  have cA : Continuous A := by
+    refine continuous_pi fun i => continuous_pi fun j => ?_
+    fin_cases i <;> fin_cases j <;> simp [A] <;> first | exact continuous_id | exact continuous_const
+  have cB : Continuous B := by
+    refine continuous_pi fun i => continuous_pi fun j => ?_
+    fin_cases i <;> fin_cases j <;> simp [B] <;> first | exact continuous_id | exact continuous_const
+  have cγA : Continuous γA := Continuous.subtype_mk ((Continuous.subtype_mk cA _).prodMk continuous_const) _
+  have cγB : Continuous γB := Continuous.subtype_mk ((Continuous.subtype_mk cB _).prodMk continuous_const) _
+  have hγ0 : γA 0 = γB 0 := rfl
+  -- off the zero fibre the flop is determined by the rows
+  have gA : ∀ t ≠ 0, (f (γA t)).val.2 = e0 := by
+    intro t ht
+    have hne : (A t) ≠ 0 := fun h => ht (by simpa [A] using congrFun (congrFun h 0) 0)
+    rw [hext ⟨γA t, hne⟩]
+    show lineOfMat (A t).transpose = e0
+    refine lineOfMat_unique (by rw [Matrix.det_transpose]; exact hAdet t)
+      (fun h => hne (by rw [← Matrix.transpose_transpose (A t), h, Matrix.transpose_zero])) ?_
+    exact hcol _ _ h0 fun j => ⟨A t j 0, by funext i; fin_cases j <;> fin_cases i <;> simp [A, Matrix.col]⟩
+  have gB : ∀ t ≠ 0, (f (γB t)).val.2 = e1 := by
+    intro t ht
+    have hne : (B t) ≠ 0 := fun h => ht (by simpa [B] using congrFun (congrFun h 0) 1)
+    rw [hext ⟨γB t, hne⟩]
+    show lineOfMat (B t).transpose = e1
+    refine lineOfMat_unique (by rw [Matrix.det_transpose]; exact hBdet t)
+      (fun h => hne (by rw [← Matrix.transpose_transpose (B t), h, Matrix.transpose_zero])) ?_
+    exact hcol _ _ h1 fun j => ⟨B t j 1, by funext i; fin_cases j <;> fin_cases i <;> simp [B, Matrix.col]⟩
+  have cL : Continuous fun p : RowIncidence => p.val.2 := continuous_snd.comp continuous_subtype_val
+  have tA : Filter.Tendsto (fun t => (f (γA t)).val.2) (𝓝[≠] 0) (𝓝 ((f (γA 0)).val.2)) :=
+    ((cL.comp (hf.comp cγA)).tendsto 0).mono_left nhdsWithin_le_nhds
+  have tB : Filter.Tendsto (fun t => (f (γB t)).val.2) (𝓝[≠] 0) (𝓝 ((f (γB 0)).val.2)) :=
+    ((cL.comp (hf.comp cγB)).tendsto 0).mono_left nhdsWithin_le_nhds
+  have tA' : Filter.Tendsto (fun t => (f (γA t)).val.2) (𝓝[≠] 0) (𝓝 e0) :=
+    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun t ht => (gA t ht).symm)
+  have tB' : Filter.Tendsto (fun t => (f (γB t)).val.2) (𝓝[≠] 0) (𝓝 e1) :=
+    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun t ht => (gB t ht).symm)
+  have L1 := tendsto_nhds_unique tA tA'
+  have L2 := tendsto_nhds_unique tB tB'
+  rw [hγ0, L2] at L1
+  obtain ⟨a, ha⟩ := (Projectivization.mk_eq_mk_iff ℂ _ _ h1 h0).1 L1
+  have := congrFun ha 1
+  simp at this
+
 end ComplexGeometry.Conifold

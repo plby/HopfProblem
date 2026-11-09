@@ -716,6 +716,34 @@ Proof-route notes:
   - The operator formula is checked after applying `coreMatrix`, which is multiplicative.
   - The determinant is `det_idDiagonalExchange`.
 
+### B35 — N35a–N35e → `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE)
+
+Outputs (7): `no_fixedExchange_allLines`, `integralMatrixFamily_constant`,
+`imaginaryLine_integralIntersection`, `exchangeLinearEquiv`, `exchangeColumnInvolution`,
+`exchangeColumnInvolution_spec`, `exchangeDoesNotExtendFlop`. Build:
+`Build completed successfully`. Signature comparison: 7/7 pass. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 7.
+
+Proof-route notes:
+- No exchange fixes all lines. Write `F = [[a,b],[c,d]]`.
+  - The lines `[1:0]` and `[0:1]` force `a = d = 0`.
+  - The line `[1:1]` forces `b² = -1`.
+  - The line `[1:i]` then gives `i/2 = -i/2`.
+  - The proof uses the explicit projectors `v v*/|v|²`, not `Submodule.starProjection`.
+- Integral matrix families are constant by `PreconnectedSpace.constant`, since `ℤ^{m×n}` is
+  discrete.
+- An integral point `(a, b)` of `ℂ(1, i)` has `b = ia`, so `a = Im b = 0`.
+- The exchange involution is the column transport of `F`.
+  - It is involutive because the matrix of `F` squares to `1`, and because
+    `Projectivization.map` of `F` is involutive.
+- The flop does not extend. Take the curves `t ↦ ([[t,0],[0,0]], [1:0])` and
+  `t ↦ ([[0,t],[0,0]], [1:0])` in the column resolution.
+  - They meet at `t = 0`.
+  - Off `t = 0` their flop images have the row lines `[1:0]` and `[0:1]` (`lineOfMat_unique`).
+  - So a continuous extension would give `[1:0] = [0:1]` by `tendsto_nhds_unique` in the
+    Hausdorff line.
+  - The involution `F` plays no role in this statement.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
