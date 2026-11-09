@@ -1353,3 +1353,76 @@ short exact sequences).
 What I enjoyed most: seeing the circle's `H¹` appear as "three interval coordinates modulo cyclic
 differences" — the telescoping sentence of P012c became the one-line `hcyc` and the
 positive-orientation transfer became true by construction.
+
+# N23 — 2026-11-09T12:24:38+01:00
+
+Branch `seat/stage6-forward-page-N23` from center/native @ `099685c50` (verified at start). Ledger FP SHA-256
+`503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007` (the consumer-sync GO), verified at start; the
+records `### N23 — First source product` and `### N23a — Global degree-five zero product` are byte-identical to the
+extracts `/home/goblin/seats/p7-census/scratch/FP-N23-record.txt`, `FP-N23a-record.txt`. Textbook P032a, P039, P039a,
+P041. Destination `Center/Native/ForwardProducts.lean` (new; registered in `Center.lean`, probed in
+`Center/Proof/AxiomAudit.lean`). Model: Claude Opus 5.5, effort high.
+
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| B-N23 | 0ed8ca4d | `pageProduct` (1/2; `source_one_cup_two` returned) | `lake.sh build Center.Native.ForwardProducts` green; signature probe `example : ∀ … := @pageProduct` green | [propext, Classical.choice, Quot.sound] |
+| B-N23a | 0320d5b3 | `degree_five_product_zero` (1/1) | same build green; signature probe and the record's supplier check `F5_from_all_degree_stalks` (`directImage_isZero_above_four ℓ 5 (by decide) …`) green | [propext, Classical.choice, Quot.sound] |
+
+Probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N23/ProbeN23.lean`, `ProbeN23a.lean` (compiled with
+`lake.sh env lean`, exit 0).
+
+### Proofs
+- `pageProduct`: the recorded body (`literalPageProduct` of N21b with the C1 instances), unchanged.
+- `degree_five_product_zero`: `resolutionPostnikovE₂AddEquiv … 0 5` and `H.equiv₀ … isTerminalTop` are injective,
+  and the global sections of `F₅` form a subsingleton since `F₅` is a zero object (the evaluation functor
+  `sheafToPresheaf ⋙ evaluation (op ⊤)` preserves zero objects).
+
+### Deviations of form
+- The recorded prelude's `set_option maxHeartbeats 4000000` is omitted (seat rule; not needed). Imports are the B-N23
+  set (`ForwardPageGeometry`, `ForwardSections`, `MultiplicativeD2`); B-N23a needs nothing more. The destination's
+  further proposed imports (`ForwardStalks`, `ForwardTargets`, `LatticeTableHigher`, `SurfaceTop`) serve N23b–N23e
+  and are not added; `Center/Native/ForwardTargets.lean` does not exist at HEAD.
+
+### Returns
+- **Stage 5, node N23, `source_one_cup_two` — missing supplier.** The record states "No additional product premise is
+  required"; this is not so at HEAD. By `literalPageProduct_left_section` (n = 0) the product is the sheaf cup
+  `μ = sheafCup … 1 2` of the global sections `a₁, a₂`, so the equation `m(a₁, a₂) = 12 a₃` is equivalent (by the
+  injectivity of `R₃`) to `R₃(μ(a₁, a₂)) = 24`, i.e. to the multiplicativity of the regular marking
+  `ζ₃ r₃ μ(x, y) = ζ₁ r₁ x · ζ₂ r₂ y` (with `γ ⌣ q = γuw` in the torus, available from `exteriorCohomology_cup` and
+  N06b). That multiplicativity needs the regular-fibre evaluation of the singular cohomology unit,
+  `stalkMap ℓ n z (germ (cohomologyUnit α)) = pullback (fibre at z) α`, in degrees 1, 2, 3: it relates
+  `cohomologyUnit`/`sheafCup` (the `presheafComparison` route) with `stalkMapAt` (the `canonicalStalkToFibrePositive`
+  + `constantSheafCohomologyIsoSingular` route) on which `regularSectionsEquivInt`, `regularRestriction` and
+  `sourcePageClass` are built. This is the obstacle on which N22a was returned; the consumer-sync amendment added it as
+  FREE N22d (S1 `singularToSheafClass_neighborhoodGerm`, S2 `singularToSheafClass_fibreRestriction`,
+  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean`) with the degree-one Center corollary B-N22a-stalk
+  (`localSingularEdge_stalkMap`). N22d is not landed (`git log --all -S singularToSheafClass`: empty) and is not a
+  recorded predecessor of N23, and N23 needs the corollary in degrees 1–3 together with the evaluation of
+  `regularSectionsEquivInvariants` at one stalk. Proposed repair: add N22d (and a degree-general stalk corollary plus
+  "`ζ_b` is `stalkMap` at a base point composed with the invariant coordinate") to N23's dependencies, then N23 needs no
+  further idea. Nothing of `source_one_cup_two` is committed.
+- No statement returned to Stages 1–3.
+
+### Final checks (at 0320d5b3; the receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10343 jobs).` No `error`, no `sorryAx`; 12568 axiom lines, all within `[propext, Classical.choice, Quot.sound]`
+  (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9859 jobs).`
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared` nothing of
+  Hopf/Center, `Center` nothing of Hopf: all empty.
+- `git diff --check 099685c50 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+
+### Private helpers general enough for Lib
+None (no helpers were added).
+
+### Simpler mathematics
+The six product equations of P039a all pass through one fact: restriction of global sections of `F_*` to a regular
+fibre is a ring map for the sheaf cup. Stating that once (degree-general N22d corollary) instead of per equation would
+make N23 and N23b–N23e each a few lines (`literalPageProduct_left/right_section`, injectivity of `R_b` / `λΘ`, and
+one exterior-algebra identity).
+
+Emotional state: +62 (the vanishing fell out at once; the return is the same seam N22a hit, which is a clear signal
+rather than friction).
+What I enjoyed most: watching `degree_five_product_zero` compile on the first try — a zero sheaf really is zero all the
+way up the page.

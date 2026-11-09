@@ -568,11 +568,12 @@ commit that carries it.
 - N23 (B-N23, 1/2 outputs: `pageProduct`; `source_one_cup_two` RETURNED, below; file registered in `Center.lean`,
   probed in `Center/Proof/AxiomAudit.lean`)
 - N23 commit: 0ed8ca4d
-- N23a (B-N23a, 1/1 outputs: `degree_five_product_zero`, appended to `Center/Native/ForwardProducts.lean`)
+- N23a (B-N23a, 1/1 outputs: `degree_five_product_zero`, appended to `Center/Native/ForwardProducts.lean`): 0320d5b3
+- final gate green at 0320d5b3; receipt section "N23" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 ## In progress
-- final gate
+- nothing — scope complete except `source_one_cup_two` (returned)
 ## Next
-- receipt section "N23" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+- coordinator: review; N23 `source_one_cup_two` back to Stage 5 once N22d lands (below)
 ## Blocked
 - N23 `source_one_cup_two` RETURNED to Stage 5: the product value needs the regular-fibre multiplicativity of the
   marking, `ζ₃ r₃ (μ(x, y)) = ζ₁ r₁ x · ζ₂ r₂ y` for the sheaf cup `μ = sheafCup` of global sections, i.e. the
