@@ -9,6 +9,7 @@ import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Restriction
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Trivialization
 import Center.Native.TorusInvariants
+import Lib.Topology.Sheaves.Cohomology.ThreePunctureCut
 
 /-!
 # The native marking data of the homology receipts
@@ -124,6 +125,14 @@ def nativePuncturedBaseData :
       · exact cuspPoint_notMem_regularOpen
       · exact basePoint_notMem_regularOpen 0
       · exact basePoint_notMem_regularOpen 1⟩
+
+/-- The fixed three-puncture cut of the base: the two-sphere `B` cut along a circle through the
+cusp and the two cone points. -/
+def nativeSurfaceCut :
+    TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen :=
+  TopCat.Sheaf.OrientedSurface.puncturedSphereCut CompactBaseCat nativePuncturedBaseData.val
+      (![cuspPoint, FinitePoint.Charts.basePoint 0, FinitePoint.Charts.basePoint 1])
+      nativePuncturedBaseData.property.1 regularOpen nativePuncturedBaseData.property.2
 
 end Center.Native.Homology
 

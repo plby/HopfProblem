@@ -138,5 +138,7 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `1b92d60b8`. Ledger hashes at start FP
 `503fdca5…`, HR `b0dc61ab…` (the brief's joint GO). HR records owned here: N09abb, N09ab, N09ac, N17, N18, N18a (after the
 FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"), then the approved Unused sweep.
-- Done: (none yet)
-- Next: F4a … F5b, N11 (see FORWARD-PAGE-PROGRESS.md), then the HR adapters.
+- Done: F4a ed993c83b, F4b 1232b3c90, coefficient-map extraction e038fa4f9, F5a f94f44a62, F5b 95d73ec8f, N11 5897ffa6d
+  (FORWARD-PAGE-PROGRESS.md); N09abb is the quotation of FP R13-F3a (`puncturedSphereCut`, landed; signature probe
+  passes, no code); N09ab `nativeSurfaceCut` (HomologyApplication) + N09ac `nativeCutPaths` (HomologyReceipts): this commit
+- Next: N17+N18+N18a, then the Unused sweep.

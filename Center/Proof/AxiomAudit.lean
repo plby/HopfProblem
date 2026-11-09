@@ -7131,3 +7131,9 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.nativeTargetCoordinate
 #check @Center.Native.ForwardPage.nativeH2Family
 #print axioms Center.Native.ForwardPage.nativeH2Family
+/-! ## `Center.Native.HomologyApplication` (homology-receipts N09ab, boundary H09-N09ab) -/
+#check @Center.Native.Homology.nativeSurfaceCut
+#print axioms Center.Native.Homology.nativeSurfaceCut
+/-! ## `Center.Native.HomologyReceipts` (homology-receipts N09ac, boundary H09-N09ac) -/
+#check @Center.Native.Homology.nativeCutPaths
+#print axioms Center.Native.Homology.nativeCutPaths
