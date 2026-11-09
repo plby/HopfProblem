@@ -612,6 +612,7 @@ import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
+import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact

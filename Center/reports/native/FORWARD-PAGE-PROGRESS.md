@@ -79,9 +79,13 @@ node listed under Done without a hash is the commit that carries that line.
 - N09b, partial: `SurfaceCoinvariants.lean` appended (B-N09b-1 complete: `extensionTopMap`,
   `extensionTopMap_bijective`, `extensionTopEquiv`, `topComparison`, `topComparison_extension`,
   `topComparison_oriented_cell`); B-N09b-2 open, see Blocked.
+- N09c, partial: `SurfaceCoinvariants.lean` appended (B-N09c-1 complete: `cellularCoefficientMap`,
+  `topQuotientSum_natural`, `topComparison_natural`, `leftCoefficient_equivariant`,
+  `coinvariantLeftPairing`, `coinvariantLeftPairing_mk`), `SurfacePairing.lean` new (B-N09c-2
+  complete: `SheafBilinear`, `leftSectionMorphism`); B-N09c-3 open, see Blocked.
 
 ## Next
-- N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
+- N09d B-N09d-1/2 (the algebraic boundaries, which
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked

@@ -530,4 +530,113 @@ theorem topComparison_oriented_cell (U : Opens X) (L : TopCat.Sheaf AddCommGrpCa
   rw [topComparison_extension, AddEquiv.apply_symm_apply]
   rfl
 
+/-! ## Naturality in the coefficients and pairings -/
+
+/-- The map on the top relative cellular groups induced by an equivariant homomorphism of
+coefficients. -/
+def cellularCoefficientMap {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (φ : M →+ N) (hφ : ∀ g x, φ ((ρ g).toAdd x) = (σ g).toAdd (φ x))
+    {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) :
+    cellularTopCohomology ρ source target label →+ cellularTopCohomology σ source target label :=
+  QuotientAddGroup.map (cellularTopBoundary ρ source target label).range
+    (cellularTopBoundary σ source target label).range
+    { toFun := fun z i => φ (z i)
+      map_zero' := by ext i; exact map_zero φ
+      map_add' := by intros; ext i; exact map_add φ _ _ } (by
+    rintro _ ⟨z, rfl⟩
+    refine ⟨fun e => φ (z e), ?_⟩
+    change ∑ e, ((Pi.single (target e) ((σ (label e)).toAdd (φ (z e))) : I → N) -
+        (Pi.single (source e) (φ (z e)) : I → N)) =
+      fun i => φ ((∑ e, ((Pi.single (target e) ((ρ (label e)).toAdd (z e)) : I → M) -
+        (Pi.single (source e) (z e) : I → M))) i)
+    funext i
+    rw [Finset.sum_apply, Finset.sum_apply, map_sum]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [Pi.sub_apply, Pi.sub_apply, map_sub, ← hφ]
+    rw [Pi.apply_single (fun _ => φ) (fun _ => map_zero φ) (target e) ((ρ (label e)).toAdd (z e)) i,
+      Pi.apply_single (fun _ => φ) (fun _ => map_zero φ) (source e) (z e) i])
+
+/-- The top transport sum is natural in equivariant homomorphisms of coefficients. -/
+theorem topQuotientSum_natural {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (φ : M →+ N) (hφ : ∀ g x, φ ((ρ g).toAdd x) = (σ g).toAdd (φ x))
+    {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G) (z : cellularTopCohomology ρ source target label) :
+    topQuotientSum σ source target label (cellularCoefficientMap ρ σ φ hφ source target label z) =
+      coinvariantMap ρ σ φ hφ (topQuotientSum ρ source target label z) := by
+  obtain ⟨w, rfl⟩ := QuotientAddGroup.mk_surjective z
+  have h1 : cellularCoefficientMap ρ σ φ hφ source target label (QuotientAddGroup.mk w) =
+      QuotientAddGroup.mk (fun i => φ (w i)) := rfl
+  rw [h1, topQuotientSum_mk, topQuotientSum_mk, map_sum]
+  exact Finset.sum_congr rfl fun i _ => (coinvariantMap_mk ρ σ φ hφ (w i)).symm
+
+/-- The top comparison is natural in a morphism of local systems whose cellular identifications
+are compatible. -/
+theorem topComparison_natural (U : Opens X) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s)
+    (L L' : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) (f : L ⟶ L') {G M N : Type u} [Group G] [AddCommGroup M] [AddCommGroup N]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (φ : M →+ N) (hφ : ∀ g x, φ ((ρ g).toAdd x) = (σ g).toAdd (φ x))
+    {I E : Type u} [Fintype I] [Fintype E] [DecidableEq I]
+    (source target : E → I) (label : E → G)
+    [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤)
+    (ξ : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 ≃+
+      cellularTopCohomology ρ source target label)
+    (ξ' : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L') 2 ≃+
+      cellularTopCohomology σ source target label)
+    (N09_naturality : ∀ z, ξ' (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.extension U).map f) 2 z) =
+      cellularCoefficientMap ρ σ φ hφ source target label (ξ z)) (z : CategoryTheory.Sheaf.H.{u}
+      ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 2) :
+    topComparison U L' s hs σ source target label htree hgenerate ξ'
+      (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).map f) 2 z) =
+    coinvariantMap ρ σ φ hφ (topComparison U L s hs ρ source target label htree hgenerate ξ z) := by
+  obtain ⟨x, rfl⟩ := (extensionTopEquiv U L s hs).surjective z
+  have hx : (extensionTopEquiv U L s hs) x = extensionTopMap U L x := rfl
+  rw [hx, topComparison_extension]
+  have hcomp : CategoryTheory.Sheaf.H.map
+      ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (inclusion U)).map f) 2 (extensionTopMap U L x) =
+      extensionTopMap U L' (CategoryTheory.Sheaf.H.map ((extension U).map f) 2 x) := by
+    change CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (inclusion U)).map f) 2
+        (CategoryTheory.Sheaf.H.map (extensionToPushforward U L) 2 x) =
+      CategoryTheory.Sheaf.H.map (extensionToPushforward U L') 2
+        (CategoryTheory.Sheaf.H.map ((extension U).map f) 2 x)
+    calc _ = CategoryTheory.Sheaf.H.map (extensionToPushforward U L ≫
+          (TopCat.Sheaf.pushforward AddCommGrpCat.{u} (inclusion U)).map f) 2 x :=
+          (CategoryTheory.Sheaf.H.map_comp_apply _ _ _).symm
+      _ = CategoryTheory.Sheaf.H.map ((extension U).map f ≫ extensionToPushforward U L') 2 x :=
+          congrArg (fun g => CategoryTheory.Sheaf.H.map g 2 x) (extensionToPushforward_natural U f).symm
+      _ = _ := CategoryTheory.Sheaf.H.map_comp_apply _ _ _
+  rw [hcomp, topComparison_extension, N09_naturality, topQuotientSum_natural]
+
+/-- Pairing with an invariant element on the left is equivariant. -/
+theorem leftCoefficient_equivariant {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (μ : N →+ M →+ P)
+    (hμ : ∀ g n m, μ ((σ g).toAdd n) ((ρ g).toAdd m) = (τ g).toAdd (μ n m))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) (g : G) (m : M) :
+    μ x ((ρ g).toAdd m) = (τ g).toAdd (μ x m) := by
+  have h := hμ g x m
+  rwa [hx g] at h
+
+/-- The map on coinvariants induced by pairing with an invariant element on the left. -/
+def coinvariantLeftPairing {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (μ : N →+ M →+ P)
+    (hμ : ∀ g n m, μ ((σ g).toAdd n) ((ρ g).toAdd m) = (τ g).toAdd (μ n m))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) : coinvariants ρ →+ coinvariants τ :=
+  coinvariantMap ρ τ (μ x) (leftCoefficient_equivariant ρ σ τ μ hμ x hx)
+
+/-- The left pairing on coinvariants on the class of an element. -/
+theorem coinvariantLeftPairing_mk {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
+    (ρ : G →* Multiplicative (M ≃+ M)) (σ : G →* Multiplicative (N ≃+ N))
+    (τ : G →* Multiplicative (P ≃+ P)) (μ : N →+ M →+ P)
+    (hμ : ∀ g n m, μ ((σ g).toAdd n) ((ρ g).toAdd m) = (τ g).toAdd (μ n m))
+    (x : N) (hx : ∀ g, (σ g).toAdd x = x) (m : M) :
+    coinvariantLeftPairing ρ σ τ μ hμ x hx (coinvariantQuotient ρ m) = coinvariantQuotient τ (μ x m) :=
+  rfl
+
 end TopCat.Sheaf.OrientedSurface

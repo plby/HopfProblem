@@ -17516,3 +17516,21 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.topComparison_extension
 #check @TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell
 #print axioms TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants`,
+`Lib.Topology.Sheaves.Cohomology.SurfacePairing` (forward-page N09c, boundaries B-N09c-1, B-N09c-2) -/
+#check @TopCat.Sheaf.OrientedSurface.cellularCoefficientMap
+#print axioms TopCat.Sheaf.OrientedSurface.cellularCoefficientMap
+#check @TopCat.Sheaf.OrientedSurface.topQuotientSum_natural
+#print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_natural
+#check @TopCat.Sheaf.OrientedSurface.topComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_natural
+#check @TopCat.Sheaf.OrientedSurface.leftCoefficient_equivariant
+#print axioms TopCat.Sheaf.OrientedSurface.leftCoefficient_equivariant
+#check @TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing
+#check @TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing_mk
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantLeftPairing_mk
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism
