@@ -990,6 +990,7 @@ import Lib.RepresentationTheory.KernelObstruction
 import Lib.RepresentationTheory.ParabolicCocycles
 import Lib.Topology.Sheaves.Cohomology.Parabolic
 import Lib.Topology.Sheaves.Cohomology.ParabolicGeometry
+import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
 import Lib.Topology.MappingTorus.RadialTranslation
 import Lib.Topology.MappingTorus.RadialCap
 import Lib.Topology.Gluing.TruncatedEnd

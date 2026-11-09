@@ -19242,6 +19242,163 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy
 #check @TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
 #print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
+/-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData` (forward-page N12c, boundary B-N12c) -/
+#check @TopCat.Sheaf.Parabolic.Sections
+#print axioms TopCat.Sheaf.Parabolic.Sections
+#check @TopCat.Sheaf.Parabolic.sectionRestrict
+#print axioms TopCat.Sheaf.Parabolic.sectionRestrict
+#check @TopCat.Sheaf.Parabolic.peripheralEdge
+#print axioms TopCat.Sheaf.Parabolic.peripheralEdge
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.mk
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.mk
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.piece
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.piece
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.cover
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.cover
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.contractible
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.contractible
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.locallyContractible
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.locallyContractible
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.metrizable
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.metrizable
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.connected
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.connected
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_le
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_le
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_cover
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_cover
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_disjoint
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_disjoint
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_connected
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.overlap_connected
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points_injective
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.points_injective
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.complement
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.complement
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.point_mem
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.point_mem
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc_disjoint
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.disc_disjoint
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart_point
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.chart_point
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_le
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_le
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_mem
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_mem
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_antitone
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_antitone
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_chart
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_chart
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_cofinal
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.smallDisc_cofinal
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_le_piece
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_le_piece
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_cover
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_cover
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_connected
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_connected
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_antitone
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sector_antitone
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_sector
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_sector
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_overlap
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_le_overlap
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_cover
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_cover
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_disjoint
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_disjoint
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_connected
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_connected
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_antitone
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry.sectorOverlap_antitone
+#check @TopCat.Sheaf.Parabolic.transition
+#print axioms TopCat.Sheaf.Parabolic.transition
+#check @TopCat.Sheaf.Parabolic.constantSection
+#print axioms TopCat.Sheaf.Parabolic.constantSection
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.mk
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.mk
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.trivialization
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.trivialization
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate_constant
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate_constant
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate_restrict
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.coordinate_restrict
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.transition_eq
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients.transition_eq
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.mk
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.mk
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.geometry
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.geometry
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficients
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficients
+#check @TopCat.Sheaf.Parabolic.coordinateAction
+#print axioms TopCat.Sheaf.Parabolic.coordinateAction
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficientEquiv
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficientEquiv
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.sector_gauge
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.sector_gauge
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.sector_shrink
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.sector_shrink
+#check @TopCat.Sheaf.Parabolic.TwicePuncturedPlane
+#print axioms TopCat.Sheaf.Parabolic.TwicePuncturedPlane
+#check @TopCat.Sheaf.Parabolic.slitPiece
+#print axioms TopCat.Sheaf.Parabolic.slitPiece
+#check @TopCat.Sheaf.Parabolic.slitComponent
+#print axioms TopCat.Sheaf.Parabolic.slitComponent
+#check @TopCat.Sheaf.Parabolic.slitPiece_cover
+#print axioms TopCat.Sheaf.Parabolic.slitPiece_cover
+#check @TopCat.Sheaf.Parabolic.slitPiece_contractible
+#print axioms TopCat.Sheaf.Parabolic.slitPiece_contractible
+#check @TopCat.Sheaf.Parabolic.slitPiece_locallyContractible
+#print axioms TopCat.Sheaf.Parabolic.slitPiece_locallyContractible
+#check @TopCat.Sheaf.Parabolic.slitPiece_metrizable
+#print axioms TopCat.Sheaf.Parabolic.slitPiece_metrizable
+#check @TopCat.Sheaf.Parabolic.slitComponent_connected
+#print axioms TopCat.Sheaf.Parabolic.slitComponent_connected
+#check @TopCat.Sheaf.Parabolic.slitComponent_disjoint
+#print axioms TopCat.Sheaf.Parabolic.slitComponent_disjoint
+#check @TopCat.Sheaf.Parabolic.slitComponent_cover
+#print axioms TopCat.Sheaf.Parabolic.slitComponent_cover
+#check @TopCat.Sheaf.Parabolic.radialSector
+#print axioms TopCat.Sheaf.Parabolic.radialSector
+#check @TopCat.Sheaf.Parabolic.radialSectorOverlap
+#print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap
+#check @TopCat.Sheaf.Parabolic.radialSector_cover
+#print axioms TopCat.Sheaf.Parabolic.radialSector_cover
+#check @TopCat.Sheaf.Parabolic.radialSector_connected
+#print axioms TopCat.Sheaf.Parabolic.radialSector_connected
+#check @TopCat.Sheaf.Parabolic.radialSector_mono
+#print axioms TopCat.Sheaf.Parabolic.radialSector_mono
+#check @TopCat.Sheaf.Parabolic.radialSectorOverlap_cover
+#print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_cover
+#check @TopCat.Sheaf.Parabolic.radialSectorOverlap_connected
+#print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_connected
+#check @TopCat.Sheaf.Parabolic.radialSectorOverlap_disjoint
+#print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_disjoint
+#check @TopCat.Sheaf.Parabolic.radialSectorOverlap_mono
+#print axioms TopCat.Sheaf.Parabolic.radialSectorOverlap_mono
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist
