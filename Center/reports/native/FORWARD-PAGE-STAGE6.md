@@ -1134,3 +1134,79 @@ Emotional state: +88 (nine boundaries, no return; the gluing and the criterion c
 build).
 What I enjoyed most: watching the six-step A5 proof become a seven-line term — each `obtain` is one
 paragraph of the textbook.
+## Batch 15-prep — 2026-11-09T10:51:51+01:00
+Branch `seat/stage6-forward-page-15prep` from `seat/stage6-forward-page-12b` @ `8d873fc12` (verified at start). Ledger SHA-256 seen:
+`7379ee29b0e3a2ee590911a44848b75ee70bef5618d7f5ec9e214c7294ab5230` (the frozen GO was `dbce6872…`; the N09–N11a/N06b/N20a amendment is in
+progress); the five records were checked against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Model: Claude Opus 5.5,
+effort high.
+- N18d (B-N18d, 6/6) — 25cefb56, `SingularComparison.lean` appended (imports `Cech.TwoBoundary`, `Ext.TwoStepResolutionNaturality`).
+  `singularSheafComplex`, `singularHomologySheafUnit`, `singularHomologySheafCechEquiv`, `singularLift`: recorded bodies.
+  `singularHomologySheafUnit_cech_bijective`: the sheafification of the unit is an iso (sheafification unit, composed with an iso), then
+  `cechCohomologyCoefficientMap_isIso_of_sheafification`. Equation (K) `pageTwoComparison_singularLift`: the sheafified comparison
+  `𝒮^•_Y → f_*I^•` (private `sheafComparison`) induces `θ_b : Hᵇ(𝒮) → Rᵇf_*` with `u_b ≫ θ_b = cohomologyUnit`; Čech-to-Ext
+  naturality in the coefficient, `refinedLift_compare` and `TwoStepResolution.Hom.connectingTwo_naturality` for the map of four-term
+  sequences induced by the chain map give (K).
+- N21 B-N21-1 (7/7) — 5803bb28, `Lib/CategoryTheory/Sites/Leray/RefinedRepresentatives.lean` (new). `verticalClass` = componentwise
+  class of a chosen cycle lift (the existence proof is inlined: an exposed body may not name private constants);
+  `representativeClass_surjective`: lift a Čech 0-cocycle of classes componentwise to cycles on the same cover, the Čech differential then
+  has zero classes, so it is a vertical boundary. `representativeObstruction_eq_lift`: sheafifying `z`, `h` and `[δh]` gives a
+  `TwoLiftRepresentative` of `homologyTwoStepResolution 𝒮 q` (`cyclesUnit` from `mapCyclesIso`; the compatibility
+  `π ≫ u = cyclesUnit ≫ π` from a general `homologyπ_mapHomologyIso_hom`), and `twoLiftObstruction_eq_refinedLift` closes it.
+- N21 B-N21-2 (9/9) — 38175841, `…/SingularDerivation.lean` (new). `representativeRelated_iff`: (→) refinement invariance and
+  "differ by a vertical boundary ⇒ same vertical class"; (←) degree-zero injectivity after refinement
+  (`toCechCohomology_apply_eq_iff_exists_refinement`, `toOrdered_quasiIso`, `cocycleClass_eq_iff_zero`), then componentwise
+  boundaries. Setoid, quotient class, equivalence, congruence, quotient obstruction: recorded bodies.
+- N21a (1/1) — e0bc8b1c, `…/RefinedCupDerivation.lean` (new): Čech Leibniz on `z ⋆ h'`, `h ⋆ z'`, singular Leibniz on `h ⋆ h'`; the
+  `dh ⋆ h'` and `h ⋆ dh'` terms cancel. Transports of both degrees through `castC`. The recorded `hz`, `hz'` are not needed
+  (`linter.unusedVariables false`).
+- N21b (13/13) — 5382a8fb, `…/MultiplicativeD2.lean` (new). Key lemma: the vertical class of `z ⋆ w` is the signed sectionwise cup
+  product `classCup` of the vertical classes (`homologyπ_cup` via `cohomologyCup_cycles` on the inverse image), so `classCup` satisfies
+  the Čech Leibniz rule (lifting arbitrary class cochains to cocycle cochains), hence products of classes depend only on the classes
+  (left/right congruence through refinement and `δ`-correction). `singularPageProduct` = recorded body, bilinearity from linear
+  combinations of representatives on a common cover. `literal_d2_leibniz`: under Ψ, `d₂` is `singularLift` (N18d +
+  `resolutionPostnikovE₂_d₂_eq_transgression`); the product representative `(z ⋆ z', z ⋆ h' + h ⋆ z')` is a refined representative of
+  the product class whose obstruction is `o(R₁) ⋆ [z₂] + (-1)^{q+1}[z₁] ⋆ o(R₂)` (N21a; `d(h⋆h')` has zero vertical class).
+  `literalPageProduct_left/right_section`: a Čech 0-cocycle of the sheaf `Rᵇf_*` is the restriction family of its global section
+  (degree-zero gluing on a fixed cover), `H.equiv₀` ∘ Čech-to-Ext in degree 0 is the Čech degree-zero iso
+  (`extFunctorObjZeroIsoGlobalSections_hom_app_eq`), and `sheafCup_cohomologyUnit` turns the sectionwise product into
+  `left/rightSectionMorphism`; the sign `(-1)^{bn}` is the cup-product sign.
+- **N22a RETURNED to Stage 5** (boundary B-N22a stopped, nothing committed). `markedCharacterClasses_edge` (and
+  `markedCharacterClasses_edge_from_fibreMarkings`) needs the regular-fibre evaluation of the singular edge: for regular `z` with
+  `[z] ∈ V`, `stalkMap ℓ 0 z (germ_[z] (localSingularEdge ℓ C1 V 1 α)) = pullback (regularFibreInPiece ℓ V z hz) α`, i.e. the
+  agreement of `cohomologyUnit` (the `presheafComparison` route of `SingularComparison.lean`) with `RegularStalkMap.stalkMapAt`
+  (`canonicalStalkToFibrePositive` + `constantSheafCohomologyIsoSingular`), on which `regularSectionsEquivInt`, `regularRestriction` and
+  `sourceCoordinate` rest. No predecessor (N03*, N04, N10, N10b, N16, N18b, N18c, N19, N20, N22) nor landed declaration supplies it, and
+  `hinj hrange hstalk hO hN` do not imply it. The other five outputs (`localSingularEdge`, `_restriction`, `regularFibreInPiece`, the two
+  `…_fibrePeriod`) are independent of it (the period lemmas follow from `h1ClassOfPi1_rebase/naturality`, `periodClass_unique`,
+  `deckCharacter_dTrans`, `capCharacter_quotient`); a Stage-5 split would let them land.
+- No return to Stages 1–3.
+### Checks
+Per boundary: `lake.sh build <destination module>` green; signature probes from the records (`example : ∀ binders, type := @name`):
+N18d 6, N21 16, N21a 1, N21b 13 — 0 errors. For `literal_d2_leibniz` and `literalPageProduct_left/right_section` the `@name` elaboration
+of the independently elaborated recorded type exceeds 200000 heartbeats; `convert … using 3` closes them with no residual goal (the
+recorded types agree up to the `by omega` proof terms and `isTerminalTop`). Every `#print axioms` within the three; all outputs in
+`Lib/AxiomAudit.lean`. No instance declared. Recorded `maxHeartbeats` omitted; long proofs split into lemmas instead.
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10307 jobs).`
+  No `sorryAx`; 11820 axiom reports, all within `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9829 jobs).`
+- `git diff --check 8d873fc12 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+### Public helpers added beyond the records (all FREE, general)
+- `RefinedRepresentatives`: `exists_iCycles_app`, `iCycles_app_injective`, `homologyπ_app_surjective`, `homologyπ_app_eq_zero_iff` (cycles and
+  classes of sections of a presheaf complex), `homologyπ_mapHomologyIso_hom`, `homologyπ_map_homologyIso_hom` (homology projection under an exact
+  functor — belongs in Mathlib's `ShortComplex/PreservesHomology`), `verticalClass_eq_of`, `_differential`, `_refine`, `_congr`, `_zero`,
+  `_boundary`, `coefficientMap_d_differential`, `coefficientMap_d_d`, `classToRefined_coefficientMap`, `representative_isCocycle`,
+  `representative_boundary_closed`, `representative_obstruction_isCocycle`.
+- `SingularDerivation`: `refine_isVerticalCocycle`, `exists_refine_eq_of_classToRefined_eq`. `RefinedCupDerivation`: `castC` and its eight
+  lemmas. `SingularCechCup`: `preCohomologyCup_map`, `cochains_cast_cech_apply`. `SingularComparison`: `cechCohomologyToExt_coefficientMap`.
+- Private but general enough for `Lib`: `homologyTwoStepResolutionMap` (chain map ⇒ map of four-term sequences; belongs in
+  `CochainTransgressionHomology`), `classToRefined_add/_zsmul/_linComb/_eq_of_sub/exists_refine_sub_eq_of_classToRefined_eq` (classes in the
+  refinement limit; belong in `FullNormalization`), `classToRefined_zero_component` (a Čech 0-cocycle of a sheaf is the restriction family of its
+  global section; belongs in `Cech/DegreeZero`), `equiv₀_cechCohomologyToExt_zero` (`Cech/Ext`).
+- N21b's product could be defined directly on classes by `classCup` (sectionwise cup of class cochains), with `verticalClass_cechCup` as the
+  bridge; `PageRepresentative`, its product and `_congr` would then be corollaries, and `singularPageProduct` would not need choice.
+- N22a: if `regularSectionsEquivInt` were defined through singular cohomology of the fibre (via `cohomologyUnit` germs) instead of
+  `constantSheafCohomologyIsoSingular`, `markedCharacterClasses_edge` would need only N10/N16; otherwise one comparison lemma
+  (singular edge vs. stalk map at regular points) must be supplied first.
+Emotional state: +85. What I enjoyed most: the moment `verticalClass_cechCup` turned every product question into a question about
+cochains of classes — the Leibniz rule, the congruence and the derivation identity all fell out of one bridge lemma.

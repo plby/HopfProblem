@@ -513,3 +513,28 @@ B-N12h, B-N12-criterion, B-N13c-restatement (one commit per boundary). A boundar
 - comprehensive gate green; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Parabolic criterion"
 - nothing — all nine boundaries done
 - HR items 10–14 (another seat)
+# Batch 15-prep — 2026-11-09T08:20:41+01:00
+Branch `seat/stage6-forward-page-15prep` from `seat/stage6-forward-page-12b` @ `8d873fc12` (verified at start).
+Ledger SHA-256 seen at start: `7379ee29b0e3a2ee590911a44848b75ee70bef5618d7f5ec9e214c7294ab5230` (differs from the
+frozen GO `dbce6872…`: N09–N11a amendment in progress); records verified against the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Scope: N18d, N21, N21a, N22a, N21b (one commit per
+node). A line under Done without a hash is the commit that carries it.
+- N18d (B-N18d, 6/6 outputs, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended): 25cefb56
+- N21 B-N21-1 (`Lib/CategoryTheory/Sites/Leray/RefinedRepresentatives.lean`, new, registered in `Lib.lean`, 7/7): 5803bb28
+- N21 B-N21-2 (`Lib/CategoryTheory/Sites/Leray/SingularDerivation.lean`, new, registered, 9/9) — N21 complete (16/16); seven
+  generic helpers of `RefinedRepresentatives.lean` made public for it (see receipt): 38175841
+- N21a (B-N21a, `Lib/CategoryTheory/Sites/Leray/RefinedCupDerivation.lean`, new, registered, 1/1): e0bc8b1c
+- N21b (B-N21b, `Lib/CategoryTheory/Sites/Leray/MultiplicativeD2.lean`, new, registered, 13/13; generic helpers of
+  `RefinedRepresentatives`, `SingularDerivation`, `RefinedCupDerivation`, `SingularCechCup`, `SingularComparison` made
+  public for it, see receipt)
+- final gate green at 5382a8fb; receipt section "Batch 15-prep" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+- nothing — scope complete except N22a (returned)
+- coordinator: review; N22a back to Stage 5 (below)
+- N22a RETURNED to Stage 5 (boundary B-N22a stopped, nothing committed): `markedCharacterClasses_edge` (and hence
+  `markedCharacterClasses_edge_from_fibreMarkings`) needs the regular-fibre evaluation of the singular edge, i.e. for a
+  regular `z` with `[z] ∈ V` the identity `stalkMap ℓ 0 z (germ_[z] (localSingularEdge ℓ C1 V 1 α)) =
+  pullback (regularFibreInPiece ℓ V z hz) α` relating `cohomologyUnit` (the `presheafComparison` route,
+  `SingularComparison.lean`) with `RegularStalkMap.stalkMapAt` (the `canonicalStalkToFibrePositive` +
+  `constantSheafCohomologyIsoSingular` route), on which `regularSectionsEquivInt` and hence `regularRestriction` /
+  `sourceCoordinate` are built. No predecessor (N03*, N04, N10, N10b, N16, N18b, N18c, N19, N20, N22) and no landed
+  declaration supplies this compatibility, and the record's hypotheses `hinj hrange hstalk hO hN` do not imply it.

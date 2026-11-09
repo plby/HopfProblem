@@ -20523,3 +20523,80 @@ is an evidence command rather than library content.
 /-! ## `Lib.Geometry.Complex.NormalCrossingRemovability` (realization functor B08) -/
 #check @RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing
 #print axioms RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing
+/-! forward-page N18d -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularSheafComplex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularSheafComplex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit_cech_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit_cech_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafCechEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafCechEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularLift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularLift
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
+/-! forward-page N21 (B-N21-1) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass_component
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass_component
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.RefinedRepresentative
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.RefinedRepresentative
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass_surjective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass_surjective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
+/-! forward-page N21 (B-N21-2) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.RepresentativeRelated
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.RepresentativeRelated
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeRelated_iff
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeRelated_iff
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeSetoid
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeSetoid
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeClass_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_congr
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_congr
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
+/-! forward-page N21a -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
+/-! forward-page N21b -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.PageRepresentative
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.PageRepresentative
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass_surjective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass_surjective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct_congr
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct_congr
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_eq_transport
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_eq_transport
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_representatives
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_representatives
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_common_refinement
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_common_refinement
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section

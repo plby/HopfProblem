@@ -1074,6 +1074,10 @@ import Lib.Geometry.Complex.Cusp.Assembly
 import Lib.Geometry.Complex.Cusp.MarkedAttachment
 import Lib.Geometry.Complex.Cusp.MarkedAssembly
 import Lib.Geometry.Complex.NormalCrossingRemovability
+import Lib.CategoryTheory.Sites.Leray.RefinedRepresentatives
+import Lib.CategoryTheory.Sites.Leray.SingularDerivation
+import Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
+import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 
 /-!
 # Reusable V10 Section 6 library
