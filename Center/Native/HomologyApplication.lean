@@ -122,3 +122,12 @@ def zeroInverseImageOpen (V : Opens CompactBaseCat) : Opens (ToricClosed 0) :=
   (Opens.map (toricCuspCap.projectionHom 0)).obj V
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The underlying set of `f⁻¹ V` is the preimage of `V`. -/
+theorem zeroInverseImageOpen_coe (V : Opens CompactBaseCat) :
+    (zeroInverseImageOpen V : Set (ToricClosed 0)) = toricProjection 0 ⁻¹' (V : Set CompactBaseCat) :=
+  rfl
+
+end Center.Native.Homology

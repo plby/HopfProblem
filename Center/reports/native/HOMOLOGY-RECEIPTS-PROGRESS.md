@@ -19,9 +19,10 @@ hash is the commit that carries that line.
 - H09-N09aa (N09aa, `Center/Native/HomologyApplication.lean`): 15b3026f
 - H09-N09aba (N09aba; helpers `basePoint_zero_ne_one`, `cuspPoint_notMem_regularOpen`, `basePoint_notMem_regularOpen`)
 - H09-N09ad (N09ad)
+- H09-N09ae (N09ae)
 
 ## In progress
-- H09-N09ae (N09ae)
+- H09-N09af (N09af)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

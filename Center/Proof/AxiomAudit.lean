@@ -5999,3 +5999,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09ad) -/
 #check @Center.Native.Homology.zeroInverseImageOpen
 #print axioms Center.Native.Homology.zeroInverseImageOpen
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ae) -/
+#check @Center.Native.Homology.zeroInverseImageOpen_coe
+#print axioms Center.Native.Homology.zeroInverseImageOpen_coe
