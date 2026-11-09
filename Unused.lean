@@ -64,6 +64,8 @@ import Unused.Topology.MappingTorus.PositiveGenerator
 import Unused.Topology.MappingTorus.CovariantTranslation
 import Unused.Center.Native.Complex.SignedAnnulus
 import Unused.Center.Native.Complex.InitialDiscrepancy
+import Unused.RepresentationTheory.ParabolicCocycles
+import Unused.Center.Native.ForwardMiddle
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -218,6 +220,13 @@ builds it explicitly with `lake build Unused`.
   import of `CovariantTranslation` redirected to the archive and the archived `PositiveGenerator`
   imported); the restricted comparison obtains its isotopy from the discrepancy family
   `Center.Native.Complex.CuspFilling.psi` of the completed comparison instead (same receipt).
+* `Unused.RepresentationTheory.ParabolicCocycles`: the product relation `S₀ S₁ S₂ = 1` of the
+  peripheral monodromies (`AddEquiv.Parabolic.peripheral_product`), moved verbatim from
+  `Lib.RepresentationTheory.ParabolicCocycles`; the normalization proofs use the relation
+  `a₀ a₁ a₂ = 1` of the loops directly (receipt `Center/reports/native/POLISH-2026-11-09.md`).
+* `Unused.Center.Native.ForwardMiddle`: the germ of a nearby global section as the integer germ of
+  its coordinate (`germ_eq_nearbyIntegerGerm`), a private lemma of `Center.Native.ForwardMiddle`
+  moved verbatim (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

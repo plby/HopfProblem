@@ -177,14 +177,6 @@ private theorem nearbyIntegerGerm_zsmul (ℓ : ℤ) (i : Fin 3) (y : CompactBase
   unfold nearbyIntegerGerm
   rw [← map_zsmul, ← map_zsmul, smul_eq_mul, mul_one]
 
-/-- The germ at `y` of a nearby global section is the integer germ of its coordinate. -/
-private theorem germ_eq_nearbyIntegerGerm (ℓ : ℤ) (i : Fin 3) (y : CompactBase)
-    (x : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (i.val + 1))).obj.obj (op ⊤)) :
-    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (i.val + 1))).presheaf.germ
-      ⊤ y (by trivial) x = nearbyIntegerGerm ℓ i y (nearbyGlobalCoordinate ℓ i x) := by
-  unfold nearbyIntegerGerm
-  rw [AddEquiv.symm_apply_apply]
-
 /-- The stalk at a cone point of the image of a nearby section of coordinate `n` is
 `n [g_b]`. -/
 private theorem germ_quotientSectionMap (ℓ : ℤ) (b : Fin 2) (j : Fin 2)
