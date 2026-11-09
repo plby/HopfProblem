@@ -186,12 +186,10 @@ node listed under Done without a hash is the commit that carries that line.
   omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
   mismatch. `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square with
   `toOrdered` commutes only up to exactly this homotopy.
-- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3:
-  `dualSource`/`dualTarget`/`dualIncidence` need that every interior edge of `SurfaceCore` lies in
-  exactly two coherently oriented triangles, and `dualCrossing`, `dualTreePaths`,
-  `relativeCellularComparison`, `orientedDiscClass` need the cellular computation of `H²(X, j_! L)`;
-  both follow from the recorded fields only through the manifold topology of `U`. Stage-5
-  alternative: record adjacency as data (see FORWARD-PAGE-STAGE6.md, "Returns").
+- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3: closed by
+  the 2026-11-09 Stage-5 amendment "SurfaceCore adjacency as data" (frozen `fa253334…`); the
+  geometric boundaries are taken over by seat `stage6-forward-page-N09-geometry`, see the block
+  "N09 geometry" below for what landed and what is returned.
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.
 - N07: `finiteSkyscraperIso` is `asIso` of the comparison `toFiniteSkyscraper` (`biproduct.lift` of the
   skyscraper adjoints of the identities of the stalks), an isomorphism on every stalk. Biproduct
@@ -308,3 +306,37 @@ listed under Done without a hash is the commit that carries that line.
   beyond the recorded set: `Center.Native.BaseCohomology`,
   `Lib.Topology.Sheaves.Cohomology.ShortExactDegreeOne`, `…SingularCochainSheaf.Vanishing`,
   `…SingularCochains.Vanishing`, `…SingularHomology.HomotopyInvariance`.
+# N09 geometry — 2026-11-09T04:25:07+01:00
+Seat `stage6-forward-page-N09-geometry` (Claude Opus 5.5, effort high), branch
+`seat/stage6-forward-page-N09-geometry`, base `9fdf500c` (center/native, verified). Ledger SHA-256
+`fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start; records
+N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step worklist. Receipt:
+`FORWARD-PAGE-STAGE6.md`, section "N09 geometry".
+- B-N09a-1r: 824b9529 — `SurfaceCoinvariants.lean` appended: `cellularTopRetwist`,
+  `cellularTopRetwist_mk`, `topQuotientSum_retwist`
+- C2 landed restatement: 84e4f5dd — binder `N09_naturality` → `hξ` in `topComparison_natural`
+  (41 landed certificates + 3 new rechecked after the rename)
+- B-N09-2 (structure + crossings): cf1c9172 — `SurfaceTop.lean` new, registered in `Lib.lean`:
+  `triangleIncidence`, `simplexCentre`, `SurfaceCore` (+ 24 generated outputs), `coreFaceCentre`,
+  `coreEdgeCentre`, `dualSource`, `dualTarget`, `dualIncidence`, `dualCrossing`,
+  `dualCrossing_midpoint`, `dualCrossing_halves`
+- B-N09-2 (tree paths + labels): 5ec34a5c — `dualTreePaths`, `dualLoop`, `dualLabel`,
+  `dualLabel_lift_endpoint` (public helpers `dualGraph`, `dualRoot`, `exists_dualParent`,
+  `dualTreePathAux` appear in the exposed body of `dualTreePaths`)
+- B-N09a-2: d168873f `dualLabel_path_change`; 35b7cebb `dualTreeLabel_connected`; 2cbbb5e5
+  `dualTreeLabel_generates`, `geometricTopQuotientSum_bijective` (B-N09a-2 complete)
+- B-N09c-3 (partial): f086c506 — `principalCoefficientMap`, `principalCoefficientMap_value`
+- the returned boundaries below, after their Stage-5 decision
+## Blocked (returned, see the receipt "Returns")
+- B-N09-2 step 3: `relativeCellularComparison`, `orientedDiscClass`,
+  `relativeCellularComparison_orientedDisc` — Stage 5: the records supply no input for the
+  skeletal relative-cohomology / excision / compact-support computation and Lib/Mathlib have no
+  relative sheaf cohomology; the missing FREE statements are listed in the receipt
+- B-N09b-2: `geometricTopComparison` (literal body applies `relativeCellularComparison`),
+  `geometricTopComparison_independent` (also needs it), `coreOrientation` — Stage 5: an
+  orientation (`ManifoldOrientation.Orientation U 2`, local singular homology generators) from the
+  core needs local homology of the triangulated interior, which no record or Lib supplies
+- B-N09c-3 remainder: `relativeCellularComparison_natural`, `geometricTopComparison_natural`,
+  `geometricTopComparison_restriction_natural`, `geometricTopComparison_leftPairing` — wait on the
+  above
+- B-N09d-3: `geometricTopComparison_rightPairing` — waits on the above
