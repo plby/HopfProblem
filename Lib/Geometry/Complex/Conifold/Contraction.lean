@@ -5316,3 +5316,465 @@ theorem base_naturality {F₁ F₂ : Type} [NormedAddCommGroup F₁] [NormedSpac
   exact congrFun h1 _
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {B : Type} [TopologicalSpace B]
+
+/-- Changing the radii of the flopped filling. -/
+def changeRadii (K : Neighborhood E M) (R S : Radii K.radius) : AnnularFilling true K R ≃ₜ AnnularFilling true K S :=
+  (oppositeReconstruction K R).trans (oppositeReconstruction K S).symm
+
+theorem changeRadii_spec (K : Neighborhood E M) (R S : Radii K.radius) :
+    Bihol (oppositeAnnularAtlas K R).charts (oppositeAnnularAtlas K S).charts (changeRadii K R S) ∧
+    (changeRadii K R S).symm = changeRadii K S R ∧
+    (∀ x : exterior K, changeRadii K R S ((oppositeReconstruction K R).symm (oppositeInl K x)) =
+      (oppositeReconstruction K S).symm (oppositeInl K x)) ∧
+    (∀ y : openDisc true (min R.b S.b), changeRadii K R S (annularInr true K R ⟨y.val,
+        show incidenceNorm true y.val < R.b from lt_of_lt_of_le y.property (min_le_left _ _)⟩) =
+      annularInr true K S ⟨y.val,show incidenceNorm true y.val < S.b from lt_of_lt_of_le y.property (min_le_right _ _)⟩) ∧
+    annularOppositeCollapse K S ∘ changeRadii K R S = annularOppositeCollapse K R := by
+  refine ⟨Bihol.trans _ _ _ (oppositeReconstruction_bihol K R) (Bihol.symm _ _ (oppositeReconstruction_bihol K S)),
+    rfl, fun x => ?_, fun y => ?_, ?_⟩
+  · show (oppositeReconstruction K S).symm (oppositeReconstruction K R ((oppositeReconstruction K R).symm _)) = _
+    rw [Homeomorph.apply_symm_apply]
+  · show (oppositeReconstruction K S).symm (oppositeInr K _) = _
+    rw [Homeomorph.symm_apply_eq]; rfl
+  · funext w
+    show oppositeCollapse K (oppositeReconstruction K S ((oppositeReconstruction K S).symm _)) = _
+    rw [Homeomorph.apply_symm_apply]; rfl
+
+theorem changeRadii_overBase (K : Neighborhood E M) (R S : Radii K.radius) (P : BaseData K F B) :
+    annularOppositeBase K S P ∘ changeRadii K R S = annularOppositeBase K R P := by
+  funext w
+  show oppositeBase K P (oppositeReconstruction K S ((oppositeReconstruction K S).symm _)) = _
+  rw [Homeomorph.apply_symm_apply]; rfl
+
+omit [T2Space M] in
+theorem openDisc_inclusion_isOpenEmbedding (row : Bool) {ε r : ℝ} (h : ε ≤ r) :
+    IsOpenEmbedding (fun x : openDisc row ε => (⟨x.val, lt_of_lt_of_le x.property h⟩ : openDisc row r)) :=
+  Topology.IsOpenEmbedding.of_comp _ (openDisc row r).isOpen.isOpenEmbedding_subtypeVal
+    (openDisc row ε).isOpen.isOpenEmbedding_subtypeVal
+
+omit [T2Space M] in
+theorem openDisc_inclusion_hol (row : Bool) {ε r : ℝ} (h : ε ≤ r) :
+    Hol (openDiscAtlas row ε).charts (openDiscAtlas row r).charts
+      (fun x : openDisc row ε => (⟨x.val, lt_of_lt_of_le x.property h⟩ : openDisc row r)) := by
+  let := (incidenceAtlas row).charts
+  have := incidenceAtlas_manifold row
+  exact (ComplexManifold.holomorphic_into_open_iff _ _).2 contMDiff_subtype_val
+
+/-- A conifold neighbourhood restricted to a smaller radius. -/
+def restrictNeighborhood (K : Neighborhood E M) (ε : ℝ) (hε : 0 < ε) (hK : ε ≤ K.radius) : Neighborhood E M where
+  atlas := K.atlas
+  dimension := K.dimension
+  radius := ε
+  positive := hε
+  j := fun x => K.j ⟨x.val,lt_of_lt_of_le x.property hK⟩
+  embedding := K.embedding.comp (openDisc_inclusion_isOpenEmbedding false hK)
+  holomorphic := hol_comp _ _ _ (openDisc_inclusion_hol false hK) K.holomorphic
+
+set_option linter.unusedSectionVars false
+
+variable (K : Neighborhood E M) (ε : ℝ) (hε : 0 < ε) (hK : ε ≤ K.radius)
+local notation "Ksmall" => restrictNeighborhood K ε hε hK
+
+theorem restrictNeighborhood_j (x : openDisc false ε) :
+    (Ksmall).j x = K.j ⟨x.val,lt_of_lt_of_le x.property hK⟩ := rfl
+omit [T2Space M] in
+theorem restrictNeighborhood_section : (Ksmall).section = K.section := rfl
+omit [T2Space M] in
+theorem restrictNeighborhood_curve : (Ksmall).curve = K.curve := rfl
+omit [T2Space M] in
+theorem restrictNeighborhood_collapseRel : (Ksmall).collapseRel = K.collapseRel := rfl
+
+omit [T2Space M] in
+theorem continuous_quotientMap_id {s t : Setoid M} (h : ∀ a b, s.r a b → t.r a b) :
+    Continuous (Quotient.map (sa := s) (sb := t) id h) :=
+  Continuous.quotient_lift (continuous_quotient_mk'.comp continuous_id) _
+
+/-- The contraction does not depend on the radius. -/
+def shrinkCollapse : Collapse Ksmall ≃ₜ Collapse K where
+  toFun := Quotient.map id (fun _ _ h => h)
+  invFun := Quotient.map id (fun _ _ h => h)
+  left_inv q := by induction q using Quotient.inductionOn with | h x => rfl
+  right_inv q := by induction q using Quotient.inductionOn with | h x => rfl
+  continuous_toFun := continuous_quotientMap_id _
+  continuous_invFun := continuous_quotientMap_id _
+
+theorem shrinkCollapse_value (x : M) : shrinkCollapse K ε hε hK (collapse Ksmall x) = collapse K x := rfl
+theorem shrinkCollapse_inverse (x : M) : (shrinkCollapse K ε hε hK).symm (collapse K x) = collapse Ksmall x := rfl
+theorem shrinkCollapse_point : shrinkCollapse K ε hε hK (collapsedPoint Ksmall) = collapsedPoint K := rfl
+
+theorem shrinkChart_domain :
+    shrinkCollapse K ε hε hK '' (nodeChartDomain Ksmall : Set (Collapse Ksmall)) =
+      {z | ∃ hz : z ∈ nodeChartDomain K, (collapseNodeChart K ⟨z,hz⟩).val ∈ nodeBall ε} := by
+  ext z
+  constructor
+  · rintro ⟨_, ⟨_, ⟨x, rfl⟩, rfl⟩, rfl⟩
+    let x' : openDisc false K.radius := ⟨x.val, lt_of_lt_of_le x.property hK⟩
+    refine ⟨⟨K.j x', ⟨x', rfl⟩, rfl⟩, ?_⟩
+    have := collapseNodeChart_value K x'
+    show ‖(collapseNodeChart K ⟨collapse K (K.j x'), K.j x', ⟨x', rfl⟩, rfl⟩).val.val‖ < ε
+    rw [this]; exact x.property
+  · rintro ⟨hz, hzε⟩
+    obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K _ (collapseNodeChart K ⟨z, hz⟩).property
+    have hz' : z = collapse K (K.j y) := by
+      rw [← hyc]; exact (congrArg Subtype.val ((collapseNodeChart K).symm_apply_apply ⟨z, hz⟩)).symm
+    have hyε : incidenceNorm false y.val < ε := by
+      show ‖(columnProjection y.val).val‖ < ε
+      rw [hy]; exact hzε
+    refine ⟨collapse Ksmall ((Ksmall).j ⟨y.val, hyε⟩), ⟨_, ⟨⟨y.val, hyε⟩, rfl⟩, rfl⟩, ?_⟩
+    rw [hz']; rfl
+
+/-- The node chart domain of the restricted neighbourhood in that of the neighbourhood. -/
+def shrinkChartInclusion : nodeChartDomain Ksmall → nodeChartDomain K :=
+  fun z => ⟨shrinkCollapse K ε hε hK z.val,by
+    have h : shrinkCollapse K ε hε hK z.val ∈ shrinkCollapse K ε hε hK '' (nodeChartDomain Ksmall : Set (Collapse Ksmall)) :=
+      ⟨z.val, z.property, rfl⟩
+    rw [shrinkChart_domain] at h
+    exact h.1⟩
+
+/-- The smaller node ball in the larger. -/
+def shrinkNodeBallInclusion : nodeBall ε → nodeBall K.radius :=
+  fun A => ⟨A.val,lt_of_lt_of_le A.property hK⟩
+
+theorem shrinkChart_square : collapseNodeChart K ∘ shrinkChartInclusion K ε hε hK =
+    shrinkNodeBallInclusion K ε hK ∘ collapseNodeChart Ksmall := by
+  funext z
+  obtain ⟨_, _, ⟨x, rfl⟩, rfl⟩ := z
+  apply Subtype.ext
+  let x' : openDisc false K.radius := ⟨x.val, lt_of_lt_of_le x.property hK⟩
+  show (collapseNodeChart K ⟨collapse K (K.j x'), K.j x', ⟨x', rfl⟩, rfl⟩).val =
+    (collapseNodeChart Ksmall ⟨collapse Ksmall ((Ksmall).j x), (Ksmall).j x, ⟨x, rfl⟩, rfl⟩).val
+  rw [collapseNodeChart_value, collapseNodeChart_value]
+
+theorem shrinkAttaching (R : Radii K.radius) (S : Radii ε) (A : Node)
+    (hR : A ∈ nodeAnnulus R.a R.b) (hS : A ∈ nodeAnnulus S.a S.b) :
+    attachingMap K R ⟨A,hR⟩ = attachingMap Ksmall S ⟨A,hS⟩ := rfl
+
+/-- The exterior does not depend on the radius. -/
+def shrinkExterior : exterior Ksmall ≃ₜ exterior K where
+  toFun := fun x => ⟨x.val,x.property⟩
+  invFun := fun x => ⟨x.val,x.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_invFun := continuous_subtype_val.subtype_mk _
+
+theorem shrinkOpposite_compat (q : puncturedRowDisc Ksmall) :
+    (fun x : exterior Ksmall => oppositeInl K (shrinkExterior K ε hε hK x)) (oppositeAttach Ksmall q) =
+      (fun y : openDisc true ε => oppositeInr K ⟨y.val, lt_of_lt_of_le y.property hK⟩) (oppositeInclude Ksmall q) :=
+  Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K)
+    (⟨q.val, q.property.1, lt_of_lt_of_le q.property.2 hK⟩ : puncturedRowDisc K)
+
+/-- The flop does not depend on the radius. -/
+def shrinkOpposite : Opposite Ksmall ≃ₜ Opposite K :=
+  glueHomeomorph (fun x : exterior Ksmall => oppositeInl K (shrinkExterior K ε hε hK x))
+    (fun y : openDisc true ε => oppositeInr K ⟨y.val, lt_of_lt_of_le y.property hK⟩)
+    (shrinkOpposite_compat K ε hε hK)
+    ((Glue.isOpenEmbedding_inl (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).comp
+      (shrinkExterior K ε hε hK).isOpenEmbedding)
+    ((Glue.isOpenEmbedding_inr (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).comp
+      (openDisc_inclusion_isOpenEmbedding true hK))
+    (Glue.lift_injective _ _ _
+      (fun x x' h => (shrinkExterior K ε hε hK).injective
+        ((Glue.isOpenEmbedding_inl (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).injective h))
+      (fun y y' h => (openDisc_inclusion_isOpenEmbedding true hK).injective
+        ((Glue.isOpenEmbedding_inr (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)).injective h))
+      (fun x y hxy => by
+        obtain ⟨a, ha1, ha2⟩ := (ComplexManifold.glue_inl_eq_inr_iff (oppositeAttach_isOpenEmbedding K).injective
+          (oppositeInclude_isOpenEmbedding K).injective _ _).1 hxy
+        have hay : a.val = y.val := congrArg Subtype.val ha2
+        let q : puncturedRowDisc Ksmall := ⟨a.val, a.property.1, by
+          show incidenceNorm true a.val < ε
+          rw [hay]; exact y.property⟩
+        exact ⟨q, Subtype.ext (congrArg Subtype.val ha1).symm, Subtype.ext hay.symm⟩))
+    (Glue.lift_surjective _ _ _ (by
+      refine Set.eq_univ_of_forall fun z => ?_
+      rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+      · exact Or.inl ⟨x, rfl⟩
+      · by_cases hy : incidenceNorm true y.val < ε
+        · exact Or.inr ⟨⟨y.val, hy⟩, rfl⟩
+        · let a : puncturedRowDisc K := ⟨y.val, lt_of_lt_of_le hε (not_lt.1 hy), y.property⟩
+          exact Or.inl ⟨oppositeAttach K a, Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) a⟩))
+
+theorem shrinkOpposite_inl (x : exterior Ksmall) :
+    shrinkOpposite K ε hε hK (oppositeInl Ksmall x) = oppositeInl K (shrinkExterior K ε hε hK x) := rfl
+
+theorem shrinkOpposite_inr (y : openDisc true ε) :
+    shrinkOpposite K ε hε hK (oppositeInr Ksmall y) = oppositeInr K ⟨y.val,lt_of_lt_of_le y.property hK⟩ := rfl
+
+theorem rowDisc_inclusion_hol :
+    Hol (rowDiscAtlas Ksmall).charts (rowDiscAtlas K).charts
+      (fun x : openDisc true ε => (⟨x.val, lt_of_lt_of_le x.property hK⟩ : openDisc true K.radius)) :=
+  hol_comp _ _ _ (f := id) (rowDisc_hol_orig Ksmall)
+    (hol_comp _ _ _ (openDisc_inclusion_hol true hK) (rowDisc_hol_changed K))
+
+theorem shrinkOpposite_hol : Hol (oppositeAtlas Ksmall).charts (oppositeAtlas K).charts (shrinkOpposite K ε hε hK) := by
+  let := (Ksmall).atlas.charts
+  let := (rowDiscAtlas Ksmall).charts
+  have := (Ksmall).atlas.manifold
+  have := (rowDiscAtlas Ksmall).manifold
+  let := (oppositeAtlas K).charts
+  have := (oppositeAtlas K).manifold
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  have hp := opposite_pieces K
+  exact (ComplexManifold.holomorphic_glue_iff (oppositeAttach_isOpenEmbedding Ksmall) (oppositeInclude_isOpenEmbedding Ksmall)
+    (opposite_overlap Ksmall) (Φ := shrinkOpposite K ε hε hK)).2 ⟨hp.1.contMDiff,
+    hol_comp _ _ _ (f := fun x : openDisc true ε => (⟨x.val, lt_of_lt_of_le x.property hK⟩ : openDisc true K.radius))
+      (g := oppositeInr K) (rowDisc_inclusion_hol K ε hε hK) hp.2.contMDiff⟩
+
+omit [T2Space M] in
+theorem rowDisc_val_hol : Hol (rowDiscAtlas K).charts rowAtlas.charts (fun y : openDisc true K.radius => y.val) := by
+  have h : Hol (openDiscAtlas true K.radius).charts rowAtlas.charts (fun y : openDisc true K.radius => y.val) := by
+    let := rowAtlas.charts
+    exact contMDiff_subtype_val
+  exact hol_comp _ _ _ (f := id) (rowDisc_hol_orig K) h
+
+theorem shrinkOpposite_symm_hol :
+    Hol (oppositeAtlas K).charts (oppositeAtlas Ksmall).charts (shrinkOpposite K ε hε hK).symm := by
+  let Φ := shrinkOpposite K ε hε hK
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  have := K.atlas.manifold
+  have := (rowDiscAtlas K).manifold
+  let := (oppositeAtlas Ksmall).charts
+  have := (oppositeAtlas Ksmall).manifold
+  let _i : ChartedSpace E (openDisc true ε) := (rowDiscAtlas Ksmall).charts
+  have : IsManifold 𝓘(ℂ, E) 1 (openDisc true ε) := (rowDiscAtlas Ksmall).manifold
+  let := (rowDiscAtlas Ksmall).charts
+  have := (rowDiscAtlas Ksmall).manifold
+  have hp := opposite_pieces Ksmall
+  have hl : Φ.symm ∘ oppositeInl K = oppositeInl Ksmall := funext fun x => Φ.symm_apply_eq.2 rfl
+  have hr : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (Φ.symm ∘ oppositeInr K) := by
+    intro y
+    by_cases hy : incidenceNorm true y.val < ε
+    · let N : TopologicalSpace.Opens (openDisc true K.radius) := ⟨{y | incidenceNorm true y.val < ε},
+        isOpen_lt ((continuous_incidenceNorm true).comp continuous_subtype_val) continuous_const⟩
+      let r : N → openDisc true ε := fun p => ⟨p.val.val, p.property⟩
+      have h2 : Hol (inferInstance : ChartedSpace E N) (openDiscAtlas true ε).charts r := by
+        let := rowAtlas.charts
+        have := rowAtlas.manifold
+        exact (ComplexManifold.holomorphic_into_open_iff _ _).2
+          ((rowDisc_val_hol K : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 _).comp contMDiff_subtype_val)
+      have hrh : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 r := hol_comp _ _ _ (g := id) h2 (rowDisc_hol_changed Ksmall)
+      have he : (Φ.symm ∘ oppositeInr K) ∘ (Subtype.val : N → openDisc true K.radius) = oppositeInr Ksmall ∘ r :=
+        funext fun p => Φ.symm_apply_eq.2 rfl
+      have h3 : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) 1 ((Φ.symm ∘ oppositeInr K) ∘ (Subtype.val : N → openDisc true K.radius))
+          ⟨y, hy⟩ := by
+        rw [he]; exact (hp.2.contMDiff.comp hrh) _
+      exact ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (ComplexManifold.open_inclusion N ⟨y, hy⟩) h3
+    · let P : TopologicalSpace.Opens (openDisc true K.radius) := ⟨{y | 0 < incidenceNorm true y.val},
+        isOpen_lt continuous_const ((continuous_incidenceNorm true).comp continuous_subtype_val)⟩
+      have hyP : y ∈ P := lt_of_lt_of_le hε (not_lt.1 hy)
+      let qp : P → puncturedRowDisc K := fun p => ⟨p.val.val, p.property, p.val.property⟩
+      let a : P → exterior Ksmall := fun p => oppositeAttach K (qp p)
+      have hd : Hol (inferInstance : ChartedSpace E P) rowAtlas.charts (fun p : P => p.val.val) := by
+        let := rowAtlas.charts
+        exact (rowDisc_val_hol K : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 _).comp contMDiff_subtype_val
+      have hc : Hol (inferInstance : ChartedSpace E P) (openDiscAtlas false K.radius).charts
+          (fun p : P => (⟨(oppositeColumn K (qp p)).val, puncturedRow_mem K (qp p)⟩ : openDisc false K.radius)) := by
+        let := rowAtlas.charts
+        have := rowAtlas.manifold
+        let := columnAtlas.charts
+        have := columnAtlas.manifold
+        have hd' : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1
+            (fun p : P => (⟨p.val.val, puncturedRowDisc_le_puncture K (qp p).property⟩ : rowPuncture)) :=
+          (ComplexManifold.holomorphic_into_open_iff _ _).2 hd
+        have hf := (puncturedFlop_symm_hol.comp hd')
+        have hf2 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun p : P => (oppositeColumn K (qp p)).val) :=
+          contMDiff_subtype_val.comp hf
+        exact (ComplexManifold.holomorphic_into_open_iff _ _).2 hf2
+      have ha : Hol (inferInstance : ChartedSpace E P) (restrictComplexAtlas K.atlas (exterior K)).charts a := by
+        let := columnAtlas.charts
+        have := columnAtlas.manifold
+        exact (ComplexManifold.holomorphic_into_open_iff _ _).2
+          ((K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp hc)
+      have he : (Φ.symm ∘ oppositeInr K) ∘ (Subtype.val : P → openDisc true K.radius) = oppositeInl Ksmall ∘ a :=
+        funext fun p => Φ.symm_apply_eq.2 (Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) (qp p)).symm
+      have h3 : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) 1 ((Φ.symm ∘ oppositeInr K) ∘ (Subtype.val : P → openDisc true K.radius))
+          ⟨y, hyP⟩ := by
+        rw [he]; exact (hp.1.contMDiff.comp ha) _
+      exact ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (ComplexManifold.open_inclusion P ⟨y, hyP⟩) h3
+  refine (ComplexManifold.holomorphic_glue_iff (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)
+    (opposite_overlap K) (Φ := Φ.symm)).2 ⟨?_, hr⟩
+  show ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (Φ.symm ∘ oppositeInl K)
+  rw [hl]; exact hp.1.contMDiff
+
+theorem shrink_chart_symm (A : nodeBall ε) :
+    ((collapseNodeChart K).symm (shrinkNodeBallInclusion K ε hK A)).val =
+      shrinkCollapse K ε hε hK ((collapseNodeChart Ksmall).symm A).val := by
+  have h := congrFun (shrinkChart_square K ε hε hK) ((collapseNodeChart Ksmall).symm A)
+  have h1 : (collapseNodeChart Ksmall) ((collapseNodeChart Ksmall).symm A) = A :=
+    (collapseNodeChart Ksmall).apply_symm_apply A
+  have h2 : shrinkChartInclusion K ε hε hK ((collapseNodeChart Ksmall).symm A) =
+      (collapseNodeChart K).symm (shrinkNodeBallInclusion K ε hK A) := by
+    rw [Homeomorph.eq_symm_apply]
+    refine h.trans ?_
+    show shrinkNodeBallInclusion K ε hK _ = _
+    rw [h1]
+  exact (congrArg Subtype.val h2).symm
+
+theorem shrinkOpposite_spec :
+    Bihol (oppositeAtlas Ksmall).charts (oppositeAtlas K).charts (shrinkOpposite K ε hε hK) ∧
+    (∀ x : exterior Ksmall, shrinkOpposite K ε hε hK (oppositeInl Ksmall x) =
+      oppositeInl K (shrinkExterior K ε hε hK x)) ∧
+    (∀ y : openDisc true ε, shrinkOpposite K ε hε hK (oppositeInr Ksmall y) =
+      oppositeInr K ⟨y.val,lt_of_lt_of_le y.property hK⟩) ∧
+    oppositeCollapse K ∘ shrinkOpposite K ε hε hK = shrinkCollapse K ε hε hK ∘ oppositeCollapse Ksmall := by
+  refine ⟨⟨shrinkOpposite_hol K ε hε hK, shrinkOpposite_symm_hol K ε hε hK⟩, fun _ => rfl, fun _ => rfl, ?_⟩
+  funext z
+  induction z using Quot.ind with
+  | mk a =>
+    rcases a with x | y
+    · rfl
+    · exact shrink_chart_symm K ε hε hK ⟨rowProjection y.val, y.property⟩
+
+/-- The flop of the restricted neighbourhood reconstructs the flop. -/
+def shrinkOppositeReconstruction (S : Radii ε) : AnnularFilling true Ksmall S ≃ₜ Opposite K :=
+  (oppositeReconstruction Ksmall S).trans (shrinkOpposite K ε hε hK)
+
+theorem shrinkOppositeReconstruction_pieces (S : Radii ε) :
+    (∀ x : annularExterior Ksmall S, shrinkOppositeReconstruction K ε hε hK S (annularInl true Ksmall S x) =
+      oppositeInl K ⟨x.val,annularExterior_le_exterior Ksmall S x.property⟩) ∧
+    (∀ y : openDisc true S.b, shrinkOppositeReconstruction K ε hε hK S (annularInr true Ksmall S y) =
+      oppositeInr K ⟨y.val,show incidenceNorm true y.val < K.radius from
+        lt_of_lt_of_le (y.property.trans S.b_ε) hK⟩) :=
+  ⟨fun _ => rfl, fun _ => rfl⟩
+
+/-- Shrinking the flopped filling. -/
+def shrinkRadii (R : Radii K.radius) (S : Radii ε) : AnnularFilling true K R ≃ₜ AnnularFilling true Ksmall S :=
+  (oppositeReconstruction K R).trans (shrinkOppositeReconstruction K ε hε hK S).symm
+
+theorem shrinkRadii_formula (R : Radii K.radius) (S : Radii ε) :
+    (shrinkRadii K ε hε hK R S : AnnularFilling true K R → AnnularFilling true Ksmall S) =
+      (shrinkOppositeReconstruction K ε hε hK S).symm ∘ oppositeReconstruction K R := rfl
+
+theorem shrinkRadii_inverse (R : Radii K.radius) (S : Radii ε) :
+    (shrinkRadii K ε hε hK R S).symm =
+      (shrinkOppositeReconstruction K ε hε hK S).trans (oppositeReconstruction K R).symm := rfl
+
+theorem shrinkRadii_spec (R : Radii K.radius) (S : Radii ε) :
+    Bihol (oppositeAnnularAtlas K R).charts (oppositeAnnularAtlas Ksmall S).charts (shrinkRadii K ε hε hK R S) ∧
+    (∀ x : exterior K, shrinkRadii K ε hε hK R S ((oppositeReconstruction K R).symm (oppositeInl K x)) =
+      (shrinkOppositeReconstruction K ε hε hK S).symm (oppositeInl K x)) ∧
+    (∀ y : openDisc true (min R.b S.b), shrinkRadii K ε hε hK R S (annularInr true K R ⟨y.val,
+        show incidenceNorm true y.val < R.b from lt_of_lt_of_le y.property (min_le_left _ _)⟩) =
+      annularInr true Ksmall S ⟨y.val,show incidenceNorm true y.val < S.b from lt_of_lt_of_le y.property (min_le_right _ _)⟩) ∧
+    shrinkCollapse K ε hε hK ∘ annularOppositeCollapse Ksmall S ∘ shrinkRadii K ε hε hK R S =
+      annularOppositeCollapse K R := by
+  have hO := shrinkOpposite_spec K ε hε hK
+  refine ⟨Bihol.trans _ _ _ (oppositeReconstruction_bihol K R) (Bihol.symm _ _
+      (Bihol.trans _ _ _ (oppositeReconstruction_bihol Ksmall S) hO.1)), fun x => ?_, fun y => ?_, ?_⟩
+  · show (shrinkOppositeReconstruction K ε hε hK S).symm (oppositeReconstruction K R ((oppositeReconstruction K R).symm _)) = _
+    rw [Homeomorph.apply_symm_apply]
+  · show (shrinkOppositeReconstruction K ε hε hK S).symm (oppositeInr K _) = _
+    rw [Homeomorph.symm_apply_eq]; rfl
+  · funext w
+    show shrinkCollapse K ε hε hK (oppositeCollapse Ksmall (oppositeReconstruction Ksmall S
+      ((oppositeReconstruction Ksmall S).symm ((shrinkOpposite K ε hε hK).symm (oppositeReconstruction K R w))))) =
+        oppositeCollapse K (oppositeReconstruction K R w)
+    rw [Homeomorph.apply_symm_apply]
+    have := congrFun hO.2.2.2 ((shrinkOpposite K ε hε hK).symm (oppositeReconstruction K R w))
+    simp only [Function.comp_apply, Homeomorph.apply_symm_apply] at this
+    exact this.symm
+
+/-- A base of the neighbourhood is a base of the restricted neighbourhood. -/
+def restrictBaseData (P : BaseData K F B) : BaseData Ksmall F B where
+  atlas := P.atlas
+  domain := P.domain
+  range := P.range
+  q := P.q
+  biholomorphic := P.biholomorphic
+  p := P.p
+  holomorphic := P.holomorphic
+  heightRange := fun A => P.heightRange (shrinkNodeBallInclusion K ε hK A)
+  localValue := fun x => P.localValue ⟨x.val, lt_of_lt_of_le x.property hK⟩
+
+theorem shrinkCollapsedBase (P : BaseData K F B) :
+    ((collapsedBase Ksmall (restrictBaseData K ε hε hK P)).map.base : Collapse Ksmall → B) =
+      (collapsedBase K P).map.base ∘ shrinkCollapse K ε hε hK := by
+  funext q
+  induction q using Quotient.inductionOn with
+  | h x => rfl
+
+theorem shrinkRadii_overBase (R : Radii K.radius) (S : Radii ε) (P : BaseData K F B) :
+    annularOppositeBase Ksmall S (restrictBaseData K ε hε hK P) ∘ shrinkRadii K ε hε hK R S =
+      annularOppositeBase K R P := by
+  funext w
+  have h4 := congrFun (shrinkRadii_spec K ε hε hK R S).2.2.2 w
+  show (collapsedBase Ksmall (restrictBaseData K ε hε hK P)).map.base
+      (annularOppositeCollapse Ksmall S (shrinkRadii K ε hε hK R S w)) =
+    (collapsedBase K P).map.base (annularOppositeCollapse K R w)
+  rw [shrinkCollapsedBase]
+  exact congrArg (collapsedBase K P).map.base h4
+
+/-- Shrinking the original filling. -/
+def shrinkOriginal (R : Radii K.radius) (S : Radii ε) : AnnularFilling false K R ≃ₜ AnnularFilling false Ksmall S :=
+  (originalReconstruction K R).trans (originalReconstruction Ksmall S).symm
+
+theorem shrinkOriginal_square (R : Radii K.radius) (S : Radii ε) :
+    originalReconstruction Ksmall S ∘ shrinkOriginal K ε hε hK R S = originalReconstruction K R :=
+  funext fun _ => (originalReconstruction Ksmall S).apply_symm_apply _
+
+theorem shrinkOriginal_pieces (R : Radii K.radius) (S : Radii ε) :
+    Bihol (originalAnnularAtlas K R).charts (originalAnnularAtlas Ksmall S).charts (shrinkOriginal K ε hε hK R S) ∧
+    (∀ (x : M) (hR : x ∈ annularExterior K R) (hS : x ∈ annularExterior Ksmall S),
+      shrinkOriginal K ε hε hK R S (annularInl false K R ⟨x,hR⟩) = annularInl false Ksmall S ⟨x,hS⟩) ∧
+    (∀ y : openDisc false (min R.b S.b), shrinkOriginal K ε hε hK R S (annularInr false K R ⟨y.val,
+        show incidenceNorm false y.val < R.b from lt_of_lt_of_le y.property (min_le_left _ _)⟩) =
+      annularInr false Ksmall S ⟨y.val,show incidenceNorm false y.val < S.b from lt_of_lt_of_le y.property (min_le_right _ _)⟩) :=
+  ⟨Bihol.trans _ _ _ (originalReconstruction_bihol K R) (Bihol.symm _ _ (originalReconstruction_bihol Ksmall S)),
+    fun _ _ _ => (originalReconstruction Ksmall S).symm_apply_eq.2 rfl,
+    fun _ => (originalReconstruction Ksmall S).symm_apply_eq.2 rfl⟩
+
+theorem shrinkOriginal_reconstruction_pieces (R : Radii K.radius) (S : Radii ε) :
+    (∀ x : annularExterior K R, originalReconstruction Ksmall S
+      (shrinkOriginal K ε hε hK R S (annularInl false K R x)) = x.val) ∧
+    (∀ y : openDisc false R.b, originalReconstruction Ksmall S
+      (shrinkOriginal K ε hε hK R S (annularInr false K R y)) = K.j ⟨y.val,openDisc_b_le K R y.property⟩) :=
+  ⟨fun _ => (originalReconstruction Ksmall S).apply_symm_apply _,
+    fun _ => (originalReconstruction Ksmall S).apply_symm_apply _⟩
+
+/-- The node gluing of the restricted neighbourhood reconstructs the contracted space. -/
+def shrinkNodeReconstruction (S : Radii ε) : AnnularNode Ksmall S ≃ₜ Collapse K :=
+  (nodeReconstruction Ksmall S).trans (shrinkCollapse K ε hε hK)
+
+/-- Shrinking the node gluing. -/
+def shrinkNode (R : Radii K.radius) (S : Radii ε) : AnnularNode K R ≃ₜ AnnularNode Ksmall S :=
+  (nodeReconstruction K R).trans (shrinkNodeReconstruction K ε hε hK S).symm
+
+theorem shrinkNode_square (R : Radii K.radius) (S : Radii ε) :
+    shrinkNodeReconstruction K ε hε hK S ∘ shrinkNode K ε hε hK R S = nodeReconstruction K R :=
+  funext fun _ => (shrinkNodeReconstruction K ε hε hK S).apply_symm_apply _
+
+theorem shrinkNode_reconstruction_pieces (R : Radii K.radius) (S : Radii ε) :
+    (∀ x : annularExterior K R, shrinkNodeReconstruction K ε hε hK S
+      (shrinkNode K ε hε hK R S (annularNodeInl K R x)) = collapse K x.val) ∧
+    (∀ A : nodeBall R.b, shrinkNodeReconstruction K ε hε hK S
+      (shrinkNode K ε hε hK R S (annularNodeInr K R A)) = ((collapseNodeChart K).symm ⟨A.val,nodeBall_b_le K R A.property⟩).val) :=
+  ⟨fun _ => (shrinkNodeReconstruction K ε hε hK S).apply_symm_apply _,
+    fun _ => (shrinkNodeReconstruction K ε hε hK S).apply_symm_apply _⟩
+
+theorem shrinkNode_pieces (R : Radii K.radius) (S : Radii ε) :
+    (∀ (x : M) (hR : x ∈ annularExterior K R) (hS : x ∈ annularExterior Ksmall S),
+      shrinkNode K ε hε hK R S (annularNodeInl K R ⟨x,hR⟩) = annularNodeInl Ksmall S ⟨x,hS⟩) ∧
+    (∀ A : nodeBall (min R.b S.b), shrinkNode K ε hε hK R S (annularNodeInr K R ⟨A.val,
+        show ‖A.val.val‖ < R.b from lt_of_lt_of_le A.property (min_le_left _ _)⟩) =
+      annularNodeInr Ksmall S ⟨A.val,show ‖A.val.val‖ < S.b from lt_of_lt_of_le A.property (min_le_right _ _)⟩) ∧
+    shrinkNode K ε hε hK R S ∘ annularCollapse K R =
+      annularCollapse Ksmall S ∘ shrinkOriginal K ε hε hK R S := by
+  refine ⟨fun x hR hS => (shrinkNodeReconstruction K ε hε hK S).symm_apply_eq.2 rfl, fun A => ?_, ?_⟩
+  · refine (shrinkNodeReconstruction K ε hε hK S).symm_apply_eq.2 ?_
+    exact shrink_chart_symm K ε hε hK ⟨A.val, lt_of_lt_of_le (lt_of_lt_of_le A.property (min_le_right _ _)) S.b_ε.le⟩
+  · funext w
+    show (shrinkNodeReconstruction K ε hε hK S).symm (nodeReconstruction K R ((nodeReconstruction K R).symm
+        (collapse K (originalReconstruction K R w)))) =
+      (nodeReconstruction Ksmall S).symm (collapse Ksmall (originalReconstruction Ksmall S
+        ((originalReconstruction Ksmall S).symm (originalReconstruction K R w))))
+    rw [Homeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
+    rfl
+
+end ComplexGeometry.Conifold
