@@ -510,8 +510,9 @@ node). A line under Done without a hash is the commit that carries it.
 - N21b (B-N21b, `Lib/CategoryTheory/Sites/Leray/MultiplicativeD2.lean`, new, registered, 13/13; generic helpers of
   `RefinedRepresentatives`, `SingularDerivation`, `RefinedCupDerivation`, `SingularCechCup`, `SingularComparison` made
   public for it, see receipt)
+- final gate green at 5382a8fb; receipt section "Batch 15-prep" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 ## In progress
-- final gate, receipt
+- nothing — scope complete except N22a (returned)
 ## Next
 - coordinator: review; N22a back to Stage 5 (below)
 ## Blocked
