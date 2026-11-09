@@ -41,6 +41,8 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   (`puncturedColumnIso`), and the zero fibre has normal rank two (`columnComplexSmallness`).
 * The node is the quadric cone `∑ yᵢ² = 0` (`quadraticReducedIso`); it is smooth of dimension three
   away from `0` and singular at `0` (`nodeSingularLocus`, `reducedOrdinaryNodeGerm`).
+* The height `a d = b c` of the node, holomorphic on the reduced node, equal to `x₀ x₁ x₂` in both
+  charts and to the toric height (`toricHeightSquare`).
 -/
 
 noncomputable section
@@ -7202,5 +7204,73 @@ theorem reducedOrdinaryNodeGerm : ReducedAnalytic.PointedGermIso nodeEvaluated
     e.restrictModels (subsetModel _) (subsetModel _) ⊤, ?_⟩
   apply Subtype.ext
   exact Subtype.ext reducedOrdinaryNodePointed
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The height `a d` of a point of the node. -/
+def nodeHeight (A : Node) : ℂ := A.val 0 0 * A.val 1 1
+
+/-- The height is holomorphic on the node. -/
+def nodeHeightHol : {f : ReducedAnalytic.EvaluatedMap nodeEvaluated
+    (ReducedAnalytic.evaluatedSubset (Set.univ : Set ℂ)) //
+      ∀ A, (f.map.base A).val = nodeHeight A} := by
+  classical
+  have hmul : ContDiff ℂ ⊤ (fun A : Mat => A 0 0 * A 1 1) :=
+    (contDiff_entry 0 0).mul (contDiff_entry 1 1)
+  let F : nodeEvaluated.Space ⟶ (evaluatedSubset (Set.univ : Set ℂ)).Space :=
+    TopCat.ofHom ⟨fun A => ⟨nodeHeight A, mem_univ _⟩,
+      Continuous.subtype_mk (hmul.continuous.comp continuous_subtype_val) _⟩
+  refine ⟨EvaluatedMap.ofModels (subsetModel _) (subsetModel _) F ?_ ?_, fun _ => rfl⟩
+  · intro V s
+    refine ⟨⟨fun y => s.val ⟨F y.val, y.property⟩, fun y => ?_⟩, rfl⟩
+    obtain ⟨W, hW, hyW, g, hg, he⟩ := s.property ⟨F y.val, y.property⟩
+    exact ⟨(fun A : Mat => A 0 0 * A 1 1) ⁻¹' W, hW.preimage hmul.continuous, hyW,
+      g ∘ fun A : Mat => A 0 0 * A 1 1, hg.comp (hmul.of_le le_top).contDiffOn (fun _ h => h),
+      fun y' hy' => he ⟨F y'.val, y'.property⟩ hy'⟩
+  · intro y a ha
+    exact (evaluateStalk_isUnit_iff (Set.univ : Set ℂ) y a).2 ha
+
+theorem nodeHeight_otherProduct (A : Node) : nodeHeight A = A.val 0 1 * A.val 1 0 := by
+  have h := A.property
+  rw [Matrix.det_fin_two] at h
+  exact sub_eq_zero.1 h
+
+theorem northHeight (x : Fin 3 → ℂ) : nodeHeight (columnProjection (columnNorth x)) = x 0*x 1*x 2 := by
+  simp [nodeHeight, columnProjection, columnNorth, columnMatrix₀]
+  ring
+
+theorem southHeight (x : Fin 3 → ℂ) : nodeHeight (columnProjection (columnSouth x)) = x 0*x 1*x 2 := by
+  simp [nodeHeight, columnProjection, columnSouth, columnMatrix₁]
+
+theorem toricHeightSquare {ι : Type u} [Countable ι] (fan : SmoothFan 3 ι)
+    (hf : HeightOneFan fan) (d : TwoConeData fan)
+    (hheight : ∀ i : Fin 3, d.basis i (Fin.last 2) = 1) :
+    toricHeight fan hf ∘ ambientTwoConeMap fan d =
+      nodeHeight ∘ columnProjection ∘ incidenceComparison.val := by
+  have hdot : ∀ i : Fin 3, dotProduct (heightCharacter 2) (d.basis i) = 1 := fun i => by
+    simp [heightCharacter]
+    exact hheight i
+  funext z
+  have hz : z ∈ range chart₀ ∪ range chart₁ := twoChartManifold.2.2.2.2.2.2.1 ▸ mem_univ z
+  rcases hz with ⟨x, rfl⟩ | ⟨y, rfl⟩
+  · simp only [Function.comp_apply]
+    rw [(ambientTwoConeMap_spec fan d).2.2.1 x, toricHeight_chart,
+      (firstCharacterChart_spec _ _ _).2 x]
+    show _ = nodeHeight (columnProjection (columnNorth x))
+    rw [northHeight, Fin.prod_univ_three]
+    simp only [hdot, zpow_one]
+  · simp only [Function.comp_apply]
+    rw [(ambientTwoConeMap_spec fan d).2.2.2 y, toricHeight_chart,
+      (secondCharacterChart_spec _ _ _).2 y]
+    show _ = nodeHeight (columnProjection (columnSouth y))
+    rw [southHeight]
+    have h3 : dotProduct (heightCharacter 2) (d.basis 1 + d.basis 2 - d.basis 0) = 1 := by
+      rw [dotProduct_sub, dotProduct_add, hdot, hdot, hdot]; norm_num
+    simp only [hdot, h3, zpow_one]
+    ring
 
 end ComplexGeometry.Conifold

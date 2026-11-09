@@ -15,12 +15,13 @@ Signature transcript (exact Lean of all 242 records):
   commit e119442b.
 - B04 (N04a–N04m) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit d8c217db.
 - B05 (N05a–N05e) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 1670d43c.
-- B06 (N06a–N06g) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit: see
-  `git log` ("B06").
+- B06 (N06a–N06g) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit f4dacecd.
+- B07 (N07a–N07e) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit: see
+  `git log` ("B07").
 
 ## In progress
 
-- B07 (development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+- B08 (development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next

@@ -161,6 +161,17 @@ sets (`EvaluatedIso.trans`, `.symm`, `.restrictModels`), so smoothness transfers
 `(0, 0, 1, ±i)`, hence be all of `ℂ⁴`, and the parametrization would then cover a neighbourhood
 of `0` by the inverse function theorem, while `(ε, 0, 0, 0)` is not on the quadric.
 
+### B07 — N07a–N07e → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (6): `nodeHeight`, `nodeHeightHol`, `nodeHeight_otherProduct`, `northHeight`,
+`southHeight`, `toricHeightSquare`. Focused check and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 6/6 pass. `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 6.
+
+Proof-route note: `toricHeightSquare` is checked on the two charts of the two-chart threefold,
+where the toric height is the height character evaluated by the monomial charts (exponents
+`⟨e_last, eᵢ⟩ = 1`, and `1 + 1 - 1` for the third ray of the second cone).
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

@@ -17891,3 +17891,18 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.reducedOrdinaryNodePointed
 #check @ComplexGeometry.Conifold.reducedOrdinaryNodeGerm
 #print axioms ComplexGeometry.Conifold.reducedOrdinaryNodeGerm
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.nodeHeight
+#print axioms ComplexGeometry.Conifold.nodeHeight
+#check @ComplexGeometry.Conifold.nodeHeightHol
+#print axioms ComplexGeometry.Conifold.nodeHeightHol
+#check @ComplexGeometry.Conifold.nodeHeight_otherProduct
+#print axioms ComplexGeometry.Conifold.nodeHeight_otherProduct
+#check @ComplexGeometry.Conifold.northHeight
+#print axioms ComplexGeometry.Conifold.northHeight
+#check @ComplexGeometry.Conifold.southHeight
+#print axioms ComplexGeometry.Conifold.southHeight
+#check @ComplexGeometry.Conifold.toricHeightSquare
+#print axioms ComplexGeometry.Conifold.toricHeightSquare
