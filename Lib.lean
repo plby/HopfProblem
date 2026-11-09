@@ -8,6 +8,7 @@ import Lib.Algebra.Homology.QuasiIsoTauOne
 import Lib.Algebra.Homology.DualShortExact
 import Lib.Algebra.Homology.CohomologyLongExact
 import Lib.Algebra.Homology.CocycleClass
+import Lib.Algebra.Homology.MappingFibreSections
 import Lib.Topology.Homotopy.Suspension
 import Lib.Topology.Algebra.FreeActionLocus
 import Lib.Topology.OnePointCollapse

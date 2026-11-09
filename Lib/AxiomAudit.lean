@@ -17993,3 +17993,49 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+
+/-! ## `Lib.Algebra.Homology.MappingFibreSections` (forward-page N15) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.differential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.differential
+#check @CategoryTheory.CochainComplex.MappingFibre.complex
+#print axioms CategoryTheory.CochainComplex.MappingFibre.complex
+#check @CategoryTheory.CochainComplex.MappingFibre.inclusion
+#print axioms CategoryTheory.CochainComplex.MappingFibre.inclusion
+#check @CategoryTheory.CochainComplex.MappingFibre.edge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge
+#check @CategoryTheory.CochainComplex.MappingFibre.edge_injective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge_injective
+#check @CategoryTheory.CochainComplex.MappingFibre.inclusion_isCocycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.inclusion_isCocycle
+#check @CategoryTheory.CochainComplex.MappingFibre.edge_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.edge_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.sections
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sections
+#check @CategoryTheory.CochainComplex.MappingFibre.restriction
+#print axioms CategoryTheory.CochainComplex.MappingFibre.restriction
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionCoupling
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionCoupling
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionCoupling_square
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionCoupling_square
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreComplex
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreComplex
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction_pair
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionFibreRestriction_pair
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_zero
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_zero
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_succ
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_succ
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_d_succ
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedResolution_d_succ
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSections_zero
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSections_zero
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge
+#check @CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge_injective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge_injective
+#check @CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
+#print axioms CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
