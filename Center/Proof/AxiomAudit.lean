@@ -230,6 +230,7 @@ import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Complex.ConifoldEdge
+import Center.Native.Complex.ConifoldCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
