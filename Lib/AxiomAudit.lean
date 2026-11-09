@@ -17862,3 +17862,32 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.puncturedColumnIso
 #check @ComplexGeometry.Conifold.columnComplexSmallness
 #print axioms ComplexGeometry.Conifold.columnComplexSmallness
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.quadraticSubstitution
+#print axioms ComplexGeometry.Conifold.quadraticSubstitution
+#check @ComplexGeometry.Conifold.quadraticSubstitutionInv
+#print axioms ComplexGeometry.Conifold.quadraticSubstitutionInv
+#check @ComplexGeometry.Conifold.quadraticLinearEquiv
+#print axioms ComplexGeometry.Conifold.quadraticLinearEquiv
+#check @ComplexGeometry.Conifold.determinantSubstitution
+#print axioms ComplexGeometry.Conifold.determinantSubstitution
+#check @ComplexGeometry.Conifold.quadraticHypersurface
+#print axioms ComplexGeometry.Conifold.quadraticHypersurface
+#check @ComplexGeometry.Conifold.quadraticReducedIso
+#print axioms ComplexGeometry.Conifold.quadraticReducedIso
+#check @ComplexGeometry.Conifold.smoothNodeAwayZero
+#print axioms ComplexGeometry.Conifold.smoothNodeAwayZero
+#check @ComplexGeometry.Conifold.puncturedNodeAtlas
+#print axioms ComplexGeometry.Conifold.puncturedNodeAtlas
+#check @ComplexGeometry.Conifold.puncturedNodeSheaf
+#print axioms ComplexGeometry.Conifold.puncturedNodeSheaf
+#check @ComplexGeometry.Conifold.nodeZeroNotSmooth
+#print axioms ComplexGeometry.Conifold.nodeZeroNotSmooth
+#check @ComplexGeometry.Conifold.nodeSingularLocus
+#print axioms ComplexGeometry.Conifold.nodeSingularLocus
+#check @ComplexGeometry.Conifold.reducedOrdinaryNodePointed
+#print axioms ComplexGeometry.Conifold.reducedOrdinaryNodePointed
+#check @ComplexGeometry.Conifold.reducedOrdinaryNodeGerm
+#print axioms ComplexGeometry.Conifold.reducedOrdinaryNodeGerm

@@ -39,6 +39,8 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
 * The resolution of the node by the column incidence variety: the zero fibre is `ℙ¹`, the
   projection is surjective and proper, an isomorphism off the zero fibre
   (`puncturedColumnIso`), and the zero fibre has normal rank two (`columnComplexSmallness`).
+* The node is the quadric cone `∑ yᵢ² = 0` (`quadraticReducedIso`); it is smooth of dimension three
+  away from `0` and singular at `0` (`nodeSingularLocus`, `reducedOrdinaryNodeGerm`).
 -/
 
 noncomputable section
@@ -6577,5 +6579,628 @@ theorem columnComplexSmallness :
   have hq := Submodule.finrank_quotient_add_finrank (LinearMap.range D.toLinearMap)
   rw [hr, Module.finrank_self, Module.finrank_fin_fun] at hq
   omega
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.ReducedAnalytic
+
+open CategoryTheory Opposite TopologicalSpace
+
+section IsoCalculus
+
+/-- The inverse isomorphism of evaluated spaces. -/
+def EvaluatedIso.symm {A B : EvaluatedSpace} (e : EvaluatedIso A B) : EvaluatedIso B A where
+  iso := e.iso.symm
+  evaluation_hom := e.evaluation_inv
+  evaluation_inv := e.evaluation_hom
+
+/-- The composite of isomorphisms of evaluated spaces. -/
+def EvaluatedIso.trans {A B C : EvaluatedSpace} (e : EvaluatedIso A B) (f : EvaluatedIso B C) :
+    EvaluatedIso A C :=
+  EvaluatedIso.ofHom A C (e.iso ≪≫ f.iso) fun x a => by
+    have h := AlgebraicGeometry.LocallyRingedSpace.stalkMap_comp e.iso.hom f.iso.hom x
+    have h2 := congrArg (fun g => g.hom a) h
+    simp only [CommRingCat.hom_comp] at h2
+    refine (congrArg (A.evaluate x) (show _ = _ from h2)).trans ?_
+    exact (e.evaluation_hom x _).trans (f.evaluation_hom _ a)
+
+theorem EvaluatedIso.trans_base {A B C : EvaluatedSpace} (e : EvaluatedIso A B)
+    (f : EvaluatedIso B C) (x : A.Space) :
+    (e.trans f).iso.hom.base x = f.iso.hom.base (e.iso.hom.base x) := rfl
+
+theorem EvaluatedIso.symm_base {A B : EvaluatedSpace} (e : EvaluatedIso A B) (x : B.Space) :
+    e.symm.iso.hom.base x = e.iso.inv.base x := rfl
+
+theorem EvaluatedIso.inv_hom_base {A B : EvaluatedSpace} (e : EvaluatedIso A B) (y : B.Space) :
+    e.iso.hom.base (e.iso.inv.base y) = y := by simp
+
+theorem EvaluatedIso.hom_inv_base {A B : EvaluatedSpace} (e : EvaluatedIso A B) (x : A.Space) :
+    e.iso.inv.base (e.iso.hom.base x) = x := by simp
+
+/-- The underlying homeomorphism of an isomorphism of evaluated spaces. -/
+def EvaluatedIso.homeo {A B : EvaluatedSpace} (e : EvaluatedIso A B) : A.Space ≃ₜ B.Space where
+  toFun := e.iso.hom.base
+  invFun := e.iso.inv.base
+  left_inv := e.hom_inv_base
+  right_inv := e.inv_hom_base
+  continuous_toFun := e.iso.hom.base.hom.continuous
+  continuous_invFun := e.iso.inv.base.hom.continuous
+
+/-- Sections pulled back along an isomorphism are composites, read through function models. -/
+theorem EvaluatedIso.model_hom {A B : EvaluatedSpace} (e : EvaluatedIso A B) (mA : FunctionModel A)
+    (mB : FunctionModel B) (V : Opens B.Space) (s : B.ringed.presheaf.obj (op V)) :
+    mA.val _ (e.iso.hom.c.app (op V) s) = fun y => mB.val V s ⟨e.iso.hom.base y.val, y.property⟩ := by
+  funext y
+  have h1 := mA.evaluate _ y.val y.property (e.iso.hom.c.app (op V) s)
+  rw [e.hom_value V y.val y.property s] at h1
+  exact h1.symm.trans (mB.evaluate V _ y.property s)
+
+theorem EvaluatedIso.model_inv {A B : EvaluatedSpace} (e : EvaluatedIso A B) (mA : FunctionModel A)
+    (mB : FunctionModel B) (V : Opens A.Space) (t : A.ringed.presheaf.obj (op V)) :
+    mB.val _ (e.iso.inv.c.app (op V) t) = fun y => mA.val V t ⟨e.iso.inv.base y.val, y.property⟩ :=
+  e.symm.model_hom mB mA V t
+
+/-- The restriction of an isomorphism of evaluated spaces with function models to an open set and
+its preimage. -/
+def EvaluatedIso.restrictModels {A B : EvaluatedSpace} (e : EvaluatedIso A B)
+    (mA : FunctionModel A) (mB : FunctionModel B) (V : Opens B.Space) :
+    EvaluatedIso (A.restrict ((Opens.map e.iso.hom.base).obj V)) (B.restrict V) := by
+  let U : Opens A.Space := (Opens.map e.iso.hom.base).obj V
+  let h' : U ≃ₜ V := e.homeo.subtype (fun x => Iff.rfl)
+  let FU : Opens (A.restrict U).Space ⥤ Opens A.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (U.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap
+  let FV : Opens (B.restrict V).Space ⥤ Opens B.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (V.isOpen.isOpenEmbedding_subtypeVal (X := B.Space)).isOpenMap
+  have hU : ∀ W : Opens (B.restrict V).Space,
+      FU.obj ((Opens.map (TopCat.isoOfHomeo (X := (A.restrict U).Space)
+        (Y := (B.restrict V).Space) h').hom).obj W) =
+        (Opens.map e.iso.hom.base).obj (FV.obj W) := fun W => by
+    ext a
+    constructor
+    · rintro ⟨u, hu, rfl⟩
+      exact ⟨h' u, hu, rfl⟩
+    · rintro ⟨v, hv, hva⟩
+      have ha : a ∈ U := by
+        show e.iso.hom.base a ∈ V
+        rw [← hva]; exact v.property
+      refine ⟨⟨a, ha⟩, ?_, rfl⟩
+      show h' ⟨a, ha⟩ ∈ W
+      have : h' ⟨a, ha⟩ = v := Subtype.ext hva.symm
+      rw [this]; exact hv
+  have hV : ∀ W : Opens (B.restrict V).Space,
+      FV.obj W = (Opens.map e.iso.inv.base).obj (FU.obj ((Opens.map (TopCat.isoOfHomeo
+        (X := (A.restrict U).Space) (Y := (B.restrict V).Space) h').hom).obj W)) := fun W => by
+    rw [hU W]
+    ext b
+    show b ∈ FV.obj W ↔ e.iso.hom.base (e.iso.inv.base b) ∈ FV.obj W
+    rw [e.inv_hom_base]
+  refine EvaluatedIso.ofModels (restrictModel mA U) (restrictModel mB V) h' ?_ ?_
+  · intro W s
+    let t₀ := e.iso.hom.c.app (op (FV.obj W)) s
+    refine ⟨A.ringed.presheaf.map (homOfLE (le_of_eq (hU W))).op t₀, ?_⟩
+    funext y
+    have h1 := congrFun (mA.restrict (homOfLE (le_of_eq (hU W))) t₀) ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩
+    have h2 := congrFun (e.model_hom mA mB (FV.obj W) s) ⟨y.val.val, (le_of_eq (hU W)) ⟨y.val, y.property, rfl⟩⟩
+    exact h1.trans h2
+  · intro W t
+    let s₀ := e.iso.inv.c.app (op (FU.obj ((Opens.map (TopCat.isoOfHomeo
+      (X := (A.restrict U).Space) (Y := (B.restrict V).Space) h').hom).obj W))) t
+    refine ⟨B.ringed.presheaf.map (homOfLE (le_of_eq (hV W))).op s₀, ?_⟩
+    funext y
+    have h1 := congrFun (mB.restrict (homOfLE (le_of_eq (hV W))) s₀)
+      ⟨(h' y.val).val, ⟨h' y.val, y.property, rfl⟩⟩
+    have h2 := congrFun (e.model_inv mA mB _ t)
+      ⟨(h' y.val).val, (le_of_eq (hV W)) ⟨h' y.val, y.property, rfl⟩⟩
+    refine Eq.trans ?_ (h1.trans h2).symm
+    show mA.val _ t ⟨y.val.val, _⟩ = mA.val _ t ⟨e.iso.inv.base (e.iso.hom.base y.val.val), _⟩
+    exact congrArg (mA.val _ t) (Subtype.ext (e.hom_inv_base y.val.val).symm)
+
+theorem EvaluatedIso.restrictModels_base {A B : EvaluatedSpace} (e : EvaluatedIso A B)
+    (mA : FunctionModel A) (mB : FunctionModel B) (V : Opens B.Space)
+    (x : (A.restrict ((Opens.map e.iso.hom.base).obj V)).Space) :
+    ((e.restrictModels mA mB V).iso.hom.base x).val = e.iso.hom.base x.val := rfl
+
+end IsoCalculus
+
+theorem smooth_of_iso {A B : EvaluatedSpace} (e : EvaluatedIso A B) (mA : FunctionModel A)
+    (mB : FunctionModel B) {d : ℕ} {x : A.Space} (h : Smooth B d (e.iso.hom.base x)) :
+    Smooth A d x := by
+  obtain ⟨U, hxU, Ω, ⟨f⟩⟩ := h
+  exact ⟨(Opens.map e.iso.hom.base).obj U, hxU, Ω, ⟨(e.restrictModels mA mB U).trans f⟩⟩
+
+section LinearSubset
+
+variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+
+/-- A continuous linear isomorphism carrying `Z` onto `W` is an isomorphism of the reduced
+subsets. -/
+def linearSubsetIso (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F) (hZW : ∀ z, z ∈ Z ↔ L z ∈ W) :
+    EvaluatedIso (evaluatedSubset Z) (evaluatedSubset W) := by
+  classical
+  let h : Z ≃ₜ W := L.toHomeomorph.subtype hZW
+  refine EvaluatedIso.ofModels (subsetModel Z) (subsetModel W) h ?_ ?_
+  · intro V s
+    refine ⟨⟨fun y => s.val ⟨h y.val, y.property⟩, fun y => ?_⟩, rfl⟩
+    obtain ⟨W₀, hW₀, hyW₀, g, hg, he⟩ := s.property ⟨h y.val, y.property⟩
+    exact ⟨L ⁻¹' W₀, hW₀.preimage L.continuous, hyW₀, g ∘ L,
+      hg.comp (L.contDiff.of_le le_top).contDiffOn (fun _ h => h),
+      fun y' hy' => he ⟨h y'.val, y'.property⟩ hy'⟩
+  · intro V t
+    have hmem : ∀ w : V, h.symm w.val ∈ (Opens.map (TopCat.isoOfHomeo
+        (X := (evaluatedSubset Z).Space) (Y := (evaluatedSubset W).Space) h).hom).obj V :=
+      fun w => by
+        show h (h.symm w.val) ∈ V
+        have e1 : h (h.symm w.val) = w.val := h.apply_symm_apply w.val
+        rw [e1]; exact w.property
+    refine ⟨⟨fun w => t.val ⟨h.symm w.val, hmem w⟩, fun w => ?_⟩, ?_⟩
+    · obtain ⟨W₀, hW₀, hwW₀, g, hg, he⟩ := t.property ⟨h.symm w.val, hmem w⟩
+      exact ⟨L.symm ⁻¹' W₀, hW₀.preimage L.symm.continuous, hwW₀, g ∘ L.symm,
+        hg.comp (L.symm.contDiff.of_le le_top).contDiffOn (fun _ h => h),
+        fun w' hw' => he ⟨h.symm w'.val, hmem w'⟩ hw'⟩
+    · funext y
+      show t.val y = t.val ⟨h.symm (h y.val), _⟩
+      exact congrArg t.val (Subtype.ext (h.symm_apply_apply y.val).symm)
+
+theorem linearSubsetIso_base (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F) (hZW : ∀ z, z ∈ Z ↔ L z ∈ W)
+    (z : (evaluatedSubset Z).Space) :
+    ((linearSubsetIso L Z W hZW).iso.hom.base z).val = L z.val := rfl
+
+theorem linearSubsetIso_inv_base (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F)
+    (hZW : ∀ z, z ∈ Z ↔ L z ∈ W) (w : (evaluatedSubset W).Space) :
+    ((linearSubsetIso L Z W hZW).iso.inv.base w).val = L.symm w.val := rfl
+
+end LinearSubset
+
+end ComplexGeometry.ReducedAnalytic
+
+namespace ComplexGeometry.Conifold
+
+open ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The substitution `y ↦ [[y₀ + i y₁, y₂ + i y₃], [-y₂ + i y₃, y₀ - i y₁]]`. -/
+def quadraticSubstitution (y : Fin 4 → ℂ) : Mat :=
+  !![y 0 + Complex.I*y 1,y 2 + Complex.I*y 3;-y 2 + Complex.I*y 3,y 0 - Complex.I*y 1]
+
+/-- The inverse substitution. -/
+def quadraticSubstitutionInv (A : Mat) : Fin 4 → ℂ :=
+  ![(A 0 0+A 1 1)/2,(A 0 0-A 1 1)/(2*Complex.I),(A 0 1-A 1 0)/2,(A 0 1+A 1 0)/(2*Complex.I)]
+
+/-- The substitution as a linear isomorphism. -/
+def quadraticLinearEquiv : (Fin 4 → ℂ) ≃ₗ[ℂ] Mat where
+  toFun := quadraticSubstitution
+  invFun := quadraticSubstitutionInv
+  left_inv y := by
+    funext i
+    fin_cases i <;> simp [quadraticSubstitution, quadraticSubstitutionInv] <;> field_simp <;> ring_nf
+  right_inv A := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [quadraticSubstitution, quadraticSubstitutionInv] <;>
+      field_simp <;> ring_nf
+  map_add' y y' := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [quadraticSubstitution] <;> ring
+  map_smul' c y := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [quadraticSubstitution] <;> ring
+
+theorem determinantSubstitution (y : Fin 4 → ℂ) : (quadraticLinearEquiv y).det = ∑ i, y i ^ 2 := by
+  show (quadraticSubstitution y).det = _
+  rw [Matrix.det_fin_two]
+  simp [quadraticSubstitution, Fin.sum_univ_four]
+  ring_nf
+  simp [Complex.I_sq]
+  ring
+
+/-- The quadric `y₀² + y₁² + y₂² + y₃² = 0`. -/
+def quadraticHypersurface : Set (Fin 4 → ℂ) := {y | ∑ i, y i ^ 2 = 0}
+
+/-- **The node is the quadric cone**, as reduced spaces. -/
+def quadraticReducedIso : {e : ReducedAnalytic.EvaluatedIso
+    (ReducedAnalytic.evaluatedSubset quadraticHypersurface) nodeEvaluated //
+    (∀ y, (e.iso.hom.base y).val = quadraticSubstitution y.val) ∧
+    ∀ A, (e.iso.inv.base A).val = quadraticSubstitutionInv A.val} :=
+  ⟨linearSubsetIso quadraticLinearEquiv.toContinuousLinearEquiv quadraticHypersurface
+    {A : Mat | A.det = 0} (fun y => by
+      show _ ↔ (quadraticLinearEquiv y).det = 0
+      rw [determinantSubstitution]; rfl), fun _ => rfl, fun _ => rfl⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section NodeCharts
+
+/-- The open subset of the node lying in `S`. -/
+def nodeOpen (S : Set Mat) (hS : IsOpen S) : Opens nodeEvaluated.Space :=
+  ⟨{A | A.val ∈ S}, hS.preimage continuous_subtype_val⟩
+
+variable (S : Set Mat) (hS : IsOpen S) (Ω : Opens (Fin 3 → ℂ)) (κ : Mat → Fin 3 → ℂ)
+  (ψ : (Fin 3 → ℂ) → Mat) (hκ : ContDiffOn ℂ 1 κ S) (hψ : ContDiff ℂ ⊤ ψ)
+  (hψΩ : ∀ x ∈ Ω, ψ x ∈ S ∧ (ψ x).det = 0) (hκΩ : ∀ A : Mat, A.det = 0 → A ∈ S → κ A ∈ Ω)
+  (hψκ : ∀ A : Mat, A.det = 0 → A ∈ S → ψ (κ A) = A) (hκψ : ∀ x ∈ Ω, κ (ψ x) = x)
+
+include hκ hψ hψκ hκψ in
+/-- A chart of the node: a homeomorphism of an open subset with an open subset of `ℂ³` given by
+holomorphic maps in both directions. -/
+def nodeChartHomeo : (nodeEvaluated.restrict (nodeOpen S hS)).Space ≃ₜ Ω where
+  toFun A := ⟨κ A.val.val, hκΩ _ A.val.property A.property⟩
+  invFun x := ⟨⟨ψ x.val, (hψΩ x.val x.property).2⟩, (hψΩ x.val x.property).1⟩
+  left_inv A := Subtype.ext (Subtype.ext (hψκ _ A.val.property A.property))
+  right_inv x := Subtype.ext (hκψ _ x.property)
+  continuous_toFun := Continuous.subtype_mk (hκ.continuousOn.comp_continuous
+    (continuous_subtype_val.comp continuous_subtype_val) fun A => A.property) _
+  continuous_invFun := Continuous.subtype_mk (Continuous.subtype_mk
+    (hψ.continuous.comp continuous_subtype_val) _) _
+
+include hκ hψ hψκ hκψ in
+/-- A chart of the node as an isomorphism of reduced spaces. -/
+def nodeChartIso : EvaluatedIso (nodeEvaluated.restrict (nodeOpen S hS))
+    (evaluatedSubset (Ω : Set (Fin 3 → ℂ))) := by
+  classical
+  let h := nodeChartHomeo S hS Ω κ ψ hκ hψ hψΩ hκΩ hψκ hκψ
+  let mA := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated)
+    (nodeOpen S hS)
+  let mB := subsetModel (Ω : Set (Fin 3 → ℂ))
+  let FU : Opens (nodeEvaluated.restrict (nodeOpen S hS)).Space ⥤ Opens nodeEvaluated.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      ((nodeOpen S hS).isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap
+  refine EvaluatedIso.ofModels mA mB h ?_ ?_
+  · intro V s
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict (nodeOpen S hS)).Space)
+      (Y := (evaluatedSubset (Ω : Set (Fin 3 → ℂ))).Space) h).hom).obj V
+    have hpt : ∀ z : FU.obj P, ∃ a : (nodeEvaluated.restrict (nodeOpen S hS)).Space,
+        a ∈ P ∧ a.val = z.val := fun z => z.property
+    have hzS : ∀ z : FU.obj P, z.val.val ∈ S := fun z => by
+      obtain ⟨a, _, ha⟩ := hpt z; rw [← ha]; exact a.property
+    have hmem : ∀ z : FU.obj P,
+        (⟨κ z.val.val, hκΩ _ z.val.property (hzS z)⟩ : Ω) ∈ V := fun z => by
+      obtain ⟨a, ha, haz⟩ := hpt z
+      have : h a = ⟨κ z.val.val, hκΩ _ z.val.property (hzS z)⟩ :=
+        Subtype.ext (congrArg (fun w : nodeEvaluated.Space => κ w.val) haz)
+      exact this ▸ ha
+    let tf : FU.obj P → ℂ := fun z => s.val ⟨⟨κ z.val.val, hκΩ _ z.val.property (hzS z)⟩, hmem z⟩
+    have htf : tf ∈ sectionRing {A : Mat | A.det = 0} (FU.obj P) := fun z => by
+      obtain ⟨W, hW, hzW, g, hg, he⟩ := s.property
+        ⟨⟨κ z.val.val, hκΩ _ z.val.property (hzS z)⟩, hmem z⟩
+      exact ⟨S ∩ κ ⁻¹' W, hκ.continuousOn.isOpen_inter_preimage hS hW, ⟨hzS z, hzW⟩, g ∘ κ,
+        hg.comp (hκ.mono inter_subset_left) (fun _ h => h.2),
+        fun z' hz' => he ⟨⟨κ z'.val.val, hκΩ _ z'.val.property (hzS z')⟩, hmem z'⟩ hz'.2⟩
+    exact ⟨⟨tf, htf⟩, rfl⟩
+  · intro V t
+    let P := (Opens.map (TopCat.isoOfHomeo (X := (nodeEvaluated.restrict (nodeOpen S hS)).Space)
+      (Y := (evaluatedSubset (Ω : Set (Fin 3 → ℂ))).Space) h).hom).obj V
+    have hP : ∀ w : V, h.symm w.val ∈ P := fun w => by
+      show h (h.symm w.val) ∈ V
+      have e1 : h (h.symm w.val) = w.val := h.apply_symm_apply w.val
+      rw [e1]; exact w.property
+    let pt : V → FU.obj P := fun w => ⟨(h.symm w.val).val, ⟨_, hP w, rfl⟩⟩
+    let tv : FU.obj P → ℂ := fun z => t.val z
+    let sf : V → ℂ := fun w => tv (pt w)
+    have hsf : sf ∈ sectionRing (Ω : Set (Fin 3 → ℂ)) V := fun w => by
+      obtain ⟨W, hW, hwW, g, hg, he⟩ := t.property (pt w)
+      exact ⟨ψ ⁻¹' W, hW.preimage hψ.continuous, hwW, g ∘ ψ,
+        hg.comp (hψ.of_le le_top).contDiffOn (fun _ h => h), fun w' hw' => he (pt w') hw'⟩
+    refine ⟨⟨sf, hsf⟩, ?_⟩
+    funext y
+    show tv ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩ = tv (pt ⟨h y.val, y.property⟩)
+    refine congrArg tv (Subtype.ext ?_)
+    show y.val.val = (h.symm (h y.val)).val
+    rw [h.symm_apply_apply]
+
+end NodeCharts
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+theorem entry_open (i j : Fin 2) : IsOpen {A : Mat | A i j ≠ 0} :=
+  isOpen_ne.preimage (contDiff_entry i j).continuous
+
+theorem coord_open (k : Fin 3) : IsOpen {x : Fin 3 → ℂ | x k ≠ 0} :=
+  isOpen_ne.preimage (continuous_apply k)
+
+theorem ne_zero_of_entry {A : Mat} {i j : Fin 2} (h : A i j ≠ 0) : A ≠ 0 :=
+  fun hA => h (by rw [hA]; rfl)
+
+theorem smoothNodeAwayZero (A : Node) (hA : A.val ≠ 0) :
+    ReducedAnalytic.Smooth nodeEvaluated 3 A := by
+  have hentry : ∃ i k : Fin 2, A.val i k ≠ 0 := by
+    obtain ⟨k, hk⟩ := exists_col_ne_zero hA
+    by_contra hc; push_neg at hc
+    exact hk (funext fun i => hc i k)
+  obtain ⟨i, k, hik⟩ := hentry
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  all_goals obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
+  · refine ⟨nodeOpen _ (entry_open 0 0), hik, ⟨_, coord_open 1⟩, ⟨nodeChartIso _ (entry_open 0 0)
+      ⟨_, coord_open 1⟩ _ columnMatrix₀ (contDiffOn_ratio 1 0 0 0) contDiff_columnMatrix₀
+      (fun x hx => ⟨hx, columnMatrix₀_det x⟩) (fun B _ hB => hB) (fun B hB hS =>
+        congrArg (fun q : ColumnIncidence => q.val.1.val)
+          (lift_chart₀₀ ⟨B, hB⟩ hS (ne_zero_of_entry hS))) (fun x hx => ?_)⟩⟩
+    funext m; fin_cases m <;> simp [columnMatrix₀]
+    exact mul_div_cancel_right₀ _ hx
+  · refine ⟨nodeOpen _ (entry_open 0 1), hik, ⟨_, coord_open 2⟩, ⟨nodeChartIso _ (entry_open 0 1)
+      ⟨_, coord_open 2⟩ _ columnMatrix₀ (contDiffOn_ratio 1 1 0 1) contDiff_columnMatrix₀
+      (fun x hx => ⟨hx, columnMatrix₀_det x⟩) (fun B _ hB => hB) (fun B hB hS =>
+        congrArg (fun q : ColumnIncidence => q.val.1.val)
+          (lift_chart₀₁ ⟨B, hB⟩ hS (ne_zero_of_entry hS))) (fun x hx => ?_)⟩⟩
+    funext m; fin_cases m <;> simp [columnMatrix₀]
+    exact mul_div_cancel_right₀ _ hx
+  · refine ⟨nodeOpen _ (entry_open 1 0), hik, ⟨_, coord_open 1⟩, ⟨nodeChartIso _ (entry_open 1 0)
+      ⟨_, coord_open 1⟩ _ columnMatrix₁ (contDiffOn_ratio 0 0 1 0) contDiff_columnMatrix₁
+      (fun x hx => ⟨hx, columnMatrix₁_det x⟩) (fun B _ hB => hB) (fun B hB hS =>
+        congrArg (fun q : ColumnIncidence => q.val.1.val)
+          (lift_chart₁₀ ⟨B, hB⟩ hS (ne_zero_of_entry hS))) (fun x hx => ?_)⟩⟩
+    funext m; fin_cases m <;> simp [columnMatrix₁]
+    exact mul_div_cancel_right₀ _ hx
+  · refine ⟨nodeOpen _ (entry_open 1 1), hik, ⟨_, coord_open 2⟩, ⟨nodeChartIso _ (entry_open 1 1)
+      ⟨_, coord_open 2⟩ _ columnMatrix₁ (contDiffOn_ratio 0 1 1 1) contDiff_columnMatrix₁
+      (fun x hx => ⟨hx, columnMatrix₁_det x⟩) (fun B _ hB => hB) (fun B hB hS =>
+        congrArg (fun q : ColumnIncidence => q.val.1.val)
+          (lift_chart₁₁ ⟨B, hB⟩ hS (ne_zero_of_entry hS))) (fun x hx => ?_)⟩⟩
+    funext m; fin_cases m <;> simp [columnMatrix₁]
+    exact mul_div_cancel_right₀ _ hx
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The complex structure of the smooth part of the node, transported from the resolution. -/
+def puncturedNodeAtlas : Atlas (Fin 3 → ℂ) nodePuncture :=
+  ⟨by letI := columnAtlas.charts; exact ManifoldAtlasTransport.chartedSpace puncturedColumnInverse.val.symm, by
+    let _ := columnAtlas.charts
+    have := columnAtlas.manifold
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℂ, Fin 3 → ℂ) 1 puncturedColumnInverse.val.symm⟩
+
+theorem puncturedColumnInverse_bihol :
+    letI := columnAtlas.charts
+    Bihol puncturedNodeAtlas.charts (inferInstance : ChartedSpace (Fin 3 → ℂ) columnPuncture)
+      puncturedColumnInverse.val := by
+  let _ := columnAtlas.charts
+  have := columnAtlas.manifold
+  let _ : ChartedSpace (Fin 3 → ℂ) nodePuncture := puncturedNodeAtlas.charts
+  obtain ⟨D, hD⟩ := ComplexManifold.transport_biholomorph (E := Fin 3 → ℂ)
+    puncturedColumnInverse.val.symm
+  refine ⟨?_, ?_⟩
+  · have h := D.symm.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph_symm, hD, Homeomorph.symm_symm] at h
+    exact h
+  · have h := D.contMDiff
+    rw [← Diffeomorph.coe_toHomeomorph, hD] at h
+    exact h
+
+section PuncturedNodeSheaf
+
+attribute [local instance] matSelfCharted
+
+theorem puncturedNode_matrix_holomorphic :
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun A : nodePuncture => A.val.val) := by
+  let _ := columnAtlas.charts
+  have := columnAtlas.manifold
+  let _ : ChartedSpace (Fin 3 → ℂ) nodePuncture := puncturedNodeAtlas.charts
+  have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 puncturedColumnInverse.val :=
+    puncturedColumnInverse_bihol.1
+  have h2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Mat) 1 (fun q : ColumnIncidence => q.val.1.val) :=
+    contMDiff_fst.comp columnInclusion_holomorphic
+  exact (h2.comp contMDiff_subtype_val).comp h1
+
+/-- The smooth part of the node with its transported complex structure has the reduced sheaf of
+the node. -/
+def puncturedNodeSheaf : {e : ReducedAnalytic.EvaluatedIso
+    (ReducedAnalytic.manifoldEvaluated puncturedNodeAtlas) (nodeEvaluated.restrict nodePuncture) //
+      ∀ x, e.iso.hom.base x = x} := by
+  classical
+  let mA := manifoldModel puncturedNodeAtlas
+  let mB := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated)
+    nodePuncture
+  let FU : Opens (nodeEvaluated.restrict nodePuncture).Space ⥤ Opens nodeEvaluated.Space :=
+    IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (nodePuncture.isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap
+  let H := puncturedColumnInverse.val
+  refine ⟨EvaluatedIso.ofModels mA mB (Homeomorph.refl _) ?_ ?_, fun _ => rfl⟩
+  · intro V s
+    let _ : ChartedSpace (Fin 3 → ℂ) nodePuncture := puncturedNodeAtlas.charts
+    have := puncturedNodeAtlas.manifold
+    let U : Opens nodePuncture := (Opens.map (TopCat.isoOfHomeo
+      (X := (manifoldEvaluated puncturedNodeAtlas).Space)
+      (Y := (nodeEvaluated.restrict nodePuncture).Space) (Homeomorph.refl _)).hom).obj V
+    let tf : U → ℂ := fun y => mB.val V s ⟨y.val, y.property⟩
+    have hsm : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      intro y
+      obtain ⟨W, hW, hyW, g, hg, he⟩ := s.property ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩
+      have hc' : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 (fun y' : U => g y'.val.val.val) y :=
+        ((hg.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y
+          ((puncturedNode_matrix_holomorphic y.val).comp y (contMDiff_subtype_val y))
+      refine hc'.congr_of_eventuallyEq ?_
+      have hO : IsOpen {y' : U | y'.val.val.val ∈ W} :=
+        hW.preimage (puncturedNode_matrix_holomorphic.continuous.comp continuous_subtype_val)
+      filter_upwards [hO.mem_nhds hyW] with y' hy'
+      exact (he ⟨y'.val.val, ⟨y'.val, y'.property, rfl⟩⟩ hy').symm
+    exact ⟨by exact ⟨tf, contMDiff_infty_of_one hsm⟩, rfl⟩
+  · intro V t
+    let _ := columnAtlas.charts
+    have := columnAtlas.manifold
+    let _ : ChartedSpace (Fin 3 → ℂ) nodePuncture := puncturedNodeAtlas.charts
+    have := puncturedNodeAtlas.manifold
+    let U : Opens nodePuncture := (Opens.map (TopCat.isoOfHomeo
+      (X := (manifoldEvaluated puncturedNodeAtlas).Space)
+      (Y := (nodeEvaluated.restrict nodePuncture).Space) (Homeomorph.refl _)).hom).obj V
+    let tf : U → ℂ := mA.val _ t
+    have ht : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 tf := by
+      have h' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) ∞ tf := t.2
+      exact h'.of_le (by exact_mod_cast le_top)
+    -- the function on the resolution
+    let U' : Opens ColumnIncidence := ⟨{q | ∃ hq : q ∈ columnPuncture, H.symm ⟨q, hq⟩ ∈ U}, by
+      have hO : IsOpen ((Subtype.val : columnPuncture → ColumnIncidence) '' (H.symm ⁻¹' U)) :=
+        columnPuncture.isOpen.isOpenMap_subtype_val _ (U.isOpen.preimage H.symm.continuous)
+      convert hO using 1
+      ext q
+      constructor
+      · rintro ⟨hq, hU⟩; exact ⟨⟨q, hq⟩, hU, rfl⟩
+      · rintro ⟨q', hq', rfl⟩; exact ⟨q'.property, hq'⟩⟩
+    let f' : U' → ℂ := fun q => tf ⟨H.symm ⟨q.val, q.property.1⟩, q.property.2⟩
+    have hf' : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 f' := by
+      have hH : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 H.symm := puncturedColumnInverse_bihol.2
+      have hι : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1
+          (fun q : U' => (⟨q.val, q.property.1⟩ : columnPuncture)) :=
+        (ComplexManifold.holomorphic_into_open_iff columnPuncture _).2 contMDiff_subtype_val
+      have hρ : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1
+          (fun q : U' => (⟨H.symm ⟨q.val, q.property.1⟩, q.property.2⟩ : U)) :=
+        (ComplexManifold.holomorphic_into_open_iff U _).2 (hH.comp hι)
+      exact ht.comp hρ
+    have hz0 : ∀ z : FU.obj V, z.val.val ≠ 0 := fun z => by
+      obtain ⟨a, _, ha⟩ := z.property
+      rw [← ha]; exact a.property
+    have hzV : ∀ z : FU.obj V, (⟨z.val, hz0 z⟩ : nodePuncture) ∈ V := fun z => by
+      obtain ⟨a, haV, ha⟩ := z.property
+      have : a = ⟨z.val, hz0 z⟩ := Subtype.ext ha
+      exact this ▸ haV
+    have hlift : ∀ z : FU.obj V, columnLiftOf z.val (hz0 z) ∈ U' := fun z =>
+      ⟨hz0 z, by
+        have : H.symm ⟨columnLiftOf z.val (hz0 z), hz0 z⟩ = ⟨z.val, hz0 z⟩ := rfl
+        rw [this]; exact hzV z⟩
+    let sf : FU.obj V → ℂ := fun z => tf ⟨⟨z.val, hz0 z⟩, hzV z⟩
+    have hsf : sf ∈ sectionRing {A : Mat | A.det = 0} (FU.obj V) := fun z => by
+      obtain ⟨W, hW, hzW, g, hg, he⟩ := node_localExtension U' f' hf' z.val (hz0 z) (hlift z)
+      exact ⟨W, hW, hzW, g, hg, fun z' hz' => he z'.val (hz0 z') (hlift z') hz'⟩
+    exact ⟨⟨sf, hsf⟩, rfl⟩
+
+end PuncturedNodeSheaf
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+theorem quadric_zero_mem : (0 : Fin 4 → ℂ) ∈ quadraticHypersurface := by
+  simp [quadraticHypersurface]
+
+theorem quadric_line_mem {v : Fin 4 → ℂ} (hv : v ∈ quadraticHypersurface) (t : ℂ) :
+    t • v ∈ quadraticHypersurface := by
+  simp only [quadraticHypersurface, mem_setOf_eq, Pi.smul_apply, smul_eq_mul, mul_pow] at hv ⊢
+  rw [← Finset.mul_sum, hv, mul_zero]
+
+theorem quadric_not_mem_nhds : quadraticHypersurface ∉ 𝓝 (0 : Fin 4 → ℂ) := by
+  intro h
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
+  have hy : (![(ε/2 : ℝ), 0, 0, 0] : Fin 4 → ℂ) ∈ Metric.ball 0 ε := by
+    rw [Metric.mem_ball, dist_zero_right]
+    refine lt_of_le_of_lt ((pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_) (half_lt_self hε)
+    fin_cases i <;> simp [abs_of_pos hε] <;> positivity
+  have := hball hy
+  simp [quadraticHypersurface, Fin.sum_univ_four] at this
+  linarith
+
+theorem fderiv_line (v : Fin 4 → ℂ) : fderiv ℂ (fun t : ℂ => t • v) 0 1 = v := by
+  have h : HasFDerivAt (fun t : ℂ => t • v) ((ContinuousLinearMap.id ℂ ℂ).smulRight v) 0 :=
+    (hasFDerivAt_id (0 : ℂ)).smul_const v
+  rw [h.fderiv]
+  simp
+
+theorem quadric_zero_not_smooth (d : ℕ) :
+    ¬ ReducedAnalytic.Smooth (evaluatedSubset quadraticHypersurface) d ⟨0, quadric_zero_mem⟩ := by
+  intro hs
+  obtain ⟨U, hx, Ω, e, φ, hφv, hφc, hrest⟩ := smoothTangent 4 d quadraticHypersurface _ hs
+  obtain ⟨hinj, hrank, hcurve⟩ := hrest
+  set p := (e.iso.hom.base ⟨⟨0, quadric_zero_mem⟩, hx⟩).val with hp
+  have hpΩ : p ∈ Ω := (e.iso.hom.base ⟨⟨0, quadric_zero_mem⟩, hx⟩).property
+  -- every vector of the cone is a velocity
+  have hvel : ∀ v ∈ quadraticHypersurface, v ∈ LinearMap.range (fderiv ℂ φ p).toLinearMap := by
+    intro v hv
+    have := hcurve (fun t => t • v) ((contDiff_id.smul contDiff_const).contDiffAt) (by simp)
+      (Filter.Eventually.of_forall fun t => quadric_line_mem hv t)
+    rwa [fderiv_line] at this
+  have hI : Complex.I ^ 2 = -1 := Complex.I_sq
+  have hv1 : (![1, Complex.I, 0, 0] : Fin 4 → ℂ) ∈ quadraticHypersurface := by
+    simp [quadraticHypersurface, Fin.sum_univ_four, hI]
+  have hv2 : (![1, -Complex.I, 0, 0] : Fin 4 → ℂ) ∈ quadraticHypersurface := by
+    simp [quadraticHypersurface, Fin.sum_univ_four, hI]
+  have hv3 : (![0, 0, 1, Complex.I] : Fin 4 → ℂ) ∈ quadraticHypersurface := by
+    simp [quadraticHypersurface, Fin.sum_univ_four, hI]
+  have hv4 : (![0, 0, 1, -Complex.I] : Fin 4 → ℂ) ∈ quadraticHypersurface := by
+    simp [quadraticHypersurface, Fin.sum_univ_four, hI]
+  have htop : LinearMap.range (fderiv ℂ φ p).toLinearMap = ⊤ := by
+    rw [eq_top_iff]
+    intro w _
+    have hw : w = (w 0 / 2 + w 1 / (2 * Complex.I)) • ![1, Complex.I, 0, 0] +
+        (w 0 / 2 - w 1 / (2 * Complex.I)) • ![1, -Complex.I, 0, 0] +
+        (w 2 / 2 + w 3 / (2 * Complex.I)) • ![0, 0, 1, Complex.I] +
+        (w 2 / 2 - w 3 / (2 * Complex.I)) • ![0, 0, 1, -Complex.I] := by
+      have hI0 : Complex.I ≠ 0 := Complex.I_ne_zero
+      funext k; fin_cases k <;> simp <;> field_simp <;> ring_nf <;> simp [hI] <;> ring
+    rw [hw]
+    exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.add_mem _
+      (Submodule.smul_mem _ _ (hvel _ hv1)) (Submodule.smul_mem _ _ (hvel _ hv2)))
+      (Submodule.smul_mem _ _ (hvel _ hv3))) (Submodule.smul_mem _ _ (hvel _ hv4))
+  have hd : d = 4 := by
+    rw [htop, finrank_top, Module.finrank_fin_fun] at hrank
+    exact hrank.symm
+  subst hd
+  -- the parametrization is a local diffeomorphism onto a neighbourhood of `0` inside the cone
+  have hsurj : Surjective (fderiv ℂ φ p) := by
+    intro w
+    have : w ∈ LinearMap.range (fderiv ℂ φ p).toLinearMap := htop ▸ Submodule.mem_top
+    obtain ⟨u, hu⟩ := this
+    exact ⟨u, hu⟩
+  let L : (Fin 4 → ℂ) ≃L[ℂ] (Fin 4 → ℂ) :=
+    (LinearEquiv.ofBijective (fderiv ℂ φ p).toLinearMap ⟨hinj, hsurj⟩).toContinuousLinearEquiv
+  have hstrict : HasStrictFDerivAt φ (L : (Fin 4 → ℂ) →L[ℂ] (Fin 4 → ℂ)) p := by
+    have := (hφc.contDiffAt (Ω.isOpen.mem_nhds hpΩ)).hasStrictFDerivAt one_ne_zero
+    exact this
+  have hmap := hstrict.map_nhds_eq_of_equiv
+  have himg : φ '' Ω ∈ 𝓝 (φ p) := by
+    rw [← hmap]; exact Filter.image_mem_map (Ω.isOpen.mem_nhds hpΩ)
+  have hφ0 : φ p = 0 := by
+    have h1 := hφv (e.iso.hom.base ⟨⟨0, quadric_zero_mem⟩, hx⟩)
+    exact h1.trans (congrArg (fun w => w.val.val) (e.hom_inv_base _))
+  have hsub : φ '' Ω ⊆ quadraticHypersurface := by
+    rintro _ ⟨y, hy, rfl⟩
+    rw [hφv ⟨y, hy⟩]
+    exact (e.iso.inv.base ⟨y, hy⟩).val.property
+  rw [hφ0] at himg
+  exact quadric_not_mem_nhds (Filter.mem_of_superset himg hsub)
+
+theorem nodeZeroNotSmooth (d : ℕ) : ¬ ReducedAnalytic.Smooth nodeEvaluated d ⟨0,by simp⟩ := by
+  intro h
+  apply quadric_zero_not_smooth d
+  refine smooth_of_iso quadraticReducedIso.val (subsetModel _) (subsetModel _) ?_
+  have : quadraticReducedIso.val.iso.hom.base ⟨0, quadric_zero_mem⟩ = ⟨0, by simp⟩ :=
+    Subtype.ext (show quadraticSubstitution (0 : Fin 4 → ℂ) = 0 by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [quadraticSubstitution])
+  rw [this]
+  exact h
+
+theorem nodeSingularLocus : ReducedAnalytic.singularLocus nodeEvaluated = {⟨0,by simp⟩} := by
+  ext A
+  constructor
+  · intro hA
+    by_contra h
+    have h0 : A.val ≠ 0 := fun h' => h (Subtype.ext h')
+    exact hA 3 (smoothNodeAwayZero A h0)
+  · rintro rfl d
+    exact nodeZeroNotSmooth d
+
+theorem reducedOrdinaryNodePointed :
+    (quadraticReducedIso.val.iso.inv.base (⟨0,by simp⟩ : Node)).val = 0 := by
+  show quadraticSubstitutionInv 0 = 0
+  funext i; fin_cases i <;> simp [quadraticSubstitutionInv]
+
+theorem reducedOrdinaryNodeGerm : ReducedAnalytic.PointedGermIso nodeEvaluated
+    (ReducedAnalytic.evaluatedSubset quadraticHypersurface) ⟨0,by simp⟩ ⟨0,by simp [quadraticHypersurface]⟩ := by
+  let e := quadraticReducedIso.val.symm
+  refine ⟨(Opens.map e.iso.hom.base).obj ⊤, ⊤, trivial, trivial,
+    e.restrictModels (subsetModel _) (subsetModel _) ⊤, ?_⟩
+  apply Subtype.ext
+  exact Subtype.ext reducedOrdinaryNodePointed
 
 end ComplexGeometry.Conifold

@@ -142,6 +142,25 @@ of the two charts composed with the rational map `A ↦ (ratio, row entries)`, w
 holomorphic extensions (`node_localExtension`); the normal rank is `3 - 1` because the differential
 of the zero section is injective and the comparison with the two-chart threefold is biholomorphic.
 
+### B06 — N06a–N06g → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (13): `quadraticSubstitution`, `quadraticSubstitutionInv`, `quadraticLinearEquiv`,
+`determinantSubstitution`, `quadraticHypersurface`, `quadraticReducedIso`, `smoothNodeAwayZero`,
+`puncturedNodeAtlas`, `puncturedNodeSheaf`, `nodeZeroNotSmooth`, `nodeSingularLocus`,
+`reducedOrdinaryNodePointed`, `reducedOrdinaryNodeGerm`.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` and
+`lake.sh build Lib.AxiomAudit` — `Build completed successfully`. Signature comparison: 13/13 pass.
+`#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 13.
+
+Proof-route notes: isomorphisms of evaluated spaces are composed, inverted and restricted to open
+sets (`EvaluatedIso.trans`, `.symm`, `.restrictModels`), so smoothness transfers along them
+(`smooth_of_iso`). Near a nonzero matrix with a nonzero entry the node is the graph-type chart
+`ℂ³ → Mat` of the resolution (`nodeChartIso`). At `0` the quadric is not smooth: by
+`smoothTangent` the tangent space would contain the four null vectors `(1, ±i, 0, 0)`,
+`(0, 0, 1, ±i)`, hence be all of `ℂ⁴`, and the parametrization would then cover a neighbourhood
+of `0` by the inverse function theorem, while `(ε, 0, 0, 0)` is not on the quadric.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
