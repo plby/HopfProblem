@@ -42,7 +42,7 @@ Signature transcript (exact Lean of all 242 records):
 
 ## In progress
 
-- B26 next.
+- B26 in progress: N26a–N26c done (WIP commit "B26 part 1"); next N26d–N26g (naturality), N26j (shrinking).
 
 ## Next
 

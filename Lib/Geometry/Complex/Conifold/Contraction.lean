@@ -4421,3 +4421,266 @@ theorem oppositeReconstruction_spec [SecondCountableTopology M] (K : Neighborhoo
   exact H.symm.compactSpace
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {B : Type} [TopologicalSpace B]
+
+/-- A base of the conifold neighbourhood: a holomorphic map to a complex manifold which on the disc
+bundle is, in a coordinate of the base, the node height `a₀₀ a₁₁` of the resolution. -/
+structure BaseData (K : Neighborhood E M) (F : Type) [NormedAddCommGroup F] [NormedSpace ℂ F] (B : Type) [TopologicalSpace B] where
+  atlas : Atlas F B
+  domain : TopologicalSpace.Opens B
+  range : TopologicalSpace.Opens ℂ
+  q : domain ≃ₜ range
+  biholomorphic : Bihol (restrictComplexAtlas atlas domain).charts (inferInstance : ChartedSpace ℂ range) q
+  p : M → B
+  holomorphic : Hol K.atlas.charts atlas.charts p
+  heightRange : ∀ A : nodeBall K.radius, nodeHeight A.val ∈ range
+  localValue : ∀ x : openDisc false K.radius, ∃ hx : p (K.j x) ∈ domain,
+    (q ⟨p (K.j x),hx⟩).val = nodeHeight (columnProjection x.val)
+
+omit [T2Space M] in
+theorem BaseData.value (K : Neighborhood E M) (P : BaseData K F B) (x : openDisc false K.radius) :
+    P.p (K.j x) = (P.q.symm ⟨nodeHeight (columnProjection x.val), P.heightRange ⟨columnProjection x.val, x.property⟩⟩).val := by
+  obtain ⟨hx, hv⟩ := P.localValue x
+  have : P.q ⟨P.p (K.j x), hx⟩ = ⟨nodeHeight (columnProjection x.val), P.heightRange ⟨columnProjection x.val, x.property⟩⟩ :=
+    Subtype.ext hv
+  rw [← this, Homeomorph.symm_apply_apply]
+
+omit [T2Space M] in
+theorem BaseData.curve (K : Neighborhood E M) (P : BaseData K F B) {x y : M} (h : K.collapseRel.r x y) : P.p x = P.p y := by
+  rcases h with rfl | ⟨⟨l, rfl⟩, ⟨l', rfl⟩⟩
+  · rfl
+  · show P.p (K.j _) = P.p (K.j _)
+    rw [P.value K, P.value K]
+    rfl
+
+/-- The base map of the contracted space. -/
+def collapsedBaseMap (K : Neighborhood E M) (P : BaseData K F B) : Collapse K → B :=
+  Quotient.lift P.p (fun _ _ h => P.curve K h)
+
+omit [T2Space M] in
+theorem continuous_collapsedBaseMap (K : Neighborhood E M) (P : BaseData K F B) : Continuous (collapsedBaseMap K P) := by
+  let := K.atlas.charts
+  let := P.atlas.charts
+  exact Continuous.quotient_lift (P.holomorphic : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 1 P.p).continuous _
+
+theorem collapsedBaseMap_chart (K : Neighborhood E M) (P : BaseData K F B) (A : nodeBall K.radius) :
+    collapsedBaseMap K P ((collapseNodeChart K).symm A).val = (P.q.symm ⟨nodeHeight A.val, P.heightRange A⟩).val := by
+  obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K A.val A.property
+  have e : ((collapseNodeChart K).symm A).val = collapse K (K.j y) := hyc
+  rw [e]
+  show P.p (K.j y) = _
+  rw [P.value K]
+  congr 2
+  exact Subtype.ext (congrArg nodeHeight hy)
+
+/-- A holomorphic function on an open subset of `ℂ` is the restriction of a function holomorphic on it. -/
+theorem holomorphic_opens_extend (U : TopologicalSpace.Opens ℂ) (φ : U → ℂ)
+    (hφ : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 φ) :
+    ∃ φ' : ℂ → ℂ, ContDiffOn ℂ 1 φ' U ∧ ∀ w : U, φ' w = φ w := by
+  classical
+  refine ⟨fun w => if h : w ∈ U then φ ⟨w, h⟩ else 0, fun w hw => ?_, fun w => dif_pos w.property⟩
+  have h1 : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun z : U => (fun w => if h : w ∈ U then φ ⟨w, h⟩ else 0) z.val) ⟨w, hw⟩ := by
+    have : (fun z : U => (fun w => if h : w ∈ U then φ ⟨w, h⟩ else 0) z.val) = φ := funext fun z => dif_pos z.property
+    rw [this]; exact hφ _
+  have h2 := (contMDiffAt_subtype_iff (U := U) (f := fun w => if h : w ∈ U then φ ⟨w, h⟩ else 0)
+    (x := ⟨w, hw⟩)).1 h1
+  exact (contMDiffAt_iff_contDiffAt.1 h2).contDiffWithinAt
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {B : Type} [TopologicalSpace B]
+
+theorem collapsedBase_pullback (K : Neighborhood E M) (P : BaseData K F B) (W : TopologicalSpace.Opens B)
+    (h : letI := P.atlas.charts; ContMDiffMap 𝓘(ℂ, F) 𝓘(ℂ, ℂ) W ℂ ∞) :
+    ∃ t : collapseSectionRing K ⟨collapsedBaseMap K P ⁻¹' W, W.isOpen.preimage (continuous_collapsedBaseMap K P)⟩,
+      ∀ z hz, collapseSectionValue K _ t ⟨z, hz⟩ = h ⟨collapsedBaseMap K P z, hz⟩ := by
+  classical
+  let := K.atlas.charts
+  let := P.atlas.charts
+  have := K.atlas.manifold
+  have := P.atlas.manifold
+  let Q : TopologicalSpace.Opens (Collapse K) := ⟨collapsedBaseMap K P ⁻¹' W, W.isOpen.preimage (continuous_collapsedBaseMap K P)⟩
+  let U : TopologicalSpace.Opens ℂ := ⟨{w | ∃ hw : w ∈ P.range, (P.q.symm ⟨w, hw⟩).val ∈ W}, by
+    have : {w | ∃ hw : w ∈ P.range, (P.q.symm ⟨w, hw⟩).val ∈ W} =
+        Subtype.val '' ((fun w : P.range => (P.q.symm w).val) ⁻¹' (W : Set B)) := by
+      ext w
+      constructor
+      · rintro ⟨hw, h'⟩; exact ⟨⟨w, hw⟩, h', rfl⟩
+      · rintro ⟨w', hw', rfl⟩; exact ⟨w'.property, hw'⟩
+    rw [this]
+    exact P.range.isOpen.isOpenMap_subtype_val _ (W.isOpen.preimage
+      (continuous_subtype_val.comp P.q.symm.continuous))⟩
+  have hUr : U ≤ P.range := fun _ hw => hw.1
+  let φ : U → ℂ := fun w => h ⟨(P.q.symm ⟨w.val, w.property.1⟩).val, w.property.2⟩
+  have hφ : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 φ := by
+    have hq : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, F) 1 P.q.symm := P.biholomorphic.2
+    have hin : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, F) 1
+        (fun w : U => (⟨(P.q.symm ⟨w.val, w.property.1⟩).val, w.property.2⟩ : W)) := by
+      refine (ComplexManifold.holomorphic_into_open_iff W _).2 ?_
+      have e : (Subtype.val ∘ fun w : U => (⟨(P.q.symm ⟨w.val, w.property.1⟩).val, w.property.2⟩ : W)) =
+          Subtype.val ∘ P.q.symm ∘ TopologicalSpace.Opens.inclusion hUr := rfl
+      rw [e]
+      exact contMDiff_subtype_val.comp (hq.comp (contMDiff_inclusion hUr))
+    exact (h.contMDiff.of_le (by exact_mod_cast le_top)).comp hin
+  obtain ⟨φ', hφ'c, hφ'v⟩ := holomorphic_opens_extend U φ hφ
+  have hfmem : ∀ A : collapseNodeOpen K Q, nodeHeight A.val ∈ U := fun A => by
+    have h1 := collapsedBaseMap_chart K P ⟨A.val, A.property.1⟩
+    have h2 : collapsedBaseMap K P ((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).val ∈ W := A.property.2
+    rw [h1] at h2
+    exact ⟨P.heightRange ⟨A.val, A.property.1⟩, h2⟩
+  let f : collapseNodeOpen K Q → ℂ := fun A => φ' (nodeHeight A.val)
+  have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K Q) := by
+    intro A
+    have hpoly : Continuous (fun M' : Mat => M' 0 0 * M' 1 1) := by fun_prop
+    refine ⟨(fun M' : Mat => M' 0 0 * M' 1 1) ⁻¹' (U : Set ℂ), U.isOpen.preimage hpoly, hfmem A,
+      φ' ∘ (fun M' : Mat => M' 0 0 * M' 1 1), ?_, fun y _ => rfl⟩
+    have hpd : ContDiff ℂ 1 (fun M' : Mat => M' 0 0 * M' 1 1) :=
+      ((contDiff_entry 0 0).mul (contDiff_entry 1 1)).of_le le_top
+    exact hφ'c.comp hpd.contDiffOn (fun _ h => h)
+  let g : collapseExteriorOpen K Q → ℂ := fun x => h ⟨P.p x.val, x.property.2⟩
+  have hg : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 g := by
+    have hin : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 1 (fun x : collapseExteriorOpen K Q => (⟨P.p x.val, x.property.2⟩ : W)) := by
+      refine (ComplexManifold.holomorphic_into_open_iff W _).2 ?_
+      exact (P.holomorphic : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 1 P.p).comp contMDiff_subtype_val
+    exact (h.contMDiff.of_le (by exact_mod_cast le_top)).comp hin
+  have hcompat : ∀ x : openDisc false K.radius, ∀ hx : K.j x ∈ collapseExteriorOpen K Q,
+      f ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩ = g ⟨K.j x, hx⟩ := by
+    intro x hx
+    refine (hφ'v ⟨_, hfmem ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩⟩).trans ?_
+    exact congrArg h (Subtype.ext (P.value K x).symm)
+  refine ⟨⟨(f, g), hf, hg, hcompat⟩, fun z hz => ?_⟩
+  by_cases hn : z ∈ nodeChartDomain K
+  · refine (collapseSectionValue_node K Q _ ⟨z, hz⟩ hn).trans ?_
+    refine (hφ'v ⟨_, hfmem ⟨_, chart_mem_collapseNodeOpen K Q ⟨z, hz⟩ hn⟩⟩).trans ?_
+    apply congrArg h
+    apply Subtype.ext
+    show (P.q.symm ⟨nodeHeight (collapseNodeChart K ⟨z, hn⟩).val, _⟩).val = collapsedBaseMap K P z
+    have := collapsedBaseMap_chart K P (collapseNodeChart K ⟨z, hn⟩)
+    rw [Homeomorph.symm_apply_apply] at this
+    exact this.symm
+  · have hz' := mem_collapseExterior_of_not_mem K hn
+    refine (collapseSectionValue_exterior K Q _ ⟨z, hz⟩ hz').trans ?_
+    apply congrArg h
+    apply Subtype.ext
+    show P.p ((exteriorHomeomorph K).symm ⟨z, hz'⟩).val = collapsedBaseMap K P z
+    have hc : collapse K ((exteriorHomeomorph K).symm ⟨z, hz'⟩).val = z := by
+      rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]
+    conv_rhs => rw [← hc]
+    rfl
+
+/-- The base map of the contracted space is holomorphic. -/
+def collapsedBase (K : Neighborhood E M) (P : BaseData K F B) :
+    ReducedAnalytic.EvaluatedMap (collapseEvaluated K) (ReducedAnalytic.manifoldEvaluated P.atlas) :=
+  EvaluatedMap.ofModels (collapseModel K) (manifoldModel P.atlas)
+    (TopCat.ofHom ⟨collapsedBaseMap K P, continuous_collapsedBaseMap K P⟩)
+    (fun W h => by
+      obtain ⟨t, ht⟩ := collapsedBase_pullback K P W h
+      exact ⟨t, funext fun z => ht z.val z.property⟩)
+    (fun y a ha => by
+      let := P.atlas.charts
+      exact (smoothSheafCommRing.isUnit_stalk_iff 𝓘(ℂ, F) a).2 fun hk => ha (RingHom.mem_ker.1 hk))
+
+theorem collapsedBase_local (K : Neighborhood E M) (P : BaseData K F B) (A : nodeBall K.radius) :
+    (collapsedBase K P).map.base ((collapseNodeChart K).symm A).val = (P.q.symm ⟨nodeHeight A.val,P.heightRange A⟩).val :=
+  collapsedBaseMap_chart K P A
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {B : Type} [TopologicalSpace B]
+
+theorem collapsedBase_square (K : Neighborhood E M) (P : BaseData K F B) :
+    (collapsedBase K P).map.base ∘ collapse K = P.p := rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem oppositeReconstruction_bihol (K : Neighborhood E M) (R : Radii K.radius) :
+    Bihol (oppositeAnnularAtlas K R).charts (oppositeAtlas K).charts (oppositeReconstruction K R) := by
+  let H := oppositeReconstruction K R
+  let _ := (oppositeAtlas K).charts
+  have := (oppositeAtlas K).manifold
+  change Bihol (ManifoldAtlasTransport.chartedSpace (H := E) H.symm) (oppositeAtlas K).charts H
+  let _ := ManifoldAtlasTransport.chartedSpace (H := E) H.symm
+  obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := E) H.symm
+  exact ⟨by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph_symm, he, Homeomorph.symm_symm] using e.symm.contMDiff,
+    by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph, he] using e.contMDiff⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {B : Type} [TopologicalSpace B]
+
+attribute [local instance] matSelfCharted
+
+/-- The base map of the flop. -/
+def oppositeBase (K : Neighborhood E M) (P : BaseData K F B) : Opposite K → B := (collapsedBase K P).map.base ∘ oppositeCollapse K
+
+/-- The base map of the flopped filling. -/
+def annularOppositeBase (K : Neighborhood E M) (R : Radii K.radius) (P : BaseData K F B) : AnnularFilling true K R → B :=
+  oppositeBase K P ∘ oppositeReconstruction K R
+
+theorem oppositeBase_inr (K : Neighborhood E M) (P : BaseData K F B) (y : openDisc true K.radius) :
+    oppositeBase K P (oppositeInr K y) =
+      (P.q.symm ⟨nodeHeight (rowProjection y.val), P.heightRange ⟨rowProjection y.val, y.property⟩⟩).val :=
+  collapsedBaseMap_chart K P ⟨rowProjection y.val, y.property⟩
+
+theorem oppositeBase_hol (K : Neighborhood E M) (P : BaseData K F B) :
+    Hol (oppositeAtlas K).charts P.atlas.charts (oppositeBase K P) := by
+  let := K.atlas.charts
+  let := (rowDiscAtlas K).charts
+  let := P.atlas.charts
+  have := K.atlas.manifold
+  have := (rowDiscAtlas K).manifold
+  have := P.atlas.manifold
+  let := (oppositeAtlas K).charts
+  show ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 1 (oppositeBase K P)
+  refine (ComplexManifold.holomorphic_glue_iff (oppositeAttach_isOpenEmbedding K) (oppositeInclude_isOpenEmbedding K)
+    (opposite_overlap K) (oppositeBase K P)).2 ⟨?_, ?_⟩
+  · exact (P.holomorphic : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, F) 1 P.p).comp contMDiff_subtype_val
+  · have e : oppositeBase K P ∘ Glue.inr (oppositeAttach K) (oppositeInclude K) =
+        fun y => (P.q.symm ⟨nodeHeight (rowProjection y.val), P.heightRange ⟨rowProjection y.val, y.property⟩⟩).val :=
+      funext fun y => oppositeBase_inr K P y
+    rw [e]
+    have hO : Hol (openDiscAtlas true K.radius).charts P.atlas.charts
+        (fun y : openDisc true K.radius =>
+          (P.q.symm ⟨nodeHeight (rowProjection y.val), P.heightRange ⟨rowProjection y.val, y.property⟩⟩).val) := by
+      let := (openDiscAtlas true K.radius).charts
+      let := rowAtlas.charts
+      have := rowAtlas.manifold
+      have hq : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, F) 1 P.q.symm := P.biholomorphic.2
+      have hh : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1
+          (fun y : openDisc true K.radius => (⟨nodeHeight (rowProjection y.val),
+            P.heightRange ⟨rowProjection y.val, y.property⟩⟩ : P.range)) := by
+        refine (ComplexManifold.holomorphic_into_open_iff P.range _).2 ?_
+        have hpd : ContDiff ℂ 1 (fun M' : Mat => M' 0 0 * M' 1 1) :=
+          ((contDiff_entry 0 0).mul (contDiff_entry 1 1)).of_le le_top
+        exact hpd.contMDiff.comp ((incidence_matrix_holomorphic true).comp contMDiff_subtype_val)
+      exact contMDiff_subtype_val.comp (hq.comp hh)
+    have h2 := hol_comp (f := id) (rowDiscAtlas K).charts (openDiscAtlas true K.radius).charts P.atlas.charts
+      (rowDisc_hol_orig K) hO
+    exact h2
+
+theorem oppositeBase_spec (K : Neighborhood E M) (R : Radii K.radius) (P : BaseData K F B) :
+    Hol (oppositeAtlas K).charts P.atlas.charts (oppositeBase K P) ∧
+    Hol (oppositeAnnularAtlas K R).charts P.atlas.charts (annularOppositeBase K R P) ∧
+    (∀ x, oppositeBase K P (oppositeInl K x) = P.p x.val) ∧
+    (∀ y, oppositeBase K P (oppositeInr K y) =
+      (P.q.symm ⟨nodeHeight (rowProjection y.val),P.heightRange ⟨rowProjection y.val, y.property⟩⟩).val) ∧
+    (∀ x, annularOppositeBase K R P (annularInl true K R x) = P.p x.val) ∧
+    ∀ y, annularOppositeBase K R P (annularInr true K R y) =
+      (P.q.symm ⟨nodeHeight (rowProjection y.val),P.heightRange ⟨rowProjection y.val, lt_trans y.property R.b_ε⟩⟩).val :=
+  ⟨oppositeBase_hol K P, hol_comp _ _ _ (oppositeReconstruction_bihol K R).1 (oppositeBase_hol K P),
+    fun _ => rfl, oppositeBase_inr K P, fun _ => rfl, fun y => oppositeBase_inr K P ⟨y.val, _⟩⟩
+
+end ComplexGeometry.Conifold
