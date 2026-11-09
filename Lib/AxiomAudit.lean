@@ -19658,6 +19658,8 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.cup_eq_library
 #check @AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
 #print axioms AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_pullback
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_pullback
 /-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCup`, `…CoefficientIso` (forward-page N20) -/
 #check @PeriodTorusHigherHomology.periodClass
 #print axioms PeriodTorusHigherHomology.periodClass
@@ -19733,6 +19735,11 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff
 #check @CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
+/-! ## `Lib.Algebra.Group.InfiniteCyclicHom`, `Lib.Algebra.Group.CharacterKernel` -/
+#check @AddMonoidHom.injective_iff_ne_zero_of_addEquiv_int
+#print axioms AddMonoidHom.injective_iff_ne_zero_of_addEquiv_int
+#check @MonoidHom.sub_eq_mul_of_eqOn_ker
+#print axioms MonoidHom.sub_eq_mul_of_eqOn_ker
 /-! ## `Lib.CategoryTheory.Sites.Leray.SingularComparison` (forward-page N18b) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso
