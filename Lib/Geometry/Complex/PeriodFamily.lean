@@ -979,3 +979,155 @@ end
 end ComplexGeometry
 
 end
+
+/-! ### Analytic continuation of holomorphic maps -/
+
+noncomputable section
+
+open Set Function Topology Manifold
+
+namespace RealizationFunctor
+
+namespace PeriodRealization
+
+open ComplexGeometry
+
+/-- A complex differentiable map on a ball vanishing near one point of the ball vanishes on the
+ball: along the complex line through that point and any other point it is a holomorphic function
+of one variable on a star-shaped domain. -/
+private theorem eqOn_ball_zero {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : E → F} {c p : E} {r : ℝ}
+    (hf : DifferentiableOn ℂ f (Metric.ball c r)) (hp : p ∈ Metric.ball c r)
+    (h0 : f =ᶠ[𝓝 p] 0) : EqOn f 0 (Metric.ball c r) := by
+  intro x hx
+  let ℓ : ℂ → E := fun t => p + t • (x - p)
+  have hℓ : Continuous ℓ := continuous_const.add (continuous_id.smul continuous_const)
+  set S : Set ℂ := ℓ ⁻¹' Metric.ball c r with hS
+  have hSo : IsOpen S := Metric.isOpen_ball.preimage hℓ
+  have h0S : (0 : ℂ) ∈ S := by simpa [S, ℓ] using hp
+  have h1S : (1 : ℂ) ∈ S := by simpa [S, ℓ] using hx
+  have hstar : StarConvex ℝ (0 : ℂ) S := by
+    intro t ht a b ha hb hab
+    change p + (a • (0 : ℂ) + b • t) • (x - p) ∈ Metric.ball c r
+    have hconv := (convex_ball c r) hp ht ha hb hab
+    have e1 : (a • (0 : ℂ) + b • t) = (b : ℂ) * t := by simp [Complex.real_smul]
+    have : p + (a • (0 : ℂ) + b • t) • (x - p) = a • p + b • (p + t • (x - p)) := by
+      rw [e1, smul_add, ← Complex.coe_smul b (t • (x - p)), smul_smul, ← add_assoc, ← add_smul,
+        hab, one_smul]
+    rw [this]
+    exact hconv
+  have hconn : IsPreconnected S := (hstar.isPathConnected h0S).isConnected.isPreconnected
+  have hφ : DifferentiableOn ℂ (f ∘ ℓ) S := by
+    refine hf.comp ?_ (fun t ht => ht)
+    exact ((differentiable_const _).add (differentiable_id.smul_const _)).differentiableOn
+  have han := hφ.analyticOnNhd hSo
+  have hev : (f ∘ ℓ) =ᶠ[𝓝 (0:ℂ)] 0 := by
+    have ht : Filter.Tendsto ℓ (𝓝 0) (𝓝 p) := by
+      have := hℓ.tendsto 0
+      simpa [ℓ] using this
+    exact ht.eventually h0
+  have := han.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hconn h0S hev h1S
+  simp only [Function.comp_apply, Pi.zero_apply, ℓ, one_smul, add_sub_cancel] at this
+  exact this
+
+/-- Two holomorphic maps of a connected complex manifold into a Hausdorff one that agree on a
+nonempty open set agree everywhere. -/
+theorem continuation_unique
+    {d e : ℕ} {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
+    [ConnectedSpace M] [T2Space N]
+    (a : Atlas (Fin d → ℂ) M) (b : Atlas (Fin e → ℂ) N)
+    (f g : M → N) (hf : Hol a.charts b.charts f) (hg : Hol a.charts b.charts g)
+    (U : Set M) (hU : IsOpen U) (hne : U.Nonempty) (heq : Set.EqOn f g U) : f = g := by
+  letI := a.charts
+  letI := b.charts
+  haveI := a.manifold
+  haveI := b.manifold
+  have hfc : Continuous f := hf.continuous
+  have hgc : Continuous g := hg.continuous
+  set A : Set M := {x | f =ᶠ[𝓝 x] g} with hA
+  have hAo : IsOpen A := isOpen_iff_mem_nhds.mpr fun x hx => hx.eventually_nhds
+  have hAne : A.Nonempty := by
+    obtain ⟨u, hu⟩ := hne
+    exact ⟨u, Filter.eventuallyEq_of_mem (hU.mem_nhds hu) heq⟩
+  have hAc : IsClosed A := by
+    refine isClosed_of_closure_subset fun x hx => ?_
+    have hfx : f x = g x := by
+      have hsub : A ⊆ {y | f y = g y} := fun y hy => hy.eq_of_nhds
+      exact (closure_minimal hsub (isClosed_eq hfc hgc)) hx
+    set φ := chartAt (Fin d → ℂ) x
+    set ψ := chartAt (Fin e → ℂ) (f x)
+    set O : Set M := φ.source ∩ f ⁻¹' ψ.source ∩ g ⁻¹' ψ.source with hO
+    have hOo : IsOpen O := (φ.open_source.inter (ψ.open_source.preimage hfc)).inter
+      (ψ.open_source.preimage hgc)
+    have hxO : x ∈ O := ⟨⟨mem_chart_source _ x, mem_chart_source _ (f x)⟩,
+      by rw [Set.mem_preimage, ← hfx]; exact mem_chart_source _ (f x)⟩
+    have hT : IsOpen (φ.target ∩ φ.symm ⁻¹' O) := φ.isOpen_inter_preimage_symm hOo
+    have hxT : φ x ∈ φ.target ∩ φ.symm ⁻¹' O := by
+      refine ⟨φ.map_source (mem_chart_source _ x), ?_⟩
+      rw [Set.mem_preimage, φ.left_inv (mem_chart_source _ x)]
+      exact hxO
+    obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hT (φ x) hxT
+    have hOsub : O ⊆ φ.source := fun y hy => hy.1.1
+    have hfO : MapsTo f O ψ.source := fun y hy => hy.1.2
+    have hgO : MapsTo g O ψ.source := fun y hy => hy.2
+    have hF := (contMDiffOn_iff_of_subset_source (x := x) (y := f x) hOsub hfO).mp
+      (hf.contMDiffOn (s := O))
+    have hG := (contMDiffOn_iff_of_subset_source (x := x) (y := f x) hOsub hgO).mp
+      (hg.contMDiffOn (s := O))
+    have himage : Metric.ball (φ x) r ⊆ extChartAt 𝓘(ℂ, Fin d → ℂ) x '' O := by
+      intro w hw
+      obtain ⟨hw1, hw2⟩ := hball hw
+      refine ⟨φ.symm w, hw2, ?_⟩
+      simp only [extChartAt, OpenPartialHomeomorph.extend_coe, modelWithCornersSelf_coe,
+        Function.comp_id]
+      exact φ.right_inv hw1
+    have hFd : DifferentiableOn ℂ (extChartAt 𝓘(ℂ, Fin e → ℂ) (f x) ∘ f ∘
+        (extChartAt 𝓘(ℂ, Fin d → ℂ) x).symm) (Metric.ball (φ x) r) :=
+      (hF.2.differentiableOn one_ne_zero).mono himage
+    have hGd : DifferentiableOn ℂ (extChartAt 𝓘(ℂ, Fin e → ℂ) (f x) ∘ g ∘
+        (extChartAt 𝓘(ℂ, Fin d → ℂ) x).symm) (Metric.ball (φ x) r) :=
+      (hG.2.differentiableOn one_ne_zero).mono himage
+    -- a point of `A` in the chart ball
+    have hnhd : φ.symm '' Metric.ball (φ x) r ∈ 𝓝 x := by
+      have h1 : φ.symm '' Metric.ball (φ x) r = φ.source ∩ φ ⁻¹' Metric.ball (φ x) r := by
+        ext y
+        constructor
+        · rintro ⟨w, hw, rfl⟩
+          have hwT := (hball hw).1
+          exact ⟨φ.map_target hwT, by rw [Set.mem_preimage, φ.right_inv hwT]; exact hw⟩
+        · rintro ⟨hy1, hy2⟩
+          exact ⟨φ y, hy2, φ.left_inv hy1⟩
+      rw [h1]
+      exact (φ.isOpen_inter_preimage Metric.isOpen_ball).mem_nhds
+        ⟨mem_chart_source _ x, Metric.mem_ball_self hr⟩
+    obtain ⟨y, hyN, hyA⟩ := mem_closure_iff_nhds.mp hx _ hnhd
+    obtain ⟨w₀, hw₀, rfl⟩ := hyN
+    have hw₀T := (hball hw₀).1
+    have hext : ∀ (h : M → N) (w : Fin d → ℂ),
+        (extChartAt 𝓘(ℂ, Fin e → ℂ) (f x) ∘ h ∘ (extChartAt 𝓘(ℂ, Fin d → ℂ) x).symm) w =
+          ψ (h (φ.symm w)) := by
+      intro h w
+      simp only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
+        modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, Function.comp_apply]
+      rfl
+    have hev : (extChartAt 𝓘(ℂ, Fin e → ℂ) (f x) ∘ f ∘ (extChartAt 𝓘(ℂ, Fin d → ℂ) x).symm -
+        extChartAt 𝓘(ℂ, Fin e → ℂ) (f x) ∘ g ∘ (extChartAt 𝓘(ℂ, Fin d → ℂ) x).symm) =ᶠ[𝓝 w₀] 0 := by
+      have hc : ContinuousAt φ.symm w₀ := φ.continuousAt_symm hw₀T
+      filter_upwards [hc.eventually hyA] with w hw
+      rw [Pi.sub_apply, hext, hext, Pi.zero_apply, hw, sub_self]
+    have hzero := eqOn_ball_zero (hFd.sub hGd) hw₀ hev
+    refine Filter.eventuallyEq_of_mem hnhd ?_
+    rintro _ ⟨w, hw, rfl⟩
+    have h1 := hzero hw
+    rw [Pi.sub_apply, hext, hext, Pi.zero_apply, sub_eq_zero] at h1
+    have hwO := (hball hw).2
+    exact ψ.injOn (hfO hwO) (hgO hwO) h1
+  have hAuniv : A = Set.univ :=
+    (isClopen_iff.mp ⟨hAc, hAo⟩).resolve_left hAne.ne_empty
+  funext x
+  have hx : x ∈ A := hAuniv ▸ Set.mem_univ x
+  exact hx.eq_of_nhds
+
+end PeriodRealization
+
+end RealizationFunctor

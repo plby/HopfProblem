@@ -17671,3 +17671,127 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.MarkedFunctor.iso_values
 #check @RealizationFunctor.MarkedFunctor.iso_groupoid_laws
 #print axioms RealizationFunctor.MarkedFunctor.iso_groupoid_laws
+
+/-! ## `Lib.Geometry.Complex.PeriodFamily`, `Lib.Geometry.Complex.Cusp.MarkedGerm`, `Lib.Geometry.Complex.Cusp.MarkedInput`, `Lib.Geometry.Complex.Affine.Realization`, `Lib.Geometry.Complex.Cusp.MarkedOpen`, `Lib.Geometry.Complex.FiniteQuotient` (realization functor B05) -/
+#check @RealizationFunctor.PeriodRealization.continuation_unique
+#print axioms RealizationFunctor.PeriodRealization.continuation_unique
+#check @RealizationFunctor.PeriodGerm.SameGerm
+#print axioms RealizationFunctor.PeriodGerm.SameGerm
+#check @RealizationFunctor.PeriodGerm.sameGerm_equivalence
+#print axioms RealizationFunctor.PeriodGerm.sameGerm_equivalence
+#check @RealizationFunctor.PeriodGerm.Extension
+#print axioms RealizationFunctor.PeriodGerm.Extension
+#check @RealizationFunctor.PeriodGerm.Extension.mk
+#print axioms RealizationFunctor.PeriodGerm.Extension.mk
+#check @RealizationFunctor.PeriodGerm.Extension.disc
+#print axioms RealizationFunctor.PeriodGerm.Extension.disc
+#check @RealizationFunctor.PeriodGerm.Extension.periods
+#print axioms RealizationFunctor.PeriodGerm.Extension.periods
+#check @RealizationFunctor.PeriodGerm.Extension.matrix
+#print axioms RealizationFunctor.PeriodGerm.Extension.matrix
+#check @RealizationFunctor.PeriodGerm.Extension.formula
+#print axioms RealizationFunctor.PeriodGerm.Extension.formula
+#check @RealizationFunctor.PeriodGerm.Extension.cusp_kernel
+#print axioms RealizationFunctor.PeriodGerm.Extension.cusp_kernel
+#check @RealizationFunctor.PeriodGerm.extension_unique
+#print axioms RealizationFunctor.PeriodGerm.extension_unique
+#check @RealizationFunctor.PeriodGerm.extension_germ_transport
+#print axioms RealizationFunctor.PeriodGerm.extension_germ_transport
+#check @RealizationFunctor.AnalyticAssembly.RealFibre
+#print axioms RealizationFunctor.AnalyticAssembly.RealFibre
+#check @RealizationFunctor.AnalyticAssembly.ComplexFibre
+#print axioms RealizationFunctor.AnalyticAssembly.ComplexFibre
+#check @RealizationFunctor.AnalyticAssembly.Base
+#print axioms RealizationFunctor.AnalyticAssembly.Base
+#check @RealizationFunctor.AnalyticAssembly.Base.mk
+#print axioms RealizationFunctor.AnalyticAssembly.Base.mk
+#check @RealizationFunctor.AnalyticAssembly.Base.coverAtlas
+#print axioms RealizationFunctor.AnalyticAssembly.Base.coverAtlas
+#check @RealizationFunctor.AnalyticAssembly.Base.compactAtlas
+#print axioms RealizationFunctor.AnalyticAssembly.Base.compactAtlas
+#check @RealizationFunctor.AnalyticAssembly.Base.action
+#print axioms RealizationFunctor.AnalyticAssembly.Base.action
+#check @RealizationFunctor.AnalyticAssembly.Base.holomorphic
+#print axioms RealizationFunctor.AnalyticAssembly.Base.holomorphic
+#check @RealizationFunctor.AnalyticAssembly.Base.proper
+#print axioms RealizationFunctor.AnalyticAssembly.Base.proper
+#check @RealizationFunctor.AnalyticAssembly.Base.projection
+#print axioms RealizationFunctor.AnalyticAssembly.Base.projection
+#check @RealizationFunctor.AnalyticAssembly.Base.projection_holomorphic
+#print axioms RealizationFunctor.AnalyticAssembly.Base.projection_holomorphic
+#check @RealizationFunctor.AnalyticAssembly.Base.projection_open
+#print axioms RealizationFunctor.AnalyticAssembly.Base.projection_open
+#check @RealizationFunctor.AnalyticAssembly.Base.orbit_fibres
+#print axioms RealizationFunctor.AnalyticAssembly.Base.orbit_fibres
+#check @RealizationFunctor.AnalyticAssembly.Base.cuspPoint
+#print axioms RealizationFunctor.AnalyticAssembly.Base.cuspPoint
+#check @RealizationFunctor.AnalyticAssembly.Base.range_projection
+#print axioms RealizationFunctor.AnalyticAssembly.Base.range_projection
+#check @RealizationFunctor.AnalyticAssembly.Base.height
+#print axioms RealizationFunctor.AnalyticAssembly.Base.height
+#check @RealizationFunctor.AnalyticAssembly.Base.cusp
+#print axioms RealizationFunctor.AnalyticAssembly.Base.cusp
+#check @RealizationFunctor.AnalyticAssembly.Base.cusp_open
+#print axioms RealizationFunctor.AnalyticAssembly.Base.cusp_open
+#check @RealizationFunctor.AnalyticAssembly.Base.cusp_holomorphic
+#print axioms RealizationFunctor.AnalyticAssembly.Base.cusp_holomorphic
+#check @RealizationFunctor.AnalyticAssembly.Base.peripheral
+#print axioms RealizationFunctor.AnalyticAssembly.Base.peripheral
+#check @RealizationFunctor.AnalyticAssembly.Base.peripheral_eq
+#print axioms RealizationFunctor.AnalyticAssembly.Base.peripheral_eq
+#check @RealizationFunctor.AnalyticAssembly.Base.peripheral_cusp
+#print axioms RealizationFunctor.AnalyticAssembly.Base.peripheral_cusp
+#check @RealizationFunctor.AnalyticAssembly.Base.precise
+#print axioms RealizationFunctor.AnalyticAssembly.Base.precise
+#check @RealizationFunctor.AnalyticAssembly.Base.disc
+#print axioms RealizationFunctor.AnalyticAssembly.Base.disc
+#check @RealizationFunctor.AnalyticAssembly.Base.disc_open
+#print axioms RealizationFunctor.AnalyticAssembly.Base.disc_open
+#check @RealizationFunctor.AnalyticAssembly.Base.disc_holomorphic
+#print axioms RealizationFunctor.AnalyticAssembly.Base.disc_holomorphic
+#check @RealizationFunctor.AnalyticAssembly.Base.disc_zero
+#print axioms RealizationFunctor.AnalyticAssembly.Base.disc_zero
+#check @RealizationFunctor.AnalyticAssembly.Base.cusp_projection
+#print axioms RealizationFunctor.AnalyticAssembly.Base.cusp_projection
+#check @RealizationFunctor.AnalyticAssembly.linearCoordinates
+#print axioms RealizationFunctor.AnalyticAssembly.linearCoordinates
+#check @RealizationFunctor.AnalyticAssembly.linearCoordinates_real
+#print axioms RealizationFunctor.AnalyticAssembly.linearCoordinates_real
+#check @RealizationFunctor.AnalyticAssembly.Input
+#print axioms RealizationFunctor.AnalyticAssembly.Input
+#check @RealizationFunctor.AnalyticAssembly.Input.mk
+#print axioms RealizationFunctor.AnalyticAssembly.Input.mk
+#check @RealizationFunctor.AnalyticAssembly.Input.zero_attachment
+#print axioms RealizationFunctor.AnalyticAssembly.Input.zero_attachment
+#check @RealizationFunctor.AnalyticAssembly.Input.correction
+#print axioms RealizationFunctor.AnalyticAssembly.Input.correction
+#check @RealizationFunctor.AnalyticAssembly.Input.cuspHeight
+#print axioms RealizationFunctor.AnalyticAssembly.Input.cuspHeight
+#check @RealizationFunctor.AnalyticAssembly.Input.cusp_smaller
+#print axioms RealizationFunctor.AnalyticAssembly.Input.cusp_smaller
+#check @RealizationFunctor.AnalyticAssembly.Input.extension
+#print axioms RealizationFunctor.AnalyticAssembly.Input.extension
+#check @RealizationFunctor.AnalyticAssembly.Input.equivariant
+#print axioms RealizationFunctor.AnalyticAssembly.Input.equivariant
+#check @RealizationFunctor.AnalyticAssembly.polynomial
+#print axioms RealizationFunctor.AnalyticAssembly.polynomial
+#check @RealizationFunctor.PeriodGerm.sameGerm_values
+#print axioms RealizationFunctor.PeriodGerm.sameGerm_values
+#check @RealizationFunctor.PeriodRealization.complexQuotient_of_biholomorphic_action
+#print axioms RealizationFunctor.PeriodRealization.complexQuotient_of_biholomorphic_action
+#check @RealizationFunctor.AnalyticAssembly.Open
+#print axioms RealizationFunctor.AnalyticAssembly.Open
+#check @RealizationFunctor.AnalyticAssembly.openMk
+#print axioms RealizationFunctor.AnalyticAssembly.openMk
+#check @RealizationFunctor.AnalyticAssembly.openProjection
+#print axioms RealizationFunctor.AnalyticAssembly.openProjection
+#check @RealizationFunctor.AnalyticAssembly.openProjection_mk
+#print axioms RealizationFunctor.AnalyticAssembly.openProjection_mk
+#check @RealizationFunctor.AnalyticAssembly.openAtlas
+#print axioms RealizationFunctor.AnalyticAssembly.openAtlas
+#check @RealizationFunctor.AnalyticAssembly.openAtlas_local
+#print axioms RealizationFunctor.AnalyticAssembly.openAtlas_local
+#check @RealizationFunctor.AnalyticAssembly.openProjection_truncation
+#print axioms RealizationFunctor.AnalyticAssembly.openProjection_truncation
+#check @RealizationFunctor.PeriodRealization.effective_rotation_coordinate
+#print axioms RealizationFunctor.PeriodRealization.effective_rotation_coordinate

@@ -9,10 +9,11 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 - B01 (N01–N05): AffineRealization, AffineSmoothNaturality (new), OrbitComparison (appended). Commit 4b1354ae.
 - B02 (N06–N08): LogarithmicEstimate, MarkedRealization (new). Commit e39f537f.
 - B03 (N09): gluing diagram comparisons (Topology, Manifold appended; Complex new). Commit dac4f7fa.
-- B04 (N10–N13): CompactCompletion (new Lib), Center/Native/Realization/Integral.lean (new). Commit: see git log.
+- B04 (N10–N13): CompactCompletion (new Lib), Center/Native/Realization/Integral.lean (new). Commit 09224c6e.
+- B05 (N14–N17): PeriodFamily, FiniteQuotient (appended); MarkedGerm, MarkedInput, Affine/Realization, MarkedOpen (new). Commit: next after 09224c6e.
 
 ## In progress
-- B05 (next boundary in ledger order).
+- B06 (N18–N22): MarkedCap, Toric/Quotient, WholeAttachment, MarkedAttachment, CanonicalCap, Cusp/Assembly, MarkedAssembly, Analytic, PeriodFiniteJet.
 
 ## Next
 - B06 … B11 in ledger order.

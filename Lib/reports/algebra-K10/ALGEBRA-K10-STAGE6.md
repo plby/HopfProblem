@@ -140,6 +140,39 @@ Files: `Lib/Topology/Gluing/CompactCompletion.lean` (new, FREE, registered in `L
   the two coverings of `ℍ × ℝ⁴`; cap through holomorphy of the native fan homeomorphism on the
   tubes), and the splitting evaluations are the Noether reconstructions followed by its inverse.
 
+### B05 — N14–N17 (period germs and extensions, the analytic input, the open piece, rotation coordinates)
+
+Files: `Lib/Geometry/Complex/PeriodFamily.lean` and `Lib/Geometry/Complex/FiniteQuotient.lean`
+(existing; every earlier declaration kept, one declaration appended to each, imports unchanged),
+`Lib/Geometry/Complex/Cusp/MarkedGerm.lean`, `Lib/Geometry/Complex/Cusp/MarkedInput.lean`,
+`Lib/Geometry/Complex/Affine/Realization.lean`, `Lib/Geometry/Complex/Cusp/MarkedOpen.lean` (new,
+registered in `Lib.lean`). 61 public outputs probed in `Lib/AxiomAudit.lean`.
+
+- Signatures: 1 + 6 + 7 + 1 + 7 + 1 ledger declaration headers occur verbatim (0 mismatches).
+- Focused check: `lake.sh build Lib.AxiomAudit Center.Native.Complex.PeriodFamily Center.Native.Complex.FiniteFillings` — `Build completed successfully (9823 jobs)`.
+- Axioms: all 61 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 20/20 resolve (native ones through `Center.Native.Complex.PeriodFamily` and
+  `Center.Native.Complex.FiniteFillings` in the supplier context).
+- Import notes: `MarkedInput.lean` additionally imports the FREE `Lib.Geometry.Complex.LinearCovariance`
+  (`complexify`), `MarkedOpen.lean` the FREE `Lib.Geometry.Complex.AffineMap` (`affine_hol_iff`,
+  `affineSection_constant`); the two appended files keep their original imports.
+- Mathematics. N14: analytic continuation of holomorphic maps between complex manifolds (the
+  agreement set is open, and closed because in a chart ball the difference of the chart
+  representations vanishes near a point, hence along every complex line through that point, by
+  the one-variable identity theorem); the germ relation and its values (identity theorem on the
+  smaller disc); uniqueness of global extensions: two holomorphic plane families agreeing deep in
+  the cusp agree everywhere on the connected base, the agreement near a point being the vanishing
+  of the holomorphic family `Q'_z (1 - s (Q_z s)⁻¹ Q_z)` built from quotient frames; transport of
+  an extension to a correction with the same germ on the deeper cusp `Im ζ > -log r / 2π`. The
+  input's linear action is the complexification of the real action in the cusp coordinates. N16:
+  the complex quotient criterion (orbit map a quotient covering by the free-product diagonal
+  theorem, quotient charts holomorphic, separation over the properly discontinuous base); the open
+  piece by the covering of `S × ℝ² × ℝ²` by the deck group (free and properly discontinuous as for
+  B04, holomorphic by covariance of the extension through `affine_hol_iff`), in the model `ℂ³`
+  through `modelChange`; truncations compact by a finite cover of the compact set by images of
+  compact neighbourhoods and the unit cube of the fibre. N17: the rotation coordinate through
+  the local inverse of the local diffeomorphism.
+
 ## Returns
 
 None so far.

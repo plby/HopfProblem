@@ -608,3 +608,195 @@ Center.Native.horoPoint : (R : ℝ) → 0 < R → ℝ → ↑Center.Native.Colla
 Center.Native.toricProjection : (ℓ : ℤ) → Center.Native.ToricClosed ℓ → Center.Native.CompactBase
 Center.Native.toricSmoothZero : Center.Native.ToricCap.toricCuspDataHalf.toCuspCapData.SmoothZero
 ```
+
+## B05 reused suppliers (20 names, all resolve at the working head)
+
+```text
+@AnalyticOnNhd.eq_of_eventuallyEq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {f g : E → F} [PreconnectedSpace E],
+  AnalyticOnNhd 𝕜 f Set.univ → AnalyticOnNhd 𝕜 g Set.univ → ∀ {z₀ : E}, f =ᶠ[nhds z₀] g → f = g
+Center.Native.Complex.Finite.finite_frames_compatible : ∀ (P Q : Center.Native.Complex.PeriodInput),
+  (∀ (z : UpperHalfPlane), P.periods.plane z = Q.periods.plane z) →
+    ∀ (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i),
+      ComplexGeometry.Hol (Center.Native.Complex.Finite.finiteNeighborhoodAtlas P i r).charts
+          (Center.Native.Complex.Finite.finiteNeighborhoodAtlas Q i r).charts id ∧
+        ComplexGeometry.Hol (Center.Native.Complex.Finite.finiteNeighborhoodAtlas Q i r).charts
+          (Center.Native.Complex.Finite.finiteNeighborhoodAtlas P i r).charts id
+Center.Native.Complex.Finite.finite_local_conclusion : ∀ (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c)
+  (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i),
+  ComplexGeometry.Hol
+      (Center.Native.Complex.Finite.finiteNeighborhoodAtlas (Center.Native.Complex.constructedPeriodInput c hc) i
+          r).charts
+      (Center.Native.Complex.Finite.finiteBaseAtlas i r).charts (Center.Native.Complex.Finite.finiteProjection i r) ∧
+    IsLocalDiffeomorph (modelWithCornersSelf ℂ (EuclideanSpace ℂ (Fin 3)))
+        (modelWithCornersSelf ℂ (EuclideanSpace ℂ (Fin 3))) 1 (Center.Native.Complex.Finite.finiteToOpen i r) ∧
+      ComplexGeometry.Smooth
+          (Center.Native.Complex.Finite.finiteNeighborhoodAtlas (Center.Native.Complex.constructedPeriodInput c hc) i
+              r).charts
+          (Center.Native.Complex.Finite.nativeNeighborhoodSmoothCharts i r) id ∧
+        ComplexGeometry.Smooth (Center.Native.Complex.Finite.nativeNeighborhoodSmoothCharts i r)
+          (Center.Native.Complex.Finite.finiteNeighborhoodAtlas (Center.Native.Complex.constructedPeriodInput c hc) i
+              r).charts
+          id
+Center.Native.Complex.Finite.finite_projection_equation : ∀ (P : Center.Native.Complex.PeriodInput) (i : Fin 2)
+  (r : Center.Native.FinitePoint.Charts.Radius i) (z : ↥(Center.Native.FinitePoint.Charts.disc i r))
+  (x : Center.Native.Torus 4),
+  ↑((Center.Native.Complex.Finite.coarseDiscCoordinate i r)
+        (Center.Native.Complex.Finite.finiteProjection i r
+          ((Center.Native.FinitePoint.Charts.chart 0 i r) (Center.Native.FinitePoint.Charts.sourceMk i r (z, x))))) =
+    ↑((Center.Native.Complex.Finite.nativeDiscCoordinate i r) z) ^ Center.Native.FinitePoint.order i
+Center.Native.Complex.Finite.finite_shrink_holomorphic : ∀ (P : Center.Native.Complex.PeriodInput) (i : Fin 2)
+  (r s : Center.Native.FinitePoint.Charts.Radius i) (hs : ↑s ≤ ↑r),
+  ComplexGeometry.Hol (Center.Native.Complex.Finite.finiteNeighborhoodAtlas P i s).charts
+    (Center.Native.Complex.Finite.finiteNeighborhoodAtlas P i r).charts
+    ⇑(Center.Native.FinitePoint.Charts.shrink 0 i r s hs)
+Center.Native.Complex.gamma_holomorphic : ∀ (g : Center.Native.Γ),
+  ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts Center.Native.Complex.baseAtlas.charts fun z => g • z
+Center.Native.Complex.periodOpenAtlas : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.Atlas (EuclideanSpace ℂ (Fin 3)) Center.Native.OpenCenter
+Center.Native.Complex.periodTotalAtlas : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.Atlas (EuclideanSpace ℂ (Fin 3)) (Center.Native.Total 4)
+@ComplexGeometry.HolomorphicPeriodFamily : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      (F : Type u_5) →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [NormedSpace ℂ F] →
+                            ComplexGeometry.Atlas E B → ComplexGeometry.RealForm V W → Type (max u_1 u_4)
+@ComplexGeometry.affineTorusAction_holomorphic : ∀ {B : Type u_2} [inst : TopologicalSpace B] {E : Type u_3}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_4}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_5}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_6}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  {G : Type u_1} [inst_9 : Group G] [inst_10 : MulAction G B] {Λ : Submodule ℤ V} [T2Space B]
+  [SecondCountableTopology B] [inst_13 : DiscreteTopology ↥Λ] [IsZLattice ℝ Λ] (D : ComplexGeometry.AffineTorusData P Λ)
+  (g : G),
+  ComplexGeometry.Hol (ComplexGeometry.torusAtlas P Λ).charts (ComplexGeometry.torusAtlas P Λ).charts fun p => g • p
+@ComplexGeometry.affine_contMDiffAt : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [inst_12 : FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [inst_15 : FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [inst_18 : FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [inst_21 : FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h →
+    ∀ (A : V →L[ℝ] V'),
+      ComplexGeometry.Covariant P P' h A → ∀ (t : B → V') (U : Set B), IsOpen U → (∀ (Q' : ⋯), ⋯) → ∀ (p : B × V), ⋯
+@ComplexGeometry.period_choice_independent : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  (a : ComplexGeometry.Atlas E B) (R : ComplexGeometry.RealForm V W)
+  (P P' : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  (∀ (b : B), P.plane b = P'.plane b) →
+    ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P).charts (ComplexGeometry.vectorAtlas P').charts id ∧
+      ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P').charts (ComplexGeometry.vectorAtlas P).charts id
+@ComplexGeometry.vectorAtlas : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                  [FiniteDimensional ℂ E] →
+                                    [FiniteDimensional ℝ V] →
+                                      [FiniteDimensional ℂ W] →
+                                        [FiniteDimensional ℂ F] → ComplexGeometry.Atlas (E × F) (B × V)
+@ComplexGeometry.vectorAtlas_real_compatible : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  ComplexGeometry.Smooth (ComplexGeometry.vectorAtlas P).charts (ComplexGeometry.realProductCharts a) id ∧
+    ComplexGeometry.Smooth (ComplexGeometry.realProductCharts a) (ComplexGeometry.vectorAtlas P).charts id
+@ComplexGeometry.vector_projection : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P).charts a.charts Prod.fst ∧
+    ComplexGeometry.Submersive (ComplexGeometry.vectorAtlas P).charts a.charts Prod.fst
+@ComplexGeometry.vector_sections_fibres : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  (∀ (x : V), ComplexGeometry.Hol a.charts (ComplexGeometry.vectorAtlas P).charts fun b => (b, x)) ∧
+    ∀ (b : B),
+      ComplexGeometry.Hol (ComplexGeometry.fibreAtlas P b).charts (ComplexGeometry.vectorAtlas P).charts fun x => (b, x)
+@ComplexManifold.base_coordinate_power : ∀ {M : Type u_1} [inst : TopologicalSpace M] [T2Space M] {n : ℕ} {Q : Type u_2}
+  [TopologicalSpace Q] (q : M → Q) (F : Q → ℂ) (π : M → ℂ) (m : ℕ),
+  (∀ (x : M), F (q x) = π x ^ m) →
+    ∀ (φ : OpenPartialHomeomorph M (Fin n → ℂ)) (j : Fin n),
+      (∀ x ∈ φ.source, π x = ↑φ x j) → ∀ z ∈ φ.target, F (q (↑φ.symm z)) = z j ^ m
+@ComplexManifold.cyclic_base_descent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : T2Space M] [inst_4 : ChartedSpace E M]
+  [IsManifold (modelWithCornersSelf ℂ E) 1 M] (m : ℕ) [inst_6 : NeZero m]
+  [inst_7 : MulAction (Multiplicative (ZMod m)) M] [inst_8 : ContinuousConstSMul (Multiplicative (ZMod m)) M]
+  (hfree : ∀ (g : Multiplicative (ZMod m)) (x : M), g • x = x → g = 1),
+  (∀ (g : Multiplicative (ZMod m)), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (π : M → ℂ),
+      ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ ℂ) 1 π →
+        ∀ (ζ : ℂ),
+          IsPrimitiveRoot ζ m →
+            (∀ (x : M), π (Multiplicative.ofAdd 1 • x) = ζ * π x) →
+              have hq := ⋯;
+              ∃! F, ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ ℂ) 1 F ∧ ∀ (x : M), F ⟦x⟧ = π x ^ m
+@ComplexManifold.cyclic_holomorphic_quotient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (m : ℕ) [inst_5 : NeZero m] [inst_6 : T2Space M] [SecondCountableTopology M]
+  [inst_8 : MulAction (Multiplicative (ZMod m)) M] [inst_9 : ContinuousConstSMul (Multiplicative (ZMod m)) M]
+  (hfree : ∀ (g : Multiplicative (ZMod m)) (x : M), g • x = x → g = 1),
+  (∀ (g : Multiplicative (ZMod m)), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    have hq := ⋯;
+    IsManifold (modelWithCornersSelf ℂ E) 1 (MulAction.orbitRel.Quotient (Multiplicative (ZMod m)) M) ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1
+          (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod m)) M)) ∧
+        ∀ (y : MulAction.orbitRel.Quotient (Multiplicative (ZMod m)) M), Nat.card { x // ⟦x⟧ = y } = m
+@ComplexManifold.finite_holomorphic_quotient : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : T2Space M] [SecondCountableTopology M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {G : Type u_3} [inst_7 : Group G]
+  [inst_8 : Finite G] [inst_9 : MulAction G M] [inst_10 : ContinuousConstSMul G M]
+  (hfree : ∀ (g : G) (x : M), g • x = x → g = 1),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    have hq := ⋯;
+    IsManifold (modelWithCornersSelf ℂ E) 1 (MulAction.orbitRel.Quotient G M) ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1
+          (Quotient.mk (MulAction.orbitRel G M)) ∧
+        T2Space (MulAction.orbitRel.Quotient G M) ∧
+          SecondCountableTopology (MulAction.orbitRel.Quotient G M) ∧
+            ∀ (y : MulAction.orbitRel.Quotient G M), Nat.card { x // ⟦x⟧ = y } = Nat.card G
+```

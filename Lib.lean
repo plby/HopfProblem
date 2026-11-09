@@ -998,6 +998,10 @@ import Lib.Geometry.Complex.Cusp.LogarithmicEstimate
 import Lib.Geometry.Manifold.Toric.MarkedRealization
 import Lib.Geometry.Complex.Gluing.DiagramComparison
 import Lib.Topology.Gluing.CompactCompletion
+import Lib.Geometry.Complex.Cusp.MarkedGerm
+import Lib.Geometry.Complex.Cusp.MarkedInput
+import Lib.Geometry.Complex.Cusp.MarkedOpen
+import Lib.Geometry.Complex.Affine.Realization
 
 /-!
 # Reusable V10 Section 6 library
