@@ -70,6 +70,7 @@ import Unused.Center.Native.CuspFibre.NearbyChart
 import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
 import Unused.Center.Native.HomologyApplication
+import Unused.Topology.Sheaves.Cohomology.ParabolicGluing
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -244,6 +245,10 @@ builds it explicitly with `lake build Unused`.
   reflected marking with the integral involution `J` and `∧² J`; moved verbatim, the private
   helpers they read opened with `open private` (receipt
   `Center/reports/native/HOMOLOGY-RECEIPTS-STAGE6.md`, "Parabolic rework").
+* `Unused.Topology.Sheaves.Cohomology.ParabolicGluing`: the injectivity on sections of the first
+  map of a short exact sequence of sheaves (`sections_injective`), a private lemma of
+  `Lib.Topology.Sheaves.Cohomology.ParabolicGluing` that nothing uses, moved verbatim (same
+  receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

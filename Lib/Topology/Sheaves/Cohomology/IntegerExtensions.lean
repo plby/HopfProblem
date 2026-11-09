@@ -38,7 +38,6 @@ restricts to an extension of `L`, whose class is the restricted class.
 
 @[expose] public noncomputable section
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open scoped ContinuousMap
 open TopCat.Sheaf.OpenRestriction
@@ -108,6 +107,7 @@ private abbrev pullbackComplex {C : Type*} [Category C] [Abelian C]
   ShortComplex.mk (pullback.lift S.f (0 : S.X₁ ⟶ Z) (by rw [S.zero, zero_comp]))
     (pullback.snd S.g φ) (by rw [pullback.lift_snd])
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The pullback of a short exact sequence along a map into its quotient is short exact. -/
 private theorem pullback_shortExact {C : Type*} [Category C] [Abelian C]
     {S : ShortComplex C} (hS : S.ShortExact) {Z : C} (φ : Z ⟶ S.X₃) :
@@ -139,6 +139,7 @@ private theorem pullback_shortExact {C : Type*} [Category C] [Abelian C]
     rw [ShortComplex.Exact.lift_f, ← hm]
     simp [pullbackComplex]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Every degree-one class is the class of an extension of the integral constant sheaf. -/
 theorem IntegerExtension.exists_class {X : TopCat.{0}} (F : TopCat.Sheaf AddCommGrpCat.{0} X)
     (ξ : CategoryTheory.Sheaf.H.{0} F 1) : ∃ E : IntegerExtension F, E.class = ξ := by
@@ -232,6 +233,7 @@ theorem integerExtension_localLift {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrp
 
 /-! ### Restriction to an open -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- On stalks, the canonical morphism `A_U ⟶ (A_X)|_U` of constant sheaves is an
 isomorphism. -/
 private theorem constantRestriction_stalk {X : TopCat.{0}} (U : Opens X) (A : AddCommGrpCat.{0})
@@ -262,6 +264,7 @@ private theorem constantRestriction_stalk {X : TopCat.{0}} (U : Opens X) (A : Ad
   exact (TopCat.ConstantSheaf.stalkEquiv_germ_unit X A _ _ _ a).trans
     (TopCat.ConstantSheaf.stalkEquiv_germ_unit (TopCat.of U) A _ _ _ a).symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The canonical morphism `A_U ⟶ (A_X)|_U` of constant sheaves is an isomorphism. -/
 private theorem constantRestriction_isIso {X : TopCat.{0}} (U : Opens X)
     (A : AddCommGrpCat.{0}) :
@@ -304,6 +307,7 @@ private theorem quotientIsoOf_one {X : TopCat.{0}} (U : Opens X) (W : Opens U) :
       (inclusion_isOpenEmbedding U) (AddCommGrpCat.of (ULift.{0} ℤ))))
   exact (congrArg ((quotientIsoOf U).hom.hom.app (op W)) h).trans hid
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The restriction of an extension of `F` to an open `V`, an extension of `F|_V`. -/
 private def restrictExtension {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X}
     (E : IntegerExtension F) (V : Opens X) : IntegerExtension ((restriction V).obj F) where
@@ -401,6 +405,7 @@ theorem integerExtension_restrict {X : TopCat.{0}} (U : Opens X)
             quotient_one := quotientIsoOf_one U
             projection_eq := by simp [R, restrictExtension] }⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The class of the restriction of an extension of `j_*L` is the restricted class, read through
 the counit and `(ℤ_X)|_U ≅ ℤ_U`. -/
 theorem integerExtension_restrict_class {X : TopCat.{0}} (U : Opens X)
