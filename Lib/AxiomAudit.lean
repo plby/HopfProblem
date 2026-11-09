@@ -17456,6 +17456,30 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_id
 #check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+#check @TopologicalSpace.OpenCover.FullCech.fromOrderedDegree
+#print axioms TopologicalSpace.OpenCover.FullCech.fromOrderedDegree
+#check @TopologicalSpace.OpenCover.FullCech.fromOrdered
+#print axioms TopologicalSpace.OpenCover.FullCech.fromOrdered
+#check @TopologicalSpace.OpenCover.FullCech.fromOrdered_toOrdered
+#print axioms TopologicalSpace.OpenCover.FullCech.fromOrdered_toOrdered
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_fromOrdered_f
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_fromOrdered_f
+#check @TopologicalSpace.OpenCover.FullCech.alternationHom
+#print axioms TopologicalSpace.OpenCover.FullCech.alternationHom
+#check @TopologicalSpace.OpenCover.FullCech.id_sub_alternation
+#print axioms TopologicalSpace.OpenCover.FullCech.id_sub_alternation
+#check @TopologicalSpace.OpenCover.FullCech.toOrderedHomotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrderedHomotopy
+#check @TopologicalSpace.OpenCover.FullCech.toOrderedHomotopyEquiv
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrderedHomotopyEquiv
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_quasiIso
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_quasiIso
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_eq_fromOrdered
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_eq_fromOrdered
+#check @TopologicalSpace.OpenCover.FullCech.toOrderedRefinementHomotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrderedRefinementHomotopy
+#check @TopologicalSpace.OpenCover.FullCech.toOrdered_refinement_homology
+#print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_refinement_homology
 /-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullAlternation` (forward-page N08b, alternation homotopy) -/
 #check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary
 #print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary

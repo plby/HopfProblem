@@ -138,3 +138,27 @@ node listed under Done without a hash is the commit that carries that line.
   morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
   composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
   statements do not rewrite under the `Sheaf` instances).
+
+# Forward-page Stage 6 — batch 9 continuation progress (2026-11-09T02:34:54+01:00)
+
+Branch `seat/stage6-forward-page-9-2` from `seat/stage6-forward-page-9` @ `4939216e` (base `a82f0aae`).
+Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at start).
+Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commit that carries it.
+
+## Done
+- alternation homotopy (helper): 732ab795 — `Lib/Topology/Sheaves/Cohomology/Cech/FullAlternation.lean`
+  (new): functions on tuples with coboundary, cone, alternation; the cone homotopy
+  `TupleFunction.homotopy` with `h δ + δ h = 1 - A` (acyclic carriers, apex the first entry);
+  `alternation`, `alternationHomotopy`, `alternationHomotopy_spec` on full Čech cochains.
+- N08b remainder: `FullNormalization.lean` appended: `fromOrdered`, `fromOrdered_toOrdered`,
+  `toOrderedHomotopy`, `toOrderedHomotopyEquiv`, `toOrdered_quasiIso`, `refinementMap_eq_fromOrdered`,
+  `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` — N08b complete (17/17).
+
+## In progress
+- N08c (`TotalComparison.lean`, `Hypercohomology.lean`)
+
+## Next
+- N08c, then N08d
+
+## Blocked
+- none in this scope

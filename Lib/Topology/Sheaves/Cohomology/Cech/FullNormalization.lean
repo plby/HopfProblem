@@ -9,6 +9,7 @@ module
 public import Lib.Algebra.Homology.CocycleClass
 public import Lib.Topology.Sheaves.Cohomology.Cech.CohomologySystem
 public import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
+public import Lib.Topology.Sheaves.Cohomology.Cech.FullAlternation
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
@@ -26,6 +27,11 @@ is a morphism of complexes from the full to the normalized alternating complex (
 
 * `complex`: the full Čech complex of a set-valued cover.
 * `toOrdered`: the projection to the normalized alternating complex.
+* `fromOrdered`: the alternating extension of normalized cochains to all tuples.
+* `toOrderedHomotopyEquiv`: the projection is a homotopy equivalence with inverse the
+  alternating extension; the homotopy is the alternation homotopy `alternationHomotopy`.
+* `toOrderedRefinementHomotopy`: the projection intertwines the refinement maps of the full and
+  of the normalized complexes up to homotopy.
 -/
 
 @[expose] public noncomputable section
@@ -160,5 +166,199 @@ def classToRefined {X : TopCat.{0}} (P : TopCat.Presheaf AddCommGrpCat.{0} X) (U
         (CochainCocycle.mkCocycle (complex P U) a z (by
           rw [complex_d]
           exact hz))))
+
+/-! ## The alternating extension and the homotopy equivalence -/
+
+/-- An integer multiple of a morphism of abelian groups evaluates pointwise. -/
+private theorem zsmul_apply {M N : AddCommGrpCat.{u}} (n : ℤ) (f : M ⟶ N) (x : M) :
+    (n • f) x = n • f x :=
+  rfl
+
+/-- The alternating extension of a normalized cochain to all tuples, in one degree. -/
+def fromOrderedDegree (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) :
+    (TopologicalSpace.OpenCover.SetOpenCover.normalizedCechComplex P U).X a ⟶
+      AddCommGrpCat.of (cochains U.family P a) :=
+  AddCommGrpCat.ofHom
+    { toFun := fun c f => OrderedCech.alternatingEvaluation P U.family a f c
+      map_zero' := by
+        funext f
+        exact map_zero _
+      map_add' := fun c c' => by
+        funext f
+        exact map_add _ _ _ }
+
+/-- The alternating extension evaluates by the alternating evaluation. -/
+theorem fromOrderedDegree_apply (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ)
+    (c : (TopologicalSpace.OpenCover.SetOpenCover.normalizedCechComplex P U).X a)
+    (f : Fin (a + 1) → U.Index) :
+    fromOrderedDegree P U a c f = OrderedCech.alternatingEvaluation P U.family a f c :=
+  rfl
+
+/-- The alternating extension intertwines the normalized and the full Čech differentials. -/
+theorem fromOrderedDegree_differential (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) :
+    fromOrderedDegree P U a ≫ AddCommGrpCat.ofHom (differential U.family P a) =
+      OrderedCech.differential P U.family a ≫ fromOrderedDegree P U (a + 1) := by
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun c => funext fun f => ?_
+  change differential U.family P a (fromOrderedDegree P U a c) f =
+    (OrderedCech.differential P U.family a ≫ OrderedCech.alternatingEvaluation P U.family (a + 1) f) c
+  rw [OrderedCech.differential_comp_alternatingEvaluation, sum_apply, differential_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [zsmul_apply]
+  rfl
+
+/-- The alternating extension of normalized cochains to all tuples, a morphism from the normalized
+alternating complex to the full Čech complex. -/
+def fromOrdered (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    TopologicalSpace.OpenCover.SetOpenCover.normalizedCechComplex P U ⟶ complex P U :=
+  CochainComplex.ofHom (fun a => fromOrderedDegree P U a) (fun a => by
+    rw [complex_d]
+    change _ = (OrderedCech.complex P U.family).d a (a + 1) ≫ _
+    rw [OrderedCech.complex_d]
+    exact fromOrderedDegree_differential P U a)
+
+/-- The projection of the alternating extension of a normalized cochain is the cochain. -/
+theorem fromOrdered_toOrdered (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    fromOrdered P U ≫ toOrdered P U = 𝟙 _ := by
+  apply HomologicalComplex.hom_ext
+  intro a
+  apply Limits.Pi.hom_ext
+  intro σ
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun c => ?_
+  change OrderedCech.π P U.family a σ ((toOrdered P U).f a (fromOrderedDegree P U a c)) =
+    OrderedCech.π P U.family a σ c
+  rw [toOrdered_component, fromOrderedDegree_apply]
+  exact ConcreteCategory.congr_hom (OrderedCech.alternatingEvaluation_ordered P U.family a σ) c
+
+/-- The alternating extension of the projection of a full cochain is its alternation. -/
+theorem toOrdered_fromOrdered_f (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) :
+    (toOrdered P U ≫ fromOrdered P U).f a = AddCommGrpCat.ofHom (alternation U.family P a) := by
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun (z : cochains U.family P a) => funext fun f => ?_
+  change OrderedCech.alternatingEvaluation P U.family a f ((toOrdered P U).f a z) =
+    alternation U.family P a z f
+  by_cases hf : Function.Injective f
+  · have h : IndexTuple.intersection U.family f ≤
+        IndexTuple.intersection U.family (f ∘ Tuple.sort f) :=
+      intersection_le_of_mem_range U.family f _ fun j => ⟨_, rfl⟩
+    rw [OrderedCech.alternatingEvaluation_of_injective P U.family a f hf,
+      alternation_apply_of_injective U.family P z f hf h, zsmul_apply]
+    congr 1
+    change P.map _ (OrderedCech.π P U.family a (IndexTuple.sortedSimplex f hf)
+      ((toOrdered P U).f a z)) = _
+    rw [toOrdered_component]
+    exact congrArg (fun g => (P.map g) (z (f ∘ Tuple.sort f)))
+      (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
+  · rw [OrderedCech.alternatingEvaluation_of_not_injective P U.family a f hf,
+      alternation_apply_of_not_injective U.family P z f hf]
+    rfl
+
+/-- The degree-lowering maps of the alternation homotopy on the full Čech complex. -/
+def alternationHom (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    ∀ i j, (ComplexShape.up ℕ).Rel j i → ((complex P U).X i ⟶ (complex P U).X j) :=
+  fun i j hji => match i, hji with
+    | _, rfl => AddCommGrpCat.ofHom (alternationHomotopy U.family P j)
+
+/-- The identity minus the alternation of the full Čech complex is null-homotopic through the
+alternation homotopy. -/
+theorem id_sub_alternation (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    𝟙 (complex P U) - toOrdered P U ≫ fromOrdered P U =
+      Homotopy.nullHomotopicMap' (alternationHom P U) := by
+  apply HomologicalComplex.hom_ext
+  intro a
+  rw [HomologicalComplex.sub_f_apply, HomologicalComplex.id_f, toOrdered_fromOrdered_f]
+  cases a with
+  | zero =>
+    rw [Homotopy.nullHomotopicMap'_f_of_not_rel_right (show (ComplexShape.up ℕ).Rel 0 1 from rfl)
+      (fun l hl => Nat.succ_ne_zero l hl), complex_d]
+    apply AddCommGrpCat.hom_ext
+    refine AddMonoidHom.ext fun (z : cochains U.family P 0) => ?_
+    change z - alternation U.family P 0 z = alternationHomotopy U.family P 0 (differential U.family P 0 z)
+    rw [alternation_zero, alternationHomotopy_zero]
+    exact sub_self z
+  | succ a =>
+    rw [Homotopy.nullHomotopicMap'_f (show (ComplexShape.up ℕ).Rel a (a + 1) from rfl)
+      (show (ComplexShape.up ℕ).Rel (a + 1) (a + 2) from rfl), complex_d, complex_d]
+    apply AddCommGrpCat.hom_ext
+    refine AddMonoidHom.ext fun (z : cochains U.family P (a + 1)) => ?_
+    change z - alternation U.family P (a + 1) z =
+      alternationHomotopy U.family P (a + 1) (differential U.family P (a + 1) z) +
+        differential U.family P a (alternationHomotopy U.family P a z)
+    rw [alternationHomotopy_spec]
+
+/-- The identity of the full Čech complex is homotopic to its alternation, the composite of the
+projection to the normalized complex with the alternating extension (Stacks Project,
+Tag 01FG). -/
+def toOrderedHomotopy (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    _root_.Homotopy (𝟙 (complex P U)) (toOrdered P U ≫ fromOrdered P U) :=
+  Homotopy.equivSubZero.symm
+    ((Homotopy.ofEq (id_sub_alternation P U)).trans (Homotopy.nullHomotopy' _))
+
+/-- The projection from the full Čech complex to the normalized alternating complex is a homotopy
+equivalence with inverse the alternating extension. -/
+def toOrderedHomotopyEquiv (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    HomotopyEquiv (complex P U) (TopologicalSpace.OpenCover.SetOpenCover.normalizedCechComplex P U) where
+  hom := toOrdered P U
+  inv := fromOrdered P U
+  homotopyHomInvId := (toOrderedHomotopy P U).symm
+  homotopyInvHomId := Homotopy.ofEq (fromOrdered_toOrdered P U)
+
+/-- The projection from the full Čech complex to the normalized alternating complex is a
+quasi-isomorphism. -/
+theorem toOrdered_quasiIso {X : TopCat.{u}} (P : TopCat.Presheaf AddCommGrpCat.{u} X) (U : TopologicalSpace.OpenCover.SetOpenCover X) : QuasiIso (toOrdered P U) :=
+  HomotopyEquiv.quasiIso_hom (toOrderedHomotopyEquiv P U)
+
+/-- The refinement map of normalized complexes is the alternating extension, followed by the
+refinement map of full complexes and the projection. -/
+theorem refinementMap_eq_fromOrdered (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    {U V : TopologicalSpace.OpenCover.SetOpenCover X}
+    (r : TopologicalSpace.OpenCover.Refinement V.family U.family) :
+    TopologicalSpace.OpenCover.OrderedCech.refinementMap P r =
+      fromOrdered P U ≫ coefficientRefinementMap P r ≫ toOrdered P V := by
+  apply HomologicalComplex.hom_ext
+  intro a
+  apply Limits.Pi.hom_ext
+  intro σ
+  change (OrderedCech.refinementMap P r).f a ≫ OrderedCech.π P V.family a σ =
+    _ ≫ OrderedCech.π P V.family a σ
+  rw [OrderedCech.refinementMap_f_π]
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun c => ?_
+  change P.map (r.orderedIntersectionHom σ).op (OrderedCech.alternatingEvaluation P U.family a
+      (r.index ∘ σ) c) =
+    OrderedCech.π P V.family a σ ((toOrdered P V).f a
+      (refine r P a (fromOrderedDegree P U a c)))
+  rw [toOrdered_component]
+  rfl
+
+/-- The projections to the normalized complexes intertwine the refinement maps of the full and
+of the normalized Čech complexes up to homotopy. -/
+def toOrderedRefinementHomotopy {X : TopCat.{u}} (P : TopCat.Presheaf AddCommGrpCat.{u} X) {U V : TopologicalSpace.OpenCover.SetOpenCover X} (r : TopologicalSpace.OpenCover.Refinement V.family U.family) :
+    _root_.Homotopy (coefficientRefinementMap P r ≫ toOrdered P V)
+      (toOrdered P U ≫ TopologicalSpace.OpenCover.OrderedCech.refinementMap P r) :=
+  (Homotopy.ofEq (Category.id_comp _).symm).trans
+    (((toOrderedHomotopy P U).compRight (coefficientRefinementMap P r ≫ toOrdered P V)).trans
+      (Homotopy.ofEq (by rw [refinementMap_eq_fromOrdered, Category.assoc])))
+
+/-- On cohomology, the projections to the normalized complexes intertwine the refinement maps of
+the full and of the normalized Čech complexes. -/
+theorem toOrdered_refinement_homology {X : TopCat.{u}} (P : TopCat.Presheaf AddCommGrpCat.{u} X) {U V : TopologicalSpace.OpenCover.SetOpenCover X} (r : TopologicalSpace.OpenCover.Refinement V.family U.family) (a : ℕ) :
+    HomologicalComplex.homologyMap (coefficientRefinementMap P r) a ≫
+      HomologicalComplex.homologyMap (toOrdered P V) a =
+    HomologicalComplex.homologyMap (toOrdered P U) a ≫
+      HomologicalComplex.homologyMap (TopologicalSpace.OpenCover.OrderedCech.refinementMap P r) a := by
+  rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp]
+  exact (toOrderedRefinementHomotopy P r).homologyMap_eq a
 
 end TopologicalSpace.OpenCover.FullCech
