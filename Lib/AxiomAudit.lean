@@ -19611,3 +19611,6 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.quotientRepresentativeObstruction_eq_lift
+/-! forward-page N21a -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
