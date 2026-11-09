@@ -14,13 +14,12 @@ finite-cover data take the reduced two-open data, the lower slit piece first and
 gauge (textbook P018q, P018r), moved here verbatim:
 
 * plane-model lemmas of the puncture charts that no remaining declaration reads
-  (`ballHomeo_apply`, `ballHomeo_norm`, `coneModelChart_apply`, `isOpen_cuspExterior`,
-  `cuspModelChart_infty`, `cuspModelChart_coe`, `mem_regularPlaneOpen`, `mem_nativeOpen`);
-* the pairwise disjointness of the three chart discs (`cuspExterior_iff`,
-  `nativeDiscModel_disjoint`, `nativeDisc_disjoint`), the membership and monotonicity of the
-  small discs (`nativeSmallDisc_mem`, `nativeSmallDisc_antitone`), and the monotonicity and
-  disjointness of the sector overlaps (`cuspOverlap_mono`, `cuspOverlap_disjoint`,
-  `cuspOverlap_le_sector`, `planarSectorOverlap_antitone`, `planarSectorOverlap_disjoint`);
+  (`ballHomeo_norm`, `coneModelChart_apply`, `isOpen_cuspExterior`, `cuspModelChart_infty`,
+  `cuspModelChart_coe`, `mem_regularPlaneOpen`, `mem_nativeOpen`);
+* the membership and monotonicity of the small discs (`nativeSmallDisc_mem`,
+  `nativeSmallDisc_antitone`), and the monotonicity and disjointness of the sector overlaps
+  (`cuspOverlap_mono`, `cuspOverlap_disjoint`, `cuspOverlap_le_sector`,
+  `planarSectorOverlap_antitone`, `planarSectorOverlap_disjoint`);
 * the gauge of the upper-first lifts, with transitions `1, a₁⁻¹, (a₁ a₂)⁻¹` (`nativeLift`,
   `nativeLift_spec`, `nativeTransition`, `nativeTransition_spec`), and the passage from it to the
   literal transitions `1, S₁, S₁ S₂` through the reflected marking `a₁ ↦ a₁⁻¹`,
@@ -51,15 +50,12 @@ open scoped Matrix
 
 namespace Center.Native.Homology
 
-open private ballHomeo ballHomeo_scale_pos centeredCoords coneModelChart coneSet_mono coneSquare coneSquare_iff coverCoefficients cuspExterior cuspFinite cuspModelChart cuspModelDisc
+open private ballHomeo ballHomeo_apply ballHomeo_scale_pos centeredCoords coneModelChart coneSet_mono coneSquare coneSquare_iff coverCoefficients cuspExterior cuspFinite cuspModelChart cuspModelDisc
   cuspOverlap cuspOverlap_cover cuspRadiusBound cuspSector exists_nativeGauge mem_nativeSmallDisc nativeChart_point nativeDisc nativeDiscModel nativeGauge nativeOpen nativeOverlap
   nativeParabolicEndpoint_of_one nativeParabolicEndpoint_of_zero nativeParabolicOneAction_of_one nativeParabolicOneAction_of_zero nativeParabolicTwoAction_of_one nativeParabolicTwoAction_of_zero nativePiece nativePoints nativePoints_mem nativeSmallDisc nativeSmallDisc_le pieceLift
   pieceLift_spec planarSectorOverlap planeCoords planeCoords_one planeCoords_zero rawTransition rawTransition_spec rawTransition_zero regularPlaneOpen upperTwoOpenParabolicGeometry from Center.Native.HomologyApplication
 
 /-! ### Plane models of the puncture charts -/
-
-private theorem ballHomeo_apply (r : ℝ) (hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
-    ballHomeo r hr x = (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ • (x : Fin 2 → ℝ) := rfl
 
 private theorem ballHomeo_norm (r : ℝ) (hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
     ‖ballHomeo r hr x‖ = ‖(x : Fin 2 → ℝ)‖ / (r - ‖(x : Fin 2 → ℝ)‖) := by
@@ -88,68 +84,6 @@ private theorem mem_regularPlaneOpen (A : Set ℂ) (hA : IsOpen A) (u : regularO
 
 private theorem mem_nativeOpen (V : Opens TwicePuncturedPlane) (u : regularOpen) :
     u ∈ nativeOpen V ↔ nativeFiniteCoordinate u ∈ V := Iff.rfl
-
-/-! ### The chart discs of the three punctures -/
-
-private theorem cuspExterior_iff (w : ℂ) :
-    w ∈ cuspExterior ↔ 1 < |w.im| ∨ 1 < |w.re - 1 / 2| := by
-  change 1 < ‖planeCoords (w - 1 / 2)‖ ↔ _
-  rw [← not_le, pi_norm_le_iff_of_nonneg (by norm_num : (0 : ℝ) ≤ 1)]
-  simp only [Fin.forall_fin_two, planeCoords_zero, planeCoords_one, Complex.sub_im,
-    Complex.sub_re, Real.norm_eq_abs, not_and_or, not_le]
-  norm_num
-
-private theorem nativeDiscModel_disjoint :
-    Pairwise (fun i j : Fin 3 => Disjoint (nativeDiscModel i) (nativeDiscModel j)) := by
-  have hcc : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 0 → False := fun w h1 h2 => by
-    rw [cuspExterior_iff] at h1
-    rw [coneSquare_iff] at h2
-    simp only [Complex.zero_im, Complex.zero_re, sub_zero] at h2
-    obtain ⟨h2i, h2r⟩ := h2
-    rw [abs_lt] at h2r h2i
-    rcases h1 with h | h
-    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
-    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
-  have hc1 : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 1 → False := fun w h1 h2 => by
-    rw [cuspExterior_iff] at h1
-    rw [coneSquare_iff] at h2
-    simp only [Complex.one_im, Complex.one_re, sub_zero] at h2
-    obtain ⟨h2i, h2r⟩ := h2
-    rw [abs_lt] at h2r h2i
-    rcases h1 with h | h
-    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
-    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
-  have h01 : ∀ w : ℂ, w ∈ coneSquare 0 → w ∈ coneSquare 1 → False := fun w h1 h2 => by
-    rw [coneSquare_iff] at h1 h2
-    simp only [Complex.zero_im, Complex.zero_re, Complex.one_im, Complex.one_re, sub_zero] at h1 h2
-    have a := abs_lt.mp h1.2
-    have b := abs_lt.mp h2.2
-    linarith [a.2, b.1]
-  have hinf : ∀ (c : ℂ) (y : OnePoint ℂ), y ∈ cuspModelDisc → y ∈ ((↑) '' coneSquare c : Set _) →
-      ∃ w : ℂ, w ∈ cuspExterior ∧ w ∈ coneSquare c := by
-    rintro c y (rfl | ⟨w, hw, rfl⟩) ⟨v, hv, hvy⟩
-    · exact absurd hvy (OnePoint.coe_ne_infty v)
-    · exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
-  have hfin : ∀ (c d : ℂ) (y : OnePoint ℂ), y ∈ ((↑) '' coneSquare c : Set _) →
-      y ∈ ((↑) '' coneSquare d : Set _) → ∃ w : ℂ, w ∈ coneSquare c ∧ w ∈ coneSquare d := by
-    rintro c d y ⟨w, hw, rfl⟩ ⟨v, hv, hvy⟩
-    exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
-  intro i j hij
-  rw [Set.disjoint_left]
-  intro y hi hj
-  fin_cases i <;> fin_cases j <;> simp at hij
-  · obtain ⟨w, h1, h2⟩ := hinf 0 y hi hj; exact hcc w h1 h2
-  · obtain ⟨w, h1, h2⟩ := hinf 1 y hi hj; exact hc1 w h1 h2
-  · obtain ⟨w, h1, h2⟩ := hinf 0 y hj hi; exact hcc w h1 h2
-  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hi hj; exact h01 w h1 h2
-  · obtain ⟨w, h1, h2⟩ := hinf 1 y hj hi; exact hc1 w h1 h2
-  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hj hi; exact h01 w h1 h2
-
-private theorem nativeDisc_disjoint : Pairwise (fun i j : Fin 3 => Disjoint (nativeDisc i) (nativeDisc j)) := by
-  intro i j hij
-  rw [disjoint_iff, ← SetLike.coe_set_eq]
-  simp only [Opens.coe_inf, Opens.coe_bot]
-  exact (Set.disjoint_iff_inter_eq_empty.mp ((nativeDiscModel_disjoint hij).preimage _))
 
 /-! ### The cofinal small discs -/
 
@@ -385,7 +319,6 @@ private theorem nativeIntertwiner_spec (b : Fin 2) (g : FreeGroup (Fin 2)) (m : 
       nativeParabolicTwoCoordinate.symm (nativeReflectionTwo *ᵥ nativeParabolicTwoCoordinate m))) = _
     rw [Matrix.mulVec_mulVec, nativeReflectionTwo_sq, Matrix.one_mulVec]
 
-#print axioms ballHomeo_apply
 #print axioms ballHomeo_norm
 #print axioms coneModelChart_apply
 #print axioms isOpen_cuspExterior
@@ -393,9 +326,6 @@ private theorem nativeIntertwiner_spec (b : Fin 2) (g : FreeGroup (Fin 2)) (m : 
 #print axioms cuspModelChart_coe
 #print axioms mem_regularPlaneOpen
 #print axioms mem_nativeOpen
-#print axioms cuspExterior_iff
-#print axioms nativeDiscModel_disjoint
-#print axioms nativeDisc_disjoint
 #print axioms nativeSmallDisc_mem
 #print axioms nativeSmallDisc_antitone
 #print axioms cuspOverlap_mono

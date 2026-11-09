@@ -292,7 +292,7 @@ N09aac, N09aaa; textbook P018q/P018r (HR) as ratified.
 |---|---|---|
 | (1) FP N12c | `dac6fe95` | 15 fields deleted from `TwoOpenParabolicGeometry` (`TwoOpenParabolicCoefficients` unchanged: its five fields are the record's); module/structure docstrings; the 15 `#check`/`#print axioms` pairs in `Lib/AxiomAudit.lean`; the 15 corresponding assignments of the native constructor (needed for this commit to be green). No proof body of the eight FREE files changed. |
 | (2)+(3) HR N09aab + N09aac | `a32c32ec` | private `upperTwoOpenParabolicGeometry` (old body); public geometry with piece `s` = upper piece `1 - s`, sectors relabelled, overlaps/points/small discs/sector overlaps kept; `_piece` states `slitPiece (1 - s)` (`rfl`); private lift/meridian lemmas retargeted to the upper geometry; coefficients = `coverCoefficients` with `directLift` and `directTransition = ![1, a₁, a₁ * a₂]`. One commit: the public coefficient type names the public geometry, so neither half is green alone. |
-| Unused moves | `70e30546` | 35 private declarations (276 lines) → `Unused/Center/Native/HomologyApplication.lean`, registered. |
+| Unused moves | `70e30546` | 35 private declarations (276 lines) → `Unused/Center/Native/HomologyApplication.lean`, registered (four returned at integration, 2026-11-09: 31 remain; see the note under "Unused moves"). |
 | (5) registration + polish | `dac6fe95`, `2b4ec6bb` | Lib audit probes in (1); `Center/Proof/AxiomAudit.lean` names no removed projection (its N18b probes are `TwoOpenParabolicData`, `.mk`, `.geometry`, `.coefficients`, the criterion and `ThreePunctureMarking`, whose fields are unchanged) — no edit needed. `respectTransparency` scoped with `… in` to its six declarations; `sections_injective` → `Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`. |
 | (4) HR N09aaa | — | `nativeParabolicFiniteCoverData` byte-unchanged (`⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩`), re-elaborated against the new geometry/coefficients in every build after `a32c32ec`; the probe checks the pair by `rfl`. No source change, so no commit. |
 
@@ -346,6 +346,11 @@ change): `ballHomeo_apply`, `ballHomeo_norm`, `coneModelChart_apply`, `isOpen_cu
 `nativeReflectionOne_sq`, `nativeReflectionTwo_sq`, `nativeIntertwiner`,
 `nativeIntertwiner_spec` — this includes all eight dead helpers named by the Fable review
 (l.431, 526, 533, 736, 738, 781, 832, 1350 at `e7c3f20a`).
+*Note 2026-11-09 (integration with the HR continuation):* four of the 35 — `ballHomeo_apply`,
+`cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint` — returned verbatim to
+`Center/Native/HomologyApplication.lean` at their original places, because the HR continuation
+(`seat/stage6-homology-continuation`) consumes them; the Unused module now holds 31 and opens
+`ballHomeo_apply` with `open private` for `ballHomeo_norm` (section "Integration").
 `Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`: `sections_injective`.
 The dead set is the complement of the reference closure of all public declarations of the file
 (script `~/seats/stage6-parabolic-rework/scratch/deadcode.py`).

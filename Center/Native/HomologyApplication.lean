@@ -427,6 +427,9 @@ private def ballHomeo (r : ℝ) (hr : 0 < r) : Metric.ball (0 : Fin 2 → ℝ) r
     refine Continuous.smul (f := fun y : Fin 2 → ℝ => r / (1 + ‖y‖)) ?_ continuous_id
     exact continuous_const.div (continuous_const.add continuous_norm) fun y => by positivity
 
+private theorem ballHomeo_apply (r : ℝ) (hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
+    ballHomeo r hr x = (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ • (x : Fin 2 → ℝ) := rfl
+
 private theorem ballHomeo_scale_pos (r : ℝ) (_hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
     0 < (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ := by
   have hx := x.2
@@ -918,6 +921,66 @@ private theorem coneSquare_iff (c w : ℂ) : w ∈ coneSquare c ↔ |w.im - c.im
   change ‖planeCoords (w - c)‖ < 1 / 2 ↔ _
   rw [planeCoords_norm_lt_iff _ (by norm_num)]
   simp
+
+private theorem cuspExterior_iff (w : ℂ) :
+    w ∈ cuspExterior ↔ 1 < |w.im| ∨ 1 < |w.re - 1 / 2| := by
+  change 1 < ‖planeCoords (w - 1 / 2)‖ ↔ _
+  rw [← not_le, pi_norm_le_iff_of_nonneg (by norm_num : (0 : ℝ) ≤ 1)]
+  simp only [Fin.forall_fin_two, planeCoords_zero, planeCoords_one, Complex.sub_im,
+    Complex.sub_re, Real.norm_eq_abs, not_and_or, not_le]
+  norm_num
+
+private theorem nativeDiscModel_disjoint :
+    Pairwise (fun i j : Fin 3 => Disjoint (nativeDiscModel i) (nativeDiscModel j)) := by
+  have hcc : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 0 → False := fun w h1 h2 => by
+    rw [cuspExterior_iff] at h1
+    rw [coneSquare_iff] at h2
+    simp only [Complex.zero_im, Complex.zero_re, sub_zero] at h2
+    obtain ⟨h2i, h2r⟩ := h2
+    rw [abs_lt] at h2r h2i
+    rcases h1 with h | h
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
+  have hc1 : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 1 → False := fun w h1 h2 => by
+    rw [cuspExterior_iff] at h1
+    rw [coneSquare_iff] at h2
+    simp only [Complex.one_im, Complex.one_re, sub_zero] at h2
+    obtain ⟨h2i, h2r⟩ := h2
+    rw [abs_lt] at h2r h2i
+    rcases h1 with h | h
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
+  have h01 : ∀ w : ℂ, w ∈ coneSquare 0 → w ∈ coneSquare 1 → False := fun w h1 h2 => by
+    rw [coneSquare_iff] at h1 h2
+    simp only [Complex.zero_im, Complex.zero_re, Complex.one_im, Complex.one_re, sub_zero] at h1 h2
+    have a := abs_lt.mp h1.2
+    have b := abs_lt.mp h2.2
+    linarith [a.2, b.1]
+  have hinf : ∀ (c : ℂ) (y : OnePoint ℂ), y ∈ cuspModelDisc → y ∈ ((↑) '' coneSquare c : Set _) →
+      ∃ w : ℂ, w ∈ cuspExterior ∧ w ∈ coneSquare c := by
+    rintro c y (rfl | ⟨w, hw, rfl⟩) ⟨v, hv, hvy⟩
+    · exact absurd hvy (OnePoint.coe_ne_infty v)
+    · exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
+  have hfin : ∀ (c d : ℂ) (y : OnePoint ℂ), y ∈ ((↑) '' coneSquare c : Set _) →
+      y ∈ ((↑) '' coneSquare d : Set _) → ∃ w : ℂ, w ∈ coneSquare c ∧ w ∈ coneSquare d := by
+    rintro c d y ⟨w, hw, rfl⟩ ⟨v, hv, hvy⟩
+    exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
+  intro i j hij
+  rw [Set.disjoint_left]
+  intro y hi hj
+  fin_cases i <;> fin_cases j <;> simp at hij
+  · obtain ⟨w, h1, h2⟩ := hinf 0 y hi hj; exact hcc w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 1 y hi hj; exact hc1 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 0 y hj hi; exact hcc w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hi hj; exact h01 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 1 y hj hi; exact hc1 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hj hi; exact h01 w h1 h2
+
+private theorem nativeDisc_disjoint : Pairwise (fun i j : Fin 3 => Disjoint (nativeDisc i) (nativeDisc j)) := by
+  intro i j hij
+  rw [disjoint_iff, ← SetLike.coe_set_eq]
+  simp only [Opens.coe_inf, Opens.coe_bot]
+  exact (Set.disjoint_iff_inter_eq_empty.mp ((nativeDiscModel_disjoint hij).preimage _))
 
 /-! ### Regular points in the discs -/
 
