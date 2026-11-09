@@ -228,3 +228,83 @@ node listed under Done without a hash is the commit that carries that line.
   morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
   composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
   statements do not rewrite under the `Sheaf` instances).
+
+# Forward-page Stage 6 — batch 10 progress (2026-11-09T03:25:03+01:00)
+
+Branch `seat/stage6-forward-page-10`, base `f68e5459` (center/native; `git rev-parse HEAD` verified
+before editing). Ledger SHA-256 at start
+`8b71c820fc89c4fab7e221f3e7b1349984d6961313de82b641bbc9ecebb670bf` (the Stage-5 amendment of
+N09–N09d; not the frozen `d3bba007…`); each of the ten record extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` was checked to occur verbatim, once,
+in that ledger. Model Claude Opus 5.5, effort high.
+
+Order: N10, N10a, N10b, N12, N12a, N12b, N13, N13a, N13b, N13c (one commit per node). A node
+listed under Done without a hash is the commit that carries that line.
+
+## Done
+- N10: 1397a185 (`Center/Native/ForwardSections.lean`, new)
+- N10a: a42b26b3 (same file)
+- N10b: ef1bd989 (same file)
+- N12, boundary B-N12-1: ee967a58 (`Lib/RepresentationTheory/ParabolicCocycles.lean`, new)
+- N12a: 86acf472 (same file)
+- N12b: 73e2e01f (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
+- N13: aec291d5 (`Center/Native/ForwardMiddle.lean`, new)
+- N13a: 90f022b7 (`Center/Native/LatticeTableHigher.lean`, appended)
+- N13b: c35ef343 (same file)
+- N13c: 29e425a6 (`Center/Native/ForwardMiddleColumn.lean`, new)
+- final gate green, receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` § Batch 10
+
+## In progress
+- nothing — batch 10 complete except the returned boundary
+
+## Next
+- N12 boundary B-N12-2 after its Stage 1–3 decomposition (outside this seat)
+
+## Blocked
+- N12, boundary B-N12-2 (`TopCat.Sheaf.Parabolic.*`, `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`):
+  returned to Stages 1–3 — the local-system cocycle map by continuation of primitives, the
+  local vanishing of `H¹(D_i, j_* L)`, the Čech gluing inverse, and an inhabitant of
+  `ThreePunctureMarking` (simply connected `F₂`-cover of the regular locus) are not decomposed
+  in the textbook nor landed (receipt § Batch 10, Returns). N13c does not depend on it.
+
+## Notes
+- Signature probes: every recorded `production_declaration` is restated under a fresh name in a
+  scratch file and compared by `type_of% @probe = type_of% @name := rfl`.
+- N10: `regularOpen_complement` and `finiteBasePoint_injective` come from
+  `Center.Native.CharacterSection.{regularOpen_complement, exceptionalValues_distinct}`
+  (`finiteBasePoint j = finiteValue j` by `rfl`); `nearbyGlobalCoordinate_unit` from Lib's
+  `nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app`; regular stalk units are isomorphisms by
+  `nearbyStalkUnit_isIso_of_mem`. Imports beyond the recorded set (landed modules):
+  `Center.Native.CharacterSection`, `Lib.Topology.Sheaves.FiniteComplementExtension`,
+  `Lib.Topology.Sheaves.OpenRestriction.StalkCriterion`.
+- N10a: `regularRestriction_range` is the stalkwise lifting criterion for the monomorphism `ρ_b`
+  (`TopCat.Presheaf.globalSection_mem_range_iff_stalkwise`, `mono_of_stalk_mono`) applied to the
+  nearby section with coordinate `n`; its `hpoints` binder is not needed (kept as recorded,
+  `linter.unusedVariables` off for that declaration), and likewise `N04b_N05a` in
+  `nearbyIntegerGerm_mem_range`.
+- N10b: `sourceCoordinate` is `AddEquiv.ofBijective` of `x ↦ R_b x / k_b` (additive and bijective by
+  the divisibility of every value, from the recorded image); the recorded bodies of
+  `sourceLerayCoordinate`, `sourcePageClass`, `sectionsAtZero` are used verbatim.
+- N12b: crossed cocycles on `F(a₁, a₂)` with prescribed generator values are built through the
+  section `FreeGroup.lift (aᵢ ↦ (vᵢ, aᵢ))` into `Multiplicative M ⋊ Π` (`generatorCocycle`), and are
+  determined by those values (`cocycle_ext`, `FreeGroup.induction_on`). The normalization is
+  `QuotientAddGroup.lift` of `z ↦ [z(a₁) - (S₁ - 1) m]` with a chosen primitive; helpers used inside
+  exposed definitions are public (`multiplicativeAction`, `generatorLift`, `generatorCocycle`,
+  `peripheralPrimitive`, `NormalizedQuotient`, `normalizationHom`, `inverseRepresentativeHom`, and
+  their lemmas). Import beyond the recorded set: `Mathlib.GroupTheory.SemidirectProduct`.
+  `Parabolic.lean` is created by its B-N12b-2 part; the recorded `open CategoryTheory …` /
+  `open scoped ContinuousMap` of its prelude need the B-N12-2 imports and are added with them.
+- N13: `fullFiniteCokernelCoordinate_value` through Lib's
+  `globalSectionsEquivOfStalkwiseSkyscraperBiprod_apply` (the recorded body unfolds to it) and the
+  stalk value `germ_{p_j}(Q x) = coord(x) • [g_b]`; surjectivity by the Chinese remainder
+  calculation `∀ p : ℤ/3 × ℤ/4, ∃ n < 12` (`decide`). `finiteCokernelModelEquiv_generator` is
+  computed pointwise (`cokernel.π_desc_apply` twice). Imports beyond the recorded set:
+  `Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction`, `Mathlib.Data.ZMod.QuotientGroup`.
+- N13c: `b = 0` from `degreeZeroUnit_isIso` and `H¹(B; ℤ) = 0` (constant-sheaf = singular
+  cohomology on the locally contractible metrizable base, `uliftIntCohomology_subsingleton_of_
+  projective_of_homology` with `H₀` free and `baseHomologyOne_subsingleton`); `b = 1, 2` from
+  Lib's `subsingleton_hOne_iff_globalSections_surjective` on `0 → F_b → j_* L_b → Q_b → 0`, the
+  recorded `N12_one`/`N12_two` with `normalizationEquiv`, and `A_b ≤ D_b` from N13a/N13b. Imports
+  beyond the recorded set: `Center.Native.BaseCohomology`,
+  `Lib.Topology.Sheaves.Cohomology.ShortExactDegreeOne`, `…SingularCochainSheaf.Vanishing`,
+  `…SingularCochains.Vanishing`, `…SingularHomology.HomotopyInvariance`.

@@ -281,3 +281,187 @@ What I enjoyed most: the prism identity. Reducing the homotopy between two refin
 single cancellation law for an arbitrary function on tuples, with the off-diagonal terms paired
 by one piecewise bijection and the two diagonals telescoping to the ends of the prism, turned a
 page of sign bookkeeping into a lemma that said what it meant.
+
+## Batch 10 — 2026-11-09T03:59:18+01:00
+
+Seat `stage6-forward-page-10`, model Claude Opus 5.5, effort high (implementation seat).
+Branch `seat/stage6-forward-page-10`, base `f68e5459` (`git rev-parse HEAD` verified before
+editing). Ledger SHA-256 seen at start:
+`8b71c820fc89c4fab7e221f3e7b1349984d6961313de82b641bbc9ecebb670bf` (the ledger under the Stage-5
+amendment of N09–N09d, not the frozen `d3bba007…`); each of the ten record extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` occurs verbatim, exactly once, in that
+ledger.
+
+Every boundary: focused `lake.sh build <destination module>` green; a scratch probe restating
+every recorded `production_declaration` under a fresh name and checking it against the public
+constant in both directions (`example : type_of% @name := @probe`, and conversely; all pass);
+`#print axioms` of every public output in that importing file: all within
+`[propext, Classical.choice, Quot.sound]`. No new registered hypothesis; no
+`sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats`.
+
+| Node | Commit | Destination | Recorded public outputs |
+|---|---|---|---|
+| N10 | 1397a185 | `Center/Native/ForwardSections.lean` (new) | `Center.Native.ForwardPage.{regularRestriction, regularRestriction_injective, nearbyGlobalCoordinate, nearbyGlobalCoordinate_unit, nearbyIntegerGerm, finiteBasePoint, finiteBasePoint_injective, regularOpen_complement, stalkUnit_injective_from_fibre_squares, regularRestriction_injective_from_fibre_squares, singularBasePoint, singularMonodromy, singularCommonGenerator, singularCommonGenerator_infinite, regularRestriction_injective_from_models}` |
+| N10a | a42b26b3 | same | `…ForwardPage.{regularRestriction_range, nearbyIntegerGerm_mem_range, regularRestriction_range_from_fibre_squares, regularRestriction_range_from_models, nearbyIntegerGerm_marked}` |
+| N10b | ef1bd989 | same | `…ForwardPage.{sourceCoordinate, sourceCoordinate_mul, sourceCoordinate_symm, sourceLerayCoordinate, sourceLerayCoordinate_normalization, sourcePageClass, sectionsAtZero}` |
+| N12 (B-N12-1 of 2) | ee967a58 | `Lib/RepresentationTheory/ParabolicCocycles.lean` (new) | `AddEquiv.Parabolic.{difference, punctureLoop, parabolicCocycles, principalCocycle, parabolicQuotient}` |
+| N12a | 86acf472 | same | `AddEquiv.Parabolic.{fixed, residual, numerator, difference_eq_inverse_difference, residual_le_numerator}` |
+| N12b | 73e2e01f | same; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean` (new) | `AddEquiv.Parabolic.{principalCocycle_apply, normalized_mem, normalizationEquiv, normalizationEquiv_mk, inverseRepresentative, inverseRepresentative_values, normalizationEquiv_symm_mk}`; `AddEquiv.Parabolic.{mapParabolicCocycles, mapParabolicQuotient, mapResidualNumerator, mapResidualQuotient, normalizationEquiv_natural}` |
+| N13 | aec291d5 | `Center/Native/ForwardMiddle.lean` (new) | `…ForwardPage.{quotientSectionMap, fullFiniteQuotient_surjective, finiteCokernelStalk, finiteCokernelGenerator, finiteCokernelOrder, finiteCokernelGenerator_generates, finiteCokernelCoordinate, finiteCokernelCoordinate_generator, finiteCokernel_supported, fullFiniteCokernelCoordinate, fullFiniteCokernelCoordinate_value, quotientSectionMap_surjective_from_stalks, fullDegreeTwoCokernelCoordinate, finiteCokernelModelEquiv, finiteCokernelModelEquiv_generator, finiteCokernel_card_order_from_model}` |
+| N13a | 90f022b7 | `Center/Native/LatticeTableHigher.lean` (appended) | `Center.Native.ForwardLattice.{oneParabolic_numerator, oneParabolic_denominator}` |
+| N13b | c35ef343 | same | `…ForwardLattice.{twoParabolic_numerator, twoParabolic_denominator}` |
+| N13c | 29e425a6 | `Center/Native/ForwardMiddleColumn.lean` (new) | `…ForwardPage.{nearbyMiddleCohomology, middleColumn_subsingleton}` |
+
+71 recorded public outputs delivered (22 Lib FREE, 49 Center CHARGED). New modules registered in
+`Lib.lean` / `Center.lean` and probed in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`.
+
+Proof routes. N10: `R_b` factors as the restriction unit on global sections followed by the
+nearby coordinate (`nearbyGlobalCoordinate_unit`, from Lib's
+`nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app`), so stalkwise injectivity of `ρ_b`
+(Mathlib `app_injective_of_stalkFunctor_map_injective`) gives injectivity; the stalk units are
+isomorphisms at regular points (`nearbyStalkUnit_isIso_of_mem`) and injective at the three
+singular points from the squares; the regular locus is the complement of the cusp and the cone
+points by `CharacterSection.regularOpen_complement` (`finiteBasePoint j = finiteValue j` by
+`rfl`). N10a: the image is the stalkwise lifting criterion for the monomorphism `ρ_b`
+(`globalSection_mem_range_iff_stalkwise`) applied to the nearby section of coordinate `n`; at a
+singular point membership of the germ is membership of `n • g` in the image of the
+specialization (bijective `e`, `ν`), which is all of it at the cusp and `c ℤ g` at the cone
+points; `lcm(3,4) = 12`, `lcm(1,2) = 2` by `omega`. N10b: `s_b = R_b / k_b`, additive and
+bijective by divisibility. N12b: crossed cocycles on `F(a₁, a₂)` with prescribed generator values
+from the section `aᵢ ↦ (vᵢ, aᵢ)` into `Multiplicative M ⋊ Π`, uniqueness by
+`FreeGroup.induction_on`; the normalization is the quotient lift of
+`z ↦ [z(a₁) - (S₁ - 1) m]`, independent of the primitive `m` up to `D`; `normalized_mem` is
+`0 = w(a₀a₁a₂) = w(a₀) + S₀ w(a₁)` for `w = z - δm`. N13: the full coordinate is Lib's
+finite-support reconstruction (`globalSectionsEquivOfStalkwiseSkyscraperBiprod_apply`), the stalk
+value of a nearby section of coordinate `n` is `n [g_b]`, surjectivity is the Chinese remainder
+calculation (`decide` over `ℤ/3 × ℤ/4`); the model equivalence is
+`stalkCokernelIso ≪≫ cokernel.mapIso ≪≫ cokernelIsoQuotient` as recorded, evaluated on the
+generator by `cokernel.π_desc_apply`. N13a/N13b: explicit integer linear algebra with the
+recorded preimages (`η₂ = u + w + 2δ`, `γη₂`). N13c: `b = 0` from `degreeZeroUnit_isIso` and
+`H¹(B; ℤ) = 0` (constant-sheaf cohomology of the locally contractible metrizable base is singular
+cohomology; `H₀` free, `H₁ = 0`); `b = 1, 2` from Lib's
+`subsingleton_hOne_iff_globalSections_surjective` on `0 → F_b → j_* L_b → Q_b → 0`, injectivity of
+the recorded `N12_one`/`N12_two` followed by `normalizationEquiv`, and `A_b ≤ D_b` (N13a/N13b).
+
+### Returns
+
+- **N12, boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`) — returned to
+  Stages 1–3** (not attempted in Lean; no declaration of it is in the tree). Names:
+  `TopCat.Sheaf.Parabolic.{subspaceCohomology, subspaceCohomologyMap, restrictionPushforwardCounit,
+  restrictionPushforwardCounit_isIso, cohomologyRestriction, cohomologyRestriction_one_injective,
+  cohomologyRestriction_natural, puncturedDiscOpen, puncturedDiscInclusion, ThreePunctureMarking
+  (+ 14 generated projections and `mk`), coverLoopMonodromy, coverLoopMonodromy_lift,
+  continuedPrimitive, continuedPrimitive_crossed, continuedPrimitive_parabolic,
+  restrictionContinuation, glueParabolicCocycle, glueParabolicCocycle_principal,
+  glueParabolicClass, restrictionContinuation_glue, glue_restrictionContinuation,
+  parabolicRestrictionEquiv}`. The statements are believed true; the obstacle is that the
+  textbook proof (P019, P019a) uses, without decomposition, steps that are genuinely missing at
+  this HEAD, so an Axis-6 translation would have to design a new declaration graph:
+  1. *The local-system cocycle map* `H¹(U, L) → Z¹(Π, M)/B¹`, "computed by continuation of a
+     local primitive along loops", for the `Ext`-defined `Sheaf.H`. Its construction needs a
+     description of degree-one classes by local primitives (Čech 1-cocycles on a cover, through
+     the landed Čech/derived comparison) together with either the continuation of primitives
+     along paths and its homotopy invariance, or `H¹(E, p^*L) = H¹(E, M) = 0` on the simply
+     connected cover. Neither is in the textbook or at HEAD (the landed constant-coefficient
+     comparison gives `Hⁿ(E; M)` singular only for locally contractible hereditarily paracompact
+     `E`, and the vanishing of singular `H¹(E; M)` for arbitrary `M` on a simply connected space
+     is not landed).
+  2. *The parabolic condition* (`continuedPrimitive_parabolic`): a class restricted from
+     `H¹(X, j_* L)` is a coboundary on each punctured disc. This needs `H¹(D_i, j_* L) = 0` for
+     the disc around a puncture, i.e. a local computation of `j_*` at the puncture
+     (`Γ(D_i, j_* L) = M^{S_i}` and the degree-one vanishing), absent from the textbook.
+  3. *The gluing inverse* (`glueParabolicCocycle`, both inverse equations): "the low-degree Čech
+     gluing sequence for `j_* L`" on the cover `{U, D₀, D₁, D₂}` of `X`, with its identification
+     with `Sheaf.H` and the inputs of 2.
+  4. *Instantiation* (re-scoped at review): the simply connected cover of the regular locus IS
+     landed — `PeriodConvention.three_covers` gives the universal cover `UniversalRegular` of
+     `B°` (`ℍ° → B°` is the intermediate `Γ`-cover and is not simply connected); what is not landed
+     is the `FreeGroup (Fin 2)` deck action and the marking data, which the HR records
+     N09ao–N09aaa are to construct. This is not a reason to return the FREE generic statements;
+     the return rests on obstacles 1–3.
+  Consumers (corrected at review; the seat's original "no record body uses a
+  `TopCat.Sheaf.Parabolic` name" was false): FP N13c's recorded supplier applications
+  `parabolic_one/two` discharge `N12_one`/`N12_two` by `parabolicRestrictionEquiv` over a
+  `ThreePunctureMarking` and `coverLoopMonodromy`; FP N08 (consumer `cohomologyRestriction`); FP
+  N29a (import context); HR N09ao (`nativeThreePunctureMarking`), N09ap (`coverLoopMonodromy`
+  equation), N09aw, N09ax, N09ay, N09az (`puncturedDiscOpen/Inclusion`, the marking's
+  projections), N09aaa (`NativeParabolicGeometry`, `parabolicRestrictionEquiv`), N18b
+  (re-registration), N19 `middleColumn_zero_positive` → N19a → N23 → N26: the return blocks the
+  HR endpoint chain. Stages 1–3 memo: `/home/goblin/s6-notes/research/R12_PARABOLIC_COMPARISON.md`.
+- None to Stage 5.
+
+### Simpler mathematics (N12)
+
+The only consumer, `middleColumn_subsingleton`, uses `N12_one`/`N12_two` only through injectivity.
+Proposal: replace `parabolicRestrictionEquiv` by an injective additive map
+`H¹(X, j_* L) → Z¹_par/B¹` (and weaken N13c's `N12_one`, `N12_two` to injective maps). This drops
+item 3 (the gluing inverse and both inverse equations) entirely; the forward map still needs
+items 1–2, and `cohomologyRestriction_one_injective` (the low-degree Leray injectivity
+`H¹(X, j_* L) ↪ H¹(U, L)`, which holds for every open `U` and follows from the landed
+acyclic-resolution description of `H¹` with `j_*` of an injective sheaf) becomes the only
+sheaf-theoretic input besides the cocycle map. Size: roughly half of B-N12-2; no change to
+N12a/N12b/N13a/N13b.
+
+### Deviations of form (no type, name, visibility or dependency change)
+
+- `set_option maxHeartbeats 4000000` of the recorded preludes omitted (seat rule; not needed).
+  Lib files carry `set_option warningAsError true` like their neighbours.
+- Unused recorded binders kept, `linter.unusedVariables` off for that declaration only:
+  `hpoints` in `regularRestriction_range`, `N04b_N05a` in `nearbyIntegerGerm_mem_range`.
+- `Parabolic.lean` is created by its B-N12b-2 part (the recorded order puts B-N12-2 first, which
+  is returned); its recorded `open CategoryTheory … / open scoped ContinuousMap` need the
+  B-N12-2 imports and are omitted until then (no B-N12b-2 signature uses them).
+- Helpers used inside exposed `ParabolicCocycles.lean` definitions are public (private names may
+  not occur in `@[expose]` bodies): `action_mul`, `action_one`, `peripheral_product`,
+  `cocycle_one`, `cocycle_ext`, `multiplicativeAction`, `generatorLift`, `generatorLift_right`,
+  `generatorCocycle`, `generatorCocycle_mul`, `generatorCocycle_of`, `mem_numerator_iff`,
+  `NormalizedQuotient`, `normalized_class_eq`, `peripheralPrimitive`, `peripheralPrimitive_spec`,
+  `normalizationHom`, `normalizationHom_apply`, `normalizationHom_principal`,
+  `parabolicCocycle_ext`, `inverseRepresentativeHom`, `inverseRepresentative_residual`; in
+  `Parabolic.lean`, `map_difference`. Candidates for a consolidation seat: `cocycle_ext` /
+  `generatorCocycle` (crossed homomorphisms on a free group are free on the generator values)
+  are general beyond rank two.
+- Private helpers (Center): `ForwardSections` — `finiteBasePoint_eq_finiteValue`,
+  `cuspPoint_ne_finiteBasePoint`, `injective_of_comp_eq`, `stalkUnit_isIso_of_mem`,
+  `modelSingularEvaluationPositive_bijective_of_cofinal`, `restrictionUnit_mono`,
+  `nearbyIntegerGerm_regularRestriction`, `regularRestriction_dvd`; `ForwardMiddle` —
+  `intCast_three_four_surjective`, `finiteCokernelOrder_pos`, `nearbyIntegerGerm_zsmul`,
+  `germ_eq_nearbyIntegerGerm`, `germ_quotientSectionMap`; `ForwardMiddleColumn` —
+  `compactBase_pathConnectedSpace`, `baseUnitSheaf_cohomologyOne_subsingleton`,
+  `cohomologyOne_subsingleton_of_iso`, `parabolicQuotient_subsingleton`; `LatticeTableHigher` —
+  `T₀_sub_one_mulVec`, `wedge2_T₀_sub_one_mulVec`. `cohomologyOne_subsingleton_of_iso` and
+  `baseUnitSheaf_cohomologyOne_subsingleton` are general enough for `Lib` / `BaseCohomology`.
+- Imports beyond the recorded sets (landed modules, proofs only): `ForwardSections` —
+  `Center.Native.CharacterSection`, `Lib.Topology.Sheaves.FiniteComplementExtension`,
+  `Lib.Topology.Sheaves.OpenRestriction.StalkCriterion`; `ParabolicCocycles` —
+  `Mathlib.GroupTheory.QuotientGroup.Defs`, `Mathlib.GroupTheory.SemidirectProduct`;
+  `ForwardMiddle` — `Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction`,
+  `Mathlib.Data.ZMod.QuotientGroup`; `ForwardMiddleColumn` — `Center.Native.BaseCohomology`,
+  `Lib.Topology.Sheaves.Cohomology.ShortExactDegreeOne`,
+  `Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing`,
+  `Lib.AlgebraicTopology.SingularCochains.Vanishing`,
+  `Lib.AlgebraicTopology.SingularHomology.HomotopyInvariance`.
+- `middleColumn_subsingleton` is proved by its own term (same ingredients as the recorded
+  sketch: `degreeZeroUnit_isIso`, `quotientSectionMap_surjective_from_stalks`,
+  `normalizationEquiv`, the four lattice theorems); `fullDegreeTwoCokernelCoordinate` keeps the
+  recorded body (trailing space after `(ℓ : ℤ)` removed).
+
+### Final checks (at 29e425a6; the receipt commit follows, code unchanged)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10269 jobs).` No `sorryAx`; every axiom list in the two audits is
+  a subset of `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9801 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib → Shared/Hopf/Center/W4W1/Unused 0; Shared →
+  Hopf/Center 0; Center → Hopf 0.
+- `git diff --check f68e5459 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+  `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
+  constants, 0 from modules with prefix Hopf` (unchanged, as expected).
+
+Emotional state: +85 (nine nodes and one boundary closed cleanly; one honest return, with a
+smaller interface proposed instead of a large unrecorded construction).
+What I enjoyed most: the parabolic normalization. Building the crossed cocycle with prescribed
+generator values as the left half of a section into `M ⋊ Π`, and then watching
+`normalized_mem` fall out of the single equation `0 = w(a₀a₁a₂) = w(a₀) + S₀ w(a₁)` — the
+textbook's "the last boundary condition is equivalent to `z(a₁) ∈ (S₀ - I)M`" became one line.

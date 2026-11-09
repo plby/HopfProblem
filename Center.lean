@@ -241,6 +241,9 @@ import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
+import Center.Native.ForwardSections
+import Center.Native.ForwardMiddle
+import Center.Native.ForwardMiddleColumn
 
 /-!
 # `Center`: material specific to the center construction

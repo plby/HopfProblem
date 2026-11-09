@@ -18729,3 +18729,66 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12) -/
+#check @AddEquiv.Parabolic.difference
+#print axioms AddEquiv.Parabolic.difference
+#check @AddEquiv.Parabolic.punctureLoop
+#print axioms AddEquiv.Parabolic.punctureLoop
+#check @AddEquiv.Parabolic.parabolicCocycles
+#print axioms AddEquiv.Parabolic.parabolicCocycles
+#check @AddEquiv.Parabolic.principalCocycle
+#print axioms AddEquiv.Parabolic.principalCocycle
+#check @AddEquiv.Parabolic.parabolicQuotient
+#print axioms AddEquiv.Parabolic.parabolicQuotient
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12a) -/
+#check @AddEquiv.Parabolic.fixed
+#print axioms AddEquiv.Parabolic.fixed
+#check @AddEquiv.Parabolic.residual
+#print axioms AddEquiv.Parabolic.residual
+#check @AddEquiv.Parabolic.numerator
+#print axioms AddEquiv.Parabolic.numerator
+#check @AddEquiv.Parabolic.difference_eq_inverse_difference
+#print axioms AddEquiv.Parabolic.difference_eq_inverse_difference
+#check @AddEquiv.Parabolic.residual_le_numerator
+#print axioms AddEquiv.Parabolic.residual_le_numerator
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles`, `Lib.Topology.Sheaves.Cohomology.Parabolic` (forward-page N12b) -/
+#check @AddEquiv.Parabolic.principalCocycle_apply
+#print axioms AddEquiv.Parabolic.principalCocycle_apply
+#check @AddEquiv.Parabolic.normalized_mem
+#print axioms AddEquiv.Parabolic.normalized_mem
+#check @AddEquiv.Parabolic.normalizationEquiv
+#print axioms AddEquiv.Parabolic.normalizationEquiv
+#check @AddEquiv.Parabolic.normalizationEquiv_mk
+#print axioms AddEquiv.Parabolic.normalizationEquiv_mk
+#check @AddEquiv.Parabolic.inverseRepresentative
+#print axioms AddEquiv.Parabolic.inverseRepresentative
+#check @AddEquiv.Parabolic.inverseRepresentative_values
+#print axioms AddEquiv.Parabolic.inverseRepresentative_values
+#check @AddEquiv.Parabolic.normalizationEquiv_symm_mk
+#print axioms AddEquiv.Parabolic.normalizationEquiv_symm_mk
+#check @AddEquiv.Parabolic.mapParabolicCocycles
+#print axioms AddEquiv.Parabolic.mapParabolicCocycles
+#check @AddEquiv.Parabolic.mapParabolicQuotient
+#print axioms AddEquiv.Parabolic.mapParabolicQuotient
+#check @AddEquiv.Parabolic.mapResidualNumerator
+#print axioms AddEquiv.Parabolic.mapResidualNumerator
+#check @AddEquiv.Parabolic.mapResidualQuotient
+#print axioms AddEquiv.Parabolic.mapResidualQuotient
+#check @AddEquiv.Parabolic.normalizationEquiv_natural
+#print axioms AddEquiv.Parabolic.normalizationEquiv_natural
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12b, public helpers) -/
+#check @AddEquiv.Parabolic.cocycle_ext
+#print axioms AddEquiv.Parabolic.cocycle_ext
+#check @AddEquiv.Parabolic.generatorCocycle
+#print axioms AddEquiv.Parabolic.generatorCocycle
+#check @AddEquiv.Parabolic.generatorCocycle_mul
+#print axioms AddEquiv.Parabolic.generatorCocycle_mul
+#check @AddEquiv.Parabolic.normalizationHom
+#print axioms AddEquiv.Parabolic.normalizationHom
+#check @AddEquiv.Parabolic.inverseRepresentativeHom
+#print axioms AddEquiv.Parabolic.inverseRepresentativeHom
+#check @AddEquiv.Parabolic.parabolicCocycle_ext
+#print axioms AddEquiv.Parabolic.parabolicCocycle_ext
+#check @AddEquiv.Parabolic.map_difference
+#print axioms AddEquiv.Parabolic.map_difference

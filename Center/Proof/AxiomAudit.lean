@@ -237,6 +237,9 @@ import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
+import Center.Native.ForwardSections
+import Center.Native.ForwardMiddle
+import Center.Native.ForwardMiddleColumn
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6507,3 +6510,108 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.cuspMarkedUnit_square
 #check @Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
 #print axioms Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
+/-! ## `Center.Native.ForwardSections` (forward-page N10) -/
+#check @Center.Native.ForwardPage.regularRestriction
+#print axioms Center.Native.ForwardPage.regularRestriction
+#check @Center.Native.ForwardPage.regularRestriction_injective
+#print axioms Center.Native.ForwardPage.regularRestriction_injective
+#check @Center.Native.ForwardPage.nearbyGlobalCoordinate
+#print axioms Center.Native.ForwardPage.nearbyGlobalCoordinate
+#check @Center.Native.ForwardPage.nearbyGlobalCoordinate_unit
+#print axioms Center.Native.ForwardPage.nearbyGlobalCoordinate_unit
+#check @Center.Native.ForwardPage.nearbyIntegerGerm
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm
+#check @Center.Native.ForwardPage.finiteBasePoint
+#print axioms Center.Native.ForwardPage.finiteBasePoint
+#check @Center.Native.ForwardPage.finiteBasePoint_injective
+#print axioms Center.Native.ForwardPage.finiteBasePoint_injective
+#check @Center.Native.ForwardPage.regularOpen_complement
+#print axioms Center.Native.ForwardPage.regularOpen_complement
+#check @Center.Native.ForwardPage.stalkUnit_injective_from_fibre_squares
+#print axioms Center.Native.ForwardPage.stalkUnit_injective_from_fibre_squares
+#check @Center.Native.ForwardPage.regularRestriction_injective_from_fibre_squares
+#print axioms Center.Native.ForwardPage.regularRestriction_injective_from_fibre_squares
+#check @Center.Native.ForwardPage.singularBasePoint
+#print axioms Center.Native.ForwardPage.singularBasePoint
+#check @Center.Native.ForwardPage.singularMonodromy
+#print axioms Center.Native.ForwardPage.singularMonodromy
+#check @Center.Native.ForwardPage.singularCommonGenerator
+#print axioms Center.Native.ForwardPage.singularCommonGenerator
+#check @Center.Native.ForwardPage.singularCommonGenerator_infinite
+#print axioms Center.Native.ForwardPage.singularCommonGenerator_infinite
+#check @Center.Native.ForwardPage.regularRestriction_injective_from_models
+#print axioms Center.Native.ForwardPage.regularRestriction_injective_from_models
+/-! ## `Center.Native.ForwardSections` (forward-page N10a) -/
+#check @Center.Native.ForwardPage.regularRestriction_range
+#print axioms Center.Native.ForwardPage.regularRestriction_range
+#check @Center.Native.ForwardPage.nearbyIntegerGerm_mem_range
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm_mem_range
+#check @Center.Native.ForwardPage.regularRestriction_range_from_fibre_squares
+#print axioms Center.Native.ForwardPage.regularRestriction_range_from_fibre_squares
+#check @Center.Native.ForwardPage.regularRestriction_range_from_models
+#print axioms Center.Native.ForwardPage.regularRestriction_range_from_models
+#check @Center.Native.ForwardPage.nearbyIntegerGerm_marked
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm_marked
+/-! ## `Center.Native.ForwardSections` (forward-page N10b) -/
+#check @Center.Native.ForwardPage.sourceCoordinate
+#print axioms Center.Native.ForwardPage.sourceCoordinate
+#check @Center.Native.ForwardPage.sourceCoordinate_mul
+#print axioms Center.Native.ForwardPage.sourceCoordinate_mul
+#check @Center.Native.ForwardPage.sourceCoordinate_symm
+#print axioms Center.Native.ForwardPage.sourceCoordinate_symm
+#check @Center.Native.ForwardPage.sourceLerayCoordinate
+#print axioms Center.Native.ForwardPage.sourceLerayCoordinate
+#check @Center.Native.ForwardPage.sourceLerayCoordinate_normalization
+#print axioms Center.Native.ForwardPage.sourceLerayCoordinate_normalization
+#check @Center.Native.ForwardPage.sourcePageClass
+#print axioms Center.Native.ForwardPage.sourcePageClass
+#check @Center.Native.ForwardPage.sectionsAtZero
+#print axioms Center.Native.ForwardPage.sectionsAtZero
+/-! ## `Center.Native.ForwardMiddle` (forward-page N13) -/
+#check @Center.Native.ForwardPage.quotientSectionMap
+#print axioms Center.Native.ForwardPage.quotientSectionMap
+#check @Center.Native.ForwardPage.fullFiniteQuotient_surjective
+#print axioms Center.Native.ForwardPage.fullFiniteQuotient_surjective
+#check @Center.Native.ForwardPage.finiteCokernelStalk
+#print axioms Center.Native.ForwardPage.finiteCokernelStalk
+#check @Center.Native.ForwardPage.finiteCokernelGenerator
+#print axioms Center.Native.ForwardPage.finiteCokernelGenerator
+#check @Center.Native.ForwardPage.finiteCokernelOrder
+#print axioms Center.Native.ForwardPage.finiteCokernelOrder
+#check @Center.Native.ForwardPage.finiteCokernelGenerator_generates
+#print axioms Center.Native.ForwardPage.finiteCokernelGenerator_generates
+#check @Center.Native.ForwardPage.finiteCokernelCoordinate
+#print axioms Center.Native.ForwardPage.finiteCokernelCoordinate
+#check @Center.Native.ForwardPage.finiteCokernelCoordinate_generator
+#print axioms Center.Native.ForwardPage.finiteCokernelCoordinate_generator
+#check @Center.Native.ForwardPage.finiteCokernel_supported
+#print axioms Center.Native.ForwardPage.finiteCokernel_supported
+#check @Center.Native.ForwardPage.fullFiniteCokernelCoordinate
+#print axioms Center.Native.ForwardPage.fullFiniteCokernelCoordinate
+#check @Center.Native.ForwardPage.fullFiniteCokernelCoordinate_value
+#print axioms Center.Native.ForwardPage.fullFiniteCokernelCoordinate_value
+#check @Center.Native.ForwardPage.quotientSectionMap_surjective_from_stalks
+#print axioms Center.Native.ForwardPage.quotientSectionMap_surjective_from_stalks
+#check @Center.Native.ForwardPage.fullDegreeTwoCokernelCoordinate
+#print axioms Center.Native.ForwardPage.fullDegreeTwoCokernelCoordinate
+#check @Center.Native.ForwardPage.finiteCokernelModelEquiv
+#print axioms Center.Native.ForwardPage.finiteCokernelModelEquiv
+#check @Center.Native.ForwardPage.finiteCokernelModelEquiv_generator
+#print axioms Center.Native.ForwardPage.finiteCokernelModelEquiv_generator
+#check @Center.Native.ForwardPage.finiteCokernel_card_order_from_model
+#print axioms Center.Native.ForwardPage.finiteCokernel_card_order_from_model
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N13a) -/
+#check @Center.Native.ForwardLattice.oneParabolic_numerator
+#print axioms Center.Native.ForwardLattice.oneParabolic_numerator
+#check @Center.Native.ForwardLattice.oneParabolic_denominator
+#print axioms Center.Native.ForwardLattice.oneParabolic_denominator
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N13b) -/
+#check @Center.Native.ForwardLattice.twoParabolic_numerator
+#print axioms Center.Native.ForwardLattice.twoParabolic_numerator
+#check @Center.Native.ForwardLattice.twoParabolic_denominator
+#print axioms Center.Native.ForwardLattice.twoParabolic_denominator
+/-! ## `Center.Native.ForwardMiddleColumn` (forward-page N13c) -/
+#check @Center.Native.ForwardPage.nearbyMiddleCohomology
+#print axioms Center.Native.ForwardPage.nearbyMiddleCohomology
+#check @Center.Native.ForwardPage.middleColumn_subsingleton
+#print axioms Center.Native.ForwardPage.middleColumn_subsingleton

@@ -974,6 +974,8 @@ import Lib.Topology.Gluing.DiagramComparison
 import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
 import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
 import Lib.RepresentationTheory.KernelObstruction
+import Lib.RepresentationTheory.ParabolicCocycles
+import Lib.Topology.Sheaves.Cohomology.Parabolic
 import Lib.Topology.MappingTorus.RadialTranslation
 import Lib.Topology.MappingTorus.RadialCap
 import Lib.Topology.Gluing.TruncatedEnd
