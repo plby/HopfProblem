@@ -377,6 +377,19 @@ bijective holomorphic map in equal dimensions and B01's local biholomorphism the
 shrinking along the projection to the node; the height formula is B07's `toricHeightSquare`; the
 normal bundle is B03's `transportedNormalIso`.
 
+### B20 — N20a–N20d → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED)
+
+Outputs (10): `selectedCapMap`, `capImage`, `selectedCapIso`, `selectedCapMap_equations`,
+`capSheetDomain`, `capSheetRadius`, `capSheetMap`, `capSheetMap_spec`, `capNeighborhoodMap`,
+`selectedRestrictionSquare`. Focused check and `Center.Proof.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 10/10 pass. `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 10.
+
+Proof-route note: the selected cap map is the chosen open holomorphic embedding of the restricted
+comparison; onto its image it is bijective with bijective differential (B01, T2-free), hence a
+biholomorphism by `diffeomorphOfBijective`. The zero fibre of the column resolution has filling
+height `0`, so proper shrinking gives a disc bundle inside the cap part of the sheet.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

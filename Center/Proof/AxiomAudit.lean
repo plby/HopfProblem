@@ -6070,3 +6070,26 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.fillingNormalIso
 #check @Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
 #print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
+
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+
+#check @Center.Native.Complex.ConifoldEdge.selectedCapMap
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapMap
+#check @Center.Native.Complex.ConifoldEdge.capImage
+#print axioms Center.Native.Complex.ConifoldEdge.capImage
+#check @Center.Native.Complex.ConifoldEdge.selectedCapIso
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapIso
+#check @Center.Native.Complex.ConifoldEdge.selectedCapMap_equations
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapMap_equations
+#check @Center.Native.Complex.ConifoldEdge.capSheetDomain
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetDomain
+#check @Center.Native.Complex.ConifoldEdge.capSheetRadius
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetRadius
+#check @Center.Native.Complex.ConifoldEdge.capSheetMap
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetMap
+#check @Center.Native.Complex.ConifoldEdge.capSheetMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetMap_spec
+#check @Center.Native.Complex.ConifoldEdge.capNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.capNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare
+#print axioms Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare

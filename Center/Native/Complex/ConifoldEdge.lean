@@ -24,7 +24,10 @@ diagonal cones `⟨(μ₀+1, μ₁, 1), (μ₀, μ₁+1, 1)⟩` are curves in th
 translates (`fillingSheet`) maps biholomorphically into the filling (`fillingSheetIso`), and a
 closed disc bundle of the column resolution lies in its domain (`sheetRadius`); on the disc bundle
 the filling height is the node height (`fillingNeighborhood_height`), and the normal bundle of the
-transported zero section is `O(-1) ⊕ O(-1)` (`fillingNormalIso`).
+transported zero section is `O(-1) ⊕ O(-1)` (`fillingNormalIso`). For a native filled comparison
+the selected cap of its analytic data is biholomorphic onto its image in the filling
+(`selectedCapIso`), and a smaller disc bundle of the sheet maps into the cap (`capSheetRadius`,
+`capSheetMap`).
 -/
 
 noncomputable section
@@ -784,5 +787,174 @@ theorem fillingNeighborhood_height {c : ℂ} {hc : AdmissibleConstant c} {C : C5
   simp only [Function.comp_apply, Homeomorph.apply_symm_apply] at h2
   rw [← h2]
   exact h1
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+/-- The selected cap inside the filling. -/
+def selectedCapMap {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc) :
+    (comparisonAnalyticCenterData A).Cap → A.attachment.filling.Space :=
+  Classical.choose (comparisonAnalyticCenterData_spec A).2.2.2
+
+theorem selectedCapMap_props {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc) :
+    IsOpenEmbedding (selectedCapMap A) ∧
+    Hol (comparisonAnalyticCenterData A).capAtlas.charts A.attachment.filling.atlas.charts (selectedCapMap A) ∧
+    range (selectedCapMap A) = {y | ‖(A.attachment.filling.height y).val‖ < (comparisonAnalyticCenterData A).radius} ∧
+    (comparisonAnalyticCenterData A).projection = A.attachment.projection ∘ selectedCapMap A := by
+  have h := Classical.choose_spec (comparisonAnalyticCenterData_spec A).2.2.2
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.2.1⟩
+
+/-- The image of the selected cap. -/
+def capImage {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc) : TopologicalSpace.Opens A.attachment.filling.Space :=
+  ⟨range (selectedCapMap A),(selectedCapMap_props A).1.isOpen_range⟩
+
+/-- The selected cap map onto its image. -/
+def selectedCapOnto {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (x : (comparisonAnalyticCenterData A).Cap) : capImage A :=
+  ⟨selectedCapMap A x, x, rfl⟩
+
+/-- The selected cap is biholomorphic onto its image. -/
+def selectedCapIso {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc) :
+    letI := A.attachment.filling.atlas.charts
+    {e : (comparisonAnalyticCenterData A).Cap ≃ₜ capImage A //
+      Bihol (comparisonAnalyticCenterData A).capAtlas.charts
+        (inferInstance : ChartedSpace (Fin 3 → ℂ) (capImage A)) e ∧
+      (∀ x, (e x).val = selectedCapMap A x) ∧
+      ∀ y, selectedCapMap A (e.symm y) = y.val} :=
+  letI := A.attachment.filling.atlas.charts
+  letI := (comparisonAnalyticCenterData A).capAtlas.charts
+  haveI := A.attachment.filling.atlas.manifold
+  haveI := (comparisonAnalyticCenterData A).capAtlas.manifold
+  have hhol : ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, Fin 3 → ℂ) 1 (selectedCapOnto A) :=
+    (ComplexManifold.holomorphic_into_open_iff (capImage A) (selectedCapOnto A)).2 (selectedCapMap_props A).2.1
+  have hinj : Function.Injective (selectedCapOnto A) := fun x y h =>
+    (selectedCapMap_props A).1.injective (congrArg Subtype.val h)
+  have hsurj : Function.Surjective (selectedCapOnto A) := by
+    rintro ⟨_, x, rfl⟩; exact ⟨x, rfl⟩
+  have hdim : Module.finrank ℂ E₃ = Module.finrank ℂ (Fin 3 → ℂ) := by simp
+  let D := (isLocalDiffeomorph_of_bijective_mfderiv (selectedCapOnto A) hhol
+    (bijective_mfderiv_of_injective hdim _ hhol hinj)).diffeomorphOfBijective ⟨hinj, hsurj⟩
+  ⟨D.toHomeomorph, ⟨D.contMDiff, D.symm.contMDiff⟩, fun _ => rfl, fun y => by
+    have : selectedCapOnto A (D.symm y) = y := D.apply_symm_apply y
+    exact congrArg Subtype.val this⟩
+
+theorem selectedCapMap_equations {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc) :
+    range (selectedCapMap A) = {y | ‖(A.attachment.filling.height y).val‖ < (comparisonAnalyticCenterData A).radius} ∧
+    (comparisonAnalyticCenterData A).projection = A.attachment.projection ∘ selectedCapMap A :=
+  ⟨(selectedCapMap_props A).2.2.1, (selectedCapMap_props A).2.2.2⟩
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+theorem sheet_height {c : ℂ} {hc : AdmissibleConstant c} {C : C5CorrectedFilling c hc}
+    (W : FillingSheet c hc C) (x : sheetDomain W) :
+    (C.height ((fillingSheetIso W).val x).val).val = nodeHeight (columnProjection x.val) := by
+  let := nativeFilledToricAction c hc C.radius (le_of_lt C.smaller)
+  have h1 := C.height_formula (sheetLift W x)
+  have h2 := congrFun (toricHeightSquare nativeSmoothFan nativeFanHeightOne nativeTwoConeData nativeEdgeBasis_height)
+    (incidenceComparison.val.symm x.val)
+  simp only [Function.comp_apply, Homeomorph.apply_symm_apply] at h2
+  rw [← h2]
+  exact h1
+
+/-- The part of the sheet domain mapped into the cap. -/
+def capSheetDomain {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) : TopologicalSpace.Opens ColumnIncidence :=
+  ⟨{x | ∃ hx : x ∈ sheetDomain W, ((fillingSheetIso W).val ⟨x,hx⟩).val ∈ capImage A},by
+    have : {x | ∃ hx : x ∈ sheetDomain W, ((fillingSheetIso W).val ⟨x,hx⟩).val ∈ capImage A} =
+        Subtype.val '' ((fun x : sheetDomain W => ((fillingSheetIso W).val x).val) ⁻¹' (capImage A : Set _)) := by
+      ext x
+      constructor
+      · rintro ⟨hx, h⟩; exact ⟨⟨x, hx⟩, h, rfl⟩
+      · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
+    rw [this]
+    exact (sheetDomain W).isOpen.isOpenMap_subtype_val _ ((capImage A).isOpen.preimage
+      (continuous_subtype_val.comp (fillingSheetIso W).val.continuous))⟩
+
+theorem columnZero_mem_capSheetDomain {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (l : Line) : columnZero l ∈ capSheetDomain A W := by
+  refine ⟨columnZero_mem_sheetDomain W l, ?_⟩
+  show _ ∈ range (selectedCapMap A)
+  rw [(selectedCapMap_props A).2.2.1]
+  show ‖(A.attachment.filling.height _).val‖ < _
+  rw [sheet_height]
+  simp [nodeHeight, columnProjection, columnZero, (comparisonAnalyticCenterData A).positive]
+
+/-- A radius of a closed disc bundle mapped into the cap. -/
+def capSheetRadius {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (hε : 0 < ε)
+    (hW : closedDisc false ε ⊆ sheetDomain W) :
+    {ε' : ℝ // 0 < ε' ∧ ε' < ε ∧ closedDisc false ε' ⊆ capSheetDomain A W} := by
+  have hz : (fun x : ColumnIncidence => (columnProjection x).val) ⁻¹' {0} ⊆ (capSheetDomain A W : Set ColumnIncidence) := by
+    intro x hx
+    have h0 : x.val.1.val = 0 := hx
+    have : x = columnZero x.val.2 := Subtype.ext (Prod.ext (Subtype.ext h0) rfl)
+    rw [this]; exact columnZero_mem_capSheetDomain A W _
+  have hex := exists_closedBall_preimage_subset _ columnProjection_matrix_proper _ (capSheetDomain A W).isOpen hz
+  refine ⟨min hex.choose (ε / 2), lt_min hex.choose_spec.1 (half_pos hε),
+    lt_of_le_of_lt (min_le_right _ _) (half_lt_self hε), fun x hx => hex.choose_spec.2 ?_⟩
+  show (columnProjection x).val ∈ Metric.closedBall (0 : Mat) hex.choose
+  rw [Metric.mem_closedBall, dist_zero_right]
+  exact le_trans (show incidenceNorm false x ≤ _ from hx) (min_le_left _ _)
+
+theorem capSheet_mem {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) : x.val ∈ sheetDomain W := by
+  obtain ⟨h, _⟩ := x.property; exact h
+
+theorem capSheet_mem_image {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) :
+    ((fillingSheetIso W).val ⟨x.val, capSheet_mem A W x⟩).val ∈ capImage A := by
+  obtain ⟨_, h⟩ := x.property; exact h
+
+/-- The cap sheet map into the selected cap. -/
+def capSheetMap {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) : (comparisonAnalyticCenterData A).Cap :=
+  (selectedCapIso A).val.symm ⟨((fillingSheetIso W).val ⟨x.val,capSheet_mem A W x⟩).val,capSheet_mem_image A W x⟩
+
+theorem capSheetMap_spec {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) :
+    letI := columnAtlas.charts
+    IsOpenEmbedding (capSheetMap A W) ∧
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (capSheetDomain A W))
+      (comparisonAnalyticCenterData A).capAtlas.charts (capSheetMap A W) := by
+  let := columnAtlas.charts
+  let := A.attachment.filling.atlas.charts
+  let := (comparisonAnalyticCenterData A).capAtlas.charts
+  have := columnAtlas.manifold
+  have := A.attachment.filling.atlas.manifold
+  let f : capSheetDomain A W → sheetDomain W := fun x => ⟨x.val, capSheet_mem A W x⟩
+  have hf : IsOpenEmbedding f :=
+    Topology.IsOpenEmbedding.of_comp _ (sheetDomain W).isOpen.isOpenEmbedding_subtypeVal
+      (capSheetDomain A W).isOpen.isOpenEmbedding_subtypeVal
+  have hfh : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 f :=
+    (ComplexManifold.holomorphic_into_open_iff (sheetDomain W) f).2 contMDiff_subtype_val
+  let g : capSheetDomain A W → capImage A := fun x =>
+    ⟨((fillingSheetIso W).val (f x)).val, capSheet_mem_image A W x⟩
+  have hg : IsOpenEmbedding g := by
+    refine Topology.IsOpenEmbedding.of_comp _ (capImage A).isOpen.isOpenEmbedding_subtypeVal ?_
+    exact ((fillingImage W).isOpen.isOpenEmbedding_subtypeVal.comp (fillingSheetIso W).val.isOpenEmbedding).comp hf
+  have h2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun x => ((fillingSheetIso W).val (f x)).val) :=
+    contMDiff_subtype_val.comp (((fillingSheetIso W).property.1.1 : ContMDiff _ _ 1 _).comp hfh)
+  have hgh : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 g :=
+    (ComplexManifold.holomorphic_into_open_iff (capImage A) g).2 h2
+  refine ⟨(selectedCapIso A).val.symm.isOpenEmbedding.comp hg, ?_⟩
+  exact ((selectedCapIso A).property.1.2 : ContMDiff _ _ 1 _).comp hgh
+
+/-- The open disc bundle mapped into the cap. -/
+def capNeighborhoodMap {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (ε : ℝ) (_hε : 0 < ε)
+    (hW : closedDisc false ε ⊆ capSheetDomain A W) : openDisc false ε → (comparisonAnalyticCenterData A).Cap :=
+  fun x => capSheetMap A W ⟨x.val,hW (show incidenceNorm false x.val ≤ ε from le_of_lt x.property)⟩
+
+theorem selectedRestrictionSquare {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledComparison c hc)
+    (W : FillingSheet c hc A.attachment.filling) (x : capSheetDomain A W) :
+    selectedCapMap A (capSheetMap A W x) = ((fillingSheetIso W).val ⟨x.val,capSheet_mem A W x⟩).val :=
+  (selectedCapIso A).property.2.2 _
 
 end Center.Native.Complex.ConifoldEdge
