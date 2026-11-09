@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Center.Native.Algebra.PeriodConvention
 import Center.Native.HomologyTopology
+import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
 
 /-!
 # The native marking data of the homology receipts
@@ -13,6 +14,14 @@ The regular open `B° ⊆ B = ℍ/Γ ∪ {cusp}` of the native projection, its t
 marked base point and the marked traversal group, and the inverse images of open sets of the
 base in the zero member `X₀`, as used by the Leray page of the projection `X₀ → B`
 (textbook P018b).
+
+The native finite-cover data of the parabolic vanishing criterion (textbook P018q): the coarse
+coordinate `B° ≃ ℂ ∖ {0, 1}` transports the two vertical-slit pieces and their three overlap
+strips; the cusp and the two cone points carry square charts (sup norm) with cofinal small discs,
+and every small punctured disc is covered by two connected sectors lying in the two pieces, whose
+overlap is two connected pieces in the strips of the ordered edges `(2,0), (0,1), (1,2)`.  At the
+cone points the sectors are the radial slit discs; at the cusp they are the complements of the
+lower, respectively upper, closed half-strips over `[0, 1]`.
 -/
 
 noncomputable section
@@ -327,3 +336,1579 @@ attribute [local instance] nativeParabolicCoefficientAction
 
 end Center.Native.Homology
 attribute [local instance] Center.Native.Homology.nativeParabolicCoefficientAction
+
+open TopCat.Sheaf.OpenRestriction
+open Center.Native.Homology PeriodTorusHigherHomology
+open TopCat.Sheaf.Parabolic SingularMayerVietoris
+open scoped OnePoint
+
+namespace Center.Native.Homology
+
+/-! ### The native two-open and sector geometry (textbook P018q) -/
+
+/-! ### Plane models of the puncture charts -/
+
+/-- The real coordinates `(Im w, Re w)` of a complex number. -/
+private def planeCoords : ℂ ≃ₜ (Fin 2 → ℝ) where
+  toFun w := ![w.im, w.re]
+  invFun x := (x 1 : ℂ) + (x 0 : ℂ) * Complex.I
+  left_inv w := by apply Complex.ext <;> simp
+  right_inv x := by funext i; fin_cases i <;> simp
+  continuous_toFun := by
+    refine continuous_pi fun i => ?_
+    fin_cases i
+    · exact Complex.continuous_im
+    · exact Complex.continuous_re
+  continuous_invFun := by fun_prop
+
+@[simp] private theorem planeCoords_zero (w : ℂ) : planeCoords w 0 = w.im := rfl
+@[simp] private theorem planeCoords_one (w : ℂ) : planeCoords w 1 = w.re := rfl
+
+private theorem planeCoords_norm_lt_iff (w : ℂ) {r : ℝ} (hr : 0 < r) :
+    ‖planeCoords w‖ < r ↔ |w.im| < r ∧ |w.re| < r := by
+  rw [pi_norm_lt_iff hr]
+  constructor
+  · intro h
+    exact ⟨by simpa using h 0, by simpa using h 1⟩
+  · rintro ⟨h0, h1⟩ i
+    fin_cases i
+    · simpa using h0
+    · simpa using h1
+
+/-- The radial homeomorphism of the open ball of radius `r` onto the plane,
+`x ↦ (r - ‖x‖)⁻¹ x`. -/
+private def ballHomeo (r : ℝ) (hr : 0 < r) : Metric.ball (0 : Fin 2 → ℝ) r ≃ₜ (Fin 2 → ℝ) where
+  toFun x := (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ • (x : Fin 2 → ℝ)
+  invFun y := ⟨(r / (1 + ‖y‖)) • y, by
+    rw [mem_ball_zero_iff, norm_smul, Real.norm_of_nonneg (by positivity)]
+    rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+    nlinarith [norm_nonneg y]⟩
+  left_inv x := by
+    obtain ⟨x, hx⟩ := x
+    rw [mem_ball_zero_iff] at hx
+    apply Subtype.ext
+    have hpos : 0 < r - ‖x‖ := by linarith
+    simp only
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hpos.le), smul_smul]
+    have : r / (1 + (r - ‖x‖)⁻¹ * ‖x‖) * (r - ‖x‖)⁻¹ = 1 := by
+      field_simp
+      ring
+    rw [this, one_smul]
+  right_inv y := by
+    simp only
+    rw [norm_smul, Real.norm_of_nonneg (by positivity), smul_smul]
+    have : (r - r / (1 + ‖y‖) * ‖y‖)⁻¹ * (r / (1 + ‖y‖)) = 1 := by
+      have h1 : (0 : ℝ) < 1 + ‖y‖ := by positivity
+      field_simp
+      ring
+    rw [this, one_smul]
+  continuous_toFun := by
+    refine Continuous.smul (f := fun x : Metric.ball (0 : Fin 2 → ℝ) r => (r - ‖(x : Fin 2 → ℝ)‖)⁻¹)
+      (g := fun x : Metric.ball (0 : Fin 2 → ℝ) r => (x : Fin 2 → ℝ)) ?_ continuous_subtype_val
+    refine Continuous.inv₀ (f := fun x : Metric.ball (0 : Fin 2 → ℝ) r => r - ‖(x : Fin 2 → ℝ)‖)
+      (by fun_prop) ?_
+    intro x
+    have hx := x.2
+    rw [mem_ball_zero_iff] at hx
+    exact (sub_pos.mpr hx).ne'
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine Continuous.smul (f := fun y : Fin 2 → ℝ => r / (1 + ‖y‖)) ?_ continuous_id
+    exact continuous_const.div (continuous_const.add continuous_norm) fun y => by positivity
+
+private theorem ballHomeo_apply (r : ℝ) (hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
+    ballHomeo r hr x = (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ • (x : Fin 2 → ℝ) := rfl
+
+private theorem ballHomeo_scale_pos (r : ℝ) (_hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
+    0 < (r - ‖(x : Fin 2 → ℝ)‖)⁻¹ := by
+  have hx := x.2
+  rw [mem_ball_zero_iff] at hx
+  exact inv_pos.mpr (by linarith)
+
+private theorem ballHomeo_norm (r : ℝ) (hr : 0 < r) (x : Metric.ball (0 : Fin 2 → ℝ) r) :
+    ‖ballHomeo r hr x‖ = ‖(x : Fin 2 → ℝ)‖ / (r - ‖(x : Fin 2 → ℝ)‖) := by
+  rw [ballHomeo_apply, norm_smul, Real.norm_of_nonneg (ballHomeo_scale_pos r hr x).le,
+    inv_mul_eq_div]
+
+/-- The radial homeomorphism of the exterior `1 < ‖x‖` onto the punctured plane,
+`x ↦ (‖x‖ (‖x‖ - 1))⁻¹ x`, with `‖x‖ ↦ 1 / (‖x‖ - 1)`. -/
+private def exteriorHomeo : {x : Fin 2 → ℝ // 1 < ‖x‖} ≃ₜ {y : Fin 2 → ℝ // y ≠ 0} where
+  toFun x := ⟨(‖(x : Fin 2 → ℝ)‖ * (‖(x : Fin 2 → ℝ)‖ - 1))⁻¹ • (x : Fin 2 → ℝ), by
+    have hx := x.2
+    have h0 : (x : Fin 2 → ℝ) ≠ 0 := fun h => by rw [h, norm_zero] at hx; linarith
+    exact smul_ne_zero (inv_ne_zero (mul_ne_zero (by linarith) (by linarith))) h0⟩
+  invFun y := ⟨((1 + ‖(y : Fin 2 → ℝ)‖) / ‖(y : Fin 2 → ℝ)‖ ^ 2) • (y : Fin 2 → ℝ), by
+    have hy : 0 < ‖(y : Fin 2 → ℝ)‖ := norm_pos_iff.mpr y.2
+    rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+    rw [div_mul_eq_mul_div, lt_div_iff₀ (by positivity)]
+    nlinarith⟩
+  left_inv x := by
+    obtain ⟨x, hx⟩ := x
+    apply Subtype.ext
+    have h1 : 0 < ‖x‖ - 1 := by linarith
+    have h2 : 0 < ‖x‖ := by linarith
+    simp only
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by positivity)), smul_smul]
+    have : (1 + (‖x‖ * (‖x‖ - 1))⁻¹ * ‖x‖) / ((‖x‖ * (‖x‖ - 1))⁻¹ * ‖x‖) ^ 2 *
+        (‖x‖ * (‖x‖ - 1))⁻¹ = 1 := by
+      field_simp
+      ring
+    rw [this, one_smul]
+  right_inv y := by
+    obtain ⟨y, hy⟩ := y
+    apply Subtype.ext
+    have hy' : 0 < ‖y‖ := norm_pos_iff.mpr hy
+    simp only
+    rw [norm_smul, Real.norm_of_nonneg (by positivity), smul_smul]
+    have : ((1 + ‖y‖) / ‖y‖ ^ 2 * ‖y‖ * ((1 + ‖y‖) / ‖y‖ ^ 2 * ‖y‖ - 1))⁻¹ *
+        ((1 + ‖y‖) / ‖y‖ ^ 2) = 1 := by
+      field_simp
+      ring
+    rw [this, one_smul]
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine Continuous.smul (f := fun x : {x : Fin 2 → ℝ // 1 < ‖x‖} =>
+      (‖(x : Fin 2 → ℝ)‖ * (‖(x : Fin 2 → ℝ)‖ - 1))⁻¹)
+      (g := fun x : {x : Fin 2 → ℝ // 1 < ‖x‖} => (x : Fin 2 → ℝ)) ?_ continuous_subtype_val
+    refine Continuous.inv₀ (f := fun x : {x : Fin 2 → ℝ // 1 < ‖x‖} =>
+      ‖(x : Fin 2 → ℝ)‖ * (‖(x : Fin 2 → ℝ)‖ - 1)) (by fun_prop) ?_
+    intro x
+    have hx := x.2
+    exact mul_ne_zero (by linarith) (by linarith)
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine Continuous.smul (f := fun y : {y : Fin 2 → ℝ // y ≠ 0} =>
+      (1 + ‖(y : Fin 2 → ℝ)‖) / ‖(y : Fin 2 → ℝ)‖ ^ 2)
+      (g := fun y : {y : Fin 2 → ℝ // y ≠ 0} => (y : Fin 2 → ℝ)) ?_ continuous_subtype_val
+    refine Continuous.div (f := fun y : {y : Fin 2 → ℝ // y ≠ 0} => 1 + ‖(y : Fin 2 → ℝ)‖)
+      (g := fun y : {y : Fin 2 → ℝ // y ≠ 0} => ‖(y : Fin 2 → ℝ)‖ ^ 2) (by fun_prop)
+      (by fun_prop) ?_
+    intro y
+    exact pow_ne_zero 2 (norm_ne_zero_iff.mpr y.2)
+
+private theorem exteriorHomeo_norm (x : {x : Fin 2 → ℝ // 1 < ‖x‖}) :
+    ‖((exteriorHomeo x : {y : Fin 2 → ℝ // y ≠ 0}) : Fin 2 → ℝ)‖ =
+      1 / (‖(x : Fin 2 → ℝ)‖ - 1) := by
+  have hx := x.2
+  change ‖(‖(x : Fin 2 → ℝ)‖ * (‖(x : Fin 2 → ℝ)‖ - 1))⁻¹ • (x : Fin 2 → ℝ)‖ = _
+  rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (by
+    exact mul_nonneg (by linarith) (by linarith)))]
+  have h1 : 0 < ‖(x : Fin 2 → ℝ)‖ - 1 := by linarith
+  have h2 : 0 < ‖(x : Fin 2 → ℝ)‖ := by linarith
+  field_simp
+
+
+private theorem planeCoords_norm_le (w : ℂ) : ‖planeCoords w‖ ≤ ‖w‖ := by
+  refine (pi_norm_le_iff_of_nonneg (norm_nonneg w)).mpr fun i => ?_
+  fin_cases i
+  · simpa using Complex.abs_im_le_norm w
+  · simpa using Complex.abs_re_le_norm w
+
+/-- The translated coordinates `w ↦ (Im (w - c), Re (w - c))`. -/
+private def centeredCoords (c : ℂ) : ℂ ≃ₜ (Fin 2 → ℝ) := (Homeomorph.subRight c).trans planeCoords
+
+private theorem centeredCoords_apply (c w : ℂ) : centeredCoords c w = planeCoords (w - c) := rfl
+
+/-- The open square `‖w - c‖_∞ < 1/2`. -/
+private def coneSquare (c : ℂ) : Set ℂ := {w | ‖planeCoords (w - c)‖ < 1 / 2}
+
+private theorem isOpen_coneSquare (c : ℂ) : IsOpen (coneSquare c) :=
+  isOpen_lt (continuous_norm.comp (centeredCoords c).continuous) continuous_const
+
+/-- The chart of the square `‖w - c‖_∞ < 1/2` onto the plane. -/
+private def coneModelChart (c : ℂ) : coneSquare c ≃ₜ (Fin 2 → ℝ) :=
+  ((centeredCoords c).subtype (q := fun x => x ∈ Metric.ball (0 : Fin 2 → ℝ) (1 / 2))
+    (fun w => by rw [mem_ball_zero_iff]; rfl)).trans (ballHomeo (1 / 2) (by norm_num))
+
+private theorem coneModelChart_apply (c : ℂ) (w : coneSquare c) :
+    coneModelChart c w = (1 / 2 - ‖planeCoords ((w : ℂ) - c)‖)⁻¹ • planeCoords ((w : ℂ) - c) :=
+  rfl
+
+/-- The exterior `1 < ‖w - 1/2‖_∞` of the closed square around `[0, 1]`. -/
+private def cuspExterior : Set ℂ := {w | 1 < ‖planeCoords (w - 1 / 2)‖}
+
+private theorem isOpen_cuspExterior : IsOpen cuspExterior :=
+  isOpen_lt continuous_const (continuous_norm.comp (centeredCoords (1 / 2)).continuous)
+
+private theorem isCompact_compl_cuspExterior : IsCompact cuspExteriorᶜ := by
+  have : cuspExteriorᶜ = centeredCoords (1 / 2) ⁻¹' Metric.closedBall 0 1 := by
+    ext w
+    simp [cuspExterior, centeredCoords_apply]
+  rw [this]
+  exact (centeredCoords (1 / 2)).isCompact_preimage.mpr (isCompact_closedBall 0 1)
+
+/-- The punctured-disc model at infinity: `{∞} ∪ {1 < ‖w - 1/2‖_∞}`. -/
+private def cuspModelDisc : Set (OnePoint ℂ) := insert ∞ ((↑) '' cuspExterior)
+
+private theorem isOpen_cuspModelDisc : IsOpen cuspModelDisc := by
+  rw [cuspModelDisc, OnePoint.isOpen_iff_of_mem (Set.mem_insert _ _)]
+  have hpre : ((↑) : ℂ → OnePoint ℂ) ⁻¹' insert ∞ ((↑) '' cuspExterior) = cuspExterior := by
+    ext w
+    simp
+  rw [hpre]
+  exact ⟨isCompact_compl_cuspExterior.isClosed, isCompact_compl_cuspExterior⟩
+
+/-- The value of the chart at infinity on a finite point. -/
+private def cuspFinite (w : ℂ) : Fin 2 → ℝ :=
+  (‖planeCoords (w - 1 / 2)‖ * (‖planeCoords (w - 1 / 2)‖ - 1))⁻¹ • planeCoords (w - 1 / 2)
+
+/-- The chart at infinity as a function on the Riemann sphere. -/
+private def cuspFun (y : OnePoint ℂ) : Fin 2 → ℝ := y.elim 0 cuspFinite
+
+private theorem cuspFinite_norm (w : ℂ) (hw : w ∈ cuspExterior) :
+    ‖cuspFinite w‖ = 1 / (‖planeCoords (w - 1 / 2)‖ - 1) :=
+  exteriorHomeo_norm ⟨planeCoords (w - 1 / 2), hw⟩
+
+private theorem cuspFinite_ne_zero (w : ℂ) (hw : w ∈ cuspExterior) : cuspFinite w ≠ 0 :=
+  (exteriorHomeo ⟨planeCoords (w - 1 / 2), hw⟩).2
+
+/-- The inverse of the chart at infinity on a nonzero vector. -/
+private def cuspInvFinite (x : Fin 2 → ℝ) : ℂ :=
+  planeCoords.symm (((1 + ‖x‖) / ‖x‖ ^ 2) • x) + 1 / 2
+
+private theorem planeCoords_cuspInvFinite (x : Fin 2 → ℝ) :
+    planeCoords (cuspInvFinite x - 1 / 2) = ((1 + ‖x‖) / ‖x‖ ^ 2) • x := by
+  simp [cuspInvFinite]
+
+private theorem cuspInvFinite_mem (x : Fin 2 → ℝ) (hx : x ≠ 0) : cuspInvFinite x ∈ cuspExterior := by
+  have h := ((exteriorHomeo.symm ⟨x, hx⟩ : {x : Fin 2 → ℝ // 1 < ‖x‖})).2
+  change 1 < ‖planeCoords (cuspInvFinite x - 1 / 2)‖
+  rw [planeCoords_cuspInvFinite]
+  exact h
+
+private theorem cuspFinite_cuspInvFinite (x : Fin 2 → ℝ) (hx : x ≠ 0) : cuspFinite (cuspInvFinite x) = x := by
+  have h := congrArg Subtype.val (exteriorHomeo.apply_symm_apply ⟨x, hx⟩)
+  unfold cuspFinite
+  rw [planeCoords_cuspInvFinite]
+  exact h
+
+private theorem cuspInvFinite_cuspFinite (w : ℂ) (hw : w ∈ cuspExterior) :
+    cuspInvFinite (cuspFinite w) = w := by
+  have h := congrArg Subtype.val (exteriorHomeo.symm_apply_apply ⟨planeCoords (w - 1 / 2), hw⟩)
+  have h' : planeCoords.symm (((1 + ‖cuspFinite w‖) / ‖cuspFinite w‖ ^ 2) • cuspFinite w) =
+      w - 1 / 2 := by
+    rw [← planeCoords.symm_apply_apply (w - 1 / 2)]
+    exact congrArg planeCoords.symm h
+  rw [cuspInvFinite, h']
+  ring
+
+private theorem continuousAt_cuspFun_infty : ContinuousAt cuspFun ∞ := by
+  rw [OnePoint.continuousAt_infty]
+  intro s hs
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hs
+  refine ⟨centeredCoords (1 / 2) ⁻¹' Metric.closedBall 0 (1 + 1 / ε),
+    Metric.isClosed_closedBall.preimage (centeredCoords (1 / 2)).continuous,
+    (centeredCoords (1 / 2)).isCompact_preimage.mpr (isCompact_closedBall _ _), ?_⟩
+  intro w hw
+  simp only [Set.mem_compl_iff, Set.mem_preimage, mem_closedBall_zero_iff, not_le,
+    centeredCoords_apply] at hw
+  have hext : 1 < ‖planeCoords (w - 1 / 2)‖ := by
+    have : 0 < 1 / ε := by positivity
+    linarith
+  apply hball
+  change cuspFinite w ∈ Metric.ball (0 : Fin 2 → ℝ) ε
+  rw [mem_ball_zero_iff]
+  rw [cuspFinite_norm w hext, div_lt_iff₀ (by linarith)]
+  have : 1 / ε * ε = 1 := by field_simp
+  nlinarith
+
+private theorem continuousAt_cuspFun_coe (w : ℂ) (hw : w ∈ cuspExterior) : ContinuousAt cuspFun w := by
+  rw [OnePoint.continuousAt_coe]
+  change ContinuousAt cuspFinite w
+  have hw' : 1 < ‖planeCoords (w - 1 / 2)‖ := hw
+  refine ContinuousAt.smul (f := fun w : ℂ =>
+      (‖planeCoords (w - 1 / 2)‖ * (‖planeCoords (w - 1 / 2)‖ - 1))⁻¹)
+    (g := fun w : ℂ => planeCoords (w - 1 / 2)) ?_ ((centeredCoords (1 / 2)).continuous.continuousAt)
+  refine ContinuousAt.inv₀ ?_ ?_
+  · exact ((continuous_norm.comp (centeredCoords (1 / 2)).continuous).mul
+      ((continuous_norm.comp (centeredCoords (1 / 2)).continuous).sub continuous_const)).continuousAt
+  · exact mul_ne_zero (by linarith) (by linarith)
+
+/-- The inverse of the chart at infinity. -/
+private def cuspInvFun (x : Fin 2 → ℝ) : OnePoint ℂ := if x = 0 then ∞ else (cuspInvFinite x : OnePoint ℂ)
+
+private theorem cuspInvFun_mem (x : Fin 2 → ℝ) : cuspInvFun x ∈ cuspModelDisc := by
+  unfold cuspInvFun
+  split_ifs with hx
+  · exact Set.mem_insert _ _
+  · exact Set.mem_insert_of_mem _ ⟨_, cuspInvFinite_mem x hx, rfl⟩
+
+private theorem continuousAt_cuspInvFinite (x : Fin 2 → ℝ) (hx : x ≠ 0) : ContinuousAt cuspInvFinite x := by
+  unfold cuspInvFinite
+  refine ContinuousAt.add (planeCoords.symm.continuous.continuousAt.comp ?_) continuousAt_const
+  refine ContinuousAt.smul (f := fun y : Fin 2 → ℝ => (1 + ‖y‖) / ‖y‖ ^ 2) ?_ continuousAt_id
+  refine ContinuousAt.div ?_ ?_ ?_
+  · exact (continuous_const.add continuous_norm).continuousAt
+  · exact (continuous_norm.pow 2).continuousAt
+  · exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
+
+private theorem continuous_cuspInvFun : Continuous cuspInvFun := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  by_cases hx : x = 0
+  · subst hx
+    have h0 : cuspInvFun 0 = ∞ := if_pos rfl
+    rw [ContinuousAt, h0, OnePoint.hasBasis_nhds_infty.tendsto_right_iff]
+    rintro t ⟨-, ht⟩
+    obtain ⟨R, hR⟩ := ht.isBounded.subset_closedBall 0
+    have hR' : 0 < max R 0 + 1 := by positivity
+    filter_upwards [Metric.ball_mem_nhds (0 : Fin 2 → ℝ) (inv_pos.mpr hR')] with y hy
+    by_cases hy0 : y = 0
+    · subst hy0
+      rw [h0]
+      exact Or.inr rfl
+    · left
+      refine ⟨cuspInvFinite y, fun hmem => ?_, (if_neg hy0).symm⟩
+      have hb := hR hmem
+      rw [mem_closedBall_zero_iff] at hb
+      rw [mem_ball_zero_iff] at hy
+      have hpos : 0 < ‖y‖ := norm_pos_iff.mpr hy0
+      have hn : ‖((1 + ‖y‖) / ‖y‖ ^ 2) • y‖ = (1 + ‖y‖) / ‖y‖ := by
+        rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+        field_simp
+      have hle : ‖((1 + ‖y‖) / ‖y‖ ^ 2) • y‖ ≤ ‖cuspInvFinite y‖ + 1 / 2 := by
+        have h1 := planeCoords_norm_le (cuspInvFinite y - 1 / 2)
+        have h2 : planeCoords (cuspInvFinite y - 1 / 2) = ((1 + ‖y‖) / ‖y‖ ^ 2) • y := by
+          simp [cuspInvFinite]
+        rw [h2] at h1
+        refine h1.trans ?_
+        have := norm_sub_le (cuspInvFinite y) (1 / 2 : ℂ)
+        have h12 : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+        linarith
+      rw [hn] at hle
+      have hy1 : ‖y‖ * (max R 0 + 1) < 1 := by
+        have := mul_lt_mul_of_pos_right hy hR'
+        rwa [inv_mul_cancel₀ hR'.ne'] at this
+      have : (1 + ‖y‖) / ‖y‖ > max R 0 + 1 := by
+        rw [gt_iff_lt, lt_div_iff₀ hpos]
+        nlinarith
+      have := le_max_left R 0
+      linarith
+  · have heq : cuspInvFun =ᶠ[nhds x] fun y => (cuspInvFinite y : OnePoint ℂ) := by
+      filter_upwards [isOpen_ne.mem_nhds hx] with y hy
+      exact if_neg hy
+    rw [ContinuousAt, heq.eq_of_nhds]
+    exact (OnePoint.continuous_coe.continuousAt.comp (continuousAt_cuspInvFinite x hx)).tendsto.congr'
+      heq.symm
+
+/-- The chart at infinity: `{∞} ∪ {1 < ‖w - 1/2‖_∞} ≃ₜ ℝ²`, with `∞ ↦ 0`. -/
+private def cuspModelChart : cuspModelDisc ≃ₜ (Fin 2 → ℝ) where
+  toFun y := cuspFun y.1
+  invFun x := ⟨cuspInvFun x, cuspInvFun_mem x⟩
+  left_inv y := by
+    obtain ⟨y, hy⟩ := y
+    apply Subtype.ext
+    induction y using OnePoint.rec with
+    | infty => exact if_pos rfl
+    | coe w =>
+      have hw : w ∈ cuspExterior := by
+        rcases hy with h | ⟨v, hv, hvw⟩
+        · exact absurd h (OnePoint.coe_ne_infty w)
+        · rw [← OnePoint.coe_injective hvw]; exact hv
+      change cuspInvFun (cuspFinite w) = w
+      rw [cuspInvFun, if_neg (cuspFinite_ne_zero w hw), cuspInvFinite_cuspFinite w hw]
+  right_inv x := by
+    by_cases hx : x = 0
+    · subst hx
+      change cuspFun (cuspInvFun 0) = 0
+      rw [cuspInvFun, if_pos rfl]
+      rfl
+    · change cuspFun (cuspInvFun x) = x
+      rw [cuspInvFun, if_neg hx]
+      exact cuspFinite_cuspInvFinite x hx
+  continuous_toFun := by
+    rw [continuous_iff_continuousAt]
+    rintro ⟨y, hy⟩
+    refine ContinuousAt.comp (g := cuspFun) ?_ continuous_subtype_val.continuousAt
+    induction y using OnePoint.rec with
+    | infty => exact continuousAt_cuspFun_infty
+    | coe w =>
+      have hw : w ∈ cuspExterior := by
+        rcases hy with h | ⟨v, hv, hvw⟩
+        · exact absurd h (OnePoint.coe_ne_infty w)
+        · rw [← OnePoint.coe_injective hvw]; exact hv
+      exact continuousAt_cuspFun_coe w hw
+  continuous_invFun := continuous_cuspInvFun.subtype_mk _
+
+private theorem cuspModelChart_infty : cuspModelChart ⟨∞, Set.mem_insert _ _⟩ = 0 := rfl
+
+private theorem cuspModelChart_coe (w : ℂ) (hw : (w : OnePoint ℂ) ∈ cuspModelDisc) :
+    cuspModelChart ⟨w, hw⟩ = cuspFinite w := rfl
+
+/-- The coarse coordinate `B° ≃ ℂ ∖ {0, 1}` of the regular open. -/
+def nativeFiniteCoordinate : regularOpen ≃ₜ TopCat.Sheaf.Parabolic.TwicePuncturedPlane :=
+  regularBaseHomeo.symm.trans PeriodConvention.regularCoarseCoordinate
+
+/-- The coarse coordinate of the compactified base, `B ≃ ℂ ∪ {∞}`. -/
+private def compactCoordinate : CompactBase ≃ₜ OnePoint ℂ :=
+  Complex.constructedCoarseCoordinate.onePointCongr
+
+private theorem compactCoordinate_regular (u : regularOpen) :
+    compactCoordinate u.val = (((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) : OnePoint ℂ) := by
+  conv_lhs => rw [← regularBaseHomeo.apply_symm_apply u]
+  rfl
+
+private theorem compactCoordinate_cusp : compactCoordinate cuspPoint = ∞ := rfl
+
+private theorem compactCoordinate_basePoint_zero :
+    compactCoordinate (FinitePoint.Charts.basePoint 0) = ((0 : ℂ) : OnePoint ℂ) := by
+  change ((Complex.constructedCoarseCoordinate (baseMk (FinitePoint.Charts.point 0)) : ℂ) :
+    OnePoint ℂ) = _
+  rw [Complex.constructedCoarseCoordinate_mk]
+  have h0 : FinitePoint.Charts.point 0 = Complex.nativeFirstPoint :=
+    UpperHalfPlane.ext (by rw [FinitePoint.Charts.point_values.1]; simp [Complex.nativeFirstPoint])
+  rw [h0, Complex.nativeCoarseCoordinate_values.1]
+
+private theorem compactCoordinate_basePoint_one :
+    compactCoordinate (FinitePoint.Charts.basePoint 1) = ((1 : ℂ) : OnePoint ℂ) := by
+  change ((Complex.constructedCoarseCoordinate (baseMk (FinitePoint.Charts.point 1)) : ℂ) :
+    OnePoint ℂ) = _
+  rw [Complex.constructedCoarseCoordinate_mk]
+  have h1 : FinitePoint.Charts.point 1 = Complex.nativeSecondPoint :=
+    UpperHalfPlane.ext (by rw [FinitePoint.Charts.point_values.2]; simp [Complex.nativeSecondPoint])
+  rw [h1, Complex.nativeCoarseCoordinate_values.2]
+
+/-! ### Opens of the regular open given by plane sets -/
+
+/-- The open of `B°` whose coarse coordinate lies in an open set `A ⊆ ℂ`. -/
+private def regularPlaneOpen (A : Set ℂ) (hA : IsOpen A) : Opens regularOpen :=
+  ⟨{u | ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ A},
+    hA.preimage (continuous_subtype_val.comp nativeFiniteCoordinate.continuous)⟩
+
+private theorem mem_regularPlaneOpen (A : Set ℂ) (hA : IsOpen A) (u : regularOpen) :
+    u ∈ regularPlaneOpen A hA ↔ ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ A :=
+  Iff.rfl
+
+private theorem regularPlaneOpen_mono {A B : Set ℂ} (hA : IsOpen A) (hB : IsOpen B) (h : A ⊆ B) :
+    regularPlaneOpen A hA ≤ regularPlaneOpen B hB := fun _ hu => h hu
+
+/-- An open of `B°` given by a plane set avoiding `0, 1` is homeomorphic to that set. -/
+private def regularPlaneOpenHomeo (A : Set ℂ) (hA : IsOpen A) (hA01 : ∀ w ∈ A, w ≠ 0 ∧ w ≠ 1) :
+    regularPlaneOpen A hA ≃ₜ A where
+  toFun u := ⟨((nativeFiniteCoordinate u.1 : TwicePuncturedPlane) : ℂ), u.2⟩
+  invFun w := ⟨nativeFiniteCoordinate.symm ⟨w.1, hA01 w.1 w.2⟩, by
+    change ((nativeFiniteCoordinate (nativeFiniteCoordinate.symm ⟨w.1, _⟩) :
+      TwicePuncturedPlane) : ℂ) ∈ A
+    rw [Homeomorph.apply_symm_apply]
+    exact w.2⟩
+  left_inv u := by
+    apply Subtype.ext
+    change nativeFiniteCoordinate.symm ⟨((nativeFiniteCoordinate u.1 : TwicePuncturedPlane) : ℂ), _⟩ = u.1
+    rw [Subtype.coe_eta, Homeomorph.symm_apply_apply]
+  right_inv w := by
+    apply Subtype.ext
+    change ((nativeFiniteCoordinate (nativeFiniteCoordinate.symm ⟨w.1, _⟩) :
+      TwicePuncturedPlane) : ℂ) = w.1
+    rw [Homeomorph.apply_symm_apply]
+  continuous_toFun := ((continuous_subtype_val.comp nativeFiniteCoordinate.continuous).comp
+    continuous_subtype_val).subtype_mk _
+  continuous_invFun := (nativeFiniteCoordinate.symm.continuous.comp
+    ((continuous_subtype_val).subtype_mk _)).subtype_mk _
+
+private theorem connectedSpace_regularPlaneOpen (A : Set ℂ) (hA : IsOpen A)
+    (hA01 : ∀ w ∈ A, w ≠ 0 ∧ w ≠ 1) (hc : IsConnected A) :
+    ConnectedSpace (regularPlaneOpen A hA) := by
+  have : ConnectedSpace A := isConnected_iff_connectedSpace.mp hc
+  exact (regularPlaneOpenHomeo A hA hA01).symm.surjective.connectedSpace
+    (regularPlaneOpenHomeo A hA hA01).symm.continuous
+
+/-! ### The slit pieces and their overlap strips in `B°` -/
+
+/-- The continuous coarse coordinate as a morphism of spaces. -/
+private abbrev nativeFiniteCoordinateHom : TopCat.of regularOpen ⟶ TopCat.of TwicePuncturedPlane :=
+  TopCat.ofHom ⟨nativeFiniteCoordinate, nativeFiniteCoordinate.continuous⟩
+
+/-- The open of `B°` over an open of `ℂ ∖ {0, 1}`. -/
+private abbrev nativeOpen (V : Opens TwicePuncturedPlane) : Opens regularOpen :=
+  (Opens.map nativeFiniteCoordinateHom).obj V
+
+/-- The pullback open is homeomorphic to the open of `ℂ ∖ {0, 1}`. -/
+private def nativeOpenHomeo (V : Opens TwicePuncturedPlane) : nativeOpen V ≃ₜ V :=
+  nativeFiniteCoordinate.subtype (fun _ => Iff.rfl)
+
+private theorem mem_nativeOpen (V : Opens TwicePuncturedPlane) (u : regularOpen) :
+    u ∈ nativeOpen V ↔ nativeFiniteCoordinate u ∈ V := Iff.rfl
+
+/-! ### The chart discs of the three punctures -/
+
+/-- The chart at a finite puncture `c`, as a function on the plane. -/
+private def coneFinite (c w : ℂ) : Fin 2 → ℝ :=
+  (1 / 2 - ‖planeCoords (w - c)‖)⁻¹ • planeCoords (w - c)
+
+private theorem coneModelChart_eq (c : ℂ) (w : coneSquare c) : coneModelChart c w = coneFinite c w := rfl
+
+/-- The three plane discs: the exterior of the square around `[0, 1]` and the squares at `0, 1`. -/
+private def planarDisc : Fin 3 → Set ℂ := ![cuspExterior, coneSquare 0, coneSquare 1]
+
+/-- The three plane charts. -/
+private def planarChart : Fin 3 → ℂ → (Fin 2 → ℝ) := ![cuspFinite, coneFinite 0, coneFinite 1]
+
+/-- The three model discs in `ℂ ∪ {∞}`. -/
+private def nativeDiscModel : Fin 3 → Set (OnePoint ℂ) :=
+  ![cuspModelDisc, (↑) '' coneSquare 0, (↑) '' coneSquare 1]
+
+private theorem isOpen_nativeDiscModel (i : Fin 3) : IsOpen (nativeDiscModel i) := by
+  fin_cases i
+  · exact isOpen_cuspModelDisc
+  · exact OnePoint.isOpen_image_coe.mpr (isOpen_coneSquare 0)
+  · exact OnePoint.isOpen_image_coe.mpr (isOpen_coneSquare 1)
+
+/-- The model chart of a finite disc `(↑) '' S ≃ₜ S ≃ₜ ℝ²`. -/
+private def coneDiscChart (c : ℂ) : ((↑) '' coneSquare c : Set (OnePoint ℂ)) ≃ₜ (Fin 2 → ℝ) :=
+  (OnePoint.isOpenEmbedding_coe.isEmbedding.homeomorphImage (coneSquare c)).symm.trans
+    (coneModelChart c)
+
+private theorem coneDiscChart_coe (c w : ℂ) (hw : ((w : OnePoint ℂ)) ∈ ((↑) '' coneSquare c : Set (OnePoint ℂ)))
+    (hw' : w ∈ coneSquare c) : coneDiscChart c ⟨w, hw⟩ = coneFinite c w := by
+  have : (OnePoint.isOpenEmbedding_coe.isEmbedding.homeomorphImage (coneSquare c)).symm ⟨w, hw⟩ =
+      ⟨w, hw'⟩ := by
+    rw [Homeomorph.symm_apply_eq]
+    rfl
+  change coneModelChart c ((OnePoint.isOpenEmbedding_coe.isEmbedding.homeomorphImage
+    (coneSquare c)).symm ⟨w, hw⟩) = _
+  rw [this]
+  rfl
+
+/-- The model charts of the three discs. -/
+private def nativeModelChart : (i : Fin 3) → nativeDiscModel i ≃ₜ (Fin 2 → ℝ)
+  | 0 => cuspModelChart
+  | 1 => coneDiscChart 0
+  | 2 => coneDiscChart 1
+
+/-- The three chart discs in the compactified base. -/
+private def nativeDisc (i : Fin 3) : Opens CompactBaseCat :=
+  ⟨compactCoordinate ⁻¹' nativeDiscModel i,
+    (isOpen_nativeDiscModel i).preimage compactCoordinate.continuous⟩
+
+/-- The three charts. -/
+private def nativeChart (i : Fin 3) : nativeDisc i ≃ₜ (Fin 2 → ℝ) :=
+  (compactCoordinate.subtype (q := (· ∈ nativeDiscModel i)) (fun _ => Iff.rfl)).trans
+    (nativeModelChart i)
+
+/-- The cusp and the two cone points. -/
+private def nativePoints : Fin 3 → CompactBase :=
+  ![cuspPoint, FinitePoint.Charts.basePoint 0, FinitePoint.Charts.basePoint 1]
+
+private theorem compactCoordinate_nativePoints (i : Fin 3) :
+    compactCoordinate (nativePoints i) = ![∞, ((0 : ℂ) : OnePoint ℂ), ((1 : ℂ) : OnePoint ℂ)] i := by
+  fin_cases i
+  · exact compactCoordinate_cusp
+  · exact compactCoordinate_basePoint_zero
+  · exact compactCoordinate_basePoint_one
+
+private theorem planeCoords_map_zero : planeCoords 0 = 0 := by
+  funext i; fin_cases i <;> simp
+
+private theorem coneSquare_self (c : ℂ) : c ∈ coneSquare c := by
+  change ‖planeCoords (c - c)‖ < 1 / 2
+  rw [sub_self, planeCoords_map_zero, norm_zero]
+  norm_num
+
+private theorem nativePoints_mem (i : Fin 3) : nativePoints i ∈ nativeDisc i := by
+  change compactCoordinate (nativePoints i) ∈ nativeDiscModel i
+  rw [compactCoordinate_nativePoints]
+  fin_cases i
+  · exact Set.mem_insert _ _
+  · exact ⟨0, coneSquare_self 0, rfl⟩
+  · exact ⟨1, coneSquare_self 1, rfl⟩
+
+private theorem coneFinite_self (c : ℂ) : coneFinite c c = 0 := by
+  simp [coneFinite, planeCoords_map_zero]
+
+private theorem nativeChart_point (i : Fin 3) : nativeChart i ⟨nativePoints i, nativePoints_mem i⟩ = 0 := by
+  fin_cases i
+  · rfl
+  · change coneDiscChart 0 ⟨compactCoordinate (nativePoints 1), _⟩ = 0
+    have h : compactCoordinate (nativePoints 1) = ((0 : ℂ) : OnePoint ℂ) :=
+      compactCoordinate_nativePoints 1
+    simp only [h]
+    rw [coneDiscChart_coe 0 0 _ (coneSquare_self 0), coneFinite_self]
+  · change coneDiscChart 1 ⟨compactCoordinate (nativePoints 2), _⟩ = 0
+    have h : compactCoordinate (nativePoints 2) = ((1 : ℂ) : OnePoint ℂ) :=
+      compactCoordinate_nativePoints 2
+    simp only [h]
+    rw [coneDiscChart_coe 1 1 _ (coneSquare_self 1), coneFinite_self]
+
+/-- A point of a square around `0` or `1` lies at real-part distance `< 1/2`. -/
+private theorem coneSquare_iff (c w : ℂ) : w ∈ coneSquare c ↔ |w.im - c.im| < 1 / 2 ∧ |w.re - c.re| < 1 / 2 := by
+  change ‖planeCoords (w - c)‖ < 1 / 2 ↔ _
+  rw [planeCoords_norm_lt_iff _ (by norm_num)]
+  simp
+
+private theorem cuspExterior_iff (w : ℂ) :
+    w ∈ cuspExterior ↔ 1 < |w.im| ∨ 1 < |w.re - 1 / 2| := by
+  change 1 < ‖planeCoords (w - 1 / 2)‖ ↔ _
+  rw [← not_le, pi_norm_le_iff_of_nonneg (by norm_num : (0 : ℝ) ≤ 1)]
+  simp only [Fin.forall_fin_two, planeCoords_zero, planeCoords_one, Complex.sub_im,
+    Complex.sub_re, Real.norm_eq_abs, not_and_or, not_le]
+  norm_num
+
+private theorem nativeDiscModel_disjoint :
+    Pairwise (fun i j : Fin 3 => Disjoint (nativeDiscModel i) (nativeDiscModel j)) := by
+  have hcc : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 0 → False := fun w h1 h2 => by
+    rw [cuspExterior_iff] at h1
+    rw [coneSquare_iff] at h2
+    simp only [Complex.zero_im, Complex.zero_re, sub_zero] at h2
+    obtain ⟨h2i, h2r⟩ := h2
+    rw [abs_lt] at h2r h2i
+    rcases h1 with h | h
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
+  have hc1 : ∀ w : ℂ, w ∈ cuspExterior → w ∈ coneSquare 1 → False := fun w h1 h2 => by
+    rw [cuspExterior_iff] at h1
+    rw [coneSquare_iff] at h2
+    simp only [Complex.one_im, Complex.one_re, sub_zero] at h2
+    obtain ⟨h2i, h2r⟩ := h2
+    rw [abs_lt] at h2r h2i
+    rcases h1 with h | h
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2i.1, h2i.2]
+    · rcases lt_abs.mp h with h' | h' <;> linarith [h2r.1, h2r.2]
+  have h01 : ∀ w : ℂ, w ∈ coneSquare 0 → w ∈ coneSquare 1 → False := fun w h1 h2 => by
+    rw [coneSquare_iff] at h1 h2
+    simp only [Complex.zero_im, Complex.zero_re, Complex.one_im, Complex.one_re, sub_zero] at h1 h2
+    have a := abs_lt.mp h1.2
+    have b := abs_lt.mp h2.2
+    linarith [a.2, b.1]
+  have hinf : ∀ (c : ℂ) (y : OnePoint ℂ), y ∈ cuspModelDisc → y ∈ ((↑) '' coneSquare c : Set _) →
+      ∃ w : ℂ, w ∈ cuspExterior ∧ w ∈ coneSquare c := by
+    rintro c y (rfl | ⟨w, hw, rfl⟩) ⟨v, hv, hvy⟩
+    · exact absurd hvy (OnePoint.coe_ne_infty v)
+    · exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
+  have hfin : ∀ (c d : ℂ) (y : OnePoint ℂ), y ∈ ((↑) '' coneSquare c : Set _) →
+      y ∈ ((↑) '' coneSquare d : Set _) → ∃ w : ℂ, w ∈ coneSquare c ∧ w ∈ coneSquare d := by
+    rintro c d y ⟨w, hw, rfl⟩ ⟨v, hv, hvy⟩
+    exact ⟨w, hw, OnePoint.coe_injective hvy ▸ hv⟩
+  intro i j hij
+  rw [Set.disjoint_left]
+  intro y hi hj
+  fin_cases i <;> fin_cases j <;> simp at hij
+  · obtain ⟨w, h1, h2⟩ := hinf 0 y hi hj; exact hcc w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 1 y hi hj; exact hc1 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 0 y hj hi; exact hcc w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hi hj; exact h01 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hinf 1 y hj hi; exact hc1 w h1 h2
+  · obtain ⟨w, h1, h2⟩ := hfin 0 1 y hj hi; exact h01 w h1 h2
+
+private theorem nativeDisc_disjoint : Pairwise (fun i j : Fin 3 => Disjoint (nativeDisc i) (nativeDisc j)) := by
+  intro i j hij
+  rw [disjoint_iff, ← SetLike.coe_set_eq]
+  simp only [Opens.coe_inf, Opens.coe_bot]
+  exact (Set.disjoint_iff_inter_eq_empty.mp ((nativeDiscModel_disjoint hij).preimage _))
+
+/-! ### Regular points in the discs -/
+
+private theorem mem_nativeDisc_regular (i : Fin 3) (u : regularOpen) :
+    u.val ∈ nativeDisc i ↔ ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ planarDisc i := by
+  change compactCoordinate u.val ∈ nativeDiscModel i ↔ _
+  rw [compactCoordinate_regular]
+  fin_cases i
+  · change _ ∈ insert ∞ _ ↔ _
+    simp [planarDisc]
+  · simp [nativeDiscModel, planarDisc]
+  · simp [nativeDiscModel, planarDisc]
+
+private theorem nativeChart_regular (i : Fin 3) (u : regularOpen) (hu : u.val ∈ nativeDisc i) :
+    nativeChart i ⟨u.val, hu⟩ = planarChart i ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) := by
+  have hw := (mem_nativeDisc_regular i u).mp hu
+  have hc := compactCoordinate_regular u
+  fin_cases i
+  · change cuspModelChart ⟨compactCoordinate u.val, hu⟩ = _
+    simp only [hc]
+    rfl
+  · change coneDiscChart 0 ⟨compactCoordinate u.val, hu⟩ = _
+    simp only [hc]
+    exact coneDiscChart_coe 0 _ _ hw
+  · change coneDiscChart 1 ⟨compactCoordinate u.val, hu⟩ = _
+    simp only [hc]
+    exact coneDiscChart_coe 1 _ _ hw
+
+/-! ### The cofinal small discs -/
+
+/-- The small disc `‖χᵢ‖ < 1/(n+1)` of the `i`-th chart. -/
+private def nativeSmallDisc (i : Fin 3) (n : ℕ) : Opens CompactBaseCat :=
+  ⟨Subtype.val '' (nativeChart i ⁻¹' Metric.ball 0 (1 / ((n : ℝ) + 1))),
+    (nativeDisc i).isOpen.isOpenMap_subtype_val _
+      (Metric.isOpen_ball.preimage (nativeChart i).continuous)⟩
+
+private theorem mem_nativeSmallDisc (i : Fin 3) (n : ℕ) (x : nativeDisc i) :
+    x.val ∈ nativeSmallDisc i n ↔ ‖nativeChart i x‖ < 1 / ((n : ℝ) + 1) := by
+  constructor
+  · rintro ⟨y, hy, hyx⟩
+    rw [← Subtype.ext hyx]
+    simpa [mem_ball_zero_iff] using hy
+  · intro h
+    exact ⟨x, by simpa [mem_ball_zero_iff] using h, rfl⟩
+
+private theorem nativeSmallDisc_le (i : Fin 3) (n : ℕ) : nativeSmallDisc i n ≤ nativeDisc i := by
+  rintro _ ⟨y, -, rfl⟩
+  exact y.2
+
+private theorem nativeSmallDisc_mem (i : Fin 3) (n : ℕ) : nativePoints i ∈ nativeSmallDisc i n := by
+  refine (mem_nativeSmallDisc i n ⟨_, nativePoints_mem i⟩).mpr ?_
+  rw [nativeChart_point, norm_zero]
+  positivity
+
+private theorem nativeSmallDisc_antitone (i : Fin 3) : Antitone (nativeSmallDisc i) := by
+  intro n m hnm x hx
+  have hxD := nativeSmallDisc_le i m hx
+  have h := (mem_nativeSmallDisc i m ⟨x, hxD⟩).mp hx
+  refine (mem_nativeSmallDisc i n ⟨x, hxD⟩).mpr (lt_of_lt_of_le h ?_)
+  gcongr
+
+private theorem nativeSmallDisc_cofinal (i : Fin 3) (V : Opens CompactBaseCat) (hV : nativePoints i ∈ V) :
+    ∃ n, nativeSmallDisc i n ≤ V := by
+  let W : Set (Fin 2 → ℝ) := (nativeChart i).symm ⁻¹' (Subtype.val ⁻¹' (V : Set CompactBase))
+  have hW : IsOpen W := (V.isOpen.preimage continuous_subtype_val).preimage
+    (nativeChart i).symm.continuous
+  have h0 : (0 : Fin 2 → ℝ) ∈ W := by
+    change ((nativeChart i).symm 0).val ∈ V
+    rw [← nativeChart_point i, Homeomorph.symm_apply_apply]
+    exact hV
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hW 0 h0
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
+  refine ⟨n, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  have hyW : nativeChart i y ∈ W := hball (Metric.ball_subset_ball hn.le hy)
+  change ((nativeChart i).symm (nativeChart i y)).val ∈ V at hyW
+  rwa [Homeomorph.symm_apply_apply] at hyW
+
+private theorem mem_nativeSmallDisc_regular (i : Fin 3) (n : ℕ) (u : regularOpen) :
+    u.val ∈ nativeSmallDisc i n ↔
+      ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ planarDisc i ∧
+        ‖planarChart i ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ)‖ < 1 / ((n : ℝ) + 1) := by
+  constructor
+  · intro h
+    have hD := nativeSmallDisc_le i n h
+    refine ⟨(mem_nativeDisc_regular i u).mp hD, ?_⟩
+    rw [← nativeChart_regular i u hD]
+    exact (mem_nativeSmallDisc i n ⟨_, hD⟩).mp h
+  · rintro ⟨hD, h⟩
+    have hD' := (mem_nativeDisc_regular i u).mpr hD
+    refine (mem_nativeSmallDisc i n ⟨_, hD'⟩).mpr ?_
+    rwa [nativeChart_regular i u hD']
+
+/-! ### Sectors at the cone points -/
+
+private theorem continuousOn_coneFinite (c : ℂ) : ContinuousOn (coneFinite c) (coneSquare c) := by
+  rw [continuousOn_iff_continuous_restrict]
+  exact (coneModelChart c).continuous
+
+/-- The part of the square at `c` whose chart value lies in `T`. -/
+private def coneSet (c : ℂ) (T : Set (Fin 2 → ℝ)) : Set ℂ := coneSquare c ∩ coneFinite c ⁻¹' T
+
+private theorem isOpen_coneSet (c : ℂ) {T : Set (Fin 2 → ℝ)} (hT : IsOpen T) : IsOpen (coneSet c T) :=
+  (continuousOn_coneFinite c).isOpen_inter_preimage (isOpen_coneSquare c) hT
+
+/-- The chart identifies `coneSet c T` with `T`. -/
+private def coneSetHomeo (c : ℂ) (T : Set (Fin 2 → ℝ)) : coneSet c T ≃ₜ T where
+  toFun w := ⟨coneFinite c w, w.2.2⟩
+  invFun x := ⟨((coneModelChart c).symm x : ℂ), ((coneModelChart c).symm x).2, by
+    change coneFinite c _ ∈ T
+    rw [← coneModelChart_eq, Homeomorph.apply_symm_apply]
+    exact x.2⟩
+  left_inv w := by
+    apply Subtype.ext
+    change (((coneModelChart c).symm (coneModelChart c ⟨w.1, w.2.1⟩)) : ℂ) = w.1
+    rw [Homeomorph.symm_apply_apply]
+  right_inv x := by
+    apply Subtype.ext
+    show coneFinite c (((coneModelChart c).symm x.1 : coneSquare c) : ℂ) = x.1
+    rw [← coneModelChart_eq, Homeomorph.apply_symm_apply]
+  continuous_toFun := by
+    refine Continuous.subtype_mk (f := fun w : coneSet c T => coneFinite c w) ?_ _
+    exact (continuousOn_coneFinite c).comp_continuous continuous_subtype_val (fun w => w.2.1)
+  continuous_invFun := by
+    refine Continuous.subtype_mk (f := fun x : T => (((coneModelChart c).symm x.1 : coneSquare c) : ℂ))
+      ?_ _
+    exact continuous_subtype_val.comp ((coneModelChart c).symm.continuous.comp continuous_subtype_val)
+
+private theorem isConnected_coneSet (c : ℂ) (T : Set (Fin 2 → ℝ)) [ConnectedSpace T] :
+    IsConnected (coneSet c T) := by
+  have : ConnectedSpace (coneSet c T) :=
+    (coneSetHomeo c T).symm.surjective.connectedSpace (coneSetHomeo c T).symm.continuous
+  exact isConnected_iff_connectedSpace.mpr this
+
+/-- On the square the chart is a positive multiple of the centered coordinates. -/
+private theorem coneFinite_eq (c w : ℂ) (hw : w ∈ coneSquare c) :
+    ∃ t : ℝ, 0 < t ∧ coneFinite c w = t • planeCoords (w - c) :=
+  ⟨_, ballHomeo_scale_pos (1 / 2) (by norm_num) ⟨planeCoords (w - c), by
+    rw [mem_ball_zero_iff]; exact hw⟩, rfl⟩
+
+private theorem coneFinite_zero_pos_iff (c w : ℂ) (hw : w ∈ coneSquare c) :
+    0 < coneFinite c w 0 ↔ c.im < w.im := by
+  obtain ⟨t, ht, he⟩ := coneFinite_eq c w hw
+  rw [he, Pi.smul_apply, smul_eq_mul, planeCoords_zero, Complex.sub_im]
+  constructor
+  · intro h; nlinarith [(pos_iff_pos_of_mul_pos h).mp ht]
+  · intro h; exact mul_pos ht (by linarith)
+
+private theorem coneFinite_zero_neg_iff (c w : ℂ) (hw : w ∈ coneSquare c) :
+    coneFinite c w 0 < 0 ↔ w.im < c.im := by
+  obtain ⟨t, ht, he⟩ := coneFinite_eq c w hw
+  rw [he, Pi.smul_apply, smul_eq_mul, planeCoords_zero, Complex.sub_im]
+  constructor
+  · intro h
+    by_contra hc
+    have hc' := not_lt.mp hc
+    nlinarith
+  · intro h; exact mul_neg_of_pos_of_neg ht (by linarith)
+
+private theorem coneFinite_one_neg_iff (c w : ℂ) (hw : w ∈ coneSquare c) :
+    coneFinite c w 1 < 0 ↔ w.re < c.re := by
+  obtain ⟨t, ht, he⟩ := coneFinite_eq c w hw
+  rw [he, Pi.smul_apply, smul_eq_mul, planeCoords_one, Complex.sub_re]
+  constructor
+  · intro h
+    by_contra hc
+    have hc' := not_lt.mp hc
+    nlinarith
+  · intro h; exact mul_neg_of_pos_of_neg ht (by linarith)
+
+private theorem coneFinite_one_pos_iff (c w : ℂ) (hw : w ∈ coneSquare c) :
+    0 < coneFinite c w 1 ↔ c.re < w.re := by
+  obtain ⟨t, ht, he⟩ := coneFinite_eq c w hw
+  rw [he, Pi.smul_apply, smul_eq_mul, planeCoords_one, Complex.sub_re]
+  constructor
+  · intro h
+    by_contra hc
+    have hc' := not_lt.mp hc
+    nlinarith
+  · intro h; exact mul_pos ht (by linarith)
+
+private theorem coneFinite_one_ne_iff (c w : ℂ) (hw : w ∈ coneSquare c) :
+    coneFinite c w 1 ≠ 0 ↔ w.re ≠ c.re := by
+  constructor
+  · intro h he
+    rcases lt_or_gt_of_ne h with h' | h'
+    · exact absurd he ((coneFinite_one_neg_iff c w hw).mp h').ne
+    · exact absurd he ((coneFinite_one_pos_iff c w hw).mp h').ne'
+  · intro h
+    rcases lt_or_gt_of_ne h with h' | h'
+    · exact ((coneFinite_one_neg_iff c w hw).mpr h').ne
+    · exact ((coneFinite_one_pos_iff c w hw).mpr h').ne'
+
+private theorem coneFinite_eq_zero_iff (c w : ℂ) (hw : w ∈ coneSquare c) : coneFinite c w = 0 ↔ w = c := by
+  constructor
+  · intro h
+    have h' : coneModelChart c ⟨w, hw⟩ = coneModelChart c ⟨c, coneSquare_self c⟩ := by
+      rw [coneModelChart_eq, coneModelChart_eq, h, coneFinite_self]
+    exact congrArg Subtype.val ((coneModelChart c).injective h')
+  · rintro rfl
+    exact coneFinite_self w
+
+/-- A point of the plane is `0` or `1`, or it lies in the twice-punctured plane. -/
+private theorem coneSquare_ne (c w : ℂ) (hc : c = 0 ∨ c = 1) (hw : w ∈ coneSquare c) (hwc : w ≠ c) :
+    w ≠ 0 ∧ w ≠ 1 := by
+  rw [coneSquare_iff] at hw
+  have hr := abs_lt.mp hw.2
+  rcases hc with rfl | rfl
+  · refine ⟨hwc, fun h => ?_⟩
+    rw [h] at hr
+    norm_num at hr
+  · refine ⟨fun h => ?_, hwc⟩
+    rw [h] at hr
+    norm_num at hr
+
+/-- The two sectors of the small punctured disc of radius `r` at `c`. -/
+private def coneSector (c : ℂ) (r : ℝ) (s : Fin 2) : Set ℂ := coneSet c (radialSector r s)
+
+/-- The two overlap pieces of the sectors at `c`. -/
+private def coneOverlap (c : ℂ) (r : ℝ) (e : Fin 2) : Set ℂ := coneSet c (radialSectorOverlap r e)
+
+private theorem coneSet_ne_zero (c : ℂ) (T : Set (Fin 2 → ℝ)) (hT : ∀ x ∈ T, x ≠ 0) (w : ℂ)
+    (hw : w ∈ coneSet c T) : w ≠ c := fun h =>
+  hT _ hw.2 ((coneFinite_eq_zero_iff c w hw.1).mpr h)
+
+private theorem radialSector_ne_zero (r : ℝ) (s : Fin 2) (x : Fin 2 → ℝ) (hx : x ∈ radialSector r s) :
+    x ≠ 0 := by
+  fin_cases s
+  · have h := (radialSector_cover r).subset (Or.inl hx)
+    exact h.2
+  · have h := (radialSector_cover r).subset (Or.inr hx)
+    exact h.2
+
+private theorem radialSectorOverlap_ne_zero (r : ℝ) (e : Fin 2) (x : Fin 2 → ℝ)
+    (hx : x ∈ radialSectorOverlap r e) : x ≠ 0 := by
+  have hcov : (radialSectorOverlap r e : Set (Fin 2 → ℝ)) ⊆ radialSector r 0 := by
+    have := (radialSectorOverlap_cover r).le
+    intro y hy
+    have : y ∈ radialSectorOverlap r 0 ⊔ radialSectorOverlap r 1 := by
+      fin_cases e
+      · exact Or.inl hy
+      · exact Or.inr hy
+    exact ((radialSectorOverlap_cover r).le this).1
+  exact radialSector_ne_zero r 0 x (hcov hx)
+
+/-! ### Sectors at the cusp -/
+
+private theorem lt_norm_planeCoords_iff (R : ℝ) (hR : 0 ≤ R) (w : ℂ) :
+    R < ‖planeCoords (w - 1 / 2)‖ ↔ R < |w.im| ∨ R < |w.re - 1 / 2| := by
+  rw [← not_le, pi_norm_le_iff_of_nonneg hR]
+  simp only [Fin.forall_fin_two, planeCoords_zero, planeCoords_one, Complex.sub_im,
+    Complex.sub_re, Real.norm_eq_abs, not_and_or, not_le]
+  norm_num
+
+/-- The radius function `‖w - 1/2‖_∞` at the cusp. -/
+private abbrev cuspRadius (w : ℂ) : ℝ := ‖planeCoords (w - 1 / 2)‖
+
+private theorem continuous_cuspRadius : Continuous cuspRadius :=
+  continuous_norm.comp (centeredCoords (1 / 2)).continuous
+
+/-- The two main sectors at the cusp outside the square of radius `R`: the complements of the
+lower, respectively upper, closed half-strips over `[0, 1]`. -/
+private def cuspSector (R : ℝ) : Fin 2 → Set ℂ :=
+  ![{w | R < cuspRadius w ∧ (1 < w.re ∨ w.re < 0 ∨ 0 < w.im)},
+    {w | R < cuspRadius w ∧ (1 < w.re ∨ w.re < 0 ∨ w.im < 0)}]
+
+/-- The two overlap pieces at the cusp: to the right of `1` and to the left of `0`. -/
+private def cuspOverlap (R : ℝ) : Fin 2 → Set ℂ :=
+  ![{w | R < cuspRadius w ∧ 1 < w.re}, {w | R < cuspRadius w ∧ w.re < 0}]
+
+private theorem isOpen_cuspSector (R : ℝ) (s : Fin 2) : IsOpen (cuspSector R s) := by
+  have hR : IsOpen {w : ℂ | R < cuspRadius w} := isOpen_lt continuous_const continuous_cuspRadius
+  have h1 : IsOpen {w : ℂ | 1 < w.re} := isOpen_lt continuous_const Complex.continuous_re
+  have h2 : IsOpen {w : ℂ | w.re < 0} := isOpen_lt Complex.continuous_re continuous_const
+  fin_cases s
+  · exact hR.inter (h1.union (h2.union (isOpen_lt continuous_const Complex.continuous_im)))
+  · exact hR.inter (h1.union (h2.union (isOpen_lt Complex.continuous_im continuous_const)))
+
+private theorem isOpen_cuspOverlap (R : ℝ) (e : Fin 2) : IsOpen (cuspOverlap R e) := by
+  have hR : IsOpen {w : ℂ | R < cuspRadius w} := isOpen_lt continuous_const continuous_cuspRadius
+  fin_cases e
+  · exact hR.inter (isOpen_lt continuous_const Complex.continuous_re)
+  · exact hR.inter (isOpen_lt Complex.continuous_re continuous_const)
+
+private theorem cuspRadius_ne (R : ℝ) (hR : 1 ≤ R) (w : ℂ) (hw : R < cuspRadius w) : w ≠ 0 ∧ w ≠ 1 := by
+  constructor <;> rintro rfl <;> rw [lt_norm_planeCoords_iff R (by linarith)] at hw <;>
+    norm_num at hw <;> rcases hw with h | h <;> linarith
+
+private theorem cuspSector_ne (R : ℝ) (hR : 1 ≤ R) (s : Fin 2) (w : ℂ) (hw : w ∈ cuspSector R s) :
+    w ≠ 0 ∧ w ≠ 1 := by
+  fin_cases s <;> exact cuspRadius_ne R hR w hw.1
+
+private theorem cuspOverlap_ne (R : ℝ) (hR : 1 ≤ R) (e : Fin 2) (w : ℂ) (hw : w ∈ cuspOverlap R e) :
+    w ≠ 0 ∧ w ≠ 1 := by
+  fin_cases e <;> exact cuspRadius_ne R hR w hw.1
+
+private theorem cuspSector_mono {R S : ℝ} (h : R ≤ S) (s : Fin 2) : cuspSector S s ⊆ cuspSector R s := by
+  fin_cases s <;> exact fun w hw => ⟨lt_of_le_of_lt h hw.1, hw.2⟩
+
+private theorem cuspOverlap_mono {R S : ℝ} (h : R ≤ S) (e : Fin 2) : cuspOverlap S e ⊆ cuspOverlap R e := by
+  fin_cases e <;> exact fun w hw => ⟨lt_of_le_of_lt h hw.1, hw.2⟩
+
+private theorem cuspSector_cover (R : ℝ) (hR : 1 ≤ R) :
+    cuspSector R 0 ∪ cuspSector R 1 = {w | R < cuspRadius w} := by
+  ext w
+  simp only [cuspSector, Set.mem_union, Set.mem_setOf_eq, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_fin_one]
+  constructor
+  · rintro (h | h) <;> exact h.1
+  · intro h
+    by_cases h1 : 1 < w.re
+    · exact Or.inl ⟨h, Or.inl h1⟩
+    by_cases h2 : w.re < 0
+    · exact Or.inl ⟨h, Or.inr (Or.inl h2)⟩
+    have hre : |w.re - 1 / 2| ≤ 1 / 2 := by
+      rw [abs_le]; constructor <;> linarith [not_lt.mp h1, not_lt.mp h2]
+    have him : R < |w.im| := by
+      rcases (lt_norm_planeCoords_iff R (by linarith) w).mp h with h' | h'
+      · exact h'
+      · linarith
+    rcases lt_or_ge 0 w.im with h3 | h3
+    · exact Or.inl ⟨h, Or.inr (Or.inr h3)⟩
+    · refine Or.inr ⟨h, Or.inr (Or.inr ?_)⟩
+      rw [abs_of_nonpos h3] at him
+      linarith
+
+private theorem cuspOverlap_cover (R : ℝ) :
+    cuspOverlap R 0 ∪ cuspOverlap R 1 = cuspSector R 0 ∩ cuspSector R 1 := by
+  ext w
+  simp only [cuspSector, cuspOverlap, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  constructor
+  · rintro (⟨h, h1⟩ | ⟨h, h1⟩)
+    · exact ⟨⟨h, Or.inl h1⟩, ⟨h, Or.inl h1⟩⟩
+    · exact ⟨⟨h, Or.inr (Or.inl h1)⟩, ⟨h, Or.inr (Or.inl h1)⟩⟩
+  · rintro ⟨⟨h, h0⟩, ⟨-, h1⟩⟩
+    rcases h0 with h0 | h0 | h0
+    · exact Or.inl ⟨h, h0⟩
+    · exact Or.inr ⟨h, h0⟩
+    · rcases h1 with h1 | h1 | h1
+      · exact Or.inl ⟨h, h1⟩
+      · exact Or.inr ⟨h, h1⟩
+      · linarith
+
+private theorem cuspOverlap_disjoint (R : ℝ) : Disjoint (cuspOverlap R 0) (cuspOverlap R 1) := by
+  rw [Set.disjoint_left]
+  rintro w ⟨-, h0⟩ ⟨-, h1⟩
+  change w.re < 0 at h1
+  linarith
+
+private theorem cuspOverlap_le_sector (R : ℝ) (e s : Fin 2) : cuspOverlap R e ⊆ cuspSector R s := by
+  intro w hw
+  have := (cuspOverlap_cover R).subset (show w ∈ cuspOverlap R 0 ∪ cuspOverlap R 1 by
+    fin_cases e
+    · exact Or.inl hw
+    · exact Or.inr hw)
+  fin_cases s
+  · exact this.1
+  · exact this.2
+
+/-! ### Connectedness of the cusp sectors -/
+
+private theorem isConnected_halfPlane_im_gt (R : ℝ) : IsConnected {w : ℂ | R < w.im} :=
+  ⟨⟨(R + 1) * Complex.I, by simp⟩, (convex_halfSpace_gt Complex.imLm.isLinear R).isPreconnected⟩
+
+private theorem isConnected_halfPlane_im_lt (R : ℝ) : IsConnected {w : ℂ | w.im < R} :=
+  ⟨⟨(R - 1) * Complex.I, by simp⟩, (convex_halfSpace_lt Complex.imLm.isLinear R).isPreconnected⟩
+
+private theorem isConnected_halfPlane_re_gt (R : ℝ) : IsConnected {w : ℂ | R < w.re} :=
+  ⟨⟨((R + 1 : ℝ) : ℂ), by simp⟩, (convex_halfSpace_gt Complex.reLm.isLinear R).isPreconnected⟩
+
+private theorem isConnected_halfPlane_re_lt (R : ℝ) : IsConnected {w : ℂ | w.re < R} :=
+  ⟨⟨((R - 1 : ℝ) : ℂ), by simp⟩, (convex_halfSpace_lt Complex.reLm.isLinear R).isPreconnected⟩
+
+private theorem isConnected_quadrant (A B : ℝ) (σ τ : Bool) :
+    IsConnected {w : ℂ | (if σ then A < w.im else w.im < A) ∧ (if τ then B < w.re else w.re < B)} := by
+  refine ⟨?_, ?_⟩
+  · refine ⟨((if τ then B + 1 else B - 1 : ℝ) : ℂ) + ((if σ then A + 1 else A - 1 : ℝ) : ℂ) * Complex.I, ?_⟩
+    cases σ <;> cases τ <;> simp
+  · apply Convex.isPreconnected
+    refine Convex.inter ?_ ?_
+    · cases σ
+      · exact convex_halfSpace_lt Complex.imLm.isLinear A
+      · exact convex_halfSpace_gt Complex.imLm.isLinear A
+    · cases τ
+      · exact convex_halfSpace_lt Complex.reLm.isLinear B
+      · exact convex_halfSpace_gt Complex.reLm.isLinear B
+
+
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedTactic false in
+set_option linter.unreachableTactic false in
+private theorem isConnected_cuspSector (R : ℝ) (hR : 1 ≤ R) (s : Fin 2) : IsConnected (cuspSector R s) := by
+  have hR0 : (0 : ℝ) ≤ R := by linarith
+  have hiff := lt_norm_planeCoords_iff R hR0
+  fin_cases s
+  · change IsConnected (cuspSector R 0)
+    have e : cuspSector R 0 = (((({w : ℂ | R < w.im} ∪ {w | R + 1 / 2 < w.re}) ∪
+        {w | w.re < 1 / 2 - R}) ∪
+        {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
+        {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if false then 0 < w.re else w.re < 0)}) := by
+      ext w
+      simp only [cuspSector, Matrix.cons_val_zero, Set.mem_setOf_eq, Set.mem_union, if_true,
+        Bool.false_eq_true, if_false, cuspRadius, hiff]
+      constructor
+      · rintro ⟨h | h, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inl (Or.inl (Or.inl h)))
+          · rcases h' with h' | h' | h'
+            · exact Or.inl (Or.inr ⟨by linarith, h'⟩)
+            · exact Or.inr ⟨by linarith, h'⟩
+            · linarith
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inl (Or.inl (Or.inr (by linarith))))
+          · exact Or.inl (Or.inl (Or.inr (by linarith)))
+      · rintro ((((h | h) | h) | ⟨h, h'⟩) | ⟨h, h'⟩)
+        · exact ⟨Or.inl (lt_of_lt_of_le h (le_abs_self _)), Or.inr (Or.inr (by linarith))⟩
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (le_abs_self _)), Or.inl (by linarith)⟩
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (neg_le_abs _)), Or.inr (Or.inl (by linarith))⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le (by linarith) (neg_le_abs _)), Or.inl h'⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le (by linarith) (neg_le_abs _)), Or.inr (Or.inl h')⟩
+    rw [e]
+    refine IsConnected.union ⟨⟨-(R + 1), -(R + 1)⟩, Or.inl (Or.inr (by simp <;> linarith)),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    refine IsConnected.union ⟨⟨R + 1, -(R + 1)⟩, Or.inl (Or.inr (by simp <;> linarith)),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    refine IsConnected.union ⟨⟨-(R + 1), R + 1⟩, Or.inl (by simp),
+      by simp <;> linarith⟩ ?_ (isConnected_halfPlane_re_lt _)
+    exact IsConnected.union ⟨⟨R + 1, R + 1⟩, by simp, by simp <;> linarith⟩
+      (isConnected_halfPlane_im_gt _) (isConnected_halfPlane_re_gt _)
+  · change IsConnected (cuspSector R 1)
+    have e : cuspSector R 1 = (((({w : ℂ | w.im < -R} ∪ {w | R + 1 / 2 < w.re}) ∪
+        {w | w.re < 1 / 2 - R}) ∪
+        {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
+        {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if false then 0 < w.re else w.re < 0)}) := by
+      ext w
+      simp only [cuspSector, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_setOf_eq,
+        Set.mem_union, if_true, Bool.false_eq_true, if_false, cuspRadius, hiff]
+      constructor
+      · rintro ⟨h | h, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · rcases h' with h' | h' | h'
+            · exact Or.inl (Or.inr ⟨h, h'⟩)
+            · exact Or.inr ⟨h, h'⟩
+            · linarith
+          · exact Or.inl (Or.inl (Or.inl (Or.inl (by linarith))))
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inl (Or.inl (Or.inr (by linarith))))
+          · exact Or.inl (Or.inl (Or.inr (by linarith)))
+      · rintro ((((h | h) | h) | ⟨h, h'⟩) | ⟨h, h'⟩)
+        · exact ⟨Or.inl (lt_of_lt_of_le (by linarith) (neg_le_abs _)), Or.inr (Or.inr (by linarith))⟩
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (le_abs_self _)), Or.inl (by linarith)⟩
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (neg_le_abs _)), Or.inr (Or.inl (by linarith))⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le h (le_abs_self _)), Or.inl h'⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le h (le_abs_self _)), Or.inr (Or.inl h')⟩
+    rw [e]
+    refine IsConnected.union ⟨⟨-(R + 1), R + 1⟩, Or.inl (Or.inr (by simp <;> linarith)),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    refine IsConnected.union ⟨⟨R + 1, R + 1⟩, Or.inl (Or.inr (by simp <;> linarith)),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    refine IsConnected.union ⟨⟨-(R + 1), -(R + 1)⟩, Or.inl (by simp <;> linarith),
+      by simp <;> linarith⟩ ?_ (isConnected_halfPlane_re_lt _)
+    exact IsConnected.union ⟨⟨R + 1, -(R + 1)⟩, by simp <;> linarith, by simp <;> linarith⟩
+      (isConnected_halfPlane_im_lt _) (isConnected_halfPlane_re_gt _)
+
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedTactic false in
+set_option linter.unreachableTactic false in
+private theorem isConnected_cuspOverlap (R : ℝ) (hR : 1 ≤ R) (e : Fin 2) : IsConnected (cuspOverlap R e) := by
+  have hR0 : (0 : ℝ) ≤ R := by linarith
+  have hiff := lt_norm_planeCoords_iff R hR0
+  fin_cases e
+  · change IsConnected (cuspOverlap R 0)
+    have e : cuspOverlap R 0 = ({w : ℂ | R + 1 / 2 < w.re} ∪
+        {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
+        {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if true then 1 < w.re else w.re < 1)} := by
+      ext w
+      simp only [cuspOverlap, Matrix.cons_val_zero, Set.mem_setOf_eq, Set.mem_union, if_true,
+        Bool.false_eq_true, if_false, cuspRadius, hiff]
+      constructor
+      · rintro ⟨h | h, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inr ⟨h, h'⟩)
+          · exact Or.inr ⟨by linarith, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inl (by linarith))
+          · linarith
+      · rintro ((h | ⟨h, h'⟩) | ⟨h, h'⟩)
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (le_abs_self _)), by linarith⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le h (le_abs_self _)), h'⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le (by linarith) (neg_le_abs _)), h'⟩
+    rw [e]
+    refine IsConnected.union ⟨⟨R + 1, -(R + 1)⟩, Or.inl (by simp <;> linarith),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    exact IsConnected.union ⟨⟨R + 1, R + 1⟩, by simp <;> linarith, by simp <;> (try constructor) <;> linarith⟩
+      (isConnected_halfPlane_re_gt _) (isConnected_quadrant _ _ _ _)
+  · change IsConnected (cuspOverlap R 1)
+    have e : cuspOverlap R 1 = ({w : ℂ | w.re < 1 / 2 - R} ∪
+        {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if false then 0 < w.re else w.re < 0)}) ∪
+        {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if false then 0 < w.re else w.re < 0)} := by
+      ext w
+      simp only [cuspOverlap, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_setOf_eq,
+        Set.mem_union, if_true, Bool.false_eq_true, if_false, cuspRadius, hiff]
+      constructor
+      · rintro ⟨h | h, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · exact Or.inl (Or.inr ⟨h, h'⟩)
+          · exact Or.inr ⟨by linarith, h'⟩
+        · rcases lt_abs.mp h with h | h
+          · linarith
+          · exact Or.inl (Or.inl (by linarith))
+      · rintro ((h | ⟨h, h'⟩) | ⟨h, h'⟩)
+        · exact ⟨Or.inr (lt_of_lt_of_le (by linarith) (neg_le_abs _)), by linarith⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le h (le_abs_self _)), h'⟩
+        · exact ⟨Or.inl (lt_of_lt_of_le (by linarith) (neg_le_abs _)), h'⟩
+    rw [e]
+    refine IsConnected.union ⟨⟨-(R + 1), -(R + 1)⟩, Or.inl (by simp <;> linarith),
+      by simp <;> (try constructor) <;> linarith⟩ ?_ (isConnected_quadrant _ _ _ _)
+    exact IsConnected.union ⟨⟨-(R + 1), R + 1⟩, by simp <;> linarith, by simp <;> (try constructor) <;> linarith⟩
+      (isConnected_halfPlane_re_lt _) (isConnected_quadrant _ _ _ _)
+
+/-! ### The sectors of the three punctures in the plane -/
+
+/-- The radius of the `n`-th small disc at the cusp: `‖w - 1/2‖_∞ > n + 2`. -/
+private abbrev cuspRadiusBound (n : ℕ) : ℝ := (n : ℝ) + 2
+
+/-- The two sectors of the `n`-th small punctured disc at the `i`-th puncture, in the plane. -/
+private def planarSector : Fin 3 → ℕ → Fin 2 → Set ℂ
+  | 0, n, s => cuspSector (cuspRadiusBound n) s
+  | 1, n, s => coneSector 0 (1 / ((n : ℝ) + 1)) s
+  | 2, n, s => coneSector 1 (1 / ((n : ℝ) + 1)) s
+
+/-- The two overlap pieces of the sectors, in the plane. -/
+private def planarSectorOverlap : Fin 3 → ℕ → Fin 2 → Set ℂ
+  | 0, n, e => cuspOverlap (cuspRadiusBound n) e
+  | 1, n, e => coneOverlap 0 (1 / ((n : ℝ) + 1)) e
+  | 2, n, e => coneOverlap 1 (1 / ((n : ℝ) + 1)) e
+
+private theorem isOpen_planarSector (i : Fin 3) (n : ℕ) (s : Fin 2) : IsOpen (planarSector i n s) := by
+  fin_cases i
+  · exact isOpen_cuspSector _ s
+  · exact isOpen_coneSet 0 (radialSector _ s).isOpen
+  · exact isOpen_coneSet 1 (radialSector _ s).isOpen
+
+private theorem isOpen_planarSectorOverlap (i : Fin 3) (n : ℕ) (e : Fin 2) :
+    IsOpen (planarSectorOverlap i n e) := by
+  fin_cases i
+  · exact isOpen_cuspOverlap _ e
+  · exact isOpen_coneSet 0 (radialSectorOverlap _ e).isOpen
+  · exact isOpen_coneSet 1 (radialSectorOverlap _ e).isOpen
+
+private theorem one_le_cuspRadiusBound (n : ℕ) : 1 ≤ cuspRadiusBound n := by
+  have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  simp only [cuspRadiusBound]
+  linarith
+
+private theorem planarSector_ne (i : Fin 3) (n : ℕ) (s : Fin 2) (w : ℂ) (hw : w ∈ planarSector i n s) :
+    w ≠ 0 ∧ w ≠ 1 := by
+  fin_cases i
+  · exact cuspSector_ne _ (one_le_cuspRadiusBound n) s w hw
+  · exact coneSquare_ne 0 w (Or.inl rfl) hw.1
+      (coneSet_ne_zero 0 _ (radialSector_ne_zero _ s) w hw)
+  · exact coneSquare_ne 1 w (Or.inr rfl) hw.1
+      (coneSet_ne_zero 1 _ (radialSector_ne_zero _ s) w hw)
+
+private theorem planarSectorOverlap_ne (i : Fin 3) (n : ℕ) (e : Fin 2) (w : ℂ)
+    (hw : w ∈ planarSectorOverlap i n e) : w ≠ 0 ∧ w ≠ 1 := by
+  fin_cases i
+  · exact cuspOverlap_ne _ (one_le_cuspRadiusBound n) e w hw
+  · exact coneSquare_ne 0 w (Or.inl rfl) hw.1
+      (coneSet_ne_zero 0 _ (radialSectorOverlap_ne_zero _ e) w hw)
+  · exact coneSquare_ne 1 w (Or.inr rfl) hw.1
+      (coneSet_ne_zero 1 _ (radialSectorOverlap_ne_zero _ e) w hw)
+
+private theorem isConnected_planarSector (i : Fin 3) (n : ℕ) (s : Fin 2) :
+    IsConnected (planarSector i n s) := by
+  have hr : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+  fin_cases i
+  · exact isConnected_cuspSector _ (one_le_cuspRadiusBound n) s
+  · have := radialSector_connected _ hr s
+    exact isConnected_coneSet 0 _
+  · have := radialSector_connected _ hr s
+    exact isConnected_coneSet 1 _
+
+private theorem isConnected_planarSectorOverlap (i : Fin 3) (n : ℕ) (e : Fin 2) :
+    IsConnected (planarSectorOverlap i n e) := by
+  have hr : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+  fin_cases i
+  · exact isConnected_cuspOverlap _ (one_le_cuspRadiusBound n) e
+  · have := radialSectorOverlap_connected _ hr e
+    exact isConnected_coneSet 0 _
+  · have := radialSectorOverlap_connected _ hr e
+    exact isConnected_coneSet 1 _
+
+private theorem coneSet_mono (c : ℂ) {T T' : Set (Fin 2 → ℝ)} (h : T ⊆ T') : coneSet c T ⊆ coneSet c T' :=
+  fun _ hw => ⟨hw.1, h hw.2⟩
+
+private theorem planarSector_antitone (i : Fin 3) (s : Fin 2) {n m : ℕ} (h : n ≤ m) :
+    planarSector i m s ⊆ planarSector i n s := by
+  have hr : 1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) := by gcongr
+  fin_cases i
+  · exact cuspSector_mono (by simp only [cuspRadiusBound]; gcongr) s
+  · exact coneSet_mono 0 (radialSector_mono hr s)
+  · exact coneSet_mono 1 (radialSector_mono hr s)
+
+private theorem planarSectorOverlap_antitone (i : Fin 3) (e : Fin 2) {n m : ℕ} (h : n ≤ m) :
+    planarSectorOverlap i m e ⊆ planarSectorOverlap i n e := by
+  have hr : 1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) := by gcongr
+  fin_cases i
+  · exact cuspOverlap_mono (by simp only [cuspRadiusBound]; gcongr) e
+  · exact coneSet_mono 0 (radialSectorOverlap_mono hr e)
+  · exact coneSet_mono 1 (radialSectorOverlap_mono hr e)
+
+private theorem coneSet_union (c : ℂ) (T T' : Set (Fin 2 → ℝ)) :
+    coneSet c T ∪ coneSet c T' = coneSet c (T ∪ T') := by
+  ext w
+  simp only [coneSet, Set.mem_union, Set.mem_inter_iff, Set.mem_preimage]
+  tauto
+
+private theorem coneSet_inter (c : ℂ) (T T' : Set (Fin 2 → ℝ)) :
+    coneSet c T ∩ coneSet c T' = coneSet c (T ∩ T') := by
+  ext w
+  simp only [coneSet, Set.mem_inter_iff, Set.mem_preimage]
+  tauto
+
+private theorem planarSectorOverlap_cover (i : Fin 3) (n : ℕ) :
+    planarSectorOverlap i n 0 ∪ planarSectorOverlap i n 1 =
+      planarSector i n 0 ∩ planarSector i n 1 := by
+  fin_cases i
+  · exact cuspOverlap_cover _
+  · change coneSet 0 _ ∪ coneSet 0 _ = coneSet 0 _ ∩ coneSet 0 _
+    rw [coneSet_union, coneSet_inter]
+    have := radialSectorOverlap_cover (1 / ((n : ℝ) + 1))
+    rw [← SetLike.coe_set_eq, Opens.coe_sup, Opens.coe_inf] at this
+    rw [this]
+  · change coneSet 1 _ ∪ coneSet 1 _ = coneSet 1 _ ∩ coneSet 1 _
+    rw [coneSet_union, coneSet_inter]
+    have := radialSectorOverlap_cover (1 / ((n : ℝ) + 1))
+    rw [← SetLike.coe_set_eq, Opens.coe_sup, Opens.coe_inf] at this
+    rw [this]
+
+private theorem planarSectorOverlap_disjoint (i : Fin 3) (n : ℕ) :
+    Disjoint (planarSectorOverlap i n 0) (planarSectorOverlap i n 1) := by
+  fin_cases i
+  · exact cuspOverlap_disjoint _
+  · rw [Set.disjoint_left]
+    intro w h0 h1
+    have := radialSectorOverlap_disjoint (1 / ((n : ℝ) + 1))
+    rw [disjoint_iff, ← SetLike.coe_set_eq, Opens.coe_inf, Opens.coe_bot] at this
+    exact (Set.eq_empty_iff_forall_notMem.mp this) _ ⟨h0.2, h1.2⟩
+  · rw [Set.disjoint_left]
+    intro w h0 h1
+    have := radialSectorOverlap_disjoint (1 / ((n : ℝ) + 1))
+    rw [disjoint_iff, ← SetLike.coe_set_eq, Opens.coe_inf, Opens.coe_bot] at this
+    exact (Set.eq_empty_iff_forall_notMem.mp this) _ ⟨h0.2, h1.2⟩
+
+private theorem planarSectorOverlap_le_sector (i : Fin 3) (n : ℕ) (e s : Fin 2) :
+    planarSectorOverlap i n e ⊆ planarSector i n s := by
+  intro w hw
+  have h := (planarSectorOverlap_cover i n).subset (show w ∈ planarSectorOverlap i n 0 ∪
+      planarSectorOverlap i n 1 by
+    fin_cases e
+    · exact Or.inl hw
+    · exact Or.inr hw)
+  fin_cases s
+  · exact h.1
+  · exact h.2
+
+/-! ### Containment in the slit pieces and the overlap strips -/
+
+/-- The plane set of the slit piece `s`. -/
+private def slitSet (s : Fin 2) : Set ℂ :=
+  if s = 0 then {w | 0 < w.im ∨ (w.re ≠ 0 ∧ w.re ≠ 1)} else {w | w.im < 0 ∨ (w.re ≠ 0 ∧ w.re ≠ 1)}
+
+private theorem mem_slitPiece_iff (s : Fin 2) (z : TwicePuncturedPlane) :
+    z ∈ slitPiece s ↔ z.val ∈ slitSet s := by
+  fin_cases s <;> rfl
+
+/-- The plane set of the overlap strip `k`. -/
+private def stripSet' (k : Fin 3) : Set ℂ :=
+  if k = 0 then {w | w.re < 0} else if k = 1 then {w | 0 < w.re ∧ w.re < 1} else {w | 1 < w.re}
+
+private theorem mem_slitComponent_iff (k : Fin 3) (z : TwicePuncturedPlane) :
+    z ∈ slitComponent k ↔ z.val ∈ stripSet' k := by
+  fin_cases k <;> rfl
+
+private theorem planarSector_le_slitSet (i : Fin 3) (n : ℕ) (s : Fin 2) :
+    planarSector i n s ⊆ slitSet s := by
+  intro w hw
+  fin_cases i
+  · fin_cases s
+    · obtain ⟨-, h | h | h⟩ := hw
+      · exact Or.inr ⟨by linarith, by linarith⟩
+      · exact Or.inr ⟨by linarith, by linarith⟩
+      · exact Or.inl h
+    · obtain ⟨-, h | h | h⟩ := hw
+      · exact Or.inr ⟨by linarith, by linarith⟩
+      · exact Or.inr ⟨by linarith, by linarith⟩
+      · exact Or.inl h
+  all_goals
+    obtain ⟨hsq, hx⟩ := hw
+    have hre := abs_lt.mp ((coneSquare_iff _ w).mp hsq).2
+    simp only [Complex.zero_re, Complex.one_re, sub_zero] at hre
+  · fin_cases s
+    · rcases hx.2 with h | h
+      · exact Or.inl (by simpa using (coneFinite_zero_pos_iff 0 w hsq).mp h)
+      · have h' := (coneFinite_one_ne_iff 0 w hsq).mp h
+        simp only [Complex.zero_re] at h'
+        exact Or.inr ⟨h', by linarith [hre.2]⟩
+    · rcases hx.2 with h | h
+      · exact Or.inl (by simpa using (coneFinite_zero_neg_iff 0 w hsq).mp h)
+      · have h' := (coneFinite_one_ne_iff 0 w hsq).mp h
+        simp only [Complex.zero_re] at h'
+        exact Or.inr ⟨h', by linarith [hre.2]⟩
+  · fin_cases s
+    · rcases hx.2 with h | h
+      · exact Or.inl (by simpa using (coneFinite_zero_pos_iff 1 w hsq).mp h)
+      · have h' := (coneFinite_one_ne_iff 1 w hsq).mp h
+        simp only [Complex.one_re] at h'
+        exact Or.inr ⟨by linarith [hre.1], h'⟩
+    · rcases hx.2 with h | h
+      · exact Or.inl (by simpa using (coneFinite_zero_neg_iff 1 w hsq).mp h)
+      · have h' := (coneFinite_one_ne_iff 1 w hsq).mp h
+        simp only [Complex.one_re] at h'
+        exact Or.inr ⟨by linarith [hre.1], h'⟩
+
+private theorem planarSectorOverlap_le_strip (i : Fin 3) (n : ℕ) (e : Fin 2) :
+    planarSectorOverlap i n e ⊆ stripSet' (peripheralEdge i e) := by
+  intro w hw
+  fin_cases i
+  · fin_cases e
+    · exact hw.2
+    · exact hw.2
+  all_goals
+    obtain ⟨hsq, hx⟩ := hw
+    have hre := abs_lt.mp ((coneSquare_iff _ w).mp hsq).2
+    simp only [Complex.zero_re, Complex.one_re, sub_zero] at hre
+  · fin_cases e
+    · have h := (coneFinite_one_neg_iff 0 w hsq).mp hx.2
+      simp only [Complex.zero_re] at h
+      exact h
+    · have h := (coneFinite_one_pos_iff 0 w hsq).mp hx.2
+      simp only [Complex.zero_re] at h
+      exact ⟨h, by linarith [hre.2]⟩
+  · fin_cases e
+    · have h := (coneFinite_one_neg_iff 1 w hsq).mp hx.2
+      simp only [Complex.one_re] at h
+      exact ⟨by linarith [hre.1], h⟩
+    · have h := (coneFinite_one_pos_iff 1 w hsq).mp hx.2
+      simp only [Complex.one_re] at h
+      exact h
+
+private theorem planarSector_cover (i : Fin 3) (n : ℕ) (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) :
+    (w ∈ planarSector i n 0 ∨ w ∈ planarSector i n 1) ↔
+      w ∈ planarDisc i ∧ ‖planarChart i w‖ < 1 / ((n : ℝ) + 1) := by
+  have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+  fin_cases i
+  · change w ∈ cuspSector _ 0 ∨ w ∈ cuspSector _ 1 ↔ w ∈ cuspExterior ∧ ‖cuspFinite w‖ < _
+    rw [← Set.mem_union, cuspSector_cover _ (one_le_cuspRadiusBound n)]
+    change cuspRadiusBound n < cuspRadius w ↔ _
+    constructor
+    · intro h
+      have hext : 1 < cuspRadius w := lt_of_le_of_lt (one_le_cuspRadiusBound n) h
+      refine ⟨hext, ?_⟩
+      rw [cuspFinite_norm w hext, one_div_lt_one_div (by linarith) hn]
+      simp only [cuspRadiusBound] at h
+      linarith
+    · rintro ⟨hext, h⟩
+      rw [cuspFinite_norm w hext, one_div_lt_one_div (by change 1 < cuspRadius w at hext; linarith) hn]
+        at h
+      simp only [cuspRadiusBound]
+      linarith
+  all_goals
+    rw [← Set.mem_union]
+  · change w ∈ coneSet 0 _ ∪ coneSet 0 _ ↔ w ∈ coneSquare 0 ∧ ‖coneFinite 0 w‖ < _
+    rw [coneSet_union, radialSector_cover]
+    constructor
+    · rintro ⟨hsq, h, -⟩
+      exact ⟨hsq, h⟩
+    · rintro ⟨hsq, h⟩
+      exact ⟨hsq, h, fun h0 => hw.1 ((coneFinite_eq_zero_iff 0 w hsq).mp h0)⟩
+  · change w ∈ coneSet 1 _ ∪ coneSet 1 _ ↔ w ∈ coneSquare 1 ∧ ‖coneFinite 1 w‖ < _
+    rw [coneSet_union, radialSector_cover]
+    constructor
+    · rintro ⟨hsq, h, -⟩
+      exact ⟨hsq, h⟩
+    · rintro ⟨hsq, h⟩
+      exact ⟨hsq, h, fun h0 => hw.2 ((coneFinite_eq_zero_iff 1 w hsq).mp h0)⟩
+
+/-! ### The native two-open and sector geometry -/
+
+/-- The slit pieces of `B°`. -/
+private abbrev nativePiece (s : Fin 2) : Opens regularOpen := nativeOpen (slitPiece s)
+
+/-- The overlap strips of `B°`. -/
+private abbrev nativeOverlap (k : Fin 3) : Opens regularOpen := nativeOpen (slitComponent k)
+
+/-- The open embedding of an open of `B°` given by a plane set into `ℂ`. -/
+private theorem nativeOpen_isOpenEmbedding (V : Opens TwicePuncturedPlane) :
+    Topology.IsOpenEmbedding (fun u : nativeOpen V => ((nativeFiniteCoordinate u.1 : TwicePuncturedPlane) : ℂ)) := by
+  have h1 : Topology.IsOpenEmbedding (fun z : V => (z.1 : ℂ)) :=
+    ((isOpen_ne.inter isOpen_ne : IsOpen {z : ℂ | z ≠ 0 ∧ z ≠ 1}).isOpenEmbedding_subtypeVal).comp
+      V.isOpen.isOpenEmbedding_subtypeVal
+  exact h1.comp (nativeOpenHomeo V).isOpenEmbedding
+
+private theorem nativeOpen_locallyContractible (V : Opens TwicePuncturedPlane) :
+    LocallyContractibleSpace (nativeOpen V) := by
+  have : StronglyLocallyContractibleSpace ℂ := normedSpaceStronglyLocallyContractible ℂ
+  have := (nativeOpen_isOpenEmbedding V).stronglyLocallyContractibleSpace
+  exact StronglyLocallyContractibleSpace.locallyContractible
+
+/-- The regular-open two-open and sector geometry of the native base. -/
+def nativeTwoOpenParabolicGeometry : TopCat.Sheaf.Parabolic.TwoOpenParabolicGeometry regularOpen where
+  piece := nativePiece
+  cover := by
+    ext u
+    simp only [Opens.coe_sup, Set.mem_union, SetLike.mem_coe, Opens.coe_top, Set.mem_univ, iff_true]
+    have h := slitPiece_cover
+    have hu : nativeFiniteCoordinate u ∈ (slitPiece 0 ⊔ slitPiece 1 : Opens _) := by
+      rw [h]; trivial
+    exact hu
+  contractible s := by
+    have := slitPiece_contractible s
+    exact (nativeOpenHomeo (slitPiece s)).contractibleSpace_iff.mpr this
+  locallyContractible s := nativeOpen_locallyContractible (slitPiece s)
+  metrizable s := (nativeOpen_isOpenEmbedding (slitPiece s)).isEmbedding.metrizableSpace
+  connected s := by
+    have := slitPiece_contractible s
+    have : ContractibleSpace (nativePiece s) :=
+      (nativeOpenHomeo (slitPiece s)).contractibleSpace_iff.mpr this
+    infer_instance
+  overlap := nativeOverlap
+  overlap_le k s := by
+    have h : slitComponent k ≤ slitPiece s := by
+      have hk : slitComponent k ≤ ⨆ k, slitComponent k := le_iSup _ k
+      rw [slitComponent_cover] at hk
+      exact hk.trans (by fin_cases s; exacts [inf_le_left, inf_le_right])
+    exact fun u hu => h hu
+  overlap_cover := by
+    ext u
+    simp only [Opens.coe_iSup, Set.mem_iUnion, SetLike.mem_coe, Opens.coe_inf, Set.mem_inter_iff]
+    have h := congrArg (fun V : Opens TwicePuncturedPlane => nativeFiniteCoordinate u ∈ V)
+      slitComponent_cover
+    simp only [Opens.mem_iSup, Opens.mem_inf, eq_iff_iff] at h
+    exact h
+  overlap_disjoint k l hkl := by
+    change Disjoint (nativeOverlap k) (nativeOverlap l)
+    rw [disjoint_iff, ← SetLike.coe_set_eq]
+    ext u
+    simp only [Opens.coe_inf, Opens.coe_bot, Set.mem_inter_iff, SetLike.mem_coe,
+      Set.mem_empty_iff_false, iff_false, not_and]
+    intro hk hl
+    have h : Disjoint (slitComponent k) (slitComponent l) := slitComponent_disjoint hkl
+    rw [disjoint_iff] at h
+    have : nativeFiniteCoordinate u ∈ (slitComponent k ⊓ slitComponent l : Opens _) := ⟨hk, hl⟩
+    rw [h] at this
+    exact this
+  overlap_connected k := by
+    have := slitComponent_connected k
+    exact (nativeOpenHomeo (slitComponent k)).symm.surjective.connectedSpace
+      (nativeOpenHomeo (slitComponent k)).symm.continuous
+  points := nativePoints
+  points_injective := nativePuncturedBaseData.2.1
+  complement := nativePuncturedBaseData.2.2
+  disc := nativeDisc
+  point_mem := nativePoints_mem
+  disc_disjoint := nativeDisc_disjoint
+  chart := nativeChart
+  chart_point := nativeChart_point
+  smallDisc := nativeSmallDisc
+  smallDisc_le := nativeSmallDisc_le
+  smallDisc_mem := nativeSmallDisc_mem
+  smallDisc_antitone := nativeSmallDisc_antitone
+  smallDisc_chart := mem_nativeSmallDisc
+  smallDisc_cofinal := nativeSmallDisc_cofinal
+  sector i n s := regularPlaneOpen (planarSector i n s) (isOpen_planarSector i n s)
+  sector_le_piece i n s u hu := (mem_slitPiece_iff s _).mpr (planarSector_le_slitSet i n s hu)
+  sector_cover i n := by
+    ext u
+    simp only [Opens.coe_sup, Set.mem_union, SetLike.mem_coe]
+    change _ ∨ _ ↔ u.val ∈ nativeSmallDisc i n
+    rw [mem_nativeSmallDisc_regular]
+    exact planarSector_cover i n _ (nativeFiniteCoordinate u).2
+  sector_connected i n s := connectedSpace_regularPlaneOpen _ _ (planarSector_ne i n s)
+    (isConnected_planarSector i n s)
+  sector_antitone i s _ _ h := regularPlaneOpen_mono _ _ (planarSector_antitone i s h)
+  sectorOverlap i n e := regularPlaneOpen (planarSectorOverlap i n e) (isOpen_planarSectorOverlap i n e)
+  sectorOverlap_le_sector i n e s := regularPlaneOpen_mono _ _ (planarSectorOverlap_le_sector i n e s)
+  sectorOverlap_le_overlap i n e u hu :=
+    (mem_slitComponent_iff _ _).mpr (planarSectorOverlap_le_strip i n e hu)
+  sectorOverlap_cover i n := by
+    ext u
+    simp only [Opens.coe_sup, Opens.coe_inf, Set.mem_union, Set.mem_inter_iff, SetLike.mem_coe]
+    have h := congrArg (fun A : Set ℂ => ((nativeFiniteCoordinate u : TwicePuncturedPlane) : ℂ) ∈ A)
+      (planarSectorOverlap_cover i n)
+    simp only [Set.mem_union, Set.mem_inter_iff, eq_iff_iff] at h
+    exact h
+  sectorOverlap_disjoint i n := by
+    rw [disjoint_iff, ← SetLike.coe_set_eq]
+    ext u
+    simp only [Opens.coe_inf, Opens.coe_bot, Set.mem_inter_iff, SetLike.mem_coe,
+      Set.mem_empty_iff_false, iff_false, not_and]
+    exact fun h0 h1 => Set.disjoint_left.mp (planarSectorOverlap_disjoint i n) h0 h1
+  sectorOverlap_connected i n e := connectedSpace_regularPlaneOpen _ _ (planarSectorOverlap_ne i n e)
+    (isConnected_planarSectorOverlap i n e)
+  sectorOverlap_antitone i e _ _ h := regularPlaneOpen_mono _ _ (planarSectorOverlap_antitone i e h)
+
+theorem nativeTwoOpenParabolicGeometry_piece (s : Fin 2) :
+    nativeTwoOpenParabolicGeometry.piece s =
+      (Opens.map (TopCat.ofHom ⟨nativeFiniteCoordinate, nativeFiniteCoordinate.continuous⟩)).obj
+        (TopCat.Sheaf.Parabolic.slitPiece s) :=
+  rfl
+
+theorem nativeTwoOpenParabolicGeometry_points :
+    nativeTwoOpenParabolicGeometry.points = ![cuspPoint, FinitePoint.Charts.basePoint 0, FinitePoint.Charts.basePoint 1] :=
+  rfl
+
+end Center.Native.Homology

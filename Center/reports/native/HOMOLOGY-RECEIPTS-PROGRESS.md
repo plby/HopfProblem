@@ -101,3 +101,21 @@ No boundary was returned to Stage 5 or Stages 1–3.
 - N09ak needed the path-cover principal-covering theorem, private in
   `Lib/Geometry/Complex/Surface/Covering.lean`; `prependAction` was made public and a public
   wrapper `RiemannSurface.isQuotientCoveringMap_pathCoverProjection` added (no proof term changed).
+
+## Parabolic finite-cover data — 2026-11-09T11:40:00+01:00
+
+Seat `stage6-homology-parabolic`, branch `seat/stage6-homology-parabolic`, base
+`647e3d29` (seat/stage6-parabolic-criterion: center/native `124e5180` + the landed FREE
+criterion). Records HR N09aab, N09aac, N09aaa, N18b, N19 (H16). Ledger hashes seen at start:
+HR `d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c`,
+FP `2df8bf9560b5cb817466d963305116b79fa23c58cba253bdff98d094302b78ff` (the brief's GO hashes
+`c1499f23…`/`dbce6872…` are superseded by the fixed-cut amendment in progress; the records
+N09aab/N09aac/N09aaa/N18b/N19 were read in the current files).
+Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac/N09aaa) and H16.
+
+- Done: H09-N09aab — `nativeFiniteCoordinate`, `nativeTwoOpenParabolicGeometry`,
+  `nativeTwoOpenParabolicGeometry_piece`, `nativeTwoOpenParabolicGeometry_points`
+  (Center/Native/HomologyApplication.lean; private helpers for the square charts, the chart at
+  the cusp in `ℂ ∪ {∞}`, the radial sectors at the cone points and the main sectors at the cusp).
+- In progress: H09-N09aac (coefficients, gauge, matrix identities).
+- Next: H09-N09aaa, N18b registration, H16.

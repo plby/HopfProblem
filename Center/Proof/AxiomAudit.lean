@@ -6052,6 +6052,15 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09aq) -/
 #check @Center.Native.Homology.nativeParabolicCoefficientAction
 #print axioms Center.Native.Homology.nativeParabolicCoefficientAction
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aab) -/
+#check @Center.Native.Homology.nativeFiniteCoordinate
+#print axioms Center.Native.Homology.nativeFiniteCoordinate
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry_piece
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry_piece
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry_points
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry_points
 /-! ## `Center.Native.HomologyReceipts` (homology receipts N22) -/
 #check @Center.Native.Homology.totalCohomologyAddEquiv_zero
 #print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero
