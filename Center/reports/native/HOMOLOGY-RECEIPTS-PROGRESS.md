@@ -149,13 +149,15 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `PeripheralWitness`), annulus points on the witness circles, `cᵢ` = minus the winding number
   (bijective: `Dᵢ ∩ B°` is homeomorphic to the punctured plane by the chart, so its `π₁` is cyclic,
   and the witness circle winds once).
-- Done: H09-N09ap — `nativeParabolicMonodromy_eq` (this commit): reduced along the base
+- Done: H09-N09ap — `nativeParabolicMonodromy_eq` (f659bb13): reduced along the base
   homeomorphism (`deckMonodromyHom_homeomorph_comp`) to the path cover, whose monodromy from the
   base point ends at the path class; for this the private `monodromy_base` of
   Lib/Geometry/Complex/Surface/Covering.lean is exposed by the public wrapper
   `RiemannSurface.pathCover_monodromy_base` (no proof term there changes) (f659bb13).
-- Done: H09-N09ar — `nativeParabolicCoefficientAction_eq` (this commit; `rfl`).
-- Done: H09-N09at — `nativeParabolicComparisonData`, `nativeParabolicSheafIso` (this commit): the landed
+- Done: H09-N09ar — `nativeParabolicCoefficientAction_eq` (cedfac2e; `rfl`).
+- Done: H09-N09at — `nativeParabolicComparisonData`, `nativeParabolicSheafIso` (8a8f1bde): the landed
   regular comparison data pulled back along `q` (landed `StalkComparisonData.pullback`), then
   `hom_isIso` with the landed stalk isomorphisms at `q(v)`.
-- Next: H09-N09au.
+- Done: H09-N09au — `nativeParabolicSheafIso_stalk` (this commit): the landed
+  `stalkFunctorMap_comp_stalkEvaluation` for the pulled-back data.
+- Next: H09-N09av.

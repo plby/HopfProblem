@@ -6760,3 +6760,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeParabolicComparisonData
 #check @Center.Native.Homology.nativeParabolicSheafIso
 #print axioms Center.Native.Homology.nativeParabolicSheafIso
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09au) -/
+#check @Center.Native.Homology.nativeParabolicSheafIso_stalk
+#print axioms Center.Native.Homology.nativeParabolicSheafIso_stalk

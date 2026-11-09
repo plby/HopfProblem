@@ -3591,4 +3591,18 @@ def nativeParabolicSheafIso (n : ℕ) :
   haveI := (nativeParabolicComparisonData n).hom_isIso
   asIso (nativeParabolicComparisonData n).hom
 
+/-! ### Stalk and restriction compatibility of the coefficient-sheaf isomorphism (textbook P018l, P018m) -/
+
+/-- Evaluation at `v` of the stalk of `ε` at `p(v)` is the regular stalk comparison at `q(v)`,
+equation (18l). -/
+theorem nativeParabolicSheafIso_stalk (n : ℕ) (v : NativeParabolicCover) :
+    (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (nativeParabolicProjection v)).map
+      (nativeParabolicSheafIso n).hom.hom ≫
+      PrincipalCoverLocalSystem.stalkEvaluation (M := TorusCohomology (n + 1))
+        nativeParabolicProjection nativeParabolicCovering v =
+    eqToHom (congrArg (fun y => (RegularSheaf 0 n).presheaf.stalk y)
+      (congrFun nativeIntermediate_over v).symm) ≫
+      stalkMap 0 n (PeriodConvention.regularIntermediate nativeMarkingBasepoint v) :=
+  (nativeParabolicComparisonData n).stalkFunctorMap_comp_stalkEvaluation v
+
 end Center.Native.Homology
