@@ -17445,3 +17445,137 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.AffineQuotient.deckOrbitMap_smooth
 #check @RealizationFunctor.AffineQuotient.finiteChart_smooth_specialization
 #print axioms RealizationFunctor.AffineQuotient.finiteChart_smooth_specialization
+
+/-! ## `Lib.Geometry.Complex.Cusp.LogarithmicEstimate`, `Lib.Geometry.Manifold.Toric.MarkedRealization` (realization functor B02) -/
+#check @RealizationFunctor.MarkedRealization.CuspDatum
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum
+#check @RealizationFunctor.MarkedRealization.CuspDatum.mk
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.mk
+#check @RealizationFunctor.MarkedRealization.CuspDatum.affine
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.affine
+#check @RealizationFunctor.MarkedRealization.CuspDatum.factor_free
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.factor_free
+#check @RealizationFunctor.MarkedRealization.CuspDatum.coordinates
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.coordinates
+#check @RealizationFunctor.MarkedRealization.CuspDatum.block
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.block
+#check @RealizationFunctor.MarkedRealization.CuspDatum.unimodular
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.unimodular
+#check @RealizationFunctor.MarkedRealization.CuspDatum.monodromy_block
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.monodromy_block
+#check @RealizationFunctor.MarkedRealization.CuspDatum.fan
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.fan
+#check @RealizationFunctor.MarkedRealization.CuspDatum.fan_block
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.fan_block
+#check @RealizationFunctor.MarkedRealization.CuspDatum.attachment
+#print axioms RealizationFunctor.MarkedRealization.CuspDatum.attachment
+#check @RealizationFunctor.MarkedRealization.primitive_image_eq_kernel
+#print axioms RealizationFunctor.MarkedRealization.primitive_image_eq_kernel
+#check @RealizationFunctor.MarkedRealization.forgetDecoration
+#print axioms RealizationFunctor.MarkedRealization.forgetDecoration
+#check @RealizationFunctor.MarkedRealization.forgetDecoration_value
+#print axioms RealizationFunctor.MarkedRealization.forgetDecoration_value
+#check @RealizationFunctor.MarkedRealization.pureUnits
+#print axioms RealizationFunctor.MarkedRealization.pureUnits
+#check @RealizationFunctor.MarkedRealization.pureAction
+#print axioms RealizationFunctor.MarkedRealization.pureAction
+#check @RealizationFunctor.MarkedRealization.pureAction_apply
+#print axioms RealizationFunctor.MarkedRealization.pureAction_apply
+#check @RealizationFunctor.MarkedRealization.PureCap
+#print axioms RealizationFunctor.MarkedRealization.PureCap
+#check @RealizationFunctor.MarkedRealization.pureHeight
+#print axioms RealizationFunctor.MarkedRealization.pureHeight
+#check @RealizationFunctor.MarkedRealization.pureHeight_mk
+#print axioms RealizationFunctor.MarkedRealization.pureHeight_mk
+#check @RealizationFunctor.MarkedRealization.pureAtlas
+#print axioms RealizationFunctor.MarkedRealization.pureAtlas
+#check @RealizationFunctor.MarkedRealization.pure_wholeTube
+#print axioms RealizationFunctor.MarkedRealization.pure_wholeTube
+#check @RealizationFunctor.MarkedRealization.pureHeight_lt_one
+#print axioms RealizationFunctor.MarkedRealization.pureHeight_lt_one
+#check @RealizationFunctor.LogarithmicToric.position
+#print axioms RealizationFunctor.LogarithmicToric.position
+#check @RealizationFunctor.LogarithmicToric.Action
+#print axioms RealizationFunctor.LogarithmicToric.Action
+#check @RealizationFunctor.LogarithmicToric.Action.mk
+#print axioms RealizationFunctor.LogarithmicToric.Action.mk
+#check @RealizationFunctor.LogarithmicToric.Action.action
+#print axioms RealizationFunctor.LogarithmicToric.Action.action
+#check @RealizationFunctor.LogarithmicToric.Action.holomorphic
+#print axioms RealizationFunctor.LogarithmicToric.Action.holomorphic
+#check @RealizationFunctor.LogarithmicToric.Action.height
+#print axioms RealizationFunctor.LogarithmicToric.Action.height
+#check @RealizationFunctor.LogarithmicToric.Action.displacement
+#print axioms RealizationFunctor.LogarithmicToric.Action.displacement
+#check @RealizationFunctor.LogarithmicToric.Action.logarithmic
+#print axioms RealizationFunctor.LogarithmicToric.Action.logarithmic
+#check @RealizationFunctor.LogarithmicToric.logarithmic_proper_and_compact
+#print axioms RealizationFunctor.LogarithmicToric.logarithmic_proper_and_compact
+#check @RealizationFunctor.LogarithmicToric.parameterAction
+#print axioms RealizationFunctor.LogarithmicToric.parameterAction
+#check @RealizationFunctor.LogarithmicToric.parameterAction_apply
+#print axioms RealizationFunctor.LogarithmicToric.parameterAction_apply
+#check @RealizationFunctor.LogarithmicToric.logarithmic_joint_proper
+#print axioms RealizationFunctor.LogarithmicToric.logarithmic_joint_proper
+#check @RealizationFunctor.LogarithmicToric.logarithmic_joint_smooth
+#print axioms RealizationFunctor.LogarithmicToric.logarithmic_joint_smooth
+#check @RealizationFunctor.LogarithmicToric.correctedLogarithmicAction
+#print axioms RealizationFunctor.LogarithmicToric.correctedLogarithmicAction
+#check @RealizationFunctor.LogarithmicToric.correctedLogarithmicAction_values
+#print axioms RealizationFunctor.LogarithmicToric.correctedLogarithmicAction_values
+#check @RealizationFunctor.LogarithmicToric.correctedLogarithmic_uniform_bounds
+#print axioms RealizationFunctor.LogarithmicToric.correctedLogarithmic_uniform_bounds
+#check @RealizationFunctor.MarkedRealization.peripheralHomeomorph
+#print axioms RealizationFunctor.MarkedRealization.peripheralHomeomorph
+#check @RealizationFunctor.MarkedRealization.peripheralHomeomorph_apply
+#print axioms RealizationFunctor.MarkedRealization.peripheralHomeomorph_apply
+#check @RealizationFunctor.MarkedRealization.Boundary
+#print axioms RealizationFunctor.MarkedRealization.Boundary
+#check @RealizationFunctor.MarkedRealization.boundaryMk
+#print axioms RealizationFunctor.MarkedRealization.boundaryMk
+#check @RealizationFunctor.MarkedRealization.realCoordinates
+#print axioms RealizationFunctor.MarkedRealization.realCoordinates
+#check @RealizationFunctor.MarkedRealization.realCoordinates_lattice
+#print axioms RealizationFunctor.MarkedRealization.realCoordinates_lattice
+#check @RealizationFunctor.MarkedRealization.peripheralShift
+#print axioms RealizationFunctor.MarkedRealization.peripheralShift
+#check @RealizationFunctor.MarkedRealization.positivePolynomial
+#print axioms RealizationFunctor.MarkedRealization.positivePolynomial
+#check @RealizationFunctor.MarkedRealization.pureCollar
+#print axioms RealizationFunctor.MarkedRealization.pureCollar
+#check @RealizationFunctor.MarkedRealization.pureCollar_formula
+#print axioms RealizationFunctor.MarkedRealization.pureCollar_formula
+#check @RealizationFunctor.MarkedRealization.shearPolynomial
+#print axioms RealizationFunctor.MarkedRealization.shearPolynomial
+#check @RealizationFunctor.MarkedRealization.boundaryShear
+#print axioms RealizationFunctor.MarkedRealization.boundaryShear
+#check @RealizationFunctor.MarkedRealization.boundaryShear_mk
+#print axioms RealizationFunctor.MarkedRealization.boundaryShear_mk
+#check @RealizationFunctor.MarkedRealization.boundaryShear_inverse
+#print axioms RealizationFunctor.MarkedRealization.boundaryShear_inverse
+#check @RealizationFunctor.MarkedRealization.boundaryCharts
+#print axioms RealizationFunctor.MarkedRealization.boundaryCharts
+#check @RealizationFunctor.MarkedRealization.boundaryCharts_local
+#print axioms RealizationFunctor.MarkedRealization.boundaryCharts_local
+#check @RealizationFunctor.MarkedRealization.pureCollar_smooth
+#print axioms RealizationFunctor.MarkedRealization.pureCollar_smooth
+#check @RealizationFunctor.MarkedRealization.shearPolynomial_defect
+#print axioms RealizationFunctor.MarkedRealization.shearPolynomial_defect
+#check @RealizationFunctor.MarkedRealization.boundaryShear_composition
+#print axioms RealizationFunctor.MarkedRealization.boundaryShear_composition
+#check @RealizationFunctor.MarkedRealization.latticeModel
+#print axioms RealizationFunctor.MarkedRealization.latticeModel
+#check @RealizationFunctor.MarkedRealization.latticeModelDiscrete
+#print axioms RealizationFunctor.MarkedRealization.latticeModelDiscrete
+#check @RealizationFunctor.MarkedRealization.latticeModel_values
+#print axioms RealizationFunctor.MarkedRealization.latticeModel_values
+#check @RealizationFunctor.MarkedRealization.latticeModelBoundary
+#print axioms RealizationFunctor.MarkedRealization.latticeModelBoundary
+#check @RealizationFunctor.MarkedRealization.latticeModelBoundary_mk
+#print axioms RealizationFunctor.MarkedRealization.latticeModelBoundary_mk
+#check @RealizationFunctor.MarkedRealization.latticeCoinvariants
+#print axioms RealizationFunctor.MarkedRealization.latticeCoinvariants
+#check @RealizationFunctor.MarkedRealization.latticeCoinvariants_values
+#print axioms RealizationFunctor.MarkedRealization.latticeCoinvariants_values
+#check @RealizationFunctor.MarkedRealization.shear_full_class
+#print axioms RealizationFunctor.MarkedRealization.shear_full_class

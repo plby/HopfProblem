@@ -48,6 +48,37 @@ declarations appended). Registered in `Lib.lean`; 40 public outputs probed in `L
   (finitely many lattice points in a compact set), freeness and proper discontinuity of the deck
   group on `S × (ℝ ⊗ K)` (P007), and quotient charts.
 
+### B02 — N06–N08 (marked cusp datum, logarithmic estimate, pure collar)
+
+Files: `Lib/Geometry/Complex/Cusp/LogarithmicEstimate.lean` (new), `Lib/Geometry/Manifold/Toric/MarkedRealization.lean`
+(new). Registered in `Lib.lean`; 66 public outputs probed in `Lib/AxiomAudit.lean`.
+
+- Signatures: 19 + 42 ledger declaration headers occur verbatim (0 mismatches).
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.LogarithmicEstimate Lib.Geometry.Manifold.Toric.MarkedRealization` — `Build completed successfully`.
+- Axioms: all 66 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 21/21 resolve (the four `MappingTorus.LatticeModel.Data.polynomial*` names live in
+  `Lib.Topology.MappingTorus.AffineUntwisting`; the proofs here compute the polynomial recurrences
+  directly from `N_Λ² = 0` and do not need them).
+- Import note: `MarkedRealization.lean` additionally imports the FREE supplier
+  `Lib.Geometry.Complex.Cusp.Uniformization` (dense-torus injectivity and local biholomorphy).
+- Order note: within `LogarithmicEstimate.lean` the general estimate precedes the pure-cap
+  declarations (the pure atlas is the estimate's quotient atlas); within `MarkedRealization.lean`
+  the declarations follow their dependencies. Order inside a file is not part of any signature.
+- Mathematics: P011a is formalized for an abstract `LogarithmicToric.Action` (position shift
+  `L(q) m` on the dense torus), adapting the C5 chart-ball argument: barycentric bounds of positions
+  in bounded maximal charts at heights `≤ η < 1` (η from compactness, so `R = 1` is allowed), the
+  finite-return bound `s‖m‖ ≤ C_σ + C_τ`, freeness from torsion-freeness, and properness by
+  translating into finitely many unit polydisc pieces (`L(q)` invertible from the lower bound) plus
+  the central-limit closure argument; jointly over compact parameter spaces and smoothly over open
+  intervals with product charts. P027: the corrected action with `L = B - 2π Im(aC)/log|q|` and the
+  uniform radius of `uniform_radius`. P012: the pure action with `L = B` on the whole tube.
+  P010/P013–P015: the cusp datum, the positive and shear polynomials (recurrences from
+  `N_Λ² = 0`), the boundary as the lattice-model mapping torus, the pure collar (5) as the
+  homeomorphism induced by two open quotient maps with equal fibres — the fibre comparison is the
+  lattice/peripheral invariance and the same-level converse, openness and surjectivity use the
+  explicit logarithm-branch sections — and its smoothness both ways through those sections; the
+  shear classes in `Λ/(I - M)Λ ≅ ℤ²`; P019's groupoid and collar square.
+
 ## Returns
 
 None so far.

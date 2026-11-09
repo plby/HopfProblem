@@ -994,6 +994,8 @@ import Lib.Topology.Sheaves.ConstantCohomologyNaturality
 import Lib.Topology.Sheaves.EquivariantSliceComparison
 import Lib.Topology.Covering.AffineRealization
 import Lib.Topology.Covering.AffineSmoothNaturality
+import Lib.Geometry.Complex.Cusp.LogarithmicEstimate
+import Lib.Geometry.Manifold.Toric.MarkedRealization
 
 /-!
 # Reusable V10 Section 6 library

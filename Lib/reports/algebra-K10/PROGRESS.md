@@ -6,13 +6,14 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 (re-extract with the python snippet in the receipt if missing: blocks after `### \`path\`` headings in §3).
 
 ## Done
-- B01 (N01–N05): AffineRealization, AffineSmoothNaturality (new), OrbitComparison (appended). Commit: see `git log`.
+- B01 (N01–N05): AffineRealization, AffineSmoothNaturality (new), OrbitComparison (appended). Commit 4b1354ae.
+- B02 (N06–N08): LogarithmicEstimate, MarkedRealization (new). Commit: see `git log` (feat(Lib): ... logarithmic estimate ...).
 
 ## In progress
-- B02 (N06–N08): `Lib/Geometry/Complex/Cusp/LogarithmicEstimate.lean`, `Lib/Geometry/Manifold/Toric/MarkedRealization.lean`.
+- B03 (N09): gluing diagram comparisons.
 
 ## Next
-- B03 … B11 in ledger order.
+- B04 … B11 in ledger order.
 
 ## Blocked / returned
 - none

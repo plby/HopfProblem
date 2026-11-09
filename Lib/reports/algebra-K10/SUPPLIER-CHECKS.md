@@ -276,3 +276,115 @@ StabilizerNeighborhood.preciselyInvariant_exists : ∀ (G : Type u_1) (B : Type 
   [LocallyCompactSpace B] [ProperlyDiscontinuousSMul G B] (O : TopologicalSpace.Opens B),
   p ∈ O → ∃ U, p ∈ U ∧ U ≤ O ∧ ∀ g ∉ MulAction.stabilizer G p, Disjoint ((fun x => g • x) '' ↑U) ↑U
 ```
+
+## B02 reused suppliers (21 names, all resolve at the working head)
+
+```text
+ComplexGeometry.CuspFilling.PeriodicFan : ℕ → Type u_1 → Type u_1
+@ComplexGeometry.CuspFilling.exists_maximalChartPoint : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (x : ComplexGeometry.ToricFanSpace P.fan),
+  ∃ i,
+    ∃ (hi : ComplexGeometry.CuspFilling.IsMaximalCone P i),
+      ∃ z, ComplexGeometry.toricChartMap P.fan i (ComplexGeometry.CuspFilling.maximalChartPoint P hi z) = x
+@ComplexGeometry.CuspFilling.filling_exists : ∀ {g : ℕ} {ι : Type u_1} [Countable ι]
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ε : ℝ),
+  0 < ε →
+    ∃ ρ, ∃ (hρ : ρ ≤ C.radius), 0 < ρ ∧ ρ < C.radius ∧ Nonempty (ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε)
+@ComplexGeometry.CuspFilling.toricHeight_maximalChartPoint : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) {i : ι} (hi : ComplexGeometry.CuspFilling.IsMaximalCone P i)
+  (z : Fin (g + 1) → ℂ),
+  ComplexGeometry.toricHeight P.fan ⋯
+      (ComplexGeometry.toricChartMap P.fan i (ComplexGeometry.CuspFilling.maximalChartPoint P hi z)) =
+    ∏ k, z k
+ComplexGeometry.HolomorphicUnitCocycle : ℕ → ℝ → Type
+@ComplexGeometry.TranslationLift : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      (Λ : Submodule ℤ V) →
+        (M : V ≃L[ℝ] V) → (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) → ComplexGeometry.TranslationSection Λ M hM → Type u_1
+@ComplexGeometry.TranslationSection : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] → (Λ : Submodule ℤ V) → (M : V ≃L[ℝ] V) → (∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) → Type u_1
+@ComplexGeometry.correctedToricAction : {r : ℕ} →
+  {ι : Type u_1} →
+    (fan : ComplexGeometry.SmoothFan (r + 1) ι) →
+      (hfan : ComplexGeometry.HeightOneFan fan) →
+        (B : Matrix (Fin r) (Fin r) ℤ) →
+          ComplexGeometry.ShearInvariantFan fan B →
+            (ρ : ℝ) →
+              ComplexGeometry.HolomorphicUnitCocycle r ρ →
+                (Fin r → ℤ) → ComplexGeometry.ToricTube fan hfan ρ ≃ₜ ComplexGeometry.ToricTube fan hfan ρ
+@ComplexGeometry.toricFan_hausdorff_secondCountable : ∀ {n : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan n ι)
+  [Countable ι],
+  T2Space (ComplexGeometry.ToricFanSpace fan) ∧ SecondCountableTopology (ComplexGeometry.ToricFanSpace fan)
+@ComplexGeometry.toricHeight_chart : ∀ {r : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan (r + 1) ι)
+  (hfan : ComplexGeometry.HeightOneFan fan) (i : ι) (p : (fan.cone i).characterPoint),
+  ComplexGeometry.toricHeight fan hfan (ComplexGeometry.toricChartMap fan i p) =
+    p (Multiplicative.ofAdd ⟨ComplexGeometry.heightCharacter r, ⋯⟩)
+@ComplexGeometry.translationClass : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      [FiniteDimensional ℝ V] →
+        (Λ : Submodule ℤ V) →
+          [inst_3 : DiscreteTopology ↥Λ] →
+            [IsZLattice ℝ Λ] →
+              (M : V ≃L[ℝ] V) →
+                (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) →
+                  ComplexGeometry.TranslationSection Λ M hM → ComplexGeometry.TranslationCoinvariants Λ M hM
+@ComplexGeometry.translationClass_isotopy_iff : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] (Λ : Submodule ℤ V) [inst_3 : DiscreteTopology ↥Λ]
+  [inst_4 : IsZLattice ℝ Λ] (M : V ≃L[ℝ] V) (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ)
+  (σ τ : ComplexGeometry.TranslationSection Λ M hM),
+  ComplexGeometry.translationClass Λ M hM σ = ComplexGeometry.translationClass Λ M hM τ ↔
+    ComplexGeometry.TranslationIsotopy Λ M hM σ τ
+@ComplexGeometry.translationClass_surjective : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] (Λ : Submodule ℤ V) [inst_3 : DiscreteTopology ↥Λ] [inst_4 : IsZLattice ℝ Λ]
+  (M : V ≃L[ℝ] V) (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ), Function.Surjective (ComplexGeometry.translationClass Λ M hM)
+@ComplexGeometry.translationDefect_change_lift : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] (Λ : Submodule ℤ V) [inst_3 : DiscreteTopology ↥Λ] [IsZLattice ℝ Λ]
+  (M : V ≃L[ℝ] V) (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) (σ : ComplexGeometry.TranslationSection Λ M hM)
+  (s t : ComplexGeometry.TranslationLift Λ M hM σ),
+  ∃ l,
+    (∀ (θ : ℝ), t.value θ = s.value θ + ↑l) ∧
+      ComplexGeometry.translationDefect Λ M hM σ t =
+        ComplexGeometry.translationDefect Λ M hM σ s + (ComplexGeometry.latticeDifference Λ M hM) l
+@MappingTorus.LatticeModel.Data.defect_isotopy : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (D : MappingTorus.LatticeModel.Data E) [inst_2 : DiscreteTopology ↥D.lattice]
+  (f g : ↥D.Section), D.Isotopic f g → D.defect f = D.defect g
+@MappingTorus.LatticeModel.Data.defect_surjective_smooth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (D : MappingTorus.LatticeModel.Data E) [inst_2 : DiscreteTopology ↥D.lattice]
+  (d : ↥D.lattice),
+  ∃ f, ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ E) ↑⊤ ⇑↑f ∧ D.defect f = D.image.mkQ d
+@MappingTorus.LatticeModel.Data.defect_zero_smooth_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (D : MappingTorus.LatticeModel.Data E) [inst_2 : DiscreteTopology ↥D.lattice]
+  (f : ↥D.Section),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ E) ↑⊤ ⇑↑f →
+    (D.defect f = 0 ↔
+      ∃ b, ContDiff ℝ (↑⊤) b ∧ (∀ (s : ℝ), D.lattice.mkQ (b s) = ↑f s) ∧ ∀ (s : ℝ), b (s + 1) = D.monodromy (b s))
+@MappingTorus.LatticeModel.Data.polynomial : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E ≃L[ℝ] E) → E → ℝ → E
+@MappingTorus.LatticeModel.Data.polynomial_natural : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {E' : Type u_2} [inst_2 : NormedAddCommGroup E'] [inst_3 : NormedSpace ℝ E']
+  (D : MappingTorus.LatticeModel.Data E) (D' : MappingTorus.LatticeModel.Data E') (L : D.Intertwiner D') (v : E)
+  (s : ℝ),
+  L.realMap (MappingTorus.LatticeModel.Data.polynomial D.monodromy v s) =
+    MappingTorus.LatticeModel.Data.polynomial D'.monodromy (L.realMap v) s
+@MappingTorus.LatticeModel.Data.polynomial_recurrence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (M : E ≃L[ℝ] E),
+  (↑M - ContinuousLinearMap.id ℝ E) * (↑M - ContinuousLinearMap.id ℝ E) = 0 →
+    ∀ (v : E),
+      MappingTorus.LatticeModel.Data.polynomial M v 0 = 0 ∧
+        MappingTorus.LatticeModel.Data.polynomial M v 1 = v ∧
+          ∀ (s : ℝ),
+            MappingTorus.LatticeModel.Data.polynomial M v (s + 1) =
+              M (MappingTorus.LatticeModel.Data.polynomial M v s) + v
+@MappingTorus.LatticeModel.Data.polynomial_untwist : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (D : MappingTorus.LatticeModel.Data E) [inst_2 : DiscreteTopology ↥D.lattice] (c : E),
+  (↑D.monodromy - ContinuousLinearMap.id ℝ E) * (↑D.monodromy - ContinuousLinearMap.id ℝ E) = 0 →
+    ∃ k,
+      (∀ (s : ℝ), k s = MappingTorus.LatticeModel.Data.polynomial D.monodromy c s) ∧
+        ∃ (hk : ∀ (s : ℝ), k (s + 1) = D.monodromy (k s) + c),
+          ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ (E × ℝ)) ↑⊤ ⇑(D.untwist c k hk) ∧
+            ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ (E × ℝ)) ↑⊤ ⇑(D.untwist c k hk).symm ∧
+              ∀ (z : D.Total c), (D.base 0) ((D.untwist c k hk) z) = (D.base c) z
+```
