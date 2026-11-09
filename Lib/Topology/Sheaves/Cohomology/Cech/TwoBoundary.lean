@@ -33,6 +33,11 @@ exact sequence, without sign (`CategoryTheory.Abelian.extConnecting_apply`, in
 
 * `TopologicalSpace.OpenCover.SetOpenCover.twoBoundary_compare`: the Čech two-boundary maps to the
   Ext transgression.
+* `TopologicalSpace.OpenCover.SetOpenCover.twoLiftObstruction_eq_refinedLift`: the class of the
+  final cocycle of a refined two-lift representative is the composite of the two Čech connecting
+  maps applied to the class of its source.
+* `TopologicalSpace.OpenCover.SetOpenCover.twoLiftSource_surjective`: every class of `Ȟ⁰(H)` has
+  such a representative.
 
 ## References
 
@@ -123,107 +128,6 @@ def homologyRefinedLift {X : TopCat.{u}} [ParacompactSpace X] [T2Space X]
   refinedLift (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolutionInt K q)
 
 end TopologicalSpace.OpenCover.SetOpenCover
-
-namespace TopologicalSpace.OpenCover.FullCech
-
-section ClassToRefined
-
-variable {X : TopCat.{0}}
-
-/-- The projection of full cochains to normalized cochains commutes with the differentials. -/
-theorem toOrdered_differential_apply (P : TopCat.Presheaf AddCommGrpCat.{0} X)
-    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) (z : cochains U.family P a) :
-    OrderedCech.differential P U.family a ((toOrdered P U).f a z) =
-      (toOrdered P U).f (a + 1) (differential U.family P a z) :=
-  ConcreteCategory.congr_hom (evaluate_differential P U a) z
-
-/-- The projection of full cochains to normalized cochains commutes with change of
-coefficients. -/
-theorem toOrdered_coefficientMap_apply {P Q : TopCat.Presheaf AddCommGrpCat.{0} X} (η : P ⟶ Q)
-    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) (z : cochains U.family P a) :
-    OrderedCech.coefficientMapDegree η U.family a ((toOrdered P U).f a z) =
-      (toOrdered Q U).f a (coefficientMap U.family η a z) := by
-  apply (Limits.Concrete.productEquiv
-    (fun σ : OrderedSimplex U.Index a => Q.obj (op (σ.intersection U.family)))).injective
-  funext σ
-  simp only [Limits.Concrete.productEquiv_apply_apply]
-  change OrderedCech.π Q U.family a σ _ = OrderedCech.π Q U.family a σ _
-  rw [toOrdered_component]
-  refine (ConcreteCategory.congr_hom (OrderedCech.coefficientMapDegree_π η U.family a σ)
-    ((toOrdered P U).f a z)).trans ?_
-  change η.app _ (OrderedCech.π P U.family a σ ((toOrdered P U).f a z)) = _
-  rw [toOrdered_component]
-  rfl
-
-/-- The projection of a full cocycle is a normalized cocycle. -/
-theorem toOrdered_isCocycle (P : TopCat.Presheaf AddCommGrpCat.{0} X)
-    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) (z : cochains U.family P a)
-    (hz : differential U.family P a z = 0) :
-    (toOrdered P U).f a z ∈ AddMonoidHom.ker (OrderedCech.differential P U.family a).hom := by
-  rw [AddMonoidHom.mem_ker]
-  refine (toOrdered_differential_apply P U a z).trans ?_
-  rw [hz]
-  exact map_zero _
-
-/-- The class in the refinement limit of a full cocycle is the class of its projection to the
-normalized complex. -/
-theorem classToRefined_eq (P : TopCat.Presheaf AddCommGrpCat.{0} X)
-    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) (z : cochains U.family P a)
-    (hz : differential U.family P a z = 0) :
-    classToRefined P U a z hz =
-      TopologicalSpace.OpenCover.SetOpenCover.toCechCohomology P a U
-        (TopologicalSpace.OpenCover.SetOpenCover.cocycleClass P U a
-          ⟨(toOrdered P U).f a z, toOrdered_isCocycle P U a z hz⟩) := by
-  unfold classToRefined
-  congr 1
-  change CohomologyLongExact.cohomologyHom (toOrdered P U) a _ = _
-  rw [CochainCocycle.cohomologyHom_cocycleClass]
-  rfl
-
-/-- The class in the refinement limit of a full cocycle depends only on the cochain. -/
-theorem classToRefined_congr (P : TopCat.Presheaf AddCommGrpCat.{0} X)
-    (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ) {z z' : cochains U.family P a}
-    (h : z = z') (hz : differential U.family P a z = 0) (hz' : differential U.family P a z' = 0) :
-    classToRefined P U a z hz = classToRefined P U a z' hz' := by
-  subst h
-  rfl
-
-/-- Pulling a full cocycle back along a refinement does not change its class in the refinement
-limit. -/
-theorem classToRefined_refine (P : TopCat.Presheaf AddCommGrpCat.{0} X)
-    {U V : TopologicalSpace.OpenCover.SetOpenCover X}
-    (ρ : TopologicalSpace.OpenCover.Refinement V.family U.family) (a : ℕ)
-    (z : cochains U.family P a) (hz : differential U.family P a z = 0)
-    (hz' : differential V.family P a (refine ρ P a z) = 0) :
-    classToRefined P V a (refine ρ P a z) hz' = classToRefined P U a z hz := by
-  unfold classToRefined
-  have e1 : CochainCocycle.cocycleClass (complex P V) a
-      (CochainCocycle.mkCocycle (complex P V) a (refine ρ P a z) (by rw [complex_d]; exact hz')) =
-      HomologicalComplex.homologyMap (coefficientRefinementMap P ρ) a
-        (CochainCocycle.cocycleClass (complex P U) a
-          (CochainCocycle.mkCocycle (complex P U) a z (by rw [complex_d]; exact hz))) := by
-    change _ = CohomologyLongExact.cohomologyHom (coefficientRefinementMap P ρ) a _
-    rw [CochainCocycle.cohomologyHom_cocycleClass]
-    rfl
-  have key : ∀ y : (complex P U).homology a,
-      TopologicalSpace.OpenCover.SetOpenCover.toCechCohomology P a V
-          (HomologicalComplex.homologyMap (toOrdered P V) a
-            (HomologicalComplex.homologyMap (coefficientRefinementMap P ρ) a y)) =
-        TopologicalSpace.OpenCover.SetOpenCover.toCechCohomology P a U
-          (HomologicalComplex.homologyMap (toOrdered P U) a y) := by
-    intro y
-    have e2 := ConcreteCategory.congr_hom (toOrdered_refinement_homology P ρ a) y
-    have e3 := ConcreteCategory.congr_hom
-      (TopologicalSpace.OpenCover.SetOpenCover.normalizedCechCohomologyMap_comp_toCechCohomology
-        P a (show U ≤ V from ⟨ρ⟩)) (HomologicalComplex.homologyMap (toOrdered P U) a y)
-    rw [TopologicalSpace.OpenCover.SetOpenCover.normalizedCechCohomologyMap_eq P _ ρ a] at e3
-    exact (congrArg (TopologicalSpace.OpenCover.SetOpenCover.toCechCohomology P a V) e2).trans e3
-  rw [e1]
-  exact key _
-
-end ClassToRefined
-
-end TopologicalSpace.OpenCover.FullCech
 
 namespace TopologicalSpace.OpenCover.SetOpenCover
 
