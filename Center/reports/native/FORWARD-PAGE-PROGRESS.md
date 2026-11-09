@@ -506,10 +506,17 @@ node). A line under Done without a hash is the commit that carries it.
 - N21 B-N21-1 (`Lib/CategoryTheory/Sites/Leray/RefinedRepresentatives.lean`, new, registered in `Lib.lean`, 7/7): 5803bb28
 - N21 B-N21-2 (`Lib/CategoryTheory/Sites/Leray/SingularDerivation.lean`, new, registered, 9/9) — N21 complete (16/16); seven
   generic helpers of `RefinedRepresentatives.lean` made public for it (see receipt): 38175841
-- N21a (B-N21a, `Lib/CategoryTheory/Sites/Leray/RefinedCupDerivation.lean`, new, registered, 1/1)
+- N21a (B-N21a, `Lib/CategoryTheory/Sites/Leray/RefinedCupDerivation.lean`, new, registered, 1/1): e0bc8b1c
 ## In progress
-- N22a (`Center/Native/ForwardClutching.lean`, append)
+- N21b (`Lib/CategoryTheory/Sites/Leray/MultiplicativeD2.lean`, new)
 ## Next
-- N21b
+- final gate, receipt
 ## Blocked
-- nothing
+- N22a RETURNED to Stage 5 (boundary B-N22a stopped, nothing committed): `markedCharacterClasses_edge` (and hence
+  `markedCharacterClasses_edge_from_fibreMarkings`) needs the regular-fibre evaluation of the singular edge, i.e. for a
+  regular `z` with `[z] ∈ V` the identity `stalkMap ℓ 0 z (germ_[z] (localSingularEdge ℓ C1 V 1 α)) =
+  pullback (regularFibreInPiece ℓ V z hz) α` relating `cohomologyUnit` (the `presheafComparison` route,
+  `SingularComparison.lean`) with `RegularStalkMap.stalkMapAt` (the `canonicalStalkToFibrePositive` +
+  `constantSheafCohomologyIsoSingular` route), on which `regularSectionsEquivInt` and hence `regularRestriction` /
+  `sourceCoordinate` are built. No predecessor (N03*, N04, N10, N10b, N16, N18b, N18c, N19, N20, N22) and no landed
+  declaration supplies this compatibility, and the record's hypotheses `hinj hrange hstalk hO hN` do not imply it.
