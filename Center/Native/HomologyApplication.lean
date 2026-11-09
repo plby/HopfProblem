@@ -294,3 +294,12 @@ theorem nativeIntermediate_over :
   rfl
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The base lift lies over the marked point `x = r(z)`. -/
+theorem nativeParabolicBasepoint_eq :
+    nativeParabolicProjection nativeParabolicBasepoint = regularMkOpen nativeMarkingBasepoint :=
+  rfl
+
+end Center.Native.Homology
