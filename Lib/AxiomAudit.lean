@@ -20523,3 +20523,31 @@ is an evidence command rather than library content.
 /-! ## `Lib.Geometry.Complex.NormalCrossingRemovability` (realization functor B08) -/
 #check @RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing
 #print axioms RealizationFunctor.ComplexManifold.holomorphic_of_continuous_off_normalCrossing
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.OpenClosedSequence` (forward-page R13-F0, boundary B-R13-F0) -/
+#check @TopCat.Sheaf.OrientedSurface.cohomologyOnTypeAdd
+#print axioms TopCat.Sheaf.OrientedSurface.cohomologyOnTypeAdd
+#check @TopCat.Sheaf.OrientedSurface.openExtensionCounit
+#print axioms TopCat.Sheaf.OrientedSurface.openExtensionCounit
+#check @TopCat.Sheaf.OrientedSurface.openExtensionCounit_stalk_inside
+#print axioms TopCat.Sheaf.OrientedSurface.openExtensionCounit_stalk_inside
+#check @TopCat.Sheaf.OrientedSurface.openExtension_stalk_outside
+#print axioms TopCat.Sheaf.OrientedSurface.openExtension_stalk_outside
+#check @TopCat.Sheaf.OrientedSurface.closedComplementInclusion
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementInclusion
+#check @TopCat.Sheaf.OrientedSurface.closedComplementRestriction
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementRestriction
+#check @TopCat.Sheaf.OrientedSurface.closedComplementUnit
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementUnit
+#check @TopCat.Sheaf.OrientedSurface.closedComplement_comp_zero
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplement_comp_zero
+#check @TopCat.Sheaf.OrientedSurface.closedComplementSequence
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementSequence
+#check @TopCat.Sheaf.OrientedSurface.closedComplementSequence_shortExact
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementSequence_shortExact
+#check @TopCat.Sheaf.OrientedSurface.closedComplementSequenceMap
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementSequenceMap
+#check @TopCat.Sheaf.OrientedSurface.closedComplementSequenceMap_tau₂
+#print axioms TopCat.Sheaf.OrientedSurface.closedComplementSequenceMap_tau₂
+#check @TopCat.Sheaf.OrientedSurface.closedCellInteriorIso
+#print axioms TopCat.Sheaf.OrientedSurface.closedCellInteriorIso
