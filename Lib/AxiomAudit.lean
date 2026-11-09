@@ -19516,6 +19516,9 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.retraction_of_restriction_retraction
 #check @TopCat.Sheaf.Parabolic.integerExtension_class_eq_zero_of_twoOpenCoboundary
 #print axioms TopCat.Sheaf.Parabolic.integerExtension_class_eq_zero_of_twoOpenCoboundary
+/-! ## `Lib.Topology.Sheaves.Cohomology.Parabolic` (forward-page N12, boundary B-N12-criterion) -/
+#check @TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient
+#print axioms TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist

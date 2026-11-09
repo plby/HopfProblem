@@ -7,6 +7,12 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Lib.RepresentationTheory.ParabolicCocycles
+public import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
+public import Lib.Topology.Sheaves.Cohomology.IntegerExtensions
+public import Lib.Topology.Sheaves.Cohomology.TwoOpenIntegerExtensions
+public import Lib.Topology.Sheaves.Cohomology.ParabolicLocalSplitting
+public import Lib.Topology.Sheaves.Cohomology.ParabolicFiniteAlgebra
+public import Lib.Topology.Sheaves.Cohomology.ParabolicGluing
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
@@ -23,13 +29,21 @@ For a local system on a three-punctured sphere with stalk `M` and peripheral mon
 Theory of Automorphic Functions*, §8.1).
 
 This file records the naturality of the parabolic quotient and of its normalization in
-equivariant coefficient maps `f : M → N`.
+equivariant coefficient maps `f : M → N`, and the vanishing criterion: for a sheaf `L` on `U`
+with two-open parabolic data, `H¹(X, j_*L) = 0` as soon as the parabolic quotient vanishes.
+Represent a class by an extension `0 → j_*L → A → ℤ_X → 0`, restrict it to `U`, choose lifts of
+`1` on the two contractible pieces, read the difference cochain on the three overlap components;
+local lifts near the punctures make its cocycle parabolic, the vanishing quotient makes the
+cochain a two-open coboundary, the corrected lifts glue, and the adjoint retraction splits the
+original extension.
 
 ## Main results
 
 * `AddEquiv.Parabolic.mapParabolicQuotient`, `AddEquiv.Parabolic.mapResidualQuotient`: the maps
   induced by an equivariant `f`.
 * `AddEquiv.Parabolic.normalizationEquiv_natural`: the normalization commutes with them.
+* `TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient`: the vanishing
+  criterion.
 -/
 
 @[expose] public noncomputable section
@@ -153,3 +167,35 @@ theorem normalizationEquiv_natural
 end Naturality
 
 end AddEquiv.Parabolic
+
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open scoped ContinuousMap
+open TopCat.Sheaf.OpenRestriction
+
+namespace TopCat.Sheaf.Parabolic
+
+/-- **The parabolic vanishing criterion** (textbook P019, P019a): for a sheaf `L` on the
+three-punctured sphere `U ⊆ X` with two-open parabolic data, the vanishing of the parabolic
+quotient forces `H¹(X, j_*L) = 0`. -/
+theorem cohomologyOne_subsingleton_of_parabolicQuotient
+    {X : TopCat.{0}} (U : Opens X)
+    {M : Type} [AddCommGroup M]
+    (ρ : FreeGroup (Fin 2) →* Multiplicative (M ≃+ M))
+    (L : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of U))
+    (D : TwoOpenParabolicData U L ρ)
+    (hQ : Subsingleton (AddEquiv.Parabolic.parabolicQuotient ρ)) :
+    Subsingleton (CategoryTheory.Sheaf.H.{0}
+      ((TopCat.Sheaf.pushforward AddCommGrpCat.{0}
+        (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 1) := by
+  suffices h : ∀ ξ : CategoryTheory.Sheaf.H.{0} (directImage U L) 1, ξ = 0 from
+    ⟨fun a b => (h a).trans (h b).symm⟩
+  intro ξ
+  obtain ⟨E, rfl⟩ := IntegerExtension.exists_class _ ξ
+  obtain ⟨R⟩ := integerExtension_restrict U L E
+  obtain ⟨t⟩ := twoOpenLifts U ρ L D R.extension
+  obtain ⟨d, -⟩ := integerExtensionTwoOpenDifference U ρ L D R.extension t
+  obtain ⟨x, y, hxy⟩ := twoOpenCoboundary_of_parabolicQuotient ρ d.cochain
+    (integerExtensionTwoOpenDifference_parabolic U ρ L D E R d) hQ
+  exact integerExtension_class_eq_zero_of_twoOpenCoboundary U ρ L D E R d x y hxy
+
+end TopCat.Sheaf.Parabolic
