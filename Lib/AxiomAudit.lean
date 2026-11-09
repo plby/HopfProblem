@@ -17503,3 +17503,16 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.coinvariantMap_mk
 #check @TopCat.Sheaf.OrientedSurface.transportSum_natural
 #print axioms TopCat.Sheaf.OrientedSurface.transportSum_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09b, boundary B-N09b-1) -/
+#check @TopCat.Sheaf.OrientedSurface.extensionTopMap
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopMap
+#check @TopCat.Sheaf.OrientedSurface.extensionTopMap_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopMap_bijective
+#check @TopCat.Sheaf.OrientedSurface.extensionTopEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.extensionTopEquiv
+#check @TopCat.Sheaf.OrientedSurface.topComparison
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison
+#check @TopCat.Sheaf.OrientedSurface.topComparison_extension
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_extension
+#check @TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell
+#print axioms TopCat.Sheaf.OrientedSurface.topComparison_oriented_cell

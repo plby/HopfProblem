@@ -76,9 +76,12 @@ node listed under Done without a hash is the commit that carries that line.
   `transportSum_boundary`, `topQuotientSum`, `topQuotientSum_mk`, `topQuotientSum_bijective`,
   `topQuotientSumEquiv`, `transportSum_path_independent`, `coinvariantMap`, `coinvariantMap_mk`,
   `transportSum_natural`); B-N09a-2 open, see Blocked.
+- N09b, partial: `SurfaceCoinvariants.lean` appended (B-N09b-1 complete: `extensionTopMap`,
+  `extensionTopMap_bijective`, `extensionTopEquiv`, `topComparison`, `topComparison_extension`,
+  `topComparison_oriented_cell`); B-N09b-2 open, see Blocked.
 
 ## Next
-- N09b B-N09b-1, N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
+- N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked

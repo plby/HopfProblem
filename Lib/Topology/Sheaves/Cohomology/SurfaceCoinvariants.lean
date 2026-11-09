@@ -467,4 +467,67 @@ theorem transportSum_natural {G M N : Type u} [Group G] [AddCommGroup M] [AddCom
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ => coinvariantMap_mk ρ σ f hf (z i)
 
+/-! ## Top cohomology of extension by zero and of the pushforward -/
+
+/-- The map on second cohomology induced by the comparison `j_! L ⟶ j_* L`. -/
+def extensionTopMap (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) :
+    CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 →+
+    CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 2 :=
+  CategoryTheory.Sheaf.H.map (extensionToPushforward U L) 2
+
+/-- When the complement of `U` is finite, the comparison `j_! L ⟶ j_* L` induces a bijection on
+second cohomology, being an isomorphism on all stalks away from the finite complement. -/
+theorem extensionTopMap_bijective (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s) :
+    Function.Bijective (extensionTopMap U L) :=
+  TopCat.Sheaf.FiniteSupport.cohomologyTwo_map_bijective (extensionToPushforward U L) s
+    (fun x hx => extensionToPushforward_stalk_isIso U L x ((hs x).mpr hx))
+
+/-- The isomorphism `H²(X, j_! L) ≅ H²(X, j_* L)` for an open subspace with finite complement. -/
+def extensionTopEquiv (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s) :
+    CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 ≃+
+    CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 2 :=
+  AddEquiv.ofBijective (extensionTopMap U L) (extensionTopMap_bijective U L s hs)
+
+/-- The top comparison: second cohomology of the pushforward, through extension by zero and a
+cellular identification `ξ`, to the coinvariants. -/
+def topComparison (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s) {G M I E : Type u} [Group G] [AddCommGroup M] [Fintype I] [Fintype E] [DecidableEq I]
+    (ρ : G →* Multiplicative (M ≃+ M)) (source target : E → I) (label : E → G)
+    [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤) (ξ : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 ≃+
+      cellularTopCohomology ρ source target label) :
+    CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 2 ≃+ coinvariants ρ :=
+  (extensionTopEquiv U L s hs).symm.trans
+    (ξ.trans (topQuotientSumEquiv ρ source target label htree hgenerate))
+
+/-- The top comparison on the image of a class of extension by zero is the transport sum of its
+cellular representative. -/
+theorem topComparison_extension (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s) {G M I E : Type u} [Group G] [AddCommGroup M] [Fintype I] [Fintype E] [DecidableEq I]
+    (ρ : G →* Multiplicative (M ≃+ M)) (source target : E → I) (label : E → G)
+    [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤) (ξ : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 ≃+
+      cellularTopCohomology ρ source target label) (x : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2) :
+    topComparison U L s hs ρ source target label htree hgenerate ξ (extensionTopMap U L x) =
+      topQuotientSum ρ source target label (ξ x) := by
+  change topQuotientSum ρ source target label
+    (ξ ((extensionTopEquiv U L s hs).symm ((extensionTopEquiv U L s hs) x))) = _
+  rw [AddEquiv.symm_apply_apply]
+
+/-- The top comparison on the class of an oriented cell is the transport sum of its
+coefficients. -/
+theorem topComparison_oriented_cell (U : Opens X) (L : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of U)) [T2Space X] (s : Finset X) (hs : ∀ x : X, x ∈ U ↔ x ∉ s) {G M I E : Type u} [Group G] [AddCommGroup M] [Fintype I] [Fintype E] [DecidableEq I]
+    (ρ : G →* Multiplicative (M ≃+ M)) (source target : E → I) (label : E → G)
+    [Nonempty I]
+    (htree : ∀ i j : I, Relation.ReflTransGen
+      (fun a b => ∃ e : E, label e = 1 ∧ ((source e = a ∧ target e = b) ∨ (source e = b ∧ target e = a))) i j)
+    (hgenerate : Subgroup.closure (Set.range label) = ⊤) (ξ : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L) 2 ≃+
+      cellularTopCohomology ρ source target label) (z : I → M) :
+    topComparison U L s hs ρ source target label htree hgenerate ξ
+      (extensionTopMap U L (ξ.symm (QuotientAddGroup.mk z))) = transportSum ρ z := by
+  rw [topComparison_extension, AddEquiv.apply_symm_apply]
+  rfl
+
 end TopCat.Sheaf.OrientedSurface
