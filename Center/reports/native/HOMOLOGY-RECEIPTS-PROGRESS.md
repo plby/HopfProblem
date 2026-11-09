@@ -194,11 +194,16 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `nativeSpecialization`; vanishing above four from `fibreCohomologyCoordinates` (rank 0); the
   germ of coordinate 1 is nonzero because a regular section vanishing near the cusp (a radial
   punctured disc of N09ay) vanishes on the connected regular locus.
-- Done: H12 (N15) — \`degreeZeroUnit_zero_isIso\`, \`directImage_zero_isZero_above_four\`,
-  \`middleZero_zero\` (this commit), in Center/Native/HomologyReceipts.lean (import of
-  \`Center.Native.HomologyApplication\` added, a record module). Upper vanishing stalkwise through the
-  landed FP \`directImage_isZero_above_four\`: regular stalks are \`H^{n+1}(T⁴) = 0\` (dual of the torus
-  homology, zero above rank four), finite and cusp stalks by H10/H11; \`H¹(B; F₀) = 0\` by the unit
-  isomorphism and \`H¹(S²; ℤ) = 0\` (the two small private helpers of ForwardMiddleColumn.lean are
+- Done: H12 (N15) — `degreeZeroUnit_zero_isIso`, `directImage_zero_isZero_above_four`,
+  `middleZero_zero` (bcfeac65), in Center/Native/HomologyReceipts.lean (import of
+  `Center.Native.HomologyApplication` added, a record module). Upper vanishing stalkwise through the
+  landed FP `directImage_isZero_above_four`: regular stalks are `H^{n+1}(T⁴) = 0` (dual of the torus
+  homology, zero above rank four), finite and cusp stalks by H10/H11; `H¹(B; F₀) = 0` by the unit
+  isomorphism and `H¹(S²; ℤ) = 0` (the two small private helpers of ForwardMiddleColumn.lean are
   re-proved locally, being private there).
-- Next: H13 (N16a, N16b).
+- Done: H13 (N16a, N16b) — `regularRestriction_zero_injective`, `regularRestriction_zero_range`,
+  `sourceCoordinates_zero`, `sourceGenerator_zero` (this commit): the landed FP
+  `regularRestriction_injective/_range` with the stalk units (regular points: landed
+  `nearbyStalkUnit_isIso_of_mem`; cone points and cusp: H10/H11, the cokernel coordinate giving the
+  divisibility), and the FP `sourceLerayCoordinate`/`sourcePageClass`.
+- Next: H16 (N19).

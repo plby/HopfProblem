@@ -6849,3 +6849,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.directImage_zero_isZero_above_four
 #check @Center.Native.Homology.middleZero_zero
 #print axioms Center.Native.Homology.middleZero_zero
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N16a, N16b) -/
+#check @Center.Native.Homology.regularRestriction_zero_injective
+#print axioms Center.Native.Homology.regularRestriction_zero_injective
+#check @Center.Native.Homology.regularRestriction_zero_range
+#print axioms Center.Native.Homology.regularRestriction_zero_range
+#check @Center.Native.Homology.sourceCoordinates_zero
+#print axioms Center.Native.Homology.sourceCoordinates_zero
+#check @Center.Native.Homology.sourceGenerator_zero
+#print axioms Center.Native.Homology.sourceGenerator_zero

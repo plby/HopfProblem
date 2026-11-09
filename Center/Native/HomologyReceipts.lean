@@ -169,3 +169,85 @@ theorem middleZero_zero :
     (CategoryTheory.Sheaf.H.map e.inv 1 y)]
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The regular restriction of the global sections at framing zero (textbook P023, P023a) -/
+
+/-- The stalk unit of `Rᵇ⁺¹ f_* ℤ` is bijective at the regular points. -/
+private theorem stalkUnit_zero_bijective_of_mem (b : ℕ) (y : CompactBase) (hy : y ∈ regularOpen) :
+    Function.Bijective (ForwardPage.stalkUnit 0 b y) := by
+  have := TopCat.Sheaf.OpenRestriction.nearbyStalkUnit_isIso_of_mem regularOpen
+    (ForwardPage.directImage 0 b) y hy
+  exact (ConcreteCategory.isIso_iff_bijective _).mp this
+
+/-- Every stalk unit of `Rᵇ⁺¹ f_* ℤ`, `b = 0, 1, 2`, is injective at framing zero. -/
+private theorem stalkUnit_zero_injective (i : Fin 3) (y : CompactBase) :
+    Function.Injective (ForwardPage.stalkUnit 0 (i.val + 1) y) := by
+  by_cases hy : y ∈ regularOpen
+  · exact (stalkUnit_zero_bijective_of_mem _ y hy).1
+  · obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hy
+    fin_cases j
+    · exact (cuspUnit_zero_bijective ⟨i.val + 1, by omega⟩).1
+    · exact finiteUnit_zero_injective 0 (i.val + 1)
+    · exact finiteUnit_zero_injective 1 (i.val + 1)
+
+/-- The regular restriction `R_b : Γ(B, F_b) → Γ(B°, F_b) ≅ ℤ` is injective at framing zero. -/
+theorem regularRestriction_zero_injective (i : Fin 3) :
+    Function.Injective (ForwardPage.regularRestriction 0 i) :=
+  ForwardPage.regularRestriction_injective 0 i (stalkUnit_zero_injective i)
+
+/-- At a cone point the nearby integer germ `n` extends exactly when the cokernel order divides
+`n`. -/
+private theorem finiteIntegerGerm_mem_range_iff (j : Fin 2) (i : Fin 3) (n : ℤ) :
+    ForwardPage.nearbyIntegerGerm 0 i (FinitePoint.Charts.basePoint j) n ∈
+      (ForwardPage.stalkUnit 0 (i.val + 1) (FinitePoint.Charts.basePoint j)).hom.range ↔
+      (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) j i : ℕ) : ℤ) ∣ n := by
+  rw [← QuotientAddGroup.eq_zero_iff, ← (finiteCokernelCoordinate_zero j i).map_eq_zero_iff,
+    finiteCokernelCoordinate_zero_germ, ZMod.intCast_zmod_eq_zero_iff_dvd]
+
+/-- The image of the regular restriction is `12ℤ, 2ℤ, 2ℤ` at framing zero. -/
+theorem regularRestriction_zero_range (i : Fin 3) :
+    (ForwardPage.regularRestriction 0 i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i) := by
+  refine ForwardPage.regularRestriction_range 0 i (FinitePoint.Charts.basePoint 0)
+    (FinitePoint.Charts.basePoint 1) basePoint_zero_ne_one (stalkUnit_zero_injective i)
+    fun y n => ?_
+  by_cases hy : y ∈ regularOpen
+  · have h0 : y ≠ FinitePoint.Charts.basePoint 0 := fun h => basePoint_notMem_regularOpen 0 (h ▸ hy)
+    have h1 : y ≠ FinitePoint.Charts.basePoint 1 := fun h => basePoint_notMem_regularOpen 1 (h ▸ hy)
+    exact ⟨fun _ => ⟨fun h => absurd h h0, fun h => absurd h h1⟩,
+      fun _ => (stalkUnit_zero_bijective_of_mem _ y hy).2 _⟩
+  · obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hy
+    have hc0 : cuspPoint ≠ FinitePoint.Charts.basePoint 0 :=
+      nativePuncturedBaseData.2.1.ne (show (0 : Fin 3) ≠ 1 by decide)
+    have hc1 : cuspPoint ≠ FinitePoint.Charts.basePoint 1 :=
+      nativePuncturedBaseData.2.1.ne (show (0 : Fin 3) ≠ 2 by decide)
+    fin_cases j
+    · exact ⟨fun _ => ⟨fun h => absurd h hc0, fun h => absurd h hc1⟩,
+        fun _ => (cuspUnit_zero_bijective ⟨i.val + 1, by omega⟩).2 _⟩
+    · change _ ∈ _ ↔ (FinitePoint.Charts.basePoint 0 = FinitePoint.Charts.basePoint 0 → _) ∧
+        (FinitePoint.Charts.basePoint 0 = FinitePoint.Charts.basePoint 1 → _)
+      refine (finiteIntegerGerm_mem_range_iff 0 i n).trans ?_
+      have hcast : ((((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) 0 i : ℕ)) : ℤ) =
+          (![3, 1, 1] : Fin 3 → ℤ) i := by fin_cases i <;> rfl
+      rw [hcast]
+      exact ⟨fun h => ⟨fun _ => h, fun h' => absurd h' basePoint_zero_ne_one⟩, fun h => h.1 rfl⟩
+    · change _ ∈ _ ↔ (FinitePoint.Charts.basePoint 1 = FinitePoint.Charts.basePoint 0 → _) ∧
+        (FinitePoint.Charts.basePoint 1 = FinitePoint.Charts.basePoint 1 → _)
+      refine (finiteIntegerGerm_mem_range_iff 1 i n).trans ?_
+      have hcast : ((((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℕ) 1 i : ℕ)) : ℤ) =
+          (![4, 2, 2] : Fin 3 → ℤ) i := by fin_cases i <;> rfl
+      rw [hcast]
+      exact ⟨fun h => ⟨fun h' => absurd h'.symm basePoint_zero_ne_one, fun _ => h⟩, fun h => h.2 rfl⟩
+
+/-- The additive source coordinates `E₂^{0,b} ≃ ℤ` of the Leray page at framing zero. -/
+def sourceCoordinates_zero (i : Fin 3) : toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ :=
+  ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+    (regularRestriction_zero_range i)
+
+/-- The page-two source generators `E₂^{0,b}` of coordinate `1` at framing zero. -/
+def sourceGenerator_zero (i : Fin 3) :
+    ((toricCuspCap.spectralSequence 0).page 2).X (0, i.val + 1) :=
+  ForwardPage.sourcePageClass 0 regularRestriction_zero_injective regularRestriction_zero_range i
+
+end Center.Native.Homology
