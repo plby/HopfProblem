@@ -251,16 +251,21 @@ listed under Done without a hash is the commit that carries that line.
 - N13: aec291d5 (`Center/Native/ForwardMiddle.lean`, new)
 - N13a: 90f022b7 (`Center/Native/LatticeTableHigher.lean`, appended)
 - N13b: c35ef343 (same file)
-- N13c (`Center/Native/ForwardMiddleColumn.lean`, new)
+- N13c: 29e425a6 (`Center/Native/ForwardMiddleColumn.lean`, new)
+- final gate green, receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` § Batch 10
 
 ## In progress
-- N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- nothing — batch 10 complete except the returned boundary
 
 ## Next
-- final gate and receipt
+- N12 boundary B-N12-2 after its Stage 1–3 decomposition (outside this seat)
 
 ## Blocked
-- none so far
+- N12, boundary B-N12-2 (`TopCat.Sheaf.Parabolic.*`, `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`):
+  returned to Stages 1–3 — the local-system cocycle map by continuation of primitives, the
+  local vanishing of `H¹(D_i, j_* L)`, the Čech gluing inverse, and an inhabitant of
+  `ThreePunctureMarking` (simply connected `F₂`-cover of the regular locus) are not decomposed
+  in the textbook nor landed (receipt § Batch 10, Returns). N13c does not depend on it.
 
 ## Notes
 - Signature probes: every recorded `production_declaration` is restated under a fresh name in a
