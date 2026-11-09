@@ -303,3 +303,15 @@ theorem nativeParabolicBasepoint_eq :
   rfl
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The marking `π₁(U, x) ≃ F₂` of the fundamental group of the regular open: transport along
+`h : B° ≃ U`, inversion into the opposite group and the inverse of `m`. -/
+def nativeFundamentalMarking :
+    FundamentalGroup regularOpen (regularMkOpen nativeMarkingBasepoint) ≃* FreeGroup (Fin 2) :=
+  (FundamentalGroup.mulEquivOfHomeomorph regularBaseHomeo rfl).symm.trans
+      ((MulEquiv.inv' (FundamentalGroup regularBase (regularMk nativeMarkingBasepoint))).trans
+        nativeTraversalMarking.val.symm)
+
+end Center.Native.Homology
