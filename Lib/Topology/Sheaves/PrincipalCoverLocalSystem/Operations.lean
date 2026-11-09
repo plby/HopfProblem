@@ -1675,3 +1675,273 @@ theorem associatedQuotientIso_square :
 end Quotient
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+section EndTensor
+
+variable {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S))
+
+/-- Evaluation of sections of a complex local system at a lift, as a complex linear map. -/
+def complexSectionEval {T : Type} [AddCommGroup T] [Module ℂ T] (τ : G →* (T ≃ₗ[ℂ] T)) (e : E) (W : Opens B)
+    (hx : p e ∈ W) : (representationSheaf p hp τ).presheaf.obj (op W) →ₗ[ℂ] T where
+  toFun s := s.val ⟨e, hx⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- Complex tensors of sections of a local system with sections of its dual. -/
+abbrev EndTensor (W : Opens B) :=
+  (representationSheaf p hp ρ).presheaf.obj (op W) ⊗[ℂ]
+    (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.obj (op W)
+
+/-- The values at a lift of complex tensors of sections. -/
+def endPairEval (e : E) (W : Opens B) (hx : p e ∈ W) : EndTensor p hp ρ W →ₗ[ℂ] S ⊗[ℂ] Module.Dual ℂ S :=
+  TensorProduct.map (complexSectionEval p hp ρ e W hx) (complexSectionEval p hp (complexDualRepresentation ρ) e W hx)
+
+theorem endPairEval_tmul (e : E) (W : Opens B) (hx : p e ∈ W) (a : (representationSheaf p hp ρ).presheaf.obj (op W))
+    (b : (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.obj (op W)) :
+    endPairEval p hp ρ e W hx (a ⊗ₜ[ℂ] b) = a.val ⟨e, hx⟩ ⊗ₜ[ℂ] b.val ⟨e, hx⟩ := rfl
+
+/-- Restriction of complex tensors of sections. -/
+def endRestrict (W W' : Opens B) (h : W ≤ W') : EndTensor p hp ρ W' →+ EndTensor p hp ρ W :=
+  ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).map (homOfLE h).op).hom
+
+theorem endRestrict_tmul (W W' : Opens B) (h : W ≤ W') (a : (representationSheaf p hp ρ).presheaf.obj (op W'))
+    (b : (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.obj (op W')) :
+    endRestrict p hp ρ W W' h (a ⊗ₜ[ℂ] b) = (representationSheaf p hp ρ).presheaf.map (homOfLE h).op a ⊗ₜ[ℂ]
+      (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.map (homOfLE h).op b := rfl
+
+theorem endPairEval_restrict (e : E) (W W' : Opens B) (h : W ≤ W') (hx : p e ∈ W) (t : EndTensor p hp ρ W') :
+    endPairEval p hp ρ e W hx (endRestrict p hp ρ W W' h t) = endPairEval p hp ρ e W' (h hx) t := by
+  induction t using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul a b => rw [endRestrict_tmul, endPairEval_tmul, endPairEval_tmul]; rfl
+  | add x y hx' hy' => rw [map_add, map_add, hx', hy', map_add]
+
+variable [Module.Free ℂ S] [Module.Finite ℂ S]
+
+/-- The endomorphism at a lift of a complex tensor of sections. -/
+def endEval (e : E) (W : Opens B) (hx : p e ∈ W) : EndTensor p hp ρ W →+ Module.End ℂ S :=
+  ((RightComplexification.tensorEvaluation (S := S)).toLinearMap ∘ₗ endPairEval p hp ρ e W hx).toAddMonoidHom
+
+theorem endEval_eq (e : E) (W : Opens B) (hx : p e ∈ W) (t : EndTensor p hp ρ W) :
+    endEval p hp ρ e W hx t = RightComplexification.tensorEvaluation (endPairEval p hp ρ e W hx t) := rfl
+
+/-- The endomorphism at a lift, on stalks. -/
+def endStalkMap (e : E) :
+    (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).stalk (p e) ⟶ AddCommGrpCat.of (Module.End ℂ S) :=
+  stalkDesc _ (p e) (fun W hx => endEval p hp ρ e W hx) (fun W W' h hx t =>
+    congrArg RightComplexification.tensorEvaluation (endPairEval_restrict p hp ρ e W W' h hx t))
+
+theorem endStalkMap_germ (e : E) (W : Opens B) (hx : p e ∈ W) (t : EndTensor p hp ρ W) :
+    endStalkMap p hp ρ e ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).germ W (p e) hx t) =
+      endEval p hp ρ e W hx t := by
+  unfold endStalkMap
+  exact stalkDesc_germ (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)) (p e) _ _ W hx t
+
+theorem endEval_isLocallyConstant (V : Opens B) (t : EndTensor p hp ρ V) :
+    IsLocallyConstant fun e : LiftedOpen p V => endEval p hp ρ e.1 V e.2 t := by
+  induction t using TensorProduct.induction_on with
+  | zero =>
+    have hfun : (fun e : LiftedOpen p V => endEval p hp ρ e.1 V e.2 0) = fun _ => 0 := funext fun _ => map_zero _
+    rw [hfun]; exact IsLocallyConstant.const 0
+  | tmul a b =>
+    exact (a.val.isLocallyConstant).comp₂ (b.val.isLocallyConstant)
+      (fun u l => RightComplexification.tensorEvaluation (u ⊗ₜ[ℂ] l))
+  | add x y hx hy =>
+    have hfun : (fun e : LiftedOpen p V => endEval p hp ρ e.1 V e.2 (x + y)) =
+        fun e => endEval p hp ρ e.1 V e.2 x + endEval p hp ρ e.1 V e.2 y := funext fun _ => map_add _ _ _
+    rw [hfun]; exact hx.comp₂ hy (· + ·)
+
+theorem endEval_equivariant (V : Opens B) (t : EndTensor p hp ρ V) (g : G) (e : LiftedOpen p V) :
+    endEval p hp ρ (g • e.1) V (smul_mem_lifted p hp g e) t = endRepresentation ρ g (endEval p hp ρ e.1 V e.2 t) := by
+  induction t using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul a b =>
+    rw [endEval_eq, endEval_eq, endPairEval_tmul, endPairEval_tmul]
+    have h1 : a.val ⟨g • e.1, smul_mem_lifted p hp g e⟩ = ρ g (a.val ⟨e.1, e.2⟩) := a.property g e
+    have h2 : b.val ⟨g • e.1, smul_mem_lifted p hp g e⟩ = complexDualRepresentation ρ g (b.val ⟨e.1, e.2⟩) :=
+      b.property g e
+    rw [h1, h2]
+    refine LinearMap.ext fun v => ?_
+    rw [RightComplexification.tensorEvaluation_value, endRepresentation_value, LinearMap.comp_apply,
+      LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, RightComplexification.tensorEvaluation_value,
+      complexDualRepresentation_value, map_smul]
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+omit [Module.Free ℂ S] [Module.Finite ℂ S] in
+/-- Constant sections of a complex local system, as a complex linear map. -/
+def complexLocalConst {T : Type} [AddCommGroup T] [Module ℂ T] (τ : G →* (T ≃ₗ[ℂ] T))
+    (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W : Opens B) (hW : W ≤ W₀) :
+    T →ₗ[ℂ] (representationSheaf p hp τ).presheaf.obj (op W) :=
+  letI := representationAction τ
+  { toFun := fun m => localConst (M := T) p hp W₀ σ hσ W hW m
+    map_add' := localConst_add p hp W₀ σ hσ W hW
+    map_smul' := fun z m => by
+      apply (sectionTrivializationValues p hp W₀ σ hσ W hW).injective
+      refine LocallyConstant.ext fun x => ?_
+      rw [localConst_values]
+      show z • m = z • (localConst (M := T) p hp W₀ σ hσ W hW m).val ⟨σ ⟨x.val, hW x.property⟩, _⟩
+      rw [show (localConst (M := T) p hp W₀ σ hσ W hW m).val ⟨σ ⟨x.val, hW x.property⟩,
+        section_mem_lifted p W₀ σ hσ W hW x⟩ = m from localConst_values p hp W₀ σ hσ W hW m x] }
+
+omit [Module.Free ℂ S] [Module.Finite ℂ S] in
+/-- Constant complex tensors over a neighbourhood trivialized by a section of the cover. -/
+def endTheta (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W : Opens B) (hW : W ≤ W₀) :
+    S ⊗[ℂ] Module.Dual ℂ S →ₗ[ℂ] EndTensor p hp ρ W :=
+  TensorProduct.map (complexLocalConst p hp ρ W₀ σ hσ W hW)
+    (complexLocalConst p hp (complexDualRepresentation ρ) W₀ σ hσ W hW)
+
+omit [Module.Free ℂ S] [Module.Finite ℂ S] in
+theorem endTheta_restrict (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W W' : Opens B)
+    (hW : W ≤ W₀) (h : W' ≤ W) (y : S ⊗[ℂ] Module.Dual ℂ S) :
+    endRestrict p hp ρ W' W h (endTheta p hp ρ W₀ σ hσ W hW y) = endTheta p hp ρ W₀ σ hσ W' (h.trans hW) y := by
+  induction y using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul u l =>
+    letI := representationAction ρ
+    letI := representationAction (complexDualRepresentation ρ)
+    exact (endRestrict_tmul p hp ρ W' W h _ _).trans (congrArg₂ (· ⊗ₜ[ℂ] ·)
+      (localConst_restrict (M := S) p hp W₀ σ hσ W W' hW h u)
+      (localConst_restrict (M := Module.Dual ℂ S) p hp W₀ σ hσ W W' hW h l))
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+omit [Module.Free ℂ S] [Module.Finite ℂ S] in
+theorem end_local_claim (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (e : E) (he₀ : p e ∈ W₀)
+    (hσe : σ ⟨p e, he₀⟩ = e) (W : Opens B) (hW : W ≤ W₀) (he : p e ∈ W) (t : EndTensor p hp ρ W) :
+    ∃ (W' : Opens B) (h : W' ≤ W) (_ : p e ∈ W'),
+      endRestrict p hp ρ W' W h t = endTheta p hp ρ W₀ σ hσ W' (h.trans hW) (endPairEval p hp ρ e W he t) := by
+  induction t using TensorProduct.induction_on with
+  | zero => exact ⟨W, le_rfl, he, by rw [map_zero, map_zero, map_zero]⟩
+  | tmul a b =>
+    letI := representationAction ρ
+    letI := representationAction (complexDualRepresentation ρ)
+    obtain ⟨W₁, h₁, he₁, ha⟩ := local_eq_localConst (M := S) p hp W₀ σ hσ W hW a (p e) he
+    obtain ⟨W₂, h₂, he₂, hb⟩ := local_eq_localConst (M := Module.Dual ℂ S) p hp W₀ σ hσ W hW b (p e) he
+    refine ⟨W₁ ⊓ W₂, inf_le_left.trans h₁, ⟨he₁, he₂⟩, ?_⟩
+    have hq : (⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ : LiftedOpen p W) = ⟨e, he⟩ :=
+      Subtype.ext hσe
+    have hvalA : sectionTrivializationValues (M := S) p hp W₀ σ hσ W hW a ⟨p e, he⟩ = a.val ⟨e, he⟩ := by
+      show a.val ⟨σ ⟨p e, hW he⟩, _⟩ = _
+      rw [hq]
+    have hvalB : sectionTrivializationValues (M := Module.Dual ℂ S) p hp W₀ σ hσ W hW b ⟨p e, he⟩ = b.val ⟨e, he⟩ := by
+      show b.val ⟨σ ⟨p e, hW he⟩, _⟩ = _
+      rw [hq]
+    have hA : (representationSheaf p hp ρ).presheaf.map (homOfLE (inf_le_left.trans h₁ : W₁ ⊓ W₂ ≤ W)).op a =
+        localConst (M := S) p hp W₀ σ hσ (W₁ ⊓ W₂) ((inf_le_left.trans h₁).trans hW) (a.val ⟨e, he⟩) := by
+      have h1 := congrArg (restrict (M := S) p hp (inf_le_left : W₁ ⊓ W₂ ≤ W₁)) ha
+      rw [localConst_restrict, hvalA] at h1
+      exact h1
+    have hB : (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.map
+        (homOfLE (inf_le_left.trans h₁ : W₁ ⊓ W₂ ≤ W)).op b =
+        localConst (M := Module.Dual ℂ S) p hp W₀ σ hσ (W₁ ⊓ W₂) ((inf_le_left.trans h₁).trans hW) (b.val ⟨e, he⟩) := by
+      have h1 := congrArg (restrict (M := Module.Dual ℂ S) p hp (inf_le_right : W₁ ⊓ W₂ ≤ W₂)) hb
+      rw [localConst_restrict, hvalB] at h1
+      exact h1
+    rw [endPairEval_tmul]
+    exact (endRestrict_tmul p hp ρ (W₁ ⊓ W₂) W _ a b).trans (congrArg₂ (· ⊗ₜ[ℂ] ·) hA hB)
+  | add x y hx hy =>
+    obtain ⟨W₁, h₁, he₁, hx'⟩ := hx
+    obtain ⟨W₂, h₂, he₂, hy'⟩ := hy
+    refine ⟨W₁ ⊓ W₂, inf_le_left.trans h₁, ⟨he₁, he₂⟩, ?_⟩
+    have r1 : endRestrict p hp ρ (W₁ ⊓ W₂) W (inf_le_left.trans h₁) x =
+        endRestrict p hp ρ (W₁ ⊓ W₂) W₁ inf_le_left (endRestrict p hp ρ W₁ W h₁ x) :=
+      (ConcreteCategory.congr_hom ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).map_comp (homOfLE h₁).op
+          (homOfLE (inf_le_left : W₁ ⊓ W₂ ≤ W₁)).op) x)
+    have r2 : endRestrict p hp ρ (W₁ ⊓ W₂) W (inf_le_left.trans h₁) y =
+        endRestrict p hp ρ (W₁ ⊓ W₂) W₂ inf_le_right (endRestrict p hp ρ W₂ W h₂ y) :=
+      (ConcreteCategory.congr_hom ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).map_comp (homOfLE h₂).op
+          (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op) y)
+    rw [map_add, r1, r2, hx', hy', endTheta_restrict, endTheta_restrict, map_add, map_add]
+
+theorem endStalkMap_injective (e : E) : Function.Injective (endStalkMap p hp ρ e) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  obtain ⟨W₀, σ, hσ, he₀, hσe⟩ := exists_local_section p hp e
+  obtain ⟨W'', hW'', t, rfl⟩ := (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).exists_germ_eq x
+  have hW : p e ∈ W'' ⊓ W₀ := ⟨hW'', he₀⟩
+  obtain ⟨W', h, he', hrest⟩ := end_local_claim p hp ρ W₀ σ hσ e he₀ hσe (W'' ⊓ W₀) inf_le_right hW
+    (endRestrict p hp ρ (W'' ⊓ W₀) W'' inf_le_left t)
+  have hz0 : endEval p hp ρ e W'' hW'' t = 0 := (endStalkMap_germ p hp ρ e W'' hW'' t).symm.trans hx
+  have hz : endPairEval p hp ρ e (W'' ⊓ W₀) hW (endRestrict p hp ρ (W'' ⊓ W₀) W'' inf_le_left t) = 0 :=
+    (endPairEval_restrict p hp ρ e _ _ inf_le_left hW t).trans
+      ((RightComplexification.tensorEvaluation (S := S)).injective (hz0.trans (map_zero _).symm))
+  rw [hz, map_zero] at hrest
+  have h1 := TopCat.Presheaf.germ_res_apply (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))
+    (homOfLE (h.trans inf_le_left)) (p e) he' t
+  rw [← h1]
+  have h2 : (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).map (homOfLE (h.trans inf_le_left)).op t = 0 :=
+    (ConcreteCategory.congr_hom ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).map_comp
+      (homOfLE (inf_le_left : W'' ⊓ W₀ ≤ W'')).op (homOfLE h).op) t).trans hrest
+  rw [h2, map_zero]
+
+theorem endStalkMap_surjective (e : E) : Function.Surjective (endStalkMap p hp ρ e) := by
+  intro A
+  obtain ⟨y, rfl⟩ := (RightComplexification.tensorEvaluation (S := S)).surjective A
+  induction y using TensorProduct.induction_on with
+  | zero => exact ⟨0, by rw [map_zero, map_zero]⟩
+  | tmul u l =>
+    letI := representationAction ρ
+    letI := representationAction (complexDualRepresentation ρ)
+    obtain ⟨x₁, hx₁⟩ := stalkEvaluation_surjective (M := S) p hp e u
+    obtain ⟨W₁, hW₁, a, rfl⟩ := (representationSheaf p hp ρ).presheaf.exists_germ_eq x₁
+    obtain ⟨x₂, hx₂⟩ := stalkEvaluation_surjective (M := Module.Dual ℂ S) p hp e l
+    obtain ⟨W₂, hW₂, b, rfl⟩ := (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.exists_germ_eq x₂
+    have ha : a.val ⟨e, hW₁⟩ = u := (stalkEvaluation_germ p hp e W₁ hW₁ a).symm.trans hx₁
+    have hb : b.val ⟨e, hW₂⟩ = l := (stalkEvaluation_germ p hp e W₂ hW₂ b).symm.trans hx₂
+    refine ⟨(complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).germ (W₁ ⊓ W₂) (p e) ⟨hW₁, hW₂⟩
+      ((representationSheaf p hp ρ).presheaf.map (homOfLE (inf_le_left : W₁ ⊓ W₂ ≤ W₁)).op a ⊗ₜ[ℂ]
+        (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.map (homOfLE (inf_le_right : W₁ ⊓ W₂ ≤ W₂)).op b), ?_⟩
+    exact (endStalkMap_germ p hp ρ e _ _ _).trans
+      (congrArg RightComplexification.tensorEvaluation (congrArg₂ (· ⊗ₜ[ℂ] ·) ha hb))
+  | add x y hx hy =>
+    obtain ⟨a, ha⟩ := hx
+    obtain ⟨b, hb⟩ := hy
+    exact ⟨a + b, by rw [map_add, ha, hb, map_add]⟩
+
+/-- The comparison data of the endomorphism local system. -/
+def endComparison :
+    letI := representationAction (endRepresentation ρ)
+    StalkComparisonData (M := Module.End ℂ S) p hp (complexTensorSheaf p hp ρ (complexDualRepresentation ρ)) :=
+  letI := representationAction (endRepresentation ρ)
+  sheafifiedComparison p hp _ (endStalkMap p hp ρ)
+    (fun V t => by
+      have hfun : (fun e : LiftedOpen p V => endStalkMap p hp ρ e.1
+          ((complexTensorPresheaf p hp ρ (complexDualRepresentation ρ)).germ V (p e.1) e.2 t)) =
+          fun e => endEval p hp ρ e.1 V e.2 t := funext fun e => endStalkMap_germ p hp ρ e.1 V e.2 t
+      rw [hfun]; exact endEval_isLocallyConstant p hp ρ V t)
+    (fun V t g e =>
+      (endStalkMap_germ p hp ρ (g • e.1) V _ t).trans ((endEval_equivariant p hp ρ V t g e).trans
+        (congrArg (endRepresentation ρ g) (endStalkMap_germ p hp ρ e.1 V e.2 t).symm)))
+
+/-- The complex tensor product of a local system with its dual is the local system of endomorphisms. -/
+def tensorEndSheafIso :
+    complexTensorSheaf p hp ρ (complexDualRepresentation ρ) ≅ representationSheaf p hp (endRepresentation ρ) :=
+  letI := representationAction (endRepresentation ρ)
+  @asIso _ _ _ _ (endComparison p hp ρ).hom
+    (sheafifiedComparison_isIso p hp _ (endStalkMap p hp ρ) _ _
+      fun e => ⟨endStalkMap_injective p hp ρ e, endStalkMap_surjective p hp ρ e⟩)
+
+theorem tensorEndSheafIso_value
+    (U : Opens B) (s : (representationSheaf p hp ρ).presheaf.obj (op U))
+    (l : (representationSheaf p hp (complexDualRepresentation ρ)).presheaf.obj (op U)) (e : LiftedOpen p U) (v : S) :
+    (((tensorEndSheafIso p hp ρ).hom.hom.app (op U)
+      ((TopCat.SheafificationLocal.unit (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))).app (op U)
+        (s ⊗ₜ[ℂ] l))).val e) v = l.val e v • s.val e := by
+  letI := representationAction (endRepresentation ρ)
+  have h : ((endComparison p hp ρ).hom.hom.app (op U)
+      ((TopCat.SheafificationLocal.unit (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))).app (op U)
+        (s ⊗ₜ[ℂ] l))).val e = endEval p hp ρ e.1 U e.2 (s ⊗ₜ[ℂ] l) :=
+    (sheafifiedComparison_unit p hp _ (endStalkMap p hp ρ) _ _ U (s ⊗ₜ[ℂ] l) e).trans
+      (endStalkMap_germ p hp ρ e.1 U e.2 (s ⊗ₜ[ℂ] l))
+  show (((endComparison p hp ρ).hom.hom.app (op U)
+      ((TopCat.SheafificationLocal.unit (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))).app (op U)
+        (s ⊗ₜ[ℂ] l))).val e) v = _
+  rw [h, endEval_eq, endPairEval_tmul, RightComplexification.tensorEvaluation_value]
+
+end EndTensor
+
+end PrincipalCoverLocalSystem
