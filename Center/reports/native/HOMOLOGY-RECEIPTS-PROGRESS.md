@@ -132,3 +132,21 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 - Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
   finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
 - Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
+
+## Parabolic rework — 2026-11-09T11:53:00+01:00
+
+Seat `stage6-parabolic-rework` (Claude Opus 5.5, high), branch `seat/stage6-parabolic-rework`,
+base `center/native` `5bed51636`. Amendment "parabolic data fields; piece swap; P018r"
+(receipt `~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`). Ledgers verified at start:
+HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` is a later consumer-sync candidate that does
+not touch N12c — the reviewed GO bytes `d4019b4c…` are its `.before.sync` copy, N12c identical.
+
+- Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 audit probe pairs, the 15
+  native assignments; focused build + 140-name/59-type interface probe green).
+- Next: (2)+(3) HR N09aab + N09aac in one commit (the public coefficient type names the public
+  geometry, so the swap and the direct coefficients are green only together): private
+  `upperTwoOpenParabolicGeometry` (old body), public swapped geometry `piece s = upper.piece (1-s)`,
+  sectors relabelled, private helpers retargeted to the upper geometry; coefficients by
+  `coverCoefficients` with lifts `nativeLift (1-s)`, transitions `![1, a₁, a₁*a₂]` (c = c₀a₁, d = c a₁⁻¹ = c₀).
+- Then: Unused moves (J closure, newly dead geometry helpers, the dead private helpers),
+  N09aaa (body unchanged), registration + polish, final gate, receipt.
