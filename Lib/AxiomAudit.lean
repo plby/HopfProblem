@@ -19402,3 +19402,17 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_coordinate
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.frontIndex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.frontIndex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.frontIntersectionHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.frontIntersectionHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.backIndex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.backIndex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.backIntersectionHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.backIntersectionHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_apply
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_apply
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine

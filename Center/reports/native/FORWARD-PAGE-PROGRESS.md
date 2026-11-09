@@ -458,7 +458,8 @@ start `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`; record
 `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N18c, N19a, N19b, N19c (one commit per
 boundary). A line under Done without a hash is the commit that carries it.
 ## Done
-- N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs)
+- N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs): 32e00628
+- N19a B-N19a-1 (`Lib/CategoryTheory/Sites/Leray/SingularCechCup.lean`, new, 7/7)
 ## In progress
 - N19a
 ## Next
