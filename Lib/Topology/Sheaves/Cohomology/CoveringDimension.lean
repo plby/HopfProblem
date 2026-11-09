@@ -1,6 +1,10 @@
 module
+public import Lib.Topology.Dimension.SphereTwo
 public import Lib.Topology.Sheaves.Cohomology.Cech.CoveringDimensionVanishing
 public import Lib.Topology.Sheaves.Cohomology.Cech.DerivedGlobalSections
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
 /-!
 # Covering dimension bounds derived sheaf cohomology
@@ -76,5 +80,33 @@ theorem derivedGlobalSections_subsingleton_of_coveringDimensionLE
         (op ⊤)).rightDerived a).obj F) :=
   AddCommGrpCat.subsingleton_of_isZero
     (derivedGlobalSections_isZero_of_coveringDimensionLE hX F ha)
+
+end TopCat.SheafCohomology
+
+namespace TopCat.SheafCohomology
+
+/-- Every abelian sheaf on a compact Hausdorff space homeomorphic to the two-sphere has only
+one cohomology class in every degree above two: the sphere has covering dimension at most two,
+Čech cohomology vanishes above the covering dimension, and on a compact Hausdorff space the
+Čech-to-Ext comparison is an isomorphism of cohomological delta functors. -/
+theorem subsingleton_above_two_of_sphere (B : TopCat.{0})
+    [CompactSpace B] [T2Space B]
+    (orientation : B ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} B) (n : ℕ) (hn : 2 < n) :
+    Subsingleton (CategoryTheory.Sheaf.H F n) := by
+  have hB : HasCoveringDimensionLE B 2 :=
+    TopologicalSpace.SphereTwo.hasCoveringDimensionLE_two_of_homeomorph orientation
+  have cechZero : IsZero (cechCohomology (A := AddCommGrpCat.{0}) F.presheaf n) :=
+    cechCohomology_isZero_of_coveringDimensionLE.{0,0} hB F hn
+  have sourceZero : IsZero (((cechCohomologyDeltaFunctor B).T n).obj.obj F) := cechZero
+  have h1 : (cechCohomologyToExt B).app n ≫ (extToCechCohomology B).app n = 𝟙 _ :=
+    congrArg (fun η => CohomologicalDeltaFunctor.Hom.app η n)
+      (cechCohomologyToExt_comp_extToCechCohomology B)
+  have h2 : (extToCechCohomology B).app n ≫ (cechCohomologyToExt B).app n = 𝟙 _ :=
+    congrArg (fun η => CohomologicalDeltaFunctor.Hom.app η n)
+      (extToCechCohomology_comp_cechCohomologyToExt B)
+  have hiso : IsIso ((cechCohomologyToExt B).app n) := ⟨(extToCechCohomology B).app n, h1, h2⟩
+  have targetZero := sourceZero.of_iso ((asIso ((cechCohomologyToExt B).app n)).app F).symm
+  exact AddCommGrpCat.subsingleton_of_isZero targetZero
 
 end TopCat.SheafCohomology

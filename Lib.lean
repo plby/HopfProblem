@@ -621,6 +621,12 @@ import Lib.Topology.Sheaves.Cohomology.Cech.LocalLifting
 import Lib.Topology.Sheaves.Cohomology.Cech.MultiplicityVanishing
 import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
 import Lib.Topology.Sheaves.Cohomology.Cech.ColimitCoefficients
+import Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison
+import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
+import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
+import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
+import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
+import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact
@@ -656,6 +662,7 @@ import Lib.Topology.Sheaves.CokernelStalk
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperGlobalSections
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperSupport
+import Lib.Topology.Sheaves.FiniteSupport.Cohomology
 import Lib.Topology.Sheaves.OpenRestriction
 import Lib.Topology.Sheaves.OpenRestriction.StalkUnit
 import Lib.Topology.Sheaves.FiniteComplementExtension

@@ -7,6 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Lib.Algebra.Homology.DerivedCategory.Ext.ExactFunctorComparison
+public import Lib.Topology.Sheaves.Cohomology.AddCommGroup
 public import Lib.Topology.Sheaves.ConstantPushforward.GlobalSections
 public import Lib.Topology.Sheaves.OpenRestriction
 public import Mathlib.Algebra.Category.Grp.Adjunctions
@@ -28,6 +29,8 @@ of restriction to an open subspace, which carries the free sheaf `ℤ_U` to the 
 * `freeHomEquiv`: maps out of the free sheaf on `U` are sections of `F` over `U`.
 * `cohomologyEquiv`: `Ext^n(ℤ_U, F) ≅ H^n(U, F|_U)` in every degree.
 * `cohomologyEquiv_naturality`: that comparison is natural in `F`.
+* `terminalCohomologyEquiv`: the value of the cohomology presheaf at the top open is the sheaf
+  cohomology of `X`, through the unit `ℤ_X ⟶ ℤ_⊤` of the representing objects.
 -/
 
 @[expose] public section
@@ -237,5 +240,62 @@ theorem cohomologyEquiv_naturality {F G : TopCat.Sheaf AddCommGrpCat.{u} X}
         (cohomologyEquiv U F n x) := by
   exact Ext.ExactFunctorComparison.map_naturality
     (restriction U) (representingUnit U) g x
+
+end TopCat.Sheaf.OpenRestriction
+
+namespace TopCat.Sheaf.OpenRestriction
+
+/-- The comparison `ℤ_X ⟶ ℤ_⊤` of the two representing objects of global sections: the map out
+of the constant sheaf `ℤ` whose global section is the identity of the free sheaf on the top
+open. -/
+def terminalUnit (X : TopCat.{u}) :
+    TopCat.ConstantSheaf.integralSheaf X ⟶ _root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X) :=
+  (TopCat.ConstantSheaf.integralHomGlobalEquiv X
+    (_root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X))).symm
+    (_root_.TopCat.Sheaf.OpenRestriction.freeHomEquiv (⊤ : Opens X)
+      (_root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X)) (𝟙 _))
+
+/-- Composing with the terminal unit carries a map out of the free sheaf on the top open to the
+map out of the constant sheaf `ℤ` with the same global section. -/
+theorem terminalUnit_comp {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    (f : _root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X) ⟶ F) :
+    terminalUnit X ≫ f =
+      (TopCat.ConstantSheaf.integralHomGlobalEquiv X F).symm
+        (_root_.TopCat.Sheaf.OpenRestriction.freeHomEquiv (⊤ : Opens X) F f) := by
+  apply (TopCat.ConstantSheaf.integralHomGlobalEquiv X F).injective
+  rw [TopCat.ConstantSheaf.integralHomGlobalEquiv_naturality]
+  simp only [terminalUnit, AddEquiv.apply_symm_apply]
+  exact (_root_.TopCat.Sheaf.OpenRestriction.freeHomEquiv_naturality (⊤ : Opens X) (𝟙 _) f).symm.trans
+    (congrArg (_root_.TopCat.Sheaf.OpenRestriction.freeHomEquiv (⊤ : Opens X) F) (Category.id_comp f))
+
+/-- Composition with the terminal unit is a bijection from maps out of the free sheaf on the top
+open to maps out of the constant sheaf `ℤ`: both are the global sections of `F`. -/
+theorem terminalUnit_bijective {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X) :
+    Function.Bijective (fun f : _root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X) ⟶ F => terminalUnit X ≫ f) := by
+  have he : (fun f : _root_.TopCat.Sheaf.OpenRestriction.freeOpen (⊤ : Opens X) ⟶ F => terminalUnit X ≫ f) =
+      (_root_.TopCat.Sheaf.OpenRestriction.freeHomEquiv (⊤ : Opens X) F).trans
+        (TopCat.ConstantSheaf.integralHomGlobalEquiv X F).toEquiv.symm :=
+    funext (terminalUnit_comp F)
+  rw [he]
+  exact Equiv.bijective _
+
+/-- The value of the cohomology presheaf at the top open is the sheaf cohomology of `X`: the
+terminal unit identifies the two representing objects, and a representing-object comparison which
+is bijective on morphisms is bijective on `Ext` in every degree. -/
+def terminalCohomologyEquiv {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X) (n : ℕ) :
+    CategoryTheory.Sheaf.H'.{u} F n ⊤ ≃+ CategoryTheory.Sheaf.H.{u} F n :=
+  CategoryTheory.Abelian.Ext.ExactFunctorComparison.equiv
+    (𝟭 (TopCat.Sheaf AddCommGrpCat.{u} X)) (terminalUnit X)
+    (fun G => terminalUnit_bijective G) F n
+
+/-- The identification of the cohomology presheaf at the top open with sheaf cohomology is
+natural in the coefficient sheaf. -/
+theorem terminalCohomologyEquiv_natural {X : TopCat.{u}} {F G : TopCat.Sheaf AddCommGrpCat.{u} X}
+    (f : F ⟶ G) (n : ℕ) (x : CategoryTheory.Sheaf.H'.{u} F n ⊤) :
+    terminalCohomologyEquiv G n
+      (((CategoryTheory.Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).map f).app (op ⊤) x) =
+    CategoryTheory.Sheaf.H.map f n (terminalCohomologyEquiv F n x) :=
+  Ext.ExactFunctorComparison.map_naturality (𝟭 (TopCat.Sheaf AddCommGrpCat.{u} X))
+    (terminalUnit X) f x
 
 end TopCat.Sheaf.OpenRestriction

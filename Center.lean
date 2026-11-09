@@ -240,6 +240,7 @@ import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
 import Center.Native.Algebra.SelectedRoundTrip
+import Center.Native.ForwardStalks
 
 /-!
 # `Center`: material specific to the center construction
