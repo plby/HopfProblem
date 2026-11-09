@@ -11,6 +11,7 @@ public import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
 public import Lib.Algebra.Homology.SpectralObject.FinitePageStabilization
 public import Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
 public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Lib.Algebra.Group.InfiniteCyclicHom
 
 /-!
 # First-quadrant spectral sequences supported in three columns
@@ -44,6 +45,7 @@ being nonzero (`lowerHalf_vanishing_iff_nonzero`).
 @[expose] public noncomputable section
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
+open AddMonoidHom (injective_iff_ne_zero_of_addEquiv_int)
 universe u v w
 
 namespace CategoryTheory.Abelian.SpectralObject
@@ -267,31 +269,6 @@ theorem lowerHalf_vanishing_iff (X : CategoryTheory.Abelian.SpectralObject AddCo
       · infer_instance
       · infer_instance
     | p + 3, q => exact hhigh (p + 3) q (by omega)
-
-/-- A homomorphism between infinite cyclic groups is injective if and only if it is nonzero. -/
-private theorem injective_iff_ne_zero_of_addEquiv_int {A B : Type*} [AddCommGroup A]
-    [AddCommGroup B] (eA : A ≃+ ℤ) (eB : B ≃+ ℤ) (g : A →+ B) :
-    Function.Injective g ↔ g ≠ 0 := by
-  let h : ℤ →+ ℤ := (eB.toAddMonoidHom.comp g).comp eA.symm.toAddMonoidHom
-  have hh : ∀ n : ℤ, h n = n * h 1 := fun n => by
-    simpa using map_zsmul h n 1
-  have hg : g = (eB.symm.toAddMonoidHom.comp h).comp eA.toAddMonoidHom := by
-    ext a
-    simp [h]
-  constructor
-  · intro hinj h0
-    have := hinj (show g (eA.symm 1) = g 0 by rw [h0]; simp)
-    simp at this
-  · intro hne a b hab
-    have h1 : h 1 ≠ 0 := by
-      intro h1
-      apply hne
-      rw [hg]
-      ext a
-      simp [hh (eA a), h1]
-    have : h (eA a) = h (eA b) := by simp [h, hab]
-    rw [hh (eA a), hh (eA b)] at this
-    exact eA.injective (mul_right_cancel₀ h1 this)
 
 /-- **Lower-half criterion, nonzero form.**  If moreover the groups `E₂^{0,b}` and `E₂^{2,b-1}`,
 `b = 1, 2, 3`, are infinite cyclic, the total groups in degrees one to three vanish if and only if

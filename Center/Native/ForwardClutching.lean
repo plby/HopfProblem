@@ -7,6 +7,7 @@ import Center.Native.ToricClosed
 import Center.Native.ForwardPageGeometry
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.H1Character
+import Lib.Algebra.Group.CharacterKernel
 
 /-!
 # The two local lifts of `12γ` and their overlap equation
@@ -28,6 +29,7 @@ noncomputable section
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Center.Native
 open scoped ContinuousMap
+open MonoidHom (sub_eq_mul_of_eqOn_ker)
 universe u v w
 
 namespace Center.Native.ForwardPage
@@ -64,8 +66,7 @@ def capCharacter : Multiplicative capLattice →* Multiplicative ℤ :=
 
 /-- On the image of `l ∈ Λ` the cap character is `12 l₀`. -/
 theorem capCharacter_quotient (l : Λ) :
-    capCharacter (capLatticeQuotient (Multiplicative.ofAdd l)) =
-      Multiplicative.ofAdd (12 * l 0) :=
+    capCharacter (capLatticeQuotient (Multiplicative.ofAdd l)) = Multiplicative.ofAdd (12 * l 0) :=
   rfl
 
 /-- The cap character read on the fundamental group of `f⁻¹D` through `φ_N`. -/
@@ -85,20 +86,6 @@ def markedCharacterClassesFromCap (ℓ : ℤ) (A D : Opens CompactBase)
   markedCharacterClasses ℓ A D xO xN φO (markedCapCharacter ℓ D xN φN)
 
 /-! ## The overlap equation on the collar -/
-
-/-- Two characters of a group which agree on the kernel of a character `θ` and differ by `c` on an
-element `μ` with `θ(μ) = 1` differ by `c θ`: write `g = (g μ^{-θ(g)}) μ^{θ(g)}`. -/
-private theorem sub_eq_mul_of_eqOn_ker {G : Type*} [Group G] (θ α β : G →* Multiplicative ℤ)
-    (μ : G) (c : ℤ) (hμ : θ μ = Multiplicative.ofAdd 1) (hker : ∀ g, θ g = 1 → α g = β g)
-    (hperiod : (α μ).toAdd - (β μ).toAdd = c) (g : G) :
-    (α g).toAdd - (β g).toAdd = c * (θ g).toAdd := by
-  have key := hker (g * μ ^ (-(θ g).toAdd)) (by
-    rw [map_mul, map_zpow, hμ]
-    apply Multiplicative.toAdd.injective
-    simp)
-  have h := congrArg Multiplicative.toAdd key
-  simp only [map_mul, map_zpow, toAdd_mul, toAdd_zpow, smul_eq_mul] at h
-  linear_combination h + (θ g).toAdd * hperiod
 
 /-- **Overlap equation for characters.**  On the overlap `M = f⁻¹(A ⊓ D)`, let `θ` be the winding
 character through the collar projection, with `θ(μ) = 1` on a meridian `μ`.  If the two
