@@ -646,6 +646,38 @@ Proof-route notes:
   in the real cone of the other, and characters are nonnegative on the real cone.
 - The remaining three nodes are matrix computations.
 
+### B32 — N32a–N32t → new `Lib/Topology/Sheaves/PrincipalCoverLocalSystem/Operations.lean` (FREE) and `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE)
+
+Outputs (67): N32a–N32n and N32t (`associatedSheaf` … `tensorEndSheafIso_value`,
+`evaluationAtFiberLift` … `associatedLoopTransport_value`, 55) in `Operations`, registered in
+`Lib.lean`; N32o–N32s (`tensorEvaluation` … `segreTransport`, 12) in `Transport`. Build:
+`Build completed successfully`. Signature comparison: 65 `type_of%` comparisons pass, and the two
+body-only abbreviations `associatedSheaf` and `RightComplex` match the transcript text verbatim.
+`#print axioms`: within `[propext, Classical.choice, Quot.sound]` for all 67.
+
+Check notes:
+- Five transcript definitions (`representationSheaf`, `complexTensorPresheaf`,
+  `complexTensorSheaf`, `tensorEndSheafIso`, `tensorEndSheafIso_value`) have the body `sorry` in
+  the generated check file, so Lean drops the unused section variables `p hp`. The check file
+  mentions `p hp` in these bodies, and then all five pass. This is the same generator effect as
+  B26's `shrinkNodeBallInclusion`.
+- `tensorEndSheafIso` takes `[Module.Free ℂ S] [Module.Finite ℂ S]` before `ρ`, as in the transcript.
+
+Proof-route notes:
+- Each local-system sheaf is the sheaf of equivariant locally constant functions on the cover.
+  - Every comparison map into such a sheaf is built from an explicit stalk map. Through the
+    stalk-comparison criterion, it is an isomorphism once the stalk maps are bijective.
+  - Stalk maps are equivariant and locally constant on tensors by `TensorProduct.induction_on`.
+  - Surjectivity uses the stalk evaluation.
+  - Injectivity uses a local section of the covering map. There, an equivariant section is
+    constant, so a germ that vanishes at one lift vanishes on a neighbourhood.
+- The ℤ-module structure of a sheaf section group is the canonical one. Tensor maps go through the
+  additive homomorphisms promoted to ℤ-linear maps (`map_intCast_smul`).
+- The quotient isomorphism compares the cokernel stalkwise with `M ⧸ A`.
+- The loop transport is evaluation at a lift composed with the deck translation.
+- The Segre and quadric transports in `Transport` are entrywise computations with
+  `LinearMap.toMatrix'`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

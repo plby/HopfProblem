@@ -666,6 +666,7 @@ import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.DeckTranslate
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Trivialization
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Restriction
+import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations
 import Lib.Topology.Sheaves.SheafificationLocal
 import Lib.Topology.Sheaves.SheafificationLocalGerm
 import Lib.Topology.Sheaves.SheafificationPushforward

@@ -171,21 +171,21 @@ def localCoordinate (U : Opens B) (σ : C(U,E)) (hσ : ∀ x, p (σ x) = x.val) 
 
 theorem localCoordinate_smul_section (U : Opens B) (σ : C(U,E)) (hσ : ∀ x, p (σ x) = x.val) (e : LiftedOpen p U) :
     localCoordinate p hp U σ hσ e • σ ⟨p e.val, e.property⟩ = e.val := by
-  letI := restrictedMulAction p hp U
+  let := restrictedMulAction p hp U
   exact congrArg Subtype.val (sectionCoordinate_smul_section (restrictedProjection p U)
     (restrictedProjection_isQuotientCoveringMap p hp U) (restrictedCoverSection p U σ hσ)
     (restrictedProjection_restrictedCoverSection p U σ hσ) e)
 
 theorem localCoordinate_smul (U : Opens B) (σ : C(U,E)) (hσ : ∀ x, p (σ x) = x.val) (g : G) (e : LiftedOpen p U) :
     localCoordinate p hp U σ hσ (liftedAction p hp U g e) = g * localCoordinate p hp U σ hσ e := by
-  letI := restrictedMulAction p hp U
+  let := restrictedMulAction p hp U
   exact sectionCoordinate_smul (restrictedProjection p U)
     (restrictedProjection_isQuotientCoveringMap p hp U) (restrictedCoverSection p U σ hσ)
     (restrictedProjection_restrictedCoverSection p U σ hσ) g e
 
 theorem localCoordinate_isLocallyConstant (U : Opens B) (σ : C(U,E)) (hσ : ∀ x, p (σ x) = x.val) :
     IsLocallyConstant (localCoordinate p hp U σ hσ) := by
-  letI := restrictedMulAction p hp U
+  let := restrictedMulAction p hp U
   exact sectionCoordinate_isLocallyConstant (restrictedProjection p U)
     (restrictedProjection_isQuotientCoveringMap p hp U) (restrictedCoverSection p U σ hσ)
     (restrictedProjection_restrictedCoverSection p U σ hσ)
@@ -1015,7 +1015,7 @@ theorem scalarEval_equivariant (V : Opens B) (t : ScalarTensor p hp ρ V) (g : G
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
 theorem scalarStalkMap_surjective (e : E) : Function.Surjective (scalarStalkMap p hp ρ e) := by
-  letI := representationAction ρ
+  let := representationAction ρ
   intro y
   induction y using TensorProduct.induction_on with
   | zero => exact ⟨0, map_zero _⟩
@@ -1051,7 +1051,7 @@ theorem scalarTheta_tmul (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ 
 theorem scalarTheta_restrict (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x) = x.val) (W W' : Opens B)
     (hW : W ≤ W₀) (h : W' ≤ W) (y : RightComplex U) :
     scalarRestrict p hp ρ W' W h (scalarTheta p hp ρ W₀ σ hσ W hW y) = scalarTheta p hp ρ W₀ σ hσ W' (h.trans hW) y := by
-  letI := representationAction ρ
+  let := representationAction ρ
   induction y using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero, map_zero]
   | tmul u z =>
@@ -1066,7 +1066,7 @@ theorem scalar_local_claim (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (�
     (hσe : σ ⟨p e, he₀⟩ = e) (W : Opens B) (hW : W ≤ W₀) (he : p e ∈ W) (t : ScalarTensor p hp ρ W) :
     ∃ (W' : Opens B) (h : W' ≤ W) (_ : p e ∈ W'),
       scalarRestrict p hp ρ W' W h t = scalarTheta p hp ρ W₀ σ hσ W' (h.trans hW) (scalarEval p hp ρ e W he t) := by
-  letI := representationAction ρ
+  let := representationAction ρ
   induction t using TensorProduct.induction_on with
   | zero => exact ⟨W, le_rfl, he, by rw [map_zero, map_zero, map_zero]⟩
   | tmul a d =>
@@ -1169,7 +1169,7 @@ theorem scalarSheafIso_value
     (z : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.obj (op V)) (e : LiftedOpen p V) :
     (((scalarSheafIso p hp ρ).hom.hom.app (op V) (tensorSection _ _ V s z)).val e) =
       s.val e ⊗ₜ[ℤ] TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℂ) V z ⟨p e.val,e.property⟩ := by
-  letI := representationAction (complexifiedRepresentation ρ)
+  let := representationAction (complexifiedRepresentation ρ)
   show (((scalarComparison p hp ρ).hom.hom.app (op V) (tensorSection _ _ V s z)).val e) = _
   exact (sheafifiedComparison_unit p hp _ (scalarStalkMap p hp ρ) _ _ V (s ⊗ₜ[ℤ] z) e).trans
     (scalarStalkMap_germ p hp ρ e.1 V e.2 (s ⊗ₜ[ℤ] z))
@@ -1335,7 +1335,7 @@ theorem constantTrivialIso_inv_value (A : Type) [AddCommGroup A] (U : Opens B)
     (y : (letI := trivialAction (G := G) A; associatedSheaf (M := A) p hp).presheaf.obj (op U)) (e : LiftedOpen p U) :
     TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) U
       ((constantTrivialIso p hp A).inv.hom.app (op U) y) ⟨p e.1, e.2⟩ = y.val e := by
-  letI := trivialAction (G := G) A
+  let := trivialAction (G := G) A
   rw [← constantTrivialIso_value p hp A U]
   have h : (constantTrivialIso p hp A).hom.hom.app (op U) ((constantTrivialIso p hp A).inv.hom.app (op U) y) = y :=
     congrArg (fun f => (f.hom.app (op U)) y) (constantTrivialIso p hp A).inv_hom_id
@@ -1438,7 +1438,7 @@ theorem dualEvaluationHom_value
     (t : (representationSheaf p hp ρ).presheaf.obj (op V)) (e : LiftedOpen p V) :
     TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℤ) V
       ((dualEvaluationHom p hp ρ).hom.app (op V) (tensorSection _ _ V s t)) ⟨p e.val,e.property⟩ = s.val e (t.val e) := by
-  letI := trivialAction (G := G) ℤ
+  let := trivialAction (G := G) ℤ
   show TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℤ) V
     ((constantTrivialIso p hp ℤ).inv.hom.app (op V) ((dualEvaluationComparison p hp ρ).hom.hom.app (op V)
       (tensorSection _ _ V s t))) ⟨p e.1, e.2⟩ = _
@@ -1463,7 +1463,7 @@ theorem subgroupInclusion_stalk (e : E) (y : (letI := subgroupAction A hA; assoc
     letI := subgroupAction A hA
     stalkEvaluation (M := M) p hp e ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom y) =
       (stalkEvaluation (M := A) p hp e y).val := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   obtain ⟨W, hW, a, rfl⟩ := (associatedSheaf (M := A) p hp).presheaf.exists_germ_eq y
   rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, stalkEvaluation_germ, stalkEvaluation_germ]
   rfl
@@ -1472,7 +1472,7 @@ theorem quotient_zero_cond (e : E) :
     letI := subgroupAction A hA
     (TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom ≫
       stalkEvaluation (M := M) p hp e ≫ AddCommGrpCat.ofHom (QuotientAddGroup.mk' A) = 0 := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   ext y
   show QuotientAddGroup.mk (stalkEvaluation (M := M) p hp e
     ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom y)) = (0 : M ⧸ A)
@@ -1492,13 +1492,13 @@ theorem quotientStalkCokernelMap_π (e : E) (y : (associatedSheaf (M := M) p hp)
     letI := subgroupAction A hA
     quotientStalkCokernelMap p hp A hA e (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map
       (subgroupInclusion p hp A hA).hom) y) = QuotientAddGroup.mk (stalkEvaluation (M := M) p hp e y) := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   exact ConcreteCategory.congr_hom (cokernel.π_desc _ _ _) y
 
 theorem quotientStalkCokernelMap_bijective (e : E) :
     letI := subgroupAction A hA
     Function.Bijective (quotientStalkCokernelMap p hp A hA e) := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   have hπ : Function.Surjective (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map
       (subgroupInclusion p hp A hA).hom)) := (AddCommGrpCat.epi_iff_surjective _).1 inferInstance
   constructor
@@ -1547,7 +1547,7 @@ theorem cokernelStalkMap_germ (e : E) (V : Opens B) (hV : p e ∈ V) (s : equiva
     letI := subgroupAction A hA
     cokernelStalkMap p hp A hA e ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ V (p e) hV
       ((cokernel.π (subgroupInclusion p hp A hA)).hom.app (op V) s)) = QuotientAddGroup.mk (s.val ⟨e, hV⟩) := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply V (p e) hV (cokernel.π (subgroupInclusion p hp A hA)).hom s
   have h2 := ConcreteCategory.congr_hom (cokernelStalkIso_π (subgroupInclusion p hp A hA) (p e))
     ((associatedSheaf (M := M) p hp).presheaf.germ V (p e) hV s)
@@ -1561,7 +1561,7 @@ theorem cokernel_local (U : Opens B)
     ∃ (W : Opens B) (h : W ≤ U) (_ : x ∈ W) (s : equivariantSections (M := M) p hp W),
       (cokernel (subgroupInclusion p hp A hA)).presheaf.map (homOfLE h).op c =
         (cokernel.π (subgroupInclusion p hp A hA)).hom.app (op W) s := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   let f := subgroupInclusion p hp A hA
   let y := (cokernel f).presheaf.germ U x hx c
   obtain ⟨w, hw⟩ := (AddCommGrpCat.epi_iff_surjective (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat x).map f.hom))).1
@@ -1600,7 +1600,7 @@ theorem quotientCokernel_lc (U : Opens B)
     letI := subgroupAction A hA
     IsLocallyConstant fun e : LiftedOpen p U =>
       cokernelStalkMap p hp A hA e.1 ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p e.1) e.2 c) := by
-  letI := subgroupAction A hA
+  let := subgroupAction A hA
   apply lc_of_local p hp U
   intro e₀
   obtain ⟨W, hW, he₀, s, hs⟩ := cokernel_local p hp A hA U c (p e₀.1) e₀.2
@@ -1620,8 +1620,8 @@ theorem quotientCokernel_eq (U : Opens B)
     cokernelStalkMap p hp A hA (g • e.1) ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p (g • e.1))
       (smul_mem_lifted p hp g e) c) =
       g • cokernelStalkMap p hp A hA e.1 ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p e.1) e.2 c) := by
-  letI := subgroupAction A hA
-  letI := quotientAction A hA
+  let := subgroupAction A hA
+  let := quotientAction A hA
   obtain ⟨W, hW, he, s, hs⟩ := cokernel_local p hp A hA U c (p e.1) e.2
   have hv : ∀ (x : E) (hxU : p x ∈ U) (hxW : p x ∈ W),
       cokernelStalkMap p hp A hA x ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p x) hxU c) =
@@ -1664,8 +1664,8 @@ def associatedQuotientIso :
 theorem associatedQuotientIso_square :
     letI := quotientAction A hA
     cokernel.π (subgroupInclusion p hp A hA) ≫ (associatedQuotientIso p hp A hA).hom = quotientHom p hp A hA := by
-  letI := subgroupAction A hA
-  letI := quotientAction A hA
+  let := subgroupAction A hA
+  let := quotientAction A hA
   apply ObjectProperty.hom_ext
   ext U s
   apply Subtype.ext
@@ -1802,8 +1802,8 @@ theorem endTheta_restrict (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ
   induction y using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero, map_zero]
   | tmul u l =>
-    letI := representationAction ρ
-    letI := representationAction (complexDualRepresentation ρ)
+    let := representationAction ρ
+    let := representationAction (complexDualRepresentation ρ)
     exact (endRestrict_tmul p hp ρ W' W h _ _).trans (congrArg₂ (· ⊗ₜ[ℂ] ·)
       (localConst_restrict (M := S) p hp W₀ σ hσ W W' hW h u)
       (localConst_restrict (M := Module.Dual ℂ S) p hp W₀ σ hσ W W' hW h l))
@@ -1817,8 +1817,8 @@ theorem end_local_claim (W₀ : Opens B) (σ : C(W₀, E)) (hσ : ∀ x, p (σ x
   induction t using TensorProduct.induction_on with
   | zero => exact ⟨W, le_rfl, he, by rw [map_zero, map_zero, map_zero]⟩
   | tmul a b =>
-    letI := representationAction ρ
-    letI := representationAction (complexDualRepresentation ρ)
+    let := representationAction ρ
+    let := representationAction (complexDualRepresentation ρ)
     obtain ⟨W₁, h₁, he₁, ha⟩ := local_eq_localConst (M := S) p hp W₀ σ hσ W hW a (p e) he
     obtain ⟨W₂, h₂, he₂, hb⟩ := local_eq_localConst (M := Module.Dual ℂ S) p hp W₀ σ hσ W hW b (p e) he
     refine ⟨W₁ ⊓ W₂, inf_le_left.trans h₁, ⟨he₁, he₂⟩, ?_⟩
@@ -1884,8 +1884,8 @@ theorem endStalkMap_surjective (e : E) : Function.Surjective (endStalkMap p hp �
   induction y using TensorProduct.induction_on with
   | zero => exact ⟨0, by rw [map_zero, map_zero]⟩
   | tmul u l =>
-    letI := representationAction ρ
-    letI := representationAction (complexDualRepresentation ρ)
+    let := representationAction ρ
+    let := representationAction (complexDualRepresentation ρ)
     obtain ⟨x₁, hx₁⟩ := stalkEvaluation_surjective (M := S) p hp e u
     obtain ⟨W₁, hW₁, a, rfl⟩ := (representationSheaf p hp ρ).presheaf.exists_germ_eq x₁
     obtain ⟨x₂, hx₂⟩ := stalkEvaluation_surjective (M := Module.Dual ℂ S) p hp e l
@@ -1917,6 +1917,13 @@ def endComparison :
       (endStalkMap_germ p hp ρ (g • e.1) V _ t).trans ((endEval_equivariant p hp ρ V t g e).trans
         (congrArg (endRepresentation ρ g) (endStalkMap_germ p hp ρ e.1 V e.2 t).symm)))
 
+end EndTensor
+
+section EndTensorIso
+
+variable {S : Type} [AddCommGroup S] [Module ℂ S] [Module.Free ℂ S] [Module.Finite ℂ S]
+  (ρ : G →* (S ≃ₗ[ℂ] S))
+
 /-- The complex tensor product of a local system with its dual is the local system of endomorphisms. -/
 def tensorEndSheafIso :
     complexTensorSheaf p hp ρ (complexDualRepresentation ρ) ≅ representationSheaf p hp (endRepresentation ρ) :=
@@ -1931,7 +1938,7 @@ theorem tensorEndSheafIso_value
     (((tensorEndSheafIso p hp ρ).hom.hom.app (op U)
       ((TopCat.SheafificationLocal.unit (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))).app (op U)
         (s ⊗ₜ[ℂ] l))).val e) v = l.val e v • s.val e := by
-  letI := representationAction (endRepresentation ρ)
+  let := representationAction (endRepresentation ρ)
   have h : ((endComparison p hp ρ).hom.hom.app (op U)
       ((TopCat.SheafificationLocal.unit (complexTensorPresheaf p hp ρ (complexDualRepresentation ρ))).app (op U)
         (s ⊗ₜ[ℂ] l))).val e = endEval p hp ρ e.1 U e.2 (s ⊗ₜ[ℂ] l) :=
@@ -1942,6 +1949,6 @@ theorem tensorEndSheafIso_value
         (s ⊗ₜ[ℂ] l))).val e) v = _
   rw [h, endEval_eq, endPairEval_tmul, RightComplexification.tensorEvaluation_value]
 
-end EndTensor
+end EndTensorIso
 
 end PrincipalCoverLocalSystem

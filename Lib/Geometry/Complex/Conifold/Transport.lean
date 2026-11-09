@@ -295,4 +295,356 @@ theorem peripheralFiniteGeneratorChanges (k : ℤ) (hk : k ≠ 0) :
   simp at this
   exact hk this
 
+/-- The evaluation of `S ⊗ S^*` as endomorphisms. -/
+def tensorEvaluation {S : Type u} [AddCommGroup S] [Module ℂ S] [Module.Free ℂ S] [Module.Finite ℂ S] :
+    (S ⊗[ℂ] Module.Dual ℂ S) ≃ₗ[ℂ] Module.End ℂ S := RightComplexification.tensorEvaluation
+
+theorem tensorEvaluation_value {S : Type u} [AddCommGroup S] [Module ℂ S] [Module.Free ℂ S] [Module.Finite ℂ S]
+    (s v : S) (lam : Module.Dual ℂ S) : tensorEvaluation (s ⊗ₜ[ℂ] lam) v = lam v • s :=
+  RightComplexification.tensorEvaluation_value s v lam
+
+theorem tensorTransport_conjugation {S : Type u} [AddCommGroup S] [Module ℂ S] [Module.Free ℂ S] [Module.Finite ℂ S]
+    (R : S ≃ₗ[ℂ] S) (s : S) (lam : Module.Dual ℂ S) :
+    tensorEvaluation (R s ⊗ₜ[ℂ] (lam ∘ₗ R.symm.toLinearMap)) =
+      R.toLinearMap ∘ₗ tensorEvaluation (s ⊗ₜ[ℂ] lam) ∘ₗ R.symm.toLinearMap := by
+  refine LinearMap.ext fun v => ?_
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, tensorEvaluation_value, map_smul]
+
+theorem determinantConjugation (R : Matˣ) (A : Mat) :
+    ((R : Mat) * A * (↑R⁻¹ : Mat)).det = A.det := by
+  rw [Matrix.det_mul, Matrix.det_mul, mul_comm, ← mul_assoc, ← Matrix.det_mul, Units.inv_mul, Matrix.det_one, one_mul]
+
+/-- Conjugation of a matrix of the node by an automorphism of the plane. -/
+def conjugateNode (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (A : Node) : Node :=
+  ⟨LinearMap.toMatrix' R.toLinearMap * A.val * LinearMap.toMatrix' R.symm.toLinearMap,by
+    show (LinearMap.toMatrix' R.toLinearMap * A.val * LinearMap.toMatrix' R.symm.toLinearMap).det = 0
+    rw [Matrix.det_mul, Matrix.det_mul, A.property, mul_zero, zero_mul]⟩
+
+theorem projectivization_map_submodule (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (l : Line) :
+    (Projectivization.map R.toLinearMap R.injective l).submodule = l.submodule.map R.toLinearMap := by
+  induction l using Projectivization.ind with
+  | h v hv =>
+    rw [Projectivization.map_mk, Projectivization.submodule_mk, Projectivization.submodule_mk,
+      Submodule.map_span, Set.image_singleton]
+
+theorem conjugateNode_range (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (A : Node) :
+    LinearMap.range (Matrix.toLin' (conjugateNode R A).val) =
+      (LinearMap.range (Matrix.toLin' A.val)).map R.toLinearMap := by
+  show LinearMap.range (Matrix.toLin' (LinearMap.toMatrix' R.toLinearMap * A.val *
+    LinearMap.toMatrix' R.symm.toLinearMap)) = _
+  rw [Matrix.toLin'_mul, Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix',
+    LinearMap.range_comp, LinearEquiv.range, Submodule.map_top, LinearMap.range_comp]
+
+/-- The transport of the column resolution by an automorphism of the plane. -/
+def columnTransportFun (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (x : ColumnIncidence) : ColumnIncidence :=
+  ⟨(conjugateNode R x.val.1, Projectivization.map R.toLinearMap R.injective x.val.2), by
+    rw [conjugateNode_range, projectivization_map_submodule]
+    exact Submodule.map_mono x.property⟩
+
+/-- The point `(v uᵀ, [v])` of the column resolution. -/
+def colPoint (v u : Fin 2 → ℂ) (hv : v ≠ 0) : ColumnIncidence :=
+  ⟨(⟨Matrix.vecMulVec v u, by
+      show (Matrix.vecMulVec v u).det = 0
+      rw [Matrix.det_fin_two]; simp [Matrix.vecMulVec]; ring⟩, Projectivization.mk ℂ v hv), by
+    refine (range_toLin'_le_iff _ _).2 fun j => ?_
+    rw [Projectivization.submodule_mk]
+    have : (Matrix.vecMulVec v u).col j = u j • v := by
+      funext i; simp [Matrix.vecMulVec, Matrix.col, mul_comm]
+    rw [this]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self v)⟩
+
+theorem colPoint_ext {v u : Fin 2 → ℂ} {hv : v ≠ 0} (x : ColumnIncidence)
+    (hm : x.val.1.val = Matrix.vecMulVec v u) (hl : x.val.2 = Projectivization.mk ℂ v hv) : x = colPoint v u hv :=
+  Subtype.ext (Prod.ext (Subtype.ext hm) hl)
+
+theorem columnNorth_eq (y : Fin 3 → ℂ) :
+    columnNorth y = colPoint ![1, y 0] ![y 1, y 2] (fun h => by simpa using congrFun h 0) := by
+  refine colPoint_ext _ ?_ rfl
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [columnNorth, columnMatrix₀, Matrix.vecMulVec]
+
+theorem columnSouth_eq (y : Fin 3 → ℂ) :
+    columnSouth y = colPoint ![y 0, 1] ![y 1, y 2] (fun h => by simpa using congrFun h 1) := by
+  refine colPoint_ext _ ?_ rfl
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [columnSouth, columnMatrix₁, Matrix.vecMulVec]
+
+theorem colPoint_eq_north (v u : Fin 2 → ℂ) (hv : v ≠ 0) (h0 : v 0 ≠ 0) :
+    colPoint v u hv = columnNorth ![v 1 / v 0, v 0 * u 0, v 0 * u 1] := by
+  symm
+  refine colPoint_ext _ ?_ ?_
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [columnNorth, columnMatrix₀, Matrix.vecMulVec] <;> field_simp
+  · show Geometry.Toric.A2.projectiveSouth (v 1 / v 0) = _
+    rw [Geometry.Toric.A2.projectiveSouth, Projectivization.mk_eq_mk_iff']
+    refine ⟨(v 0)⁻¹, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> field_simp
+
+theorem colPoint_eq_south (v u : Fin 2 → ℂ) (hv : v ≠ 0) (h1 : v 1 ≠ 0) :
+    colPoint v u hv = columnSouth ![v 0 / v 1, v 1 * u 0, v 1 * u 1] := by
+  symm
+  refine colPoint_ext _ ?_ ?_
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [columnSouth, columnMatrix₁, Matrix.vecMulVec] <;> field_simp
+  · show Geometry.Toric.A2.projectiveNorth (v 0 / v 1) = _
+    rw [Geometry.Toric.A2.projectiveNorth, Projectivization.mk_eq_mk_iff']
+    refine ⟨(v 1)⁻¹, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> field_simp
+
+theorem transport_colPoint (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (v u : Fin 2 → ℂ) (hv : v ≠ 0) :
+    columnTransportFun R (colPoint v u hv) =
+      colPoint (R v) (Matrix.vecMul u (LinearMap.toMatrix' R.symm.toLinearMap)) ((map_ne_zero_iff _ R.injective).2 hv) := by
+  refine colPoint_ext _ ?_ ?_
+  · show LinearMap.toMatrix' R.toLinearMap * Matrix.vecMulVec v u * LinearMap.toMatrix' R.symm.toLinearMap = _
+    rw [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, LinearMap.toMatrix'_mulVec]
+    rfl
+  · exact Projectivization.map_mk R.toLinearMap R.injective v hv
+
+theorem colPoint_hol (v u : (Fin 3 → ℂ) → (Fin 2 → ℂ)) (hv : ∀ y, v y ≠ 0) (cv : ContDiff ℂ 1 v)
+    (cu : ContDiff ℂ 1 u) :
+    letI := columnAtlas.charts
+    ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (fun y => colPoint (v y) (u y) (hv y)) := by
+  let := columnAtlas.charts
+  have := columnAtlas.manifold
+  have cv0 : Continuous fun y => v y 0 := (continuous_apply 0).comp cv.continuous
+  have cv1 : Continuous fun y => v y 1 := (continuous_apply 1).comp cv.continuous
+  have dv : ∀ i, ContDiff ℂ 1 fun y => v y i := fun i => (contDiff_apply ℂ ℂ i).comp cv
+  have du : ∀ i, ContDiff ℂ 1 fun y => u y i := fun i => (contDiff_apply ℂ ℂ i).comp cu
+  intro y
+  by_cases h0 : v y 0 ≠ 0
+  · let ψ : (Fin 3 → ℂ) → (Fin 3 → ℂ) := fun y' => ![v y' 1 / v y' 0, v y' 0 * u y' 0, v y' 0 * u y' 1]
+    have hψ : ContDiffAt ℂ 1 ψ y := by
+      refine contDiffAt_pi.2 fun i => ?_
+      fin_cases i
+      · exact ((dv 1).contDiffAt).div ((dv 0).contDiffAt) h0
+      · exact ((dv 0).contDiffAt).mul ((du 0).contDiffAt)
+      · exact ((dv 0).contDiffAt).mul ((du 1).contDiffAt)
+    have hN : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (columnNorth ∘ ψ) y :=
+      ((columnNorth_holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 columnNorth) (ψ y)).comp y
+        hψ.contMDiffAt
+    refine hN.congr_of_eventuallyEq ?_
+    filter_upwards [cv0.continuousAt.eventually_ne h0] with y' hy'
+    exact colPoint_eq_north (v y') (u y') (hv y') hy'
+  · have h1 : v y 1 ≠ 0 := by
+      intro h1
+      apply hv y
+      funext i
+      fin_cases i
+      · exact not_not.1 h0
+      · exact h1
+    let ψ : (Fin 3 → ℂ) → (Fin 3 → ℂ) := fun y' => ![v y' 0 / v y' 1, v y' 1 * u y' 0, v y' 1 * u y' 1]
+    have hψ : ContDiffAt ℂ 1 ψ y := by
+      refine contDiffAt_pi.2 fun i => ?_
+      fin_cases i
+      · exact ((dv 0).contDiffAt).div ((dv 1).contDiffAt) h1
+      · exact ((dv 1).contDiffAt).mul ((du 0).contDiffAt)
+      · exact ((dv 1).contDiffAt).mul ((du 1).contDiffAt)
+    have hS : ContMDiffAt 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (columnSouth ∘ ψ) y :=
+      ((columnSouth_holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 columnSouth) (ψ y)).comp y
+        hψ.contMDiffAt
+    refine hS.congr_of_eventuallyEq ?_
+    filter_upwards [cv1.continuousAt.eventually_ne h1] with y' hy'
+    exact colPoint_eq_south (v y') (u y') (hv y') hy'
+
+theorem columnTransportFun_hol (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) :
+    Hol columnAtlas.charts columnAtlas.charts (columnTransportFun R) := by
+  let := columnAtlas.charts
+  let := twoChartAtlas.charts
+  have := columnAtlas.manifold
+  have hRl : ContDiff ℂ 1 fun w : Fin 2 → ℂ => R w := R.toContinuousLinearEquiv.contDiff
+  have hQ : ContDiff ℂ 1 fun w : Fin 2 → ℂ => Matrix.vecMul w (LinearMap.toMatrix' R.symm.toLinearMap) :=
+    (Matrix.vecMulLinear (LinearMap.toMatrix' R.symm.toLinearMap)).toContinuousLinearMap.contDiff
+  have h1 : ContDiff ℂ 1 fun y : Fin 3 → ℂ => (![y 1, y 2] : Fin 2 → ℂ) := by
+    refine contDiff_pi.2 fun i => ?_
+    fin_cases i
+    · exact contDiff_apply ℂ ℂ 1
+    · exact contDiff_apply ℂ ℂ 2
+  have hN : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (columnTransportFun R ∘ columnNorth) := by
+    have e : columnTransportFun R ∘ columnNorth = fun y => colPoint (R ![1, y 0])
+        (Matrix.vecMul ![y 1, y 2] (LinearMap.toMatrix' R.symm.toLinearMap))
+        ((map_ne_zero_iff _ R.injective).2 fun h => by simpa using congrFun h 0) := by
+      funext y; rw [Function.comp_apply, columnNorth_eq, transport_colPoint]
+    rw [e]
+    refine colPoint_hol _ _ _ (hRl.comp ?_) (hQ.comp h1)
+    refine contDiff_pi.2 fun i => ?_
+    fin_cases i
+    · exact contDiff_const
+    · exact contDiff_apply ℂ ℂ 0
+  have hS : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (columnTransportFun R ∘ columnSouth) := by
+    have e : columnTransportFun R ∘ columnSouth = fun y => colPoint (R ![y 0, 1])
+        (Matrix.vecMul ![y 1, y 2] (LinearMap.toMatrix' R.symm.toLinearMap))
+        ((map_ne_zero_iff _ R.injective).2 fun h => by simpa using congrFun h 1) := by
+      funext y; rw [Function.comp_apply, columnSouth_eq, transport_colPoint]
+    rw [e]
+    refine colPoint_hol _ _ _ (hRl.comp ?_) (hQ.comp h1)
+    refine contDiff_pi.2 fun i => ?_
+    fin_cases i
+    · exact contDiff_apply ℂ ℂ 0
+    · exact contDiff_const
+  have hT : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (columnTransportFun R ∘ columnHomeo) := by
+    refine twoChart_holomorphic_of_charts _ _ ?_ ?_
+    · have := incidenceComparison.property.2.1
+      have e : columnTransportFun R ∘ columnHomeo ∘ chart₀ = columnTransportFun R ∘ columnNorth := by
+        rw [← this]; rfl
+      rw [← Function.comp_assoc] at e
+      rw [e]; exact hN
+    · have := incidenceComparison.property.2.2
+      have e : columnTransportFun R ∘ columnHomeo ∘ chart₁ = columnTransportFun R ∘ columnSouth := by
+        rw [← this]; rfl
+      rw [← Function.comp_assoc] at e
+      rw [e]; exact hS
+  have h2 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 columnHomeo.symm := columnHomeo_bihol.2
+  have := hT.comp h2
+  have e : (columnTransportFun R ∘ columnHomeo) ∘ columnHomeo.symm = columnTransportFun R := by
+    funext x; simp
+  rw [e] at this
+  exact this
+
+theorem toMatrix'_symm_mul (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) :
+    LinearMap.toMatrix' R.symm.toLinearMap * LinearMap.toMatrix' R.toLinearMap = 1 := by
+  rw [← LinearMap.toMatrix'_comp, show R.symm.toLinearMap ∘ₗ R.toLinearMap = LinearMap.id from
+    LinearMap.ext fun x => R.symm_apply_apply x, LinearMap.toMatrix'_id]
+
+theorem columnTransportFun_symm (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (x : ColumnIncidence) :
+    columnTransportFun R.symm (columnTransportFun R x) = x := by
+  apply Subtype.ext
+  apply Prod.ext
+  · apply Subtype.ext
+    show LinearMap.toMatrix' R.symm.toLinearMap * (LinearMap.toMatrix' R.toLinearMap * x.val.1.val *
+      LinearMap.toMatrix' R.symm.toLinearMap) * LinearMap.toMatrix' R.symm.symm.toLinearMap = x.val.1.val
+    rw [R.symm_symm, ← Matrix.mul_assoc, ← Matrix.mul_assoc, toMatrix'_symm_mul, Matrix.one_mul, Matrix.mul_assoc,
+      toMatrix'_symm_mul, Matrix.mul_one]
+  · show Projectivization.map R.symm.toLinearMap R.symm.injective
+      (Projectivization.map R.toLinearMap R.injective x.val.2) = x.val.2
+    induction x.val.2 using Projectivization.ind with
+    | h v hv =>
+      rw [Projectivization.map_mk, Projectivization.map_mk]
+      congr 1
+      exact R.symm_apply_apply v
+
+/-- Transport of the column resolution by an automorphism of the plane. -/
+def columnTransport (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) :
+    {e : ColumnIncidence ≃ₜ ColumnIncidence // Bihol columnAtlas.charts columnAtlas.charts e ∧
+      ∀ x, (e x).val = (conjugateNode R x.val.1,Projectivization.map R.toLinearMap R.injective x.val.2)} :=
+  ⟨{ toFun := columnTransportFun R
+     invFun := columnTransportFun R.symm
+     left_inv := columnTransportFun_symm R
+     right_inv := fun x => by
+       have := columnTransportFun_symm R.symm x
+       rwa [R.symm_symm] at this
+     continuous_toFun := by let := columnAtlas.charts; exact (columnTransportFun_hol R).continuous
+     continuous_invFun := by let := columnAtlas.charts; exact (columnTransportFun_hol R.symm).continuous },
+    ⟨columnTransportFun_hol R, columnTransportFun_hol R.symm⟩, fun _ => rfl⟩
+
+set_option linter.deprecated false in
+/-- The contragredient action on row coordinates: `λ ↦ λ R⁻¹`. -/
+def dualCoordinateEquiv (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ) :=
+  LinearEquiv.ofLinear (Matrix.toLin' (LinearMap.toMatrix' R.symm.toLinearMap).transpose)
+    (Matrix.toLin' (LinearMap.toMatrix' R.toLinearMap).transpose)
+    (by
+      have h : LinearMap.toMatrix' R.toLinearMap * LinearMap.toMatrix' R.symm.toLinearMap = 1 := by
+        have := toMatrix'_symm_mul R.symm; rwa [R.symm_symm] at this
+      rw [← Matrix.toLin'_mul, ← Matrix.transpose_mul, h, Matrix.transpose_one, Matrix.toLin'_one])
+    (by
+      rw [← Matrix.toLin'_mul, ← Matrix.transpose_mul, toMatrix'_symm_mul, Matrix.transpose_one, Matrix.toLin'_one])
+
+theorem dualCoordinateEquiv_value (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (lam : Fin 2 → ℂ) (j : Fin 2) :
+    dualCoordinateEquiv R lam j = ∑ i, lam i * LinearMap.toMatrix' R.symm.toLinearMap i j := by
+  show (Matrix.toLin' (LinearMap.toMatrix' R.symm.toLinearMap).transpose) lam j = _
+  rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
+  exact Finset.sum_congr rfl fun i _ => by rw [Matrix.transpose_apply, mul_comm]
+
+theorem dualCoordinateEquiv_matrix (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) :
+    LinearMap.toMatrix' (dualCoordinateEquiv R).toLinearMap = (LinearMap.toMatrix' R.symm.toLinearMap).transpose ∧
+    LinearMap.toMatrix' (dualCoordinateEquiv R).symm.toLinearMap = (LinearMap.toMatrix' R.toLinearMap).transpose := by
+  constructor
+  · show LinearMap.toMatrix' (Matrix.toLin' (LinearMap.toMatrix' R.symm.toLinearMap).transpose) = _
+    rw [LinearMap.toMatrix'_toLin']
+  · show LinearMap.toMatrix' (Matrix.toLin' (LinearMap.toMatrix' R.toLinearMap).transpose) = _
+    rw [LinearMap.toMatrix'_toLin']
+
+/-- Transport of the row resolution by an automorphism of the plane. -/
+def rowTransport (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) :
+    {e : RowIncidence ≃ₜ RowIncidence // Bihol rowAtlas.charts rowAtlas.charts e ∧
+      ∀ x, (e x).val = (conjugateNode R x.val.1,Projectivization.map (dualCoordinateEquiv R).toLinearMap
+        (dualCoordinateEquiv R).injective x.val.2)} := by
+  refine ⟨rowColumnHomeo.trans ((columnTransport (dualCoordinateEquiv R)).val.trans rowColumnHomeo.symm),
+    Bihol.trans _ _ _ rowColumnHomeo_bihol (Bihol.trans _ _ _ (columnTransport (dualCoordinateEquiv R)).property.1
+      (Bihol.symm _ _ rowColumnHomeo_bihol)), fun x => ?_⟩
+  obtain ⟨hD1, hD2⟩ := dualCoordinateEquiv_matrix R
+  refine Prod.ext (Subtype.ext ?_) rfl
+  show (LinearMap.toMatrix' (dualCoordinateEquiv R).toLinearMap * x.val.1.val.transpose *
+    LinearMap.toMatrix' (dualCoordinateEquiv R).symm.toLinearMap).transpose = _
+  rw [hD1, hD2, Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.transpose_transpose,
+    Matrix.transpose_transpose, ← Matrix.mul_assoc]
+  rfl
+
+/-- The matrix of homogeneous coordinates of a point of the quadric. -/
+def projectiveQuadricRepresentative (q : projectiveQuadricSet) : Node :=
+  ⟨!![q.val.rep 0,q.val.rep 1;q.val.rep 2,q.val.rep 3],by
+    show Matrix.det !![q.val.rep 0,q.val.rep 1;q.val.rep 2,q.val.rep 3] = 0
+    rw [Matrix.det_fin_two_of]; exact q.property⟩
+
+theorem projectiveQuadricRepresentative_ne_zero (q : projectiveQuadricSet) :
+    (projectiveQuadricRepresentative q).val ≠ 0 := by
+  intro h
+  apply q.val.rep_nonzero
+  funext k
+  have h00 := congrFun (congrFun h 0) 0
+  have h01 := congrFun (congrFun h 0) 1
+  have h10 := congrFun (congrFun h 1) 0
+  have h11 := congrFun (congrFun h 1) 1
+  simp [projectiveQuadricRepresentative] at h00 h01 h10 h11
+  fin_cases k
+  exacts [h00, h01, h10, h11]
+
+theorem conjugateNode_ne_zero (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (A : Node) (hA : A.val ≠ 0) :
+    (conjugateNode R A).val ≠ 0 := by
+  intro h
+  apply hA
+  have h' : LinearMap.toMatrix' R.symm.toLinearMap * (conjugateNode R A).val * LinearMap.toMatrix' R.toLinearMap =
+      A.val := by
+    show LinearMap.toMatrix' R.symm.toLinearMap * (LinearMap.toMatrix' R.toLinearMap * A.val *
+      LinearMap.toMatrix' R.symm.toLinearMap) * LinearMap.toMatrix' R.toLinearMap = A.val
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, toMatrix'_symm_mul, Matrix.one_mul, Matrix.mul_assoc,
+      toMatrix'_symm_mul, Matrix.mul_one]
+  rw [← h', h, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- Conjugation acting on the quadric. -/
+def projectiveConjugation (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (q : projectiveQuadricSet) : projectiveQuadricSet :=
+  projectiveMatrix (conjugateNode R (projectiveQuadricRepresentative q))
+    (conjugateNode_ne_zero R _ (projectiveQuadricRepresentative_ne_zero q))
+
+theorem segreTransport (R : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ)) (l η : Line) :
+    segre (Projectivization.map R.toLinearMap R.injective l,
+      Projectivization.map (dualCoordinateEquiv R).toLinearMap (dualCoordinateEquiv R).injective η) =
+        projectiveConjugation R (segre (l,η)) := by
+  induction l using Projectivization.ind with
+  | h a ha =>
+  induction η using Projectivization.ind with
+  | h b hb =>
+  apply Subtype.ext
+  rw [Projectivization.map_mk, Projectivization.map_mk, segre_mk]
+  obtain ⟨c, hc, hrep⟩ := Geometry.Toric.A2.rep_projMk (outerVec_ne_zero ha hb)
+  have hq : (segre (Projectivization.mk ℂ a ha, Projectivization.mk ℂ b hb)).val.rep = c • outerVec a b := by
+    rw [segre_mk]; exact hrep
+  show _ = Projectivization.mk ℂ _ _
+  rw [Projectivization.mk_eq_mk_iff']
+  refine ⟨c⁻¹, ?_⟩
+  have e1 : ∀ i, R a i = ∑ j, R (Pi.single j 1) i * a j := fun i => by
+    have h := congrFun (LinearMap.toMatrix'_mulVec R.toLinearMap a) i
+    simp only [Matrix.mulVec, dotProduct, LinearMap.toMatrix'_apply] at h
+    exact h.symm
+  have e2 : ∀ j, dualCoordinateEquiv R b j = ∑ i, b i * R.symm (Pi.single j 1) i := fun j => by
+    rw [dualCoordinateEquiv_value]
+    simp only [LinearMap.toMatrix'_apply]
+    rfl
+  funext k
+  simp only [conjugateNode, projectiveQuadricRepresentative, hq]
+  fin_cases k <;>
+  · simp [outerVec, Matrix.mul_apply, Fin.sum_univ_two, e1, e2]
+    field_simp
+
 end ComplexGeometry.Conifold

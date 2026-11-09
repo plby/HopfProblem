@@ -18726,3 +18726,143 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.peripheralConjugation
 #check @ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges
 #print axioms ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges
+
+/-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations` -/
+
+#check @PrincipalCoverLocalSystem.associatedSheaf
+#print axioms PrincipalCoverLocalSystem.associatedSheaf
+#check @PrincipalCoverLocalSystem.associatedSheaf_restriction
+#print axioms PrincipalCoverLocalSystem.associatedSheaf_restriction
+#check @PrincipalCoverLocalSystem.coefficientHom
+#print axioms PrincipalCoverLocalSystem.coefficientHom
+#check @PrincipalCoverLocalSystem.coefficientHom_apply
+#print axioms PrincipalCoverLocalSystem.coefficientHom_apply
+#check @PrincipalCoverLocalSystem.coefficientHom_restriction
+#print axioms PrincipalCoverLocalSystem.coefficientHom_restriction
+#check @PrincipalCoverLocalSystem.subgroupAction
+#print axioms PrincipalCoverLocalSystem.subgroupAction
+#check @PrincipalCoverLocalSystem.subgroupInclusion
+#print axioms PrincipalCoverLocalSystem.subgroupInclusion
+#check @PrincipalCoverLocalSystem.subgroupInclusion_value
+#print axioms PrincipalCoverLocalSystem.subgroupInclusion_value
+#check @PrincipalCoverLocalSystem.quotientAction
+#print axioms PrincipalCoverLocalSystem.quotientAction
+#check @PrincipalCoverLocalSystem.quotientAction_value
+#print axioms PrincipalCoverLocalSystem.quotientAction_value
+#check @PrincipalCoverLocalSystem.quotientHom
+#print axioms PrincipalCoverLocalSystem.quotientHom
+#check @PrincipalCoverLocalSystem.quotientHom_value
+#print axioms PrincipalCoverLocalSystem.quotientHom_value
+#check @PrincipalCoverLocalSystem.sectionTrivialization
+#print axioms PrincipalCoverLocalSystem.sectionTrivialization
+#check @PrincipalCoverLocalSystem.sectionTrivializationValues
+#print axioms PrincipalCoverLocalSystem.sectionTrivializationValues
+#check @PrincipalCoverLocalSystem.sectionTrivializationValues_spec
+#print axioms PrincipalCoverLocalSystem.sectionTrivializationValues_spec
+#check @PrincipalCoverLocalSystem.sectionTrivialization_value
+#print axioms PrincipalCoverLocalSystem.sectionTrivialization_value
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation_germ
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation_germ
+#check @PrincipalCoverLocalSystem.associatedQuotientIso
+#print axioms PrincipalCoverLocalSystem.associatedQuotientIso
+#check @PrincipalCoverLocalSystem.associatedQuotientIso_square
+#print axioms PrincipalCoverLocalSystem.associatedQuotientIso_square
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation_translate
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation_translate
+#check @PrincipalCoverLocalSystem.dualRepresentation
+#print axioms PrincipalCoverLocalSystem.dualRepresentation
+#check @PrincipalCoverLocalSystem.dualRepresentation_apply
+#print axioms PrincipalCoverLocalSystem.dualRepresentation_apply
+#check @PrincipalCoverLocalSystem.representationAction
+#print axioms PrincipalCoverLocalSystem.representationAction
+#check @PrincipalCoverLocalSystem.representationSheaf
+#print axioms PrincipalCoverLocalSystem.representationSheaf
+#check @PrincipalCoverLocalSystem.tensorPresheaf
+#print axioms PrincipalCoverLocalSystem.tensorPresheaf
+#check @PrincipalCoverLocalSystem.tensorSheaf
+#print axioms PrincipalCoverLocalSystem.tensorSheaf
+#check @PrincipalCoverLocalSystem.tensorSection
+#print axioms PrincipalCoverLocalSystem.tensorSection
+#check @PrincipalCoverLocalSystem.dualEvaluationHom
+#print axioms PrincipalCoverLocalSystem.dualEvaluationHom
+#check @PrincipalCoverLocalSystem.dualEvaluationHom_value
+#print axioms PrincipalCoverLocalSystem.dualEvaluationHom_value
+#check @PrincipalCoverLocalSystem.RightComplex
+#print axioms PrincipalCoverLocalSystem.RightComplex
+#check @PrincipalCoverLocalSystem.rightComplexModule
+#print axioms PrincipalCoverLocalSystem.rightComplexModule
+#check @PrincipalCoverLocalSystem.complexifiedRepresentation
+#print axioms PrincipalCoverLocalSystem.complexifiedRepresentation
+#check @PrincipalCoverLocalSystem.complexifiedRepresentation_value
+#print axioms PrincipalCoverLocalSystem.complexifiedRepresentation_value
+#check @PrincipalCoverLocalSystem.scalarSheafIso
+#print axioms PrincipalCoverLocalSystem.scalarSheafIso
+#check @PrincipalCoverLocalSystem.scalarSheafIso_value
+#print axioms PrincipalCoverLocalSystem.scalarSheafIso_value
+#check @PrincipalCoverLocalSystem.complexDualRepresentation
+#print axioms PrincipalCoverLocalSystem.complexDualRepresentation
+#check @PrincipalCoverLocalSystem.complexDualRepresentation_value
+#print axioms PrincipalCoverLocalSystem.complexDualRepresentation_value
+#check @PrincipalCoverLocalSystem.extendedDualEquiv
+#print axioms PrincipalCoverLocalSystem.extendedDualEquiv
+#check @PrincipalCoverLocalSystem.extendedDualEquiv_value
+#print axioms PrincipalCoverLocalSystem.extendedDualEquiv_value
+#check @PrincipalCoverLocalSystem.dualScalarSheafIso
+#print axioms PrincipalCoverLocalSystem.dualScalarSheafIso
+#check @PrincipalCoverLocalSystem.dualScalarSheafIso_value
+#print axioms PrincipalCoverLocalSystem.dualScalarSheafIso_value
+#check @PrincipalCoverLocalSystem.representationSectionModule
+#print axioms PrincipalCoverLocalSystem.representationSectionModule
+#check @PrincipalCoverLocalSystem.representationSectionModule_value
+#print axioms PrincipalCoverLocalSystem.representationSectionModule_value
+#check @PrincipalCoverLocalSystem.representationRestriction
+#print axioms PrincipalCoverLocalSystem.representationRestriction
+#check @PrincipalCoverLocalSystem.complexTensorPresheaf
+#print axioms PrincipalCoverLocalSystem.complexTensorPresheaf
+#check @PrincipalCoverLocalSystem.complexTensorSheaf
+#print axioms PrincipalCoverLocalSystem.complexTensorSheaf
+#check @PrincipalCoverLocalSystem.endRepresentation
+#print axioms PrincipalCoverLocalSystem.endRepresentation
+#check @PrincipalCoverLocalSystem.endRepresentation_value
+#print axioms PrincipalCoverLocalSystem.endRepresentation_value
+#check @PrincipalCoverLocalSystem.tensorEndSheafIso
+#print axioms PrincipalCoverLocalSystem.tensorEndSheafIso
+#check @PrincipalCoverLocalSystem.tensorEndSheafIso_value
+#print axioms PrincipalCoverLocalSystem.tensorEndSheafIso_value
+#check @PrincipalCoverLocalSystem.evaluationAtFiberLift
+#print axioms PrincipalCoverLocalSystem.evaluationAtFiberLift
+#check @PrincipalCoverLocalSystem.evaluationAtFiberLift_germ
+#print axioms PrincipalCoverLocalSystem.evaluationAtFiberLift_germ
+#check @PrincipalCoverLocalSystem.associatedLoopTransport
+#print axioms PrincipalCoverLocalSystem.associatedLoopTransport
+#check @PrincipalCoverLocalSystem.associatedLoopTransport_value
+#print axioms PrincipalCoverLocalSystem.associatedLoopTransport_value
+
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+
+#check @ComplexGeometry.Conifold.tensorEvaluation
+#print axioms ComplexGeometry.Conifold.tensorEvaluation
+#check @ComplexGeometry.Conifold.tensorEvaluation_value
+#print axioms ComplexGeometry.Conifold.tensorEvaluation_value
+#check @ComplexGeometry.Conifold.tensorTransport_conjugation
+#print axioms ComplexGeometry.Conifold.tensorTransport_conjugation
+#check @ComplexGeometry.Conifold.determinantConjugation
+#print axioms ComplexGeometry.Conifold.determinantConjugation
+#check @ComplexGeometry.Conifold.conjugateNode
+#print axioms ComplexGeometry.Conifold.conjugateNode
+#check @ComplexGeometry.Conifold.columnTransport
+#print axioms ComplexGeometry.Conifold.columnTransport
+#check @ComplexGeometry.Conifold.dualCoordinateEquiv
+#print axioms ComplexGeometry.Conifold.dualCoordinateEquiv
+#check @ComplexGeometry.Conifold.dualCoordinateEquiv_value
+#print axioms ComplexGeometry.Conifold.dualCoordinateEquiv_value
+#check @ComplexGeometry.Conifold.rowTransport
+#print axioms ComplexGeometry.Conifold.rowTransport
+#check @ComplexGeometry.Conifold.projectiveQuadricRepresentative
+#print axioms ComplexGeometry.Conifold.projectiveQuadricRepresentative
+#check @ComplexGeometry.Conifold.projectiveConjugation
+#print axioms ComplexGeometry.Conifold.projectiveConjugation
+#check @ComplexGeometry.Conifold.segreTransport
+#print axioms ComplexGeometry.Conifold.segreTransport
