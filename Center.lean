@@ -88,6 +88,7 @@ import Center.Native.CuspFibre.Stalk
 import Center.Native.CuspFibre.Specialization
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
+import Center.Native.CuspFibre.StalkEvaluation
 import Center.Native.ClosedCenterData
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
@@ -122,6 +123,10 @@ import Center.Native.CuspFibre.BoundaryLift
 import Center.Native.CuspFibre.PositiveLogarithms
 import Center.Native.CuspFibre.InwardPush
 import Center.Native.CuspFibre.InwardSpecialization
+import Center.Native.CuspFibre.NearbyChart
+import Center.Native.CuspFibre.NearbySections
+import Center.Native.CuspFibre.NearbyUnit
+import Center.Native.CuspFibre.ModelNearbyUnit
 import Center.Native.CuspFibre.LowDegrees
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
@@ -234,6 +239,7 @@ import Center.Native.ForwardPageGeometry
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
+import Center.Native.Algebra.SelectedRoundTrip
 
 /-!
 # `Center`: material specific to the center construction

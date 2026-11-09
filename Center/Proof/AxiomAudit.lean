@@ -95,6 +95,9 @@ import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
+import Center.Native.CuspFibre.StalkEvaluation
+import Center.Native.CuspFibre.NearbyUnit
+import Center.Native.CuspFibre.ModelNearbyUnit
 import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
@@ -232,6 +235,7 @@ import Center.Native.ForwardPageGeometry
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
 import Center.Native.HomologyReceipts
+import Center.Native.Algebra.SelectedRoundTrip
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6056,3 +6060,321 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeOrientation_zero
 #check @Center.Native.Homology.nativeFourCapSurjections
 #print axioms Center.Native.Homology.nativeFourCapSurjections
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N01) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
+#print axioms Center.Native.Algebra.SelectedRoundTrip.rationalFormInverse
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N04) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalNativeCoordinates
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N11-N13) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.Datum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Datum
+#check @Center.Native.Algebra.SelectedRoundTrip.nativeDatum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nativeDatum
+#check @Center.Native.Algebra.SelectedRoundTrip.shiftedSecond_condition
+#print axioms Center.Native.Algebra.SelectedRoundTrip.shiftedSecond_condition
+#check @Center.Native.Algebra.SelectedRoundTrip.datumPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.datumOpenAtlas
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumOpenAtlas
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCuspReceipt
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCuspReceipt
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCuspCorrection_constant
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCuspCorrection_constant
+#check @Center.Native.Algebra.SelectedRoundTrip.zStar
+#print axioms Center.Native.Algebra.SelectedRoundTrip.zStar
+#check @Center.Native.Algebra.SelectedRoundTrip.recoveredParameter
+#print axioms Center.Native.Algebra.SelectedRoundTrip.recoveredParameter
+#check @Center.Native.Algebra.SelectedRoundTrip.parameterRecovery
+#print axioms Center.Native.Algebra.SelectedRoundTrip.parameterRecovery
+#check @Center.Native.Algebra.SelectedRoundTrip.selectedPlane_injective
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selectedPlane_injective
+#check @Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
+#print axioms Center.Native.Algebra.SelectedRoundTrip.intrinsicSelectedPlane
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N15-N16) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.datumComparison
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumComparison
+#check @Center.Native.Algebra.SelectedRoundTrip.datumComparison_zeroDefect
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumComparison_zeroDefect
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCenterData
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCenterData
+#check @Center.Native.Algebra.SelectedRoundTrip.datumCenterData_spec
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumCenterData_spec
+#check @Center.Native.Algebra.SelectedRoundTrip.datumProjection_equations
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumProjection_equations
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N18-N19) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.mk
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.mk
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.Index
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.Index
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.carrier
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.carrier
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.topology
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.topology
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.canonicalIndex
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.canonicalIndex
+#check @Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.canonicalIdentification
+#print axioms Center.Native.Algebra.SelectedRoundTrip.CarrierSystem.canonicalIdentification
+#check @Center.Native.Algebra.SelectedRoundTrip.nativeCarrierSystem
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nativeCarrierSystem
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.mk
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.mk
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.datum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.datum
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.index
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.index
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.identification
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.identification
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.charts
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.charts
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.alpha
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.alpha
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.beta
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.beta
+#check @Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.projection
+#print axioms Center.Native.Algebra.SelectedRoundTrip.SelectedPresentation.projection
+#check @Center.Native.Algebra.SelectedRoundTrip.PresentationEquivalent
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PresentationEquivalent
+#check @Center.Native.Algebra.SelectedRoundTrip.presentationEquivalent_iff
+#print axioms Center.Native.Algebra.SelectedRoundTrip.presentationEquivalent_iff
+#check @Center.Native.Algebra.SelectedRoundTrip.presentation_comparison
+#print axioms Center.Native.Algebra.SelectedRoundTrip.presentation_comparison
+#check @Center.Native.Algebra.SelectedRoundTrip.presentation_comparison_cap
+#print axioms Center.Native.Algebra.SelectedRoundTrip.presentation_comparison_cap
+#check @Center.Native.Algebra.SelectedRoundTrip.presentation_comparison_unique
+#print axioms Center.Native.Algebra.SelectedRoundTrip.presentation_comparison_unique
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalPresentation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalPresentation
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.mk
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.mk
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.t
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.t
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.u
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.u
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.v
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.v
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.scalar
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.scalar
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.first
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.first
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.second
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.second
+#check @Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.parameter
+#print axioms Center.Native.Algebra.SelectedRoundTrip.PeriodDisplay.parameter
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalPeriodDisplay
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalPeriodDisplay
+#check @Center.Native.Algebra.SelectedRoundTrip.periodDisplay_unique
+#print axioms Center.Native.Algebra.SelectedRoundTrip.periodDisplay_unique
+#check @Center.Native.Algebra.SelectedRoundTrip.Splitting
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Splitting
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalSplitting
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalSplitting
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative.mk
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative.mk
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative.presentation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative.presentation
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative.splitting
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative.splitting
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative.period
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative.period
+#check @Center.Native.Algebra.SelectedRoundTrip.Representative.datum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Representative.datum
+#check @Center.Native.Algebra.SelectedRoundTrip.RepresentativeEquivalent
+#print axioms Center.Native.Algebra.SelectedRoundTrip.RepresentativeEquivalent
+#check @Center.Native.Algebra.SelectedRoundTrip.representativeEquivalent_iff
+#print axioms Center.Native.Algebra.SelectedRoundTrip.representativeEquivalent_iff
+#check @Center.Native.Algebra.SelectedRoundTrip.representativeEquivalent_equivalence
+#print axioms Center.Native.Algebra.SelectedRoundTrip.representativeEquivalent_equivalence
+#check @Center.Native.Algebra.SelectedRoundTrip.representativeSetoid
+#print axioms Center.Native.Algebra.SelectedRoundTrip.representativeSetoid
+#check @Center.Native.Algebra.SelectedRoundTrip.Selected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.Selected
+#check @Center.Native.Algebra.SelectedRoundTrip.canonicalRepresentative
+#print axioms Center.Native.Algebra.SelectedRoundTrip.canonicalRepresentative
+#check @Center.Native.Algebra.SelectedRoundTrip.q
+#print axioms Center.Native.Algebra.SelectedRoundTrip.q
+#check @Center.Native.Algebra.SelectedRoundTrip.parameter_wellDefined
+#print axioms Center.Native.Algebra.SelectedRoundTrip.parameter_wellDefined
+#check @Center.Native.Algebra.SelectedRoundTrip.parameter
+#print axioms Center.Native.Algebra.SelectedRoundTrip.parameter
+#check @Center.Native.Algebra.SelectedRoundTrip.q_parameter
+#print axioms Center.Native.Algebra.SelectedRoundTrip.q_parameter
+#check @Center.Native.Algebra.SelectedRoundTrip.parameter_q
+#print axioms Center.Native.Algebra.SelectedRoundTrip.parameter_q
+#check @Center.Native.Algebra.SelectedRoundTrip.nu
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu
+#check @Center.Native.Algebra.SelectedRoundTrip.nu_mk
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu_mk
+#check @Center.Native.Algebra.SelectedRoundTrip.selectedNormalForm
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selectedNormalForm
+#check @Center.Native.Algebra.SelectedRoundTrip.W4Selected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.W4Selected
+#check @Center.Native.Algebra.SelectedRoundTrip.W5Selected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.W5Selected
+#check @Center.Native.Algebra.SelectedRoundTrip.W6Selected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.W6Selected
+#check @Center.Native.Algebra.SelectedRoundTrip.W7Selected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.W7Selected
+#check @Center.Native.Algebra.SelectedRoundTrip.nu4
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu4
+#check @Center.Native.Algebra.SelectedRoundTrip.nu5
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu5
+#check @Center.Native.Algebra.SelectedRoundTrip.nu6
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu6
+#check @Center.Native.Algebra.SelectedRoundTrip.nu7
+#print axioms Center.Native.Algebra.SelectedRoundTrip.nu7
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N20-N23) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.interpretation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.interpretation
+#check @Center.Native.Algebra.SelectedRoundTrip.f45
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f45
+#check @Center.Native.Algebra.SelectedRoundTrip.f54
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f54
+#check @Center.Native.Algebra.SelectedRoundTrip.f56
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f56
+#check @Center.Native.Algebra.SelectedRoundTrip.f65
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f65
+#check @Center.Native.Algebra.SelectedRoundTrip.f67
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f67
+#check @Center.Native.Algebra.SelectedRoundTrip.f76
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f76
+#check @Center.Native.Algebra.SelectedRoundTrip.f45_reconstruct
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f45_reconstruct
+#check @Center.Native.Algebra.SelectedRoundTrip.f54_extract_canonical
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f54_extract_canonical
+#check @Center.Native.Algebra.SelectedRoundTrip.extraction_anySplitting
+#print axioms Center.Native.Algebra.SelectedRoundTrip.extraction_anySplitting
+#check @Center.Native.Algebra.SelectedRoundTrip.f56_selectPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f56_selectPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.f65_forgetPeriod
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f65_forgetPeriod
+#check @Center.Native.Algebra.SelectedRoundTrip.f67_graphRealize
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f67_graphRealize
+#check @Center.Native.Algebra.SelectedRoundTrip.f76_kernel
+#print axioms Center.Native.Algebra.SelectedRoundTrip.f76_kernel
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_parameter_preserved
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_parameter_preserved
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_retainedData_preserved
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_retainedData_preserved
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_round_trip
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_fibre_singleton
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N24-N25) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.roundTrip_classTransport
+#print axioms Center.Native.Algebra.SelectedRoundTrip.roundTrip_classTransport
+#check @Center.Native.Algebra.SelectedRoundTrip.roundTrip_transport
+#print axioms Center.Native.Algebra.SelectedRoundTrip.roundTrip_transport
+#check @Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition
+#print axioms Center.Native.Algebra.SelectedRoundTrip.sameTarget_transition
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N26) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetDatum
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetDatum
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetSelected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetSelected
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetSelected_canonical
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetSelected_canonical
+#check @Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
+#print axioms Center.Native.Algebra.SelectedRoundTrip.forgetDatum_atlas
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N27) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.UpperSelected
+#print axioms Center.Native.Algebra.SelectedRoundTrip.UpperSelected
+#check @Center.Native.Algebra.SelectedRoundTrip.conventionEquiv
+#print axioms Center.Native.Algebra.SelectedRoundTrip.conventionEquiv
+#check @Center.Native.Algebra.SelectedRoundTrip.upperInterpretation
+#print axioms Center.Native.Algebra.SelectedRoundTrip.upperInterpretation
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_round_trip_upper
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_round_trip_upper
+#check @Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
+#print axioms Center.Native.Algebra.SelectedRoundTrip.selected_convention_dictionary
+/-! ## Selected round trip, `Center.Native.Algebra.SelectedRoundTrip` (K9 N28) -/
+#check @Center.Native.Algebra.SelectedRoundTrip.datumShear_admissible
+#print axioms Center.Native.Algebra.SelectedRoundTrip.datumShear_admissible
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N48 (native cusp stalk) -/
+#check @Center.Native.CuspFibre.nativeDirectImage
+#print axioms Center.Native.CuspFibre.nativeDirectImage
+#check @Center.Native.CuspFibre.nativeStalkEvaluation
+#print axioms Center.Native.CuspFibre.nativeStalkEvaluation
+#check @Center.Native.CuspFibre.nativeStalkEquivAll
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll
+#check @Center.Native.CuspFibre.nativeStalkEquivAll_evaluation
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_evaluation
+#check @Center.Native.CuspFibre.nativeStalkEquivAll_succ
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_succ
+#print axioms Center.Native.CuspFibre.nativeStalkEvaluation_isIso
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: N52 (native sheaf unit) -/
+#check @Center.Native.CuspFibre.nativePuncturedBase
+#print axioms Center.Native.CuspFibre.nativePuncturedBase
+#check @Center.Native.CuspFibre.nativeNearbyCoordinates
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates
+#check @Center.Native.CuspFibre.nativeNearbyUnit_eq_specialization
+#print axioms Center.Native.CuspFibre.nativeNearbyUnit_eq_specialization
+#check @Center.Native.CuspFibre.nativeNearbyUnitIso
+#print axioms Center.Native.CuspFibre.nativeNearbyUnitIso
+#check @Center.Native.CuspFibre.nativeNearbyUnitIso_hom
+#print axioms Center.Native.CuspFibre.nativeNearbyUnitIso_hom
+#check @Center.Native.CuspFibre.nativeNearbyPoint
+#print axioms Center.Native.CuspFibre.nativeNearbyPoint
+#check @Center.Native.CuspFibre.nativeNearbyFibreHomeo
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreHomeo
+#check @Center.Native.CuspFibre.nativeNearbyFibreHomeo_val
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreHomeo_val
+#check @Center.Native.CuspFibre.nativeNearbyCofinalRetractions
+#print axioms Center.Native.CuspFibre.nativeNearbyCofinalRetractions
+#check @Center.Native.CuspFibre.nativeNearbyFibreEvaluation
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreEvaluation
+#check @Center.Native.CuspFibre.nativePuncturedSectionGerm
+#print axioms Center.Native.CuspFibre.nativePuncturedSectionGerm
+#check @Center.Native.CuspFibre.nativeNearbyCoordinates_evaluation
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates_evaluation
+-- helpers
+#print axioms Center.Native.CuspFibre.polarPoint
+#print axioms Center.Native.CuspFibre.discBase
+#print axioms Center.Native.CuspFibre.capProjection_eq_discBase
+#print axioms Center.Native.CuspFibre.discBase_injOn
+#print axioms Center.Native.CuspFibre.discBase_image
+#print axioms Center.Native.CuspFibre.cuspPreimageHomeo
+#print axioms Center.Native.CuspFibre.cuspBase_isOpenEmbedding
+#print axioms Center.Native.CuspFibre.cuspChart
+#print axioms Center.Native.CuspFibre.nativeSectorFibreHomeo
+#print axioms Center.Native.CuspFibre.nativeSectorCofinal
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_isIso
+#print axioms Center.Native.CuspFibre.nativeSectorSection
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_section
+#print axioms Center.Native.CuspFibre.nativeSectorValue_isLocallyConstant
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_overlap
+#print axioms Center.Native.CuspFibre.nativePuncturedValue_invariant
+#print axioms Center.Native.CuspFibre.nativePuncturedSection
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates_evaluation
+#print axioms Center.Native.CuspFibre.nativePuncturedCoordinates_restrict
+#print axioms Center.Native.CuspFibre.nativeRealEvaluation
+#print axioms Center.Native.CuspFibre.nativeSectorEvaluation_slit_real
+#print axioms Center.Native.CuspFibre.nativeCuspOpen_inf_eq
+#print axioms Center.Native.CuspFibre.discBase_real
+#print axioms Center.Native.CuspFibre.nativeNearbyFibreEvaluation_germ
+#print axioms Center.Native.CuspFibre.nativeNearbyEvaluation
+#print axioms Center.Native.CuspFibre.modelTubeHomeo
+#print axioms Center.Native.CuspFibre.nativeClemensToW
+#print axioms Center.Native.CuspFibre.cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativeStalkEquivAll_cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativeClemensToW_nearby
+#print axioms Center.Native.CuspFibre.nativeNearbyCoordinates_unit_cuspClassGerm
+#print axioms Center.Native.CuspFibre.nativePuncturedBase_compl
+#print axioms Center.Native.CuspFibre.nativeNearbyStalkUnit_isIso
+#print axioms Center.Native.CuspFibre.monodromy_eq
+#print axioms Center.Native.CuspFibre.invariantsTransfer
+#print axioms Center.Native.CuspFibre.nativeCapEquiv_marking
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: N50 (model unit, amended placement) -/
+#check @Geometry.Toric.A2.nearbyUnit_eq_specialization
+#print axioms Geometry.Toric.A2.nearbyUnit_eq_specialization
+#print axioms Geometry.Toric.A2.clemensToW_nearby

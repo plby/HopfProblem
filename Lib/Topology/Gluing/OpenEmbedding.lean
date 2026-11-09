@@ -810,6 +810,31 @@ theorem restrict_openEmbedding_cover {P : Type u} [TopologicalSpace P]
     · exact Or.inr ⟨⟨q, hq⟩, rfl⟩
     · exact Or.inl (hout ⟨q, hq, rfl⟩)
 
+/-- A space covered by two open embeddings of second-countable spaces is second countable: the
+images of countable bases of the two pieces form a countable base. -/
+theorem secondCountable_of_two_openEmbeddings
+    {P : Type u} {Q : Type v} {X : Type w}
+    [TopologicalSpace P] [TopologicalSpace Q] [TopologicalSpace X]
+    [SecondCountableTopology P] [SecondCountableTopology Q]
+    (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (hc : Set.range a ∪ Set.range b = Set.univ) : SecondCountableTopology X := by
+  have : SecondCountableTopology (range a) :=
+    ha.isEmbedding.toHomeomorph.symm.isEmbedding.secondCountableTopology
+  have : SecondCountableTopology (range b) :=
+    hb.isEmbedding.toHomeomorph.symm.isEmbedding.secondCountableTopology
+  let U : Bool → Set X := fun i => cond i (range a) (range b)
+  have : ∀ i, SecondCountableTopology (U i) := fun i => by
+    cases i
+    · exact (inferInstance : SecondCountableTopology (range b))
+    · exact (inferInstance : SecondCountableTopology (range a))
+  refine TopologicalSpace.secondCountableTopology_of_countable_cover (U := U) (fun i => ?_) ?_
+  · cases i
+    · exact hb.isOpen_range
+    · exact ha.isOpen_range
+  · rw [← hc, Set.union_comm]
+    ext x
+    simp [U, Bool.exists_bool]
+
 end Topology
 
 end

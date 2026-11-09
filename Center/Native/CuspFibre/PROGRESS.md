@@ -15,6 +15,112 @@ the ledger; read only that record), write its signatures verbatim into the recor
 destination file, prove them, `lake.sh build <module>`, `#print axioms` of every output,
 commit, update this file and the receipt.
 
+## Continuation: seat `stage6-cusp-stalk-2` (2026-11-09T00:50+01:00, Claude Opus 5.5, effort high)
+
+Branch `seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff`; ledger verified at
+`e09db2a4…` on start; during the seat the N50 placement amendment was frozen GO (ledger now
+`a342ef0d4f3191ee3755bebb8157b001fc3e9032b17dfab234f44ba0fa80e2ba`, review section "Final GO
+2026-11-09 - N50 placement after C1-C5").  Probe generator reused; probes and logs in
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/`.
+
+### Done
+- B52 (N52 complete, 12/12) in `Center/Native/CuspFibre/NearbyUnit.lean`, with the helper modules
+  `Center/Native/CuspFibre/NearbyChart.lean` (the base map `discBase`, the chart `cuspChart` of the
+  native family over the punctured disc of radius 1/2 by the model family) and
+  `Center/Native/CuspFibre/NearbySections.lean` (native sector evaluations and sections, local
+  constancy, overlaps, sections over the image of the punctured disc), and the FREE helper
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/BaseChart.lean` (`singularSection`,
+  `BaseChart` with preimage/fibre homeomorphisms and transported cofinal retractions,
+  `canonicalFibreEvaluation_point_congr`).  Commits 17199018, 23423504, 9d730829, 0e0b03ba.
+  Visibility edits (no statement changed): `monodromy_eq`, `invariantsTransfer`
+  (`IntegralSpecialization.lean`) and `nativeCapEquiv_marking` (`Collapse.lean`) are no longer
+  private.
+- N50 `nearbyUnit_eq_specialization` (the returned output, now placed by the amendment) in the new
+  file `Center/Native/CuspFibre/ModelNearbyUnit.lean`; N50 now 9/9.  Commit 47e06836.
+
+### Next
+- Nothing of this brief remains.  Receipt: section "Continuation: seat `stage6-cusp-stalk-2`" of
+  `Center/reports/native/CUSP-FIBRE-STAGE6.md`.
+
+## Continuation: seat `stage6-cusp-stalk` (2026-11-08T23:01+01:00, Claude Opus 5.5, effort high)
+
+Branch `seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`; ledger
+`e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` (verified). Scope: N32 (rest),
+N47, N48, N49, N50, N52, in this order. Signature probe generator:
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/gen.py <node> <module>` (builds
+`example : ∀ binders, type := @name` and `rfl` checks of verbatim definition bodies from the
+census record extracts).
+
+### Done
+- B32 (N32 complete, 16/16): `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap` in `Lib/Geometry/Toric/A2/LocalSystem.lean` (commit titled
+  "prove the sector local system and its circuit monodromy").  FREE helpers:
+  `Lib/CategoryTheory/Abelian/Injective/ExtZeroHom.lean` (Ext⁰ = Hom normalization),
+  `Lib/Topology/Sheaves/SingularCochainSheaf/ZeroComparison.lean` (degree-zero comparison is the
+  value-cocycle map; the two Ext⁰ normalizations agree),
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalComparison.lean` (stalkToFibre on
+  germs through singular cohomology, bijectivity under cofinal data / cofinal retractions, actual
+  sections representing germs), `Lib/Topology/Homotopy/LocallyContractibleConnected.lean`
+  (verbatim move of `locallyConnectedSpace_of_locallyContractible` out of `CofinalSingular`).
+  Commit 3ac7cb91.
+- B47 (N47 complete, 10/10): `allDegreeComparison_zero_value`, `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso`,
+  `canonicalFibreEvaluation_singular_germ`, `canonicalFibreEvaluation_closed` in
+  `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalSingular.lean` (commit titled
+  "prove the canonical stalk evaluation in every degree"); helper
+  `stalkToFibre_cofinalSingularGerm`.  The earlier proposed T2/T1 return is moot: the re-frozen
+  record carries `[T2Space X] [T1Space Y]`.
+
+  Commit e6355a56.
+- B48 (N48 complete, 5/5): `nativeDirectImage`, `nativeStalkEvaluation`, `nativeStalkEquivAll`,
+  `nativeStalkEquivAll_evaluation`, `nativeStalkEquivAll_succ` in the new file
+  `Center/Native/CuspFibre/StalkEvaluation.lean` (commit titled "identify the native cusp stalk
+  in every degree"); instance `nativeStalkEvaluation_isIso`.
+
+  Commit 224d11c0.
+- Placement repair for N49 (commit titled "move the monodromy coordinates of the nearby torus
+  to their library file"): N38's FREE outputs `torusExteriorCoordinates_zero`,
+  `torusExteriorCoordinates_monodromy` and their helpers moved from
+  `Center/Native/CuspFibre/IntegralSpecialization.lean` to the recorded N38 destination
+  `Lib/Geometry/Toric/A2/IntegralSpecialization.lean`; edits: `value_pullback`,
+  `evaluation_pointClass` no longer private (used by the remaining centre proofs); the two uses of
+  `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` cite the new FREE copies
+  `LocalSystemMatrices.exteriorSquare_transpose`/`exteriorCube_transpose` (same statements).
+
+  Commit 0ff8f78e.
+- B49 (N49 complete, 13/13) in the new file `Lib/Geometry/Toric/A2/NearbySections.lean` (commit
+  titled "compute the sections over the punctured disc and the nearby stalk"): two slit-disc
+  sectors; values of sections are locally constant (a sector section of every class,
+  `sectorSection`, plus germ comparison); upper half k = 0, lower half k = 1; gluing over the
+  cover; coordinates through `torusExteriorCoordinates_monodromy`; nearby stalk by a compatible
+  neighbourhood evaluation through discs of chosen radius.
+
+  Commit ee1c577d.
+- B50 (N50 partial, 8/9) in the new file `Lib/Geometry/Toric/A2/NearbyUnit.lean` (commit titled
+  "identify the stalk at the central fibre"): `modelStalkCoordinates`, `modelPointFibreHomeo`,
+  `modelPointFibreHomeo_val`, `modelCofinalRetractions`, `modelStalkEvaluation`,
+  `modelStalkCoordinates_evaluation`, `fibreClassGerm`, `fibreClassGerm_evaluation`.  The ninth,
+  `nearbyUnit_eq_specialization`, is returned (see below).
+
+  Commit c4c40dd0.
+- Receipt continuation and final checks: commits 2e6e12d9 and the following one.
+
+### Next (fresh seat)
+- B52 (N52, `Center/Native/CuspFibre/NearbyUnit.lean`, CHARGED, 0/12): plan in the receipt
+  section "Not done (deferred for size, no obstacle found)" of
+  `Center/reports/native/CUSP-FIBRE-STAGE6.md` (native family = model over `Φ`, `κ`; generic sector
+  machinery or open base change; N51 for `nativeNearbyUnitIso`).  The model statement of the
+  returned N50 output can be proved in that centre file (where `specializationIso` is visible).
+
+### Returns (this seat)
+- N50 `nearbyUnit_eq_specialization` (Stage 5, dependency placement): its statement names N38's
+  `specializationIso`, which landed in `Center/Native/CuspFibre/IntegralSpecialization.lean`
+  with a CHARGED import closure (collapse formula, `Center.Native.CuspFibre.Geometry`); the
+  recorded FREE destination `Lib/Geometry/Toric/A2/NearbyUnit.lean` cannot import it.
+
+### Next
+- N49, N50, N52.
+
 ## Done (node ids, files, commits)
 - N01 `Lib/Geometry/Toric/A2/Model.lean` — 1006a6f3
 - N02 `Center/Native/CuspFibre/Geometry.lean` — 4779ffe8

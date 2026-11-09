@@ -1102,3 +1102,219 @@ environment triple; the package-checkout guard reported no change.
 - Not started: B39 (CF2; every output needs a deferred predecessor: `collapseMatrix_formula` of
   N35 and `specializationIso` of N38), B48, B49, B50, B52; the rest of B32 and B47.
 - CF2 remains registered in `Center/Native/CuspFibre/PLACEHOLDERS.md` (N39 not proved).
+
+## Continuation: seat `stage6-cusp-stalk` (2026-11-08)
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cusp-stalk`, branch
+`seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`.
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_LEDGER.md` =
+  `e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` (the re-frozen GO hash).
+
+Builds through `/home/goblin/seats/stage6-cusp-stalk/lake.sh` with the git environment triple.
+Per boundary: `lake.sh build <destination module>`, a signature probe generated from the census
+record extracts (`example : ∀ <binders>, <type> := @name` for every output and `rfl` checks of
+every verbatim definition body, in the recorded `open`/namespace context; generator and logs in
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/`), and `#print axioms` of every
+new public declaration (also appended to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`).
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B32 (N32, rest) | `3ac7cb91` | `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`, `sectorStalkEvaluation_overlap` (N32 now 16/16) | build ✔, probe ✔ | within bounds (50 probes) |
+| B47 (N47, rest) | `e6355a56` | `allDegreeComparison_zero_value`, `cofinalEvaluation_existsUnique`, `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso`, `canonicalFibreEvaluation_singular_germ`, `canonicalFibreEvaluation_closed` (N47 now 10/10) | build ✔, probe ✔ | within bounds |
+| B48 (N48) | `224d11c0` | `nativeDirectImage`, `nativeStalkEvaluation`, `nativeStalkEquivAll`, `nativeStalkEquivAll_evaluation`, `nativeStalkEquivAll_succ` (5/5) | build ✔, probe ✔ | within bounds |
+| placement repair | `0ff8f78e` | N38's `torusExteriorCoordinates_zero`, `torusExteriorCoordinates_monodromy` moved to their recorded file | build ✔ (Lib and centre consumer) | within bounds |
+| B49 (N49) | `ee1c577d` | all 13 outputs | build ✔, probe ✔ | within bounds (84 probes) |
+| B50 (N50, partial) | `c4c40dd0` | 8 of 9: all except `nearbyUnit_eq_specialization` (returned) | build ✔, probe ✔ (8 outputs) | within bounds |
+
+### Implementation notes
+
+- Degree zero (N47 keystone): `Lib/CategoryTheory/Abelian/Injective/ExtZeroHom.lean` proves that the
+  Ext class of the augmentation of an injective resolution is `Ext.mk₀ 𝟙` (a computation in the
+  derived category) and hence that `extFunctorObjZeroIsoCoyoneda` inverts `Ext.mk₀`;
+  `Lib/Topology/Sheaves/SingularCochainSheaf/ZeroComparison.lean` shows that on a global section
+  of `A_X` the augmentation `A_X ⟶ 𝒮⁰` is the sheafified value cochain, that
+  `constantSheafCohomologyIsoSingularZero = ConstantCohomologyNaturality.zeroComparison`, and that
+  the two degree-zero normalizations of the library agree.  Hence
+  `allDegreeComparison = ConstantCohomologyNaturality.comparison` in every degree
+  (`allDegreeComparison_eq_comparison`) and the cone-sheaf naturality seat's `comparison_naturality`
+  applies in degree zero too.
+- `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalComparison.lean` (FREE): the
+  stalk-to-fibre map of any normalization on a germ, followed by the comparison of the fibre, is the
+  singular restriction to the fibre of the comparison of the intrinsic open class
+  (`comparison_stalkToFibre_germ`, via `pullback_finiteClosed` and `comparison_naturality`);
+  bijectivity under cofinal singular data and under cofinal retractions; every germ is the germ of
+  an actual section (`derivedNeighborhoodSection`).
+- N32: the cap over a disc in a sector deformation retracts onto the central fibre over its centre
+  (`sectorBallEquiv`), giving `sectorCofinalRetractions`; classes of the torus pulled back along the
+  projection of the trivialization give sections whose germs evaluate to the class
+  (`sectorLocalSystemMap_stalk_evaluation`); the adjoint morphism out of the constant sheaf is an
+  isomorphism on stalks.  The binder `hO : ContractibleSpace O.domain` of the record is not needed
+  (kept, linter off for the two declarations).  The overlap formula is `sectorMark_add_int`
+  (iterating `sectorMark_circuit`).
+- `locallyConnectedSpace_of_locallyContractible` moved verbatim from `CofinalSingular.lean` to
+  `Lib/Topology/Homotopy/LocallyContractibleConnected.lean` (same name), because `LocalSystem`
+  needs it before `CofinalSingular`.
+- The earlier proposed T2/T1 return of N47 is moot: the re-frozen record carries the instances.
+- N49: the punctured disc is covered by the two slit discs as sectors; the values of a section on
+  a connected sector are constant (germ comparison with the sector section of its value); the
+  arguments agree on the upper half disc (k = 0) and differ by one turn on the lower half disc
+  (k = 1), so values are circuit invariant and invariant classes glue (`existsUnique_gluing'`).
+  The nearby stalk is computed by a compatible neighbourhood evaluation through punctured discs
+  of chosen radius (`nearbyEvaluation`, cofinally bijective).
+- Placement repair (needed by N49): N38's FREE outputs `torusExteriorCoordinates_zero` and
+  `torusExteriorCoordinates_monodromy` had landed in `Center/Native/CuspFibre/IntegralSpecialization.lean`;
+  they and their helpers now live in the recorded N38 file `Lib/Geometry/Toric/A2/IntegralSpecialization.lean`.
+  Edits: `value_pullback` and `evaluation_pointClass` are public (used by the remaining centre
+  proofs); the two uses of `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` cite the
+  new FREE copies `LocalSystemMatrices.exteriorSquare_transpose`/`exteriorCube_transpose` (identical
+  statements and proofs).
+
+### Returns
+
+- **N50 `nearbyUnit_eq_specialization` → Stage 5 (dependency placement).** Its statement names
+  N38's `specializationIso`, which landed in `Center/Native/CuspFibre/IntegralSpecialization.lean`
+  (its proof uses the CF2 collapse formula and `collapse_monodromy_fixed`, whose import closure
+  reaches `Center.Native.CuspFibre.Geometry`, `PolygonClass`, `InwardPush`).  The recorded FREE
+  destination `Lib/Geometry/Toric/A2/NearbyUnit.lean` cannot import it.  Options for Stage 5: place
+  this one output CHARGED in a centre file, or move the CF2 chain to `Lib`.  The other 8 outputs
+  of N50 are in place.
+
+### Not done (deferred for size, no obstacle found)
+
+- **B52 (N52, 0/12).** No mathematical or interface obstacle; not started for lack of session
+  room.  Plan: the native family over the cusp neighbourhood is the model over the disc, uniformly
+  in the framing: `projection_capInclusion` gives `f_ℓ ∘ capInclusion ℓ = capProjection`, and
+  `capProjection = Φ ∘ capHeight` for `Φ(0) = cusp`, `Φ(t) = baseCuspEnd(1/2)(angle t, |t|)`, an open
+  embedding of the disc of radius `1/2` onto `nativeCuspOpen (1/2)`; with `nativeCapEquiv`
+  (`capHeight ∘ nativeCapEquiv = q`) the native tube is the model tube over `Φ`.  Either (a) state
+  the sector machinery of `LocalSystem.lean`/`NearbySections.lean` (`sectorSection`,
+  `sectorValue_isLocallyConstant`, overlap, gluing over the two slit discs, nearby evaluation)
+  for a family modelled on the cap through `(Φ, κ)` and instantiate it natively, using the generic
+  `comparison_stalkToFibre_germ`, `stalkToFibre_isIso_of_cofinalRetractions`,
+  `derivedNeighborhoodSection_germ`; or (b) prove that higher direct images commute with restriction
+  to opens of the base and transport along `(Φ, κ)`.  `nativeNearbyFibreHomeo` is the transported
+  `nearbyFibreHomeo` up to the translation `isotopy 0` of `native_marking` (homotopic to the
+  identity); `nativeNearbyUnitIso` follows from `nearbyRestrictionIsoOfSingletonComplement` (N51)
+  once the stalk unit at the cusp is an isomorphism, which is `nativeNearbyUnit_eq_specialization`
+  with `nativeSpecialization` and `nativeStalkEquivAll` isomorphisms.  The model statement of the
+  returned N50 output is provable in a centre file from `specialization_eq_collapse`
+  (`Center/Native/CuspFibre/InwardSpecialization.lean`), `fibreClassGerm_evaluation`,
+  `puncturedSectionsCoordinates_evaluation` and `nearbyTargetCoordinates_germ`.
+
+### Final check lines (seat `stage6-cusp-stalk`, head before this receipt commit `2e6e12d9` + EOF fix)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (10228 jobs).`; 10447 `#print axioms` lines, all within
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9771 jobs).`
+- Isolation greps (`--include='*.lean'`): `Lib/` imports nothing of Shared/Hopf/Center/W4W1/Unused;
+  `Shared/` nothing of Hopf/Center; `Center/` nothing of Hopf — all empty.  Forbidden-declaration
+  grep (`sorry`, `axiom`, `native_decide`, `maxHeartbeats`, `opaque`) over the changed `.lean` files:
+  empty.
+- `git diff --check c0242c33 HEAD` — clean (after removing two blank lines at end of file).
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`
+  — `closure of Center.Native.mathoverflow_1973_of_native_realization: 118940 constants, 0 from modules with prefix Hopf`.
+
+### Simpler mathematics
+
+The degree-zero comparison would be simpler if `allDegreeComparison` were defined as
+`ConstantCohomologyNaturality.comparison` (now proved equal): naturality in every degree is then
+available without the separate finite-closed degree-zero and positive-degree routes.  The local
+constancy of a section over a sector needs no constant-sheaf isomorphism: the sector section of
+its value has the same germ at one point, hence near it (`sectorValue_isLocallyConstant`); the
+N32 isomorphism `sectorLocalSystemIso` is a consequence, not an input, of the N49 computation.
+
+Summary: B32, B47, B48, B49 complete; B50 8/9 (one output returned to Stage 5); B52 not started.
+Model: Claude Opus 5.5, effort high.
+
+## Continuation: seat `stage6-cusp-stalk-2` (2026-11-09)
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cusp-stalk-2`, branch
+`seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff` (verified).  Ledger verified at
+`e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` on start; during the seat the
+Stage-5 placement amendment of N50 was frozen GO: ledger
+`a342ef0d4f3191ee3755bebb8157b001fc3e9032b17dfab234f44ba0fa80e2ba` (review section "Final GO
+2026-11-09 - N50 placement after C1-C5"), which places `nearbyUnit_eq_specialization` in the new
+centre file `Center/Native/CuspFibre/ModelNearbyUnit.lean`.  Builds through
+`/home/goblin/seats/stage6-cusp-stalk-2/lake.sh`; signature probe generated with the previous
+seat's generator from the N52 record extract, probes and logs in
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/` (`P52.lean`: 16 examples
+— 12 signatures and the verbatim bodies of `nativePuncturedBase`, `nativeNearbyPoint`,
+`nativeNearbyFibreEvaluation`, `nativePuncturedSectionGerm` by `rfl` — green; the only `sorry`s are
+the record's placeholder membership proofs inside the probed types; `P50m.lean` for the N50
+output).
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B52 helpers (chart, sectors) | `17199018` | FREE `BaseChart.lean` (`singularSection`, `BaseChart`); `NearbyChart.lean`; first half of `NearbySections.lean` | build ✔ | within bounds |
+| B52 helpers (punctured disc) | `23423504` | `nativePuncturedCoordinates` and its evaluation/restriction | build ✔ | within bounds |
+| B52 (N52, 9 of 12) | `9d730829` | `nativePuncturedBase`, `nativeNearbyPoint`, `nativeNearbyFibreHomeo`, `_val`, `nativeNearbyCofinalRetractions`, `nativeNearbyFibreEvaluation`, `nativePuncturedSectionGerm`, `nativeNearbyCoordinates`, `nativeNearbyCoordinates_evaluation` | build ✔ | within bounds |
+| B52 (N52 complete, 12/12) | `0e0b03ba` | `nativeNearbyUnit_eq_specialization`, `nativeNearbyUnitIso`, `nativeNearbyUnitIso_hom` | build ✔, probe ✔ (16 examples) | all 12 `[propext, Classical.choice, Quot.sound]` |
+| B50 (N50 complete, 9/9; amended placement) | `47e06836` | `nearbyUnit_eq_specialization` in `Center/Native/CuspFibre/ModelNearbyUnit.lean` | build ✔, probe ✔ | `[propext, Classical.choice, Quot.sound]` |
+
+### Implementation notes
+
+- The base map.  `discBase t` is the cusp point at `t = 0` and the point of angle `arg t/2π` and depth
+  `|t|` of the cusp end `baseCuspEnd (1/2)` otherwise; the native cap projection is
+  `discBase ∘ capHeight` (`capProjection_eq_discBase`).  On the punctured unit disc the image of a
+  set `W` is the image under the cusp end of `{(θ, r) : r e^{2πiθ} ∈ W}`
+  (`discBase_image`), which gives openness from `polarPoint` alone, without polar charts.
+- The chart.  `BaseChart f f'` (FREE) is an identification of `f⁻¹(D)` with `f'⁻¹(φ D)` over an
+  open embedding `φ`; it yields the preimage homeomorphisms over opens `V ⊆ D`, the fibre
+  homeomorphisms compatible with the fibre inclusions, metrizability of every image preimage and
+  transported `CofinalRetractions`.  `cuspChart ℓ` instantiates it for the height of the model cap
+  over the punctured disc of radius `1/2` and the native projection, through `nativeCapEquiv` and
+  the complete-preimage homeomorphism of the gluing.  This is option (a) of the previous plan: no
+  base change of higher direct images was needed.
+- Sections from singular classes.  `singularSection` (FREE) represents a singular class on `f⁻¹V`
+  by a section over `V`; its germs are the singular germs, so the canonical evaluation of a germ is
+  the restriction of the class to the fibre (`canonicalFibreEvaluation_singularSection`).  The
+  native sector section is the pullback of a torus class along the sector projection composed with
+  the inverse chart homeomorphism.  The remaining sector/punctured-disc argument of
+  `Lib/Geometry/Toric/A2/NearbySections.lean` is replayed natively (local constancy, overlap by the
+  circuit matrix, gluing over the two slit discs).
+- The nearby fibre.  `nativeNearbyFibreHomeo` is the model marking at angle zero read through the
+  chart, transported from `discBase r` to the literal `nativeNearbyPoint r` (`discBase_real`);
+  `nativeNearbyFibreHomeo_val` is `nativeCapEquiv_marking` (the isotopy at angle zero vanishes), so
+  no homotopy correction was needed.  `canonicalFibreEvaluation_point_congr` (FREE) moves marked
+  evaluations along an equality of base points.
+- The unit.  A class `α` of the central fibre is the germ of `R_ε^*α` (`cuspClassGerm`, `R_ε` the
+  model Clemens retraction read natively) and `nativeStalkEquivAll` of it is `α`; its image under the
+  unit is the germ of the restriction to the punctured cusp set, whose coordinates are those of
+  `j_r^*R_ε^*α = c^*α` by `specialization_eq_collapse`.  This proves
+  `nativeNearbyUnit_eq_specialization`; the stalk unit at the cusp is then a composite of three
+  additive equivalences, and N51 (`nearbyRestrictionIsoOfSingletonComplement`) gives
+  `nativeNearbyUnitIso`.  The model statement N50 is the same argument without the chart.
+- Visibility edits, no statement changed: `monodromy_eq`, `invariantsTransfer`
+  (`IntegralSpecialization.lean`) and `nativeCapEquiv_marking` (`Collapse.lean`) are no longer
+  `private` (used by the new files).
+
+### Final check lines (head `c0cc4ddd`, before this receipt commit)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (10233 jobs).`; 10490 `#print axioms` lines, every axiom among
+  `propext`, `Classical.choice`, `Quot.sound`, 0 `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9772 jobs).`
+- Isolation greps (`--include='*.lean'`): `Lib/` imports nothing of Shared/Hopf/Center/W4W1/Unused;
+  `Shared/` nothing of Hopf/Center; `Center/` nothing of Hopf — all empty.  Forbidden-declaration
+  grep (`sorry`, `axiom`, `native_decide`, `maxHeartbeats`, `opaque`) over the changed `.lean`
+  files: empty.
+- `git diff --check c0242c33 HEAD` — clean.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`
+  — `closure of Center.Native.mathoverflow_1973_of_native_realization: 118940 constants, 0 from modules with prefix Hopf`.
+
+### Simpler mathematics
+
+The native computation needed no restatement of the model sector machinery for a family "modelled
+on the cap": a single chart structure plus sections represented by singular classes suffices, and
+the same two lemmas would let the model file `NearbySections.lean` drop its sector-specific
+`sectorClass`/`openIntrinsicEquiv` route.  The degree-zero/positive-degree split never appears.
+
+Summary: B52 complete (12/12); B50 complete (9/9) by the amended placement; nothing returned.
+Model: Claude Opus 5.5, effort high.

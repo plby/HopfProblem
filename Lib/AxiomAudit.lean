@@ -18257,3 +18257,290 @@ is an evidence command rather than library content.
 /-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` (four cap surjections) -/
 #check @PoincareDuality.fourCapSurjections_of_isPoincareDuality
 #print axioms PoincareDuality.fourCapSurjections_of_isPoincareDuality
+/-! ## Selected round trip, `Lib.Topology.Gluing.OpenEmbedding` (K9 N08) -/
+#check @Topology.secondCountable_of_two_openEmbeddings
+#print axioms Topology.secondCountable_of_two_openEmbeddings
+/-! ## Selected round trip, `Lib.Logic.Equiv.NormalForm` (K9 N10) -/
+#check @Equiv.selectedGraphEquiv
+#print axioms Equiv.selectedGraphEquiv
+#check @Equiv.quotient_maps_inverse
+#print axioms Equiv.quotient_maps_inverse
+#check @Equiv.quotientEquivOfInverseModulo
+#print axioms Equiv.quotientEquivOfInverseModulo
+#check @Equiv.normalFormTransition
+#print axioms Equiv.normalFormTransition
+#check @Equiv.normalFormTransition_parameter
+#print axioms Equiv.normalFormTransition_parameter
+#check @Equiv.normalFormTransition_comp
+#print axioms Equiv.normalFormTransition_comp
+#check @Equiv.normalFormTransition_self
+#print axioms Equiv.normalFormTransition_self
+#check @Equiv.normalFormTransition_unique
+#print axioms Equiv.normalFormTransition_unique
+#check @Equiv.normalForm_fibre
+#print axioms Equiv.normalForm_fibre
+/-! ## Selected round trip, `Lib.LinearAlgebra.SquareZero.AffinePolynomial` (K9 N14) -/
+#check @LinearMap.squareZeroAffinePolynomial
+#print axioms LinearMap.squareZeroAffinePolynomial
+#check @LinearMap.squareZeroAffinePolynomial_recurrence
+#print axioms LinearMap.squareZeroAffinePolynomial_recurrence
+#check @LinearMap.squareZeroAffinePolynomial_quotient
+#print axioms LinearMap.squareZeroAffinePolynomial_quotient
+/-! ## Selected round trip, `Lib.Analysis.Complex.ExponentialCover` (K9 N36) -/
+#check @ComplexGeometry.exp_two_pi_I_add_int
+#print axioms ComplexGeometry.exp_two_pi_I_add_int
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N32 (sector local system) -/
+#check @Geometry.Toric.A2.sectorLocalSystemIso
+#print axioms Geometry.Toric.A2.sectorLocalSystemIso
+#check @Geometry.Toric.A2.sectorLocalSystemIso_stalk
+#print axioms Geometry.Toric.A2.sectorLocalSystemIso_stalk
+#check @Geometry.Toric.A2.sectorStalkEvaluation_overlap
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_overlap
+#print axioms CategoryTheory.InjectiveResolution.extMk_augmentation_eq_mk₀_id
+#print axioms CategoryTheory.Abelian.extFunctorObjZeroIsoCoyoneda_hom_app_mk₀
+#print axioms TopCat.SingularCochainSheaf.constantCochain_simplexChain
+#print axioms TopCat.SingularCochainSheaf.sheafAugmentation_app_top
+#print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.iCycles_extIsoHomologyZero
+#print axioms TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero_eq
+#print axioms TopCat.SingularCochainSheaf.extFunctorObjZeroIsoGlobalSections_hom_app_eq
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreToPreimage
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.comparison_stalkToFibre_germ
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.exists_neighborhoodGerm_eq
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.neighborhoodGerm_restrict
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.CofinalSingularData
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.stalkToFibre_bijective_of_cofinal
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.cofinalSingularData_of_cofinalRetractions
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.stalkToFibre_isIso_of_cofinalRetractions
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.derivedNeighborhoodSection
+#print axioms CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.derivedNeighborhoodSection_germ
+#print axioms Geometry.Toric.A2.exists_contractible_open_of_charts
+#print axioms Geometry.Toric.A2.cap_open_locallyContractible
+#print axioms Geometry.Toric.A2.cap_open_contractible_basis
+#print axioms Geometry.Toric.A2.sectorFibre_contractible_basis
+#print axioms Geometry.Toric.A2.paramBall
+#print axioms Geometry.Toric.A2.segment_mem_ball
+#print axioms Geometry.Toric.A2.sectorBallRetraction
+#print axioms Geometry.Toric.A2.sectorBallHomotopy
+#print axioms Geometry.Toric.A2.sectorBallEquiv
+#print axioms Geometry.Toric.A2.sectorCofinalRetractions
+#print axioms Geometry.Toric.A2.allDegreeComparison_eq_comparison
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_isIso
+#print axioms Geometry.Toric.A2.openIntrinsicEquiv
+#print axioms Geometry.Toric.A2.openIntrinsicEquiv_apply
+#print axioms Geometry.Toric.A2.sectorCap
+#print axioms Geometry.Toric.A2.sectorProjection
+#print axioms Geometry.Toric.A2.sectorCap_locallyConnected
+#print axioms Geometry.Toric.A2.sectorClass
+#print axioms Geometry.Toric.A2.sectorSectionMap
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_unit
+#print axioms Geometry.Toric.A2.sectorProjection_fibre
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_evaluation
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_eq
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_stalk_isIso
+#print axioms Geometry.Toric.A2.sectorLocalSystemMap_isIso
+#print axioms Geometry.Toric.A2.sectorMark_add_nat
+#print axioms Geometry.Toric.A2.sectorMark_sub_nat
+#print axioms Geometry.Toric.A2.sectorMark_add_int
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N47 (canonical stalk evaluation) -/
+#check @Geometry.Toric.A2.allDegreeComparison_zero_value
+#print axioms Geometry.Toric.A2.allDegreeComparison_zero_value
+#check @Geometry.Toric.A2.cofinalEvaluation_existsUnique
+#print axioms Geometry.Toric.A2.cofinalEvaluation_existsUnique
+#check @Geometry.Toric.A2.canonicalFibreEvaluation
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_isIso
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_isIso
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_singular_germ
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_singular_germ
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_closed
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_closed
+#print axioms Geometry.Toric.A2.stalkToFibre_cofinalSingularGerm
+/-! ## `Lib.Geometry.Toric.A2.IntegralSpecialization`: monodromy coordinates (moved from the centre file) -/
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_zero
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#print axioms Geometry.Toric.A2.value_pullback
+#print axioms Geometry.Toric.A2.evaluation_pointClass
+#print axioms LocalSystemMatrices.exteriorSquare_transpose
+#print axioms LocalSystemMatrices.exteriorCube_transpose
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N49 (sections over the punctured disc) -/
+#check @Geometry.Toric.A2.puncturedPlane
+#print axioms Geometry.Toric.A2.puncturedPlane
+#check @Geometry.Toric.A2.discOpen
+#print axioms Geometry.Toric.A2.discOpen
+#check @Geometry.Toric.A2.puncturedDisc
+#print axioms Geometry.Toric.A2.puncturedDisc
+#check @Geometry.Toric.A2.puncturedSectionsCoordinates
+#print axioms Geometry.Toric.A2.puncturedSectionsCoordinates
+#check @Geometry.Toric.A2.puncturedSections_restrict
+#print axioms Geometry.Toric.A2.puncturedSections_restrict
+#check @Geometry.Toric.A2.nearbyTargetCoordinates
+#print axioms Geometry.Toric.A2.nearbyTargetCoordinates
+#check @Geometry.Toric.A2.nearbyFibreHomeo
+#print axioms Geometry.Toric.A2.nearbyFibreHomeo
+#check @Geometry.Toric.A2.nearbyFibreHomeo_val
+#print axioms Geometry.Toric.A2.nearbyFibreHomeo_val
+#check @Geometry.Toric.A2.nearbyCofinalRetractions
+#print axioms Geometry.Toric.A2.nearbyCofinalRetractions
+#check @Geometry.Toric.A2.nearbyFibreEvaluation
+#print axioms Geometry.Toric.A2.nearbyFibreEvaluation
+#check @Geometry.Toric.A2.puncturedSectionGerm
+#print axioms Geometry.Toric.A2.puncturedSectionGerm
+#check @Geometry.Toric.A2.puncturedSectionsCoordinates_evaluation
+#print axioms Geometry.Toric.A2.puncturedSectionsCoordinates_evaluation
+#check @Geometry.Toric.A2.nearbyTargetCoordinates_germ
+#print axioms Geometry.Toric.A2.nearbyTargetCoordinates_germ
+#print axioms Geometry.Toric.A2.slitDisc
+#print axioms Geometry.Toric.A2.oppositeSlitDisc
+#print axioms Geometry.Toric.A2.slitSector
+#print axioms Geometry.Toric.A2.oppositeSlitSector
+#print axioms Geometry.Toric.A2.sectorSection
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_sectorSection
+#print axioms Geometry.Toric.A2.sectorValue
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation_injective
+#print axioms Geometry.Toric.A2.sectorValue_isLocallyConstant
+#print axioms Geometry.Toric.A2.sectorValue_eq
+#print axioms Geometry.Toric.A2.sectorValue_restrict
+#print axioms Geometry.Toric.A2.sectorValue_eq_of_le
+#print axioms Geometry.Toric.A2.sectorValue_overlap
+#print axioms Geometry.Toric.A2.circuitMatrix_zero
+#print axioms Geometry.Toric.A2.circuitMatrix_one
+#print axioms Geometry.Toric.A2.Hpull_circuitMatrix_zero
+#print axioms Geometry.Toric.A2.slitDisc_le
+#print axioms Geometry.Toric.A2.oppositeSlitDisc_le
+#print axioms Geometry.Toric.A2.puncturedDisc_le
+#print axioms Geometry.Toric.A2.slitDisc_eq
+#print axioms Geometry.Toric.A2.oppositeSlitDisc_eq
+#print axioms Geometry.Toric.A2.starConvex_slitDisc
+#print axioms Geometry.Toric.A2.starConvex_oppositeSlitDisc
+#print axioms Geometry.Toric.A2.half_mem_slitDisc
+#print axioms Geometry.Toric.A2.neg_half_mem_oppositeSlitDisc
+#print axioms Geometry.Toric.A2.slitDisc_preconnected
+#print axioms Geometry.Toric.A2.oppositeSlitDisc_preconnected
+#print axioms Geometry.Toric.A2.upperPoint
+#print axioms Geometry.Toric.A2.upperPoint_im
+#print axioms Geometry.Toric.A2.norm_upperPoint
+#print axioms Geometry.Toric.A2.upperPoint_mem_slitDisc
+#print axioms Geometry.Toric.A2.upperPoint_mem_oppositeSlitDisc
+#print axioms Geometry.Toric.A2.lowerPoint_mem_slitDisc
+#print axioms Geometry.Toric.A2.lowerPoint_mem_oppositeSlitDisc
+#print axioms Geometry.Toric.A2.oppositeSlitSector_argument_upper
+#print axioms Geometry.Toric.A2.oppositeSlitSector_argument_lower
+#print axioms Geometry.Toric.A2.puncturedValue
+#print axioms Geometry.Toric.A2.sectorValue_slit
+#print axioms Geometry.Toric.A2.sectorValue_oppositeSlit
+#print axioms Geometry.Toric.A2.puncturedValue_invariant
+#print axioms Geometry.Toric.A2.puncturedCover
+#print axioms Geometry.Toric.A2.puncturedCover_le
+#print axioms Geometry.Toric.A2.im_ne_zero_of_mem_both
+#print axioms Geometry.Toric.A2.sectorSection_germ_overlap
+#print axioms Geometry.Toric.A2.coverSections
+#print axioms Geometry.Toric.A2.coverSections_compatible
+#print axioms Geometry.Toric.A2.puncturedDisc_le_iSup
+#print axioms Geometry.Toric.A2.puncturedSection
+#print axioms Geometry.Toric.A2.puncturedSection_restrict
+#print axioms Geometry.Toric.A2.puncturedSection_germ
+#print axioms Geometry.Toric.A2.puncturedValue_puncturedSection
+#print axioms Geometry.Toric.A2.puncturedSection_puncturedValue
+#print axioms Geometry.Toric.A2.puncturedValue_add
+#print axioms Geometry.Toric.A2.puncturedSection_congr
+#print axioms Geometry.Toric.A2.invariant_of_mem
+#print axioms Geometry.Toric.A2.puncturedSectionsCoordinates_val
+#print axioms Geometry.Toric.A2.real_mem_slitDisc
+#print axioms Geometry.Toric.A2.sectorMark_congr
+#print axioms Geometry.Toric.A2.nearbyFibreEvaluation_eq
+#print axioms TopCat.Sheaf.OpenRestriction.cast_refl_inv
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_inv
+#print axioms Geometry.Toric.A2.puncturedSectionsCoordinates_restrict_eq
+#print axioms Geometry.Toric.A2.puncturedSectionsCoordinates_restrict_eq₂
+#print axioms Geometry.Toric.A2.exists_disc_le
+#print axioms Geometry.Toric.A2.nbhdRadius
+#print axioms Geometry.Toric.A2.nbhdRadius_spec
+#print axioms Geometry.Toric.A2.nearbyOpen
+#print axioms Geometry.Toric.A2.puncturedDisc_le_nearbyOpen
+#print axioms Geometry.Toric.A2.nearbyEvaluation
+#print axioms Geometry.Toric.A2.nearbyOpen_discOpen_le
+#print axioms Geometry.Toric.A2.nearbyEvaluation_bijective
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk`: N50 (stalk at the central fibre; `nearbyUnit_eq_specialization` returned) -/
+#check @Geometry.Toric.A2.modelStalkCoordinates
+#print axioms Geometry.Toric.A2.modelStalkCoordinates
+#check @Geometry.Toric.A2.modelPointFibreHomeo
+#print axioms Geometry.Toric.A2.modelPointFibreHomeo
+#check @Geometry.Toric.A2.modelPointFibreHomeo_val
+#print axioms Geometry.Toric.A2.modelPointFibreHomeo_val
+#check @Geometry.Toric.A2.modelCofinalRetractions
+#print axioms Geometry.Toric.A2.modelCofinalRetractions
+#check @Geometry.Toric.A2.modelStalkEvaluation
+#print axioms Geometry.Toric.A2.modelStalkEvaluation
+#check @Geometry.Toric.A2.modelStalkCoordinates_evaluation
+#print axioms Geometry.Toric.A2.modelStalkCoordinates_evaluation
+#check @Geometry.Toric.A2.fibreClassGerm
+#print axioms Geometry.Toric.A2.fibreClassGerm
+#check @Geometry.Toric.A2.fibreClassGerm_evaluation
+#print axioms Geometry.Toric.A2.fibreClassGerm_evaluation
+#print axioms Geometry.Toric.A2.tubePreimageHomeo
+#print axioms Geometry.Toric.A2.zeroSetFibreHomeo
+#print axioms Geometry.Toric.A2.modelCompatibleFibreRetractions
+#print axioms Geometry.Toric.A2.Hpull_comp_apply
+#print axioms Geometry.Toric.A2.modelStalkEvaluation_isIso
+#print axioms Geometry.Toric.A2.clemensToW_comp_fibreIntoTube
+/-! ## Cusp-fibre Stage 6, seat `stage6-cusp-stalk-2`: charts of the base (N52 helpers) -/
+#check @Geometry.Toric.A2.singularSection
+#print axioms Geometry.Toric.A2.singularSection
+#check @Geometry.Toric.A2.germ_singularSection
+#print axioms Geometry.Toric.A2.germ_singularSection
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_singularSection
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_singularSection
+#check @Geometry.Toric.A2.canonicalFibreEvaluation_point_congr
+#print axioms Geometry.Toric.A2.canonicalFibreEvaluation_point_congr
+#check @Geometry.Toric.A2.BaseChart
+#print axioms Geometry.Toric.A2.BaseChart
+#check @Geometry.Toric.A2.BaseChart.image
+#print axioms Geometry.Toric.A2.BaseChart.image
+#check @Geometry.Toric.A2.BaseChart.base_mem_image
+#print axioms Geometry.Toric.A2.BaseChart.base_mem_image
+#check @Geometry.Toric.A2.BaseChart.mem_image_iff
+#print axioms Geometry.Toric.A2.BaseChart.mem_image_iff
+#check @Geometry.Toric.A2.BaseChart.image_mono
+#print axioms Geometry.Toric.A2.BaseChart.image_mono
+#check @Geometry.Toric.A2.BaseChart.image_subset_range
+#print axioms Geometry.Toric.A2.BaseChart.image_subset_range
+#check @Geometry.Toric.A2.BaseChart.toDomain
+#print axioms Geometry.Toric.A2.BaseChart.toDomain
+#check @Geometry.Toric.A2.BaseChart.toRange
+#print axioms Geometry.Toric.A2.BaseChart.toRange
+#check @Geometry.Toric.A2.BaseChart.total_symm_mem
+#print axioms Geometry.Toric.A2.BaseChart.total_symm_mem
+#check @Geometry.Toric.A2.BaseChart.isEmbedding_toRange
+#print axioms Geometry.Toric.A2.BaseChart.isEmbedding_toRange
+#check @Geometry.Toric.A2.BaseChart.image_metrizable
+#print axioms Geometry.Toric.A2.BaseChart.image_metrizable
+#check @Geometry.Toric.A2.BaseChart.total_symm_total
+#print axioms Geometry.Toric.A2.BaseChart.total_symm_total
+#check @Geometry.Toric.A2.BaseChart.total_total_symm
+#print axioms Geometry.Toric.A2.BaseChart.total_total_symm
+#check @Geometry.Toric.A2.BaseChart.total_mem
+#print axioms Geometry.Toric.A2.BaseChart.total_mem
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_val
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_val
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_symm_val
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_symm_val
+#check @Geometry.Toric.A2.BaseChart.fibre_mem_domain
+#print axioms Geometry.Toric.A2.BaseChart.fibre_mem_domain
+#check @Geometry.Toric.A2.BaseChart.fibre_mem_range
+#print axioms Geometry.Toric.A2.BaseChart.fibre_mem_range
+#check @Geometry.Toric.A2.BaseChart.fibre_total_mem
+#print axioms Geometry.Toric.A2.BaseChart.fibre_total_mem
+#check @Geometry.Toric.A2.BaseChart.fibre_total_symm_mem
+#print axioms Geometry.Toric.A2.BaseChart.fibre_total_symm_mem
+#check @Geometry.Toric.A2.BaseChart.fibreHomeo
+#print axioms Geometry.Toric.A2.BaseChart.fibreHomeo
+#check @Geometry.Toric.A2.BaseChart.fibreHomeo_val
+#print axioms Geometry.Toric.A2.BaseChart.fibreHomeo_val
+#check @Geometry.Toric.A2.BaseChart.preimageHomeo_induced
+#print axioms Geometry.Toric.A2.BaseChart.preimageHomeo_induced
+#check @Geometry.Toric.A2.BaseChart.cofinalRetractions
+#print axioms Geometry.Toric.A2.BaseChart.cofinalRetractions
