@@ -20868,3 +20868,42 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
 #check @TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutFaceEdge` (forward-page R13-F4a, boundary B-R13-F4a) -/
+#check @TopCat.Sheaf.OrientedSurface.cutFaceOpen
+#print axioms TopCat.Sheaf.OrientedSurface.cutFaceOpen
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence
+#check @TopCat.Sheaf.OrientedSurface.faceSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.faceSheaf
+#check @TopCat.Sheaf.OrientedSurface.edgeSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.edgeSheaf
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence_shortExact
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence_shortExact
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence_middle
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence_middle
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequenceMap
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequenceMap
+#check @TopCat.Sheaf.OrientedSurface.faceCellSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellSheaf
+#check @TopCat.Sheaf.OrientedSurface.edgeCellSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCellSheaf
+#check @TopCat.Sheaf.OrientedSurface.faceSheafIso
+#print axioms TopCat.Sheaf.OrientedSurface.faceSheafIso
+#check @TopCat.Sheaf.OrientedSurface.edgeSheafIso
+#print axioms TopCat.Sheaf.OrientedSurface.edgeSheafIso
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology_two_vanishes
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology_two_vanishes
+#check @TopCat.Sheaf.OrientedSurface.faceCellToExtension
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellToExtension
+#check @TopCat.Sheaf.OrientedSurface.faceCellCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellCohomology
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology_single
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology_single
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology_natural
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
