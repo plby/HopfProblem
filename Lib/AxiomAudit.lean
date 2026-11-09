@@ -17609,6 +17609,19 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_on_cover
 #check @TopologicalSpace.OpenCover.FullCech.totalComparison_independent
 #print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_independent
+#check @TopologicalSpace.OpenCover.FullCech.cone_locally_exact
+#print axioms TopologicalSpace.OpenCover.FullCech.cone_locally_exact
+/-! ## `Lib.Topology.Sheaves.LocalExactness` (forward-page N08c) -/
+#check @CochainComplex.mappingCone_acyclic
+#print axioms CochainComplex.mappingCone_acyclic
+#check @TopCat.Presheaf.exists_toSheafify_eq_map
+#print axioms TopCat.Presheaf.exists_toSheafify_eq_map
+#check @TopCat.Presheaf.exists_map_eq_zero_of_toSheafify
+#print axioms TopCat.Presheaf.exists_map_eq_zero_of_toSheafify
+#check @TopCat.Sheaf.exists_local_lift_of_exact
+#print axioms TopCat.Sheaf.exists_local_lift_of_exact
+#check @TopCat.Sheaf.exists_local_cone_primitive
+#print axioms TopCat.Sheaf.exists_local_cone_primitive
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere

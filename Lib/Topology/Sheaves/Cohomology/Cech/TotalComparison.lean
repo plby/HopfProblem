@@ -12,6 +12,7 @@ public import Lib.Topology.Sheaves.Cohomology.Cech.FlasqueAcyclic
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
 public import Lib.Topology.Sheaves.Cohomology.FlasqueAcyclic
+public import Lib.Topology.Sheaves.LocalExactness
 public import Lib.Topology.Sheaves.Sheafification
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
@@ -44,6 +45,8 @@ Tag 01FP).
 * `sectionAugmentation_isIso`: for a complex of injective sheaves the augmentation induces
   isomorphisms on cohomology, since the rows of the full Čech double complex of flasque sheaves
   are exact with kernel the global sections in Čech degree zero.
+* `cone_locally_exact`: for a quasi-isomorphism `g : K^sh → J` the mapping cone of `g ∘ η_K` is
+  locally exact on sections.
 -/
 
 @[expose] public noncomputable section
@@ -953,5 +956,71 @@ theorem totalComparison_independent {X : TopCat.{u}} [CompactSpace X] [T2Space X
   exact (congrArg (fun t => _ ≫ t) hinv).trans ((Category.assoc _ _ _).symm.trans
     ((congrArg (fun t => t ≫ _) (HomologicalComplex.homologyMap_comp _ _ n).symm).trans
       (congrArg (fun t => HomologicalComplex.homologyMap t n ≫ _) hcomp)))
+
+/-! ## Local exactness of the mapping cone -/
+
+/-- Local exactness of the mapping cone of `f = g ∘ η_K : K → J` on sections, where
+`g : K^sh → J` is a quasi-isomorphism and `η_K` the unit of sheafification: if
+`k ∈ K^{q+1}(V)` and `l ∈ J^q(V)` satisfy `d k = 0` and `f k + d l = 0`, then near every point
+of `V` there are `k'` and `l'` with `k = -d k'` and `l = f k' + d l'`. The cone of `g` is locally
+exact, and `η_K` is locally surjective and locally injective on sections. -/
+theorem cone_locally_exact {X : TopCat.{u}} (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J) [QuasiIso g]
+    (q : ℤ) (V : Opens X) (k : (K.X (q + 1)).obj (op V)) (l : (J.X q).obj.obj (op V))
+    (hk : (K.d (q + 1) (q + 2)).app (op V) k = 0)
+    (hkl : (show (J.X (q + 1)).obj.obj (op V) from ((sheafificationUnit K ≫
+        ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+        (ComplexShape.up ℤ)).map g).f (q + 1)).app (op V) k) +
+          (J.d q (q + 1)).hom.app (op V) l = 0)
+    (x : X) (hx : x ∈ V) :
+    ∃ (W : Opens X) (hWV : W ≤ V), x ∈ W ∧
+      ∃ (k' : (K.X q).obj (op W)) (l' : (J.X (q - 1)).obj.obj (op W)),
+        (K.X (q + 1)).map (homOfLE hWV).op k = -((K.d q (q + 1)).app (op W) k') ∧
+        (J.X q).obj.map (homOfLE hWV).op l =
+          (show (J.X q).obj.obj (op W) from ((sheafificationUnit K ≫
+            ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex
+            (ComplexShape.up ℤ)).map g).f q).app (op W) k') +
+              (J.d (q - 1) q).hom.app (op W) l' := by
+  let A := sheafifiedComplex K
+  let η := sheafificationUnit K
+  have ha : (A.d (q + 1) (q + 2)).hom.app (op V) ((η.f (q + 1)).app (op V) k) = 0 := by
+    have e := congrArg (fun φ => φ.app (op V) k) (η.comm (q + 1) (q + 2))
+    refine e.trans ?_
+    change (η.f (q + 2)).app (op V) ((K.d (q + 1) (q + 2)).app (op V) k) = 0
+    rw [hk, map_zero]
+  obtain ⟨W₁, h₁, hx₁, a', l', ha', hl'⟩ :=
+    TopCat.Sheaf.exists_local_cone_primitive g q V _ l ha hkl x hx
+  obtain ⟨W₂, h₂, hx₂, k', hk'⟩ := TopCat.Presheaf.exists_toSheafify_eq_map (K.X q) a' x hx₁
+  change (η.f q).app (op W₂) k' = (A.X q).obj.map (homOfLE h₂).op a' at hk'
+  have e₁ : (η.f (q + 1)).app (op W₂) ((K.X (q + 1)).map (homOfLE (h₂.trans h₁)).op k) =
+      -((A.d q (q + 1)).hom.app (op W₂) ((A.X q).obj.map (homOfLE h₂).op a')) := by
+    refine (NatTrans.naturality_apply (η.f (q + 1)) _ k).trans ?_
+    refine (map_map_apply' (A.X (q + 1)).obj (homOfLE h₂) (homOfLE h₁) _ _).symm.trans ?_
+    refine (congrArg ((A.X (q + 1)).obj.map (homOfLE h₂).op) ha').trans ?_
+    refine (map_neg _ _).trans ?_
+    exact congrArg Neg.neg (NatTrans.naturality_apply (A.d q (q + 1)).hom _ a').symm
+  have e₂ : (η.f (q + 1)).app (op W₂) ((K.d q (q + 1)).app (op W₂) k') =
+      (A.d q (q + 1)).hom.app (op W₂) ((A.X q).obj.map (homOfLE h₂).op a') := by
+    rw [← hk']
+    exact (congrArg (fun φ => φ.app (op W₂) k') (η.comm q (q + 1))).symm
+  obtain ⟨W₃, h₃, hx₃, hs⟩ := TopCat.Presheaf.exists_map_eq_zero_of_toSheafify (K.X (q + 1))
+    ((K.X (q + 1)).map (homOfLE (h₂.trans h₁)).op k + (K.d q (q + 1)).app (op W₂) k')
+    ((map_add _ _ _).trans ((congrArg₂ (· + ·) e₁ e₂).trans (neg_add_cancel _))) x hx₂
+  refine ⟨W₃, h₃.trans (h₂.trans h₁), hx₃, (K.X q).map (homOfLE h₃).op k',
+    (J.X (q - 1)).obj.map (homOfLE (h₃.trans h₂)).op l', ?_, ?_⟩
+  · rw [map_add, map_map_apply' _ _ _ (homOfLE (h₃.trans (h₂.trans h₁))),
+      ← NatTrans.naturality_apply] at hs
+    exact eq_neg_of_add_eq_zero_left hs
+  · refine (map_map_apply' (J.X q).obj (homOfLE (h₃.trans h₂)) (homOfLE h₁) _ l).symm.trans ?_
+    refine (congrArg ((J.X q).obj.map (homOfLE (h₃.trans h₂)).op) hl').trans ?_
+    refine (map_add _ _ _).trans ?_
+    refine congrArg₂ (· + ·) ?_ (NatTrans.naturality_apply (J.d (q - 1) q).hom _ l').symm
+    refine (NatTrans.naturality_apply (g.f q).hom _ a').symm.trans ?_
+    change (g.f q).hom.app (op W₃) _ =
+      (g.f q).hom.app (op W₃) ((η.f q).app (op W₃) ((K.X q).map (homOfLE h₃).op k'))
+    refine congrArg ((g.f q).hom.app (op W₃)) ?_
+    refine (map_map_apply' _ (homOfLE h₃) (homOfLE h₂) _ a').symm.trans ?_
+    refine (congrArg ((A.X q).obj.map (homOfLE h₃).op) hk'.symm).trans ?_
+    exact (NatTrans.naturality_apply (η.f q) _ k').symm
 
 end TopologicalSpace.OpenCover.FullCech
