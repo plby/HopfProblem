@@ -588,7 +588,7 @@ theorem topComparison_natural (U : Opens X) [T2Space X] (s : Finset X) (hs : ∀
       cellularTopCohomology ρ source target label)
     (ξ' : CategoryTheory.Sheaf.H.{u} ((TopCat.Sheaf.OpenRestriction.extension U).obj L') 2 ≃+
       cellularTopCohomology σ source target label)
-    (N09_naturality : ∀ z, ξ' (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.extension U).map f) 2 z) =
+    (hξ : ∀ z, ξ' (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.extension U).map f) 2 z) =
       cellularCoefficientMap ρ σ φ hφ source target label (ξ z)) (z : CategoryTheory.Sheaf.H.{u}
       ((TopCat.Sheaf.pushforward AddCommGrpCat.{u} (TopCat.Sheaf.OpenRestriction.inclusion U)).obj L) 2) :
     topComparison U L' s hs σ source target label htree hgenerate ξ'
@@ -610,7 +610,7 @@ theorem topComparison_natural (U : Opens X) [T2Space X] (s : Finset X) (hs : ∀
       _ = CategoryTheory.Sheaf.H.map ((extension U).map f ≫ extensionToPushforward U L') 2 x :=
           congrArg (fun g => CategoryTheory.Sheaf.H.map g 2 x) (extensionToPushforward_natural U f).symm
       _ = _ := CategoryTheory.Sheaf.H.map_comp_apply _ _ _
-  rw [hcomp, topComparison_extension, N09_naturality, topQuotientSum_natural]
+  rw [hcomp, topComparison_extension, hξ, topQuotientSum_natural]
 
 /-- Pairing with an invariant element on the left is equivariant. -/
 theorem leftCoefficient_equivariant {G M N P : Type u} [Group G] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
