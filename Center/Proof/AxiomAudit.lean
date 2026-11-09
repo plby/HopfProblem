@@ -233,6 +233,7 @@ import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Algebra.SelectedRoundTrip
+import Center.Native.ForwardStalks
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6302,3 +6303,131 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #check @Geometry.Toric.A2.nearbyUnit_eq_specialization
 #print axioms Geometry.Toric.A2.nearbyUnit_eq_specialization
 #print axioms Geometry.Toric.A2.clemensToW_nearby
+/-! ## `Center.Native.ForwardStalks` (forward-page N04) -/
+#check @Center.Native.ForwardPage.restrictionUnit
+#print axioms Center.Native.ForwardPage.restrictionUnit
+#check @Center.Native.ForwardPage.stalkUnit
+#print axioms Center.Native.ForwardPage.stalkUnit
+#check @Center.Native.ForwardPage.finiteEvaluation_bijective
+#print axioms Center.Native.ForwardPage.finiteEvaluation_bijective
+#check @Center.Native.ForwardPage.literalFibreCohomology
+#print axioms Center.Native.ForwardPage.literalFibreCohomology
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGermPositive
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGermPositive
+#check @Center.Native.ForwardPage.literalFibreOpenEvaluation
+#print axioms Center.Native.ForwardPage.literalFibreOpenEvaluation
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive_germ
+#check @Center.Native.ForwardPage.literalFibreEvaluationPositive_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationPositive_bijective
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero
+#check @Center.Native.ForwardPage.literalFibreEvaluation
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation
+#check @Center.Native.ForwardPage.literalFibreEvaluation_zero
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_zero
+#check @Center.Native.ForwardPage.literalFibreEvaluation_succ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_succ
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero_bijective
+#check @Center.Native.ForwardPage.literalFibreEvaluation_bijective
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_bijective
+#check @Center.Native.ForwardPage.fibreModelPullback
+#print axioms Center.Native.ForwardPage.fibreModelPullback
+#check @Center.Native.ForwardPage.fibreModelPullback_bijective
+#print axioms Center.Native.ForwardPage.fibreModelPullback_bijective
+#check @Center.Native.ForwardPage.finiteModelEvaluation
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation
+#check @Center.Native.ForwardPage.finiteModelEvaluation_bijective
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_bijective
+#check @Center.Native.ForwardPage.finiteModelEvaluation_succ_germ
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_succ_germ
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGermZero
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGermZero
+#check @Center.Native.ForwardPage.literalFibreEvaluationZero_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluationZero_germ
+#check @Center.Native.ForwardPage.literalFibreNeighborhoodGerm
+#print axioms Center.Native.ForwardPage.literalFibreNeighborhoodGerm
+#check @Center.Native.ForwardPage.literalFibreEvaluation_germ
+#print axioms Center.Native.ForwardPage.literalFibreEvaluation_germ
+#check @Center.Native.ForwardPage.finiteModelEvaluation_germ
+#print axioms Center.Native.ForwardPage.finiteModelEvaluation_germ
+/-! ## `Center.Native.ForwardStalks` (forward-page N04a) -/
+#check @Center.Native.ForwardPage.finiteUnit_square
+#print axioms Center.Native.ForwardPage.finiteUnit_square
+#check @Center.Native.ForwardPage.monodromyInvariants
+#print axioms Center.Native.ForwardPage.monodromyInvariants
+#check @Center.Native.ForwardPage.singularModelCohomology
+#print axioms Center.Native.ForwardPage.singularModelCohomology
+#check @Center.Native.ForwardPage.markedSpecialization
+#print axioms Center.Native.ForwardPage.markedSpecialization
+#check @Center.Native.ForwardPage.markedSpecialization_val
+#print axioms Center.Native.ForwardPage.markedSpecialization_val
+#check @Center.Native.ForwardPage.finiteMonodromy
+#print axioms Center.Native.ForwardPage.finiteMonodromy
+#check @Center.Native.ForwardPage.finiteSpecialization
+#print axioms Center.Native.ForwardPage.finiteSpecialization
+#check @Center.Native.ForwardPage.modelSingularEvaluationPositive
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationPositive
+#check @Center.Native.ForwardPage.finiteMarkedUnit_square
+#print axioms Center.Native.ForwardPage.finiteMarkedUnit_square
+#check @Center.Native.ForwardPage.modelSingularEvaluationZero
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationZero
+#check @Center.Native.ForwardPage.modelSingularEvaluationZero_bijective
+#print axioms Center.Native.ForwardPage.modelSingularEvaluationZero_bijective
+#check @Center.Native.ForwardPage.modelSingularEvaluation
+#print axioms Center.Native.ForwardPage.modelSingularEvaluation
+#check @Center.Native.ForwardPage.modelSingularEvaluation_succ
+#print axioms Center.Native.ForwardPage.modelSingularEvaluation_succ
+#check @Center.Native.ForwardPage.finiteMarkedUnit_all_degrees
+#print axioms Center.Native.ForwardPage.finiteMarkedUnit_all_degrees
+/-! ## `Center.Native.ForwardStalks` (forward-page N04b) -/
+#check @Center.Native.ForwardPage.finitePullback_kernel
+#print axioms Center.Native.ForwardPage.finitePullback_kernel
+#check @Center.Native.ForwardPage.finiteSpecialization_kernel
+#print axioms Center.Native.ForwardPage.finiteSpecialization_kernel
+/-! ## `Center.Native.ForwardStalks` (forward-page N04c) -/
+#check @Center.Native.ForwardPage.finitePullback_cokernel_card
+#print axioms Center.Native.ForwardPage.finitePullback_cokernel_card
+#check @Center.Native.ForwardPage.finiteSpecialization_cokernel_card
+#print axioms Center.Native.ForwardPage.finiteSpecialization_cokernel_card
+/-! ## `Center.Native.ForwardStalks` (forward-page N04d) -/
+#check @Center.Native.ForwardPage.finitePullback_common_line
+#print axioms Center.Native.ForwardPage.finitePullback_common_line
+#check @Center.Native.ForwardPage.finiteCommonGenerator
+#print axioms Center.Native.ForwardPage.finiteCommonGenerator
+#check @Center.Native.ForwardPage.finiteSpecialization_common_line
+#print axioms Center.Native.ForwardPage.finiteSpecialization_common_line
+/-! ## `Center.Native.ForwardStalks` (forward-page N05) -/
+#check @Center.Native.ForwardPage.cuspEvaluation_bijective
+#print axioms Center.Native.ForwardPage.cuspEvaluation_bijective
+#check @Center.Native.ForwardPage.literalCuspEvaluationPositive_bijective
+#print axioms Center.Native.ForwardPage.literalCuspEvaluationPositive_bijective
+#check @Center.Native.ForwardPage.cuspModelEvaluation
+#print axioms Center.Native.ForwardPage.cuspModelEvaluation
+#check @Center.Native.ForwardPage.cuspModelEvaluation_bijective
+#print axioms Center.Native.ForwardPage.cuspModelEvaluation_bijective
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03e) -/
+#check @Center.Native.ForwardPage.directImage_isZero_above_four
+#print axioms Center.Native.ForwardPage.directImage_isZero_above_four
+/-! ## `Center.Native.ForwardStalks` (forward-page N03e) -/
+#check @Center.Native.ForwardPage.directImage_isZero_above_four_of_evaluation
+#print axioms Center.Native.ForwardPage.directImage_isZero_above_four_of_evaluation
+#check @Center.Native.ForwardPage.literalFibre_isZero_of_model
+#print axioms Center.Native.ForwardPage.literalFibre_isZero_of_model
+/-! ## `Center.Native.ForwardStalks` (forward-page N05a) -/
+#check @Center.Native.ForwardPage.cuspPullback_bijective
+#print axioms Center.Native.ForwardPage.cuspPullback_bijective
+#check @Center.Native.ForwardPage.cuspSpecialization
+#print axioms Center.Native.ForwardPage.cuspSpecialization
+#check @Center.Native.ForwardPage.cuspSpecialization_bijective
+#print axioms Center.Native.ForwardPage.cuspSpecialization_bijective
+/-! ## `Center.Native.ForwardStalks` (forward-page N05b) -/
+#check @Center.Native.ForwardPage.cuspUnit_square
+#print axioms Center.Native.ForwardPage.cuspUnit_square
+#check @Center.Native.ForwardPage.cuspMarkedUnit_square
+#print axioms Center.Native.ForwardPage.cuspMarkedUnit_square
+#check @Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
+#print axioms Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
