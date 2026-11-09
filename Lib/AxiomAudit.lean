@@ -17523,6 +17523,11 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy
 #check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullLocalRefinement` (forward-page N08c) -/
+#check @TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_forall_tuple
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_forall_tuple
+#check @TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_fullCech_refine_eq_zero_of_isLocallyZero_of_isZero_empty
+#print axioms TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_fullCech_refine_eq_zero_of_isLocallyZero_of_isZero_empty
 /-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TotalComparison` (forward-page N08c) -/
 #check @TopologicalSpace.OpenCover.FullCech.homologyMap_refinementMap_eq
 #print axioms TopologicalSpace.OpenCover.FullCech.homologyMap_refinementMap_eq

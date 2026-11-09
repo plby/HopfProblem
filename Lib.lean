@@ -609,6 +609,7 @@ import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
 import Lib.Topology.Sheaves.Cohomology.Cech.ColimitCoefficients
 import Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison
 import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
+import Lib.Topology.Sheaves.Cohomology.Cech.FullLocalRefinement
 import Lib.Topology.Sheaves.Cohomology.Cech.FullAlternation
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
 import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
