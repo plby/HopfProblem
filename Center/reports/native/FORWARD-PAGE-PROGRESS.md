@@ -242,13 +242,14 @@ Order: N10, N10a, N10b, N12, N12a, N12b, N13, N13a, N13b, N13c (one commit per n
 listed under Done without a hash is the commit that carries that line.
 
 ## Done
-- N10 (`Center/Native/ForwardSections.lean`, new)
+- N10: 1397a185 (`Center/Native/ForwardSections.lean`, new)
+- N10a (same file)
 
 ## In progress
-- N10a
+- N10b
 
 ## Next
-- N10b, N12 (B-N12-1 algebra, B-N12-2 sheaf comparison), N12a, N12b, N13, N13a, N13b, N13c
+- N12 (B-N12-1 algebra, B-N12-2 sheaf comparison), N12a, N12b, N13, N13a, N13b, N13c
 
 ## Blocked
 - none so far
@@ -263,3 +264,8 @@ listed under Done without a hash is the commit that carries that line.
   `nearbyStalkUnit_isIso_of_mem`. Imports beyond the recorded set (landed modules):
   `Center.Native.CharacterSection`, `Lib.Topology.Sheaves.FiniteComplementExtension`,
   `Lib.Topology.Sheaves.OpenRestriction.StalkCriterion`.
+- N10a: `regularRestriction_range` is the stalkwise lifting criterion for the monomorphism `ρ_b`
+  (`TopCat.Presheaf.globalSection_mem_range_iff_stalkwise`, `mono_of_stalk_mono`) applied to the
+  nearby section with coordinate `n`; its `hpoints` binder is not needed (kept as recorded,
+  `linter.unusedVariables` off for that declaration), and likewise `N04b_N05a` in
+  `nearbyIntegerGerm_mem_range`.

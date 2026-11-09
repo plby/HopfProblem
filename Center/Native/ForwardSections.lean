@@ -291,4 +291,245 @@ theorem regularRestriction_injective_from_models (ℓ : ℤ) (C1 : ProjectionTop
       (S j) (hS j) (hLC j) i.val (RF_RC_cofinal j))
     RF_RC_square RF_RC_injective
 
+/-! ## The image of the global restriction map -/
+
+/-- The restriction unit is a monomorphism of sheaves as soon as its stalks are injective. -/
+private theorem restrictionUnit_mono (ℓ : ℤ) (b : ℕ)
+    (hinj : ∀ y : CompactBase, Function.Injective (stalkUnit ℓ b y)) :
+    Mono (restrictionUnit ℓ b) := by
+  have : ∀ y : CompactBase, Mono ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map
+      (restrictionUnit ℓ b).hom) := fun y =>
+    (AddCommGrpCat.mono_iff_injective _).2 (hinj y)
+  exact TopCat.Presheaf.mono_of_stalk_mono _
+
+/-- The germ of the image of a global section under the restriction unit is the integer germ of
+its global restriction value. -/
+private theorem nearbyIntegerGerm_regularRestriction (ℓ : ℤ) (i : Fin 3) (y : CompactBase)
+    (x : (directImage ℓ (i.val + 1)).obj.obj (op ⊤)) :
+    nearbyIntegerGerm ℓ i y (regularRestriction ℓ i x) =
+      stalkUnit ℓ (i.val + 1) y
+        ((directImage ℓ (i.val + 1)).presheaf.germ ⊤ y (by trivial) x) := by
+  unfold nearbyIntegerGerm
+  rw [← nearbyGlobalCoordinate_unit, AddEquiv.symm_apply_apply]
+  have h := ConcreteCategory.congr_hom (TopCat.Sheaf.OpenRestriction.germ_nearbyStalkUnit
+    regularOpen (directImage ℓ (i.val + 1)) y ⊤ (by trivial)) x
+  simp only [ConcreteCategory.comp_apply] at h
+  exact h.symm
+
+set_option linter.unusedVariables false in
+/-- The image of `R_b` is `k_b ℤ` once the integer germs in the image of the stalk units are
+described by the two divisibility conditions at two points (textbook P017, P017a: the
+intersection of the two finite-point conditions; `k = lcm`). -/
+theorem regularRestriction_range (ℓ : ℤ) (i : Fin 3)
+    (y₁ y₂ : CompactBase) (hpoints : y₁ ≠ y₂)
+    (hinj : ∀ y : CompactBase, Function.Injective (stalkUnit ℓ (i.val + 1) y))
+    (hlocal : ∀ (y : CompactBase) (n : ℤ),
+      nearbyIntegerGerm ℓ i y n ∈ (stalkUnit ℓ (i.val + 1) y).hom.range ↔
+      ((y = y₁ → ((![3, 1, 1] : Fin 3 → ℤ) i) ∣ n) ∧
+       (y = y₂ → ((![4, 2, 2] : Fin 3 → ℤ) i) ∣ n))) :
+    (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i) := by
+  have := restrictionUnit_mono ℓ (i.val + 1) hinj
+  have hlcm : ∀ n : ℤ, ((![3, 1, 1] : Fin 3 → ℤ) i ∣ n ∧ (![4, 2, 2] : Fin 3 → ℤ) i ∣ n) ↔
+      (![12, 2, 2] : Fin 3 → ℤ) i ∣ n := by
+    intro n
+    fin_cases i
+    all_goals simp
+    omega
+  ext n
+  rw [Int.mem_zmultiples_iff, ← hlcm]
+  constructor
+  · rintro ⟨x, rfl⟩
+    have hmem : ∀ y, nearbyIntegerGerm ℓ i y (regularRestriction ℓ i x) ∈
+        (stalkUnit ℓ (i.val + 1) y).hom.range := fun y =>
+      ⟨_, (nearbyIntegerGerm_regularRestriction ℓ i y x).symm⟩
+    exact ⟨((hlocal y₁ _).mp (hmem y₁)).1 rfl, ((hlocal y₂ _).mp (hmem y₂)).2 rfl⟩
+  · rintro ⟨h₁, h₂⟩
+    obtain ⟨x, hx⟩ := (TopCat.Presheaf.globalSection_mem_range_iff_stalkwise
+      (restrictionUnit ℓ (i.val + 1)) ((nearbyGlobalCoordinate ℓ i).symm n)).mpr (fun y => by
+        obtain ⟨s, hs⟩ := (hlocal y n).mpr ⟨fun _ => h₁, fun _ => h₂⟩
+        exact ⟨s, hs⟩)
+    refine ⟨x, ?_⟩
+    rw [← nearbyGlobalCoordinate_unit]
+    exact (congrArg (nearbyGlobalCoordinate ℓ i) hx).trans (AddEquiv.apply_symm_apply _ _)
+
+set_option linter.unusedVariables false in
+/-- The integer germs in the image of the stalk units, from the squares (F), (C): no condition
+at regular points and at the cusp (whose specialization is onto), and divisibility by the
+common-line index at the two cone points (textbook P017a). -/
+theorem nearbyIntegerGerm_mem_range (ℓ : ℤ) (i : Fin 3)
+    (A : Fin 3 → AddCommGrpCat.{0}) (B : Fin 3 → AddCommGrpCat.{0})
+    (e : ∀ j : Fin 3, (directImage ℓ (i.val + 1)).presheaf.stalk
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ⟶ A j)
+    (ν : ∀ j : Fin 3, TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (i.val + 1)) ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ⟶ B j)
+    (P : ∀ j : Fin 3, A j ⟶ B j)
+    (N04_N05 : ∀ j, Function.Bijective (e j))
+    (N04a_N05b : ∀ j, stalkUnit ℓ (i.val + 1)
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ≫ ν j = e j ≫ P j)
+    (N04b_N05a : ∀ j, Function.Injective (P j))
+    (hν : ∀ j, Function.Bijective (ν j))
+    (g : ∀ j : Fin 3, B j)
+    (hg : ∀ j : Fin 3, Function.Injective (fun n : ℤ => n • g j))
+    (hmark : ∀ (j : Fin 3) (n : ℤ), ν j (nearbyIntegerGerm ℓ i
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) n) = n • g j)
+    (Cusp_N39 : Function.Surjective (P 0))
+    (Cone_N35_N48 : ∀ j : Fin 2,
+      (P j.succ).hom.range ⊓ AddSubgroup.zmultiples (g j.succ) =
+        AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) • g j.succ))
+    (y : CompactBase) (n : ℤ) :
+    nearbyIntegerGerm ℓ i y n ∈ (stalkUnit ℓ (i.val + 1) y).hom.range ↔
+      ((y = finiteBasePoint 0 → ((![3, 1, 1] : Fin 3 → ℤ) i) ∣ n) ∧
+       (y = finiteBasePoint 1 → ((![4, 2, 2] : Fin 3 → ℤ) i) ∣ n)) := by
+  -- membership at a singular point is membership of `n • g` in the image of the specialization
+  have hsing : ∀ j : Fin 3, nearbyIntegerGerm ℓ i
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) n ∈
+        (stalkUnit ℓ (i.val + 1)
+          ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j)).hom.range ↔
+      n • g j ∈ (P j).hom.range := by
+    intro j
+    rw [← hmark j n]
+    constructor
+    · rintro ⟨s, hs⟩
+      refine ⟨e j s, ?_⟩
+      have h := ConcreteCategory.congr_hom (N04a_N05b j) s
+      simp only [ConcreteCategory.comp_apply] at h
+      change (P j) (e j s) = _
+      rw [← h]
+      exact congrArg (ν j) hs
+    · rintro ⟨a, ha⟩
+      obtain ⟨s, rfl⟩ := (N04_N05 j).2 a
+      refine ⟨s, (hν j).1 ?_⟩
+      have h := ConcreteCategory.congr_hom (N04a_N05b j) s
+      simp only [ConcreteCategory.comp_apply] at h
+      exact h.trans ha
+  -- at a cone point, membership is divisibility by the common-line index
+  have hcone : ∀ j : Fin 2, n • g j.succ ∈ (P j.succ).hom.range ↔
+      ((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) ∣ n := by
+    intro j
+    have hz : n • g j.succ ∈ AddSubgroup.zmultiples (g j.succ) := ⟨n, rfl⟩
+    constructor
+    · intro hn
+      have : n • g j.succ ∈ AddSubgroup.zmultiples
+          (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) • g j.succ) := by
+        rw [← Cone_N35_N48 j]
+        exact ⟨hn, hz⟩
+      obtain ⟨m, hm⟩ := this
+      refine ⟨m, hg j.succ ?_⟩
+      change m • _ • g j.succ = n • g j.succ at hm
+      change n • g j.succ = (_ * m) • g j.succ
+      rw [mul_smul, smul_comm]
+      exact hm.symm
+    · rintro ⟨m, rfl⟩
+      have : (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) * m) • g j.succ ∈
+          (P j.succ).hom.range ⊓ AddSubgroup.zmultiples (g j.succ) := by
+        rw [Cone_N35_N48 j]
+        refine ⟨m, ?_⟩
+        change m • _ • g j.succ = (_ * m) • g j.succ
+        rw [mul_smul, smul_comm]
+      exact this.1
+  have hne : ∀ j : Fin 2, cuspPoint ≠ finiteBasePoint j := cuspPoint_ne_finiteBasePoint
+  have h01 : finiteBasePoint 0 ≠ finiteBasePoint 1 := fun h => by
+    have := finiteBasePoint_injective h
+    exact absurd this (by decide)
+  by_cases hy : y ∈ regularOpen
+  · have := stalkUnit_isIso_of_mem ℓ (i.val + 1) y hy
+    have hy₀ : y ≠ finiteBasePoint 0 := fun h =>
+      ((regularOpen_complement y).mpr (Or.inr ⟨0, h⟩)) hy
+    have hy₁ : y ≠ finiteBasePoint 1 := fun h =>
+      ((regularOpen_complement y).mpr (Or.inr ⟨1, h⟩)) hy
+    simp only [hy₀, hy₁, false_implies, and_self, iff_true]
+    exact (ConcreteCategory.bijective_of_isIso (stalkUnit ℓ (i.val + 1) y)).2 _
+  · rcases (regularOpen_complement y).mp hy with rfl | ⟨j, rfl⟩
+    · simp only [hne 0, hne 1, false_implies, and_self, iff_true]
+      exact (hsing 0).mpr (Cusp_N39 _)
+    · fin_cases j
+      · simp only [Fin.zero_eta, Fin.isValue, true_implies, h01, false_implies, and_true]
+        exact (hsing 1).trans (hcone 0)
+      · simp only [Fin.mk_one, Fin.isValue, h01.symm, false_implies, true_implies, true_and]
+        exact (hsing 2).trans (hcone 1)
+
+/-- The image of `R_b` is `k_b ℤ`, `(k₁, k₂, k₃) = (12, 2, 2)`, from the squares (F), (C)
+(textbook P017a). -/
+theorem regularRestriction_range_from_fibre_squares (ℓ : ℤ) (i : Fin 3)
+    (A : Fin 3 → AddCommGrpCat.{0}) (B : Fin 3 → AddCommGrpCat.{0})
+    (e : ∀ j : Fin 3, (directImage ℓ (i.val + 1)).presheaf.stalk
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ⟶ A j)
+    (ν : ∀ j : Fin 3, TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (i.val + 1)) ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ⟶ B j)
+    (P : ∀ j : Fin 3, A j ⟶ B j)
+    (N04_N05 : ∀ j, Function.Bijective (e j))
+    (N04a_N05b : ∀ j, stalkUnit ℓ (i.val + 1)
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) ≫ ν j = e j ≫ P j)
+    (N04b_N05a : ∀ j, Function.Injective (P j))
+    (hν : ∀ j, Function.Bijective (ν j))
+    (g : ∀ j : Fin 3, B j)
+    (hg : ∀ j : Fin 3, Function.Injective (fun n : ℤ => n • g j))
+    (hmark : ∀ (j : Fin 3) (n : ℤ), ν j (nearbyIntegerGerm ℓ i
+      ((![cuspPoint, finiteBasePoint 0, finiteBasePoint 1] : Fin 3 → CompactBase) j) n) = n • g j)
+    (Cusp_N39 : Function.Surjective (P 0))
+    (Cone_N35_N48 : ∀ j : Fin 2,
+      (P j.succ).hom.range ⊓ AddSubgroup.zmultiples (g j.succ) =
+        AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) • g j.succ)) :
+    (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i) :=
+  regularRestriction_range ℓ i (finiteBasePoint 0) (finiteBasePoint 1)
+    (fun h => by have := finiteBasePoint_injective h; omega)
+    (stalkUnit_injective_from_fibre_squares ℓ i A B e ν P N04_N05 N04a_N05b N04b_N05a)
+    (nearbyIntegerGerm_mem_range ℓ i A B e ν P N04_N05 N04a_N05b N04b_N05a hν g hg hmark Cusp_N39 Cone_N35_N48)
+
+/-- A marking of the nearby stalk sending the germ of `1` to the generator `g_b` sends the germ
+of `n` to `n • g_b`. -/
+theorem nearbyIntegerGerm_marked (ℓ : ℤ) (i j : Fin 3)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (i.val + 1)) (singularBasePoint j) ⟶
+      AddCommGrpCat.of (monodromyInvariants (singularMonodromy j) (i.val + 1)))
+    (hν : ν (nearbyIntegerGerm ℓ i (singularBasePoint j) 1) = singularCommonGenerator j i) (n : ℤ) :
+    ν (nearbyIntegerGerm ℓ i (singularBasePoint j) n) = n • singularCommonGenerator j i := by
+  have hgerm : nearbyIntegerGerm ℓ i (singularBasePoint j) n =
+      n • nearbyIntegerGerm ℓ i (singularBasePoint j) 1 := by
+    unfold nearbyIntegerGerm
+    rw [← map_zsmul, ← map_zsmul, smul_eq_mul, mul_one]
+  rw [hgerm, map_zsmul, hν]
+
+/-- The image of `R_b` is `k_b ℤ`, from the literal model evaluations and marked
+specializations at the singular points (textbook P017a with the inputs (F), (C)). -/
+theorem regularRestriction_range_from_models (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (i : Fin 3)
+    (S : Fin 3 → Type) [∀ j, TopologicalSpace (S j)] [∀ j, T2Space (S j)] [∀ j, MetrizableSpace (S j)]
+    (hS : ∀ j, S j ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre
+      (toricCuspCap.projectionHom ℓ) (singularBasePoint j))
+    (hLC : ∀ j, LocallyContractibleSpace (S j))
+    (π : ∀ j, C(Torus 4, S j))
+    (hπ : ∀ j x, π j (torusActionMap (singularMonodromy j) x) = π j x)
+    (ν : ∀ j, TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (i.val + 1)) (singularBasePoint j) ⟶
+      AddCommGrpCat.of (monodromyInvariants (singularMonodromy j) (i.val + 1)))
+    (RF_RC_cofinal : ∀ j (U : Opens CompactBase), singularBasePoint j ∈ U →
+      ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : singularBasePoint j ∈ V),
+        Function.Bijective (literalFibreOpenEvaluation ℓ C1 (singularBasePoint j) (i.val + 1) V hyV))
+    (RF_RC_square : ∀ j, stalkUnit ℓ (i.val + 1) (singularBasePoint j) ≫ ν j =
+      modelSingularEvaluationPositive ℓ C1 (singularBasePoint j) (S j) (hS j) (hLC j) i.val ≫
+        AddCommGrpCat.ofHom (markedSpecialization (singularMonodromy j) (i.val + 1) (S j) (π j) (hπ j)))
+    (RF_RC_injective : ∀ j, Function.Injective
+      (markedSpecialization (singularMonodromy j) (i.val + 1) (S j) (π j) (hπ j)))
+    (RF_RC_nearby_bijective : ∀ j, Function.Bijective (ν j))
+    (RF_RC_germ_one : ∀ j, ν j (nearbyIntegerGerm ℓ i (singularBasePoint j) 1) = singularCommonGenerator j i)
+    (Cusp_N39 : Function.Surjective (markedSpecialization (singularMonodromy 0) (i.val + 1) (S 0) (π 0) (hπ 0)))
+    (Cone_N35_N48 : ∀ j : Fin 2,
+      (markedSpecialization (singularMonodromy j.succ) (i.val + 1) (S j.succ) (π j.succ) (hπ j.succ)).range ⊓
+        AddSubgroup.zmultiples (singularCommonGenerator j.succ i) =
+      AddSubgroup.zmultiples (((![![3, 1, 1], ![4, 2, 2]] : Fin 2 → Fin 3 → ℤ) j i) • singularCommonGenerator j.succ i)) :
+    (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i) :=
+  regularRestriction_range_from_fibre_squares ℓ i
+    (fun j => AddCommGrpCat.of (singularModelCohomology (S j) (i.val + 1)))
+    (fun j => AddCommGrpCat.of (monodromyInvariants (singularMonodromy j) (i.val + 1)))
+    (fun j => modelSingularEvaluationPositive ℓ C1 (singularBasePoint j) (S j) (hS j) (hLC j) i.val)
+    ν
+    (fun j => AddCommGrpCat.ofHom
+      (markedSpecialization (singularMonodromy j) (i.val + 1) (S j) (π j) (hπ j)))
+    (fun j => modelSingularEvaluationPositive_bijective_of_cofinal ℓ C1 (singularBasePoint j)
+      (S j) (hS j) (hLC j) i.val (RF_RC_cofinal j))
+    RF_RC_square RF_RC_injective RF_RC_nearby_bijective
+    (fun j => singularCommonGenerator j i) (fun j => singularCommonGenerator_infinite j i)
+    (fun j n => nearbyIntegerGerm_marked ℓ i j (ν j) (RF_RC_germ_one j) n)
+    Cusp_N39 Cone_N35_N48
+
 end Center.Native.ForwardPage

@@ -6463,3 +6463,14 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.singularCommonGenerator_infinite
 #check @Center.Native.ForwardPage.regularRestriction_injective_from_models
 #print axioms Center.Native.ForwardPage.regularRestriction_injective_from_models
+/-! ## `Center.Native.ForwardSections` (forward-page N10a) -/
+#check @Center.Native.ForwardPage.regularRestriction_range
+#print axioms Center.Native.ForwardPage.regularRestriction_range
+#check @Center.Native.ForwardPage.nearbyIntegerGerm_mem_range
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm_mem_range
+#check @Center.Native.ForwardPage.regularRestriction_range_from_fibre_squares
+#print axioms Center.Native.ForwardPage.regularRestriction_range_from_fibre_squares
+#check @Center.Native.ForwardPage.regularRestriction_range_from_models
+#print axioms Center.Native.ForwardPage.regularRestriction_range_from_models
+#check @Center.Native.ForwardPage.nearbyIntegerGerm_marked
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm_marked
