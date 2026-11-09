@@ -1255,3 +1255,197 @@ theorem dualScalarSheafIso_value {U : Type} [AddCommGroup U] [Module ℤ U] [Mod
   rw [scalarSheafIso_value]
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+/-- The trivial deck action on coefficients. -/
+def trivialAction (A : Type) [AddCommGroup A] : DistribMulAction G A where
+  smul _ a := a
+  one_smul _ := rfl
+  mul_smul _ _ _ := rfl
+  smul_zero _ := rfl
+  smul_add _ _ _ := rfl
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+/-- Evaluation of germs of the constant sheaf. -/
+def constantStalkMap (A : Type) [AddCommGroup A] (x : B) :
+    (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.stalk x ⟶ AddCommGrpCat.of A :=
+  stalkDesc _ x (fun W hx => constantEval (AddCommGrpCat.of A) x W hx)
+    (fun W W' h hx t => constantEval_restrict (AddCommGrpCat.of A) x W W' h hx t)
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+theorem constantStalkMap_germ (A : Type) [AddCommGroup A] (x : B) (W : Opens B) (hx : x ∈ W)
+    (a : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.obj (op W)) :
+    constantStalkMap A x ((TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.germ W x hx a) =
+      TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) W a ⟨x, hx⟩ := by
+  unfold constantStalkMap
+  exact stalkDesc_germ (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf x _ _ W hx a
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+theorem constantStalkMap_bijective (A : Type) [AddCommGroup A] (x : B) : Function.Bijective (constantStalkMap A x) := by
+  have h : ∀ y, constantStalkMap A x y = TopCat.ConstantSheaf.stalkEquiv (TopCat.of B) (AddCommGrpCat.of A) x y := by
+    intro y
+    obtain ⟨W, hW, a, rfl⟩ := (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.exists_germ_eq y
+    rw [constantStalkMap_germ]
+    rfl
+  have he : ⇑(constantStalkMap A x) = ⇑(TopCat.ConstantSheaf.stalkEquiv (TopCat.of B) (AddCommGrpCat.of A) x) := funext h
+  rw [he]
+  exact (TopCat.ConstantSheaf.stalkEquiv (TopCat.of B) (AddCommGrpCat.of A) x).bijective
+
+/-- The constant sheaf as the local system with trivial action. -/
+def constantTrivialComparison (A : Type) [AddCommGroup A] :
+    letI := trivialAction (G := G) A
+    StalkComparisonData (M := A) p hp (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)) :=
+  letI := trivialAction (G := G) A
+  { stalkMap := fun e => constantStalkMap A (p e)
+    section_isLocallyConstant := fun U a => by
+      have hfun : (fun e : LiftedOpen p U => constantStalkMap A (p e.1)
+          ((TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.germ U (p e.1) e.2 a)) =
+          fun e => TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) U a ⟨p e.1, e.2⟩ :=
+        funext fun e => constantStalkMap_germ A (p e.1) U e.2 a
+      rw [hfun]
+      exact (TopCat.ConstantSheaf.sectionValue_isLocallyConstant (X := TopCat.of B) (A := AddCommGrpCat.of A) U a).comp_continuous
+        ((hp.continuous.comp continuous_subtype_val).subtype_mk _)
+    section_equivariant := fun U a g e =>
+      (constantStalkMap_germ A (p (g • e.1)) U _ a).trans
+        ((congrArg (TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) U a)
+          (Subtype.ext (hp.map_smul g))).trans (constantStalkMap_germ A (p e.1) U e.2 a).symm) }
+
+/-- The constant sheaf is the local system with trivial action. -/
+def constantTrivialIso (A : Type) [AddCommGroup A] :
+    letI := trivialAction (G := G) A
+    TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A) ≅ associatedSheaf (M := A) p hp :=
+  letI := trivialAction (G := G) A
+  @asIso _ _ _ _ (constantTrivialComparison p hp A).hom (by
+    have : ∀ e : E, IsIso ((constantTrivialComparison p hp A).stalkMap e) := fun e =>
+      (ConcreteCategory.isIso_iff_bijective _).2 (constantStalkMap_bijective A (p e))
+    exact (constantTrivialComparison p hp A).hom_isIso)
+
+theorem constantTrivialIso_value (A : Type) [AddCommGroup A] (U : Opens B)
+    (a : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of A)).presheaf.obj (op U)) (e : LiftedOpen p U) :
+    letI := trivialAction (G := G) A
+    (((constantTrivialIso p hp A).hom.hom.app (op U) a).val e) =
+      TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) U a ⟨p e.1, e.2⟩ :=
+  constantStalkMap_germ A (p e.1) U e.2 a
+
+theorem constantTrivialIso_inv_value (A : Type) [AddCommGroup A] (U : Opens B)
+    (y : (letI := trivialAction (G := G) A; associatedSheaf (M := A) p hp).presheaf.obj (op U)) (e : LiftedOpen p U) :
+    TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of A) U
+      ((constantTrivialIso p hp A).inv.hom.app (op U) y) ⟨p e.1, e.2⟩ = y.val e := by
+  letI := trivialAction (G := G) A
+  rw [← constantTrivialIso_value p hp A U]
+  have h : (constantTrivialIso p hp A).hom.hom.app (op U) ((constantTrivialIso p hp A).inv.hom.app (op U) y) = y :=
+    congrArg (fun f => (f.hom.app (op U)) y) (constantTrivialIso p hp A).inv_hom_id
+  rw [h]
+
+section DualEvaluation
+
+variable {U : Type} [AddCommGroup U] [Module ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U))
+
+/-- Tensors of sections of the dual local system with sections of the local system. -/
+abbrev DualTensor (W : Opens B) :=
+  (representationSheaf p hp (dualRepresentation ρ)).presheaf.obj (op W) ⊗[ℤ] (representationSheaf p hp ρ).presheaf.obj (op W)
+
+/-- The evaluation pairing at a lift. -/
+def dualEval (e : E) (W : Opens B) (hx : p e ∈ W) : DualTensor p hp ρ W →+ ℤ :=
+  (contractLeft ℤ U).toAddMonoidHom.comp (tensorAddHom (sectionEval p hp (dualRepresentation ρ) e W hx) (sectionEval p hp ρ e W hx))
+
+theorem dualEval_tmul (e : E) (W : Opens B) (hx : p e ∈ W)
+    (l : (representationSheaf p hp (dualRepresentation ρ)).presheaf.obj (op W)) (s : (representationSheaf p hp ρ).presheaf.obj (op W)) :
+    dualEval p hp ρ e W hx (l ⊗ₜ[ℤ] s) = l.val ⟨e, hx⟩ (s.val ⟨e, hx⟩) := rfl
+
+/-- Restriction of tensors of dual sections with sections. -/
+def dualRestrict (W W' : Opens B) (h : W ≤ W') : DualTensor p hp ρ W' →+ DualTensor p hp ρ W :=
+  ((tensorPresheaf (representationSheaf p hp (dualRepresentation ρ)) (representationSheaf p hp ρ)).map (homOfLE h).op).hom
+
+theorem dualRestrict_tmul (W W' : Opens B) (h : W ≤ W') (l : (representationSheaf p hp (dualRepresentation ρ)).presheaf.obj (op W'))
+    (s : (representationSheaf p hp ρ).presheaf.obj (op W')) :
+    dualRestrict p hp ρ W W' h (l ⊗ₜ[ℤ] s) = (representationSheaf p hp (dualRepresentation ρ)).presheaf.map (homOfLE h).op l ⊗ₜ[ℤ]
+      (representationSheaf p hp ρ).presheaf.map (homOfLE h).op s := rfl
+
+theorem dualEval_restrict (e : E) (W W' : Opens B) (h : W ≤ W') (hx : p e ∈ W) (t : DualTensor p hp ρ W') :
+    dualEval p hp ρ e W hx (dualRestrict p hp ρ W W' h t) = dualEval p hp ρ e W' (h hx) t := by
+  induction t using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul a d => rw [dualRestrict_tmul, dualEval_tmul, dualEval_tmul]; rfl
+  | add x y hx' hy' => rw [map_add, map_add, hx', hy', map_add]
+
+/-- The evaluation pairing on stalks. -/
+def dualStalkMap (e : E) :
+    (tensorPresheaf (representationSheaf p hp (dualRepresentation ρ)) (representationSheaf p hp ρ)).stalk (p e) ⟶
+      AddCommGrpCat.of ℤ :=
+  stalkDesc _ (p e) (fun W hx => dualEval p hp ρ e W hx) (fun W W' h hx t => dualEval_restrict p hp ρ e W W' h hx t)
+
+theorem dualStalkMap_germ (e : E) (W : Opens B) (hx : p e ∈ W) (t : DualTensor p hp ρ W) :
+    dualStalkMap p hp ρ e ((tensorPresheaf (representationSheaf p hp (dualRepresentation ρ))
+      (representationSheaf p hp ρ)).germ W (p e) hx t) = dualEval p hp ρ e W hx t := by
+  unfold dualStalkMap
+  exact stalkDesc_germ (tensorPresheaf (representationSheaf p hp (dualRepresentation ρ))
+    (representationSheaf p hp ρ)) (p e) _ _ W hx t
+
+theorem dualEval_isLocallyConstant (V : Opens B) (t : DualTensor p hp ρ V) :
+    IsLocallyConstant fun e : LiftedOpen p V => dualEval p hp ρ e.1 V e.2 t := by
+  induction t using TensorProduct.induction_on with
+  | zero =>
+    have hfun : (fun e : LiftedOpen p V => dualEval p hp ρ e.1 V e.2 0) = fun _ => 0 := funext fun _ => map_zero _
+    rw [hfun]; exact IsLocallyConstant.const 0
+  | tmul a d =>
+    exact (a.val.isLocallyConstant).comp₂ (d.val.isLocallyConstant) (fun l u => l u)
+  | add x y hx hy =>
+    have hfun : (fun e : LiftedOpen p V => dualEval p hp ρ e.1 V e.2 (x + y)) =
+        fun e => dualEval p hp ρ e.1 V e.2 x + dualEval p hp ρ e.1 V e.2 y := funext fun _ => map_add _ _ _
+    rw [hfun]; exact hx.comp₂ hy (· + ·)
+
+theorem dualEval_invariant (V : Opens B) (t : DualTensor p hp ρ V) (g : G) (e : LiftedOpen p V) :
+    dualEval p hp ρ (g • e.1) V (smul_mem_lifted p hp g e) t = dualEval p hp ρ e.1 V e.2 t := by
+  induction t using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero]
+  | tmul a d =>
+    rw [dualEval_tmul, dualEval_tmul]
+    have h1 : a.val ⟨g • e.1, smul_mem_lifted p hp g e⟩ = dualRepresentation ρ g (a.val ⟨e.1, e.2⟩) := a.property g e
+    have h2 : d.val ⟨g • e.1, smul_mem_lifted p hp g e⟩ = ρ g (d.val ⟨e.1, e.2⟩) := d.property g e
+    rw [h1, h2, dualRepresentation_apply, LinearEquiv.symm_apply_apply]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+/-- The evaluation pairing of the dual local system with the local system, into the trivial system. -/
+def dualEvaluationComparison :
+    letI := trivialAction (G := G) ℤ
+    StalkComparisonData (M := ℤ) p hp
+      (tensorSheaf (representationSheaf p hp (dualRepresentation ρ)) (representationSheaf p hp ρ)) :=
+  letI := trivialAction (G := G) ℤ
+  sheafifiedComparison p hp _ (dualStalkMap p hp ρ)
+    (fun V t => by
+      have hfun : (fun e : LiftedOpen p V => dualStalkMap p hp ρ e.1 ((tensorPresheaf
+          (representationSheaf p hp (dualRepresentation ρ)) (representationSheaf p hp ρ)).germ V (p e.1) e.2 t)) =
+          fun e => dualEval p hp ρ e.1 V e.2 t := funext fun e => dualStalkMap_germ p hp ρ e.1 V e.2 t
+      rw [hfun]; exact dualEval_isLocallyConstant p hp ρ V t)
+    (fun V t g e =>
+      (dualStalkMap_germ p hp ρ (g • e.1) V _ t).trans ((dualEval_invariant p hp ρ V t g e).trans
+        (dualStalkMap_germ p hp ρ e.1 V e.2 t).symm))
+
+/-- The evaluation pairing of the dual local system with the local system. -/
+def dualEvaluationHom :
+    tensorSheaf (representationSheaf p hp (dualRepresentation ρ)) (representationSheaf p hp ρ) ⟶
+      TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℤ) :=
+  letI := trivialAction (G := G) ℤ
+  (dualEvaluationComparison p hp ρ).hom ≫ (constantTrivialIso p hp ℤ).inv
+
+theorem dualEvaluationHom_value
+    (V : Opens B) (s : (representationSheaf p hp (dualRepresentation ρ)).presheaf.obj (op V))
+    (t : (representationSheaf p hp ρ).presheaf.obj (op V)) (e : LiftedOpen p V) :
+    TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℤ) V
+      ((dualEvaluationHom p hp ρ).hom.app (op V) (tensorSection _ _ V s t)) ⟨p e.val,e.property⟩ = s.val e (t.val e) := by
+  letI := trivialAction (G := G) ℤ
+  show TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℤ) V
+    ((constantTrivialIso p hp ℤ).inv.hom.app (op V) ((dualEvaluationComparison p hp ρ).hom.hom.app (op V)
+      (tensorSection _ _ V s t))) ⟨p e.1, e.2⟩ = _
+  rw [constantTrivialIso_inv_value]
+  exact (sheafifiedComparison_unit p hp _ (dualStalkMap p hp ρ) _ _ V (s ⊗ₜ[ℤ] t) e).trans
+    (dualStalkMap_germ p hp ρ e.1 V e.2 (s ⊗ₜ[ℤ] t))
+
+end DualEvaluation
+
+end PrincipalCoverLocalSystem
