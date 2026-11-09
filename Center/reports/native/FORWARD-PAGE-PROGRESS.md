@@ -94,12 +94,18 @@ node listed under Done without a hash is the commit that carries that line.
 
 ## Blocked
 - N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
-  them N08c, N08d, N09, N09a, N09b, N09c, N09d: all three need the chain homotopy between the
+  them N08c, N08d: all three need the chain homotopy between the
   identity of the full Čech complex and the alternation projector (Stacks 01FG, Godement II.5.2;
   the explicit formula is a double sum over positions and shuffles, whose verification both sources
   omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
   mismatch. `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square with
   `toOrdered` commutes only up to exactly this homotopy.
+- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3:
+  `dualSource`/`dualTarget`/`dualIncidence` need that every interior edge of `SurfaceCore` lies in
+  exactly two coherently oriented triangles, and `dualCrossing`, `dualTreePaths`,
+  `relativeCellularComparison`, `orientedDiscClass` need the cellular computation of `H²(X, j_! L)`;
+  both follow from the recorded fields only through the manifold topology of `U`. Stage-5
+  alternative: record adjacency as data (see FORWARD-PAGE-STAGE6.md, "Returns").
 
 ## Notes
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.

@@ -90,7 +90,7 @@ No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHe
 | N09c (partial, B-N09c-1, B-N09c-2) | 4347b2bb | same (appended), `Lib/Topology/Sheaves/Cohomology/SurfacePairing.lean` (new) | `…OrientedSurface.{cellularCoefficientMap, topQuotientSum_natural, topComparison_natural, leftCoefficient_equivariant, coinvariantLeftPairing, coinvariantLeftPairing_mk}`, `CategoryTheory.Sheaf.Leray.SingularComparison.{SheafBilinear, leftSectionMorphism}` |
 | N09d (partial, B-N09d-1, B-N09d-2) | d1dbb3a2 | same two files (appended) | `…OrientedSurface.{rightCoefficient, rightCoefficient_equivariant, coinvariantRightPairing, coinvariantRightPairing_mk, transportSum_rightPairing}`, `…SingularComparison.rightSectionMorphism` |
 
-85 public outputs, all Lib FREE. New modules registered in `Lib.lean` and probed in
+84 recorded public outputs, all Lib FREE (the N07 row also lists the two helpers `skyscraperAt_isFlasque` and `toFiniteSkyscraper`, which are not recorded outputs). New modules registered in `Lib.lean` and probed in
 `Lib/AxiomAudit.lean`. Nodes N07, N08, N08a, N09e are complete. N08b, N09, N09a, N09b, N09c, N09d
 are partial (every algebraic boundary landed; the open boundaries are listed below). N08c and
 N08d were not started.
