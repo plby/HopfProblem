@@ -231,6 +231,7 @@ import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
+import Center.Native.HomologyReceipts
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6041,3 +6042,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09aq) -/
 #check @Center.Native.Homology.nativeParabolicCoefficientAction
 #print axioms Center.Native.Homology.nativeParabolicCoefficientAction
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N22) -/
+#check @Center.Native.Homology.totalCohomologyAddEquiv_zero
+#print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero
+#check @Center.Native.Homology.totalCohomologyAddEquiv_zero_toEquiv
+#print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero_toEquiv
+#check @Center.Native.Homology.independentLowTotal_zero
+#print axioms Center.Native.Homology.independentLowTotal_zero

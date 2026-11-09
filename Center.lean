@@ -233,6 +233,7 @@ import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.HomologyTopology
 import Center.Native.HomologyApplication
+import Center.Native.HomologyReceipts
 
 /-!
 # `Center`: material specific to the center construction
