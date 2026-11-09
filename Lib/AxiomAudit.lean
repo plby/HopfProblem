@@ -17459,3 +17459,26 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09, boundary B-N09-1) -/
+#check @TopCat.Sheaf.OrientedSurface.extensionUnit
+#print axioms TopCat.Sheaf.OrientedSurface.extensionUnit
+#check @TopCat.Sheaf.OrientedSurface.extensionUnit_isIso
+#print axioms TopCat.Sheaf.OrientedSurface.extensionUnit_isIso
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward_natural
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward_natural
+#check @TopCat.Sheaf.OrientedSurface.extensionToPushforward_stalk_isIso
+#print axioms TopCat.Sheaf.OrientedSurface.extensionToPushforward_stalk_isIso
+#check @TopCat.Sheaf.OrientedSurface.monodromyRelations
+#print axioms TopCat.Sheaf.OrientedSurface.monodromyRelations
+#check @TopCat.Sheaf.OrientedSurface.coinvariants
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariants
+#check @TopCat.Sheaf.OrientedSurface.coinvariantQuotient
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantQuotient
+#check @TopCat.Sheaf.OrientedSurface.coinvariantQuotient_monodromy
+#print axioms TopCat.Sheaf.OrientedSurface.coinvariantQuotient_monodromy
+#check @TopCat.Sheaf.OrientedSurface.cellularTopBoundary
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopBoundary
+#check @TopCat.Sheaf.OrientedSurface.cellularTopCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.cellularTopCohomology

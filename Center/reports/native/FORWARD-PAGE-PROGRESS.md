@@ -67,8 +67,15 @@ node listed under Done without a hash is the commit that carries that line.
   appended (B-N08b-2 partial: `coefficientRefinementMap`, `classToRefined` landed; `toOrdered_quasiIso`,
   `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` open, see Blocked).
 
+- N09, partial: `Lib/Topology/Sheaves/Cohomology/SurfaceCoinvariants.lean` (new; B-N09-1 complete:
+  `extensionUnit`, `extensionUnit_isIso`, `extensionToPushforward`, `extensionToPushforward_natural`,
+  `extensionToPushforward_stalk_isIso`, `monodromyRelations`, `coinvariants`, `coinvariantQuotient`,
+  `coinvariantQuotient_monodromy`, `cellularTopBoundary`, `cellularTopCohomology`); B-N09-2
+  (`SurfaceTop.lean`) open, see Blocked.
+
 ## Next
-- N08b remainder (see Blocked)
+- N09a B-N09a-1, N09b B-N09b-1, N09c B-N09c-1/2, N09d B-N09d-1/2 (the algebraic boundaries, which
+  depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked
 - N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
