@@ -3111,4 +3111,19 @@ def nativeParabolicFiniteCoverData (b : Fin 2) :
         (TorusCohomology (b.val + 1))) :=
   ⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩
 
+/-! ### The endpoint values at the peripheral loops (textbook P018c) -/
+
+/-- The endpoint homomorphism takes the peripheral loops `w₀ = (s₁ s₂)⁻¹, w₁ = s₁, w₂ = s₂` to
+`a₀, a₁, a₂`, equation (18c). -/
+theorem nativeParabolicEndpoint_puncture (i : Fin 3) :
+    nativeParabolicEndpoint (AddEquiv.Parabolic.punctureLoop i) = (![a₀, a₁, a₂] : Fin 3 → Γ) i := by
+  obtain ⟨h1, h2, h0, -⟩ := nativeTraversalMarking.property
+  fin_cases i
+  · change PeriodConvention.regularEndpoint nativeMarkingBasepoint
+      (nativeTraversalMarking.val ((FreeGroup.of 0 * FreeGroup.of 1)⁻¹)) = a₀
+    rw [map_inv, map_mul]
+    exact h0
+  · exact h1
+  · exact h2
+
 end Center.Native.Homology

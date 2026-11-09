@@ -6743,3 +6743,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedOverlapCharacter_equation
 #check @Center.Native.ForwardPage.markedOverlapCohomology_equation
 #print axioms Center.Native.ForwardPage.markedOverlapCohomology_equation
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ai) -/
+#check @Center.Native.Homology.nativeParabolicEndpoint_puncture
+#print axioms Center.Native.Homology.nativeParabolicEndpoint_puncture
