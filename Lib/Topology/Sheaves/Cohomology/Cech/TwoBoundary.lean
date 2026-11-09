@@ -291,7 +291,7 @@ open Category
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughInjectives C]
 
-local instance : HasExt.{v} C := hasExt_of_enoughInjectives.{v, v, u} C
+local instance instHasExtTwoBoundary : HasExt.{v} C := hasExt_of_enoughInjectives.{v, v, u} C
 
 /-- The identity functor, regarded as the forgetful functor of abelian groups. -/
 @[reducible] private def selfForget : HasForget₂ AddCommGrpCat.{v} AddCommGrpCat.{v} where
