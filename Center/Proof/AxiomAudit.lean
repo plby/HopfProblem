@@ -242,6 +242,7 @@ import Center.Native.ForwardSections
 import Center.Native.ForwardMiddle
 import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
+import Center.Native.ForwardProducts
 import Center.Native.Realization.Integral
 import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
@@ -6754,6 +6755,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedOverlapCharacter_equation
 #check @Center.Native.ForwardPage.markedOverlapCohomology_equation
 #print axioms Center.Native.ForwardPage.markedOverlapCohomology_equation
+/-! ## `Center.Native.ForwardProducts` (forward-page N23) -/
+#check @Center.Native.ForwardPage.pageProduct
+#print axioms Center.Native.ForwardPage.pageProduct
+/-! ## `Center.Native.ForwardProducts` (forward-page N23a) -/
+#check @Center.Native.ForwardPage.degree_five_product_zero
+#print axioms Center.Native.ForwardPage.degree_five_product_zero
 /-! ## `Center.Native.Realization.Integral` (realization functor B04) -/
 #check @RealizationFunctor.Native.AssemblyDatum
 #print axioms RealizationFunctor.Native.AssemblyDatum
