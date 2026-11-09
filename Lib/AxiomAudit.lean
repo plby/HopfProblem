@@ -19450,3 +19450,23 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_unique
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.tensorPresheaf
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.tensorPresheaf
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensor
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensor
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.tensorUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.tensorUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.bilinearTensorPresheafHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.bilinearTensorPresheafHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensorHomEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafTensorHomEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_tmul
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafBilinearToHom_tmul
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism_cohomologyUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCupMorphism_cohomologyUnit

@@ -13,6 +13,13 @@ public import Lib.Topology.Sheaves.Cohomology.Cech.Refinement
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Topology.Sheaves.Abelian
+public import Lib.CategoryTheory.Sites.Leray.ResolutionTransgression
+public import Lib.Topology.Sheaves.Sheafification
+public import Lib.Topology.Sheaves.Cohomology.SurfacePairing
+public import Mathlib.LinearAlgebra.TensorProduct.Map
+public import Mathlib.Tactic.Ext
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Homotopy.LocallyContractible
 
 /-!
 # The total singular Čech complex and its cup product
@@ -24,6 +31,10 @@ the direct sum over all bidegrees `(a, b)` of the full Čech cochains
 cochains; `D² = 0`, and on homogeneous elements of total degrees `n` and `m`
 
 `D(u ⋆ v) = Du ⋆ v + (-1)^n u ⋆ Dv`.
+
+Bilinear pairings `F × G → H` of sheaves of abelian groups correspond to morphisms out of the
+tensor product `F ⊗ G`, the sheafification of the sectionwise tensor product; in particular the
+cup product pairing of higher direct images is a morphism `Rᵇf_*ℤ ⊗ Rᵈf_*ℤ → Rᵇ⁺ᵈf_*ℤ`.
 -/
 
 @[expose] public noncomputable section
@@ -158,5 +169,136 @@ theorem totalCochainCup_leibniz {X Y : TopCat.{0}} (f : X ⟶ Y) {ι : Type} (U 
   obtain ⟨c, d⟩ := q
   subst hpn
   exact totalCochainCup_leibniz_inclusion f U a b c d (u (a, b)) (v (c, d))
+
+/-! ## Tensor products of sheaves and bilinear pairings -/
+
+/-- The sectionwise tensor product `U ↦ F(U) ⊗ G(U)` of two sheaves of abelian groups. -/
+def tensorPresheaf {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) : TopCat.Presheaf AddCommGrpCat.{u} Y :=
+  { obj := fun U => AddCommGrpCat.of (TensorProduct ℤ (F.obj.obj U) (G.obj.obj U))
+    map := fun i => AddCommGrpCat.ofHom
+      (TensorProduct.map (F.obj.map i).hom.toIntLinearMap
+        (G.obj.map i).hom.toIntLinearMap).toAddMonoidHom
+    map_id := by
+      intro U
+      apply AddCommGrpCat.ext
+      intro x
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | tmul x y => simp
+      | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
+    map_comp := by
+      intro U V W i j
+      apply AddCommGrpCat.ext
+      intro x
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | tmul x y => simp
+      | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy }
+
+/-- The tensor product `F ⊗ G` of sheaves: the sheafification of the sectionwise tensor
+product. -/
+def sheafTensor {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) : TopCat.Sheaf AddCommGrpCat.{u} Y :=
+  (TopCat.Sheaf.sheafification Y).obj (tensorPresheaf F G)
+
+/-- The sheafification unit of the sectionwise tensor product. -/
+def tensorUnit {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) : tensorPresheaf F G ⟶ (sheafTensor F G).obj :=
+  CategoryTheory.toSheafify (Opens.grothendieckTopology Y) (tensorPresheaf F G)
+
+/-- A bilinear pairing of sheaves as a morphism out of the sectionwise tensor product. -/
+def bilinearTensorPresheafHom {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) (H : TopCat.Sheaf AddCommGrpCat.{u} Y)
+    (μ : SheafBilinear F G H) : tensorPresheaf F G ⟶ H.obj :=
+  { app := fun U => AddCommGrpCat.ofHom (TensorProduct.lift (μ.val U.unop)).toAddMonoidHom
+    naturality := by
+      intro U V i
+      apply AddCommGrpCat.ext
+      intro x
+      change (TensorProduct.lift (μ.val V.unop))
+        (TensorProduct.map (F.obj.map i).hom.toIntLinearMap (G.obj.map i).hom.toIntLinearMap x) =
+        (H.obj.map i).hom ((TensorProduct.lift (μ.val U.unop)) x)
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | tmul x y => exact (μ.property V.unop U.unop i.unop x y).symm
+      | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy }
+
+/-- A bilinear pairing of sheaves as a morphism out of their tensor product. -/
+def sheafBilinearToHom {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) (H : TopCat.Sheaf AddCommGrpCat.{u} Y)
+    (μ : SheafBilinear F G H) : sheafTensor F G ⟶ H :=
+  ((CategoryTheory.sheafificationAdjunction (Opens.grothendieckTopology Y) AddCommGrpCat.{u}).homEquiv
+    (tensorPresheaf F G) H).symm (bilinearTensorPresheafHom F G H μ)
+
+/-- Every morphism out of the sectionwise tensor product comes from exactly one bilinear
+pairing. -/
+private theorem bilinearTensorPresheafHom_bijective {Y : TopCat.{u}}
+    (F G H : TopCat.Sheaf AddCommGrpCat.{u} Y) :
+    Function.Bijective (bilinearTensorPresheafHom F G H) := by
+  constructor
+  · intro μ μ' h
+    apply Subtype.ext
+    funext U
+    refine LinearMap.ext fun x => LinearMap.ext fun y => ?_
+    have := ConcreteCategory.congr_hom (NatTrans.congr_app h (op U)) (TensorProduct.tmul ℤ x y)
+    exact this
+  · intro φ
+    refine ⟨⟨fun U => (TensorProduct.mk ℤ (F.obj.obj (op U)) (G.obj.obj (op U))).compr₂
+        (φ.app (op U)).hom.toIntLinearMap, fun U V i x y => ?_⟩, ?_⟩
+    · have := (NatTrans.naturality_apply φ i.op (TensorProduct.tmul ℤ x y)).symm
+      exact this
+    · apply NatTrans.ext
+      funext U
+      apply AddCommGrpCat.ext
+      intro x
+      change (TensorProduct.lift _) x = φ.app U x
+      induction x using TensorProduct.induction_on with
+      | zero => exact (map_zero _).trans (map_zero _).symm
+      | tmul x y => exact TensorProduct.lift.tmul _ _
+      | add x y hx hy =>
+        exact ((map_add _ x y).trans (congrArg₂ (· + ·) hx hy)).trans (map_add _ x y).symm
+
+/-- Bilinear pairings of sheaves correspond bijectively to morphisms out of the tensor
+product. -/
+theorem sheafBilinearToHom_bijective {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) (H : TopCat.Sheaf AddCommGrpCat.{u} Y) :
+    Function.Bijective (sheafBilinearToHom F G H) :=
+  ((CategoryTheory.sheafificationAdjunction (Opens.grothendieckTopology Y) AddCommGrpCat.{u}).homEquiv
+    (tensorPresheaf F G) H).symm.bijective.comp (bilinearTensorPresheafHom_bijective F G H)
+
+/-- Morphisms out of the tensor product of sheaves are bilinear pairings. -/
+def sheafTensorHomEquiv {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) (H : TopCat.Sheaf AddCommGrpCat.{u} Y) :
+    (sheafTensor F G ⟶ H) ≃ SheafBilinear F G H :=
+  (Equiv.ofBijective (sheafBilinearToHom F G H) (sheafBilinearToHom_bijective F G H)).symm
+
+/-- The morphism of a bilinear pairing sends `x ⊗ y` to the pairing of `x` and `y`. -/
+theorem sheafBilinearToHom_tmul {Y : TopCat.{u}} (F G : TopCat.Sheaf AddCommGrpCat.{u} Y) (H : TopCat.Sheaf AddCommGrpCat.{u} Y)
+    (μ : SheafBilinear F G H) (U : Opens Y)
+    (x : F.obj.obj (op U)) (y : G.obj.obj (op U)) :
+    (sheafBilinearToHom F G H μ).hom.app (op U)
+      ((tensorUnit F G).app (op U) (TensorProduct.tmul ℤ x y)) = μ.val U x y := by
+  have h : tensorUnit F G ≫ (sheafBilinearToHom F G H μ).hom = bilinearTensorPresheafHom F G H μ :=
+    toSheafify_sheafifyLift (Opens.grothendieckTopology Y) (bilinearTensorPresheafHom F G H μ)
+      H.property
+  exact (ConcreteCategory.congr_hom (NatTrans.congr_app h (op U)) (TensorProduct.tmul ℤ x y)).trans
+    (TensorProduct.lift.tmul _ _)
+
+/-- The cup product pairing of higher direct images as a morphism out of the tensor product
+`Rᵇf_*ℤ ⊗ Rᵈf_*ℤ`. -/
+def sheafCupMorphism {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ V : Opens X, ParacompactSpace V] (b d : ℕ) :
+    sheafTensor (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) (b)) (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) (d)) ⟶ (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) (b + d)) :=
+  sheafBilinearToHom _ _ _ (sheafCup f hLC I b d)
+
+/-- Equation (U) for the cup product morphism. -/
+theorem sheafCupMorphism_cohomologyUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ V : Opens X, ParacompactSpace V] (b d : ℕ)
+    (U : Opens Y) (x : (preCohomology f b).obj (op U))
+    (y : (preCohomology f d).obj (op U)) :
+    (sheafCupMorphism f hLC I b d).hom.app (op U)
+      ((tensorUnit (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) (b)) (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) (d))).app (op U)
+        (TensorProduct.tmul ℤ ((cohomologyUnit f hLC I b).app (op U) x)
+          ((cohomologyUnit f hLC I d).app (op U) y))) =
+    (cohomologyUnit f hLC I (b + d)).app (op U) (preCohomologyCup f b d U x y) := by
+  change (sheafBilinearToHom _ _ _ (sheafCup f hLC I b d)).hom.app _ _ = _
+  rw [sheafBilinearToHom_tmul]
+  exact sheafCup_cohomologyUnit f hLC I b d U x y
 
 end CategoryTheory.Sheaf.Leray.SingularComparison
