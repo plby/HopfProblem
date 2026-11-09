@@ -270,3 +270,16 @@ def nativeParabolicBasepoint : NativeParabolicCover :=
   RiemannSurface.pathCoverBase (regularMk nativeMarkingBasepoint)
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The based intermediate covering `q : E → ℍ°` is equivariant along `e : F₂ → Γ`. -/
+theorem nativeIntermediate_equivariant
+    (g : FreeGroup (Fin 2)) (v : NativeParabolicCover) :
+    PeriodConvention.regularIntermediate nativeMarkingBasepoint (g • v) =
+      nativeParabolicEndpoint g • PeriodConvention.regularIntermediate nativeMarkingBasepoint v :=
+  RiemannSurface.intermediate_equivariance regularMk isQuotientCoveringMap_regularMk
+    (regularMk nativeMarkingBasepoint) nativeMarkingBasepoint rfl
+    (nativeTraversalMarking.val g) v
+
+end Center.Native.Homology

@@ -6026,3 +6026,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeParabolicCovering
 #check @Center.Native.Homology.nativeParabolicBasepoint
 #print axioms Center.Native.Homology.nativeParabolicBasepoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09al) -/
+#check @Center.Native.Homology.nativeIntermediate_equivariant
+#print axioms Center.Native.Homology.nativeIntermediate_equivariant
