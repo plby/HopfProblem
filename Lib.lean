@@ -197,6 +197,7 @@ import Lib.Geometry.Complex.CompactOrbitSheet
 import Lib.Geometry.Complex.Conifold.LocalModel
 import Lib.Geometry.Complex.Conifold.Contraction
 import Lib.LinearAlgebra.TensorProduct.RightComplexification
+import Lib.Geometry.Complex.Conifold.Transport
 import Lib.Geometry.Complex.Toric.OrbitStrata
 import Lib.Geometry.Complex.PeriodPlane
 import Lib.Geometry.Complex.GraphNormalization

@@ -619,6 +619,17 @@ Proof-route notes:
   by at least `1` in an integral coordinate. It spans the real plane over `ℝ` by its real
   coordinates.
 
+### B30 — N30 → new `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE)
+
+Outputs (5): `idDiagonalExchange`, `idDiagonalExchange_expansion`, `idDiagonalExchange_coordinates`,
+`det_idDiagonalExchange`, `endomorphism_idDiagonalExchange`, registered in `Lib.lean`. Build:
+`Build completed successfully`. Signature comparison: 5/5 pass. `#print axioms`: within
+`[propext, Classical.choice, Quot.sound]` for all 5.
+
+Proof-route notes: entrywise computation (`fin_cases`, `field_simp`, `ring`) and
+`Matrix.det_fin_two_of`. Uniqueness of the coordinates of an endomorphism is the coordinate
+statement applied to its matrix.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

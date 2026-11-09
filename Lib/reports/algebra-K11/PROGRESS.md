@@ -45,10 +45,11 @@ Signature transcript (exact Lean of all 242 records):
 - B28F (N28fa–N28fc) → new `Lib/LinearAlgebra/TensorProduct/RightComplexification.lean` (FREE) — the "B28F" commit.
 - B28 (N28) → new `Center/Native/Complex/ConifoldCenter.lean` (CHARGED) — the "B28" commit.
 - B29 (N29a–N29k) → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED) — commits 521b1d1c, 9ca2f7bc and the "B29" commit.
+- B30 (N30) → new `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE) — the "B30" commit.
 
 ## In progress
 
-- B30 next.
+- B31 next.
 
 ## Next
 

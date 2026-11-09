@@ -18686,3 +18686,16 @@ is an evidence command rather than library content.
 #print axioms RightComplexification.tensorEvaluation_matrixUnit
 #check @RightComplexification.matrix_coordinates
 #print axioms RightComplexification.matrix_coordinates
+
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+
+#check @ComplexGeometry.Conifold.idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange
+#check @ComplexGeometry.Conifold.idDiagonalExchange_expansion
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange_expansion
+#check @ComplexGeometry.Conifold.idDiagonalExchange_coordinates
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange_coordinates
+#check @ComplexGeometry.Conifold.det_idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.det_idDiagonalExchange
+#check @ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
