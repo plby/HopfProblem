@@ -178,3 +178,13 @@ def nativeParabolicEndpoint : FreeGroup (Fin 2) →* Γ :=
   (PeriodConvention.regularEndpoint nativeMarkingBasepoint).comp nativeTraversalMarking.val.toMonoidHom
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The endpoint homomorphism `e : F₂ → Γ` is surjective: the regular locus is path connected. -/
+theorem nativeParabolicEndpoint_surjective : Function.Surjective nativeParabolicEndpoint :=
+  (RiemannSurface.endpoint_exact regularMk isQuotientCoveringMap_regularMk
+    (regularMk nativeMarkingBasepoint) nativeMarkingBasepoint rfl).1.comp
+    nativeTraversalMarking.val.surjective
+
+end Center.Native.Homology

@@ -6011,3 +6011,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09ah) -/
 #check @Center.Native.Homology.nativeParabolicEndpoint
 #print axioms Center.Native.Homology.nativeParabolicEndpoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aha) -/
+#check @Center.Native.Homology.nativeParabolicEndpoint_surjective
+#print axioms Center.Native.Homology.nativeParabolicEndpoint_surjective
