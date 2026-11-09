@@ -18690,3 +18690,15 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.transportSum_rightPairing
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism
+
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12) -/
+#check @AddEquiv.Parabolic.difference
+#print axioms AddEquiv.Parabolic.difference
+#check @AddEquiv.Parabolic.punctureLoop
+#print axioms AddEquiv.Parabolic.punctureLoop
+#check @AddEquiv.Parabolic.parabolicCocycles
+#print axioms AddEquiv.Parabolic.parabolicCocycles
+#check @AddEquiv.Parabolic.principalCocycle
+#print axioms AddEquiv.Parabolic.principalCocycle
+#check @AddEquiv.Parabolic.parabolicQuotient
+#print axioms AddEquiv.Parabolic.parabolicQuotient
