@@ -69,6 +69,7 @@ import Unused.Center.Native.ForwardMiddle
 import Unused.Center.Native.CuspFibre.NearbyChart
 import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
+import Unused.Center.Native.HomologyApplication
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -235,6 +236,14 @@ builds it explicitly with `lake build Unused`.
   `cuspChart_base`), of the native sector values (`nativeSectorValue_restrict`) and of the model
   tube homeomorphism (`modelTubeHomeo_val`), moved verbatim from the three files of the same names
   (same receipt).
+* `Unused.Center.Native.HomologyApplication`: 35 private declarations of
+  `Center.Native.HomologyApplication` left without a consumer by the reduced two-open data, the
+  lower slit piece first and the direct deck gauge — the dead plane-model and chart-disc lemmas
+  (disjointness of the chart discs, membership and monotonicity of the small discs, monotonicity
+  and disjointness of the sector overlaps), the upper-first gauge `1, a₁⁻¹, (a₁ a₂)⁻¹`, and the
+  reflected marking with the integral involution `J` and `∧² J`; moved verbatim, the private
+  helpers they read opened with `open private` (receipt
+  `Center/reports/native/HOMOLOGY-RECEIPTS-STAGE6.md`, "Parabolic rework").
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
