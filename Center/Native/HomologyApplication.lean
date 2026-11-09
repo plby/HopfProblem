@@ -131,3 +131,19 @@ theorem zeroInverseImageOpen_coe (V : Opens CompactBaseCat) :
   rfl
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- For `W ⊆ V`, restricting `f` to `f⁻¹ W` and including into `V` agrees with including
+`f⁻¹ W ⊆ f⁻¹ V` and restricting `f` there. -/
+theorem zeroInverseImage_restriction_square
+    (V W : Opens CompactBaseCat) (hWV : W ≤ V) :
+    (fun a : zeroInverseImageOpen W =>
+      (⟨toricProjection 0 (⟨a.val, hWV a.property⟩ : zeroInverseImageOpen V).val,
+        (⟨a.val, hWV a.property⟩ : zeroInverseImageOpen V).property⟩ : V)) =
+    (fun a : zeroInverseImageOpen W =>
+      (⟨(⟨toricProjection 0 a.val, a.property⟩ : W).val,
+        hWV (⟨toricProjection 0 a.val, a.property⟩ : W).property⟩ : V)) :=
+  rfl
+
+end Center.Native.Homology
