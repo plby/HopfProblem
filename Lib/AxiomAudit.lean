@@ -17481,3 +17481,28 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
 #check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
 #print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
+
+/-! ## `Lib.Geometry.Complex.LocalInverse` -/
+
+#check @ComplexGeometry.finiteTaylorOrder
+#print axioms ComplexGeometry.finiteTaylorOrder
+#check @ComplexGeometry.localHolomorphicInverse
+#print axioms ComplexGeometry.localHolomorphicInverse
+#check @ComplexGeometry.holomorphicImplicitGraph
+#print axioms ComplexGeometry.holomorphicImplicitGraph
+#check @ComplexGeometry.rouchClosedDisc
+#print axioms ComplexGeometry.rouchClosedDisc
+#check @ComplexGeometry.regularPatchZeroSet
+#print axioms ComplexGeometry.regularPatchZeroSet
+#check @ComplexGeometry.holomorphicConstantRank
+#print axioms ComplexGeometry.holomorphicConstantRank
+#check @ComplexGeometry.oneVariableInjectiveDerivative
+#print axioms ComplexGeometry.oneVariableInjectiveDerivative
+#check @ComplexGeometry.injectiveDerivativeEqualDimensions
+#print axioms ComplexGeometry.injectiveDerivativeEqualDimensions
+#check @ComplexGeometry.localBiholomorphicInstance
+#print axioms ComplexGeometry.localBiholomorphicInstance
+#check @ComplexGeometry.inverseActualImage
+#print axioms ComplexGeometry.inverseActualImage
+#check @ComplexGeometry.restrictComplexAtlas
+#print axioms ComplexGeometry.restrictComplexAtlas
