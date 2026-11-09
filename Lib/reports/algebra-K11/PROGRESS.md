@@ -57,11 +57,21 @@ Signature transcript (exact Lean of all 242 records):
 
 ## In progress
 
-- All boundaries B01–B36 done; final checks.
+- None. All boundaries B01–B36 delivered (returns below). Final checks of 2026-11-09 are green:
+  - `lake build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` passes.
+  - `lake build Solution S6Shortcuts S6 Challenge` passes.
+  - `git diff --check 83efa811 HEAD` is clean.
+  - The census check reports `ratchet PASS`.
+  - The isolation greps are clean.
+  - Closure of the native circuit: 118944 constants, 0 from Hopf.
+  - Closure of `nativeConifoldCertificate`: 96296 constants, 0 from Hopf, 0 from Shared.Proof.LCP
+    and 0 from Unused.
+  - Commit be10b38dc adds the missing `import Center.Native.Complex.ConifoldCenter` to
+    `Center/Proof/AxiomAudit.lean`. The B28–B36 probes now build.
 
 ## Next
 
-- B04 … B36 in ledger §3 order.
+- Stage 5 decisions on the returns.
 
 Signature checks of Center boundaries: drop the transcript's `ConifoldEdgeInterfaceCheck.` prefix
 in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
