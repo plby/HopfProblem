@@ -718,4 +718,240 @@ theorem sectionAugmentation_isIso {X : TopCat.{u}} (J : CochainComplex (TopCat.S
     rw [totalComplex_d] at hw
     exact exists_eq_of_augmentation_eq_totalDifferential J hinjective U q x w hw
 
+/-! ## The comparison with the sections of a resolution -/
+
+/-- Change of coefficients of total complexes is functorial. -/
+theorem totalCoefficientMap_comp {X : TopCat.{u}}
+    {K L M : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (g : K ⟶ L) (h : L ⟶ M)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    totalCoefficientMap (g ≫ h) U = totalCoefficientMap g U ≫ totalCoefficientMap h U := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply AddCommGrpCat.hom_ext
+  apply DirectSum.addHom_ext'
+  intro a
+  refine AddMonoidHom.ext fun z => ?_
+  change (totalCoefficientMap (g ≫ h) U).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family (K.X (n - i)) i) a z) =
+    (totalCoefficientMap h U).f n ((totalCoefficientMap g U).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family (K.X (n - i)) i) a z))
+  rw [totalCoefficientMap_component, totalCoefficientMap_component, totalCoefficientMap_component]
+  rfl
+
+/-- Refinement maps of total complexes commute with change of coefficients. -/
+theorem refinementMap_totalCoefficientMap {X : TopCat.{u}}
+    {K L : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ} (g : K ⟶ L)
+    {U V : TopologicalSpace.OpenCover.SetOpenCover X}
+    (r : TopologicalSpace.OpenCover.Refinement V.family U.family) :
+    refinementMap r K ≫ totalCoefficientMap g V = totalCoefficientMap g U ≫ refinementMap r L := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply AddCommGrpCat.hom_ext
+  apply DirectSum.addHom_ext'
+  intro a
+  refine AddMonoidHom.ext fun z => ?_
+  change (totalCoefficientMap g V).f n ((refinementMap r K).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family (K.X (n - i)) i) a z)) =
+    (refinementMap r L).f n ((totalCoefficientMap g U).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family (K.X (n - i)) i) a z))
+  rw [refinementMap_component, totalCoefficientMap_component, totalCoefficientMap_component,
+    refinementMap_component]
+  exact congrArg (DirectSum.of (fun i : ℕ => cochains V.family (L.X (n - i)) i) a)
+    (congrArg (fun φ : cochains U.family (K.X (n - a)) a →+ cochains V.family (L.X (n - a)) a => φ z)
+      (refine_coefficientMap r (K.X (n - a)) a (L.X (n - a)) (g.f (n - a)))).symm
+
+/-- Pullback along a refinement commutes with the transport of cochains along an equality of
+degrees. -/
+private theorem refine_degreeCast_zero {X : TopCat.{u}} {ι κ : Type u} {U : ι → Opens X}
+    {V : κ → Opens X} (r : TopologicalSpace.OpenCover.Refinement V U)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (a : ℕ) {i j : ℤ} (h : i = j)
+    (z : cochains U (K.X i) a) :
+    refine r (K.X j) a (degreeCast U K a h z) = degreeCast V K a h (refine r (K.X i) a z) := by
+  subst h
+  rfl
+
+/-- Refinement of the augmentation of one cover is the augmentation of the refining cover. -/
+theorem sectionAugmentation_refinementMap {X : TopCat.{u}}
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)
+    {U V : TopologicalSpace.OpenCover.SetOpenCover X}
+    (r : TopologicalSpace.OpenCover.Refinement V.family U.family) :
+    sectionAugmentation J U ≫ refinementMap r (underlyingComplex J) = sectionAugmentation J V := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun x => ?_
+  change (refinementMap r (underlyingComplex J)).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family ((underlyingComplex J).X (n - i)) i) 0
+      (degreeCast U.family (underlyingComplex J) 0 (sub_zero n).symm
+        (sectionRestriction U.family (J.X n).obj x))) =
+    DirectSum.of (fun i : ℕ => cochains V.family ((underlyingComplex J).X (n - i)) i) 0
+      (degreeCast V.family (underlyingComplex J) 0 (sub_zero n).symm
+        (sectionRestriction V.family (J.X n).obj x))
+  rw [refinementMap_component]
+  refine congrArg (DirectSum.of _ 0)
+    ((refine_degreeCast_zero r (underlyingComplex J) 0 (sub_zero n).symm _).trans ?_)
+  refine congrArg _ ?_
+  funext i
+  exact map_map_apply' (J.X n).obj _ _ _ x
+
+/-- The augmentation is natural in the complex of sheaves. -/
+theorem sectionAugmentation_naturality {X : TopCat.{u}}
+    {J J' : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ} (φ : J ⟶ J')
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    sectionAugmentation J U ≫ totalCoefficientMap
+        (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) U =
+      sectionsIntegerMap φ ⊤ ≫ sectionAugmentation J' U := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply AddCommGrpCat.hom_ext
+  refine AddMonoidHom.ext fun x => ?_
+  change (totalCoefficientMap _ U).f n
+      (DirectSum.of (fun i : ℕ => cochains U.family ((underlyingComplex J).X (n - i)) i) 0
+      (degreeCast U.family (underlyingComplex J) 0 (sub_zero n).symm
+        (sectionRestriction U.family (J.X n).obj x))) =
+    DirectSum.of (fun i : ℕ => cochains U.family ((underlyingComplex J').X (n - i)) i) 0
+      (degreeCast U.family (underlyingComplex J') 0 (sub_zero n).symm
+        (sectionRestriction U.family (J'.X n).obj ((φ.f n).hom.app (op ⊤) x)))
+  refine (totalCoefficientMap_component _ U n 0 _).trans ?_
+  refine congrArg (DirectSum.of _ 0)
+    ((coefficientMap_degreeCast U.family _ 0 (sub_zero n).symm _).trans ?_)
+  exact congrArg _ (coefficientMap_sectionRestriction U.family (φ.f n).hom x)
+
+/-- The comparison on one cover: the map on total cohomology induced by `g ∘ η_K`, followed by the
+inverse of the augmentation isomorphism of the injective resolution. -/
+def coverComparison {X : TopCat.{u}} (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J)
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ) (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    (totalComplex U.family K).homology n ⟶ (sectionsIntegerComplex J ⊤).homology n :=
+  HomologicalComplex.homologyMap
+      (totalCoefficientMap
+        (sheafificationUnit K ≫
+          ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g) U) n ≫
+    @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) n)
+      (sectionAugmentation_isIso J Jbound hJbound hinjective U n)
+
+/-- The comparisons on the covers are compatible with the refinement maps. -/
+theorem coverComparison_naturality {X : TopCat.{u}}
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J)
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ)
+    {U V : TopologicalSpace.OpenCover.SetOpenCover X}
+    (r : TopologicalSpace.OpenCover.Refinement V.family U.family) :
+    HomologicalComplex.homologyMap (refinementMap r K) n ≫
+        coverComparison K J g Jbound hJbound hinjective n V =
+      coverComparison K J g Jbound hJbound hinjective n U := by
+  have := sectionAugmentation_isIso J Jbound hJbound hinjective U n
+  have := sectionAugmentation_isIso J Jbound hJbound hinjective V n
+  have haug : HomologicalComplex.homologyMap (sectionAugmentation J U) n ≫
+      HomologicalComplex.homologyMap (refinementMap r (underlyingComplex J)) n =
+        HomologicalComplex.homologyMap (sectionAugmentation J V) n := by
+    rw [← HomologicalComplex.homologyMap_comp, sectionAugmentation_refinementMap]
+  have hinv : HomologicalComplex.homologyMap (refinementMap r (underlyingComplex J)) n ≫
+      inv (HomologicalComplex.homologyMap (sectionAugmentation J V) n) =
+        inv (HomologicalComplex.homologyMap (sectionAugmentation J U) n) := by
+    rw [IsIso.comp_inv_eq, IsIso.eq_inv_comp]
+    exact haug
+  unfold coverComparison
+  rw [← Category.assoc, ← HomologicalComplex.homologyMap_comp, refinementMap_totalCoefficientMap,
+    HomologicalComplex.homologyMap_comp, Category.assoc]
+  exact congrArg (fun t => _ ≫ t) hinv
+
+/-- The comparison cocone on the refinement system. -/
+def coverComparisonCocone {X : TopCat.{u}}
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J)
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ) : Cocone (cohomologySystem K n) where
+  pt := (sectionsIntegerComplex J ⊤).homology n
+  ι :=
+    { app := fun U => coverComparison K J g Jbound hJbound hinjective n U
+      naturality := fun U V f => by
+        exact (coverComparison_naturality K J g Jbound hJbound hinjective n _).trans
+          (Category.comp_id _).symm }
+
+set_option linter.unusedVariables false in
+/-- The comparison `λ_K : H^n_ref(K) → H^n(Γ(X, J))` of refined total Čech cohomology with the
+cohomology of the sections of a bounded below injective resolution `g : K^sh → J`, induced on each
+cover by `H^n(aug_J)⁻¹ ∘ H^n(C(𝒰, g η_K))`. -/
+def totalComparison {X : TopCat.{u}} [CompactSpace X] [T2Space X] (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (bound : ℤ) (hbound : ∀ n, n < bound → IsZero (K.X n))
+    (hreduced : ∀ n, IsZero ((K.X n).obj (op ⊥)))
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J) [QuasiIso g]
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ) :
+    refinedTotalCohomology K n ⟶ (sectionsIntegerComplex J ⊤).homology n :=
+  colimit.desc (cohomologySystem K n) (coverComparisonCocone K J g Jbound hJbound hinjective n)
+
+/-- On one cover the comparison is `H^n(aug_J)⁻¹ ∘ H^n(C(𝒰, g η_K))`. -/
+theorem totalComparison_on_cover {X : TopCat.{u}} [CompactSpace X] [T2Space X] (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (bound : ℤ) (hbound : ∀ n, n < bound → IsZero (K.X n))
+    (hreduced : ∀ n, IsZero ((K.X n).obj (op ⊥)))
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J) [QuasiIso g]
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    toRefinedTotal K n U ≫ totalComparison K bound hbound hreduced J g Jbound hJbound hinjective n =
+      HomologicalComplex.homologyMap
+        (totalCoefficientMap
+          (sheafificationUnit K ≫
+            ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g) U) n ≫
+      @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) n) (sectionAugmentation_isIso J Jbound hJbound hinjective U n) :=
+  colimit.ι_desc _ _
+
+/-- A comparison of resolutions under `K^sh` intertwines the two comparisons. -/
+theorem totalComparison_independent {X : TopCat.{u}} [CompactSpace X] [T2Space X] (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ)
+    (bound : ℤ) (hbound : ∀ n, n < bound → IsZero (K.X n))
+    (hreduced : ∀ n, IsZero ((K.X n).obj (op ⊥)))
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g : sheafifiedComplex K ⟶ J) [QuasiIso g]
+    (Jbound : ℤ) (hJbound : ∀ n, n < Jbound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (n : ℤ)
+    (J' : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (g' : sheafifiedComplex K ⟶ J') [QuasiIso g']
+    (J'bound : ℤ) (hJ'bound : ∀ i, i < J'bound → IsZero (J'.X i))
+    (hinjective' : ∀ i, Injective (J'.X i))
+    (φ : J ⟶ J') (hφ : g ≫ φ = g') :
+    totalComparison K bound hbound hreduced J g Jbound hJbound hinjective n ≫
+      HomologicalComplex.homologyMap (sectionsIntegerMap φ ⊤) n =
+        totalComparison K bound hbound hreduced J' g' J'bound hJ'bound hinjective' n := by
+  apply colimit.hom_ext
+  intro U
+  change toRefinedTotal K n U ≫ _ ≫ _ = toRefinedTotal K n U ≫ _
+  rw [← Category.assoc, totalComparison_on_cover, totalComparison_on_cover]
+  have hnat : HomologicalComplex.homologyMap (sectionAugmentation J U) n ≫
+      HomologicalComplex.homologyMap (totalCoefficientMap
+        (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) U) n =
+      HomologicalComplex.homologyMap (sectionsIntegerMap φ ⊤) n ≫
+        HomologicalComplex.homologyMap (sectionAugmentation J' U) n := by
+    exact (HomologicalComplex.homologyMap_comp _ _ n).symm.trans
+      ((congrArg (fun ψ => HomologicalComplex.homologyMap ψ n)
+        (sectionAugmentation_naturality φ U)).trans (HomologicalComplex.homologyMap_comp _ _ n))
+  have hinv : @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J U) n)
+        (sectionAugmentation_isIso J Jbound hJbound hinjective U n) ≫
+      HomologicalComplex.homologyMap (sectionsIntegerMap φ ⊤) n =
+        HomologicalComplex.homologyMap (totalCoefficientMap
+          (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) U) n ≫
+        @CategoryTheory.inv _ _ _ _ (HomologicalComplex.homologyMap (sectionAugmentation J' U) n)
+          (sectionAugmentation_isIso J' J'bound hJ'bound hinjective' U n) := by
+    have hJ : IsIso (HomologicalComplex.homologyMap (sectionAugmentation J U) n) :=
+      sectionAugmentation_isIso J Jbound hJbound hinjective U n
+    apply (cancel_epi (HomologicalComplex.homologyMap (sectionAugmentation J U) n)).mp
+    rw [IsIso.hom_inv_id_assoc]
+    have h2 := congrArg (fun t => t ≫ @CategoryTheory.inv _ _ _ _
+      (HomologicalComplex.homologyMap (sectionAugmentation J' U) n)
+      (sectionAugmentation_isIso J' J'bound hJ'bound hinjective' U n)) hnat
+    simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at h2
+    exact h2.symm
+  have hcomp : totalCoefficientMap (sheafificationUnit K ≫
+        ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g) U ≫
+      totalCoefficientMap
+        (((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) U =
+      totalCoefficientMap (sheafificationUnit K ≫
+        ((TopCat.Sheaf.forget AddCommGrpCat.{u} X).mapHomologicalComplex (ComplexShape.up ℤ)).map g') U := by
+    rw [← totalCoefficientMap_comp, ← hφ, Functor.map_comp]
+    exact congrArg (fun ψ => totalCoefficientMap ψ U) (Category.assoc _ _ _)
+  exact (congrArg (fun t => _ ≫ t) hinv).trans ((Category.assoc _ _ _).symm.trans
+    ((congrArg (fun t => t ≫ _) (HomologicalComplex.homologyMap_comp _ _ n).symm).trans
+      (congrArg (fun t => HomologicalComplex.homologyMap t n ≫ _) hcomp)))
+
 end TopologicalSpace.OpenCover.FullCech

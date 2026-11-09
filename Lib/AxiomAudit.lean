@@ -17584,6 +17584,26 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.exists_eq_of_augmentation_eq_totalDifferential
 #check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_isIso
 #print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_isIso
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_comp
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_totalCoefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_totalCoefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_refinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_refinementMap
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_naturality
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_naturality
+#check @TopologicalSpace.OpenCover.FullCech.coverComparison
+#print axioms TopologicalSpace.OpenCover.FullCech.coverComparison
+#check @TopologicalSpace.OpenCover.FullCech.coverComparison_naturality
+#print axioms TopologicalSpace.OpenCover.FullCech.coverComparison_naturality
+#check @TopologicalSpace.OpenCover.FullCech.coverComparisonCocone
+#print axioms TopologicalSpace.OpenCover.FullCech.coverComparisonCocone
+#check @TopologicalSpace.OpenCover.FullCech.totalComparison
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComparison
+#check @TopologicalSpace.OpenCover.FullCech.totalComparison_on_cover
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_on_cover
+#check @TopologicalSpace.OpenCover.FullCech.totalComparison_independent
+#print axioms TopologicalSpace.OpenCover.FullCech.totalComparison_independent
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
