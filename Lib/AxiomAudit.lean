@@ -18884,3 +18884,28 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.coefficientMap
 #check @AlgebraicTopology.SingularCochains.coefficientIso
 #print axioms AlgebraicTopology.SingularCochains.coefficientIso
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCupProduct`, `Lib.AlgebraicTopology.SingularCohomology.Torus` (forward-page N20b) -/
+#check @PeriodTorusHigherHomology.periodCup
+#print axioms PeriodTorusHigherHomology.periodCup
+#check @PeriodTorusHigherHomology.periodCup_succ
+#print axioms PeriodTorusHigherHomology.periodCup_succ
+#check @PeriodTorusHigherHomology.periodCup_zero
+#print axioms PeriodTorusHigherHomology.periodCup_zero
+#check @PeriodTorusHigherHomology.exteriorCohomology
+#print axioms PeriodTorusHigherHomology.exteriorCohomology
+#check @PeriodTorusHigherHomology.exteriorCohomology_ιMulti
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_ιMulti
+#check @PeriodTorusHigherHomology.exteriorCohomology_cup
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_cup
+#check @PeriodTorusHigherHomology.exteriorCohomology_natural
+#print axioms PeriodTorusHigherHomology.exteriorCohomology_natural
+#check @PeriodTorusHigherHomology.cohomologyGRing
+#print axioms PeriodTorusHigherHomology.cohomologyGRing
+#check @PeriodTorusHigherHomology.gradedExteriorCohomology
+#print axioms PeriodTorusHigherHomology.gradedExteriorCohomology
+#check @PeriodTorusHigherHomology.gradedExteriorCohomology_component
+#print axioms PeriodTorusHigherHomology.gradedExteriorCohomology_component
+#check @PeriodTorusHigherHomology.exteriorAlgebraCohomology
+#print axioms PeriodTorusHigherHomology.exteriorAlgebraCohomology
+#check @PeriodTorusHigherHomology.gradedCohomology_mul_components
+#print axioms PeriodTorusHigherHomology.gradedCohomology_mul_components

@@ -777,6 +777,8 @@ import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 import Lib.AlgebraicTopology.SingularCochains.TorusCup
 import Lib.AlgebraicTopology.SingularCochains.CoefficientIso
+import Lib.AlgebraicTopology.SingularCochains.TorusCupProduct
+import Lib.AlgebraicTopology.SingularCohomology.Torus
 import Lib.Topology.Sheaves.SingularCochainSheaf.LocalExactPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.OpenRestriction
 import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
