@@ -1178,3 +1178,80 @@ end ScalarIso
 
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+/-- An equivariant additive isomorphism of coefficients gives an isomorphism of local systems. -/
+def coefficientIso {M N : Type} [AddCommGroup M] [AddCommGroup N] [DistribMulAction G M] [DistribMulAction G N]
+    (a : M ≃+ N) (ha : ∀ g : G, ∀ m : M, a (g • m) = g • a m) :
+    associatedSheaf (M := M) p hp ≅ associatedSheaf (M := N) p hp where
+  hom := coefficientHom p hp a.toAddMonoidHom ha
+  inv := coefficientHom p hp a.symm.toAddMonoidHom (fun g n => by
+    apply a.injective
+    rw [AddEquiv.coe_toAddMonoidHom, AddEquiv.apply_symm_apply, ha, AddEquiv.apply_symm_apply])
+  hom_inv_id := by
+    apply ObjectProperty.hom_ext
+    ext U s
+    apply Subtype.ext
+    exact LocallyConstant.ext fun e => a.symm_apply_apply _
+  inv_hom_id := by
+    apply ObjectProperty.hom_ext
+    ext U s
+    apply Subtype.ext
+    exact LocallyConstant.ext fun e => a.apply_symm_apply _
+
+theorem coefficientIso_value {M N : Type} [AddCommGroup M] [AddCommGroup N] [DistribMulAction G M]
+    [DistribMulAction G N] (a : M ≃+ N) (ha : ∀ g : G, ∀ m : M, a (g • m) = g • a m)
+    (U : Opens B) (s : equivariantSections (M := M) p hp U) (e : LiftedOpen p U) :
+    (((coefficientIso p hp a ha).hom.hom.app (op U) s).val e) = a (s.val e) := rfl
+
+end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+theorem complexifiedEquiv_symm_tmul {U : Type} [AddCommGroup U] [Module ℤ U] (f : U ≃ₗ[ℤ] U) (u : U) (z : ℂ) :
+    (complexifiedEquiv f).symm (u ⊗ₜ[ℤ] z) = f.symm u ⊗ₜ[ℤ] z := by
+  rw [LinearEquiv.symm_apply_eq, complexifiedEquiv_tmul, f.apply_symm_apply]
+
+theorem extendedDual_equivariant {U : Type} [AddCommGroup U] [Module ℤ U] [Module.Free ℤ U] [Module.Finite ℤ U]
+    (ρ : G →* (U ≃ₗ[ℤ] U)) (g : G) (x : RightComplex (Module.Dual ℤ U)) :
+    extendedDualEquiv (complexifiedRepresentation (dualRepresentation ρ) g x) =
+      complexDualRepresentation (complexifiedRepresentation ρ) g (extendedDualEquiv x) := by
+  induction x using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul l z =>
+    refine LinearMap.ext fun y => ?_
+    induction y using TensorProduct.induction_on with
+    | zero => rw [map_zero, map_zero]
+    | tmul u w =>
+      rw [complexifiedRepresentation_value, extendedDualEquiv_value, complexDualRepresentation_value]
+      show _ = extendedDualEquiv (l ⊗ₜ[ℤ] z) ((complexifiedEquiv (ρ g)).symm (u ⊗ₜ[ℤ] w))
+      rw [complexifiedEquiv_symm_tmul, extendedDualEquiv_value, dualRepresentation_apply]
+    | add y y' hy hy' => rw [map_add, map_add, hy, hy']
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
+
+/-- The scalar extension of the dual local system is the dual of the complexification. -/
+def dualScalarSheafIso {U : Type} [AddCommGroup U] [Module ℤ U] [Module.Free ℤ U] [Module.Finite ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U)) :
+    tensorSheaf (representationSheaf p hp (dualRepresentation ρ)) (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)) ≅
+      representationSheaf p hp (complexDualRepresentation (complexifiedRepresentation ρ)) :=
+  scalarSheafIso p hp (dualRepresentation ρ) ≪≫
+    (letI := representationAction (complexifiedRepresentation (dualRepresentation ρ))
+     letI := representationAction (complexDualRepresentation (complexifiedRepresentation ρ))
+     coefficientIso p hp (extendedDualEquiv (U := U)).toAddEquiv (extendedDual_equivariant ρ))
+
+theorem dualScalarSheafIso_value {U : Type} [AddCommGroup U] [Module ℤ U] [Module.Free ℤ U] [Module.Finite ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U))
+    (V : Opens B) (l : (representationSheaf p hp (dualRepresentation ρ)).presheaf.obj (op V))
+    (z : (TopCat.ConstantSheaf.sheaf (TopCat.of B) (AddCommGrpCat.of ℂ)).presheaf.obj (op V)) (e : LiftedOpen p V) :
+    (((dualScalarSheafIso p hp ρ).hom.hom.app (op V) (tensorSection _ _ V l z)).val e) =
+      extendedDualEquiv (l.val e ⊗ₜ[ℤ] TopCat.ConstantSheaf.sectionValue (X := TopCat.of B) (A := AddCommGrpCat.of ℂ) V z
+        ⟨p e.val,e.property⟩) := by
+  show extendedDualEquiv (((scalarSheafIso p hp (dualRepresentation ρ)).hom.hom.app (op V) (tensorSection _ _ V l z)).val e) = _
+  rw [scalarSheafIso_value]
+
+end PrincipalCoverLocalSystem
