@@ -39,8 +39,9 @@ Signature transcript (exact Lean of all 242 records):
 - B23 in progress in `Lib/Geometry/Complex/Conifold/Contraction.lean`: N23a (presheaf, sheaf
   condition by unique gluing, evaluation, unit criterion, local rings, `collapseEvaluated`),
   N23b (`collapseNodeIso`), N23c (`collapseExteriorIso`), N23e (`collapseHolomorphic`), N23f, N23i
-  done and committed (WIP commit "B23 part 1"); remaining N23d (reduced analytic), N23g (singular
-  locus), N23h (uniqueness). Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+  done and committed (WIP commits "B23 part 1/2"); N23d (reduced analytic) and N23g (singular locus)
+  done in part 2 with generic restriction tools (`restrictRestrictIso`, `subsetRestrictIso`,
+  `smooth_restrict`, `HasZeroModelAt`, `manifoldChartIso`); remaining N23h (uniqueness). Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next

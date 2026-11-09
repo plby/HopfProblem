@@ -1331,3 +1331,401 @@ theorem collapseExteriorIso_base (K : Neighborhood E M) (x : exterior K) :
     (collapseExteriorIso K).iso.hom.base x = exteriorHomeomorph K x := rfl
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section RestrictTools
+
+variable {A : EvaluatedSpace}
+
+/-- The image in `A` of an open subset of a restriction of `A`. -/
+abbrev restrictImage (V : Opens A.Space) (U : Opens (A.restrict V).Space) : Opens A.Space :=
+  (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+    (V.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap).obj U
+
+/-- A restriction of a restriction is homeomorphic to the restriction to the image. -/
+def restrictRestrictHomeo (V : Opens A.Space) (U : Opens (A.restrict V).Space) :
+    ((A.restrict V).restrict U).Space ≃ₜ (A.restrict (restrictImage V U)).Space where
+  toFun x := ⟨x.val.val, x.val, x.property, rfl⟩
+  invFun y := ⟨⟨y.val, by obtain ⟨u, -, hu⟩ := y.property; rw [← hu]; exact u.property⟩, by
+    obtain ⟨u, hu, hu'⟩ := y.property
+    have : (⟨y.val, by rw [← hu']; exact u.property⟩ : V) = u := Subtype.ext hu'.symm
+    rw [this]; exact hu⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val
+
+/-- A restriction of a restriction is the restriction to the image. -/
+def restrictRestrictIso (m : FunctionModel A) (V : Opens A.Space) (U : Opens (A.restrict V).Space) :
+    EvaluatedIso ((A.restrict V).restrict U) (A.restrict (restrictImage V U)) := by
+  let h := restrictRestrictHomeo V U
+  refine EvaluatedIso.ofModels (restrictModel (restrictModel m V) U) (restrictModel m (restrictImage V U)) h ?_ ?_
+  · intro W s
+    have hle : (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        (V.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap).obj
+        ((IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        (U.isOpen.isOpenEmbedding_subtypeVal (X := (A.restrict V).Space)).isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)) ≤
+        (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((restrictImage V U).isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap).obj W := by
+      rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩
+      exact ⟨h u, hu, rfl⟩
+    refine ⟨A.ringed.presheaf.map (homOfLE hle).op s, ?_⟩
+    funext y
+    exact congrFun (m.restrict (homOfLE hle) s) ⟨y.val.val.val, _⟩
+  · intro W t
+    have hle : (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((restrictImage V U).isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap).obj W ≤
+        (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        (V.isOpen.isOpenEmbedding_subtypeVal (X := A.Space)).isOpenMap).obj
+        ((IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        (U.isOpen.isOpenEmbedding_subtypeVal (X := (A.restrict V).Space)).isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)) := by
+      rintro _ ⟨z, hz, rfl⟩
+      refine ⟨(h.symm z).val, ⟨h.symm z, ?_, rfl⟩, rfl⟩
+      show h (h.symm z) ∈ W
+      exact cast (congrArg (· ∈ W) (h.apply_symm_apply z).symm) hz
+    refine ⟨A.ringed.presheaf.map (homOfLE hle).op t, ?_⟩
+    funext y
+    exact (congrFun (m.restrict (homOfLE hle) t) ⟨y.val.val.val, _⟩).symm
+
+theorem restrictRestrictIso_base (m : FunctionModel A) (V : Opens A.Space) (U : Opens (A.restrict V).Space)
+    (x : ((A.restrict V).restrict U).Space) :
+    ((restrictRestrictIso m V U).iso.hom.base x).val = x.val.val := rfl
+
+/-- Restrictions to equal open subsets are isomorphic. -/
+def restrictEqIso (m : FunctionModel A) {U U' : Opens A.Space} (h : U = U') :
+    EvaluatedIso (A.restrict U) (A.restrict U') := by
+  subst h
+  exact EvaluatedIso.ofModels (restrictModel m U) (restrictModel m U) (Homeomorph.refl _)
+    (fun _ s => ⟨s, rfl⟩) (fun _ t => ⟨t, rfl⟩)
+
+theorem smooth_of_restrict (m : FunctionModel A) {V : Opens A.Space} {d : ℕ} {x : (A.restrict V).Space}
+    (h : ReducedAnalytic.Smooth (A.restrict V) d x) : ReducedAnalytic.Smooth A d x.val := by
+  obtain ⟨U, hxU, Ω, ⟨f⟩⟩ := h
+  exact ⟨restrictImage V U, ⟨x, hxU, rfl⟩, Ω, ⟨(restrictRestrictIso m V U).symm.trans f⟩⟩
+
+end RestrictTools
+
+section SubsetTools
+
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+
+/-- The points of an open subset of a subset. -/
+def subsetImage (S : Set F) (V : Opens (evaluatedSubset S).Space) : Set F :=
+  (Subtype.val : S → F) '' (V : Set (evaluatedSubset S).Space)
+
+/-- An open subset of a subset, as a subset. -/
+def subsetRestrictHomeo (S : Set F) (V : Opens (evaluatedSubset S).Space) :
+    ((evaluatedSubset S).restrict V).Space ≃ₜ (evaluatedSubset (subsetImage S V)).Space where
+  toFun x := ⟨x.val.val, x.val, x.property, rfl⟩
+  invFun y := ⟨⟨y.val, by obtain ⟨u, -, hu⟩ := y.property; rw [← hu]; exact u.property⟩, by
+    obtain ⟨u, hu, hu'⟩ := y.property
+    have : (⟨y.val, by rw [← hu']; exact u.property⟩ : S) = u := Subtype.ext hu'.symm
+    rw [this]; exact hu⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.comp continuous_subtype_val
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val
+
+/-- The restriction of a subset to an open subset is the smaller subset. -/
+def subsetRestrictIso (S : Set F) (V : Opens (evaluatedSubset S).Space) :
+    EvaluatedIso ((evaluatedSubset S).restrict V) (evaluatedSubset (subsetImage S V)) := by
+  let h := subsetRestrictHomeo S V
+  refine EvaluatedIso.ofModels (restrictModel (subsetModel S) V) (subsetModel _) h ?_ ?_
+  · intro W s
+    let Q : Opens S := (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (V.isOpen.isOpenEmbedding_subtypeVal (X := (evaluatedSubset S).Space)).isOpenMap).obj
+      ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    have hpt : ∀ x : Q, ∃ hx : x.val.val ∈ subsetImage S V, (⟨x.val.val, hx⟩ : subsetImage S V) ∈ W :=
+      fun x => by
+        obtain ⟨v, hv, hvx⟩ := x.property
+        have hvx' : v.val.val = x.val.val := congrArg (fun q : S => q.val) hvx
+        refine ⟨⟨v.val, v.property, hvx'⟩, ?_⟩
+        have : h v = ⟨x.val.val, ⟨v.val, v.property, hvx'⟩⟩ := Subtype.ext hvx'
+        rw [← this]; exact hv
+    let s' : sectionRing (subsetImage S V) W := s
+    refine ⟨⟨fun x => s'.val ⟨⟨x.val.val, (hpt x).1⟩, (hpt x).2⟩, fun x => ?_⟩, rfl⟩
+    obtain ⟨W₀, hW₀, hxW₀, g, hg, he⟩ := s'.property ⟨⟨x.val.val, (hpt x).1⟩, (hpt x).2⟩
+    exact ⟨W₀, hW₀, hxW₀, g, hg, fun y hy => he ⟨⟨y.val.val, (hpt y).1⟩, (hpt y).2⟩ hy⟩
+  · intro W t
+    let Q : Opens S := (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (V.isOpen.isOpenEmbedding_subtypeVal (X := (evaluatedSubset S).Space)).isOpenMap).obj
+      ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    have hqt : ∀ w : W, ∃ hw : w.val.val ∈ S, (⟨w.val.val, hw⟩ : S) ∈ Q := fun w => by
+      obtain ⟨u, hu, hu'⟩ := w.val.property
+      refine ⟨hu' ▸ u.property, (h.symm w.val), ?_, ?_⟩
+      · show h (h.symm w.val) ∈ W
+        exact cast (congrArg (· ∈ W) (h.apply_symm_apply w.val).symm) w.property
+      · rfl
+    let t' : sectionRing S Q := t
+    refine ⟨⟨fun w => t'.val ⟨⟨w.val.val, (hqt w).1⟩, (hqt w).2⟩, fun w => ?_⟩, rfl⟩
+    obtain ⟨W₀, hW₀, hwW₀, g, hg, he⟩ := t'.property ⟨⟨w.val.val, (hqt w).1⟩, (hqt w).2⟩
+    exact ⟨W₀, hW₀, hwW₀, g, hg, fun w' hw' => he ⟨⟨w'.val.val, (hqt w').1⟩, (hqt w').2⟩ hw'⟩
+
+theorem subsetRestrictIso_base (S : Set F) (V : Opens (evaluatedSubset S).Space)
+    (x : ((evaluatedSubset S).restrict V).Space) :
+    ((subsetRestrictIso S V).iso.hom.base x).val = x.val.val := rfl
+
+end SubsetTools
+
+section SmoothRestrict
+
+variable {A : EvaluatedSpace}
+
+theorem smooth_restrict (m : FunctionModel A) {V : Opens A.Space} {d : ℕ} {x : A.Space} (hxV : x ∈ V)
+    (h : ReducedAnalytic.Smooth A d x) : ReducedAnalytic.Smooth (A.restrict V) d ⟨x, hxV⟩ := by
+  obtain ⟨U, hxU, Ω, ⟨f⟩⟩ := h
+  let U' : Opens (A.restrict V).Space := ⟨{y | y.val ∈ U}, U.isOpen.preimage continuous_subtype_val⟩
+  let V' : Opens (A.restrict U).Space := ⟨{y | y.val ∈ V}, V.isOpen.preimage continuous_subtype_val⟩
+  have heq : restrictImage V U' = restrictImage U V' := by
+    ext a
+    constructor
+    · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y.val, hy⟩, y.property, rfl⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y.val, hy⟩, y.property, rfl⟩
+  let e4 := f.symm.restrictModels (subsetModel _) (restrictModel m U) V'
+  let V'' := (Opens.map f.symm.iso.hom.base).obj V'
+  let Ω'' : Opens (Fin d → ℂ) := ⟨subsetImage (Ω : Set (Fin d → ℂ)) V'', Ω.isOpen.isOpenMap_subtype_val _ V''.isOpen⟩
+  exact ⟨U', hxU, Ω'', ⟨(restrictRestrictIso m V U').trans ((restrictEqIso m heq).trans
+    ((restrictRestrictIso m U V').symm.trans (e4.symm.trans (subsetRestrictIso _ V''))))⟩⟩
+
+end SmoothRestrict
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section ManifoldChart
+
+variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+  {N : Type} [TopologicalSpace N]
+
+/-- A chart domain of a complex manifold is isomorphic to the chart image. -/
+def manifoldChartIso (a : Atlas F N) (p : N) :
+    letI := a.charts
+    EvaluatedIso ((manifoldEvaluated a).restrict ⟨(chartAt F p).source, (chartAt F p).open_source⟩)
+      (evaluatedSubset (chartAt F p).target) := by
+  classical
+  letI := a.charts
+  haveI := a.manifold
+  let c := chartAt F p
+  let O : Opens N := ⟨c.source, c.open_source⟩
+  let Ω₀ : Opens F := ⟨c.target, c.open_target⟩
+  let h : ((manifoldEvaluated a).restrict O).Space ≃ₜ (evaluatedSubset (c.target)).Space := c.toHomeomorphSourceTarget
+  refine EvaluatedIso.ofModels (restrictModel (manifoldModel a) O) (subsetModel _) h ?_ ?_
+  · intro V s
+    let X : Opens N := (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (O.isOpen.isOpenEmbedding_subtypeVal (X := (manifoldEvaluated a).Space)).isOpenMap).obj
+      ((Opens.map (TopCat.isoOfHomeo h).hom).obj V)
+    have hX : ∀ y : X, ∃ hy : y.val ∈ c.source, (⟨c y.val, c.map_source hy⟩ : Ω₀) ∈ V := fun y => by
+      obtain ⟨u, hu, huy⟩ := y.property
+      have huy' : u.val = y.val := huy
+      refine ⟨huy' ▸ u.property, ?_⟩
+      have : h u = ⟨c y.val, c.map_source (huy' ▸ u.property)⟩ :=
+        Subtype.ext (show c u.val = c y.val from congrArg c huy')
+      rw [← this]; exact hu
+    let s' : sectionRing (Ω₀ : Set F) V := s
+    let g : X → V := fun y => ⟨⟨c y.val, c.map_source (hX y).1⟩, (hX y).2⟩
+    have hg : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (fun y => ((g y).val.val : F)) :=
+      (contMDiffOn_chart (I := 𝓘(ℂ, F)) (n := 1) (x := p)).comp_contMDiff contMDiff_subtype_val
+        (fun y => (hX y).1)
+    refine ⟨⟨fun y => s'.val (g y), contMDiff_infty_of_one
+      (locallyExtendible_comp_holomorphic Ω₀ V s'.property g hg)⟩, rfl⟩
+  · intro V t
+    let X : Opens N := (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+      (O.isOpen.isOpenEmbedding_subtypeVal (X := (manifoldEvaluated a).Space)).isOpenMap).obj
+      ((Opens.map (TopCat.isoOfHomeo h).hom).obj V)
+    let t' : ContMDiffMap 𝓘(ℂ, F) 𝓘(ℂ, ℂ) X ℂ ∞ := t
+    have hmem : ∀ w : V, c.symm w.val.val ∈ X := fun w => by
+      refine ⟨h.symm w.val, ?_, rfl⟩
+      show h (h.symm w.val) ∈ V
+      exact cast (congrArg (· ∈ V) (h.apply_symm_apply w.val).symm) w.property
+    let f : V → ℂ := fun w => t' ⟨c.symm w.val.val, hmem w⟩
+    have hf : LocallyExtendible (Ω₀ : Set F) V f := by
+      refine locallyExtendible_of_holomorphic Ω₀ V f fun O' hO' => ?_
+      have h1 : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1
+          (fun w : O' => (⟨c.symm w.val, hmem ⟨⟨w.val, (hO' w.val w.property).1⟩, (hO' w.val w.property).2⟩⟩ : X)) :=
+        (ComplexManifold.holomorphic_into_open_iff X _).2
+          ((contMDiffOn_chart_symm (I := 𝓘(ℂ, F)) (n := 1) (x := p)).comp_contMDiff contMDiff_subtype_val
+            (fun w => (hO' w.val w.property).1))
+      exact (t'.contMDiff.of_le (by exact_mod_cast le_top)).comp h1
+    refine ⟨⟨f, hf⟩, ?_⟩
+    funext y
+    show t' ⟨y.val.val, _⟩ = t' ⟨c.symm (c y.val.val), _⟩
+    exact congrArg t' (Subtype.ext (c.left_inv y.val.property).symm)
+
+theorem manifold_smooth (a : Atlas F N) (d : ℕ) (hd : Module.finrank ℂ F = d) (p : N) :
+    ReducedAnalytic.Smooth (manifoldEvaluated a) d p := by
+  let := a.charts
+  let c := chartAt F p
+  let L : F ≃L[ℂ] (Fin d → ℂ) := ContinuousLinearEquiv.ofFinrankEq (by simp [hd])
+  let Ω : Opens (Fin d → ℂ) := ⟨L '' c.target, L.toHomeomorph.isOpenMap _ c.open_target⟩
+  refine ⟨⟨c.source, c.open_source⟩, mem_chart_source F p, Ω, ⟨(manifoldChartIso a p).trans
+    (linearSubsetIso L c.target (L '' c.target) fun z => ⟨fun hz => ⟨z, hz, rfl⟩, ?_⟩)⟩⟩
+  rintro ⟨w, hw, hwz⟩
+  rw [← L.injective hwz]; exact hw
+
+end ManifoldChart
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+
+section ZeroModels
+
+/-- A zero model with its domain cut down to an open set. -/
+def zeroModelShrink (Z : ZeroModel) (O : Opens (Fin Z.dimension → ℂ)) : ZeroModel where
+  dimension := Z.dimension
+  equations := Z.equations
+  domain := Z.domain ⊓ O
+  defining := Z.defining
+  holomorphic := Z.holomorphic.mono inf_le_left
+
+/-- `x` has a neighbourhood isomorphic to a zero model. -/
+def HasZeroModelAt (A : EvaluatedSpace) (x : A.Space) : Prop :=
+  ∃ U : Opens A.Space, x ∈ U ∧ ∃ Z : ZeroModel, Nonempty (EvaluatedIso (A.restrict U) (evaluatedSubset Z.support))
+
+theorem zeroModel_restrict (Z : ZeroModel) (V : Opens (evaluatedSubset Z.support).Space) :
+    ∃ Z' : ZeroModel, Nonempty (EvaluatedIso ((evaluatedSubset Z.support).restrict V) (evaluatedSubset Z'.support)) := by
+  obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 V.isOpen
+  refine ⟨zeroModelShrink Z ⟨O, hO⟩, ⟨(subsetRestrictIso _ V).trans
+    (linearSubsetIso (ContinuousLinearEquiv.refl ℂ _) _ _ fun y => ?_)⟩⟩
+  show y ∈ subsetImage Z.support V ↔ (y ∈ Z.domain ∧ y ∈ O) ∧ Z.defining y = 0
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    have hvO : v.val ∈ O := (Set.ext_iff.1 hOV v).2 hv
+    exact ⟨⟨v.property.1, hvO⟩, v.property.2⟩
+  · rintro ⟨⟨hd, hyO⟩, hz⟩
+    exact ⟨⟨y, hd, hz⟩, (Set.ext_iff.1 hOV ⟨y, hd, hz⟩).1 hyO, rfl⟩
+
+variable {A : EvaluatedSpace}
+
+theorem hasZeroModelAt_of_restrict (m : FunctionModel A) {V : Opens A.Space} {x : (A.restrict V).Space}
+    (h : HasZeroModelAt (A.restrict V) x) : HasZeroModelAt A x.val := by
+  obtain ⟨U, hxU, Z, ⟨f⟩⟩ := h
+  exact ⟨restrictImage V U, ⟨x, hxU, rfl⟩, Z, ⟨(restrictRestrictIso m V U).symm.trans f⟩⟩
+
+theorem hasZeroModelAt_restrict (m : FunctionModel A) {V : Opens A.Space} {x : A.Space} (hxV : x ∈ V)
+    (h : HasZeroModelAt A x) : HasZeroModelAt (A.restrict V) ⟨x, hxV⟩ := by
+  obtain ⟨U, hxU, Z, ⟨f⟩⟩ := h
+  let U' : Opens (A.restrict V).Space := ⟨{y | y.val ∈ U}, U.isOpen.preimage continuous_subtype_val⟩
+  let V' : Opens (A.restrict U).Space := ⟨{y | y.val ∈ V}, V.isOpen.preimage continuous_subtype_val⟩
+  have heq : restrictImage V U' = restrictImage U V' := by
+    ext a
+    constructor
+    · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y.val, hy⟩, y.property, rfl⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y.val, hy⟩, y.property, rfl⟩
+  let e4 := f.symm.restrictModels (subsetModel _) (restrictModel m U) V'
+  obtain ⟨Z', ⟨g⟩⟩ := zeroModel_restrict Z ((Opens.map f.symm.iso.hom.base).obj V')
+  exact ⟨U', hxU, Z', ⟨(restrictRestrictIso m V U').trans ((restrictEqIso m heq).trans
+    ((restrictRestrictIso m U V').symm.trans (e4.symm.trans g)))⟩⟩
+
+theorem hasZeroModelAt_of_iso {B : EvaluatedSpace} (e : EvaluatedIso A B) (mA : FunctionModel A)
+    (mB : FunctionModel B) {x : A.Space} (h : HasZeroModelAt B (e.iso.hom.base x)) : HasZeroModelAt A x := by
+  obtain ⟨U, hxU, Z, ⟨f⟩⟩ := h
+  exact ⟨(Opens.map e.iso.hom.base).obj U, hxU, Z, ⟨(e.restrictModels mA mB U).trans f⟩⟩
+
+theorem hasZeroModelAt_of_smooth {d : ℕ} {x : A.Space} (h : ReducedAnalytic.Smooth A d x) : HasZeroModelAt A x := by
+  obtain ⟨U, hxU, Ω, ⟨f⟩⟩ := h
+  let Z : ZeroModel := ⟨d, 0, Ω, fun _ => 0, contDiffOn_const⟩
+  refine ⟨U, hxU, Z, ⟨f.trans (linearSubsetIso (ContinuousLinearEquiv.refl ℂ _) _ _ fun y => ?_)⟩⟩
+  show y ∈ Ω ↔ y ∈ Ω ∧ (0 : Fin 0 → ℂ) = 0
+  exact ⟨fun hy => ⟨hy, rfl⟩, fun hy => hy.1⟩
+
+end ZeroModels
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- Off the collapsed point the contracted space is smooth of dimension three. -/
+theorem collapse_smooth_exterior (K : Neighborhood E M) (z : Collapse K) (hz : z ∈ collapseExterior K) :
+    ReducedAnalytic.Smooth (collapseEvaluated K) 3 z := by
+  have := K.finiteDimensional
+  let p : exterior K := (exteriorHomeomorph K).symm ⟨z, hz⟩
+  have h2 := smooth_restrict (manifoldModel K.atlas) (V := exterior K) p.property
+    (manifold_smooth K.atlas 3 K.dimension p.val)
+  have hb : (collapseExteriorIso K).iso.inv.base ⟨z, hz⟩ = p := by
+    have : exteriorHomeomorph K ((collapseExteriorIso K).iso.inv.base ⟨z, hz⟩) = ⟨z, hz⟩ :=
+      (collapseExteriorIso_base K _).symm.trans ((collapseExteriorIso K).inv_hom_base _)
+    exact ((exteriorHomeomorph K).eq_symm_apply).2 this
+  have h3 : ReducedAnalytic.Smooth ((collapseEvaluated K).restrict (collapseExterior K)) 3 ⟨z, hz⟩ := by
+    refine smooth_of_iso (collapseExteriorIso K).symm (restrictModel (collapseModel K) _)
+      (restrictModel (manifoldModel K.atlas) _) ?_
+    exact cast (congrArg (fun w => ReducedAnalytic.Smooth ((manifoldEvaluated K.atlas).restrict (exterior K)) 3 w)
+      hb.symm) h2
+  exact smooth_of_restrict (collapseModel K) h3
+
+theorem collapse_hasZeroModel_node (K : Neighborhood E M) (z : Collapse K) (hz : z ∈ nodeChartDomain K) :
+    HasZeroModelAt (collapseEvaluated K) z := by
+  let x := collapseNodeChart K ⟨z, hz⟩
+  have h1 : HasZeroModelAt nodeEvaluated x.val := node_isReducedAnalytic.2.2 x.val
+  have h2 := hasZeroModelAt_restrict (subsetModel _) (V := nodeBall K.radius) x.property h1
+  have h3 : HasZeroModelAt ((collapseEvaluated K).restrict (nodeChartDomain K)) ⟨z, hz⟩ :=
+    hasZeroModelAt_of_iso (collapseNodeIso K) (restrictModel (collapseModel K) _)
+      (restrictModel (subsetModel _) _) h2
+  exact hasZeroModelAt_of_restrict (collapseModel K) h3
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+
+set_option linter.unusedSectionVars false in
+theorem collapse_reducedAnalytic (K : Neighborhood E M) : ReducedAnalytic.IsReducedAnalytic (collapseEvaluated K) := by
+  refine ⟨collapse_hausdorff K, collapse_secondCountable K, fun z => ?_⟩
+  by_cases hz : z ∈ nodeChartDomain K
+  · exact collapse_hasZeroModel_node K z hz
+  · exact hasZeroModelAt_of_smooth (collapse_smooth_exterior K z (mem_collapseExterior_of_not_mem K hz))
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] {M : Type} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+
+set_option linter.unusedSectionVars false in
+theorem collapse_singular (K : Neighborhood E M) : ReducedAnalytic.singularLocus (collapseEvaluated K) = {collapsedPoint K} := by
+  ext z
+  constructor
+  · intro hz
+    by_contra hne
+    exact hz 3 (collapse_smooth_exterior K z hne)
+  · rintro rfl d hs
+    have hcp := collapsedPoint_mem_nodeChartDomain K
+    have h1 := smooth_restrict (collapseModel K) hcp hs
+    let x0 : nodeBall K.radius := ⟨⟨0, by simp⟩, by
+      show ‖(0 : Mat)‖ < K.radius
+      simpa using K.positive⟩
+    have hb : (collapseNodeIso K).iso.inv.base x0 = ⟨collapsedPoint K, hcp⟩ := by
+      have : collapseNodeChart K ((collapseNodeIso K).iso.inv.base x0) = x0 :=
+        (collapseNodeIso_base K _).symm.trans ((collapseNodeIso K).inv_hom_base _)
+      have h' : (collapseNodeIso K).iso.inv.base x0 = (collapseNodeChart K).symm x0 :=
+        ((collapseNodeChart K).eq_symm_apply).2 this
+      refine h'.trans (Subtype.ext ?_)
+      obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K x0.val x0.property
+      exact hyc.trans ((collapse_eq_collapsedPoint_iff K _).2 ((K.j_mem_curve_iff y).2 (by rw [hy])))
+    have h2 : ReducedAnalytic.Smooth (nodeEvaluated.restrict (nodeBall K.radius)) d x0 :=
+      smooth_of_iso (collapseNodeIso K).symm (restrictModel (subsetModel _) _)
+        (restrictModel (collapseModel K) _)
+        (cast (congrArg (fun w => ReducedAnalytic.Smooth ((collapseEvaluated K).restrict (nodeChartDomain K)) d w)
+          hb.symm) h1)
+    exact nodeZeroNotSmooth d (smooth_of_restrict (subsetModel _) h2)
+
+end ComplexGeometry.Conifold
