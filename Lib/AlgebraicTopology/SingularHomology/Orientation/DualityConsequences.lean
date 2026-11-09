@@ -265,4 +265,15 @@ theorem homology_two_to_five_of_cap_surjective {M : Type} [TopologicalSpace M]
   · exact H4
   · exact H5
 
+
+/-- The surjective halves of Poincaré duality used by Theorem C: for a closed oriented
+six-manifold satisfying duality, the cap maps `H^k(M) → H_{6-k}(M)`, `k = 1, …, 4`, are
+surjective. -/
+theorem fourCapSurjections_of_isPoincareDuality {M : Type} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 6)) M] [T2Space M] [CompactSpace M]
+    (μ : ManifoldOrientation.Orientation M 6)
+    (hD : PoincareDuality.IsPoincareDuality (by norm_num : 2 ≤ 6) μ) :
+    Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 1 5 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 2 4 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 3 3 (by norm_num)) ∧ Function.Surjective (PoincareDuality.absoluteDualityMap (by norm_num : 2 ≤ 6) μ 4 2 (by norm_num)) :=
+  ⟨(hD.bijective 1 5 _).2, (hD.bijective 2 4 _).2, (hD.bijective 3 3 _).2, (hD.bijective 4 2 _).2⟩
+
 end PoincareDuality

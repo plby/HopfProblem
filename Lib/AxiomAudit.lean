@@ -18254,3 +18254,6 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison` (pullback) -/
 #check @PrincipalCoverLocalSystem.StalkComparisonData.pullback
 #print axioms PrincipalCoverLocalSystem.StalkComparisonData.pullback
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences` (four cap surjections) -/
+#check @PoincareDuality.fourCapSurjections_of_isPoincareDuality
+#print axioms PoincareDuality.fourCapSurjections_of_isPoincareDuality
