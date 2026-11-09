@@ -5034,3 +5034,285 @@ theorem collapse_pullback (W : TopologicalSpace.Opens (Collapse K₂)) (s : coll
 end NeighborhoodEquiv
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+variable {M₁ M₂ : Type} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]
+variable {K₁ : Neighborhood E₁ M₁} {K₂ : Neighborhood E₂ M₂} {R₁ : Radii K₁.radius} {R₂ : Radii K₂.radius}
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+theorem collapse_hBA (W : Opens (collapseEvaluated K₂).Space) (s : (collapseEvaluated K₂).ringed.presheaf.obj (op W)) :
+    ∃ t : (collapseEvaluated K₁).ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo
+        (X := (collapseEvaluated K₁).Space) (Y := (collapseEvaluated K₂).Space) V.collapseHomeo).hom).obj W)),
+      (collapseModel K₁).val _ t = fun y => (collapseModel K₂).val W s
+        ⟨(TopCat.isoOfHomeo (X := (collapseEvaluated K₁).Space) (Y := (collapseEvaluated K₂).Space)
+          V.collapseHomeo).hom y.val, y.property⟩ := by
+  obtain ⟨t, ht⟩ := V.collapse_pullback W s
+  exact ⟨t, funext fun z => ht z.val z.property⟩
+
+theorem collapse_hAB (W : Opens (collapseEvaluated K₂).Space)
+    (t : (collapseEvaluated K₁).ringed.presheaf.obj (op ((Opens.map (TopCat.isoOfHomeo
+        (X := (collapseEvaluated K₁).Space) (Y := (collapseEvaluated K₂).Space) V.collapseHomeo).hom).obj W))) :
+    ∃ s : (collapseEvaluated K₂).ringed.presheaf.obj (op W),
+      (collapseModel K₁).val _ t = fun y => (collapseModel K₂).val W s
+        ⟨(TopCat.isoOfHomeo (X := (collapseEvaluated K₁).Space) (Y := (collapseEvaluated K₂).Space)
+          V.collapseHomeo).hom y.val, y.property⟩ := by
+  let W' : Opens (Collapse K₂) := W
+  let Q : Opens (Collapse K₁) := ⟨V.collapseHomeo ⁻¹' (W' : Set (Collapse K₂)), W'.isOpen.preimage V.collapseHomeo.continuous⟩
+  let t' : collapseSectionRing K₁ Q := t
+  obtain ⟨s', hs'⟩ := V.symm.collapse_pullback Q t'
+  have hle : W' ≤ ⟨V.symm.collapseHomeo ⁻¹' Q, Q.isOpen.preimage V.symm.collapseHomeo.continuous⟩ :=
+    fun (z : Collapse K₂) (hz : z ∈ W') =>
+      cast (congrArg (· ∈ (W' : Set (Collapse K₂))) (V.collapseHomeo_symm_apply z).symm) hz
+  refine ⟨collapseRestriction K₂ hle s', funext fun y => ?_⟩
+  have hy : V.collapseHomeo y.val ∈ W' := y.property
+  refine Eq.trans ?_ (collapseSectionValue_restrict K₂ hle s' ⟨V.collapseHomeo y.val, hy⟩).symm
+  refine Eq.trans ?_ (hs' _ (hle hy)).symm
+  exact collapseSectionValue_congr K₁ Q t' (V.collapseHomeo.symm_apply_apply y.val).symm _ _
+
+end NeighborhoodEquiv
+
+/-- The identification of the contracted spaces induced by an identification of neighbourhoods. -/
+noncomputable def collapseNaturality (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) : ReducedAnalytic.EvaluatedIso (collapseEvaluated K₁) (collapseEvaluated K₂) :=
+  EvaluatedIso.ofModels (collapseModel K₁) (collapseModel K₂) V.collapseHomeo V.collapse_hBA V.collapse_hAB
+
+set_option linter.unusedSectionVars false in
+theorem collapseNaturality_spec (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) :
+    (∀ x, (collapseNaturality V).iso.hom.base (collapse K₁ x) = collapse K₂ (V.f x)) ∧
+    (∀ A : nodeBall K₁.radius,
+      (collapseNaturality V).iso.hom.base ((collapseNodeChart K₁).symm A).val =
+      ((collapseNodeChart K₂).symm ⟨V.node.iso.hom.base A.val,(V.ball_iff NeighborhoodEquiv.mem_radius A.val).1 A.property⟩).val) ∧
+    ∀ η : ReducedAnalytic.EvaluatedIso (collapseEvaluated K₁) (collapseEvaluated K₂),
+      (∀ x, η.iso.hom.base (collapse K₁ x) = collapse K₂ (V.f x)) → η.iso = (collapseNaturality V).iso :=
+  ⟨fun _ => rfl, V.collapseHomeo_chart, fun η hη => evaluatedIso_ext (collapseModel K₁) (collapseModel K₂) η _ fun z => by
+    obtain ⟨x, rfl⟩ := collapse_surjective K₁ z
+    exact hη x⟩
+
+end ComplexGeometry.Conifold
+
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory TopologicalSpace ReducedAnalytic
+variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+variable {M₁ M₂ : Type} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]
+variable {K₁ : Neighborhood E₁ M₁} {K₂ : Neighborhood E₂ M₂} {R₁ : Radii K₁.radius} {R₂ : Radii K₂.radius}
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+/-- The identification of the exteriors. -/
+def exteriorMap : exterior K₁ ≃ₜ exterior K₂ where
+  toFun x := ⟨V.f x.val, fun h => x.property ((V.f_curve x.val).1 h)⟩
+  invFun y := ⟨V.f.symm y.val, fun h => y.property (by
+    have := (V.f_curve (V.f.symm y.val)).2 h
+    rwa [Homeomorph.apply_symm_apply] at this)⟩
+  left_inv x := Subtype.ext (V.f.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (V.f.apply_symm_apply y.val)
+  continuous_toFun := (V.f.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (V.f.symm.continuous.comp continuous_subtype_val).subtype_mk _
+
+theorem symm_exteriorMap (y : exterior K₂) : V.symm.exteriorMap y = V.exteriorMap.symm y := rfl
+
+/-- The identification of the row disc bundles. -/
+def rowMap : openDisc true K₁.radius ≃ₜ openDisc true K₂.radius where
+  toFun y := ⟨V.row y.val, (V.row_norm_lt y.val mem_radius).1 y.property⟩
+  invFun y := ⟨V.row.symm y.val, (V.row_norm_lt _ mem_radius).2 (by
+    show incidenceNorm true (V.row (V.row.symm y.val)) < K₂.radius
+    rw [Homeomorph.apply_symm_apply]; exact y.property)⟩
+  left_inv x := Subtype.ext (V.row.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (V.row.apply_symm_apply y.val)
+  continuous_toFun := (V.row.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (V.row.symm.continuous.comp continuous_subtype_val).subtype_mk _
+
+theorem column_norm_le (c : ColumnIncidence) {r s : ℝ}
+    (h : (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ))) :
+    incidenceNorm false c ≤ r ↔ incidenceNorm false (V.column c) ≤ s := by
+  show ‖(columnProjection c).val‖ ≤ r ↔ ‖(columnProjection (V.column c)).val‖ ≤ s
+  rw [V.column_square]; exact V.closedBall_iff h _
+
+theorem row_punctured (q : puncturedRowDisc K₁) : V.row q.val ∈ puncturedRowDisc K₂ := by
+  refine ⟨?_, (V.row_norm_lt q.val mem_radius).1 q.property.2⟩
+  show 0 < ‖(rowProjection (V.row q.val)).val‖
+  rw [V.row_square]
+  exact norm_pos_iff.2 (V.nodeMap_ne _ (puncturedRow_ne K₁ q))
+
+/-- The identification of the punctured row disc bundles. -/
+def puncturedMap (q : puncturedRowDisc K₁) : puncturedRowDisc K₂ := ⟨V.row q.val, V.row_punctured q⟩
+
+theorem attach_natural (q : puncturedRowDisc K₁) :
+    oppositeAttach K₂ (V.puncturedMap q) = V.exteriorMap (oppositeAttach K₁ q) := by
+  apply Subtype.ext
+  show K₂.j _ = V.f (K₁.j _)
+  obtain ⟨hx, hfx⟩ := V.neighborhood_square ⟨incidenceInverse false (rowProjection q.val) (puncturedRow_ne K₁ q),
+    puncturedRow_mem K₁ q⟩
+  rw [hfx]
+  congr 1
+  apply Subtype.ext
+  show incidenceInverse false (rowProjection (V.row q.val)) _ = V.column (incidenceInverse false _ _)
+  rw [V.column_lift]
+  have hinv : ∀ (B C : Node) (_ : B = C) (hB : B.val ≠ 0) (hC : C.val ≠ 0),
+      incidenceInverse false B hB = incidenceInverse false C hC := by
+    intro B C h _ _; subst h; rfl
+  exact hinv _ _ (V.row_square q.val) _ _
+
+theorem include_natural (q : puncturedRowDisc K₁) :
+    oppositeInclude K₂ (V.puncturedMap q) = V.rowMap (oppositeInclude K₁ q) := rfl
+
+theorem opposite_compat (q : puncturedRowDisc K₁) :
+    oppositeInl K₂ (V.exteriorMap (oppositeAttach K₁ q)) = oppositeInr K₂ (V.rowMap (oppositeInclude K₁ q)) := by
+  rw [← V.attach_natural, ← V.include_natural]
+  exact Glue.inl_eq_inr _ _ _
+
+/-- The flops are identified, forward direction. -/
+def oppositeMap : Opposite K₁ → Opposite K₂ :=
+  Glue.lift (fun x => oppositeInl K₂ (V.exteriorMap x)) (fun y => oppositeInr K₂ (V.rowMap y)) V.opposite_compat
+
+theorem oppositeMap_symm_left (z : Opposite K₁) : V.symm.oppositeMap (V.oppositeMap z) = z := by
+  induction z using Quot.ind with
+  | mk a =>
+    rcases a with x | y
+    · show oppositeInl K₁ (V.exteriorMap.symm (V.exteriorMap x)) = oppositeInl K₁ x
+      rw [Homeomorph.symm_apply_apply]
+    · show oppositeInr K₁ (V.symm.rowMap (V.rowMap y)) = oppositeInr K₁ y
+      congr 1
+      exact Subtype.ext (V.row.symm_apply_apply y.val)
+
+theorem continuous_oppositeMap : Continuous V.oppositeMap :=
+  Glue.continuous_lift _ _ _ ((Glue.continuous_inl _ _).comp V.exteriorMap.continuous)
+    ((Glue.continuous_inr _ _).comp V.rowMap.continuous)
+
+theorem exteriorMap_hol : Hol (restrictComplexAtlas K₁.atlas (exterior K₁)).charts
+    (restrictComplexAtlas K₂.atlas (exterior K₂)).charts V.exteriorMap := by
+  let := K₁.atlas.charts
+  let := K₂.atlas.charts
+  have := K₁.atlas.manifold
+  have := K₂.atlas.manifold
+  refine (ComplexManifold.holomorphic_into_open_iff _ _).2 ?_
+  exact (V.holomorphic.1 : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, E₂) 1 V.f).comp contMDiff_subtype_val
+
+theorem rowMap_hol : Hol (rowDiscAtlas K₁).charts (rowDiscAtlas K₂).charts V.rowMap := by
+  have h : Hol (openDiscAtlas true K₁.radius).charts (openDiscAtlas true K₂.radius).charts V.rowMap := by
+    let := rowAtlas.charts
+    have := rowAtlas.manifold
+    refine (ComplexManifold.holomorphic_into_open_iff _ _).2 ?_
+    exact (V.row_holomorphic.1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 V.row).comp contMDiff_subtype_val
+  exact hol_comp _ _ _ (f := id) (g := V.rowMap ∘ id) (rowDisc_hol_orig K₁)
+    (hol_comp _ _ _ (f := V.rowMap) (g := id) h (rowDisc_hol_changed K₂))
+
+theorem oppositeMap_hol : Hol (oppositeAtlas K₁).charts (oppositeAtlas K₂).charts V.oppositeMap := by
+  let := K₁.atlas.charts
+  let := (rowDiscAtlas K₁).charts
+  have := K₁.atlas.manifold
+  have := (rowDiscAtlas K₁).manifold
+  let := (oppositeAtlas K₂).charts
+  have := (oppositeAtlas K₂).manifold
+  let := K₂.atlas.charts
+  let := (rowDiscAtlas K₂).charts
+  have hp := opposite_pieces K₂
+  exact (ComplexManifold.holomorphic_glue_iff (oppositeAttach_isOpenEmbedding K₁) (oppositeInclude_isOpenEmbedding K₁)
+    (opposite_overlap K₁) (Φ := V.oppositeMap)).2 ⟨hol_comp _ _ _ (f := V.exteriorMap) (g := oppositeInl K₂) V.exteriorMap_hol hp.1.contMDiff,
+    hol_comp _ _ _ (f := V.rowMap) (g := oppositeInr K₂) V.rowMap_hol hp.2.contMDiff⟩
+
+end NeighborhoodEquiv
+
+/-- The identification of the flops induced by an identification of neighbourhoods. -/
+def oppositeNaturality (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) : Opposite K₁ ≃ₜ Opposite K₂ where
+  toFun := V.oppositeMap
+  invFun := V.symm.oppositeMap
+  left_inv := V.oppositeMap_symm_left
+  right_inv := V.symm.oppositeMap_symm_left
+  continuous_toFun := V.continuous_oppositeMap
+  continuous_invFun := V.symm.continuous_oppositeMap
+
+/-- The identification of the flopped fillings. -/
+def annularNaturality (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) : AnnularFilling true K₁ R₁ ≃ₜ AnnularFilling true K₂ R₂ :=
+  (oppositeReconstruction K₁ R₁).trans ((oppositeNaturality V).trans (oppositeReconstruction K₂ R₂).symm)
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+theorem annularExterior_mem (x : annularExterior K₁ R₁) : V.f x.val ∈ annularExterior K₂ R₂ := by
+  rintro ⟨c, hc, hcx⟩
+  apply x.property
+  obtain ⟨hy, hfy⟩ := V.symm_square c
+  refine ⟨⟨V.column.symm c.val, hy⟩, ?_, ?_⟩
+  · show incidenceNorm false (V.column.symm c.val) ≤ R₁.a
+    rw [V.column_norm_le _ mem_a, Homeomorph.apply_symm_apply]; exact hc
+  · rw [← hfy, hcx, Homeomorph.symm_apply_apply]
+
+theorem rowDisc_b_mem (y : openDisc true R₁.b) : V.row y.val ∈ openDisc true R₂.b :=
+  (V.row_norm_lt y.val mem_b).1 y.property
+
+theorem oppositeCollapse_natural :
+    oppositeCollapse K₂ ∘ oppositeNaturality V = V.collapseHomeo ∘ oppositeCollapse K₁ := by
+  funext z
+  induction z using Quot.ind with
+  | mk a =>
+    rcases a with x | y
+    · rfl
+    · show ((collapseNodeChart K₂).symm ⟨rowProjection (V.row y.val), _⟩).val =
+        V.collapseHomeo ((collapseNodeChart K₁).symm ⟨rowProjection y.val, y.property⟩).val
+      rw [V.collapseHomeo_chart]
+      congr 2
+      exact Subtype.ext (V.row_square y.val)
+
+end NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false in
+theorem oppositeNaturality_spec (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) :
+    Bihol (oppositeAtlas K₁).charts (oppositeAtlas K₂).charts (oppositeNaturality V) ∧
+    Bihol (oppositeAnnularAtlas K₁ R₁).charts (oppositeAnnularAtlas K₂ R₂).charts (annularNaturality V) ∧
+    (∀ x, oppositeNaturality V (oppositeInl K₁ x) = oppositeInl K₂ ⟨V.f x.val,(V.exteriorMap x).property⟩) ∧
+    (∀ y, oppositeNaturality V (oppositeInr K₁ y) = oppositeInr K₂ ⟨V.row y.val,(V.rowMap y).property⟩) ∧
+    (∀ x, annularNaturality V (annularInl true K₁ R₁ x) = annularInl true K₂ R₂ ⟨V.f x.val,V.annularExterior_mem x⟩) ∧
+    (∀ y, annularNaturality V (annularInr true K₁ R₁ y) = annularInr true K₂ R₂ ⟨V.row y.val,V.rowDisc_b_mem y⟩) ∧
+    annularOppositeCollapse K₂ R₂ ∘ annularNaturality V = (collapseNaturality V).iso.hom.base ∘ annularOppositeCollapse K₁ R₁ := by
+  have hB : Bihol (oppositeAtlas K₁).charts (oppositeAtlas K₂).charts (oppositeNaturality V) :=
+    ⟨V.oppositeMap_hol, V.symm.oppositeMap_hol⟩
+  refine ⟨hB, Bihol.trans _ _ _ (oppositeReconstruction_bihol K₁ R₁)
+      (Bihol.trans _ _ _ hB (Bihol.symm _ _ (oppositeReconstruction_bihol K₂ R₂))),
+    fun _ => rfl, fun _ => rfl, fun x => ?_, fun y => ?_, ?_⟩
+  · show (oppositeReconstruction K₂ R₂).symm (oppositeInl K₂ _) = _
+    rw [Homeomorph.symm_apply_eq]; rfl
+  · show (oppositeReconstruction K₂ R₂).symm (oppositeInr K₂ _) = _
+    rw [Homeomorph.symm_apply_eq]; rfl
+  · funext w
+    show oppositeCollapse K₂ ((oppositeReconstruction K₂ R₂) ((oppositeReconstruction K₂ R₂).symm
+      (oppositeNaturality V (oppositeReconstruction K₁ R₁ w)))) = V.collapseHomeo (oppositeCollapse K₁ (oppositeReconstruction K₁ R₁ w))
+    rw [Homeomorph.apply_symm_apply]
+    exact congrFun V.oppositeCollapse_natural _
+
+set_option linter.unusedSectionVars false in
+set_option linter.unusedVariables false in
+theorem base_naturality {F₁ F₂ : Type} [NormedAddCommGroup F₁] [NormedSpace ℂ F₁] [NormedAddCommGroup F₂] [NormedSpace ℂ F₂]
+    {B₁ B₂ : Type} [TopologicalSpace B₁] [TopologicalSpace B₂]
+    (P₁ : BaseData K₁ F₁ B₁) (P₂ : BaseData K₂ F₂ B₂)
+    (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) (fB : B₁ ≃ₜ B₂)
+    (hfB : Bihol P₁.atlas.charts P₂.atlas.charts fB) (hp : P₂.p ∘ V.f = fB ∘ P₁.p) :
+    (collapsedBase K₂ P₂).map.base ∘ (collapseNaturality V).iso.hom.base = fB ∘ (collapsedBase K₁ P₁).map.base ∧
+    annularOppositeBase K₂ R₂ P₂ ∘ annularNaturality V = fB ∘ annularOppositeBase K₁ R₁ P₁ := by
+  have h1 : (collapsedBase K₂ P₂).map.base ∘ (collapseNaturality V).iso.hom.base = fB ∘ (collapsedBase K₁ P₁).map.base := by
+    funext z
+    obtain ⟨x, rfl⟩ := collapse_surjective K₁ z
+    exact congrFun hp x
+  refine ⟨h1, ?_⟩
+  have h7 := (oppositeNaturality_spec V).2.2.2.2.2.2
+  funext w
+  show (collapsedBase K₂ P₂).map.base (annularOppositeCollapse K₂ R₂ (annularNaturality V w)) =
+    fB ((collapsedBase K₁ P₁).map.base (annularOppositeCollapse K₁ R₁ w))
+  rw [show annularOppositeCollapse K₂ R₂ (annularNaturality V w) = _ from congrFun h7 w]
+  exact congrFun h1 _
+
+end ComplexGeometry.Conifold
