@@ -186,12 +186,10 @@ node listed under Done without a hash is the commit that carries that line.
   omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
   mismatch. `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square with
   `toOrdered` commutes only up to exactly this homotopy.
-- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3:
-  `dualSource`/`dualTarget`/`dualIncidence` need that every interior edge of `SurfaceCore` lies in
-  exactly two coherently oriented triangles, and `dualCrossing`, `dualTreePaths`,
-  `relativeCellularComparison`, `orientedDiscClass` need the cellular computation of `H²(X, j_! L)`;
-  both follow from the recorded fields only through the manifold topology of `U`. Stage-5
-  alternative: record adjacency as data (see FORWARD-PAGE-STAGE6.md, "Returns").
+- N09 B-N09-2 `SurfaceTop.lean`, and with it B-N09a-2, B-N09b-2, B-N09c-3, B-N09d-3: closed by
+  the 2026-11-09 Stage-5 amendment "SurfaceCore adjacency as data" (frozen `fa253334…`); the
+  geometric boundaries are taken over by seat `stage6-forward-page-N09-geometry`, see the block
+  "N09 geometry" below for what landed and what is returned.
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.
 - N07: `finiteSkyscraperIso` is `asIso` of the comparison `toFiniteSkyscraper` (`biproduct.lift` of the
   skyscraper adjoints of the identities of the stalks), an isomorphism on every stalk. Biproduct
@@ -228,3 +226,34 @@ node listed under Done without a hash is the commit that carries that line.
   morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
   composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
   statements do not rewrite under the `Sheaf` instances).
+
+# N09 geometry — 2026-11-09T04:25:07+01:00
+Seat `stage6-forward-page-N09-geometry` (Claude Opus 5.5, effort high), branch
+`seat/stage6-forward-page-N09-geometry`, base `9fdf500c` (center/native, verified). Ledger SHA-256
+`fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start; records
+N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step worklist.
+
+## Done
+- B-N09a-1r: 824b9529 — `SurfaceCoinvariants.lean` appended: `cellularTopRetwist`,
+  `cellularTopRetwist_mk`, `topQuotientSum_retwist`
+- C2 landed restatement: 84e4f5dd — binder `N09_naturality` → `hξ` in `topComparison_natural`
+  (41 landed certificates + 3 new rechecked after the rename)
+- B-N09-2 (structure + crossings): cf1c9172 — `SurfaceTop.lean` new, registered in `Lib.lean`:
+  `triangleIncidence`, `simplexCentre`, `SurfaceCore` (+ 24 generated outputs), `coreFaceCentre`,
+  `coreEdgeCentre`, `dualSource`, `dualTarget`, `dualIncidence`, `dualCrossing`,
+  `dualCrossing_midpoint`, `dualCrossing_halves`
+- B-N09-2 (tree paths + labels): 5ec34a5c — `dualTreePaths`, `dualLoop`, `dualLabel`,
+  `dualLabel_lift_endpoint` (public helpers `dualGraph`, `dualRoot`, `exists_dualParent`,
+  `dualTreePathAux` appear in the exposed body of `dualTreePaths`)
+- B-N09a-2 (partial): d168873f — `dualLabel_path_change`
+
+## In progress
+- B-N09a-2: `dualTreeLabel_connected` (tree edges have label 1; dual graph connected),
+  `dualTreeLabel_generates`, then `geometricTopQuotientSum_bijective`
+
+## Next
+- B-N09c-3 `principalCoefficientMap`, `principalCoefficientMap_value` (independent of the comparison)
+
+## Blocked
+- (none yet recorded by this seat)
+
