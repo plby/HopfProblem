@@ -16,9 +16,9 @@ tuple `f` with a repeated entry to zero and an injective tuple to `sign(σ) • 
 sorts `f`. Alternation commutes with the coboundary of functions on tuples, and it is the identity
 in degree zero.
 
-The identity and the alternation are chain homotopic by the method of acyclic carriers (Munkres,
-*Elements of Algebraic Topology*, Chapter 1): the carrier of a tuple is the full simplex on its
-entries, which is a cone with apex any of these entries. Coning with apex the first entry `f 0`,
+The identity and the alternation are chain homotopic by the method of acyclic carriers: the
+carrier of a tuple is the full simplex on its entries, which is a cone with apex any of these
+entries. Coning with apex the first entry `f 0`,
 the homotopy is defined recursively by
 `h F f = (1 - A) (c F) f - δ (h (c F)) f`, where `(c F) g = F (f 0, g)`, `A` is the alternation and
 `δ` the coboundary, and it satisfies `h δ + δ h = 1 - A`. The value `h F f` only involves values of
