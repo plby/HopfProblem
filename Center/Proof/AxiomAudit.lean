@@ -6301,3 +6301,60 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.integralRealEmbedding
 #check @Center.Native.Complex.ConifoldEdge.coreIntegral_discrete
 #print axioms Center.Native.Complex.ConifoldEdge.coreIntegral_discrete
+
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreRepresentation
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreRepresentation
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreAction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreAction
+#check @Center.Native.Complex.ConifoldEdge.nativeV0Action
+#print axioms Center.Native.Complex.ConifoldEdge.nativeV0Action
+#check @Center.Native.Complex.ConifoldEdge.nativeGammaInvariant
+#print axioms Center.Native.Complex.ConifoldEdge.nativeGammaInvariant
+#check @Center.Native.Complex.ConifoldEdge.nativeGammaAction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeGammaAction
+#check @Center.Native.Complex.ConifoldEdge.nativeFlagInclusion
+#print axioms Center.Native.Complex.ConifoldEdge.nativeFlagInclusion
+#check @Center.Native.Complex.ConifoldEdge.nativeFlagInclusion_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeFlagInclusion_value
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreFree
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreFree
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreFinite
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreFinite
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientHom
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientHom
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientIso
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientIso
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientIso_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientIso_square
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientHom_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientHom_value
+#check @Center.Native.Complex.ConifoldEdge.nativeReference
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReference
+#check @Center.Native.Complex.ConifoldEdge.nativeReference_quotientGerm
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReference_quotientGerm
+#check @Center.Native.Complex.ConifoldEdge.nativeTransport
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTransport
+#check @Center.Native.Complex.ConifoldEdge.nativeTransport_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTransport_value
+#check @Center.Native.Complex.ConifoldEdge.core_g3_u
+#print axioms Center.Native.Complex.ConifoldEdge.core_g3_u
+#check @Center.Native.Complex.ConifoldEdge.core_g3_w
+#print axioms Center.Native.Complex.ConifoldEdge.core_g3_w
+#check @Center.Native.Complex.ConifoldEdge.core_g4_u
+#print axioms Center.Native.Complex.ConifoldEdge.core_g4_u
+#check @Center.Native.Complex.ConifoldEdge.core_g4_w
+#print axioms Center.Native.Complex.ConifoldEdge.core_g4_w
+#check @Center.Native.Complex.ConifoldEdge.nativeRowSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexRowSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexRowSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeRowExtension
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowExtension
+#check @Center.Native.Complex.ConifoldEdge.nativeRowExtension_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowExtension_value
+#check @Center.Native.Complex.ConifoldEdge.nativeRowTransport_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowTransport_value

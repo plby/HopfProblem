@@ -7,6 +7,7 @@ import Center.Native.Complex.ConifoldEdge
 import Center.Native.Algebra.NoetherComplement.CoreFlag
 import Center.Native.RegularLocalSystem
 import Lib.LinearAlgebra.TensorProduct.RightComplexification
+import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations
 
 /-!
 # The native core at the conifold center
@@ -497,5 +498,187 @@ theorem coreIntegral_discrete : DiscreteTopology (range integralRealEmbedding) �
         · intro h; exact absurd (Finset.mem_univ j) h
       rw [hsum]
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨basisV i, rfl⟩)
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+
+section NativeLocalSystems
+
+set_option warn.classDefReducibility false
+
+open _root_.ComplexGeometry ComplexGeometry.Conifold _root_.Center.Native _root_.Center.Native.ProjectorExchangeCore
+open _root_.PrincipalCoverLocalSystem CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+
+/-- The action of the triangle group on the core `U_V` as linear automorphisms. -/
+def nativeCoreRepresentation : _root_.Center.Native.Γ →* (U_V ≃ₗ[ℤ] U_V) where
+  toFun g := LinearMap.GeneralLinearGroup.toLinearEquiv (actionV g)
+  map_one' := by ext x; simp
+  map_mul' g h := by ext x; simp
+
+/-- The action of the triangle group on the core `U_V`. -/
+abbrev nativeCoreAction : DistribMulAction _root_.Center.Native.Γ U_V := representationAction nativeCoreRepresentation
+attribute [instance] nativeCoreAction
+
+/-- The action of the triangle group on the hyperplane `V₀`. -/
+def nativeV0Action : DistribMulAction _root_.Center.Native.Γ V0 where
+  smul g x := ⟨(_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec x.val,V0_invariant g x.val x.property⟩
+  one_smul x := Subtype.ext (show (_root_.Center.Native.cohomologyRep 1 : Matrix (Fin 4) (Fin 4) ℤ).mulVec x.val = x.val by simp)
+  mul_smul g h x := Subtype.ext (show (_root_.Center.Native.cohomologyRep (g * h) : Matrix (Fin 4) (Fin 4) ℤ).mulVec x.val =
+    (_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec ((_root_.Center.Native.cohomologyRep h : Matrix (Fin 4) (Fin 4) ℤ).mulVec x.val) by simp [Matrix.mulVec_mulVec])
+  smul_zero g := Subtype.ext (show (_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec 0 = 0 by simp)
+  smul_add g x y := Subtype.ext (show (_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec (x.val + y.val) =
+    (_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec x.val + (_root_.Center.Native.cohomologyRep g : Matrix (Fin 4) (Fin 4) ℤ).mulVec y.val by simp [Matrix.mulVec_add])
+attribute [instance] nativeV0Action
+
+theorem nativeGammaInvariant : ∀ g : _root_.Center.Native.Γ, ∀ x ∈ gammaInV0.toAddSubgroup, g • x ∈ gammaInV0.toAddSubgroup :=
+  fun g x hx => gammaLine_invariant g x.val hx
+
+/-- The action of the triangle group on the line `ℤγ` inside `V₀`. -/
+abbrev nativeGammaAction : DistribMulAction _root_.Center.Native.Γ gammaInV0 := subgroupAction gammaInV0.toAddSubgroup nativeGammaInvariant
+attribute [instance] nativeGammaAction
+
+/-- The inclusion of the local system of `ℤγ` into that of `V₀`. -/
+def nativeFlagInclusion : associatedSheaf (M := gammaInV0) regularMkOpen isQuotientCoveringMap_regularMkOpen ⟶
+    associatedSheaf (M := V0) regularMkOpen isQuotientCoveringMap_regularMkOpen :=
+  subgroupInclusion regularMkOpen isQuotientCoveringMap_regularMkOpen gammaInV0.toAddSubgroup nativeGammaInvariant
+
+theorem nativeFlagInclusion_value (U : Opens regularOpen)
+    (s : equivariantSections (M := gammaInV0) regularMkOpen isQuotientCoveringMap_regularMkOpen U)
+    (e : LiftedOpen regularMkOpen U) : ((nativeFlagInclusion.hom.app (op U) s).val e) = (s.val e).val :=
+  subgroupInclusion_value regularMkOpen isQuotientCoveringMap_regularMkOpen gammaInV0.toAddSubgroup
+    nativeGammaInvariant U s e
+
+set_option linter.defProp false in
+/-- The core `U_V` is free. -/
+def nativeCoreFree : Module.Free ℤ U_V := Module.Free.of_basis basisV
+set_option linter.defProp false in
+/-- The core `U_V` is finite. -/
+def nativeCoreFinite : Module.Finite ℤ U_V := Module.Finite.of_basis basisV
+attribute [instance] nativeCoreFree nativeCoreFinite
+
+/-- The local system of the core `U_V`. -/
+abbrev nativeCoreSheaf := representationSheaf regularMkOpen isQuotientCoveringMap_regularMkOpen nativeCoreRepresentation
+
+theorem qV_equivariant (g : _root_.Center.Native.Γ) (x : V0) : qV.toAddMonoidHom (g • x) = g • qV.toAddMonoidHom x :=
+  (actionV_quotient g x).symm
+
+/-- The quotient map from the local system of `V₀` to the core local system. -/
+def nativeQuotientHom : associatedSheaf (M := V0) regularMkOpen isQuotientCoveringMap_regularMkOpen ⟶ nativeCoreSheaf :=
+  coefficientHom regularMkOpen isQuotientCoveringMap_regularMkOpen qV.toAddMonoidHom (qV_equivariant)
+
+/-- The identification of the quotient `V₀/ℤγ` of groups with the core `U_V`. -/
+def quotientCoreEquiv : V0 ⧸ gammaInV0.toAddSubgroup ≃+ U_V := AddEquiv.refl _
+
+theorem quotientCoreEquiv_equivariant :
+    letI := quotientAction gammaInV0.toAddSubgroup nativeGammaInvariant
+    ∀ g : _root_.Center.Native.Γ, ∀ m : V0 ⧸ gammaInV0.toAddSubgroup,
+      quotientCoreEquiv (g • m) = g • quotientCoreEquiv m := by
+  let := quotientAction gammaInV0.toAddSubgroup nativeGammaInvariant
+  intro g m
+  induction m using QuotientAddGroup.induction_on with
+  | H x => exact qV_equivariant g x
+
+/-- The cokernel of the flag inclusion is the core local system. -/
+def nativeQuotientIso : cokernel nativeFlagInclusion ≅ nativeCoreSheaf :=
+  letI := quotientAction gammaInV0.toAddSubgroup nativeGammaInvariant
+  associatedQuotientIso regularMkOpen isQuotientCoveringMap_regularMkOpen gammaInV0.toAddSubgroup nativeGammaInvariant ≪≫
+    coefficientIso regularMkOpen isQuotientCoveringMap_regularMkOpen quotientCoreEquiv quotientCoreEquiv_equivariant
+
+theorem nativeQuotientHom_value (U : Opens regularOpen)
+    (s : equivariantSections (M := V0) regularMkOpen isQuotientCoveringMap_regularMkOpen U)
+    (e : LiftedOpen regularMkOpen U) : ((nativeQuotientHom.hom.app (op U) s).val e) = qV (s.val e) :=
+  coefficientHom_apply regularMkOpen isQuotientCoveringMap_regularMkOpen qV.toAddMonoidHom qV_equivariant U s e
+
+theorem nativeQuotientIso_square : cokernel.π nativeFlagInclusion ≫ nativeQuotientIso.hom = nativeQuotientHom := by
+  let := quotientAction gammaInV0.toAddSubgroup nativeGammaInvariant
+  have h := associatedQuotientIso_square regularMkOpen isQuotientCoveringMap_regularMkOpen gammaInV0.toAddSubgroup
+    nativeGammaInvariant
+  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (congrArg (fun f => f ≫ (coefficientIso regularMkOpen isQuotientCoveringMap_regularMkOpen quotientCoreEquiv
+    quotientCoreEquiv_equivariant).hom) h).trans ?_
+  apply ObjectProperty.hom_ext
+  ext U s
+  apply Subtype.ext
+  refine LocallyConstant.ext fun e => ?_
+  exact (nativeQuotientHom_value (unop U) s e).symm
+
+/-- The reference identification of a stalk of the core local system at a lift. -/
+def nativeReference {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) : nativeCoreSheaf.presheaf.stalk b ≅ AddCommGrpCat.of U_V :=
+  evaluationAtFiberLift regularMkOpen isQuotientCoveringMap_regularMkOpen e
+
+theorem nativeReference_quotientGerm {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (U : Opens regularOpen) (hb : b ∈ U)
+    (s : equivariantSections (M := V0) regularMkOpen isQuotientCoveringMap_regularMkOpen U) :
+    (nativeReference e).hom (nativeCoreSheaf.presheaf.germ U b hb (nativeQuotientHom.hom.app (op U) s)) =
+      qV (s.val ⟨e.val,fiberLift_mem regularMkOpen e U hb⟩) :=
+  (evaluationAtFiberLift_germ regularMkOpen isQuotientCoveringMap_regularMkOpen e U hb _).trans
+    (nativeQuotientHom_value U s _)
+
+/-- The monodromy of the core local system along a loop. -/
+def nativeTransport {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (δ : FundamentalGroup regularOpen b) :
+    nativeCoreSheaf.presheaf.stalk b ≅ nativeCoreSheaf.presheaf.stalk b :=
+  associatedLoopTransport regularMkOpen isQuotientCoveringMap_regularMkOpen e δ
+
+theorem nativeTransport_value {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (δ : FundamentalGroup regularOpen b) (v : U_V) :
+    (nativeReference e).hom ((nativeTransport e δ).hom ((nativeReference e).inv v)) =
+      (actionV (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e δ) : Module.End ℤ U_V) v :=
+  associatedLoopTransport_value regularMkOpen isQuotientCoveringMap_regularMkOpen e δ v
+
+theorem core_g3_u : g3 (basisV 0) = -basisV 0-basisV 1 := by
+  apply basisV.repr.injective
+  ext i
+  have h := congrFun₂ native_matrices.1 i 0
+  rw [LinearMap.toMatrix_apply] at h
+  rw [h]
+  fin_cases i <;> simp
+
+theorem core_g3_w : g3 (basisV 1) = basisV 0 := by
+  apply basisV.repr.injective
+  ext i
+  have h := congrFun₂ native_matrices.1 i 1
+  rw [LinearMap.toMatrix_apply] at h
+  rw [h]
+  fin_cases i <;> simp
+
+theorem core_g4_u : g4 (basisV 0) = basisV 1 := by
+  apply basisV.repr.injective
+  ext i
+  have h := congrFun₂ native_matrices.2.1 i 0
+  rw [LinearMap.toMatrix_apply] at h
+  rw [h]
+  fin_cases i <;> simp
+
+theorem core_g4_w : g4 (basisV 1) = -basisV 0 := by
+  apply basisV.repr.injective
+  ext i
+  have h := congrFun₂ native_matrices.2.1 i 1
+  rw [LinearMap.toMatrix_apply] at h
+  rw [h]
+  fin_cases i <;> simp
+
+/-- The local system of integral rows (the dual of the core). -/
+abbrev nativeRowSheaf := representationSheaf regularMkOpen isQuotientCoveringMap_regularMkOpen (dualRepresentation nativeCoreRepresentation)
+/-- The local system of complex rows. -/
+abbrev nativeComplexRowSheaf := representationSheaf regularMkOpen isQuotientCoveringMap_regularMkOpen
+  (complexDualRepresentation (complexifiedRepresentation nativeCoreRepresentation))
+
+/-- Extension of scalars of integral rows to complex rows. -/
+def nativeRowExtension : tensorSheaf nativeRowSheaf (TopCat.ConstantSheaf.sheaf (TopCat.of regularOpen) (AddCommGrpCat.of ℂ)) ≅ nativeComplexRowSheaf :=
+  dualScalarSheafIso regularMkOpen isQuotientCoveringMap_regularMkOpen nativeCoreRepresentation
+
+theorem nativeRowExtension_value (U : Opens regularOpen) (l : nativeRowSheaf.presheaf.obj (op U))
+    (z : (TopCat.ConstantSheaf.sheaf (TopCat.of regularOpen) (AddCommGrpCat.of ℂ)).presheaf.obj (op U)) (e : LiftedOpen regularMkOpen U) :
+    (((nativeRowExtension.hom.hom.app (op U) (tensorSection _ _ U l z)).val e)) =
+      coreDualExtension (l.val e ⊗ₜ[ℤ] TopCat.ConstantSheaf.sectionValue (X := TopCat.of regularOpen) (A := AddCommGrpCat.of ℂ) U z ⟨regularMkOpen e.val,e.property⟩) :=
+  dualScalarSheafIso_value regularMkOpen isQuotientCoveringMap_regularMkOpen nativeCoreRepresentation U l z e
+
+theorem nativeRowTransport_value {b : regularOpen} (e : regularMkOpen ⁻¹' {b}) (δ : FundamentalGroup regularOpen b)
+    (l : Module.Dual ℂ CoreSpinor) (s : CoreSpinor) :
+    complexDualRepresentation (complexifiedRepresentation nativeCoreRepresentation)
+      (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e δ) l s =
+      l ((complexifiedRepresentation nativeCoreRepresentation (deckMonodromyHom isQuotientCoveringMap_regularMkOpen e δ)).symm s) :=
+  complexDualRepresentation_value _ _ l s
+
+end NativeLocalSystems
 
 end Center.Native.Complex.ConifoldEdge

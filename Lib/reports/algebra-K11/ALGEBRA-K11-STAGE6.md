@@ -678,6 +678,25 @@ Proof-route notes:
 - The Segre and quadric transports in `Transport` are entrywise computations with
   `LinearMap.toMatrix'`.
 
+### B33 — N33a–N33i → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED)
+
+Outputs (27): `nativeCoreRepresentation` … `nativeRowTransport_value`. `ConifoldCenter` now
+imports `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations` (FREE). Build:
+`Build completed successfully`. Signature comparison: 24/24 `type_of%` comparisons pass. The three
+body-only abbreviations `nativeCoreSheaf`, `nativeRowSheaf` and `nativeComplexRowSheaf` match the
+transcript text verbatim. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 27.
+
+Proof-route notes:
+- The core representation is `actionV` read as linear automorphisms. The `V₀` action is the
+  matrix action restricted to `V₀`, and `ℤγ` is invariant by `gammaLine_invariant`.
+- `qV` is equivariant by `actionV_quotient`.
+- The quotient isomorphism is `associatedQuotientIso` followed by the coefficient isomorphism for
+  the identity `V₀/ℤγ ≃ U_V`, which is equivariant on representatives. The square follows from
+  `associatedQuotientIso_square` and the section values.
+- The reference, transport and row statements specialize B32 (`evaluationAtFiberLift`,
+  `associatedLoopTransport_value`, `dualScalarSheafIso_value`).
+- The four generator values are the columns of `native_matrices`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

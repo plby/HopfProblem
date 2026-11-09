@@ -49,10 +49,11 @@ Signature transcript (exact Lean of all 242 records):
 - B31 (N31a–N31f) → `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE) — the "B31" commit.
 - B32 (N32a–N32t) → new `Lib/Topology/Sheaves/PrincipalCoverLocalSystem/Operations.lean` (FREE) and
   `Lib/Geometry/Complex/Conifold/Transport.lean` (FREE) — Operations parts 1–9 and the "B32" commit.
+- B33 (N33a–N33i) → `Center/Native/Complex/ConifoldCenter.lean` (CHARGED) — the "B33" commit.
 
 ## In progress
 
-- B33 next.
+- B34 next.
 
 ## Next
 
