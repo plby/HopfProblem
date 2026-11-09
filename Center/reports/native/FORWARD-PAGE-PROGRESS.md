@@ -406,3 +406,49 @@ Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commi
 - nothing — scope complete
 - out of scope here: N09 B-N09-2 and the geometric halves of N09a–d (Stage-5 amendment)
 - none in this scope
+# Forward-page Stage 6 — Batch 14-prep — 2026-11-09T06:02:40+01:00
+Branch `seat/stage6-forward-page-14`, base `c99b8cde` (seat/stage6-forward-page-13; verified at
+start). Ledger SHA-256 seen at start
+`e9440bb89255115a933d4b9a8f9635350f059d30624aa9fc8bc180015e1d44d3` (the N12/N13c/N08 amendment is
+in progress); the five records were compared with the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
+differs only in the instantiated consumer contexts (the `N12_one`/`N12_two` binders of the
+consumer example), not in its public signatures. Order: N24, N26, N18b, N22, N22b (one commit per
+node). A node listed under Done without a hash is the commit that carries that line.
+- N24: f9dca114 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
+- N26: 4b31dc3b (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
+- N18b: 2ee791f3 (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
+- N22: 3c373450 (`Center/Native/ForwardClutching.lean`, new; registered in `Center.lean`,
+  probed in `Center/Proof/AxiomAudit.lean`)
+- N22b: 78e81a96 (same file)
+- final gate green (10287 jobs; chain 9814 jobs; closure 118944 / 0), receipt section
+  "Batch 14-prep" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+- nothing — batch 14-prep complete
+- N19a–c, N22a, N22c and later nodes (outside this seat)
+- none so far
+- N26 imports additionally `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal` and
+  `…FinitePageStabilization` (landed; the finite filtration and the late-page stabilisation).
+  `pageThreeZeroIsoKernel`/`pageThreeTwoIsoCokernel` elaborate, as recorded, at universe `0`
+  (the `kernel`/`cokernel` instances); the two criteria are universe polymorphic and are proved
+  through exactness of page two (private `pageThree_zero_isZero_iff_mono`, `…_two_isZero_iff_epi`)
+  rather than through the universe-`0` isomorphisms. The iteration from page three to the stable
+  page is the auxiliary `threeColumnPageThreeIsoStable.go` (`let rec`); its zero differentials are
+  proved inline because the recorded `@[expose]` context forbids private helpers in a definition
+  body. `hcolumns` is unused in `pageThreeZeroIsoKernel` (kept as recorded, linter off there).
+- N18b: recorded bodies kept (`ForwardPageInterfaceCheck.` → `_root_.`). Imports additionally
+  `…Cech.FullRefinement`, `…SingularCochainSheaf.AllOpenComparison`, `…InjectiveComparison`
+  (the recorded proposed imports, now landed) and `Lib.CategoryTheory.Sites.Leray.ResolutionTransgression`
+  (`pushedResolution`). The refinement squares are `FullCech.refine_coefficientMap`; the two
+  quasi-isomorphisms are N17 `comparisonOnOpen_homology_isIso` and N18a
+  `sectionsComparison_isIso` on `f⁻¹U`, by definitional unfolding of evaluation and pushforward.
+- N22: recorded bodies kept; the open obligation of `capCharacterAdd` (the relations `e_w`, `e_δ`
+  have first coordinate `0`) is `AddSubgroup.closure_le`. Imports `Center.Native.ToricClosed`,
+  `…ForwardPageGeometry`, `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup`
+  (`integralCohomology`) and `…H1Character` (`h1ClassOfPi1`), as recorded.
+- N22b: the record names `B-N22a` as the previous boundary of the same file; N22a is not in this
+  batch and none of its outputs is used, so N22b is appended directly after N22. The four
+  theorems rest on one private group lemma `sub_eq_mul_of_eqOn_ker` (two characters agreeing on
+  `ker θ` and differing by `c` on `μ` with `θ μ = 1` differ by `c θ`) and the private
+  `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
+  `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
+  cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
