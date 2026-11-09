@@ -5000,4 +5000,28 @@ theorem restrictedCanonicalComparison_puncture {c : ℂ} {hc : AdmissibleConstan
   rw [hsub, punctured_quotient _ hPC _ hne' hne, puncture_incl C D hD x.val x.property hne']
 end Native
 
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem supported_canonical_square {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (hPC : PunctureCompatible C.attachment.filling)
+    (D : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) :
+    ∃ b d : ℝ, 0 < b ∧ D.radius < commonHeightRadius b ∧ b < d ∧ d < C.attachment.radius ∧
+      (∀ m (r : Set.Ioo (0:ℝ) C.attachment.radius), r.val ≤ b →
+        D.K (toricCuspCap.cuspEnd (m,commonHeightCollarRadius
+          ⟨r.val,r.property.1,r.property.2.trans C.attachment.less_one⟩)) =
+          endR C.attachment.less_one (psi C r m,r)) ∧
+      (∀ o ∉ toricCuspCap.cuspEnd '' {q | (q.2 : ℝ) < d}, D.K o = o) ∧
+      (∀ u : nativeEndOpen (-2*Real.pi/Real.log (restrictedRadius C D hD).radius),
+        ∃ hu : u.val ∈ D.U,
+          restrictedCanonicalComparison C hPC D hD (intrinsicAttachment (restrictedRadius C D hD) u).val =
+            (D.G ⟨u.val,hu⟩).val) := by
+  have hD' := hD
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, b, d, hb, hδb, hbd, hda, hK1, hK2⟩ := hD'
+  exact ⟨b, d, hb, hδb, hbd, hda, hK1, hK2, restrictedCanonicalComparison_attachment C hPC D hD⟩
+end Native
+
 end RealizationFunctor

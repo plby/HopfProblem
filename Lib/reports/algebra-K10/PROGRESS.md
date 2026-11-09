@@ -15,13 +15,14 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 - B07 (N23–N24): canonical filling, attachment, relative choice and puncture compatibility appended to Realization/Analytic. Commit 6a340b4b.
 - B08 (N25): NormalCrossingRemovability (Lib, new; Osgood in several variables, removability). Commit 5adafd7d.
 
-- B09 (N26–N28): canonical quotient presentation, restricted embedding and restricted comparison appended to Realization/Analytic. Commit: see git log.
+- B09 (N26–N28): canonical quotient presentation, restricted embedding and restricted comparison appended to Realization/Analytic. Commit 3064bf30.
+- B10 (N29–N31): Realization/BoundaryComparison (new; positive and actual discrepancy) and supported_canonical_square in Realization/Analytic. Commit: see git log.
 
 ## In progress
-- B10 (next in §3 order).
+- B11 (next in §3 order).
 
 ## Next
-- B10, B11 in ledger order. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
+- B11, then the final gate. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
 
 ## Blocked / returned
 - none

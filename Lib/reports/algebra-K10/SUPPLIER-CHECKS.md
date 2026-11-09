@@ -1045,3 +1045,103 @@ Center.Native.Complex.C5CorrectedFilling : (c : ℂ) → Center.Native.Complex.A
   Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec C
     (Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData C)
 ```
+
+## B10 reused suppliers (10 names, all resolve at the working head)
+
+```text
+@Center.Native.Complex.CuspFilling.psi_annulus : ∀ {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
+  (D : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc) (r : ↑(Set.Ioo D.annulus.inner D.annulus.outer))
+  (m : Center.Native.MappingTorus),
+  (Center.Native.Complex.CuspFilling.psi D ⟨↑r, ⋯⟩) m =
+    ((Center.Native.Complex.nativeBoundaryComparison D.annulus hc) (m, r)).1
+@Center.Native.Complex.FixedCarrier.restrictedComparison_exists : ∀ {c : ℂ}
+  {hc : Center.Native.Complex.AdmissibleConstant c} (C : Center.Native.Complex.CuspFilling.NativeFilledComparison c hc),
+  ∃ D, Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec C D
+@Center.Native.Complex.nativeBoundaryDelta_defect : ∀ {c : ℂ} (P : Center.Native.Complex.NativeAnnularParameters c)
+  (θ : ℝ) (r : ↑(Set.Ioo P.inner P.outer)),
+  Center.Native.Complex.nativeBoundaryDelta c P.R (θ + 1) ↑r -
+      Center.Native.Complex.nativePeripheralLinear (Center.Native.Complex.nativeBoundaryDelta c P.R θ ↑r) =
+    0
+@Center.Native.Complex.nativeBoundaryDelta_explicit : ∀ {c : ℂ} (P : Center.Native.Complex.NativeAnnularParameters c)
+  (θ : ℝ) (r : ↑(Set.Ioo P.inner P.outer)),
+  Center.Native.Complex.nativeBoundaryDelta c P.R θ ↑r = Center.Native.Complex.nativeExplicitDelta c P.R θ ↑r
+@Center.Native.Complex.nativeBoundaryTranslation_zero : ∀ {c : ℂ} (P : Center.Native.Complex.NativeAnnularParameters c)
+  (hc : Center.Native.Complex.AdmissibleConstant c) (r : ↑(Set.Ioo P.inner P.outer)),
+  ComplexGeometry.translationDefect Center.Native.Complex.nativeFullLattice Center.Native.Complex.nativePeripheralLinear
+        Center.Native.Complex.nativePeripheralLattice (Center.Native.Complex.nativeBoundaryTranslation P hc r)
+        (Center.Native.Complex.nativeBoundaryTranslationLift P hc r) =
+      0 ∧
+    ComplexGeometry.translationClass Center.Native.Complex.nativeFullLattice
+          Center.Native.Complex.nativePeripheralLinear Center.Native.Complex.nativePeripheralLattice
+          (Center.Native.Complex.nativeBoundaryTranslation P hc r) =
+        0 ∧
+      Center.Native.Complex.nativeRealCoinvariantEquiv
+          (ComplexGeometry.translationClass Center.Native.Complex.nativeFullLattice
+            Center.Native.Complex.nativePeripheralLinear Center.Native.Complex.nativePeripheralLattice
+            (Center.Native.Complex.nativeBoundaryTranslation P hc r)) =
+        ![0, 0]
+Center.Native.Complex.nativeRealCoinvariantEquiv : ComplexGeometry.TranslationCoinvariants
+    Center.Native.Complex.nativeFullLattice Center.Native.Complex.nativePeripheralLinear
+    Center.Native.Complex.nativePeripheralLattice ≃ₗ[ℤ]
+  Fin 2 → ℤ
+Center.Native.Complex.nativeShearTranslation_class : ∀ (ell : ℤ),
+  Center.Native.Complex.nativeRealCoinvariantEquiv
+      (ComplexGeometry.translationClass Center.Native.Complex.nativeFullLattice
+        Center.Native.Complex.nativePeripheralLinear Center.Native.Complex.nativePeripheralLattice
+        (Center.Native.Complex.nativeShearTranslation ell)) =
+    ![ell, 0]
+@ComplexGeometry.CuspFilling.relative_filled_deformation : ∀ {g : ℕ} {ι : Type u_1} [Countable ι]
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (ε : ℝ) (hε : 0 < ε) (A : ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε) (r s : ℝ),
+  0 < r →
+    r < s →
+      s < ρ →
+        ∃ D,
+          ComplexGeometry.Smooth (A.atlas 0 ⋯).charts (A.atlas 1 ⋯).charts ⇑D ∧
+            ComplexGeometry.Smooth (A.atlas 1 ⋯).charts (A.atlas 0 ⋯).charts ⇑D.symm ∧
+              (∀ (x : ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ),
+                  ↑(ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C 1) ρ hρ
+                        (D x)) =
+                    ↑(ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ
+                        x)) ∧
+                (∀ (x : ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ)
+                    (k : ℕ),
+                    ComplexGeometry.CuspFilling.CrossingAt (A.atlas 0 ⋯)
+                        (fun y =>
+                          ↑(ComplexGeometry.CuspFilling.filledHeight P
+                              (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ y))
+                        x k ↔
+                      ComplexGeometry.CuspFilling.CrossingAt (A.atlas 1 ⋯)
+                        (fun y =>
+                          ↑(ComplexGeometry.CuspFilling.filledHeight P
+                              (ComplexGeometry.CuspFilling.scaledCorrection C 1) ρ hρ y))
+                        (D x) k) ∧
+                  ∀ (ζ : ℂ) (hζ : ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ < ρ),
+                    ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ ∈ Set.Icc r s →
+                      ∀ (n m : Fin g → ℝ),
+                        D (ComplexGeometry.CuspFilling.realPeriodPoint P C ρ hρ 0 ζ hζ n m) =
+                          ComplexGeometry.CuspFilling.realPeriodPoint P C ρ hρ 1 ζ hζ n m
+@ComplexGeometry.realGaugeDelta : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {F : Type u_3} →
+              [inst_4 : NormedAddCommGroup F] →
+                [inst_5 : NormedSpace ℂ F] →
+                  {R : ComplexGeometry.RealForm V W} →
+                    (D : ComplexGeometry.RealAffineGaugeData R) →
+                      [FiniteDimensional ℝ V] →
+                        [FiniteDimensional ℂ W] →
+                          [FiniteDimensional ℂ F] →
+                            (a b : ℝ) → (y : ℝ → ℝ) → (∀ r ∈ Set.Ioo a b, D.height < y r) → ℝ × ↑(Set.Ioo a b) → V
+@ComplexGeometry.realGaugeDelta_exact_covariance : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] {W : Type u_2} [inst_3 : NormedAddCommGroup W]
+  [inst_4 : NormedSpace ℂ W] [inst_5 : FiniteDimensional ℂ W] {F : Type u_3} [inst_6 : NormedAddCommGroup F]
+  [inst_7 : NormedSpace ℂ F] [inst_8 : FiniteDimensional ℂ F] {R : ComplexGeometry.RealForm V W}
+  (D : ComplexGeometry.RealAffineGaugeData R) (a b : ℝ) (y : ℝ → ℝ) (hy : ∀ r ∈ Set.Ioo a b, D.height < y r) (θ : ℝ)
+  (r : ↑(Set.Ioo a b)),
+  ComplexGeometry.realGaugeDelta D a b y hy (θ + 1, r) =
+    ComplexGeometry.realGaugeDelta D a b y hy (θ, r) + D.nilpotent (ComplexGeometry.realGaugeDelta D a b y hy (θ, r))
+```

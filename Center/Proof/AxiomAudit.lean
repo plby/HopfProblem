@@ -233,6 +233,7 @@ import Center.Native.Realization.Integral
 import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
 import Center.Native.Realization.Analytic
+import Center.Native.Realization.BoundaryComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6274,3 +6275,15 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms RealizationFunctor.Native.restrictedCanonicalComparison_definition
 #check @RealizationFunctor.Native.restrictedCanonicalComparison_puncture
 #print axioms RealizationFunctor.Native.restrictedCanonicalComparison_puncture
+
+/-! ## `Center.Native.Realization.BoundaryComparison` (realization functor B10) -/
+#check @RealizationFunctor.Native.positiveDiscrepancy
+#print axioms RealizationFunctor.Native.positiveDiscrepancy
+#check @RealizationFunctor.Native.positiveDiscrepancy_formula
+#print axioms RealizationFunctor.Native.positiveDiscrepancy_formula
+#check @RealizationFunctor.Native.actual_discrepancy
+#print axioms RealizationFunctor.Native.actual_discrepancy
+
+/-! ## `Center.Native.Realization.Analytic` (realization functor B10) -/
+#check @RealizationFunctor.Native.supported_canonical_square
+#print axioms RealizationFunctor.Native.supported_canonical_square

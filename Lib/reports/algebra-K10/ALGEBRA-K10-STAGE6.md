@@ -319,6 +319,29 @@ File: `Center/Native/Realization/Analytic.lean` (26 ledger declarations appended
   projection square from the zero-height value and the attachment over the base; the puncture
   formula from (PC).
 
+### B10 — N29–N31 (positive discrepancy, actual discrepancy, supported square)
+
+Files: `Center/Native/Realization/BoundaryComparison.lean` (new, registered in `Center.lean`;
+header exactly the two ledger imports; 3 ledger declarations) and
+`Center/Native/Realization/Analytic.lean` (1 ledger declaration appended). 4 public outputs
+probed in `Center/Proof/AxiomAudit.lean` (which now also imports the new module).
+
+- Signatures: 4 ledger declaration headers occur verbatim; the ledger body of
+  `positiveDiscrepancy` is kept literally (sigcheck BoundaryComparison: 3 decls, 0 mismatches).
+- Focused check: `lake.sh build Center.Proof.AxiomAudit Center` — `Build completed successfully
+  (9820 jobs)`.
+- Axioms: all 4 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 10/10 resolve.
+- Mathematics. N29 is the supplied relative filled deformation, reused through the restriction
+  specification. N30: at `R = 1/2` the discrepancy is the inverse of the real graph period map at
+  `S = s + i/r` applied to the period of `P(S) - P(s)`; the graph matrix is nondegenerate because
+  `S` lies in the logarithmic strip of the cusp data (from the disc condition of the annulus),
+  so the right-inverse property gives the period formula; covariance is the supplied exact
+  defect identity. For a comparison, the discrepancy on the annulus is the boundary comparison,
+  which is translation by the discrepancy, and its coinvariant class is zero (supplied). N31: the
+  supported exterior correction is read off the restriction specification, and the gluing square
+  is the attachment equation of B09.
+
 ## Returns
 
 None so far.
