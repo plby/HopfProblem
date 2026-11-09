@@ -18778,6 +18778,8 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09a, boundary B-N09a-2) -/
 #check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
 #print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09c, boundary B-N09c-3) -/
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap

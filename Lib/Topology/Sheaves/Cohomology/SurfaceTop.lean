@@ -12,6 +12,8 @@ public import Lib.Topology.Sheaves.OpenRestriction
 public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Tactic.Group
 public import Mathlib.Topology.Homotopy.Lifting
@@ -43,7 +45,7 @@ set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
-open scoped ContinuousMap
+open scoped ContinuousMap Topology
 
 universe u v w
 
@@ -521,6 +523,754 @@ theorem dualLabel_path_change {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
   calc dualLabel U C p hp e₀ paths' j
       = ((dualLabel U C p hp e₀ paths' j)⁻¹ * h t * (h t)⁻¹)⁻¹ := by group
     _ = h t * dualLabel U C p hp e₀ paths j * (h s)⁻¹ := by rw [hrel]; group
+
+/-! ## The geometry of a surface core -/
+
+/-- An edge whose two endpoints are distinct vertices of a triangle has nonzero incidence in
+it. -/
+private theorem triangleIncidence_ne_zero_of_mem {σ : Fin 3 → (Fin 3 → ℝ)} {e : Fin 2 → (Fin 3 → ℝ)}
+    (hσ : Function.Injective σ) (he : e 0 ≠ e 1) (h0 : e 0 ∈ Set.range σ)
+    (h1 : e 1 ∈ Set.range σ) : triangleIncidence σ e ≠ 0 := by
+  obtain ⟨a, ha⟩ := h0
+  obtain ⟨b, hb⟩ := h1
+  have hab : a ≠ b := fun h => he (by rw [← ha, ← hb, h])
+  have key : triangleIncidence σ e = ∑ j : Fin 3,
+      (if j + 1 = a ∧ j + 2 = b then (1 : ℤ) else if j + 1 = b ∧ j + 2 = a then -1 else 0) := by
+    unfold triangleIncidence
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [← ha, ← hb, hσ.eq_iff]
+  rw [key]
+  fin_cases a <;> fin_cases b <;> simp_all <;> decide
+
+/-- A triangle containing an interior edge is one of its two adjacent triangles. -/
+private theorem SurfaceCore.adjacent_of_edge_subset {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (j : Fin C.edgeCount) (i : Fin C.faceCount)
+    (h : (C.edges j).val ⊆ (C.faces i).val) : i = dualSource C j ∨ i = dualTarget C j := by
+  by_contra hne
+  push Not at hne
+  have hinc := dualIncidence C j i
+  rw [if_neg hne.2, if_neg hne.1, sub_zero] at hinc
+  refine triangleIncidence_ne_zero_of_mem ?_ ?_ ?_ ?_ hinc
+  · intro a b hab
+    exact (C.faceOrder i).injective (Subtype.ext hab)
+  · intro h01
+    exact absurd ((C.edgeOrder j).injective (Subtype.ext h01)) (by decide)
+  · obtain ⟨m, hm⟩ := (C.faceOrder i).surjective ⟨_, h (C.edgeOrder j 0).property⟩
+    exact ⟨m, congrArg Subtype.val hm⟩
+  · obtain ⟨m, hm⟩ := (C.faceOrder i).surjective ⟨_, h (C.edgeOrder j 1).property⟩
+    exact ⟨m, congrArg Subtype.val hm⟩
+
+/-- A point with positive barycentric weights in a simplex lies in the convex hull of another
+simplex only if the first simplex is a face of the second. -/
+private theorem subset_of_pos_weights {K : Geometry.SimplicialComplex ℝ (Fin 3 → ℝ)}
+    {σ τ : Finset (Fin 3 → ℝ)} (hσ : σ ∈ K.faces) (hτ : τ ∈ K.faces) (w : (Fin 3 → ℝ) → ℝ)
+    (hw : ∀ v ∈ σ, 0 < w v) (hw1 : ∑ v ∈ σ, w v = 1)
+    (hx : ∑ v ∈ σ, w v • v ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ))) : σ ⊆ τ := by
+  classical
+  have hx' : ∑ v ∈ σ, w v • v ∈ convexHull ℝ ((σ ∩ τ : Finset (Fin 3 → ℝ)) : Set (Fin 3 → ℝ)) := by
+    rw [Finset.coe_inter, ← K.convexHull_inter_convexHull hσ hτ]
+    refine ⟨?_, hx⟩
+    rw [Finset.mem_convexHull']
+    exact ⟨w, fun v hv => (hw v hv).le, hw1, rfl⟩
+  obtain ⟨μ, hμ0, hμ1, hμx⟩ := Finset.mem_convexHull'.1 hx'
+  let μ' : (Fin 3 → ℝ) → ℝ := fun v => if v ∈ σ ∩ τ then μ v else 0
+  have hsub : σ ∩ τ ⊆ σ := Finset.inter_subset_left
+  have hsum : ∑ v ∈ σ, μ' v = ∑ v ∈ σ ∩ τ, μ v := by
+    rw [← Finset.sum_subset hsub (fun v _ hv => by simp only [μ', if_neg hv])]
+    exact Finset.sum_congr rfl fun v hv => by simp only [μ', if_pos hv]
+  have hsmul : ∑ v ∈ σ, μ' v • v = ∑ v ∈ σ ∩ τ, μ v • v := by
+    rw [← Finset.sum_subset hsub (fun v _ hv => by simp only [μ', if_neg hv, zero_smul])]
+    exact Finset.sum_congr rfl fun v hv => by simp only [μ', if_pos hv]
+  have heq := (K.indep hσ).eq_of_sum_eq_sum_subtype (w₁ := w) (w₂ := μ')
+    (by rw [hw1, hsum, hμ1]) (by rw [hsmul, hμx])
+  intro v hv
+  by_contra hvτ
+  have := heq v hv
+  have hv' : v ∉ σ ∩ τ := fun h => hvτ (Finset.mem_inter.1 h).2
+  simp only [μ', if_neg hv'] at this
+  exact (hw v hv).ne' this
+
+/-- The points `(1 - t) v + t c` of a triangle with vertex `v` and barycentre `c`, `0 < t ≤ 1`,
+lie in the convex hull of a simplex only if the triangle is a face of it. -/
+private theorem subset_of_mem_ray {K : Geometry.SimplicialComplex ℝ (Fin 3 → ℝ)}
+    {σ τ : Finset (Fin 3 → ℝ)} (hσ : σ ∈ K.faces) (hσ3 : σ.card = 3) (hτ : τ ∈ K.faces)
+    {v : Fin 3 → ℝ} (hv : v ∈ σ) {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1)
+    (hx : (1 - t) • v + t • ((σ.card : ℝ)⁻¹ • ∑ u ∈ σ, u) ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ))) :
+    σ ⊆ τ := by
+  classical
+  refine subset_of_pos_weights hσ hτ (fun u => (1 - t) * (if u = v then 1 else 0) + t / 3)
+    (fun u _ => by positivity) ?_ ?_
+  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq' σ v, if_pos hv,
+      Finset.sum_const, hσ3]
+    simp
+    ring
+  · convert hx using 1
+    rw [hσ3]
+    simp only [add_smul, Finset.sum_add_distrib, mul_smul, ← Finset.smul_sum, ite_smul, one_smul,
+      zero_smul, Finset.sum_ite_eq' σ v, if_pos hv]
+    congr 1
+    rw [Finset.smul_sum, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    rw [smul_smul]
+    norm_num [div_eq_mul_inv]
+
+/-- The space of a surface core is compact. -/
+private theorem SurfaceCore.isCompact_space {U : Type} [TopologicalSpace U] (C : SurfaceCore U) :
+    IsCompact C.complex.space := by
+  have h : C.complex.space = ⋃ σ ∈ C.complex.faces, convexHull ℝ (σ : Set (Fin 3 → ℝ)) := rfl
+  rw [h]
+  exact C.finite_faces.isCompact_biUnion fun σ _ => Set.Finite.isCompact_convexHull ℝ σ.finite_toSet
+
+/-- The image of a surface core is closed. -/
+private theorem SurfaceCore.isClosed_range {U : Type} [TopologicalSpace U] (C : SurfaceCore U) :
+    IsClosed (Set.range C.inclusion) := by
+  have := C.hausdorff
+  have : CompactSpace C.complex.space := isCompact_iff_compactSpace.1 C.isCompact_space
+  exact (isCompact_range C.inclusion.continuous).isClosed
+
+/-- A point of a surface core lies in the interior of its image exactly when it is not in the
+boundary subcomplex. -/
+private theorem SurfaceCore.mem_interior_iff {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (x : C.complex.space) :
+    C.inclusion x ∈ interior (Set.range C.inclusion) ↔ x.val ∉ C.boundary.space := by
+  have hint : interior (Set.range C.inclusion) =
+      Set.range C.inclusion \ frontier (Set.range C.inclusion) := by
+    rw [frontier, C.isClosed_range.closure_eq, Set.sdiff_sdiff_cancel_left interior_subset]
+  rw [hint, ← C.boundary_eq]
+  constructor
+  · rintro ⟨-, hx⟩ hb
+    exact hx ⟨x, hb, rfl⟩
+  · intro hx
+    refine ⟨⟨x, rfl⟩, ?_⟩
+    rintro ⟨y, hy, hyx⟩
+    exact hx (C.embedding.injective hyx ▸ hy)
+
+/-- Every point of the interior of the image of a surface core is the image of a point outside
+the boundary subcomplex. -/
+private theorem SurfaceCore.exists_of_mem_interior {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) {y : U} (hy : y ∈ interior (Set.range C.inclusion)) :
+    ∃ x : C.complex.space, C.inclusion x = y ∧ x.val ∉ C.boundary.space := by
+  obtain ⟨x, rfl⟩ := interior_subset hy
+  exact ⟨x, rfl, (C.mem_interior_iff x).1 hy⟩
+
+/-- Near a point of the space of a simplicial complex with finitely many faces, every point of the
+space lies in a simplex containing the given point. -/
+private theorem SurfaceCore.exists_open_star {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (x : Fin 3 → ℝ) : ∃ O : Set (Fin 3 → ℝ), IsOpen O ∧ x ∈ O ∧ ∀ y ∈ O, y ∈ C.complex.space →
+      ∃ τ ∈ C.complex.faces, x ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ)) ∧
+        y ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ)) := by
+  let F := ⋃ τ ∈ {τ ∈ C.complex.faces | x ∉ convexHull ℝ (τ : Set (Fin 3 → ℝ))},
+    convexHull ℝ (τ : Set (Fin 3 → ℝ))
+  have hF : IsClosed F :=
+    (C.finite_faces.subset fun τ hτ => hτ.1).isClosed_biUnion fun τ _ =>
+      (Set.Finite.isCompact_convexHull ℝ τ.finite_toSet).isClosed
+  refine ⟨Fᶜ, hF.isOpen_compl, ?_, fun y hyO hy => ?_⟩
+  · simp only [F, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
+    exact fun τ hτ hx => hτ.2 hx
+  · obtain ⟨τ, hτ, hyτ⟩ := Geometry.SimplicialComplex.mem_space_iff.1 hy
+    refine ⟨τ, hτ, ?_, hyτ⟩
+    by_contra hxτ
+    exact hyO (Set.mem_biUnion (x := τ) ⟨hτ, hxτ⟩ hyτ)
+
+/-- A simplex of a surface core with at least two vertices, not in the boundary subcomplex, is a
+side of a triangle. -/
+private theorem SurfaceCore.exists_face_of_card {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) {τ : Finset (Fin 3 → ℝ)} (hτ : τ ∈ C.complex.faces)
+    (hτB : τ ∉ C.boundary.faces) (h2 : 2 ≤ τ.card) : ∃ i, τ ⊆ (C.faces i).val := by
+  have h3 := C.dimension τ hτ
+  rcases (show τ.card = 2 ∨ τ.card = 3 by omega) with h | h
+  · let j := C.edges.symm ⟨τ, hτ, h, hτB⟩
+    have hj : (C.edges j).val = τ := by simp [j]
+    refine ⟨dualSource C j, ?_⟩
+    rw [← hj]
+    exact C.edge_subset_face j _ (Or.inl rfl)
+  · refine ⟨C.faces.symm ⟨τ, hτ, h⟩, ?_⟩
+    simp
+
+/-- A punctured ball in the plane is preconnected: it is the image of the product of the unit
+circle with an interval under polar coordinates. -/
+private theorem isPreconnected_ball_diff (c : Fin 2 → ℝ) (r : ℝ) :
+    IsPreconnected (Metric.ball c r \ {c}) := by
+  have hrank : 1 < Module.rank ℝ (Fin 2 → ℝ) := by
+    rw [rank_fin_fun]
+    norm_num
+  have himg : Metric.ball c r \ {c} = (fun q : (Fin 2 → ℝ) × ℝ => c + q.2 • q.1) ''
+      (Metric.sphere 0 1 ×ˢ Set.Ioo 0 r) := by
+    ext y
+    constructor
+    · rintro ⟨hy, hyc⟩
+      have hne : y - c ≠ 0 := sub_ne_zero.2 hyc
+      have hpos : 0 < ‖y - c‖ := norm_pos_iff.2 hne
+      refine ⟨(‖y - c‖⁻¹ • (y - c), ‖y - c‖), ⟨?_, hpos, ?_⟩, ?_⟩
+      · rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hpos.ne']
+      · rwa [Metric.mem_ball, dist_eq_norm] at hy
+      · simp only [smul_smul, mul_inv_cancel₀ hpos.ne', one_smul, add_sub_cancel]
+    · rintro ⟨⟨v, s⟩, ⟨hv, hs0, hsr⟩, rfl⟩
+      rw [mem_sphere_zero_iff_norm] at hv
+      refine ⟨?_, ?_⟩
+      · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, hv, mul_one,
+          Real.norm_eq_abs, abs_of_pos hs0]
+        exact hsr
+      · intro h
+        have h' : s • v = 0 := by simpa using h
+        rcases smul_eq_zero.1 h' with h0 | h0
+        · exact hs0.ne' h0
+        · rw [h0, norm_zero] at hv
+          exact zero_ne_one hv
+  rw [himg]
+  exact ((isPreconnected_sphere hrank 0 1).prod isPreconnected_Ioo).image _
+    (by fun_prop : Continuous fun q : (Fin 2 → ℝ) × ℝ => c + q.2 • q.1).continuousOn
+
+/-- In a space locally homeomorphic to the plane, every neighbourhood of a point contains a
+neighbourhood whose complement of the point is preconnected and nonempty. -/
+private theorem exists_punctured_nhds {U : Type} [TopologicalSpace U]
+    (hU : ∀ x : U, ∃ e : OpenPartialHomeomorph U (Fin 2 → ℝ), x ∈ e.source) (u : U)
+    {N : Set U} (hN : N ∈ 𝓝 u) :
+    ∃ V ⊆ N, V ∈ 𝓝 u ∧ IsPreconnected (V \ {u}) ∧ (V \ {u}).Nonempty := by
+  obtain ⟨e, he⟩ := hU u
+  have heu : e u ∈ e.target := e.map_source he
+  have h1 : e.symm ⁻¹' N ∩ e.target ∈ 𝓝 (e u) := by
+    refine Filter.inter_mem ?_ (e.open_target.mem_nhds heu)
+    apply e.continuousAt_symm heu
+    rw [e.left_inv he]
+    exact hN
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.1 h1
+  have heq : e.symm '' Metric.ball (e u) r \ {u} =
+      e.symm '' (Metric.ball (e u) r \ {e u}) := by
+    ext z
+    constructor
+    · rintro ⟨⟨y, hy, rfl⟩, hz⟩
+      refine ⟨y, ⟨hy, fun hyu => hz ?_⟩, rfl⟩
+      rw [Set.mem_singleton_iff] at hyu ⊢
+      rw [hyu, e.left_inv he]
+    · rintro ⟨y, ⟨hy, hyu⟩, rfl⟩
+      refine ⟨⟨y, hy, rfl⟩, fun hz => hyu ?_⟩
+      rw [Set.mem_singleton_iff] at hz ⊢
+      rw [← e.right_inv (hball hy).2, hz]
+  refine ⟨e.symm '' Metric.ball (e u) r, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨y, hy, rfl⟩
+    exact (hball hy).1
+  · have := e.symm.image_mem_nhds (x := e u) heu (Metric.ball_mem_nhds _ hr)
+    rwa [e.left_inv he] at this
+  · rw [heq]
+    exact (isPreconnected_ball_diff _ _).image _
+      (e.continuousOn_symm.mono fun y hy => (hball hy.1).2)
+  · rw [heq]
+    refine ⟨e.symm (e u + (r / 2) • (Pi.single 0 1 : Fin 2 → ℝ)), _, ⟨?_, ?_⟩, rfl⟩
+    · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+        abs_of_pos (half_pos hr)]
+      have : ‖(Pi.single 0 1 : Fin 2 → ℝ)‖ = 1 := by
+        rw [Pi.norm_single]
+        simp
+      rw [this]
+      linarith
+    · intro h
+      rw [Set.mem_singleton_iff, add_eq_left, smul_eq_zero] at h
+      rcases h with h | h
+      · exact (half_pos hr).ne' h
+      · have := congrFun h 0
+        simp at this
+
+/-- A point of a simplex of the boundary subcomplex is not of the form `(1 - t) v + t c` inside
+a triangle. -/
+private theorem SurfaceCore.ray_not_mem_boundary {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (i : Fin C.faceCount) {v : Fin 3 → ℝ} (hv : v ∈ (C.faces i).val)
+    {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    (1 - t) • v + t • (((C.faces i).val.card : ℝ)⁻¹ • ∑ u ∈ (C.faces i).val, u) ∉
+      C.boundary.space := by
+  intro hB
+  obtain ⟨τ, hτ, hyτ⟩ := Geometry.SimplicialComplex.mem_space_iff.1 hB
+  have hsub := subset_of_mem_ray (C.faces i).property.1 (C.faces i).property.2
+    (C.boundary_le hτ) hv ht0 ht1 hyτ
+  have := Finset.card_le_card hsub
+  have := C.boundary_dimension τ hτ
+  rw [(C.faces i).property.2] at *
+  omega
+
+/-- The points `(1 - t) v + t c` inside a triangle, `0 < t ≤ 1`, differ from the vertex `v`. -/
+private theorem SurfaceCore.ray_ne_vertex {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (i : Fin C.faceCount) {v : Fin 3 → ℝ} (hv : v ∈ (C.faces i).val)
+    {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    (1 - t) • v + t • (((C.faces i).val.card : ℝ)⁻¹ • ∑ u ∈ (C.faces i).val, u) ≠ v := by
+  intro h
+  have hvK : ({v} : Finset (Fin 3 → ℝ)) ∈ C.complex.faces :=
+    C.complex.down_closed (C.faces i).property.1 (Finset.singleton_subset_iff.2 hv)
+      (Finset.singleton_nonempty v)
+  have hmem : (1 - t) • v + t • (((C.faces i).val.card : ℝ)⁻¹ • ∑ u ∈ (C.faces i).val, u) ∈
+      convexHull ℝ (({v} : Finset (Fin 3 → ℝ)) : Set (Fin 3 → ℝ)) := by
+    rw [h]
+    exact subset_convexHull ℝ _ (by simp)
+  have hsub := subset_of_mem_ray (C.faces i).property.1 (C.faces i).property.2 hvK hv ht0 ht1 hmem
+  have := Finset.card_le_card hsub
+  rw [(C.faces i).property.2, Finset.card_singleton] at this
+  omega
+
+/-- The images of neighbourhoods in the core of points outside the boundary subcomplex contain
+neighbourhoods in the surface, lying in the interior of the image. -/
+private theorem SurfaceCore.exists_nhds_of_open {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (x : C.complex.space) (hx : x.val ∉ C.boundary.space)
+    {S : Set C.complex.space} (hS : IsOpen S) (hxS : x ∈ S) :
+    ∃ Ω ∈ 𝓝 (C.inclusion x), Ω ⊆ interior (Set.range C.inclusion) ∧
+      ∀ z ∈ Ω, ∃ y ∈ S, C.inclusion y = z := by
+  obtain ⟨Ω, hΩ, hΩS⟩ := C.embedding.isInducing.isOpen_iff.1 hS
+  refine ⟨Ω ∩ interior (Set.range C.inclusion), Filter.inter_mem (hΩ.mem_nhds ?_)
+    (isOpen_interior.mem_nhds ((C.mem_interior_iff x).2 hx)), Set.inter_subset_right, ?_⟩
+  · rw [← Set.mem_preimage, hΩS]
+    exact hxS
+  · rintro z ⟨hzΩ, hzW⟩
+    obtain ⟨y, rfl, -⟩ := C.exists_of_mem_interior hzW
+    refine ⟨y, ?_, rfl⟩
+    rw [← hΩS]
+    exact hzΩ
+
+/-- Every point of the core outside the boundary subcomplex lies in a triangle, and a point near
+it outside the boundary lies in a triangle containing it. -/
+private theorem SurfaceCore.exists_face_near {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (x : Fin 3 → ℝ) {y : Fin 3 → ℝ} (hyB : y ∉ C.boundary.space)
+    (hxy : x ≠ y) (τ : Finset (Fin 3 → ℝ)) (hτ : τ ∈ C.complex.faces)
+    (hxτ : x ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ))) (hyτ : y ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ))) :
+    ∃ i, x ∈ convexHull ℝ ((C.faces i).val : Set (Fin 3 → ℝ)) ∧
+      y ∈ convexHull ℝ ((C.faces i).val : Set (Fin 3 → ℝ)) := by
+  have hτB : τ ∉ C.boundary.faces := fun h => hyB (C.boundary.convexHull_subset_space h hyτ)
+  have h2 : 2 ≤ τ.card := by
+    by_contra h
+    obtain ⟨w, rfl⟩ : ∃ w, τ = {w} := by
+      rw [← Finset.card_eq_one]
+      have := (C.complex.nonempty_of_mem_faces hτ).card_pos
+      omega
+    simp only [Finset.coe_singleton, convexHull_singleton, Set.mem_singleton_iff] at hxτ hyτ
+    exact hxy (hxτ.trans hyτ.symm)
+  obtain ⟨i, hi⟩ := C.exists_face_of_card hτ hτB h2
+  exact ⟨i, convexHull_mono (by exact_mod_cast hi) hxτ, convexHull_mono (by exact_mod_cast hi) hyτ⟩
+
+/-- Every point of the core outside the boundary subcomplex lies in a triangle. -/
+private theorem SurfaceCore.exists_face {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (x : C.complex.space) (hx : x.val ∉ C.boundary.space) :
+    ∃ i, x.val ∈ convexHull ℝ ((C.faces i).val : Set (Fin 3 → ℝ)) := by
+  obtain ⟨O, hO, hxO, hstar⟩ := C.exists_open_star x.val
+  obtain ⟨Ω, hΩ, hΩW, hΩS⟩ :=
+    C.exists_nhds_of_open x hx (hO.preimage continuous_subtype_val) hxO
+  obtain ⟨V, hVΩ, -, -, z, hzV, hzx⟩ := exists_punctured_nhds C.locallyEuclidean _ hΩ
+  obtain ⟨y, hyO, rfl⟩ := hΩS z (hVΩ hzV)
+  have hyB : y.val ∉ C.boundary.space := (C.mem_interior_iff y).1 (hΩW (hVΩ hzV))
+  have hxy : x.val ≠ y.val := fun h => hzx (by rw [Subtype.ext h]; rfl)
+  obtain ⟨τ, hτ, hxτ, hyτ⟩ := hstar y.val hyO y.property
+  obtain ⟨i, hi, -⟩ := C.exists_face_near x.val hyB hxy τ hτ hxτ hyτ
+  exact ⟨i, hi⟩
+
+/-- The image in the surface of the union of a set of triangles is closed. -/
+private theorem SurfaceCore.isClosed_image_faces {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (A : Set (Fin C.faceCount)) :
+    IsClosed (C.inclusion '' {y : C.complex.space | ∃ a ∈ A,
+      y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}) := by
+  have := C.hausdorff
+  have : CompactSpace C.complex.space := isCompact_iff_compactSpace.1 C.isCompact_space
+  have hT : IsClosed {y : C.complex.space | ∃ a ∈ A,
+      y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))} := by
+    have h : {y : C.complex.space | ∃ a ∈ A,
+        y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))} =
+        ⋃ a ∈ A, Subtype.val ⁻¹' convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ)) := by
+      ext y
+      simp
+    rw [h]
+    exact (Set.toFinite A).isClosed_biUnion fun a _ =>
+      (Set.Finite.isCompact_convexHull ℝ (C.faces a).val.finite_toSet).isClosed.preimage
+        continuous_subtype_val
+  exact (hT.isCompact.image C.inclusion.continuous).isClosed
+
+/-- Two distinct triangles sharing a point outside the boundary subcomplex, other than a given
+common vertex, are the two triangles adjacent to an interior edge containing that point. -/
+private theorem SurfaceCore.exists_edge_of_inter {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) {a b : Fin C.faceCount} (hab : a ≠ b) {y : Fin 3 → ℝ}
+    (hyB : y ∉ C.boundary.space)
+    (hya : y ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ)))
+    (hyb : y ∈ convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ)))
+    (hvert : ∀ w, (C.faces a).val ∩ (C.faces b).val = {w} → w ≠ y) :
+    ∃ j : Fin C.edgeCount, (C.edges j).val = (C.faces a).val ∩ (C.faces b).val ∧
+      ((dualSource C j = a ∧ dualTarget C j = b) ∨ (dualSource C j = b ∧ dualTarget C j = a)) := by
+  classical
+  set ρ := (C.faces a).val ∩ (C.faces b).val with hρ
+  have hyρ : y ∈ convexHull ℝ (ρ : Set (Fin 3 → ℝ)) := by
+    rw [hρ, Finset.coe_inter, ← C.complex.convexHull_inter_convexHull (C.faces a).property.1
+      (C.faces b).property.1]
+    exact ⟨hya, hyb⟩
+  have hρne : ρ.Nonempty := by
+    by_contra h
+    rw [Finset.not_nonempty_iff_eq_empty] at h
+    rw [h, Finset.coe_empty, convexHull_empty] at hyρ
+    exact hyρ
+  have hρK : ρ ∈ C.complex.faces :=
+    C.complex.down_closed (C.faces a).property.1 Finset.inter_subset_left hρne
+  have hρB : ρ ∉ C.boundary.faces := fun h => hyB (C.boundary.convexHull_subset_space h hyρ)
+  have hcard3 : ρ.card ≠ 3 := by
+    intro h3
+    have h1 : ρ = (C.faces a).val := Finset.eq_of_subset_of_card_le Finset.inter_subset_left
+      (by rw [h3, (C.faces a).property.2])
+    have h2 : ρ = (C.faces b).val := Finset.eq_of_subset_of_card_le Finset.inter_subset_right
+      (by rw [h3, (C.faces b).property.2])
+    exact hab (C.faces.injective (Subtype.ext (h1.symm.trans h2)))
+  have hcard1 : ρ.card ≠ 1 := by
+    intro h1
+    obtain ⟨w, hw⟩ := Finset.card_eq_one.1 h1
+    refine hvert w hw ?_
+    rw [hw, Finset.coe_singleton, convexHull_singleton] at hyρ
+    exact hyρ.symm
+  have hcard2 : ρ.card = 2 := by
+    have := C.dimension ρ hρK
+    have := hρne.card_pos
+    omega
+  let j := C.edges.symm ⟨ρ, hρK, hcard2, hρB⟩
+  have hj : (C.edges j).val = ρ := by simp [j]
+  refine ⟨j, hj, ?_⟩
+  have ha := C.adjacent_of_edge_subset j a (hj ▸ Finset.inter_subset_left)
+  have hb := C.adjacent_of_edge_subset j b (hj ▸ Finset.inter_subset_right)
+  rcases ha with ha | ha <;> rcases hb with hb | hb
+  · exact absurd (ha.trans hb.symm) hab
+  · exact Or.inl ⟨ha.symm, hb.symm⟩
+  · exact Or.inr ⟨hb.symm, ha.symm⟩
+  · exact absurd (ha.trans hb.symm) hab
+
+/-- A point of the surface near the image of a vertex, approached along the ray from the vertex to
+the centre of a triangle containing it, inside a given neighbourhood. -/
+private theorem SurfaceCore.exists_ray_mem {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (i : Fin C.faceCount) {v : Fin 3 → ℝ} (hv : v ∈ (C.faces i).val)
+    {V : Set U} (hV : V ∈ 𝓝 (C.inclusion ⟨v, C.complex.subset_space (C.faces i).property.1 hv⟩)) :
+    ∃ y : C.complex.space, C.inclusion y ∈ V ∧ y.val ≠ v ∧ y.val ∉ C.boundary.space ∧
+      y.val ∈ convexHull ℝ ((C.faces i).val : Set (Fin 3 → ℝ)) := by
+  let γ := (simplexSegment C.complex _ (C.faces i).property.1
+    ⟨v, C.complex.subset_space (C.faces i).property.1 hv⟩
+    (simplexCentre C.complex (C.faces i).val (C.faces i).property.1)
+    (subset_convexHull ℝ _ hv) (C.faceCentre_mem_face i)).map C.inclusion.continuous
+  have hγ : γ ⁻¹' V ∈ 𝓝 (0 : unitInterval) := by
+    apply γ.continuous.continuousAt.preimage_mem_nhds
+    simpa [γ] using hV
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hγ
+  set t : ℝ := min (ε / 2) 1 with ht
+  have ht0 : 0 < t := lt_min (half_pos hε) one_pos
+  have ht1 : t ≤ 1 := min_le_right _ _
+  let tI : unitInterval := ⟨t, ht0.le, ht1⟩
+  have htV : γ tI ∈ V := by
+    apply hball
+    rw [Metric.mem_ball, Subtype.dist_eq]
+    change |t - 0| < ε
+    rw [sub_zero, abs_of_pos ht0]
+    exact lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε)
+  refine ⟨simplexSegment C.complex _ (C.faces i).property.1 _ _ (subset_convexHull ℝ _ hv)
+    (C.faceCentre_mem_face i) tI, htV, ?_, ?_, simplexSegment_mem _ _ _ _ _ _ _ _⟩
+  · exact C.ray_ne_vertex i hv ht0 ht1
+  · exact C.ray_not_mem_boundary i hv ht0 ht1
+
+/-- The triangles around a vertex outside the boundary subcomplex are connected through the
+interior edges at that vertex: a set of triangles at the vertex closed under crossing these
+edges contains every triangle at the vertex.  This is where the surface is used: a punctured
+neighbourhood of the vertex is connected. -/
+private theorem SurfaceCore.vertex_star_connected {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) {v : Fin 3 → ℝ} (hvK : ({v} : Finset (Fin 3 → ℝ)) ∈ C.complex.faces)
+    (hvB : v ∉ C.boundary.space) (A : Set (Fin C.faceCount))
+    (hA : ∀ a ∈ A, v ∈ (C.faces a).val) {a₀ : Fin C.faceCount} (ha₀ : a₀ ∈ A)
+    (hclosed : ∀ j : Fin C.edgeCount, v ∈ (C.edges j).val →
+      (dualSource C j ∈ A ↔ dualTarget C j ∈ A))
+    {b : Fin C.faceCount} (hb : v ∈ (C.faces b).val) : b ∈ A := by
+  classical
+  by_contra hbA
+  have := C.hausdorff
+  let x : C.complex.space := ⟨v, C.complex.vertices_subset_space hvK⟩
+  have hvert : ∀ τ ∈ C.complex.faces, v ∈ convexHull ℝ (τ : Set (Fin 3 → ℝ)) → v ∈ τ :=
+    fun τ hτ h => (C.complex.vertex_mem_convexHull_iff hvK hτ).1 h
+  obtain ⟨O, hO, hxO, hstar⟩ := C.exists_open_star v
+  obtain ⟨Ω, hΩ, hΩW, hΩS⟩ :=
+    C.exists_nhds_of_open x hvB (hO.preimage continuous_subtype_val) hxO
+  obtain ⟨V, hVΩ, hV, hVconn, -⟩ := exists_punctured_nhds C.locallyEuclidean _ hΩ
+  let P := C.inclusion '' {y : C.complex.space | ∃ a ∈ A,
+    y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}
+  let Q := C.inclusion '' {y : C.complex.space | ∃ a ∈ {a | a ∉ A ∧ v ∈ (C.faces a).val},
+    y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}
+  have hpoint : ∀ z ∈ V \ {C.inclusion x}, ∃ y : C.complex.space, C.inclusion y = z ∧
+      y.val ≠ v ∧ y.val ∉ C.boundary.space ∧ y.val ∈ O := by
+    rintro z ⟨hzV, hzx⟩
+    obtain ⟨y, hyO, rfl⟩ := hΩS z (hVΩ hzV)
+    refine ⟨y, rfl, fun h => hzx (by rw [show y = x from Subtype.ext h]; exact rfl), ?_, hyO⟩
+    exact (C.mem_interior_iff y).1 (hΩW (hVΩ hzV))
+  have hcover : V \ {C.inclusion x} ⊆ P ∪ Q := by
+    intro z hz
+    obtain ⟨y, rfl, hyv, hyB, hyO⟩ := hpoint z hz
+    obtain ⟨τ, hτ, hxτ, hyτ⟩ := hstar y.val hyO y.property
+    obtain ⟨i, hvi, hyi⟩ := C.exists_face_near v hyB (Ne.symm hyv) τ hτ hxτ hyτ
+    have hvi' : v ∈ (C.faces i).val :=
+      (C.complex.vertex_mem_convexHull_iff hvK (C.faces i).property.1).1 hvi
+    by_cases hiA : i ∈ A
+    · exact Or.inl ⟨y, ⟨i, hiA, hyi⟩, rfl⟩
+    · exact Or.inr ⟨y, ⟨i, ⟨hiA, hvi'⟩, hyi⟩, rfl⟩
+  have hP : (V \ {C.inclusion x} ∩ P).Nonempty := by
+    obtain ⟨y, hyV, hyv, hyB, hyi⟩ := C.exists_ray_mem a₀ (hA a₀ ha₀) hV
+    exact ⟨C.inclusion y, ⟨hyV, fun h => hyv (congrArg Subtype.val
+      (C.embedding.injective h))⟩, y, ⟨a₀, ha₀, hyi⟩, rfl⟩
+  have hQ : (V \ {C.inclusion x} ∩ Q).Nonempty := by
+    obtain ⟨y, hyV, hyv, hyB, hyi⟩ := C.exists_ray_mem b hb hV
+    exact ⟨C.inclusion y, ⟨hyV, fun h => hyv (congrArg Subtype.val
+      (C.embedding.injective h))⟩, y, ⟨b, ⟨hbA, hb⟩, hyi⟩, rfl⟩
+  obtain ⟨z, hz, ⟨y₁, ⟨a, haA, hya⟩, rfl⟩, ⟨y₂, ⟨b', ⟨hb'A, hvb'⟩, hyb'⟩, hy₂⟩⟩ :=
+    isPreconnected_closed_iff.1 hVconn P Q (C.isClosed_image_faces _) (C.isClosed_image_faces _)
+      hcover hP hQ
+  obtain rfl := C.embedding.injective hy₂
+  have hyB : y₂.val ∉ C.boundary.space := (C.mem_interior_iff y₂).1 (hΩW (hVΩ hz.1))
+  have hyv : y₂.val ≠ v := fun h => hz.2 (by rw [show y₂ = x from Subtype.ext h]; exact rfl)
+  have hab : a ≠ b' := fun h => hb'A (h ▸ haA)
+  obtain ⟨j, hj, hjab⟩ := C.exists_edge_of_inter hab hyB hya hyb' (by
+    intro w hw hwy
+    refine hyv (hwy.symm.trans ?_)
+    have : v ∈ (C.faces a).val ∩ (C.faces b').val := Finset.mem_inter.2 ⟨hA a haA, hvb'⟩
+    rw [hw, Finset.mem_singleton] at this
+    exact this.symm)
+  have hvj : v ∈ (C.edges j).val := by
+    rw [hj]
+    exact Finset.mem_inter.2 ⟨hA a haA, hvb'⟩
+  have := hclosed j hvj
+  rcases hjab with ⟨hs, ht⟩ | ⟨hs, ht⟩
+  · rw [hs, ht] at this
+    exact hb'A (this.1 haA)
+  · rw [hs, ht] at this
+    exact hb'A (this.2 haA)
+
+/-- The barycentre of a triangle is not in the boundary subcomplex. -/
+private theorem SurfaceCore.faceCentre_not_mem_boundary {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) (i : Fin C.faceCount) :
+    (simplexCentre C.complex (C.faces i).val (C.faces i).property.1).val ∉ C.boundary.space := by
+  obtain ⟨v, hv⟩ := C.complex.nonempty_of_mem_faces (C.faces i).property.1
+  have h := C.ray_not_mem_boundary i hv one_pos le_rfl
+  simpa [simplexCentre] using h
+
+/-- The two triangles adjacent to an interior edge are adjacent in the dual graph. -/
+private theorem dualGraph_adj {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (j : Fin C.edgeCount) : (dualGraph C).Adj (dualSource C j) (dualTarget C j) := by
+  simp only [dualGraph, SimpleGraph.fromRel_adj]
+  exact ⟨C.adjacent_ne j, Or.inl ⟨j, rfl, rfl⟩⟩
+
+/-- The interior of the image of a surface core is preconnected when the surface is. -/
+private theorem SurfaceCore.isPreconnected_interior {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) [PreconnectedSpace U] :
+    IsPreconnected (interior (Set.range C.inclusion)) := by
+  have h : interior (Set.range C.inclusion) =
+      Set.range fun x : U => (C.interiorHomeomorph x).val := by
+    ext y
+    constructor
+    · intro hy
+      exact ⟨C.interiorHomeomorph.symm ⟨y, hy⟩, by simp⟩
+    · rintro ⟨x, rfl⟩
+      exact (C.interiorHomeomorph x).property
+  rw [h]
+  exact isPreconnected_range (continuous_subtype_val.comp C.interiorHomeomorph.continuous)
+
+/-- The dual graph of a surface core of a connected surface is connected: the triangles
+reachable from the root and the others would cover the interior of the core by two disjoint
+closed sets, since two triangles meet outside the boundary only along an interior edge or at a
+vertex, around which the triangles are connected through interior edges. -/
+private theorem SurfaceCore.dualGraph_reachable {U : Type} [TopologicalSpace U]
+    (C : SurfaceCore U) [PreconnectedSpace U] (i : Fin C.faceCount) :
+    (dualGraph C).Reachable (dualRoot C) i := by
+  classical
+  by_contra hi
+  let A : Set (Fin C.faceCount) := {a | (dualGraph C).Reachable (dualRoot C) a}
+  let P := C.inclusion '' {y : C.complex.space | ∃ a ∈ A,
+    y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}
+  let Q := C.inclusion '' {y : C.complex.space | ∃ a ∈ Aᶜ,
+    y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}
+  have hcover : interior (Set.range C.inclusion) ⊆ P ∪ Q := by
+    intro z hz
+    obtain ⟨y, rfl, hyB⟩ := C.exists_of_mem_interior hz
+    obtain ⟨a, ha⟩ := C.exists_face y hyB
+    by_cases haA : a ∈ A
+    · exact Or.inl ⟨y, ⟨a, haA, ha⟩, rfl⟩
+    · exact Or.inr ⟨y, ⟨a, haA, ha⟩, rfl⟩
+  have hcentre : ∀ a, C.inclusion (simplexCentre C.complex (C.faces a).val
+      (C.faces a).property.1) ∈ interior (Set.range C.inclusion) := fun a =>
+    (C.mem_interior_iff _).2 (C.faceCentre_not_mem_boundary a)
+  have hP : (interior (Set.range C.inclusion) ∩ P).Nonempty :=
+    ⟨_, hcentre (dualRoot C), _, ⟨dualRoot C, SimpleGraph.Reachable.refl _,
+      C.faceCentre_mem_face _⟩, rfl⟩
+  have hQ : (interior (Set.range C.inclusion) ∩ Q).Nonempty :=
+    ⟨_, hcentre i, _, ⟨i, hi, C.faceCentre_mem_face _⟩, rfl⟩
+  obtain ⟨z, hz, ⟨y₁, ⟨a, haA, hya⟩, rfl⟩, ⟨y₂, ⟨b, hbA, hyb⟩, hy₂⟩⟩ :=
+    isPreconnected_closed_iff.1 C.isPreconnected_interior P Q (C.isClosed_image_faces _)
+      (C.isClosed_image_faces _) hcover hP hQ
+  obtain rfl := C.embedding.injective hy₂
+  have hyB : y₂.val ∉ C.boundary.space := (C.mem_interior_iff y₂).1 hz
+  have hab : a ≠ b := fun h => hbA (h ▸ haA)
+  by_cases hvert : ∃ w, (C.faces a).val ∩ (C.faces b).val = {w} ∧ w = y₂.val
+  · obtain ⟨w, hw, hwy⟩ := hvert
+    have hwab : w ∈ (C.faces a).val ∩ (C.faces b).val := by rw [hw]; exact Finset.mem_singleton_self w
+    have hwK : ({w} : Finset (Fin 3 → ℝ)) ∈ C.complex.faces :=
+      C.complex.down_closed (C.faces a).property.1
+        (Finset.singleton_subset_iff.2 (Finset.mem_inter.1 hwab).1) (Finset.singleton_nonempty w)
+    have hwB : w ∉ C.boundary.space := hwy ▸ hyB
+    have := C.vertex_star_connected hwK hwB {a' | a' ∈ A ∧ w ∈ (C.faces a').val}
+      (fun a' ha' => ha'.2) ⟨haA, (Finset.mem_inter.1 hwab).1⟩ (fun j hj => by
+        have hs := C.edge_subset_face j (dualSource C j) (Or.inl rfl) hj
+        have ht := C.edge_subset_face j (dualTarget C j) (Or.inr rfl) hj
+        constructor
+        · rintro ⟨hA, -⟩
+          exact ⟨hA.trans (dualGraph_adj C j).reachable, ht⟩
+        · rintro ⟨hA, -⟩
+          exact ⟨hA.trans (dualGraph_adj C j).symm.reachable, hs⟩)
+      (Finset.mem_inter.1 hwab).2
+    exact hbA this.1
+  · push Not at hvert
+    obtain ⟨j, -, hjab⟩ := C.exists_edge_of_inter hab hyB hya hyb hvert
+    rcases hjab with ⟨hs, ht⟩ | ⟨hs, ht⟩
+    · exact hbA (haA.trans (hs ▸ ht ▸ (dualGraph_adj C j).reachable))
+    · exact hbA (haA.trans (hs ▸ ht ▸ (dualGraph_adj C j).symm.reachable))
+
+/-! ## Trivial labels along the dual tree and connectivity -/
+
+private theorem dualTreePathAux_eq {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    [PathConnectedSpace U] (x : U) (n : ℕ) (i : Fin C.faceCount)
+    (hr : (dualGraph C).Reachable (dualRoot C) i) (hd : (dualGraph C).dist (dualRoot C) i = n) :
+    dualTreePathAux C x n i hr hd = dualTreePaths C x i := by
+  subst hd
+  simp only [dualTreePaths, dif_pos hr]
+
+private theorem trans_coe_eq {Y : Type} [TopologicalSpace Y] {a b c a' b' c' : Y}
+    (γ : Path a b) (δ : Path b c) (γ' : Path a' b') (δ' : Path b' c')
+    (h1 : (γ : C(unitInterval, Y)) = γ') (h2 : (δ : C(unitInterval, Y)) = δ') :
+    ((γ.trans δ : Path a c) : C(unitInterval, Y)) = ((γ'.trans δ' : Path a' c') : C(unitInterval, Y)) := by
+  ext t
+  change (γ.trans δ) t = (γ'.trans δ') t
+  rw [Path.trans_apply, Path.trans_apply]
+  split_ifs
+  · exact congrArg (fun f : C(unitInterval, Y) => f _) h1
+  · exact congrArg (fun f : C(unitInterval, Y) => f _) h2
+
+/-- A dual edge whose target path is the source path followed by the dual crossing has trivial
+label. -/
+private theorem dualLabel_eq_one_of_trans {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i)) (j : Fin C.edgeCount)
+    (h : (paths (dualTarget C j) : C(unitInterval, U)) =
+      ((paths (dualSource C j)).trans (dualCrossing C j) : C(unitInterval, U))) :
+    dualLabel U C p hp e₀ paths j = 1 := by
+  have key := dualCrossing_lift U C p hp e₀ paths j (path_zero_eq _ rfl)
+    (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) (path_zero_eq _ rfl)
+  have hF : hp.isCoveringMap.liftPath (paths (dualTarget C j)) e₀ (path_zero_eq _ rfl) 1 =
+      hp.isCoveringMap.liftPath (dualCrossing C j)
+        (hp.isCoveringMap.liftPath (paths (dualSource C j)) e₀ (path_zero_eq _ rfl) 1)
+        (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 := by
+    rw [liftPath_congr hp.isCoveringMap h e₀ _ (path_zero_eq _ rfl)]
+    exact liftPath_trans_one hp.isCoveringMap _ _ _ _ _ _
+  rw [← hF] at key
+  have := hp.isCancelSMul
+  have h1 : (dualLabel U C p hp e₀ paths j)⁻¹ = 1 :=
+    IsCancelSMul.right_cancel _ _ _ (key.symm.trans (one_smul G _).symm)
+  rw [inv_eq_one] at h1
+  exact h1
+
+/-- A dual edge whose source path is the target path followed by the reversed dual crossing has
+trivial label. -/
+private theorem dualLabel_eq_one_of_symm {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i)) (j : Fin C.edgeCount)
+    (h : (paths (dualSource C j) : C(unitInterval, U)) =
+      ((paths (dualTarget C j)).trans (dualCrossing C j).symm : C(unitInterval, U))) :
+    dualLabel U C p hp e₀ paths j = 1 := by
+  have key := dualCrossing_lift U C p hp e₀ paths j (path_zero_eq _ rfl)
+    (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) (path_zero_eq _ rfl)
+  set F := hp.isCoveringMap.liftPath (paths (dualTarget C j)) e₀ (path_zero_eq _ rfl) 1 with hFdef
+  have hS : hp.isCoveringMap.liftPath (paths (dualSource C j)) e₀ (path_zero_eq _ rfl) 1 =
+      hp.isCoveringMap.liftPath (dualCrossing C j).symm F
+        (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 := by
+    rw [liftPath_congr hp.isCoveringMap h e₀ _ (path_zero_eq _ rfl)]
+    exact liftPath_trans_one hp.isCoveringMap _ _ _ _ _ _
+  have hback : hp.isCoveringMap.liftPath (dualCrossing C j)
+      (hp.isCoveringMap.liftPath (dualCrossing C j).symm F
+        (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1)
+      (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 = F := by
+    have := liftPath_symm_one hp.isCoveringMap (dualCrossing C j).symm F
+      (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm)
+      (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm)
+    exact (congrArg (fun Γ : C(unitInterval, E) => Γ 1)
+      (liftPath_congr hp.isCoveringMap (by rw [Path.symm_symm]) _ _ _)).trans this
+  have hF : F = (dualLabel U C p hp e₀ paths j)⁻¹ • F :=
+    hback.symm.trans ((congrArg (fun Γ : C(unitInterval, E) => Γ 1)
+      (liftPath_point_congr hp.isCoveringMap _ hS.symm _ _)).trans key)
+  have := hp.isCancelSMul
+  have h1 : (dualLabel U C p hp e₀ paths j)⁻¹ = 1 :=
+    IsCancelSMul.right_cancel _ _ _ (hF.symm.trans (one_smul G _).symm)
+  rw [inv_eq_one] at h1
+  exact h1
+
+/-- The edge to the parent of a triangle in the breadth-first dual tree has trivial label for the
+tree paths. -/
+private theorem dualTreeParent_label {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    [PathConnectedSpace U] (i : Fin C.faceCount) (hr : (dualGraph C).Reachable (dualRoot C) i)
+    (n : ℕ) (hd : (dualGraph C).dist (dualRoot C) i = n + 1) :
+    dualLabel U C p hp e₀ (dualTreePaths C (p e₀)) (exists_dualParent C i hr n hd).choose.1 = 1 := by
+  have hspec := (exists_dualParent C i hr n hd).choose_spec
+  have hPi : dualTreePaths C (p e₀) i = dualTreePathAux C (p e₀) (n + 1) i hr hd :=
+    (dualTreePathAux_eq C (p e₀) (n + 1) i hr hd).symm
+  rw [dualTreePathAux] at hPi
+  split_ifs at hPi with h
+  · rw [dualTreePathAux_eq] at hPi
+    apply dualLabel_eq_one_of_trans
+    have e1 : (dualTreePaths C (p e₀) (dualTarget C (exists_dualParent C i hr n hd).choose.1) :
+        C(unitInterval, U)) = (dualTreePaths C (p e₀) i : C(unitInterval, U)) := by
+      rw [h.2]
+    rw [e1, hPi]
+    exact trans_coe_eq _ _ _ _ (by rw [h.1]) rfl
+  · rw [dualTreePathAux_eq] at hPi
+    have h' := hspec.2.2.resolve_left h
+    apply dualLabel_eq_one_of_symm
+    have e1 : (dualTreePaths C (p e₀) (dualSource C (exists_dualParent C i hr n hd).choose.1) :
+        C(unitInterval, U)) = (dualTreePaths C (p e₀) i : C(unitInterval, U)) := by
+      rw [h'.1]
+    rw [e1, hPi]
+    exact trans_coe_eq _ _ _ _ (by rw [h'.2]) rfl
+
+/-- For the paths along the breadth-first dual tree, the edges of trivial label connect all the
+triangles: the dual graph is connected, and every triangle is joined to its parent by an edge of
+trivial label. -/
+theorem dualTreeLabel_connected {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E) :
+    letI : PathConnectedSpace U :=
+      hp.toIsQuotientMap.surjective.pathConnectedSpace hp.toIsQuotientMap.continuous
+    let label := dualLabel U C p hp e₀ (dualTreePaths C (p e₀))
+    ∀ i j : Fin C.faceCount, Relation.ReflTransGen
+      (fun a b => ∃ e : Fin C.edgeCount, label e = 1 ∧
+        ((dualSource C e = a ∧ dualTarget C e = b) ∨
+         (dualSource C e = b ∧ dualTarget C e = a))) i j := by
+  let _ : PathConnectedSpace U :=
+    hp.toIsQuotientMap.surjective.pathConnectedSpace hp.toIsQuotientMap.continuous
+  intro label
+  set R := fun a b => ∃ e : Fin C.edgeCount, label e = 1 ∧
+    ((dualSource C e = a ∧ dualTarget C e = b) ∨ (dualSource C e = b ∧ dualTarget C e = a))
+  have hsymm : ∀ a b, R a b → R b a := by
+    rintro a b ⟨e, he, h | h⟩
+    exacts [⟨e, he, Or.inr h⟩, ⟨e, he, Or.inl h⟩]
+  have hroot : ∀ n i (hr : (dualGraph C).Reachable (dualRoot C) i),
+      (dualGraph C).dist (dualRoot C) i = n → Relation.ReflTransGen R (dualRoot C) i := by
+    intro n
+    induction n with
+    | zero =>
+      intro i hr hd
+      rw [hr.dist_eq_zero_iff.1 hd]
+    | succ n ih =>
+      intro i hr hd
+      have hspec := (exists_dualParent C i hr n hd).choose_spec
+      refine (ih _ hspec.1 hspec.2.1).tail ⟨_, dualTreeParent_label U C p hp e₀ i hr n hd, ?_⟩
+      rcases hspec.2.2 with h | h
+      exacts [Or.inl h, Or.inr h]
+  have hsymm' : ∀ a b, Relation.ReflTransGen R a b → Relation.ReflTransGen R b a := by
+    intro a b hab
+    induction hab with
+    | refl => exact Relation.ReflTransGen.refl
+    | tail _ hbc ih => exact Relation.ReflTransGen.head (hsymm _ _ hbc) ih
+  intro i j
+  have hi := hroot _ i (C.dualGraph_reachable i) rfl
+  have hj := hroot _ j (C.dualGraph_reachable j) rfl
+  exact (hsymm' _ _ hi).trans hj
 
 /-! ## Coefficient maps of principal local systems -/
 
