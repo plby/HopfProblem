@@ -49,6 +49,10 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   (`segreIso`), whose inverse reads off the column and row lines of a rank-one matrix.
 * The flop: the punctured isomorphism between the two resolutions over the identity of the node,
   which has no continuous extension (`noContinuousFlopExtension`), and the based transposition.
+* Rank-one Hermitian projectors: the projector of a line, the line of a projector, the smooth
+  real structure of the projector space and its diffeomorphism with `ℙ¹` (`projectorDiffeomorph`),
+  and the Hermitian incidence variety, diffeomorphic to the column resolution
+  (`hermitianIncidenceDiffeomorph`).
 -/
 
 noncomputable section
@@ -8685,5 +8689,938 @@ theorem noContinuousFlopExtension : ¬ ∃ f : ColumnIncidence → RowIncidence,
   have h1 : (projectiveSouth (0:ℂ)).rep 1 = 0 := by
     rw [projectiveSouth, rep_projMk_eq_zero_iff]; simp
   exact this h1
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The orthogonal projector onto a line. -/
+def lineProjector (l : Line) : Mat := Matrix.of (Geometry.Toric.A2.projector l)
+
+/-- Hermitian idempotents of rank one. -/
+abbrev RankOneProjector := {P : Mat // P*P=P ∧ P.conjTranspose=P ∧
+  Module.finrank ℂ (LinearMap.range (Matrix.toLin' P))=1}
+
+section VecProjector
+
+/-- The squared length as a complex number. -/
+theorem vecNormSq_complex (s : Fin 2 → ℂ) :
+    ((vecNormSq s : ℝ) : ℂ) = ∑ k, star (s k) * s k := by
+  rw [vecNormSq, Complex.ofReal_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Complex.normSq_eq_conj_mul_self]
+  rfl
+
+theorem vecNormSq_ne (s : Fin 2 → ℂ) (hs : s ≠ 0) : ((vecNormSq s : ℝ) : ℂ) ≠ 0 := by
+  exact_mod_cast (vecNormSq_pos hs).ne'
+
+theorem vecProjector_mulVec (s : Fin 2 → ℂ) (hs : s ≠ 0) (w : Fin 2 → ℂ) :
+    (Matrix.of (vecProjector s)).mulVec w =
+      ((∑ k, star (s k) * w k) / ((vecNormSq s : ℝ) : ℂ)) • s := by
+  have h := vecNormSq_ne s hs
+  funext i
+  simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, vecProjector, Pi.smul_apply, smul_eq_mul,
+    Complex.star_def]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one, add_zero]
+  field_simp
+
+theorem vecProjector_self (s : Fin 2 → ℂ) (hs : s ≠ 0) :
+    (Matrix.of (vecProjector s)).mulVec s = s := by
+  rw [vecProjector_mulVec s hs, ← vecNormSq_complex, div_self (vecNormSq_ne s hs), one_smul]
+
+theorem vecProjector_idem (s : Fin 2 → ℂ) (hs : s ≠ 0) :
+    Matrix.of (vecProjector s) * Matrix.of (vecProjector s) = Matrix.of (vecProjector s) := by
+  ext i j
+  have h := vecNormSq_ne s hs
+  have hN := vecNormSq_complex s
+  simp only [Matrix.mul_apply, Matrix.of_apply, vecProjector, Fin.sum_univ_two]
+  rw [hN] at h ⊢
+  simp only [Complex.star_def] at h ⊢
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one, add_zero] at h ⊢
+  field_simp
+
+theorem vecProjector_herm (s : Fin 2 → ℂ) :
+    (Matrix.of (vecProjector s)).conjTranspose = Matrix.of (vecProjector s) := by
+  ext i j
+  simp only [Matrix.conjTranspose_apply, Matrix.of_apply, vecProjector, star_div₀, star_mul',
+    Complex.star_def, Complex.conj_conj, Complex.conj_ofReal]
+  ring
+
+theorem vecProjector_range (s : Fin 2 → ℂ) (hs : s ≠ 0) :
+    LinearMap.range (Matrix.toLin' (Matrix.of (vecProjector s))) = Submodule.span ℂ {s} := by
+  apply le_antisymm
+  · rintro _ ⟨w, rfl⟩
+    rw [Matrix.toLin'_apply, vecProjector_mulVec s hs]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨s, by rw [Matrix.toLin'_apply, vecProjector_self s hs]⟩
+
+end VecProjector
+
+theorem lineProjector_mk (s : Fin 2 → ℂ) (hs : s ≠ 0) :
+    lineProjector (Projectivization.mk ℂ s hs) = Matrix.of (vecProjector s) := rfl
+
+theorem lineProjector_spec (l : Line) :
+    lineProjector l * lineProjector l = lineProjector l ∧
+    (lineProjector l).conjTranspose = lineProjector l ∧
+    LinearMap.range (Matrix.toLin' (lineProjector l)) = l.submodule := by
+  induction l using Projectivization.ind with
+  | h s hs =>
+    rw [lineProjector_mk, Projectivization.submodule_mk]
+    exact ⟨vecProjector_idem s hs, vecProjector_herm s, vecProjector_range s hs⟩
+
+/-- The projector of a line as a rank-one Hermitian idempotent. -/
+def hermitianProjector (l : Line) : RankOneProjector := ⟨lineProjector l,by
+  obtain ⟨h1, h2, h3⟩ := lineProjector_spec l
+  refine ⟨h1, h2, ?_⟩
+  rw [h3]
+  conv_lhs => rw [← projMk_rep l]
+  rw [Projectivization.submodule_mk, finrank_span_singleton l.rep_nonzero]⟩
+
+theorem hermitianProjector_formula (l : Line) (s : Fin 2 → ℂ) (hs : s ≠ 0)
+    (hl : l.submodule = Submodule.span ℂ {s}) :
+    ∀ i j, (hermitianProjector l).val i j = s i * star (s j) / ∑ k, star (s k)*s k := by
+  have hl' : l = Projectivization.mk ℂ s hs := by
+    apply Projectivization.submodule_injective
+    rw [hl, Projectivization.submodule_mk]
+  intro i j
+  subst hl'
+  show vecProjector s i j = _
+  rw [vecProjector, vecNormSq_complex]
+  rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section ProjectorLine
+
+theorem rankOneProjector_ne_zero (P : RankOneProjector) : P.val ≠ 0 := by
+  intro h
+  have := P.property.2.2
+  rw [h, map_zero, LinearMap.range_zero, finrank_bot] at this
+  exact zero_ne_one this
+
+theorem rankOneProjector_det (P : RankOneProjector) : P.val.det = 0 := by
+  by_contra hd
+  have hu : IsUnit P.val := (Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hd)
+  have htop : LinearMap.range (Matrix.toLin' P.val) = ⊤ := by
+    rw [LinearMap.range_eq_top]
+    intro w
+    refine ⟨P.val⁻¹.mulVec w, ?_⟩
+    rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).1 hu),
+      Matrix.one_mulVec]
+  have := P.property.2.2
+  rw [htop, finrank_top, Module.finrank_fin_fun] at this
+  norm_num at this
+
+/-- The line of a rank-one projector: its image. -/
+def projectorLine (P : RankOneProjector) : Line := lineOfMat P.val
+
+theorem projectorLine_submodule (P : RankOneProjector) :
+    (projectorLine P).submodule = LinearMap.range (Matrix.toLin' P.val) := by
+  have hle := lineOfMat_spec (rankOneProjector_det P) (rankOneProjector_ne_zero P)
+  symm
+  refine Submodule.eq_of_le_of_finrank_eq hle ?_
+  rw [P.property.2.2]
+  conv_rhs => rw [← projMk_rep (projectorLine P)]
+  rw [Projectivization.submodule_mk, finrank_span_singleton (projectorLine P).rep_nonzero]
+
+theorem projectorLine_coordinates (P : RankOneProjector) :
+    (projectorLine P).submodule = LinearMap.range (Matrix.toLin' P.val) ∧
+    (0 < (P.val 0 0).re → projectorLine P = Geometry.Toric.A2.projectiveSouth (P.val 1 0 / P.val 0 0)) ∧
+    (0 < (P.val 1 1).re → projectorLine P = Geometry.Toric.A2.projectiveNorth (P.val 0 1 / P.val 1 1)) := by
+  refine ⟨projectorLine_submodule P, fun h => ?_, fun h => ?_⟩
+  · have h0 : P.val 0 0 ≠ 0 := fun h' => by rw [h'] at h; simp at h
+    have hc : P.val.col 0 ≠ 0 := col_ne_zero_of_entry h0
+    rw [projectorLine, lineOfMat_eq_col (rankOneProjector_det P) 0 hc]
+    exact (projectiveSouth_eq_mk (v := P.val.col 0) h0).symm
+  · have h1 : P.val 1 1 ≠ 0 := fun h' => by rw [h'] at h; simp at h
+    have hc : P.val.col 1 ≠ 0 := col_ne_zero_of_entry h1
+    rw [projectorLine, lineOfMat_eq_col (rankOneProjector_det P) 1 hc]
+    exact (projectiveNorth_eq_mk (v := P.val.col 1) h1).symm
+
+end ProjectorLine
+
+theorem lineProjector_fix (l : Line) (w : Fin 2 → ℂ) (hw : w ∈ l.submodule) :
+    (lineProjector l).mulVec w = w := by
+  induction l using Projectivization.ind with
+  | h s hs =>
+    rw [Projectivization.submodule_mk, Submodule.mem_span_singleton] at hw
+    obtain ⟨a, rfl⟩ := hw
+    rw [lineProjector_mk, Matrix.mulVec_smul, vecProjector_self s hs]
+
+theorem hermitianIncidence_iff (A : Mat) (l : Line) :
+    LinearMap.range (Matrix.toLin' A) ≤ l.submodule ↔ lineProjector l * A=A := by
+  constructor
+  · intro h
+    have hc := (range_toLin'_le_iff A l).1 h
+    ext i j
+    have := congrFun (lineProjector_fix l _ (hc j)) i
+    simpa [Matrix.mulVec, dotProduct, Matrix.mul_apply, Matrix.col] using this
+  · intro h
+    refine (range_toLin'_le_iff A l).2 fun j => ?_
+    have hcol : A.col j = (lineProjector l).mulVec (A.col j) := by
+      funext i
+      have := congrFun (congrFun h i) j
+      simpa [Matrix.mulVec, dotProduct, Matrix.mul_apply, Matrix.col] using this.symm
+    rw [hcol, ← (lineProjector_spec l).2.2]
+    exact ⟨A.col j, rfl⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section ProjectorUniqueness
+
+theorem mul_eq_of_range_le (P Q : Mat) (hQ : Q * Q = Q)
+    (h : LinearMap.range (Matrix.toLin' P) ≤ LinearMap.range (Matrix.toLin' Q)) : Q * P = P := by
+  ext i j
+  obtain ⟨w, hw⟩ := h ⟨Pi.single j 1, rfl⟩
+  have hcol : P.col j = Q.mulVec w := by
+    rw [Matrix.toLin'_apply] at hw
+    rw [hw, Matrix.toLin'_apply, Matrix.mulVec_single_one]
+  have : Q.mulVec (P.col j) = P.col j := by
+    rw [hcol, Matrix.mulVec_mulVec, hQ]
+  have := congrFun this i
+  simpa [Matrix.mulVec, dotProduct, Matrix.mul_apply, Matrix.col] using this
+
+theorem hermitian_idem_eq (P Q : Mat) (hP : P * P = P) (hQ : Q * Q = Q)
+    (hPh : P.conjTranspose = P) (hQh : Q.conjTranspose = Q)
+    (hr : LinearMap.range (Matrix.toLin' P) = LinearMap.range (Matrix.toLin' Q)) : P = Q := by
+  have h1 : Q * P = P := mul_eq_of_range_le P Q hQ hr.le
+  have h2 : P * Q = Q := mul_eq_of_range_le Q P hP hr.ge
+  calc P = P.conjTranspose := hPh.symm
+    _ = (Q * P).conjTranspose := by rw [h1]
+    _ = P.conjTranspose * Q.conjTranspose := Matrix.conjTranspose_mul _ _
+    _ = P * Q := by rw [hPh, hQh]
+    _ = Q := h2
+
+theorem hermitianProjector_projectorLine (P : RankOneProjector) :
+    hermitianProjector (projectorLine P) = P := by
+  obtain ⟨h1, h2, h3⟩ := lineProjector_spec (projectorLine P)
+  apply Subtype.ext
+  refine hermitian_idem_eq _ _ h1 P.property.1 h2 P.property.2.1 ?_
+  exact h3.trans (projectorLine_submodule P)
+
+theorem projectorLine_hermitianProjector (l : Line) : projectorLine (hermitianProjector l) = l := by
+  apply Projectivization.submodule_injective
+  rw [projectorLine_submodule]
+  exact (lineProjector_spec l).2.2
+
+end ProjectorUniqueness
+
+/-- The chart `z ↦ P([1 : z])`. -/
+def projectorNorth (z : ℂ) : RankOneProjector := hermitianProjector (Geometry.Toric.A2.projectiveSouth z)
+
+/-- The chart `w ↦ P([w : 1])`. -/
+def projectorSouth (w : ℂ) : RankOneProjector := hermitianProjector (Geometry.Toric.A2.projectiveNorth w)
+
+section ProjectorCharts
+
+theorem projectorNorth_val (z : ℂ) :
+    (projectorNorth z).val = Matrix.of (vecProjector ![1, z]) := rfl
+
+theorem projectorSouth_val (w : ℂ) :
+    (projectorSouth w).val = Matrix.of (vecProjector ![w, 1]) := rfl
+
+theorem vecNormSq_north (z : ℂ) : ((vecNormSq ![1, z] : ℝ) : ℂ) = 1 + z * star z := by
+  rw [vecNormSq_complex]; simp [Fin.sum_univ_two, mul_comm]
+
+theorem vecNormSq_south (w : ℂ) : ((vecNormSq ![w, 1] : ℝ) : ℂ) = w * star w + 1 := by
+  rw [vecNormSq_complex]; simp [Fin.sum_univ_two, mul_comm]
+
+theorem one_add_normSq_ne (z : ℂ) : (1 : ℂ) + z * star z ≠ 0 := by
+  rw [← vecNormSq_north]; exact vecNormSq_ne _ (by simp)
+
+theorem projectorNorth_entry (z : ℂ) :
+    (projectorNorth z).val 0 0 = 1 / (1 + z * star z) ∧
+    (projectorNorth z).val 1 0 = z / (1 + z * star z) ∧
+    (projectorNorth z).val 0 1 = star z / (1 + z * star z) ∧
+    (projectorNorth z).val 1 1 = z * star z / (1 + z * star z) := by
+  simp only [projectorNorth_val, Matrix.of_apply, vecProjector, vecNormSq_north]
+  simp [Complex.star_def]
+
+theorem projectorSouth_entry (w : ℂ) :
+    (projectorSouth w).val 1 1 = 1 / (w * star w + 1) ∧
+    (projectorSouth w).val 0 1 = w / (w * star w + 1) ∧
+    (projectorSouth w).val 1 0 = star w / (w * star w + 1) ∧
+    (projectorSouth w).val 0 0 = w * star w / (w * star w + 1) := by
+  simp only [projectorSouth_val, Matrix.of_apply, vecProjector, vecNormSq_south]
+  simp [Complex.star_def]
+
+theorem re_one_div_pos (z : ℂ) : 0 < (1 / (1 + z * star z)).re := by
+  have : (1 + z * star z) = ((1 + Complex.normSq z : ℝ) : ℂ) := by
+    rw [Complex.ofReal_add, Complex.ofReal_one, Complex.normSq_eq_conj_mul_self, mul_comm]; rfl
+  rw [this, ← Complex.ofReal_one, ← Complex.ofReal_div, Complex.ofReal_re]
+  exact div_pos one_pos (add_pos_of_pos_of_nonneg one_pos (Complex.normSq_nonneg z))
+
+theorem projectorNorth_coord (z : ℂ) :
+    (projectorNorth z).val 1 0 / (projectorNorth z).val 0 0 = z := by
+  obtain ⟨h0, h1, -, -⟩ := projectorNorth_entry z
+  rw [h0, h1]
+  have := one_add_normSq_ne z
+  field_simp
+
+theorem projectorSouth_coord (w : ℂ) :
+    (projectorSouth w).val 0 1 / (projectorSouth w).val 1 1 = w := by
+  obtain ⟨h0, h1, -, -⟩ := projectorSouth_entry w
+  rw [h0, h1]
+  have : w * star w + 1 ≠ 0 := by rw [add_comm]; exact one_add_normSq_ne w
+  field_simp
+
+theorem projectorNorth_of_coord (P : RankOneProjector) (hP : 0 < (P.val 0 0).re) :
+    projectorNorth (P.val 1 0 / P.val 0 0) = P := by
+  rw [projectorNorth, ← (projectorLine_coordinates P).2.1 hP, hermitianProjector_projectorLine]
+
+theorem projectorSouth_of_coord (P : RankOneProjector) (hP : 0 < (P.val 1 1).re) :
+    projectorSouth (P.val 0 1 / P.val 1 1) = P := by
+  rw [projectorSouth, ← (projectorLine_coordinates P).2.2 hP, hermitianProjector_projectorLine]
+
+theorem continuous_projectorEntry (i j : Fin 2) : Continuous fun P : RankOneProjector => P.val i j :=
+  (continuous_subtype_val).matrix_elem i j
+
+theorem continuous_hermitianProjector : Continuous hermitianProjector :=
+  Continuous.subtype_mk (show Continuous fun l : Line => Matrix.of (projector l) from
+    continuous_projector) _
+
+theorem isOpen_north_domain : IsOpen {P : RankOneProjector | 0 < (P.val 0 0).re} :=
+  isOpen_lt continuous_const (Complex.continuous_re.comp (continuous_projectorEntry 0 0))
+
+theorem isOpen_south_domain : IsOpen {P : RankOneProjector | 0 < (P.val 1 1).re} :=
+  isOpen_lt continuous_const (Complex.continuous_re.comp (continuous_projectorEntry 1 1))
+
+/-- The north chart of the projector space. -/
+def projectorNorthChart : OpenPartialHomeomorph RankOneProjector ℂ :=
+  parametrizationChart projectorNorth (fun P => P.val 1 0 / P.val 0 0)
+    {P | 0 < (P.val 0 0).re} isOpen_north_domain
+    (fun z => by show 0 < ((projectorNorth z).val 0 0).re; rw [(projectorNorth_entry z).1]; exact re_one_div_pos z)
+    projectorNorth_coord projectorNorth_of_coord
+    (continuous_hermitianProjector.comp continuous_projectiveSouth)
+    ((continuous_projectorEntry 1 0).continuousOn.div (continuous_projectorEntry 0 0).continuousOn
+      fun P hP h0 => by rw [Set.mem_setOf_eq, h0] at hP; simp at hP)
+
+/-- The south chart of the projector space. -/
+def projectorSouthChart : OpenPartialHomeomorph RankOneProjector ℂ :=
+  parametrizationChart projectorSouth (fun P => P.val 0 1 / P.val 1 1)
+    {P | 0 < (P.val 1 1).re} isOpen_south_domain
+    (fun w => by
+      show 0 < ((projectorSouth w).val 1 1).re
+      rw [(projectorSouth_entry w).1, add_comm]; exact re_one_div_pos w)
+    projectorSouth_coord projectorSouth_of_coord
+    (continuous_hermitianProjector.comp continuous_projectiveNorth)
+    ((continuous_projectorEntry 0 1).continuousOn.div (continuous_projectorEntry 1 1).continuousOn
+      fun P hP h0 => by rw [Set.mem_setOf_eq, h0] at hP; simp at hP)
+
+end ProjectorCharts
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- A smooth real atlas. -/
+structure RealAtlas (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (M : Type v) [TopologicalSpace M] where
+  charts : ChartedSpace E M
+  smooth : @IsManifold ℝ _ E _ _ E _ 𝓘(ℝ,E) ∞ M _ charts
+
+section ProjectorAtlas
+
+theorem vecProjector_diag_re (s : Fin 2 → ℂ) (i : Fin 2) :
+    (vecProjector s i i).re = Complex.normSq (s i) / vecNormSq s := by
+  rw [vecProjector, Complex.mul_conj, ← Complex.ofReal_div, Complex.ofReal_re]
+
+theorem projector_cover (P : RankOneProjector) : 0 < (P.val 0 0).re ∨ 0 < (P.val 1 1).re := by
+  have hP := hermitianProjector_projectorLine P
+  set l := projectorLine P
+  have hs := l.rep_nonzero
+  have hval : P.val = Matrix.of (vecProjector l.rep) := by
+    rw [← hP]
+    show lineProjector l = _
+    conv_lhs => rw [← projMk_rep l]
+    rfl
+  rw [hval]
+  simp only [Matrix.of_apply, vecProjector_diag_re]
+  have hN := vecNormSq_pos hs
+  have hsum : vecNormSq l.rep = Complex.normSq (l.rep 0) + Complex.normSq (l.rep 1) := by
+    simp [vecNormSq, Fin.sum_univ_two]
+  by_contra h
+  push_neg at h
+  have h0 : Complex.normSq (l.rep 0) / vecNormSq l.rep ≤ 0 := h.1
+  have h1 : Complex.normSq (l.rep 1) / vecNormSq l.rep ≤ 0 := h.2
+  rw [div_le_iff₀ hN, zero_mul] at h0 h1
+  have : vecNormSq l.rep ≤ 0 := by rw [hsum]; linarith
+  linarith
+
+/-- The two charts of the projector space. -/
+def projectorChartFamily : Bool → OpenPartialHomeomorph RankOneProjector ℂ
+  | true => projectorNorthChart
+  | false => projectorSouthChart
+
+theorem projector_covered (P : RankOneProjector) : ∃ i, P ∈ (projectorChartFamily i).source := by
+  rcases projector_cover P with h | h
+  · exact ⟨true, h⟩
+  · exact ⟨false, h⟩
+
+theorem projectorNorth_mem_south (z : ℂ) :
+    projectorNorth z ∈ projectorSouthChart.source ↔ z ≠ 0 := by
+  show 0 < ((projectorNorth z).val 1 1).re ↔ _
+  rw [(projectorNorth_entry z).2.2.2]
+  constructor
+  · intro h hz; rw [hz] at h; simp at h
+  · intro hz
+    have : z * star z / (1 + z * star z) = ((Complex.normSq z / (1 + Complex.normSq z) : ℝ) : ℂ) := by
+      rw [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.normSq_eq_conj_mul_self,
+        mul_comm]; rfl
+    rw [this, Complex.ofReal_re]
+    exact div_pos (Complex.normSq_pos.2 hz) (add_pos_of_pos_of_nonneg one_pos (Complex.normSq_nonneg z))
+
+theorem projectorSouth_mem_north (w : ℂ) :
+    projectorSouth w ∈ projectorNorthChart.source ↔ w ≠ 0 := by
+  show 0 < ((projectorSouth w).val 0 0).re ↔ _
+  rw [(projectorSouth_entry w).2.2.2]
+  constructor
+  · intro h hw; rw [hw] at h; simp at h
+  · intro hw
+    have : w * star w / (w * star w + 1) = ((Complex.normSq w / (Complex.normSq w + 1) : ℝ) : ℂ) := by
+      rw [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.normSq_eq_conj_mul_self,
+        mul_comm]; rfl
+    rw [this, Complex.ofReal_re]
+    exact div_pos (Complex.normSq_pos.2 hw) (add_pos_of_nonneg_of_pos (Complex.normSq_nonneg w) one_pos)
+
+theorem projectorNorth_south_coord (z : ℂ) (hz : z ≠ 0) :
+    (projectorNorth z).val 0 1 / (projectorNorth z).val 1 1 = z⁻¹ := by
+  obtain ⟨-, -, h2, h3⟩ := projectorNorth_entry z
+  rw [h2, h3]
+  have h1 := one_add_normSq_ne z
+  have h1' : 1 + star z * z ≠ 0 := by rw [mul_comm]; exact h1
+  have hs : star z ≠ 0 := by simpa using hz
+  field_simp
+
+theorem projectorSouth_north_coord (w : ℂ) (hw : w ≠ 0) :
+    (projectorSouth w).val 1 0 / (projectorSouth w).val 0 0 = w⁻¹ := by
+  obtain ⟨-, -, h2, h3⟩ := projectorSouth_entry w
+  rw [h2, h3]
+  have h1 : w * star w + 1 ≠ 0 := by rw [add_comm]; exact one_add_normSq_ne w
+  have h1' : star w * w + 1 ≠ 0 := by rw [mul_comm]; exact h1
+  have hs : star w ≠ 0 := by simpa using hw
+  field_simp
+
+theorem projector_transitions (i j : Bool) :
+    ContDiffOn ℝ ∞ ((projectorChartFamily i).symm.trans (projectorChartFamily j))
+      ((projectorChartFamily i).symm.trans (projectorChartFamily j)).source := by
+  have hinv : ContDiffOn ℝ ∞ (fun z : ℂ => z⁻¹) {z | z ≠ 0} :=
+    (contDiffOn_inv ℂ).restrict_scalars ℝ
+  cases i <;> cases j
+  · exact contDiffOn_id.congr fun w _ => projectorSouth_coord w
+  · refine (hinv.mono fun w hw => (projectorSouth_mem_north w).1 hw.2).congr fun w hw => ?_
+    exact projectorSouth_north_coord w ((projectorSouth_mem_north w).1 hw.2)
+  · refine (hinv.mono fun z hz => (projectorNorth_mem_south z).1 hz.2).congr fun z hz => ?_
+    exact projectorNorth_south_coord z ((projectorNorth_mem_south z).1 hz.2)
+  · exact contDiffOn_id.congr fun z _ => projectorNorth_coord z
+
+end ProjectorAtlas
+
+/-- The smooth real structure of the projector space by its two charts. -/
+def projectorRealAtlas : RealAtlas ℂ RankOneProjector :=
+  ⟨ComplexManifold.coverAtlas projectorChartFamily projector_covered, by
+    refine @isManifold_of_contDiffOn ℝ _ ℂ _ _ ℂ _ 𝓘(ℝ, ℂ) ∞ RankOneProjector _
+      (ComplexManifold.coverAtlas projectorChartFamily projector_covered) ?_
+    rintro e e' ⟨i, rfl⟩ ⟨j, rfl⟩
+    simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, range_id, inter_univ,
+      preimage_id_eq, Function.id_comp, Function.comp_id]
+    exact projector_transitions i j⟩
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section RealFromComplex
+
+/-- A holomorphic map is real smooth. -/
+theorem contMDiffAt_real_of_complex {E F M N : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace M] [ChartedSpace E M]
+    [TopologicalSpace N] [ChartedSpace F N] {f : M → N} {x : M} {n : ℕ∞}
+    (h : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, F) n f x) : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, F) n f x := by
+  rw [contMDiffAt_iff] at h ⊢
+  refine ⟨h.1, ?_⟩
+  have h2 : ContDiffWithinAt ℂ n (extChartAt 𝓘(ℂ, F) (f x) ∘ f ∘ (extChartAt 𝓘(ℂ, E) x).symm)
+      (range 𝓘(ℂ, E)) (extChartAt 𝓘(ℂ, E) x x) := h.2
+  exact ContDiffWithinAt.restrict_scalars ℝ h2
+
+/-- In finite dimension a complex manifold is a smooth real manifold. -/
+theorem isManifold_real_of_complex {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M] :
+    IsManifold 𝓘(ℝ, E) ∞ M := by
+  apply isManifold_of_contDiffOn
+  intro e e' he he'
+  have h := (contDiffGroupoid 1 𝓘(ℂ,E)).compatible he he'
+  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid] at h
+  have h1 := h.1
+  simp only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
+    range_id, inter_univ, preimage_id_eq, Function.id_comp, Function.comp_id] at h1 ⊢
+  exact (ComplexManifold.contDiffOn_infty_of_one (e.symm ≫ₕ e').open_source h1).restrict_scalars ℝ
+
+end RealFromComplex
+
+section ProjectorSmooth
+
+theorem projectorChart_mem (i : Bool) :
+    letI := projectorRealAtlas.charts
+    projectorChartFamily i ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) ∞ RankOneProjector := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  exact (contDiffGroupoid ∞ 𝓘(ℝ, ℂ)).subset_maximalAtlas ⟨i, rfl⟩
+
+theorem projectorNorth_contMDiff :
+    letI := projectorRealAtlas.charts
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectorNorth := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  have h := contMDiffOn_symm_of_mem_maximalAtlas (projectorChart_mem true)
+  have ht : (projectorChartFamily true).target = univ := rfl
+  rw [ht, contMDiffOn_univ] at h
+  exact h
+
+theorem projectorSouth_contMDiff :
+    letI := projectorRealAtlas.charts
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectorSouth := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  have h := contMDiffOn_symm_of_mem_maximalAtlas (projectorChart_mem false)
+  have ht : (projectorChartFamily false).target = univ := rfl
+  rw [ht, contMDiffOn_univ] at h
+  exact h
+
+theorem contDiff_star_real : ContDiff ℝ ∞ (fun z : ℂ => star z) := Complex.conjCLE.contDiff
+
+theorem contDiff_real_div {f g : ℂ → ℂ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+    (hne : ∀ z, g z ≠ 0) : ContDiff ℝ ∞ (fun z => f z / g z) := by
+  simp only [div_eq_mul_inv]
+  exact hf.mul (hg.inv hne)
+
+theorem projectorNorth_entry_smooth (i j : Fin 2) :
+    ContDiff ℝ ∞ (fun z => (projectorNorth z).val i j) := by
+  have hden : ∀ z : ℂ, 1 + z * star z ≠ 0 := one_add_normSq_ne
+  have hD : ContDiff ℝ ∞ (fun z : ℂ => 1 + z * star z) := contDiff_const.add (contDiff_id.mul contDiff_star_real)
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  all_goals obtain rfl | rfl : j = 0 ∨ j = 1 := by fin_cases j <;> simp
+  · simp only [fun z => (projectorNorth_entry z).1]
+    exact contDiff_real_div contDiff_const hD hden
+  · simp only [fun z => (projectorNorth_entry z).2.2.1]
+    exact contDiff_real_div contDiff_star_real hD hden
+  · simp only [fun z => (projectorNorth_entry z).2.1]
+    exact contDiff_real_div contDiff_id hD hden
+  · simp only [fun z => (projectorNorth_entry z).2.2.2]
+    exact contDiff_real_div (contDiff_id.mul contDiff_star_real) hD hden
+
+theorem projectorSouth_entry_smooth (i j : Fin 2) :
+    ContDiff ℝ ∞ (fun w => (projectorSouth w).val i j) := by
+  have hden : ∀ w : ℂ, w * star w + 1 ≠ 0 := fun w => by rw [add_comm]; exact one_add_normSq_ne w
+  have hD : ContDiff ℝ ∞ (fun w : ℂ => w * star w + 1) := (contDiff_id.mul contDiff_star_real).add contDiff_const
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  all_goals obtain rfl | rfl : j = 0 ∨ j = 1 := by fin_cases j <;> simp
+  · simp only [fun w => (projectorSouth_entry w).2.2.2]
+    exact contDiff_real_div (contDiff_id.mul contDiff_star_real) hD hden
+  · simp only [fun w => (projectorSouth_entry w).2.1]
+    exact contDiff_real_div contDiff_id hD hden
+  · simp only [fun w => (projectorSouth_entry w).2.2.1]
+    exact contDiff_real_div contDiff_star_real hD hden
+  · simp only [fun w => (projectorSouth_entry w).1]
+    exact contDiff_real_div contDiff_const hD hden
+
+end ProjectorSmooth
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+section ProjectorCoordinates
+
+theorem projectorEntry_contMDiff (i j : Fin 2) :
+    letI := projectorRealAtlas.charts
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ (fun P : RankOneProjector => P.val i j) := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  intro P
+  rcases projector_covered P with ⟨b, hb⟩
+  have hc := (contMDiffOn_of_mem_maximalAtlas (projectorChart_mem b)).contMDiffAt
+    ((projectorChartFamily b).open_source.mem_nhds hb)
+  cases b
+  · have hg := (projectorSouth_entry_smooth i j).contMDiff
+    refine ((hg _).comp P hc).congr_of_eventuallyEq ?_
+    filter_upwards [(projectorChartFamily false).open_source.mem_nhds hb] with P' hP'
+    show P'.val i j = (projectorSouth (P'.val 0 1 / P'.val 1 1)).val i j
+    rw [projectorSouth_of_coord P' hP']
+  · have hg := (projectorNorth_entry_smooth i j).contMDiff
+    refine ((hg _).comp P hc).congr_of_eventuallyEq ?_
+    filter_upwards [(projectorChartFamily true).open_source.mem_nhds hb] with P' hP'
+    show P'.val i j = (projectorNorth (P'.val 1 0 / P'.val 0 0)).val i j
+    rw [projectorNorth_of_coord P' hP']
+
+theorem projector_chart_mfderiv_injective (b : Bool) (P : RankOneProjector)
+    (hP : P ∈ (projectorChartFamily b).source) :
+    letI := projectorRealAtlas.charts
+    Injective (mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (projectorChartFamily b) P) := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  set c := projectorChartFamily b
+  have h1 : MDifferentiableAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c P :=
+    ((contMDiffOn_of_mem_maximalAtlas (projectorChart_mem b)).contMDiffAt
+      (c.open_source.mem_nhds hP)).mdifferentiableAt (by simp)
+  have h2 : MDifferentiableAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c.symm (c P) :=
+    ((contMDiffOn_symm_of_mem_maximalAtlas (projectorChart_mem b)).contMDiffAt
+      (c.open_target.mem_nhds (c.map_source hP))).mdifferentiableAt (by simp)
+  have hcomp := mfderiv_comp P h2 h1
+  have hid : c.symm ∘ c =ᶠ[𝓝 P] id := by
+    filter_upwards [c.open_source.mem_nhds hP] with P' hP'
+    exact c.left_inv hP'
+  rw [hid.mfderiv_eq, mfderiv_id] at hcomp
+  intro u v huv
+  have hu := DFunLike.congr_fun hcomp u
+  have hv := DFunLike.congr_fun hcomp v
+  have h1 : (mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c.symm (c P)) (mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c P u) =
+      (mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c.symm (c P)) (mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) c P v) := by rw [huv]
+  exact hu.trans (h1.trans hv.symm)
+
+theorem mfderiv_ratio_zero_aux (ea eb : RankOneProjector → ℂ) (P : RankOneProjector)
+    (hb : eb P ≠ 0) (v : ℂ)
+    (hea : letI := projectorRealAtlas.charts; MDifferentiableAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ea P)
+    (heb : letI := projectorRealAtlas.charts; MDifferentiableAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) eb P)
+    (ha0 : letI := projectorRealAtlas.charts; mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ea P v = 0)
+    (hb0 : letI := projectorRealAtlas.charts; mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) eb P v = 0) :
+    letI := projectorRealAtlas.charts
+    mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (fun Q => ea Q / eb Q) P v = 0 := by
+  letI := projectorRealAtlas.charts
+  let D : ℂ →L[ℝ] ℂ := fderiv ℝ (fun z : ℂ => z⁻¹) (eb P)
+  have hinv : HasMFDerivAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (fun z : ℂ => z⁻¹) (eb P) D :=
+    (((differentiableAt_inv (𝕜 := ℂ) hb).restrictScalars ℝ).hasFDerivAt).hasMFDerivAt
+  have hq := hinv.comp P heb.hasMFDerivAt
+  have hpq := hea.hasMFDerivAt.mul hq
+  have hfun : (fun Q => ea Q / eb Q) = ea * ((fun z : ℂ => z⁻¹) ∘ eb) :=
+    funext fun Q => div_eq_mul_inv _ _
+  rw [hfun]
+  let M1 : ℂ →L[ℝ] ℂ := by exact mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ea P
+  let M2 : ℂ →L[ℝ] ℂ := by exact mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) eb P
+  let L : ℂ →L[ℝ] ℂ := ea P • (D.comp M2) + ((eb P)⁻¹) • M1
+  have hL : HasMFDerivAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (ea * ((fun z : ℂ => z⁻¹) ∘ eb)) P L := by exact hpq
+  have hM1 : M1 v = 0 := ha0
+  have hM2 : M2 v = 0 := hb0
+  have hLv : L v = 0 := by
+    simp only [L, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.comp_apply, hM1, hM2, map_zero, smul_zero, add_zero]
+  exact (DFunLike.congr_fun hL.mfderiv v).trans hLv
+
+theorem mfderiv_ratio_zero (a b : Fin 2 × Fin 2) (P : RankOneProjector) (hb : P.val b.1 b.2 ≠ 0)
+    (v : ℂ) :
+    letI := projectorRealAtlas.charts
+    (∀ i j : Fin 2, mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (fun Q : RankOneProjector => Q.val i j) P v = 0) →
+      mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (fun Q : RankOneProjector => Q.val a.1 a.2 / Q.val b.1 b.2) P v = 0 := by
+  letI := projectorRealAtlas.charts
+  intro h
+  exact mfderiv_ratio_zero_aux (fun Q => Q.val a.1 a.2) (fun Q => Q.val b.1 b.2) P hb v
+    (((projectorEntry_contMDiff a.1 a.2) P).mdifferentiableAt (by simp))
+    (((projectorEntry_contMDiff b.1 b.2) P).mdifferentiableAt (by simp)) (h a.1 a.2) (h b.1 b.2)
+
+end ProjectorCoordinates
+
+theorem projectorAtlas_coordinates :
+    letI := projectorRealAtlas.charts
+    IsOpenEmbedding projectorNorth ∧ IsOpenEmbedding projectorSouth ∧
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectorNorth ∧
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectorSouth ∧
+    range projectorNorth = {P | 0 < (P.val 0 0).re} ∧
+    range projectorSouth = {P | 0 < (P.val 1 1).re} ∧
+    (range projectorNorth ∪ range projectorSouth = univ) ∧
+    (∀ i j : Fin 2, ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ (fun P : RankOneProjector => P.val i j)) ∧
+    (∀ (P : RankOneProjector) (v : ℂ), (∀ i j : Fin 2,
+      mfderiv 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) (fun Q : RankOneProjector => Q.val i j) P v = 0) → v = 0) := by
+  letI := projectorRealAtlas.charts
+  have hrN : range projectorNorth = {P | 0 < (P.val 0 0).re} := by
+    ext P
+    constructor
+    · rintro ⟨z, rfl⟩
+      show 0 < ((projectorNorth z).val 0 0).re
+      rw [(projectorNorth_entry z).1]; exact re_one_div_pos z
+    · intro hP; exact ⟨_, projectorNorth_of_coord P hP⟩
+  have hrS : range projectorSouth = {P | 0 < (P.val 1 1).re} := by
+    ext P
+    constructor
+    · rintro ⟨w, rfl⟩
+      show 0 < ((projectorSouth w).val 1 1).re
+      rw [(projectorSouth_entry w).1, add_comm]; exact re_one_div_pos w
+    · intro hP; exact ⟨_, projectorSouth_of_coord P hP⟩
+  refine ⟨projectorNorthChart.symm.to_isOpenEmbedding rfl,
+    projectorSouthChart.symm.to_isOpenEmbedding rfl, projectorNorth_contMDiff,
+    projectorSouth_contMDiff, hrN, hrS, ?_, projectorEntry_contMDiff, ?_⟩
+  · rw [hrN, hrS, eq_univ_iff_forall]
+    exact projector_cover
+  · intro P v h
+    rcases projector_cover P with hP | hP
+    · have h0 : P.val 0 0 ≠ 0 := fun h' => by rw [h'] at hP; simp at hP
+      have hz := mfderiv_ratio_zero (1, 0) (0, 0) P h0 v h
+      have hinj := projector_chart_mfderiv_injective true P hP
+      exact hinj (hz.trans (map_zero _).symm)
+    · have h1 : P.val 1 1 ≠ 0 := fun h' => by rw [h'] at hP; simp at hP
+      have hz := mfderiv_ratio_zero (0, 1) (1, 1) P h1 v h
+      have hinj := projector_chart_mfderiv_injective false P hP
+      exact hinj (hz.trans (map_zero _).symm)
+
+section ProjectorDiffeo
+
+theorem projectiveSouth_real_smooth : ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectiveSouth := fun z =>
+  contMDiffAt_real_of_complex (n := ⊤)
+    ((projectiveLineCharts_standard.2.2.1.of_le (by exact_mod_cast le_top)) z)
+
+theorem projectiveNorth_real_smooth : ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectiveNorth := fun z =>
+  contMDiffAt_real_of_complex (n := ⊤)
+    ((projectiveLineCharts_standard.1.of_le (by exact_mod_cast le_top)) z)
+
+theorem lineChart_real_smooth (c : OpenPartialHomeomorph Line ℂ) (hc : c ∈ atlas ℂ Line)
+    (l : Line) (hl : l ∈ c.source) : ContMDiffAt 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ c l :=
+  contMDiffAt_real_of_complex (n := ⊤)
+    (((contMDiffOn_of_mem_maximalAtlas (I := 𝓘(ℂ,ℂ)) (n := ∞)
+      (IsManifold.subset_maximalAtlas hc)).contMDiffAt (c.open_source.mem_nhds hl)))
+
+theorem projectorLine_smooth : letI := projectorRealAtlas.charts
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ projectorLine := by
+  letI := projectorRealAtlas.charts
+  haveI := projectorRealAtlas.smooth
+  intro P
+  rcases projector_covered P with ⟨b, hb⟩
+  have hc := (contMDiffOn_of_mem_maximalAtlas (projectorChart_mem b)).contMDiffAt
+    ((projectorChartFamily b).open_source.mem_nhds hb)
+  cases b
+  · refine ((projectiveNorth_real_smooth _).comp P hc).congr_of_eventuallyEq ?_
+    filter_upwards [(projectorChartFamily false).open_source.mem_nhds hb] with Q hQ
+    exact (projectorLine_coordinates Q).2.2 hQ
+  · refine ((projectiveSouth_real_smooth _).comp P hc).congr_of_eventuallyEq ?_
+    filter_upwards [(projectorChartFamily true).open_source.mem_nhds hb] with Q hQ
+    exact (projectorLine_coordinates Q).2.1 hQ
+
+theorem hermitianProjector_smooth : letI := projectorRealAtlas.charts
+    ContMDiff 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) ∞ hermitianProjector := by
+  letI := projectorRealAtlas.charts
+  intro l
+  have hS : southChart ∈ atlas ℂ Line := Or.inr rfl
+  have hN : northChart ∈ atlas ℂ Line := Or.inl rfl
+  rcases mem_southChart_or_northChart l with h | h
+  · refine ((projectorNorth_contMDiff _).comp l (lineChart_real_smooth southChart hS l h)).congr_of_eventuallyEq ?_
+    filter_upwards [southChart.open_source.mem_nhds h] with l' hl'
+    show hermitianProjector l' = hermitianProjector (projectiveSouth (southChart l'))
+    rw [southChart_south_of_mem (by rw [← southChart_source]; exact hl')]
+  · refine ((projectorSouth_contMDiff _).comp l (lineChart_real_smooth northChart hN l h)).congr_of_eventuallyEq ?_
+    filter_upwards [northChart.open_source.mem_nhds h] with l' hl'
+    show hermitianProjector l' = hermitianProjector (projectiveNorth (northChart l'))
+    rw [northChart_north_of_mem (by rw [← northChart_source]; exact hl')]
+
+/-- The projective line is diffeomorphic to the rank-one projectors. -/
+def projectorDiffeomorph : letI := projectorRealAtlas.charts
+    {e : Diffeomorph 𝓘(ℝ,ℂ) 𝓘(ℝ,ℂ) Line RankOneProjector ∞ //
+      (∀ l, e l = hermitianProjector l) ∧ ∀ P, e.symm P = projectorLine P} :=
+  letI := projectorRealAtlas.charts
+  ⟨{ toFun := hermitianProjector
+     invFun := projectorLine
+     left_inv := projectorLine_hermitianProjector
+     right_inv := hermitianProjector_projectorLine
+     contMDiff_toFun := hermitianProjector_smooth
+     contMDiff_invFun := projectorLine_smooth }, fun _ => rfl, fun _ => rfl⟩
+
+end ProjectorDiffeo
+
+section RealTransport
+
+variable {E M N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
+  [ChartedSpace E M] [TopologicalSpace N] [Nonempty E]
+
+theorem real_contMDiffAt_of_chartRep {N' : Type} [TopologicalSpace N'] [ChartedSpace E N']
+    {f : M → N'} {x : M} (hf : ContinuousAt f x)
+    (h : (chartAt E (f x) ∘ f ∘ (chartAt E x).symm) =ᶠ[𝓝 (chartAt E x x)] id) :
+    ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f x := by
+  rw [contMDiffAt_iff]
+  refine ⟨hf, ?_⟩
+  simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
+    modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, PartialEquiv.coe_trans_symm,
+    OpenPartialHomeomorph.toFun_eq_coe, range_id, Function.comp_id, Function.id_comp,
+    OpenPartialHomeomorph.coe_coe_symm, OpenPartialHomeomorph.coe_coe, PartialEquiv.refl_coe,
+    PartialEquiv.refl_symm]
+  exact (contDiffAt_id.congr_of_eventuallyEq h).contDiffWithinAt
+
+/-- A homeomorphism onto a space with the transported structure is smooth both ways. -/
+theorem transport_real_smooth (h : M ≃ₜ N) :
+    letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ h ∧ ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ h.symm := by
+  let _i := ManifoldAtlasTransport.chartedSpace (H := E) h
+  refine ⟨fun x => real_contMDiffAt_of_chartRep h.continuous.continuousAt ?_,
+    fun y => real_contMDiffAt_of_chartRep h.symm.continuous.continuousAt ?_⟩
+  · filter_upwards [(chartAt E x).open_target.mem_nhds (mem_chart_target E x)] with z hz
+    show (chartAt E (h.symm (h x))).lift_openEmbedding h.isOpenEmbedding
+      (h ((chartAt E x).symm z)) = z
+    rw [ComplexManifold.lift_homeomorph_apply, Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply,
+      (chartAt E x).right_inv hz]
+  · have hpt : chartAt E y y = chartAt E (h.symm y) (h.symm y) :=
+      ComplexManifold.lift_homeomorph_apply (chartAt E (h.symm y)) h y
+    rw [hpt]
+    filter_upwards [(chartAt E (h.symm y)).open_target.mem_nhds
+      (mem_chart_target E (h.symm y))] with z hz
+    show chartAt E (h.symm y) (h.symm (h ((chartAt E (h.symm y)).symm z))) = z
+    rw [Homeomorph.symm_apply_apply, (chartAt E (h.symm y)).right_inv hz]
+
+end RealTransport
+
+/-- Matrices of the node with a rank-one projector fixing them. -/
+abbrev HermitianIncidence := {x : Node × RankOneProjector // x.2.val * x.1.val = x.1.val}
+
+section HermitianIncidenceSection
+
+theorem continuous_projectorLine : Continuous projectorLine := by
+  letI := projectorRealAtlas.charts
+  exact projectorLine_smooth.continuous
+
+/-- The incidence variety with the projector of the line. -/
+def hermitianHomeo : ColumnIncidence ≃ₜ HermitianIncidence where
+  toFun x := ⟨(x.val.1, hermitianProjector x.val.2), (hermitianIncidence_iff _ _).1 x.property⟩
+  invFun y := ⟨(y.val.1, projectorLine y.val.2), (hermitianIncidence_iff _ _).2 (by
+    have : lineProjector (projectorLine y.val.2) = y.val.2.val :=
+      congrArg Subtype.val (hermitianProjector_projectorLine y.val.2)
+    rw [this]; exact y.property)⟩
+  left_inv x := Subtype.ext (Prod.ext rfl (projectorLine_hermitianProjector x.val.2))
+  right_inv y := Subtype.ext (Prod.ext rfl (hermitianProjector_projectorLine y.val.2))
+  continuous_toFun := Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).prodMk
+    (continuous_hermitianProjector.comp (continuous_snd.comp continuous_subtype_val))) _
+  continuous_invFun := Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).prodMk
+    (continuous_projectorLine.comp (continuous_snd.comp continuous_subtype_val))) _
+
+end HermitianIncidenceSection
+
+/-- The smooth real structure of the Hermitian incidence variety. -/
+def hermitianIncidenceAtlas : RealAtlas (Fin 3 → ℂ) HermitianIncidence :=
+  ⟨by letI := columnAtlas.charts; exact ManifoldAtlasTransport.chartedSpace hermitianHomeo, by
+    let _ := columnAtlas.charts
+    have := columnAtlas.manifold
+    have : IsManifold 𝓘(ℝ, Fin 3 → ℂ) ∞ ColumnIncidence := isManifold_real_of_complex
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℝ, Fin 3 → ℂ) ∞ hermitianHomeo⟩
+
+/-- The first chart of the Hermitian incidence variety. -/
+def hermitianNorth (x : Fin 3 → ℂ) : HermitianIncidence :=
+  ⟨((columnNorth x).val.1,hermitianProjector (columnNorth x).val.2),
+    (hermitianIncidence_iff _ _).1 (columnNorth x).property⟩
+
+/-- The second chart of the Hermitian incidence variety. -/
+def hermitianSouth (x : Fin 3 → ℂ) : HermitianIncidence :=
+  ⟨((columnSouth x).val.1,hermitianProjector (columnSouth x).val.2),
+    (hermitianIncidence_iff _ _).1 (columnSouth x).property⟩
+
+theorem hermitianHomeo_smooth :
+    letI := columnAtlas.charts
+    letI := hermitianIncidenceAtlas.charts
+    ContMDiff 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ∞ hermitianHomeo ∧
+    ContMDiff 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ∞ hermitianHomeo.symm := by
+  letI := columnAtlas.charts
+  exact transport_real_smooth hermitianHomeo
+
+theorem columnChart_real_smooth (φ : (Fin 3 → ℂ) → ColumnIncidence)
+    (hφ : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts φ) :
+    letI := columnAtlas.charts
+    ContMDiff 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ∞ φ := by
+  letI := columnAtlas.charts
+  haveI := columnAtlas.manifold
+  have h : ContMDiff 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) ∞ φ := contMDiff_infty_of_one hφ
+  exact fun x => contMDiffAt_real_of_complex (n := ⊤) (h x)
+
+theorem hermitianIncidence_coordinates : letI := hermitianIncidenceAtlas.charts
+    IsOpenEmbedding hermitianNorth ∧ IsOpenEmbedding hermitianSouth ∧
+    ContMDiff 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ∞ hermitianNorth ∧
+    ContMDiff 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ∞ hermitianSouth ∧
+    range hermitianNorth = {x | 0 < (x.val.2.val 0 0).re} ∧
+    range hermitianSouth = {x | 0 < (x.val.2.val 1 1).re} ∧
+    range hermitianNorth ∪ range hermitianSouth = univ ∧
+    (∀ x : Fin 3 → ℂ,
+      let p := hermitianNorth x
+      (![p.val.2.val 1 0 / p.val.2.val 0 0,p.val.1.val 0 0,p.val.1.val 0 1] : Fin 3 → ℂ) = x) ∧
+    (∀ x : Fin 3 → ℂ,
+      let p := hermitianSouth x
+      (![p.val.2.val 0 1 / p.val.2.val 1 1,p.val.1.val 1 0,p.val.1.val 1 1] : Fin 3 → ℂ) = x) := by
+  letI := columnAtlas.charts
+  letI := hermitianIncidenceAtlas.charts
+  have hN : hermitianNorth = hermitianHomeo ∘ columnNorth := rfl
+  have hS : hermitianSouth = hermitianHomeo ∘ columnSouth := rfl
+  have hcN : IsOpenEmbedding columnNorth :=
+    columnHomeo.isOpenEmbedding.comp twoChartManifold.2.2.1
+  have hcS : IsOpenEmbedding columnSouth :=
+    columnHomeo.isOpenEmbedding.comp twoChartManifold.2.2.2.1
+  have hrN : range hermitianNorth = {x | 0 < (x.val.2.val 0 0).re} := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      show 0 < ((projectorNorth (x 0)).val 0 0).re
+      rw [(projectorNorth_entry _).1]; exact re_one_div_pos _
+    · intro hy
+      let q := hermitianHomeo.symm y
+      have hq : q.val.2.rep 0 ≠ 0 := by
+        have hl : q.val.2 = projectiveSouth (y.val.2.val 1 0 / y.val.2.val 0 0) :=
+          (projectorLine_coordinates y.val.2).2.1 hy
+        rw [hl]; exact rep_projectiveSouth_zero _
+      refine ⟨![southChart q.val.2, q.val.1.val 0 0, q.val.1.val 0 1], ?_⟩
+      rw [hN, comp_apply, columnNorth_inv q hq]
+      exact hermitianHomeo.apply_symm_apply y
+  have hrS : range hermitianSouth = {x | 0 < (x.val.2.val 1 1).re} := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      show 0 < ((projectorSouth (x 0)).val 1 1).re
+      rw [(projectorSouth_entry _).1, add_comm]; exact re_one_div_pos _
+    · intro hy
+      let q := hermitianHomeo.symm y
+      have hq : q.val.2.rep 1 ≠ 0 := by
+        have hl : q.val.2 = projectiveNorth (y.val.2.val 0 1 / y.val.2.val 1 1) :=
+          (projectorLine_coordinates y.val.2).2.2 hy
+        rw [hl]; exact rep_projectiveNorth_one _
+      refine ⟨![northChart q.val.2, q.val.1.val 1 0, q.val.1.val 1 1], ?_⟩
+      rw [hS, comp_apply, columnSouth_inv q hq]
+      exact hermitianHomeo.apply_symm_apply y
+  refine ⟨?_, ?_, ?_, ?_, hrN, hrS, ?_, fun x => ?_, fun x => ?_⟩
+  · rw [hN]; exact hermitianHomeo.isOpenEmbedding.comp hcN
+  · rw [hS]; exact hermitianHomeo.isOpenEmbedding.comp hcS
+  · rw [hN]; exact hermitianHomeo_smooth.1.comp (columnChart_real_smooth _ columnNorth_holomorphic)
+  · rw [hS]; exact hermitianHomeo_smooth.1.comp (columnChart_real_smooth _ columnSouth_holomorphic)
+  · rw [hrN, hrS, eq_univ_iff_forall]
+    exact fun y => projector_cover y.val.2
+  · show (![(projectorNorth (x 0)).val 1 0 / (projectorNorth (x 0)).val 0 0,
+      (columnMatrix₀ x) 0 0, (columnMatrix₀ x) 0 1] : Fin 3 → ℂ) = x
+    rw [projectorNorth_coord]
+    funext m; fin_cases m <;> rfl
+  · show (![(projectorSouth (x 0)).val 0 1 / (projectorSouth (x 0)).val 1 1,
+      (columnMatrix₁ x) 1 0, (columnMatrix₁ x) 1 1] : Fin 3 → ℂ) = x
+    rw [projectorSouth_coord]
+    funext m; fin_cases m <;> rfl
+
+/-- **The column resolution is diffeomorphic to the Hermitian incidence variety.** -/
+def hermitianIncidenceDiffeomorph :
+    letI := columnAtlas.charts
+    letI := hermitianIncidenceAtlas.charts
+    {e : Diffeomorph 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,Fin 3 → ℂ) ColumnIncidence HermitianIncidence ∞ //
+      (∀ x, (e x).val = (x.val.1,hermitianProjector x.val.2)) ∧
+      ∀ x, (e.symm x).val = (x.val.1,projectorLine x.val.2)} :=
+  letI := columnAtlas.charts
+  letI := hermitianIncidenceAtlas.charts
+  ⟨{ toEquiv := hermitianHomeo.toEquiv
+     contMDiff_toFun := hermitianHomeo_smooth.1
+     contMDiff_invFun := hermitianHomeo_smooth.2 }, fun _ => rfl, fun _ => rfl⟩
+
+theorem hermitianProjectionSquare :
+    (fun x : HermitianIncidence => x.val.1) ∘ hermitianIncidenceDiffeomorph.val = columnProjection := rfl
 
 end ComplexGeometry.Conifold

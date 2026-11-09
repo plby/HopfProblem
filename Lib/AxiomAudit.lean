@@ -17984,3 +17984,54 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.basedTranspose_biholomorphic
 #check @ComplexGeometry.Conifold.transposeProjectionSquare
 #print axioms ComplexGeometry.Conifold.transposeProjectionSquare
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.lineProjector
+#print axioms ComplexGeometry.Conifold.lineProjector
+#check @ComplexGeometry.Conifold.RankOneProjector
+#print axioms ComplexGeometry.Conifold.RankOneProjector
+#check @ComplexGeometry.Conifold.hermitianProjector
+#print axioms ComplexGeometry.Conifold.hermitianProjector
+#check @ComplexGeometry.Conifold.hermitianProjector_formula
+#print axioms ComplexGeometry.Conifold.hermitianProjector_formula
+#check @ComplexGeometry.Conifold.projectorLine
+#print axioms ComplexGeometry.Conifold.projectorLine
+#check @ComplexGeometry.Conifold.projectorLine_coordinates
+#print axioms ComplexGeometry.Conifold.projectorLine_coordinates
+#check @ComplexGeometry.Conifold.RealAtlas
+#print axioms ComplexGeometry.Conifold.RealAtlas
+#check @ComplexGeometry.Conifold.projectorRealAtlas
+#print axioms ComplexGeometry.Conifold.projectorRealAtlas
+#check @ComplexGeometry.Conifold.projectorNorth
+#print axioms ComplexGeometry.Conifold.projectorNorth
+#check @ComplexGeometry.Conifold.projectorSouth
+#print axioms ComplexGeometry.Conifold.projectorSouth
+#check @ComplexGeometry.Conifold.projectorAtlas_coordinates
+#print axioms ComplexGeometry.Conifold.projectorAtlas_coordinates
+#check @ComplexGeometry.Conifold.RealAtlas.mk
+#print axioms ComplexGeometry.Conifold.RealAtlas.mk
+#check @ComplexGeometry.Conifold.RealAtlas.charts
+#print axioms ComplexGeometry.Conifold.RealAtlas.charts
+#check @ComplexGeometry.Conifold.RealAtlas.smooth
+#print axioms ComplexGeometry.Conifold.RealAtlas.smooth
+#check @ComplexGeometry.Conifold.projectorLine_smooth
+#print axioms ComplexGeometry.Conifold.projectorLine_smooth
+#check @ComplexGeometry.Conifold.projectorDiffeomorph
+#print axioms ComplexGeometry.Conifold.projectorDiffeomorph
+#check @ComplexGeometry.Conifold.hermitianIncidence_iff
+#print axioms ComplexGeometry.Conifold.hermitianIncidence_iff
+#check @ComplexGeometry.Conifold.HermitianIncidence
+#print axioms ComplexGeometry.Conifold.HermitianIncidence
+#check @ComplexGeometry.Conifold.hermitianIncidenceAtlas
+#print axioms ComplexGeometry.Conifold.hermitianIncidenceAtlas
+#check @ComplexGeometry.Conifold.hermitianNorth
+#print axioms ComplexGeometry.Conifold.hermitianNorth
+#check @ComplexGeometry.Conifold.hermitianSouth
+#print axioms ComplexGeometry.Conifold.hermitianSouth
+#check @ComplexGeometry.Conifold.hermitianIncidence_coordinates
+#print axioms ComplexGeometry.Conifold.hermitianIncidence_coordinates
+#check @ComplexGeometry.Conifold.hermitianIncidenceDiffeomorph
+#print axioms ComplexGeometry.Conifold.hermitianIncidenceDiffeomorph
+#check @ComplexGeometry.Conifold.hermitianProjectionSquare
+#print axioms ComplexGeometry.Conifold.hermitianProjectionSquare

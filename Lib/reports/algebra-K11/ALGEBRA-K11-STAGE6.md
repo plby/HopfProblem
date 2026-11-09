@@ -204,6 +204,26 @@ Quot.sound]` for all 7.
 Proof-route note: along `t ↦ (t l mᵀ, l)` the flop is `(t l mᵀ, m)`, so a continuous extension
 would send the zero-fibre point over `l` to the zero-fibre point over every `m`.
 
+### B10 — N10a–N10f → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (24, including the `RealAtlas` structure, constructor and fields): `lineProjector`,
+`RankOneProjector`, `hermitianProjector`, `hermitianProjector_formula`, `projectorLine`,
+`projectorLine_coordinates`, `RealAtlas`, `projectorRealAtlas`, `projectorNorth`,
+`projectorSouth`, `projectorAtlas_coordinates`, `projectorLine_smooth`, `projectorDiffeomorph`,
+`hermitianIncidence_iff`, `HermitianIncidence`, `hermitianIncidenceAtlas`, `hermitianNorth`,
+`hermitianSouth`, `hermitianIncidence_coordinates`, `hermitianIncidenceDiffeomorph`,
+`hermitianProjectionSquare`. Focused check and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 19 typed comparisons + 1 structure pass. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 24.
+
+Proof-route notes: two Hermitian idempotents with the same image are equal (`QP = P`, `PQ = Q`,
+`P = P* = (QP)* = PQ = Q`), which identifies rank-one projectors with lines. The projector space
+gets the two charts `P ↦ P₁₀/P₀₀`, `P ↦ P₀₁/P₁₁` with transition `z ↦ z⁻¹`; the immersion property
+of the entries follows from the chart coordinate being a quotient of two entries. Holomorphic
+maps are real smooth (`contMDiffAt_real_of_complex`, `isManifold_real_of_complex`), and the
+Hermitian incidence structure is the column structure transported along
+`(A, L) ↦ (A, P_L)` (`transport_real_smooth`).
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
