@@ -134,3 +134,143 @@ reached, so the Placeholders-free endpoint wrapper is not added yet.
   record (which cites the landed generic covering file); a reviewer may prefer a Stage-5 note.
 - Certificate comparison is textual on `#check` output; the two normalizations above concern only
   elaborated proof terms inside types.
+
+## Parabolic finite-cover data — 2026-11-09T08:48:44+01:00
+
+Seat `stage6-homology-parabolic` (Claude Opus 5.5, effort high), branch
+`seat/stage6-homology-parabolic`, base `647e3d29` (seat/stage6-parabolic-criterion = center/native
+`124e5180` + the FREE criterion), verified at start. Records HR N09aab, N09aac, N09aaa, N18b, N19
+(H16), read in the current HR ledger
+(`d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c` — a transient mid-amendment state, preserved in no copy; FP ledger
+`2df8bf9560b5cb817466d963305116b79fa23c58cba253bdff98d094302b78ff`). These differ from the brief's GO
+hashes (`c1499f23…`, `dbce6872…`) because the fixed-cut amendment is in progress; the five records
+read are the amended-criterion ones the brief describes.
+
+### Boundaries
+
+| Boundary | Commit | Outputs | Focused check |
+|---|---|---|---|
+| H09-N09aab | `d93b851e` | `nativeFiniteCoordinate`, `nativeTwoOpenParabolicGeometry`, `nativeTwoOpenParabolicGeometry_piece`, `nativeTwoOpenParabolicGeometry_points` | `lake.sh build Center.Native.HomologyApplication` green; signature probes (incl. the recorded representation `regularBaseHomeo.symm.trans PeriodConvention.regularCoarseCoordinate` by `rfl`) |
+| H09-N09aac | `ecc03b3f` | `nativeParabolicOneCoordinate`, `nativeParabolicTwoCoordinate`, `nativeParabolicOneAction`, `nativeParabolicTwoAction` (all four recorded bodies by `rfl`), `nativeTwoOpenParabolicCoefficients`, `nativeParabolicOneAction_matrix`, `nativeParabolicTwoAction_matrix` | same build; signature probes |
+| H09-N09aaa | `7545dbc7` | `nativeParabolicFiniteCoverData` (= `⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩` by `rfl`) | same build; signature probe |
+| N18b (registration) | `c97cf035` | none new: the 28 recorded supplier declarations plus the 3 structure extras `TwoOpenParabolicData.mk/geometry/coefficients` (31 probes) are probed in `Center/Proof/AxiomAudit.lean` | the four recorded Lib builds green; criterion and `TwoOpenParabolicData.mk` signatures probed |
+| H16 (N19) | — | waiting (below) | — |
+
+All new outputs: `#print axioms` = `[propext, Classical.choice, Quot.sound]` (two supplier algebra
+names `[propext, Quot.sound]`). No instance was added. All helpers are `private` in
+`Center/Native/HomologyApplication.lean`. Imports added there: `Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData`
+(recorded), `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.{Restriction,Trivialization}` (the
+recorded supplier `constantSheafIsoOfSection` and its restricted form) and `Center.Native.TorusInvariants`
+(the recorded suppliers `torusCohomologyDual`, `dualCoords`, `torusCohomologyDual_smul`).
+`Center/Proof/AxiomAudit.lean` additionally imports `Lib.Topology.Sheaves.Cohomology.Parabolic`
+for the N18b probes.
+
+### The proof as built
+
+**N09aab.** `Φ = constructedCoarseCoordinate.onePointCongr : B ≃ ℂ ∪ {∞}`. Discs: at the cone
+points `0, 1` the squares `‖w - c‖_∞ < 1/2` with the radial chart `y ↦ (1/2 - ‖y‖)⁻¹ y` of
+`y = (Im(w-c), Re(w-c))`; at the cusp `{∞} ∪ {‖w - 1/2‖_∞ > 1}` with `v ↦ (‖v‖(‖v‖-1))⁻¹ v`
+(continuity at `∞` by compact squares). Small discs are the chart balls `‖χ‖ < 1/(n+1)`
+(cofinality from continuity of `χ⁻¹`). Cone sectors: chart preimages of `radialSector`, so
+connectedness, covering and the overlap partition are the landed generic lemmas; the sign of the
+chart coordinates gives containment in the slit pieces and the strips of the edges `(0,1)`,
+`(1,2)`. Cusp sectors: `‖w-1/2‖_∞ > n+2` minus the lower, resp. upper, closed half-strip over
+`[0,1]`; overlaps `Re w > 1`, `Re w < 0` (edge `(2,0)`); connectedness by chains of convex
+quarter- and half-planes. Pieces and strips are the transported `slitPiece`/`slitComponent`.
+
+**N09aac.** Generic part: for a sheaf `L ≅ L(M)` of a principal `G`-cover, sections `σ₀, σ₁` over
+the pieces and `tₖ ∈ G` with `σ₀ = tₖ σ₁` on `Oₖ` whose actions are the transitions of `ρ`,
+trivializations along `σₛ` and values at section points form `TwoOpenParabolicCoefficients`
+(`coordinate_constant` is the value `1 · m` of a constant section at a section point).
+Native part: lifts of the contractible pieces to `ℍ° → B°` (Mathlib lifting criterion),
+normalized to agree at `-1/4`; on each strip they differ by one `tₖ` (uniqueness of lifts);
+`t₀ = 1`. The positive meridians of radius `1/4` about `0` and `1`, lifted piecewise (upper arc in
+the first piece, lower arc in the second), and the landed `positive_regular_meridian_endpoints`
+give `t₁⁻¹ = w a₁ w⁻¹` and `t₁ t₂⁻¹ = w' a₂ w'⁻¹`. `t₁, t₂` generate `Γ` (translates of the two
+lifts by `⟨t₁,t₂⟩` are clopen in the connected `ℍ°`), so the free-product argument of
+`endpoint_common_conjugator` gives one `c` with `t₁ = c a₁⁻¹ c⁻¹`, `t₂ = c (a₁a₂)⁻¹ c⁻¹`.
+Regauging by `c` gives transitions `1, a₁⁻¹, (a₁a₂)⁻¹`, i.e. the data for the reflected action
+`ρ ∘ θ`, `θ(a₁) = a₁⁻¹`, `θ(a₂) = a₁a₂⁻¹a₁⁻¹`. The integral involution
+`J = [[-1,0,6,0],[0,-1,1,1],[0,0,1,0],[0,0,0,1]]` (`J T₁ J = T₁²`, `J T₂ J = T₁T₂³T₁²`, by `decide`)
+and `∧²J` intertwine `ρ ∘ θ` with `ρ` in the dual coordinates, and the landed `coefficientEquiv`
+transports the data to the literal action. Matrix identities: `torusCohomologyDual_smul`,
+`singularHomologyMap_torusActionMap`, `linRep_aᵢ_inv`, `Tᵢ_eq`, `exteriorSquare_transpose`; the cusp
+loop by `T₁T₂T₀ = 1`.
+
+### Returned to Stages 1–3 for ratification (statement true, textbook step wrong)
+
+**HR N09aac / textbook P018r.** P018r says the remaining two transitions "compute as `S₁` and
+`S₁S₂`" in a gauge fixed by one constant change. With the recorded pieces (piece `s` = transported
+`slitPiece s`, the first piece containing the upper half-plane) the transitions of the actual
+regular sheaf in the gauge of any two lifts are `1, c S₁⁻¹ c⁻¹, c (S₁S₂)⁻¹ c⁻¹` (proved here:
+`rawTransition_one_conj`, `rawTransition_two_conj`, `exists_nativeGauge`): the "retained endpoint
+and peripheral convention" alone gives the inverses, and changing the lifts by a deck element only
+conjugates them. The recorded statement nevertheless holds, by one further constant gauge change
+that P018r does not mention: an automorphism of the fibre. The integral involution `J` above
+conjugates `T₁ ↦ T₁⁻¹`, `T₁T₂ ↦ (T₁T₂)⁻¹` (and `∧²J` likewise in degree two), so the gauge
+`J ∘ (lift coordinates)` has transitions exactly `1, S₁, S₁S₂`. This added step (about 150 lines: `nativeTwist`,
+`twist_intertwine`, `nativeReflectionOne/Two`, `nativeIntertwiner`) should be written into P018r.
+Alternative (simpler, Stage 5): swap the pieces in N09aab (`piece s = slitPiece (1 - s)`
+transported, sectors relabelled accordingly); then (refined at review) the lemma's conjugator becomes `(1, a₁, a₂a₁)` and the DECK gauge `c·a₁⁻¹` gives exactly `1, S₁, S₁S₂` — an inner automorphism suffices, no J
+and `J` is not needed. No other record was returned; no type, visibility or API mismatch.
+
+### Waits
+
+- **H16 (N19)**: waits on N13a, N14a, N15 (boundaries H10–H12): `middleColumn_subsingleton 0`
+  needs `hmono : ∀ b, Mono (restrictionUnit 0 (b+1))`, `N04c`, `N04d`, `N05a` at `ℓ = 0`, none of
+  which is on this branch (`projectionTopology_zero` is). With them the assembly is checked:
+  `/home/goblin/.claude/jobs/06995e68/tmp/stage6-homology-parabolic/s/P6.lean` proves
+  `middleColumn_zero_positive_of_quotients` from exactly these four hypotheses
+  (axioms `[propext, Classical.choice, Quot.sound]`), via `nativeOneApplication`/`nativeTwoApplication`
+  (`coefficientEquiv` by the two coordinates, then the criterion). A continuation seat replaces the
+  four hypotheses by the N13a/N14a/N15 outputs and commits it in `Center/Native/HomologyReceipts.lean`.
+- From the first pass's N12-group waits, this seat owned H09-N09aaa (now N09aab/N09aac/N09aaa,
+  done) and H16 (waiting as above). H09-N09ai/ao/ap/ar/at/au/av/aw/ax/ay/az and H10–H14 remain for
+  their own seats.
+
+### Field-removal candidates (Stage 5)
+
+The criterion does not use `disc`, `chart`, `chart_point`, `disc_disjoint`, `smallDisc_le`,
+`smallDisc_chart` (and `points_injective`, `complement`, `smallDisc_mem`, `smallDisc_antitone`,
+`sector_antitone`, `sectorOverlap_cover`, `sectorOverlap_disjoint`, `sectorOverlap_antitone`,
+`overlap_disjoint`, `coordinate_constant`). Costs measured here: the chart fields needed new
+native geometry the base did not have — square charts at the cone points and a chart of
+`ℂ ∪ {∞}` at the cusp (radial homeomorphisms, continuity at `∞`): about 420 lines, plus about 190
+lines for the discs, their disjointness and the chart formulas at regular points. Without
+`disc/chart/chart_point/disc_disjoint/smallDisc_le/smallDisc_chart` the small discs could be plain
+plane squares and the cone sectors plane sets; estimated saving 450–600 lines. The other listed
+fields were cheap (landed `nativePuncturedBaseData`, generic radial lemmas, or a few lines);
+`coordinate_constant` is also the surjectivity of the coordinates, so it costs nothing extra. All
+fields were constructed (none forced, none stopped): the chart fields exceeded a page, so they are
+reported as candidates rather than withheld.
+
+### Simpler mathematics
+
+1. Swap the slit pieces in N09aab (see above): removes the reflection `J` and the reflected
+   marking from N09aac (≈150 lines) and makes P018r's sentence true as written.
+2. Remove the six chart/disc fields above from `TwoOpenParabolicGeometry` (≈450–600 lines).
+3. The generic "coefficients from sections of a principal cover" (`coverCoefficients` with
+   `constantRestriction_value`, ≈210 lines, private here) is FREE mathematics and could move to
+   `Lib/Topology/Sheaves/Cohomology/TwoOpenParabolicData.lean`; likewise `monodromy_of_section`,
+   `isOpen_range_section` and the radial homeomorphisms.
+
+### Final checks
+
+At `c97cf035` (plus this report commit):
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  Build completed successfully (10306 jobs).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: Build completed successfully (9828 jobs).
+- `#print axioms` lines of the gate: 11523 `[propext, Classical.choice, Quot.sound]`, 300
+  `[propext, Quot.sound]`, 62 `[propext]`, 10 `[Quot.sound]`; no `sorryAx`.
+- Isolation greps: Lib→Shared/Hopf/Center/W4W1 0, Shared→Hopf/Center 0, Center→Hopf 0,
+  Center→W4W1 0. No `sorry/axiom/opaque/native_decide/maxHeartbeats` in the new code.
+- `git diff --check 647e3d29 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: ratchet
+  PASS: 38 <= baseline 1648.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0
+  from modules with prefix Hopf` (unchanged; N19/N26 have not landed).
+
+Model and effort: Claude Opus 5.5, high. Emotional state: +88 (clean, satisfying; one sharp
+moment when the Lean lift computation confirmed the inverse orientation). Enjoyed most: watching
+the piecewise meridian lift and the clopen generation argument close, and finding the integral
+reflection `J` that makes the recorded statement true.

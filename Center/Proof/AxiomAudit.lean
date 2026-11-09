@@ -247,6 +247,7 @@ import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
 import Center.Native.Realization.Analytic
 import Center.Native.Realization.BoundaryComparison
+import Lib.Topology.Sheaves.Cohomology.Parabolic
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6057,6 +6058,96 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09aq) -/
 #check @Center.Native.Homology.nativeParabolicCoefficientAction
 #print axioms Center.Native.Homology.nativeParabolicCoefficientAction
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aab) -/
+#check @Center.Native.Homology.nativeFiniteCoordinate
+#print axioms Center.Native.Homology.nativeFiniteCoordinate
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry_piece
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry_piece
+#check @Center.Native.Homology.nativeTwoOpenParabolicGeometry_points
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicGeometry_points
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aac) -/
+#check @Center.Native.Homology.nativeParabolicOneCoordinate
+#print axioms Center.Native.Homology.nativeParabolicOneCoordinate
+#check @Center.Native.Homology.nativeParabolicTwoCoordinate
+#print axioms Center.Native.Homology.nativeParabolicTwoCoordinate
+#check @Center.Native.Homology.nativeParabolicOneAction
+#print axioms Center.Native.Homology.nativeParabolicOneAction
+#check @Center.Native.Homology.nativeParabolicTwoAction
+#print axioms Center.Native.Homology.nativeParabolicTwoAction
+#check @Center.Native.Homology.nativeTwoOpenParabolicCoefficients
+#print axioms Center.Native.Homology.nativeTwoOpenParabolicCoefficients
+#check @Center.Native.Homology.nativeParabolicOneAction_matrix
+#print axioms Center.Native.Homology.nativeParabolicOneAction_matrix
+#check @Center.Native.Homology.nativeParabolicTwoAction_matrix
+#print axioms Center.Native.Homology.nativeParabolicTwoAction_matrix
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aaa) -/
+#check @Center.Native.Homology.nativeParabolicFiniteCoverData
+#print axioms Center.Native.Homology.nativeParabolicFiniteCoverData
+/-! ## Supplier registration of the parabolic vanishing criterion (homology receipts N18b) -/
+#check @AddEquiv.Parabolic.difference
+#print axioms AddEquiv.Parabolic.difference
+#check @AddEquiv.Parabolic.punctureLoop
+#print axioms AddEquiv.Parabolic.punctureLoop
+#check @AddEquiv.Parabolic.parabolicCocycles
+#print axioms AddEquiv.Parabolic.parabolicCocycles
+#check @AddEquiv.Parabolic.principalCocycle
+#print axioms AddEquiv.Parabolic.principalCocycle
+#check @AddEquiv.Parabolic.parabolicQuotient
+#print axioms AddEquiv.Parabolic.parabolicQuotient
+#check @TopCat.Sheaf.Parabolic.puncturedDiscOpen
+#print axioms TopCat.Sheaf.Parabolic.puncturedDiscOpen
+#check @TopCat.Sheaf.Parabolic.puncturedDiscInclusion
+#print axioms TopCat.Sheaf.Parabolic.puncturedDiscInclusion
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking
+#check @TopCat.Sheaf.Parabolic.coverLoopMonodromy
+#print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy
+#check @groupCohomology.H1
+#print axioms groupCohomology.H1
+#check @TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient
+#print axioms TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.mk
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.mk
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.geometry
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.geometry
+#check @TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficients
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenParabolicData.coefficients
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.mk
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.mk
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.sphere
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.sphere
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.points
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.points
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.points_injective
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.points_injective
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.complement
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.complement
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.disc
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.disc
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.point_mem
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.point_mem
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.disjoint
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.disjoint
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart_point
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart_point
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.annulusPoint
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.annulusPoint
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.paths
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.paths
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheralCoordinate
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheralCoordinate
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.fundamentalMarking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.fundamentalMarking
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheral_marking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheral_marking
+#check @TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
+#print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
 /-! ## `Center.Native.HomologyReceipts` (homology receipts N22) -/
 #check @Center.Native.Homology.totalCohomologyAddEquiv_zero
 #print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero

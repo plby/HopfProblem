@@ -101,3 +101,34 @@ No boundary was returned to Stage 5 or Stages 1–3.
 - N09ak needed the path-cover principal-covering theorem, private in
   `Lib/Geometry/Complex/Surface/Covering.lean`; `prependAction` was made public and a public
   wrapper `RiemannSurface.isQuotientCoveringMap_pathCoverProjection` added (no proof term changed).
+
+## Parabolic finite-cover data — 2026-11-09T08:48:44+01:00
+
+Seat `stage6-homology-parabolic`, branch `seat/stage6-homology-parabolic`, base
+`647e3d29` (seat/stage6-parabolic-criterion: center/native `124e5180` + the landed FREE
+criterion). Records HR N09aab, N09aac, N09aaa, N18b, N19 (H16). Ledger hashes seen at start:
+HR `d431480ff4bc3ffa935eebfe91c27e9a2c605028c7fbee1ba503a71d16c18d2c` (transient mid-amendment state),
+FP `2df8bf9560b5cb817466d963305116b79fa23c58cba253bdff98d094302b78ff` (the brief's GO hashes
+`c1499f23…`/`dbce6872…` are superseded by the fixed-cut amendment in progress; the records
+N09aab/N09aac/N09aaa/N18b/N19 were read in the current files).
+Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac/N09aaa) and H16.
+
+- Done: H09-N09aab — `nativeFiniteCoordinate`, `nativeTwoOpenParabolicGeometry`,
+  `nativeTwoOpenParabolicGeometry_piece`, `nativeTwoOpenParabolicGeometry_points`
+  (Center/Native/HomologyApplication.lean; private helpers for the square charts, the chart at
+  the cusp in `ℂ ∪ {∞}`, the radial sectors at the cone points and the main sectors at the cusp).
+- Done: H09-N09aac — `nativeParabolicOneCoordinate`, `nativeParabolicTwoCoordinate`,
+  `nativeParabolicOneAction`, `nativeParabolicTwoAction`, `nativeTwoOpenParabolicCoefficients`,
+  `nativeParabolicOneAction_matrix`, `nativeParabolicTwoAction_matrix` (same file). Proof route
+  and the textbook gap it exposes (the natural gauge gives `1, S₁⁻¹, (S₁S₂)⁻¹`; the recorded
+  `1, S₁, S₁S₂` follow by the integral reflection `J`) are in HOMOLOGY-RECEIPTS-STAGE6.md.
+- Done: H09-N09aaa — `nativeParabolicFiniteCoverData` (same file).
+- Done: N18b registration — the 28 recorded supplier declarations (+3 structure extras; 31 probes) (criterion, `TwoOpenParabolicData` with
+  constructor/projections, the retained algebra and marking geometry) probed in
+  Center/Proof/AxiomAudit.lean (import of `Lib.Topology.Sheaves.Cohomology.Parabolic` added);
+  criterion and constructor signatures checked against the record. No implementation moved.
+- Waiting: H16 (N19) on N13a/N14a/N15 (boundaries H10–H12): the full quotient suppliers `hmono`,
+  `N04c`, `N04d`, `N05a` at ℓ = 0 are not on this branch; `projectionTopology_zero` is.
+- Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
+  finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
+- Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
