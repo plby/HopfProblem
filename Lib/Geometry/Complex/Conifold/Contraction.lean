@@ -4684,3 +4684,353 @@ theorem oppositeBase_spec (K : Neighborhood E M) (R : Radii K.radius) (P : BaseD
     fun _ => rfl, oppositeBase_inr K P, fun _ => rfl, fun y => oppositeBase_inr K P ⟨y.val, _⟩⟩
 
 end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+variable {M₁ M₂ : Type} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]
+variable {K₁ : Neighborhood E₁ M₁} {K₂ : Neighborhood E₂ M₂} {R₁ : Radii K₁.radius} {R₂ : Radii K₂.radius}
+
+/-- An identification of two conifold neighbourhoods with radii: a biholomorphism of the spaces,
+an automorphism of the node fixing `0` and biholomorphisms of the resolutions over it, compatible
+with the radii and with the disc bundles. -/
+structure NeighborhoodEquiv (K₁ : Neighborhood E₁ M₁) (K₂ : Neighborhood E₂ M₂)
+    (R₁ : Radii K₁.radius) (R₂ : Radii K₂.radius) where
+  f : M₁ ≃ₜ M₂
+  holomorphic : Bihol K₁.atlas.charts K₂.atlas.charts f
+  node : ReducedAnalytic.EvaluatedIso nodeEvaluated nodeEvaluated
+  column : ColumnIncidence ≃ₜ ColumnIncidence
+  row : RowIncidence ≃ₜ RowIncidence
+  column_holomorphic : Bihol columnAtlas.charts columnAtlas.charts column
+  row_holomorphic : Bihol rowAtlas.charts rowAtlas.charts row
+  node_zero : node.iso.hom.base ⟨0,by simp⟩ = ⟨0,by simp⟩
+  column_square : ∀ x, columnProjection (column x) = node.iso.hom.base (columnProjection x)
+  row_square : ∀ x, rowProjection (row x) = node.iso.hom.base (rowProjection x)
+  balls : ∀ r s : ℝ, (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) →
+    node.iso.hom.base '' (nodeBall r : Set Node) = (nodeBall s : Set Node) ∧
+    node.iso.hom.base '' {A : Node | ‖A.val‖ ≤ r} = {A : Node | ‖A.val‖ ≤ s}
+  neighborhood_square : ∀ x : openDisc false K₁.radius, ∃ hx : column x.val ∈ openDisc false K₂.radius,
+    f (K₁.j x) = K₂.j ⟨column x.val,hx⟩
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+/-- The node automorphism on points. -/
+def nodeMap : Node ≃ₜ Node := V.node.homeo
+
+theorem nodeMap_apply (A : Node) : V.nodeMap A = V.node.iso.hom.base A := rfl
+
+theorem nodeMap_ne (A : Node) (hA : A.val ≠ 0) : (V.nodeMap A).val ≠ 0 := by
+  intro h
+  apply hA
+  have : V.nodeMap A = V.nodeMap ⟨0, by simp⟩ := by
+    rw [nodeMap_apply, nodeMap_apply, V.node_zero]; exact Subtype.ext h
+  exact congrArg Subtype.val (V.nodeMap.injective this)
+
+theorem ball_iff {r s : ℝ} (h : (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)))
+    (A : Node) : ‖A.val‖ < r ↔ ‖(V.nodeMap A).val‖ < s := by
+  have he := (V.balls r s h).1
+  constructor
+  · intro hA
+    have : V.node.iso.hom.base A ∈ V.node.iso.hom.base '' (nodeBall r : Set Node) := ⟨A, hA, rfl⟩
+    rw [he] at this; exact this
+  · intro hA
+    have : V.nodeMap A ∈ (nodeBall s : Set Node) := hA
+    rw [← he] at this
+    obtain ⟨A', hA', hAA'⟩ := this
+    rw [← V.nodeMap.injective hAA']; exact hA'
+
+theorem closedBall_iff {r s : ℝ} (h : (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)))
+    (A : Node) : ‖A.val‖ ≤ r ↔ ‖(V.nodeMap A).val‖ ≤ s := by
+  have he := (V.balls r s h).2
+  constructor
+  · intro hA
+    have : V.node.iso.hom.base A ∈ V.node.iso.hom.base '' {A : Node | ‖A.val‖ ≤ r} := ⟨A, hA, rfl⟩
+    rw [he] at this; exact this
+  · intro hA
+    have : V.nodeMap A ∈ {A : Node | ‖A.val‖ ≤ s} := hA
+    rw [← he] at this
+    obtain ⟨A', hA', hAA'⟩ := this
+    rw [← V.nodeMap.injective hAA']; exact hA'
+
+theorem mem_radius : (K₁.radius, K₂.radius) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) :=
+  Or.inl rfl
+
+theorem mem_a : (R₁.a, R₂.a) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) :=
+  Or.inr (Or.inl rfl)
+
+theorem mem_r : (R₁.r, R₂.r) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) :=
+  Or.inr (Or.inr (Or.inl rfl))
+
+theorem mem_b : (R₁.b, R₂.b) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) :=
+  Or.inr (Or.inr (Or.inr rfl))
+
+theorem annulus_mem (A : nodeAnnulus R₁.a R₁.b) : V.node.iso.hom.base A.val ∈ nodeAnnulus R₂.a R₂.b :=
+  ⟨lt_of_not_ge fun h => absurd A.property.1 (not_lt.2 ((V.closedBall_iff mem_a A.val).2 h)),
+    (V.ball_iff mem_b A.val).1 A.property.2⟩
+
+theorem column_lift (A : Node) (hA : A.val ≠ 0) :
+    V.column (incidenceInverse false A hA) = incidenceInverse false (V.nodeMap A) (V.nodeMap_ne A hA) := by
+  refine incidence_eq_of_projection false ?_ ?_
+  · show (columnProjection (V.column _)).val = (incidenceProjection false (incidenceInverse false _ _)).val
+    rw [V.column_square, incidenceInverse_projection]
+    show (V.node.iso.hom.base (incidenceProjection false (incidenceInverse false A hA))).val = _
+    rw [incidenceInverse_projection]; rfl
+  · show (columnProjection (V.column _)).val ≠ 0
+    rw [V.column_square]
+    show (V.node.iso.hom.base (incidenceProjection false (incidenceInverse false A hA))).val ≠ 0
+    rw [incidenceInverse_projection]; exact V.nodeMap_ne A hA
+
+end NeighborhoodEquiv
+
+theorem attaching_natural (V : NeighborhoodEquiv K₁ K₂ R₁ R₂) (A : nodeAnnulus R₁.a R₁.b) :
+    V.f (attachingMap K₁ R₁ A) = attachingMap K₂ R₂ ⟨V.node.iso.hom.base A.val,V.annulus_mem A⟩ := by
+  obtain ⟨hx, hfx⟩ := V.neighborhood_square ⟨incidenceInverse false A.val (nodeAnnulus_ne_zero R₁.positive A),
+    attaching_mem_disc K₁ R₁ A⟩
+  show V.f (K₁.j _) = K₂.j _
+  rw [hfx]
+  congr 1
+  apply Subtype.ext
+  exact V.column_lift A.val _
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+variable {M₁ M₂ : Type} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]
+variable {K₁ : Neighborhood E₁ M₁} {K₂ : Neighborhood E₂ M₂} {R₁ : Radii K₁.radius} {R₂ : Radii K₂.radius}
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+theorem nodeMap_zero_iff (A : Node) : (V.nodeMap A).val = 0 ↔ A.val = 0 := by
+  constructor
+  · intro h
+    by_contra hA
+    exact V.nodeMap_ne A hA h
+  · intro h
+    have : A = ⟨0, by simp⟩ := Subtype.ext h
+    rw [this, nodeMap_apply, V.node_zero]
+
+theorem column_zero_iff (c : ColumnIncidence) :
+    (columnProjection (V.column c)).val = 0 ↔ (columnProjection c).val = 0 := by
+  rw [V.column_square]; exact V.nodeMap_zero_iff _
+
+theorem column_norm_lt (c : ColumnIncidence) {r s : ℝ}
+    (h : (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ))) :
+    incidenceNorm false c < r ↔ incidenceNorm false (V.column c) < s := by
+  show ‖(columnProjection c).val‖ < r ↔ ‖(columnProjection (V.column c)).val‖ < s
+  rw [V.column_square]; exact V.ball_iff h _
+
+theorem row_norm_lt (c : RowIncidence) {r s : ℝ}
+    (h : (r,s) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ))) :
+    incidenceNorm true c < r ↔ incidenceNorm true (V.row c) < s := by
+  show ‖(rowProjection c).val‖ < r ↔ ‖(rowProjection (V.row c)).val‖ < s
+  rw [V.row_square]; exact V.ball_iff h _
+
+theorem symm_square (y : openDisc false K₂.radius) :
+    ∃ hy : V.column.symm y.val ∈ openDisc false K₁.radius, V.f.symm (K₂.j y) = K₁.j ⟨V.column.symm y.val, hy⟩ := by
+  have hy : V.column.symm y.val ∈ openDisc false K₁.radius := by
+    show incidenceNorm false _ < K₁.radius
+    rw [V.column_norm_lt _ mem_radius, Homeomorph.apply_symm_apply]; exact y.property
+  refine ⟨hy, ?_⟩
+  obtain ⟨hx, hfx⟩ := V.neighborhood_square ⟨_, hy⟩
+  rw [V.f.symm_apply_eq, hfx]
+  congr 1
+  exact Subtype.ext (V.column.apply_symm_apply y.val).symm
+
+theorem f_curve (x : M₁) : V.f x ∈ K₂.curve ↔ x ∈ K₁.curve := by
+  constructor
+  · rintro ⟨l, hl⟩
+    have e := V.symm_square ⟨columnZero l, columnZero_mem_openDisc K₂.positive l⟩
+    obtain ⟨hy, hfy⟩ := e
+    have hx : x = K₁.j ⟨V.column.symm (columnZero l), hy⟩ := by
+      rw [← hfy]; exact (V.f.symm_apply_eq.2 hl).symm
+    rw [hx]
+    refine (K₁.j_mem_curve_iff _).2 ?_
+    have h0 : (columnProjection (V.column (V.column.symm (columnZero l)))).val = 0 := by
+      rw [Homeomorph.apply_symm_apply]; rfl
+    exact (V.column_zero_iff _).1 h0
+  · rintro ⟨l, rfl⟩
+    obtain ⟨hx, hfx⟩ := V.neighborhood_square ⟨columnZero l, columnZero_mem_openDisc K₁.positive l⟩
+    show V.f (K₁.j _) ∈ K₂.curve
+    rw [hfx]
+    exact (K₂.j_mem_curve_iff _).2 ((V.column_zero_iff _).2 rfl)
+
+/-- The contracted spaces are homeomorphic. -/
+def collapseHomeo : Collapse K₁ ≃ₜ Collapse K₂ where
+  toFun := Quotient.lift (fun x => collapse K₂ (V.f x)) fun x y h => by
+    rcases h with rfl | ⟨hx, hy⟩
+    · rfl
+    · exact (collapse_equations K₂ _ _).1.2 (Or.inr ⟨(V.f_curve x).2 hx, (V.f_curve y).2 hy⟩)
+  invFun := Quotient.lift (fun y => collapse K₁ (V.f.symm y)) fun x y h => by
+    rcases h with rfl | ⟨hx, hy⟩
+    · rfl
+    · refine (collapse_equations K₁ _ _).1.2 (Or.inr ⟨?_, ?_⟩)
+      · rw [← V.f_curve, Homeomorph.apply_symm_apply]; exact hx
+      · rw [← V.f_curve, Homeomorph.apply_symm_apply]; exact hy
+  left_inv q := by
+    induction q using Quotient.inductionOn with
+    | h x => show collapse K₁ (V.f.symm (V.f x)) = collapse K₁ x; rw [Homeomorph.symm_apply_apply]
+  right_inv q := by
+    induction q using Quotient.inductionOn with
+    | h y => show collapse K₂ (V.f (V.f.symm y)) = collapse K₂ y; rw [Homeomorph.apply_symm_apply]
+  continuous_toFun := Continuous.quotient_lift ((continuous_collapse K₂).comp V.f.continuous) _
+  continuous_invFun := Continuous.quotient_lift ((continuous_collapse K₁).comp V.f.symm.continuous) _
+
+theorem collapseHomeo_collapse (x : M₁) : V.collapseHomeo (collapse K₁ x) = collapse K₂ (V.f x) := rfl
+
+theorem collapseHomeo_chart (A : nodeBall K₁.radius) :
+    V.collapseHomeo ((collapseNodeChart K₁).symm A).val =
+      ((collapseNodeChart K₂).symm ⟨V.node.iso.hom.base A.val, (V.ball_iff mem_radius A.val).1 A.property⟩).val := by
+  obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K₁ A.val A.property
+  have e : ((collapseNodeChart K₁).symm A).val = collapse K₁ (K₁.j y) := hyc
+  rw [e, collapseHomeo_collapse]
+  obtain ⟨hx, hfx⟩ := V.neighborhood_square y
+  rw [hfx]
+  have := collapseNodeChart_symm_projection K₂ ⟨V.column y.val, hx⟩
+  refine (congrArg Subtype.val this).symm.trans ?_
+  congr 2
+  apply Subtype.ext
+  show columnProjection (V.column y.val) = V.node.iso.hom.base A.val
+  rw [V.column_square, hy]
+
+end NeighborhoodEquiv
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁] [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+variable {M₁ M₂ : Type} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]
+variable {K₁ : Neighborhood E₁ M₁} {K₂ : Neighborhood E₂ M₂} {R₁ : Radii K₁.radius} {R₂ : Radii K₂.radius}
+
+namespace NeighborhoodEquiv
+
+set_option linter.unusedSectionVars false
+
+variable (V : NeighborhoodEquiv K₁ K₂ R₁ R₂)
+
+/-- The inverse identification. -/
+def symm : NeighborhoodEquiv K₂ K₁ R₂ R₁ where
+  f := V.f.symm
+  holomorphic := Bihol.symm _ _ V.holomorphic
+  node := V.node.symm
+  column := V.column.symm
+  row := V.row.symm
+  column_holomorphic := Bihol.symm _ _ V.column_holomorphic
+  row_holomorphic := Bihol.symm _ _ V.row_holomorphic
+  node_zero := by
+    show V.nodeMap.symm ⟨0, by simp⟩ = ⟨0, by simp⟩
+    rw [Homeomorph.symm_apply_eq]; exact V.node_zero.symm
+  column_square x := by
+    show columnProjection (V.column.symm x) = V.nodeMap.symm (columnProjection x)
+    rw [Homeomorph.eq_symm_apply, nodeMap_apply, ← V.column_square, Homeomorph.apply_symm_apply]
+  row_square x := by
+    show rowProjection (V.row.symm x) = V.nodeMap.symm (rowProjection x)
+    rw [Homeomorph.eq_symm_apply, nodeMap_apply, ← V.row_square, Homeomorph.apply_symm_apply]
+  balls r s h := by
+    have h' : (s, r) ∈ ({(K₁.radius,K₂.radius),(R₁.a,R₂.a),(R₁.r,R₂.r),(R₁.b,R₂.b)} : Set (ℝ × ℝ)) := by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at h
+      rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact mem_radius
+      · exact mem_a
+      · exact mem_r
+      · exact mem_b
+    refine ⟨?_, ?_⟩
+    · show V.nodeMap.symm '' _ = _
+      ext A
+      constructor
+      · rintro ⟨B, hB, rfl⟩
+        exact (V.ball_iff h' _).2 (by rw [Homeomorph.apply_symm_apply]; exact hB)
+      · intro hA
+        exact ⟨V.nodeMap A, (V.ball_iff h' A).1 hA, V.nodeMap.symm_apply_apply A⟩
+    · show V.nodeMap.symm '' _ = _
+      ext A
+      constructor
+      · rintro ⟨B, hB, rfl⟩
+        exact (V.closedBall_iff h' _).2 (by rw [Homeomorph.apply_symm_apply]; exact hB)
+      · intro hA
+        exact ⟨V.nodeMap A, (V.closedBall_iff h' A).1 hA, V.nodeMap.symm_apply_apply A⟩
+  neighborhood_square y := V.symm_square y
+
+theorem symm_collapseHomeo (z : Collapse K₂) : V.symm.collapseHomeo z = V.collapseHomeo.symm z := rfl
+
+theorem collapseHomeo_symm_apply (z : Collapse K₂) : V.collapseHomeo (V.collapseHomeo.symm z) = z :=
+  V.collapseHomeo.apply_symm_apply z
+
+/-- Sections of the second contracted space pull back to the first. -/
+theorem collapse_pullback (W : TopologicalSpace.Opens (Collapse K₂)) (s : collapseSectionRing K₂ W) :
+    ∃ t : collapseSectionRing K₁ ⟨V.collapseHomeo ⁻¹' W, W.isOpen.preimage V.collapseHomeo.continuous⟩,
+      ∀ z hz, collapseSectionValue K₁ _ t ⟨z, hz⟩ = collapseSectionValue K₂ W s ⟨V.collapseHomeo z, hz⟩ := by
+  let := K₁.atlas.charts
+  let := K₂.atlas.charts
+  have := K₁.atlas.manifold
+  have := K₂.atlas.manifold
+  let Q : TopologicalSpace.Opens (Collapse K₁) := ⟨V.collapseHomeo ⁻¹' W, W.isOpen.preimage V.collapseHomeo.continuous⟩
+  let Y : Opens nodeEvaluated.Space := collapseNodeOpen K₂ W
+  let s₁ : sectionRing {A : Mat | A.det = 0} Y := ⟨s.val.1, s.property.1⟩
+  let σ : sectionRing {A : Mat | A.det = 0} ((Opens.map V.node.iso.hom.base).obj Y) := V.node.iso.hom.c.app (op Y) s₁
+  have hσ := V.node.model_hom (subsetModel _) (subsetModel _) Y s₁
+  have hle : collapseNodeOpen K₁ Q ≤ (Opens.map V.node.iso.hom.base).obj Y := fun A hA => by
+    refine ⟨(V.ball_iff mem_radius A).1 hA.1, ?_⟩
+    have := hA.2
+    show _ ∈ W
+    rw [← V.collapseHomeo_chart ⟨A, hA.1⟩]; exact this
+  have hmem2 : ∀ A : collapseNodeOpen K₁ Q, V.node.iso.hom.base A.val ∈ collapseNodeOpen K₂ W :=
+    fun A => hle A.property
+  let f : collapseNodeOpen K₁ Q → ℂ := fun A => σ.val ⟨A.val, hle A.property⟩
+  have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K₁ Q) :=
+    locallyExtendible_restrict _ hle σ.property
+  have hfv : ∀ A : collapseNodeOpen K₁ Q, f A = s.val.1 ⟨V.node.iso.hom.base A.val, hmem2 A⟩ :=
+    fun A => congrFun hσ ⟨A.val, hle A.property⟩
+  have hext : ∀ x : collapseExteriorOpen K₁ Q, V.f x.val ∈ collapseExteriorOpen K₂ W := fun x =>
+    ⟨fun h => x.property.1 ((V.f_curve x.val).1 h), x.property.2⟩
+  let g : collapseExteriorOpen K₁ Q → ℂ := fun x => s.val.2 ⟨V.f x.val, hext x⟩
+  have hg : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, ℂ) 1 g := by
+    have hin : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, E₂) 1 (fun x : collapseExteriorOpen K₁ Q => (⟨V.f x.val, hext x⟩ :
+        collapseExteriorOpen K₂ W)) := by
+      refine (ComplexManifold.holomorphic_into_open_iff _ _).2 ?_
+      exact (V.holomorphic.1 : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, E₂) 1 V.f).comp contMDiff_subtype_val
+    exact (s.property.2.1 : ContMDiff 𝓘(ℂ, E₂) 𝓘(ℂ, ℂ) 1 s.val.2).comp hin
+  have hcompat : ∀ x : openDisc false K₁.radius, ∀ hx : K₁.j x ∈ collapseExteriorOpen K₁ Q,
+      f ⟨columnProjection x.val, projection_mem_collapseNodeOpen K₁ x hx.2⟩ = g ⟨K₁.j x, hx⟩ := by
+    intro x hx
+    obtain ⟨hcx, hfx⟩ := V.neighborhood_square x
+    have hj2 : K₂.j ⟨V.column x.val, hcx⟩ ∈ collapseExteriorOpen K₂ W := by rw [← hfx]; exact hext ⟨K₁.j x, hx⟩
+    refine (hfv _).trans ?_
+    have e1 : (⟨V.node.iso.hom.base (columnProjection x.val),
+        hmem2 ⟨columnProjection x.val, projection_mem_collapseNodeOpen K₁ x hx.2⟩⟩ :
+        collapseNodeOpen K₂ W) = ⟨columnProjection (V.column x.val),
+          projection_mem_collapseNodeOpen K₂ ⟨V.column x.val, hcx⟩ hj2.2⟩ :=
+      Subtype.ext (V.column_square x.val).symm
+    rw [e1, s.property.2.2 ⟨V.column x.val, hcx⟩ hj2]
+    exact congrArg s.val.2 (Subtype.ext hfx.symm)
+  refine ⟨⟨(f, g), hf, hg, hcompat⟩, fun z hz => ?_⟩
+  have hzW : V.collapseHomeo z ∈ W := hz
+  by_cases hn : z ∈ nodeChartDomain K₁
+  · refine (collapseSectionValue_node K₁ Q _ ⟨z, hz⟩ hn).trans ((hfv _).trans ?_)
+    have hHz : V.collapseHomeo z = ((collapseNodeChart K₂).symm ⟨V.node.iso.hom.base (collapseNodeChart K₁ ⟨z, hn⟩).val,
+        (V.ball_iff mem_radius _).1 (collapseNodeChart K₁ ⟨z, hn⟩).property⟩).val := by
+      rw [← V.collapseHomeo_chart]; rw [Homeomorph.symm_apply_apply]
+    rw [collapseSectionValue_congr K₂ W s hHz hzW (hHz ▸ hzW)]
+    exact (collapseSectionValue_chartSymm K₂ W s ⟨_, _, hHz ▸ hzW⟩).symm
+  · have hz' := mem_collapseExterior_of_not_mem K₁ hn
+    refine (collapseSectionValue_exterior K₁ Q _ ⟨z, hz⟩ hz').trans ?_
+    let m := ((exteriorHomeomorph K₁).symm ⟨z, hz'⟩).val
+    have hm : collapse K₁ m = z := by
+      show collapse K₁ ((exteriorHomeomorph K₁).symm ⟨z, hz'⟩).val = z
+      rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]
+    have hHz : V.collapseHomeo z = collapse K₂ (V.f m) := by rw [← hm]; rfl
+    rw [collapseSectionValue_congr K₂ W s hHz hzW (hHz ▸ hzW)]
+    exact (collapseSectionValue_off K₂ W s (V.f m) (hext ⟨m, ((exteriorHomeomorph K₁).symm ⟨z, hz'⟩).property,
+      by show V.collapseHomeo (collapse K₁ m) ∈ W; rw [hm]; exact hz⟩)).symm
+
+end NeighborhoodEquiv
+
+end ComplexGeometry.Conifold
