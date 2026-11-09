@@ -373,12 +373,21 @@ the recorded `N12_one`/`N12_two` followed by `normalizationEquiv`, and `A_b ≤ 
   3. *The gluing inverse* (`glueParabolicCocycle`, both inverse equations): "the low-degree Čech
      gluing sequence for `j_* L`" on the cover `{U, D₀, D₁, D₂}` of `X`, with its identification
      with `Sheaf.H` and the inputs of 2.
-  4. *Instantiation*: no landed simply connected free `F₂`-cover of the actual regular locus
-     exists; the landed principal cover `ℍ° → B°` has deck group `Γ`, and `ℍ°` is not simply
-     connected. `ThreePunctureMarking` with `[SimplyConnectedSpace E]` therefore has no
-     inhabitant for the forward page at HEAD.
-  Consumers inside the ledger are unaffected: N13c takes `N12_one`, `N12_two` as hypotheses, and
-  no record body uses a `TopCat.Sheaf.Parabolic` name.
+  4. *Instantiation* (re-scoped at review): the simply connected cover of the regular locus IS
+     landed — `PeriodConvention.three_covers` gives the universal cover `UniversalRegular` of
+     `B°` (`ℍ° → B°` is the intermediate `Γ`-cover and is not simply connected); what is not landed
+     is the `FreeGroup (Fin 2)` deck action and the marking data, which the HR records
+     N09ao–N09aaa are to construct. This is not a reason to return the FREE generic statements;
+     the return rests on obstacles 1–3.
+  Consumers (corrected at review; the seat's original "no record body uses a
+  `TopCat.Sheaf.Parabolic` name" was false): FP N13c's recorded supplier applications
+  `parabolic_one/two` discharge `N12_one`/`N12_two` by `parabolicRestrictionEquiv` over a
+  `ThreePunctureMarking` and `coverLoopMonodromy`; FP N08 (consumer `cohomologyRestriction`); FP
+  N29a (import context); HR N09ao (`nativeThreePunctureMarking`), N09ap (`coverLoopMonodromy`
+  equation), N09aw, N09ax, N09ay, N09az (`puncturedDiscOpen/Inclusion`, the marking's
+  projections), N09aaa (`NativeParabolicGeometry`, `parabolicRestrictionEquiv`), N18b
+  (re-registration), N19 `middleColumn_zero_positive` → N19a → N23 → N26: the return blocks the
+  HR endpoint chain. Stages 1–3 memo: `/home/goblin/s6-notes/research/R12_PARABOLIC_COMPARISON.md`.
 - None to Stage 5.
 
 ### Simpler mathematics (N12)
