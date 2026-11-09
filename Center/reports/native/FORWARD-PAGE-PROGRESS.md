@@ -502,9 +502,10 @@ frozen GO `dbce6872…`: N09–N11a amendment in progress); records verified aga
 `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Scope: N18d, N21, N21a, N22a, N21b (one commit per
 node). A line under Done without a hash is the commit that carries it.
 ## Done
-- N18d (B-N18d, 6/6 outputs, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended)
+- N18d (B-N18d, 6/6 outputs, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended): 25cefb56
+- N21 B-N21-1 (`Lib/CategoryTheory/Sites/Leray/RefinedRepresentatives.lean`, new, registered in `Lib.lean`, 7/7)
 ## In progress
-- N21
+- N21 B-N21-2 (`Lib/CategoryTheory/Sites/Leray/SingularDerivation.lean`)
 ## Next
 - N21a, N22a, N21b
 ## Blocked

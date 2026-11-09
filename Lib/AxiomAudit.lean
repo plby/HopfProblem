@@ -19577,3 +19577,18 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularLift
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
+/-! forward-page N21 (B-N21-1) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass_component
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.verticalClass_component
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.RefinedRepresentative
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.RefinedRepresentative
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass_surjective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeClass_surjective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.representativeObstruction_eq_lift
