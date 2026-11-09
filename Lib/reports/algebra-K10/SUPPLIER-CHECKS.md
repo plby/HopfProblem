@@ -1145,3 +1145,55 @@ Center.Native.Complex.nativeShearTranslation_class : ∀ (ell : ℤ),
   ComplexGeometry.realGaugeDelta D a b y hy (θ + 1, r) =
     ComplexGeometry.realGaugeDelta D a b y hy (θ, r) + D.nilpotent (ComplexGeometry.realGaugeDelta D a b y hy (θ, r))
 ```
+
+## B11 reused suppliers (10 names, all resolve at the working head)
+
+```text
+Center.Native.ClosedCenter.HomologyReceipts : Center.Native.ClosedCenter → Prop
+Center.Native.Complex.FixedCarrier.AnalyticCenterData.centerProjection : Center.Native.Complex.FixedCarrier.AnalyticCenterData →
+  Center.Native.closedCenter.Space 0 → Center.Native.CompactBase
+Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_equations : ∀
+  (D : Center.Native.Complex.FixedCarrier.AnalyticCenterData),
+  (D.centerProjection ∘ D.alpha = fun o => ↑(Center.Native.baseProjection o)) ∧
+    D.centerProjection ∘ D.beta = D.projection
+Center.Native.Complex.FixedCarrier.AnalyticCenterData.quotientDiffeomorph : (D :
+    Center.Native.Complex.FixedCarrier.AnalyticCenterData) →
+  let e := Subtype.val;
+  let f := fun u => ↑(D.G u);
+  { d //
+    (∀ (o : Center.Native.OpenCenter), d (Glue.inl e f o) = D.alpha o) ∧
+      (∀ (n : D.Cap), d (Glue.inr e f n) = D.beta n) ∧
+        D.centerProjection ∘ ⇑d = Glue.lift (fun o => ↑(Center.Native.baseProjection o)) D.projection ⋯ }
+Center.Native.Complex.FixedCarrier.initialComparison_punctureCompatible : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c),
+  (Center.Native.Complex.FixedCarrier.initialComparison c hc).attachment.filling.PunctureCompatible
+Center.Native.Complex.FixedCarrier.initialPunctureComparison : (c : ℂ) →
+  (hc : Center.Native.Complex.AdmissibleConstant c) → { D // D.attachment.filling.PunctureCompatible }
+Center.Native.Complex.FixedCarrier.literal_collar_not_holomorphic : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c) (δ : ℝ),
+  0 < δ →
+    δ < 1 →
+      ∀ (f : ↥(Center.Native.Complex.CuspFilling.nativeEndOpen δ) → ↥(Center.Native.Complex.FixedCarrier.smallCap δ)),
+        (∀ (q : ↥(Center.Native.Complex.FixedCarrier.smallOverlap δ)),
+            ∃ (hq :
+              Center.Native.Complex.FixedCarrier.smallEnd δ q ∈ Center.Native.Complex.CuspFilling.nativeEndOpen δ),
+              f ⟨Center.Native.Complex.FixedCarrier.smallEnd δ q, hq⟩ =
+                Center.Native.Complex.FixedCarrier.smallCollar δ q) →
+          ¬ContMDiff (modelWithCornersSelf ℂ Center.Native.Complex.FixedCarrier.E₃) (modelWithCornersSelf ℂ (Fin 3 → ℂ))
+              1 f
+Center.Native.Complex.FixedCarrier.nativeAnalyticRealization : Center.Native.AnalyticRealization
+  Center.Native.closedCenter
+@Center.Native.Complex.FixedCarrier.native_height_rank_obstruction : ∀ {Y : Type} [inst : TopologicalSpace Y]
+  [inst_1 : ChartedSpace Center.Native.Complex.FixedCarrier.E₃ Y]
+  [IsManifold (modelWithCornersSelf ℝ Center.Native.Complex.FixedCarrier.E₃) (↑⊤) Y] (δ : ℝ)
+  (x : ↥(Center.Native.Complex.FixedCarrier.smallCap δ)) (q : Y → ℂ)
+  (F : ↥(Center.Native.Complex.FixedCarrier.smallCap δ) → Y),
+  Center.Native.ToricCap.capHeight ↑x = 0 →
+    MDiffAt q (F x) →
+      Function.Surjective ⇑(mfderiv% q (F x)) →
+        (q ∘ F =ᶠ[nhds x] fun n => ComplexManifold.flatRadial (2 * Real.pi) (Center.Native.ToricCap.capHeight ↑n)) →
+          ¬IsLocalDiffeomorphAt (modelWithCornersSelf ℝ Center.Native.ModelSpace)
+              (modelWithCornersSelf ℝ Center.Native.Complex.FixedCarrier.E₃) 1 F x
+Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic : ¬DifferentiableOn ℂ
+    (fun w => ↑(1 / 2 / w.im) * Complex.exp (4 * ↑Real.pi * Complex.I * ↑w.re)) {w | 1 / 2 < w.im}
+```

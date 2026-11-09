@@ -5024,4 +5024,616 @@ theorem supported_canonical_square {c : ℂ} {hc : AdmissibleConstant c}
   exact ⟨b, d, hb, hδb, hbd, hda, hK1, hK2, restrictedCanonicalComparison_attachment C hPC D hD⟩
 end Native
 
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+
+section Evaluation
+
+variable {c : ℂ} {hc : AdmissibleConstant c}
+
+private theorem spec_open (C : NativeFilledComparison c hc) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) : D.openAtlas = constructedOpenAtlas c hc := by
+  obtain ⟨-, h, -⟩ := hD
+  exact h
+
+private theorem U_in_end (C : NativeFilledComparison c hc) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) (o : OpenCenter) (ho : o ∈ D.U) :
+    o ∈ nativeEndOpen (-2*Real.pi / Real.log (restrictedRadius C D hD).radius) := by
+  have h : o ∈ (D.U : Set OpenCenter) := ho
+  rw [spec_U C D hD] at h
+  obtain ⟨q, rfl⟩ := h
+  exact ⟨q.val, q.property, rfl⟩
+
+private theorem eval_hgh (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D)
+    (a : nativeEndOpen (-2*Real.pi / Real.log (restrictedRadius C D hD).radius)) :
+    D.alpha a.val = (D.beta ∘ restrictedCanonicalComparison C hPC D hD)
+      (intrinsicAttachment (restrictedRadius C D hD) a).val := by
+  letI := D.openAtlas.charts
+  letI := D.capAtlas.charts
+  obtain ⟨hu, heq⟩ := restrictedCanonicalComparison_attachment C hPC D hD a
+  rw [Function.comp_apply, heq]
+  exact (D.parameterizations.2.2.2 _ _).2 ⟨⟨a.val, hu⟩, rfl, rfl⟩
+
+private theorem eval_alpha (C : NativeFilledComparison c hc) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    letI := (constructedOpenAtlas c hc).charts
+    letI := D.atlas
+    IsLocalDiffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) 1 D.alpha := by
+  have h := D.localDiffeomorph.1
+  rw [spec_open C D hD] at h
+  exact h
+
+private theorem eval_beta (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    letI := (capAtlasE (restrictedRadius C D hD)).charts
+    letI := D.atlas
+    IsLocalDiffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) 1 (D.beta ∘ restrictedCanonicalComparison C hPC D hD) := by
+  have hb := D.localDiffeomorph.2
+  have hc' := isLocalDiffeomorph_of_bihol _ _ _ (Bihol.trans _ _ _
+    (Bihol.symm _ _ (changeModelAtlas_identity fillingModel (intrinsicCapAtlas (restrictedRadius C D hD))))
+    (restrictedCanonicalComparison_bihol C hPC D hD))
+  letI := (capAtlasE (restrictedRadius C D hD)).charts
+  letI := D.capAtlas.charts
+  letI := D.atlas
+  intro x
+  exact IsLocalDiffeomorphAt.comp (K := 𝓘(ℂ,E₃)) (P := closedCenter.Space 0) (hc' x) (hb _)
+
+private theorem eval_cover (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    Set.range D.alpha ∪ Set.range (D.beta ∘ restrictedCanonicalComparison C hPC D hD) = Set.univ := by
+  rw [(restrictedCanonicalComparison C hPC D hD).surjective.range_comp]
+  exact D.parameterizations.2.2.1
+
+private theorem eval_meet (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) (x : OpenCenter) (y : IntrinsicCap (restrictedRadius C D hD))
+    (h : D.alpha x = (D.beta ∘ restrictedCanonicalComparison C hPC D hD) y) :
+    ∃ a : nativeEndOpen (-2*Real.pi / Real.log (restrictedRadius C D hD).radius),
+      x = a.val ∧ y = (intrinsicAttachment (restrictedRadius C D hD) a).val := by
+  letI := D.openAtlas.charts
+  letI := D.capAtlas.charts
+  obtain ⟨u, hux, hGu⟩ := (D.parameterizations.2.2.2 x _).1 h
+  let a : nativeEndOpen (-2*Real.pi / Real.log (restrictedRadius C D hD).radius) :=
+    ⟨x, U_in_end C D hD x (hux ▸ u.property)⟩
+  refine ⟨a, rfl, ?_⟩
+  obtain ⟨hu', hatt⟩ := restrictedCanonicalComparison_attachment C hPC D hD a
+  apply (restrictedCanonicalComparison C hPC D hD).injective
+  rw [hatt, ← hGu, show (⟨a.val, hu'⟩ : D.U) = u from Subtype.ext hux.symm]
+
+/-- The biholomorphism of the intrinsic assembly of the radius of restricted local data with the
+fixed carrier, given by the two parameterizations. -/
+private def evalDiffeo (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    letI := D.atlas
+    letI := (intrinsicAtlas (restrictedRadius C D hD)).charts
+    Diffeomorph 𝓘(ℂ,E₃) 𝓘(ℂ,E₃) (IntrinsicAssembly (restrictedRadius C D hD))
+      (closedCenter.Space 0) 1 :=
+  letI := (constructedOpenAtlas c hc).charts
+  haveI := (constructedOpenAtlas c hc).manifold
+  letI := (capAtlasE (restrictedRadius C D hD)).charts
+  haveI := (capAtlasE (restrictedRadius C D hD)).manifold
+  letI := D.atlas
+  haveI := D.manifold
+  (ComplexManifold.glueDiffeomorph (E := E₃) (F := E₃) (end_open _) (attach_open _)
+    (attach_overlap _) D.alpha (D.beta ∘ restrictedCanonicalComparison C hPC D hD)
+    (eval_hgh C hPC D hD) (eval_alpha C D hD) (eval_beta C hPC D hD)
+    D.parameterizations.1.injective
+    (D.parameterizations.2.1.injective.comp (restrictedCanonicalComparison C hPC D hD).injective)
+    (eval_cover C hPC D hD) (eval_meet C hPC D hD)).1
+
+private theorem evalDiffeo_apply (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    letI := D.atlas
+    letI := (intrinsicAtlas (restrictedRadius C D hD)).charts
+    (evalDiffeo C hPC D hD : IntrinsicAssembly (restrictedRadius C D hD) → closedCenter.Space 0) =
+      _root_.Glue.lift D.alpha (D.beta ∘ restrictedCanonicalComparison C hPC D hD)
+        (eval_hgh C hPC D hD) :=
+  letI := (constructedOpenAtlas c hc).charts
+  haveI := (constructedOpenAtlas c hc).manifold
+  letI := (capAtlasE (restrictedRadius C D hD)).charts
+  haveI := (capAtlasE (restrictedRadius C D hD)).manifold
+  letI := D.atlas
+  haveI := D.manifold
+  (ComplexManifold.glueDiffeomorph (E := E₃) (F := E₃) (end_open _) (attach_open _)
+    (attach_overlap _) D.alpha (D.beta ∘ restrictedCanonicalComparison C hPC D hD)
+    (eval_hgh C hPC D hD) (eval_alpha C D hD) (eval_beta C hPC D hD)
+    D.parameterizations.1.injective
+    (D.parameterizations.2.1.injective.comp (restrictedCanonicalComparison C hPC D hD).injective)
+    (eval_cover C hPC D hD) (eval_meet C hPC D hD)).2
+
+end Evaluation
+
+def intrinsicEvaluation {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (hPC : PunctureCompatible C.attachment.filling)
+    (D : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) :
+    IntrinsicAssembly (restrictedRadius C D hD) ≃ₜ closedCenter.Space 0 :=
+  letI := D.atlas
+  letI := (intrinsicAtlas (restrictedRadius C D hD)).charts
+  (evalDiffeo C hPC D hD).toHomeomorph
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem intrinsicEvaluation_bihol {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (hPC : PunctureCompatible C.attachment.filling)
+    (D : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) :
+    Bihol (intrinsicAtlas (restrictedRadius C D hD)).charts D.atlas
+      (intrinsicEvaluation C hPC D hD) := by
+  letI := D.atlas
+  letI := (intrinsicAtlas (restrictedRadius C D hD)).charts
+  exact ⟨(evalDiffeo C hPC D hD).contMDiff, (evalDiffeo C hPC D hD).symm.contMDiff⟩
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem intrinsicEvaluation_values {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (hPC : PunctureCompatible C.attachment.filling)
+    (D : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) :
+    (∀ o, intrinsicEvaluation C hPC D hD (_root_.Glue.inl _ _ o) = D.alpha o) ∧
+    (∀ n, intrinsicEvaluation C hPC D hD (_root_.Glue.inr _ _ n) =
+      D.beta (restrictedCanonicalComparison C hPC D hD n)) ∧
+    D.centerProjection ∘ intrinsicEvaluation C hPC D hD =
+      intrinsicProjection (restrictedRadius C D hD) := by
+  have happ := evalDiffeo_apply C hPC D hD
+  have hl : ∀ o, intrinsicEvaluation C hPC D hD (_root_.Glue.inl _ _ o) = D.alpha o := fun o =>
+    (congrFun happ _).trans (_root_.Glue.lift_inl _ _ _ _)
+  have hr : ∀ n, intrinsicEvaluation C hPC D hD (_root_.Glue.inr _ _ n) =
+      D.beta (restrictedCanonicalComparison C hPC D hD n) := fun n =>
+    (congrFun happ _).trans (_root_.Glue.lift_inr _ _ _ _)
+  refine ⟨hl, hr, glue_ext (fun o => ?_) (fun n => ?_)⟩
+  · rw [Function.comp_apply, hl]
+    exact congrFun D.projection_equations.1 o
+  · rw [Function.comp_apply, hr]
+    exact (congrFun D.projection_equations.2 _).trans
+      (congrFun (restrictedCanonicalComparison_projection C hPC D hD) n)
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem selectedPunctureCompatible (c : ℂ) (hc : AdmissibleConstant c) :
+    PunctureCompatible (initialComparison c hc).attachment.filling := by exact Center.Native.Complex.FixedCarrier.initialComparison_punctureCompatible c hc
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+def selectedEvaluation :
+    IntrinsicAssembly (restrictedRadius
+      (initialComparison selectedParameter selectedParameter_admissible)
+      selectedAnalyticCenterData
+      (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible))) ≃ₜ
+      closedCenter.Space 0 :=
+    intrinsicEvaluation (initialComparison selectedParameter selectedParameter_admissible)
+      (selectedPunctureCompatible selectedParameter selectedParameter_admissible)
+      selectedAnalyticCenterData
+      (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible))
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem selectedEvaluation_native :
+    Bihol (intrinsicAtlas (restrictedRadius
+      (initialComparison selectedParameter selectedParameter_admissible)
+      selectedAnalyticCenterData
+      (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible)))).charts
+      nativeAnalyticRealization.chartedSpace selectedEvaluation ∧
+    selectedAnalyticCenterData.centerProjection ∘ selectedEvaluation =
+      intrinsicProjection (restrictedRadius
+        (initialComparison selectedParameter selectedParameter_admissible)
+        selectedAnalyticCenterData
+        (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible))) :=
+  ⟨intrinsicEvaluation_bihol _ _ _ _, (intrinsicEvaluation_values _ _ _ _).2.2⟩
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+def generalSelectedEvaluation (R : AnalyticAssembly.Radius (analyticInput selectedParameter selectedParameter_admissible)) :
+    AnalyticAssembly.Space R ≃ₜ closedCenter.Space 0 :=
+  (generalAssemblyEvaluation R).trans ((intrinsicRadiusComparison (radiusOfGeneral R)
+    (restrictedRadius (initialComparison selectedParameter selectedParameter_admissible)
+      selectedAnalyticCenterData
+      (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible)))).trans
+        selectedEvaluation)
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem generalSelectedEvaluation_native
+    (R : AnalyticAssembly.Radius (analyticInput selectedParameter selectedParameter_admissible)) :
+    Bihol (AnalyticAssembly.atlas R).charts nativeAnalyticRealization.chartedSpace (generalSelectedEvaluation R) ∧
+    selectedAnalyticCenterData.centerProjection ∘ generalSelectedEvaluation R = AnalyticAssembly.projection R := by
+  have hg := generalAssemblyEvaluation_values R
+  obtain ⟨-, -, hgb, hgp⟩ := hg
+  have hi := intrinsicRadiusComparison_values (radiusOfGeneral R)
+    (restrictedRadius (initialComparison selectedParameter selectedParameter_admissible)
+      selectedAnalyticCenterData
+      (comparisonAnalyticCenterData_spec (initialComparison selectedParameter selectedParameter_admissible)))
+  obtain ⟨hib, hip, -⟩ := hi
+  obtain ⟨hsb, hsp⟩ := selectedEvaluation_native
+  refine ⟨Bihol.trans _ _ _ hgb (Bihol.trans _ _ _ hib hsb), funext fun x => ?_⟩
+  change selectedAnalyticCenterData.centerProjection (selectedEvaluation
+    (intrinsicRadiusComparison _ _ (generalAssemblyEvaluation R x))) = _
+  rw [← Function.comp_apply (f := selectedAnalyticCenterData.centerProjection), hsp,
+    ← Function.comp_apply (f := intrinsicProjection _), hip, ← Function.comp_apply (f := intrinsicProjection _), hgp]
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+
+section LiteralProjection
+
+variable {c : ℂ} {hc : AdmissibleConstant c}
+
+private theorem cuspDisc_rep (z : UpperHalfPlane) (x : E 4) :
+    cuspDisc (cuspExponential z) = (baseProjection (openCenterMk (z,x)) : CompactBase) := by
+  rw [cuspExponential, cuspDisc_exp _ (cuspParameter_positive z)]
+  have hz : cuspPt (cuspParameter z) (cuspParameter_positive z) = z := (cuspPt_eq_iff _ _ z).2 rfl
+  rw [hz]
+  rfl
+
+/-- A point of the cusp end at radius `r` is the class of a point with cusp parameter of
+imaginary part `1/r`. -/
+private theorem cuspEnd_rep (q : Center.Native.MappingTorus × Center.Native.Collar) :
+    ∃ (z : UpperHalfPlane) (x : E 4), openCenterMk (z,x) = toricCuspCap.cuspEnd q ∧
+      (cuspParameter z).im = 1 / (q.2 : ℝ) := by
+  obtain ⟨p, hp⟩ := Center.Native.cuspEndMk_surjective (1/2)
+    ((Center.Native.cuspEndHomeo (1/2) halfPos).symm q)
+  have hqeq : q = Center.Native.cuspEndHomeo (1/2) halfPos (Center.Native.cuspEndMk (1/2) p) := by
+    rw [hp]; simp
+  refine ⟨p.val.1, p.val.2, ?_, ?_⟩
+  · rw [hqeq]
+    exact (Center.Native.cuspEnd_cuspEndHomeo (1/2) halfPos p).symm
+  · have h2 : (q.2 : ℝ) = (1/2:ℝ) / (Center.Native.cuspCoord p.val.1).im := by
+      rw [hqeq]; rfl
+    have he : (cuspParameter p.val.1).im = 2*(Center.Native.cuspCoord p.val.1).im := by
+      simp [cuspParameter]
+    rw [h2, he, one_div_div]
+    ring
+
+/-- `r ≠ exp (-2π/r)` for `0 < r`. -/
+private theorem ne_exp_radius (r : ℝ) (hr : 0 < r) : r ≠ Real.exp (-2*Real.pi*(1/r)) := by
+  intro heq
+  have hprod : Real.exp (-2*Real.pi*(1/r)) * Real.exp (2*Real.pi*(1/r)) = 1 := by
+    rw [← Real.exp_add, show -2*Real.pi*(1/r) + 2*Real.pi*(1/r) = 0 by ring, Real.exp_zero]
+  rw [← heq] at hprod
+  have hb := Real.add_one_le_exp (2*Real.pi*(1/r))
+  have h1 : r * (2*Real.pi*(1/r) + 1) ≤ 1 := by
+    calc r * (2*Real.pi*(1/r) + 1) ≤ r * Real.exp (2*Real.pi*(1/r)) :=
+          mul_le_mul_of_nonneg_left hb hr.le
+      _ = 1 := hprod
+  have h2 : r * (2*Real.pi*(1/r) + 1) = 2*Real.pi + r := by field_simp
+  rw [h2] at h1
+  nlinarith [Real.pi_gt_three]
+
+end LiteralProjection
+
+theorem actualProjection_ne_literal {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) :
+    D.centerProjection ≠ toricProjection 0 ∧
+    ∀ n : smallCap D.radius, ToricCap.capHeight n.val ≠ 0 →
+      D.centerProjection (smallInclusion D.radius n) ≠ toricProjection 0 (smallInclusion D.radius n) := by
+  have hδe : D.radius < Real.exp (-2*Real.pi*1) := by
+    have h := (restricted_log C D hD).2.1
+    have hL : Real.log D.radius < 0 := Real.log_neg D.positive D.less_one
+    rw [div_lt_iff_of_neg hL] at h
+    exact (Real.log_lt_iff_lt_exp D.positive).1 (by linarith)
+  have hnew : ∀ n : smallCap D.radius, ToricCap.capHeight n.val ≠ 0 →
+      D.centerProjection (smallInclusion D.radius n) = cuspDisc (ToricCap.capHeight n.val) := by
+    intro n hn
+    have hD' := hD
+    obtain ⟨-, -, -, j, -, -, -, hjH, -, hjp, -⟩ := hD'
+    have hb : smallInclusion D.radius n = D.beta (D.H n) := by
+      change _ = smallInclusion D.radius (D.H.symm (D.H n))
+      rw [Homeomorph.symm_apply_apply]
+    rw [hb, ← Function.comp_apply (f := D.centerProjection), D.projection_equations.2, hjp,
+      Function.comp_apply]
+    obtain ⟨hn', hjn⟩ := hjH n
+    rw [hjn]
+    obtain ⟨y, hy⟩ : ∃ y, C.comparison ⟨n.val, hn'⟩ = y := ⟨_, rfl⟩
+    have hyh : (C.attachment.filling.height y).val = ToricCap.capHeight n.val := hy ▸ C.height _
+    have hy0 : (C.attachment.filling.height y).val ≠ 0 := hyh ▸ hn
+    rw [hy, ← hyh]
+    obtain ⟨u, hu⟩ : ∃ u, C.attachment.map.symm ⟨y, hy0⟩ = u := ⟨_, rfl⟩
+    have hyu : (C.attachment.map u).val = y := by rw [← hu, Homeomorph.apply_symm_apply]
+    obtain ⟨z, x, hz, hzx⟩ := nativeEndOpen_exists_rep _ C.attachment.positive u
+    obtain ⟨uv, huv⟩ := u
+    simp only at hzx
+    subst hzx
+    have hheight : (C.attachment.filling.height y).val = cuspExponential z := by
+      rw [← hyu, ← C.attachment.filling.punctured_over_disc, C.attachment.exponential z x hz,
+        correctedCuspHeight_mk]
+    rw [hheight, cuspDisc_rep z x, ← hyu]
+    exact (C.attachment.over_base _).symm
+  have hlit : ∀ n : smallCap D.radius, ToricCap.capHeight n.val ≠ 0 →
+      ∃ z : UpperHalfPlane, toricProjection 0 (smallInclusion D.radius n) = cuspDisc (cuspExponential z) ∧
+        (cuspParameter z).im = 1 / ‖ToricCap.capHeight n.val‖ := by
+    intro n hn
+    obtain ⟨-, -, -, -, -, -, -, -, -, hpo, -, -, hnorm⟩ := native_topology_projection
+    have hr := (smallCover D.radius D.positive).2.2.2.2.2.1
+    obtain ⟨q, rfl⟩ : n ∈ Set.range (smallCollar D.radius) := by rw [hr]; exact hn
+    obtain ⟨z, x, hzx, hz⟩ := cuspEnd_rep q.val
+    refine ⟨z, ?_, ?_⟩
+    · have hinc : toricCuspCap.inclusion 0 (toricCuspCap.cuspEnd q.val) =
+          smallInclusion D.radius (smallCollar D.radius q) :=
+        ((smallCover D.radius D.positive).2.2.2.2.1 _ _).2 ⟨q, rfl, rfl⟩
+      rw [← hinc, hpo, ← hzx, cuspDisc_rep z x]
+    · rw [hz]
+      exact congrArg (fun t : ℝ => 1 / t) (hnorm q.val).symm
+  have key : ∀ n : smallCap D.radius, ToricCap.capHeight n.val ≠ 0 →
+      D.centerProjection (smallInclusion D.radius n) ≠ toricProjection 0 (smallInclusion D.radius n) := by
+    intro n hn h
+    obtain ⟨z, hzl, hz⟩ := hlit n hn
+    rw [hnew n hn, hzl] at h
+    have hn1 : ‖ToricCap.capHeight n.val‖ < D.radius := n.property
+    have hpos : 0 < ‖ToricCap.capHeight n.val‖ := norm_pos_iff.mpr hn
+    have hnz : ‖cuspExponential z‖ = Real.exp (-2*Real.pi*(1/‖ToricCap.capHeight n.val‖)) := by
+      rw [cuspExponential, cuspExp_norm, hz]
+    have hm1 : ‖cuspExponential z‖ < Real.exp (-2*Real.pi*1) := by
+      rw [hnz]
+      apply Real.exp_lt_exp.mpr
+      have h1 : 1 < 1 / ‖ToricCap.capHeight n.val‖ := by
+        rw [lt_one_div one_pos hpos]
+        simpa using hn1.trans D.less_one
+      nlinarith [Real.pi_pos]
+    have heq := cuspDisc_injOn (by rw [Metric.mem_ball, dist_zero_right]; exact hn1.trans hδe)
+      (by rw [Metric.mem_ball, dist_zero_right]; exact hm1) h
+    exact ne_exp_radius _ hpos (by rw [← hnz, heq])
+  refine ⟨fun h => ?_, key⟩
+  let m : Center.Native.MappingTorus := Quotient.mk'' (0, 0)
+  have hhalf : D.radius / 2 < D.radius := by linarith [D.positive]
+  let q : smallOverlap D.radius :=
+    ⟨(m, ⟨D.radius / 2, by linarith [D.positive], by linarith [D.less_one]⟩), hhalf⟩
+  have hq : ToricCap.capHeight (smallCollar D.radius q).val ≠ 0 := by
+    have hr := (smallCover D.radius D.positive).2.2.2.2.2.1
+    have : smallCollar D.radius q ∈ Set.range (smallCollar D.radius) := ⟨q, rfl⟩
+    rw [hr] at this
+    exact this
+  exact key _ hq (by rw [h])
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+def evaluationFromCommonRadius {c : ℂ} {hc : AdmissibleConstant c}
+    (C : NativeFilledComparison c hc) (hPC : PunctureCompatible C.attachment.filling)
+    (D : AnalyticCenterData) (hD : RestrictedComparisonSpec C D)
+    (R : CanonicalRadius c hc) (hR : R.radius ≤ (restrictedRadius C D hD).radius) :
+    IntrinsicAssembly R ≃ₜ closedCenter.Space 0 :=
+    (intrinsicShrinking (restrictedRadius C D hD) R hR).trans (intrinsicEvaluation C hPC D hD)
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+def compatibleComparison {c : ℂ} {hc : AdmissibleConstant c}
+    (C C' : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (hPC' : PunctureCompatible C'.attachment.filling)
+    (D D' : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) (hD' : RestrictedComparisonSpec C' D')
+    (R : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius)
+    (hR' : R.radius ≤ (restrictedRadius C' D' hD').radius) :
+    closedCenter.Space 0 ≃ₜ closedCenter.Space 0 :=
+    (evaluationFromCommonRadius C hPC D hD R hR).symm.trans
+      (evaluationFromCommonRadius C' hPC' D' hD' R hR')
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+
+section Compatible
+
+variable {c : ℂ} {hc : AdmissibleConstant c}
+
+private theorem evalFrom_bihol (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) (R : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius) :
+    Bihol (intrinsicAtlas R).charts D.atlas (evaluationFromCommonRadius C hPC D hD R hR) :=
+  Bihol.trans _ _ _ (intrinsicShrinking_values _ R hR).1 (intrinsicEvaluation_bihol C hPC D hD)
+
+private theorem evalFrom_projection (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) (R : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius) :
+    D.centerProjection ∘ evaluationFromCommonRadius C hPC D hD R hR = intrinsicProjection R := by
+  funext x
+  change D.centerProjection (intrinsicEvaluation C hPC D hD (intrinsicShrinking _ R hR x)) = _
+  rw [← Function.comp_apply (f := D.centerProjection), (intrinsicEvaluation_values C hPC D hD).2.2,
+    ← Function.comp_apply (f := intrinsicProjection _), (intrinsicShrinking_values _ R hR).2.2]
+
+private theorem evalFrom_shrink (C : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (D : AnalyticCenterData)
+    (hD : RestrictedComparisonSpec C D) (R T : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius) (hTR : T.radius ≤ R.radius)
+    (hT : T.radius ≤ (restrictedRadius C D hD).radius) :
+    evaluationFromCommonRadius C hPC D hD T hT =
+      (intrinsicShrinking R T hTR).trans (evaluationFromCommonRadius C hPC D hD R hR) := by
+  apply Homeomorph.ext
+  intro x
+  have h := congrArg (fun e : IntrinsicAssembly T ≃ₜ IntrinsicAssembly (restrictedRadius C D hD) => e x)
+    (intrinsicShrinking_coherence (restrictedRadius C D hD) R T hR hTR).1
+  simp only [Homeomorph.trans_apply] at h
+  simp only [evaluationFromCommonRadius, Homeomorph.trans_apply]
+  rw [h]
+
+private theorem compatible_shrink (C C' : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (hPC' : PunctureCompatible C'.attachment.filling)
+    (D D' : AnalyticCenterData) (hD : RestrictedComparisonSpec C D)
+    (hD' : RestrictedComparisonSpec C' D') (R T : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius)
+    (hR' : R.radius ≤ (restrictedRadius C' D' hD').radius) (hTR : T.radius ≤ R.radius)
+    (hT : T.radius ≤ (restrictedRadius C D hD).radius)
+    (hT' : T.radius ≤ (restrictedRadius C' D' hD').radius) :
+    compatibleComparison C C' hPC hPC' D D' hD hD' T hT hT' =
+      compatibleComparison C C' hPC hPC' D D' hD hD' R hR hR' := by
+  apply Homeomorph.ext
+  intro x
+  simp only [compatibleComparison, Homeomorph.trans_apply,
+    evalFrom_shrink C hPC D hD R T hR hTR hT, evalFrom_shrink C' hPC' D' hD' R T hR' hTR hT',
+    Homeomorph.symm_trans_apply, Homeomorph.apply_symm_apply]
+
+end Compatible
+
+theorem compatibleComparison_properties {c : ℂ} {hc : AdmissibleConstant c}
+    (C C' : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (hPC' : PunctureCompatible C'.attachment.filling)
+    (D D' : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) (hD' : RestrictedComparisonSpec C' D')
+    (R : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius)
+    (hR' : R.radius ≤ (restrictedRadius C' D' hD').radius) :
+    Bihol D.atlas D'.atlas (compatibleComparison C C' hPC hPC' D D' hD hD' R hR hR') ∧
+    D'.centerProjection ∘ compatibleComparison C C' hPC hPC' D D' hD hD' R hR hR' = D.centerProjection := by
+  refine ⟨Bihol.trans _ _ _ (Bihol.symm _ _ (evalFrom_bihol C hPC D hD R hR))
+    (evalFrom_bihol C' hPC' D' hD' R hR'), funext fun x => ?_⟩
+  change D'.centerProjection (evaluationFromCommonRadius C' hPC' D' hD' R hR'
+    ((evaluationFromCommonRadius C hPC D hD R hR).symm x)) = D.centerProjection x
+  rw [← Function.comp_apply (f := D'.centerProjection), evalFrom_projection C' hPC' D' hD' R hR',
+    ← evalFrom_projection C hPC D hD R hR, Function.comp_apply, Homeomorph.apply_symm_apply]
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem compatibleComparison_composition {c : ℂ} {hc : AdmissibleConstant c}
+    (C₁ C₂ C₃ : NativeFilledComparison c hc)
+    (p₁ : PunctureCompatible C₁.attachment.filling)
+    (p₂ : PunctureCompatible C₂.attachment.filling)
+    (p₃ : PunctureCompatible C₃.attachment.filling)
+    (D₁ D₂ D₃ : AnalyticCenterData)
+    (d₁ : RestrictedComparisonSpec C₁ D₁) (d₂ : RestrictedComparisonSpec C₂ D₂)
+    (d₃ : RestrictedComparisonSpec C₃ D₃) (R : CanonicalRadius c hc)
+    (h₁ : R.radius ≤ (restrictedRadius C₁ D₁ d₁).radius)
+    (h₂ : R.radius ≤ (restrictedRadius C₂ D₂ d₂).radius)
+    (h₃ : R.radius ≤ (restrictedRadius C₃ D₃ d₃).radius) :
+    (compatibleComparison C₁ C₂ p₁ p₂ D₁ D₂ d₁ d₂ R h₁ h₂).trans
+      (compatibleComparison C₂ C₃ p₂ p₃ D₂ D₃ d₂ d₃ R h₂ h₃) =
+      compatibleComparison C₁ C₃ p₁ p₃ D₁ D₃ d₁ d₃ R h₁ h₃ ∧
+    compatibleComparison C₁ C₁ p₁ p₁ D₁ D₁ d₁ d₁ R h₁ h₁ = Homeomorph.refl _ := by
+  refine ⟨Homeomorph.ext fun x => ?_, Homeomorph.ext fun x => ?_⟩
+  · simp only [compatibleComparison, Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
+  · simp only [compatibleComparison, Homeomorph.trans_apply, Homeomorph.apply_symm_apply,
+      Homeomorph.refl_apply, id]
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+def commonRadius {c : ℂ} {hc : AdmissibleConstant c} (R S : CanonicalRadius c hc) :
+    CanonicalRadius c hc :=
+  have hpos : 0 < min R.radius S.radius / 2 := by
+    have := R.positive; have := S.positive; positivity
+  have hle : min R.radius S.radius / 2 ≤ R.radius :=
+    (half_le_self (lt_min R.positive S.positive).le).trans (min_le_left _ _)
+  { radius := min R.radius S.radius / 2
+    positive := hpos
+    smaller := hle.trans_lt R.smaller
+    less_one := hle.trans_lt R.less_one
+    physical_small := by
+      have hR := R.physical_small
+      have hLR : Real.log R.radius < 0 := Real.log_neg R.positive R.less_one
+      rw [div_lt_iff_of_neg hLR] at hR
+      have hlog : Real.log (min R.radius S.radius / 2) ≤ Real.log R.radius := Real.log_le_log hpos hle
+      have hL : Real.log (min R.radius S.radius / 2) < 0 := by linarith
+      rw [div_lt_iff_of_neg hL]
+      linarith
+    free := free_restrict R.radius _ R.smaller.le _ hle R.free
+    proper := proper_restrict R.radius _ R.smaller.le _ hle R.proper }
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem commonRadius_value {c : ℂ} {hc : AdmissibleConstant c} (R S : CanonicalRadius c hc) :
+    (commonRadius R S).radius = min R.radius S.radius / 2 := rfl
+end Native
+
+namespace Native
+open ComplexGeometry ComplexGeometry.CuspFilling
+open Center.Native Center.Native.Complex Center.Native.Complex.CuspFilling
+open Center.Native.Complex.FixedCarrier
+open MarkedLatticeExtension MarkedRealization
+attribute [local instance] C5CorrectedFilling.topology
+theorem compatibleComparison_radius_independent {c : ℂ} {hc : AdmissibleConstant c}
+    (C C' : NativeFilledComparison c hc)
+    (hPC : PunctureCompatible C.attachment.filling) (hPC' : PunctureCompatible C'.attachment.filling)
+    (D D' : AnalyticCenterData) (hD : RestrictedComparisonSpec C D) (hD' : RestrictedComparisonSpec C' D')
+    (R S : CanonicalRadius c hc)
+    (hR : R.radius ≤ (restrictedRadius C D hD).radius)
+    (hR' : R.radius ≤ (restrictedRadius C' D' hD').radius)
+    (hS : S.radius ≤ (restrictedRadius C D hD).radius)
+    (hS' : S.radius ≤ (restrictedRadius C' D' hD').radius) :
+    compatibleComparison C C' hPC hPC' D D' hD hD' R hR hR' =
+      compatibleComparison C C' hPC hPC' D D' hD hD' S hS hS' := by
+  have hTR : (commonRadius R S).radius ≤ R.radius := by
+    rw [commonRadius_value]
+    exact (half_le_self (lt_min R.positive S.positive).le).trans (min_le_left _ _)
+  have hTS : (commonRadius R S).radius ≤ S.radius := by
+    rw [commonRadius_value]
+    exact (half_le_self (lt_min R.positive S.positive).le).trans (min_le_right _ _)
+  rw [← compatible_shrink C C' hPC hPC' D D' hD hD' R (commonRadius R S) hR hR' hTR
+      (hTR.trans hR) (hTR.trans hR'),
+    ← compatible_shrink C C' hPC hPC' D D' hD hD' S (commonRadius R S) hS hS' hTS
+      (hTR.trans hR) (hTR.trans hR')]
+end Native
 end RealizationFunctor

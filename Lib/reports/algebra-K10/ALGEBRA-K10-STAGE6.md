@@ -342,6 +342,35 @@ probed in `Center/Proof/AxiomAudit.lean` (which now also imports the new module)
   supported exterior correction is read off the restriction specification, and the gluing square
   is the attachment equation of B09.
 
+### B11 — N32–N35 (intrinsic evaluation, selected evaluation, literal projection, choice independence)
+
+File: `Center/Native/Realization/Analytic.lean` (16 ledger declarations appended; 16 public
+outputs probed in `Center/Proof/AxiomAudit.lean`).
+
+- Signatures: 16 ledger declaration headers occur verbatim; the ledger bodies of
+  `selectedPunctureCompatible`, `selectedEvaluation`, `generalSelectedEvaluation`,
+  `evaluationFromCommonRadius` and `compatibleComparison` are kept literally (sigcheck Analytic:
+  87 decls, 0 mismatches).
+- Focused check: `lake.sh build Center.Proof.AxiomAudit Center` — `Build completed successfully
+  (9820 jobs)`.
+- Axioms: all 16 public outputs `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 10/10 resolve (the three smooth-obstruction names through
+  `Center.Native.Complex.SmoothObstruction`, which the destination does not import).
+- Mathematics. N32 (P037): the open-center parameterization `α` and the cap parameterization
+  `β` after the restricted canonical comparison are holomorphic local diffeomorphisms for the
+  carried atlas, injective, covering, and meet exactly along the canonical attachment (the
+  restriction specification identifies `U` with the end and B09 gives the square), so the glued
+  map is a biholomorphism of the intrinsic assembly onto the fixed carrier, with formulas `α`,
+  `β ∘ b` and projection equation `p_D E = p_Y` (P038). N33: for the selected constant this is
+  the native realization; composing with the general assembly evaluation and the radius
+  comparison gives the general selected evaluation. N34: `p_D` sends a small-cap point of height
+  `t ≠ 0` to the cusp-disc point `t`, the literal projection to the cusp-disc point of norm
+  `exp(-2π/|t|)`; the cusp disc is injective below `e^{-2π}` and `r ≠ exp(-2π/r)`, so the two
+  projections differ at every such point. N35 / P039: the compatible comparison through a common
+  radius is biholomorphic over the projections, obeys the composition law by cancellation, and is
+  independent of the common radius by coherence of the shrinking isomorphisms
+  (`min(R,S)/2` as a common refinement).
+
 ## Returns
 
 None so far.

@@ -6287,3 +6287,37 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.Realization.Analytic` (realization functor B10) -/
 #check @RealizationFunctor.Native.supported_canonical_square
 #print axioms RealizationFunctor.Native.supported_canonical_square
+
+/-! ## `Center.Native.Realization.Analytic` (realization functor B11) -/
+#check @RealizationFunctor.Native.intrinsicEvaluation
+#print axioms RealizationFunctor.Native.intrinsicEvaluation
+#check @RealizationFunctor.Native.intrinsicEvaluation_bihol
+#print axioms RealizationFunctor.Native.intrinsicEvaluation_bihol
+#check @RealizationFunctor.Native.intrinsicEvaluation_values
+#print axioms RealizationFunctor.Native.intrinsicEvaluation_values
+#check @RealizationFunctor.Native.selectedPunctureCompatible
+#print axioms RealizationFunctor.Native.selectedPunctureCompatible
+#check @RealizationFunctor.Native.selectedEvaluation
+#print axioms RealizationFunctor.Native.selectedEvaluation
+#check @RealizationFunctor.Native.selectedEvaluation_native
+#print axioms RealizationFunctor.Native.selectedEvaluation_native
+#check @RealizationFunctor.Native.generalSelectedEvaluation
+#print axioms RealizationFunctor.Native.generalSelectedEvaluation
+#check @RealizationFunctor.Native.generalSelectedEvaluation_native
+#print axioms RealizationFunctor.Native.generalSelectedEvaluation_native
+#check @RealizationFunctor.Native.actualProjection_ne_literal
+#print axioms RealizationFunctor.Native.actualProjection_ne_literal
+#check @RealizationFunctor.Native.evaluationFromCommonRadius
+#print axioms RealizationFunctor.Native.evaluationFromCommonRadius
+#check @RealizationFunctor.Native.compatibleComparison
+#print axioms RealizationFunctor.Native.compatibleComparison
+#check @RealizationFunctor.Native.compatibleComparison_properties
+#print axioms RealizationFunctor.Native.compatibleComparison_properties
+#check @RealizationFunctor.Native.compatibleComparison_composition
+#print axioms RealizationFunctor.Native.compatibleComparison_composition
+#check @RealizationFunctor.Native.commonRadius
+#print axioms RealizationFunctor.Native.commonRadius
+#check @RealizationFunctor.Native.commonRadius_value
+#print axioms RealizationFunctor.Native.commonRadius_value
+#check @RealizationFunctor.Native.compatibleComparison_radius_independent
+#print axioms RealizationFunctor.Native.compatibleComparison_radius_independent
