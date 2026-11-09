@@ -246,6 +246,11 @@ import Center.Native.ForwardSections
 import Center.Native.ForwardMiddle
 import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
+import Center.Native.Realization.Integral
+import Center.Native.Realization.PeriodConvention
+import Center.Native.Realization.CanonicalCap
+import Center.Native.Realization.Analytic
+import Center.Native.Realization.BoundaryComparison
 
 /-!
 # `Center`: material specific to the center construction

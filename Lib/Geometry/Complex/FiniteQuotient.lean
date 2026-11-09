@@ -264,3 +264,118 @@ theorem finiteAtlas_unique [Finite G] (hf : ∀ (g : G) (x : M), g • x=x → g
 end Quotients
 end ComplexGeometry.Finite
 end
+
+/-! ## Rotation coordinates on quotients -/
+
+noncomputable section
+
+namespace RealizationFunctor
+
+namespace PeriodRealization
+
+open ComplexGeometry
+
+/-- A chart which is holomorphic both ways belongs to the maximal holomorphic atlas. -/
+private theorem mem_maximalAtlas_of_holomorphic {E B : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [TopologicalSpace B] [ChartedSpace E B] [IsManifold 𝓘(ℂ, E) 1 B]
+    {e : OpenPartialHomeomorph B E}
+    (h₁ : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, E) 1 e e.source)
+    (h₂ : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, E) 1 e.symm e.target) :
+    e ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 1 B := by
+  intro e' he'
+  have he'm : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ, E) 1 B :=
+    StructureGroupoid.subset_maximalAtlas _ he'
+  have h₁' := contMDiffOn_of_mem_maximalAtlas he'm
+  have h₂' := contMDiffOn_symm_of_mem_maximalAtlas he'm
+  constructor
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2 ⟨?_, ?_⟩
+    · rw [← contMDiffOn_iff_contDiffOn, OpenPartialHomeomorph.trans_source,
+        OpenPartialHomeomorph.symm_source]
+      exact h₁'.comp (h₂.mono inter_subset_left) inter_subset_right
+    · rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+        OpenPartialHomeomorph.symm_symm, ← contMDiffOn_iff_contDiffOn,
+        OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+      exact h₁.comp (h₂'.mono inter_subset_left) inter_subset_right
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2 ⟨?_, ?_⟩
+    · rw [← contMDiffOn_iff_contDiffOn, OpenPartialHomeomorph.trans_source,
+        OpenPartialHomeomorph.symm_source]
+      exact h₁.comp (h₂'.mono inter_subset_left) inter_subset_right
+    · rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+        OpenPartialHomeomorph.symm_symm, ← contMDiffOn_iff_contDiffOn,
+        OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+      exact h₁'.comp (h₂.mono inter_subset_left) inter_subset_right
+
+/-- On a quotient by a holomorphic local diffeomorphism, a function whose pullback is the `m`-th
+power of a linear coordinate is, near each image point, the `m`-th power of a linear coordinate
+of a chart of the quotient, with the same zero set. -/
+theorem effective_rotation_coordinate {m : ℕ} (hm : 0 < m)
+    {X Q : Type u} [TopologicalSpace X] [TopologicalSpace Q]
+    {E : Type v} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (aX : Atlas E X) (aQ : Atlas E Q)
+    (q : X → Q) (hq : letI := aX.charts; letI := aQ.charts
+      IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 q)
+    (π : X → ℂ) (f : Q → ℂ) (a : X → X) (ζ : ℂ)
+    (hζ : IsPrimitiveRoot ζ m) (hrot : ∀ x, π (a x) = ζ * π x)
+    (hperiod : ∀ x, a^[m] x = x)
+    (hf : ∀ x, f (q x) = (π x)^m)
+    (hπ : ∀ x, ∃ c : OpenPartialHomeomorph X E, x ∈ c.source ∧
+      (letI := aX.charts; c ∈ IsManifold.maximalAtlas 𝓘(ℂ,E) 1 X) ∧
+      ∃ l : E →L[ℂ] ℂ, Function.Surjective l ∧ ∀ y ∈ c.source, π y = l (c y)) :
+    ∀ y ∈ Set.range q, ∃ c : OpenPartialHomeomorph Q E, y ∈ c.source ∧
+      (letI := aQ.charts; c ∈ IsManifold.maximalAtlas 𝓘(ℂ,E) 1 Q) ∧
+      ∃ l : E →L[ℂ] ℂ, Function.Surjective l ∧
+        (∀ z ∈ c.source, f z = (l (c z))^m) ∧
+        {z ∈ c.source | f z = 0} = {z ∈ c.source | l (c z) = 0} := by
+  letI := aX.charts
+  letI := aQ.charts
+  haveI := aX.manifold
+  haveI := aQ.manifold
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨c, hxc, hcmax, l, hl, hπl⟩ := hπ x
+  obtain ⟨Ψ, hxΨ, hqΨ⟩ := hq x
+  set c' : OpenPartialHomeomorph Q E := Ψ.toOpenPartialHomeomorph.symm.trans c with hc'
+  have hsrc : ∀ z, z ∈ c'.source ↔ z ∈ Ψ.target ∧ Ψ.toOpenPartialHomeomorph.symm z ∈ c.source :=
+    fun z => by
+      rw [hc', OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+      rfl
+  have hqinv : ∀ z ∈ Ψ.target, q (Ψ.toOpenPartialHomeomorph.symm z) = z := by
+    intro z hz
+    have hmem : Ψ.toOpenPartialHomeomorph.symm z ∈ Ψ.source := Ψ.toOpenPartialHomeomorph.map_target hz
+    rw [hqΨ hmem]
+    exact Ψ.toOpenPartialHomeomorph.right_inv hz
+  have hformula : ∀ z ∈ c'.source, f z = (l (c' z))^m := by
+    intro z hz
+    obtain ⟨hz1, hz2⟩ := (hsrc z).mp hz
+    conv_lhs => rw [← hqinv z hz1]
+    rw [hf, hπl _ hz2]
+    rfl
+  refine ⟨c', ?_, ?_, l, hl, hformula, ?_⟩
+  · have hqx : q x = Ψ x := hqΨ hxΨ
+    refine (hsrc (q x)).mpr ⟨hqx ▸ Ψ.toOpenPartialHomeomorph.map_source hxΨ, ?_⟩
+    rw [hqx]
+    change Ψ.toOpenPartialHomeomorph.symm (Ψ.toOpenPartialHomeomorph x) ∈ c.source
+    rw [Ψ.toOpenPartialHomeomorph.left_inv hxΨ]
+    exact hxc
+  · refine mem_maximalAtlas_of_holomorphic ?_ ?_
+    · have h1 := contMDiffOn_of_mem_maximalAtlas hcmax
+      have h2 : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,E) 1 Ψ.toOpenPartialHomeomorph.symm Ψ.target :=
+        Ψ.contMDiffOn_invFun
+      rw [hc', OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
+      exact h1.comp (h2.mono inter_subset_left) inter_subset_right
+    · have h1 := contMDiffOn_symm_of_mem_maximalAtlas hcmax
+      have h2 : ContMDiffOn 𝓘(ℂ,E) 𝓘(ℂ,E) 1 Ψ.toOpenPartialHomeomorph Ψ.source :=
+        Ψ.contMDiffOn_toFun
+      rw [hc', OpenPartialHomeomorph.trans_target, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+        OpenPartialHomeomorph.symm_symm, OpenPartialHomeomorph.symm_target]
+      exact h2.comp (h1.mono inter_subset_left) inter_subset_right
+  · ext z
+    simp only [Set.mem_setOf_eq]
+    constructor
+    · rintro ⟨hz, hfz⟩
+      exact ⟨hz, by rw [hformula z hz] at hfz; exact pow_eq_zero_iff hm.ne' |>.mp hfz⟩
+    · rintro ⟨hz, hlz⟩
+      exact ⟨hz, by rw [hformula z hz, hlz, zero_pow hm.ne']⟩
+
+end PeriodRealization
+
+end RealizationFunctor
