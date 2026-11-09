@@ -550,13 +550,14 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
   1d234bf4
 - B-R13-F3b part 2 (2/29: `cutBasedLoop`, `cutBasedLoop_generates`, by the two-simply-connected-open cover of
   `Lib/AlgebraicTopology/FundamentalGroup/VanKampen/TwoSimplyConnectedCover.lean`: the sheets `U ∖ (closed tripod of one cap
-  joining its centre to its vertices)`, contracted by pushing the kites of that cap onto the seam and contracting the other cap)
-  : 010ce7b6
+  joining its centre to its vertices)`, contracted by pushing the kites of that cap onto the seam and contracting the other
+  cap): 010ce7b6
 - B-R13-F3c (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutLabels.lean`; the F3b path-lifting helpers made
-  public, no statement change)
+  public, no statement change): db3aa083
+- comprehensive gate green at db3aa083; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Fixed cut B"
 ## In progress
-- comprehensive gate, receipt
+- nothing — all three boundaries done
 ## Next
-- nothing in this seat
+- F4a/F4b, F5, F6, N11 (other seats)
 ## Blocked
 - nothing
