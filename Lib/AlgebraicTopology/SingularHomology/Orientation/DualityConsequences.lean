@@ -132,9 +132,9 @@ variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace
   [T2Space M] [CompactSpace M]
 
 /-- **Poincaré duality** for a closed oriented `n`-manifold, as a hypothesis: every absolute
-duality map `H^k(M; ℤ) → H_{n-k}(M; ℤ)`, `φ ↦ [M] ⌢ φ`, is bijective.  (The proof by the
-Mayer–Vietoris induction of Hatcher 3.35/3.36 is not formalized; see
-`Lib/reports/poincare/PLACEHOLDERS.md`.) -/
+duality map `H^k(M; ℤ) → H_{n-k}(M; ℤ)`, `φ ↦ [M] ⌢ φ`, is bijective.  It is inhabited by
+`PoincareDuality.isPoincareDuality` (the Mayer–Vietoris induction of Hatcher 3.35/3.36, in
+`DualityUnions.lean`); the structure is kept as the interface its consumers were stated against. -/
 structure IsPoincareDuality (hn : 2 ≤ n) (μ : Orientation M n) : Prop where
   /-- Every duality map is bijective. -/
   bijective : ∀ (k l : ℕ) (h : k + l = n), Function.Bijective (absoluteDualityMap hn μ k l h)
