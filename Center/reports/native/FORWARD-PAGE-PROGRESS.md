@@ -65,13 +65,15 @@ first half of N03e. A node listed under Done without a hash is the commit that c
 - N03e, boundary B-N03e-2: bf97dca2 — `directImage_isZero_above_four_of_evaluation`,
   `literalFibre_isZero_of_model`.
 - N05a: fb01aa3f — `cuspPullback_bijective`, `cuspSpecialization`, `cuspSpecialization_bijective`.
-- N05b: (this commit) — `cuspUnit_square`, `cuspMarkedUnit_square`, `cuspMarkedUnit_all_degrees`.
+- N05b: c746070e — `cuspUnit_square`, `cuspMarkedUnit_square`, `cuspMarkedUnit_all_degrees`.
+- final gate green (comprehensive build 10227 jobs, chain 9768 jobs, closure 118944 / 0), receipt
+  section "Batch 8 — 2026-11-09" in Center/reports/native/FORWARD-PAGE-STAGE6.md
 
 ## In progress
-- final checks and receipt.
+- nothing — batch 8 complete
 
 ## Next
-- nothing — batch 8 complete after the final checks.
+- later forward-page batches (outside this seat)
 
 
 ## Blocked
