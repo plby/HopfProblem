@@ -1767,6 +1767,11 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.ExtTransgression.cyclesFirst_extClass_comp_homologyπ
 #check CategoryTheory.Abelian.ExtTransgression.cochainTransgression_comp_homologyπ
 #print axioms CategoryTheory.Abelian.ExtTransgression.cochainTransgression_comp_homologyπ
+/-! forward-page N14a -/
+#check @CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.positiveClass
+#print axioms CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.positiveClass
+#check @CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.connectingTwo_eq_positiveClass
+#print axioms CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.connectingTwo_eq_positiveClass
 
 /-! ## `Lib.Algebra.Homology.DerivedCategory.Ext.HomologyTwoStepResolutionExtend` -/
 

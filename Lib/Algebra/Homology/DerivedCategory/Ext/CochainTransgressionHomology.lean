@@ -141,3 +141,26 @@ lemma cochainTransgression_comp_homologyπ
   all_goals omega
 
 end CategoryTheory.Abelian.ExtTransgression
+
+namespace CategoryTheory.Abelian.ExtTransgression.TwoStepResolution
+
+universe u v
+
+/-- The canonical class of a two-step resolution `0 → F → X₁ → X₂ → H → 0` in `Ext²(H, F)`: the
+Yoneda product of the extension classes of `0 → B → X₂ → H → 0` and `0 → F → X₁ → B → 0`, where
+`B` is the kernel of `X₂ → H`. -/
+def positiveClass {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{v} C]
+    (R : CategoryTheory.Abelian.ExtTransgression.TwoStepResolution (C := C)) :
+    CategoryTheory.Abelian.Ext.{v} R.complex.X₃ R.F 2 :=
+  R.second_shortExact.extClass.comp R.first_shortExact.extClass rfl
+
+/-- The two-step Ext transgression of a two-step resolution is the Yoneda product with its
+canonical class. -/
+theorem connectingTwo_eq_positiveClass {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{v} C]
+    (R : CategoryTheory.Abelian.ExtTransgression.TwoStepResolution (C := C)) (P : C)
+    (s : CategoryTheory.Abelian.Ext.{v} P R.complex.X₃ 0) :
+    R.connectingTwo P s = s.comp (positiveClass R) rfl := by
+  change (s.comp R.second_shortExact.extClass rfl).comp R.first_shortExact.extClass rfl = _
+  exact Ext.comp_assoc s R.second_shortExact.extClass R.first_shortExact.extClass rfl rfl rfl
+
+end CategoryTheory.Abelian.ExtTransgression.TwoStepResolution

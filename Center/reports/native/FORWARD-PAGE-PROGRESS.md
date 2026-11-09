@@ -186,13 +186,14 @@ Scope: N14, N14a, N15, N15a, N15c (one commit per node). A line under Done witho
 that carries it.
 
 ## Done
-- N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended)
+- N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended): 53ba0583
+- N14a (B-N14a, 2/2 outputs, `Ext/CochainTransgressionHomology.lean` appended)
 
 ## In progress
-- N14a (`Ext/CochainTransgressionHomology.lean`, append)
+- N15 (`Lib/Algebra/Homology/MappingFibreSections.lean`, new)
 
 ## Next
-- N15, N15a (`Lib/Algebra/Homology/MappingFibreSections.lean`, new)
+- N15a (same file), then the final gate
 
 ## Blocked
 - N15c: waiting on supplier Stage 6 (N15b). The record's signatures name
