@@ -962,7 +962,7 @@ Returns: none.
    `smallDisc_mem`, `smallDisc_antitone`, `smallDisc_chart`, `sector_antitone`,
    `sectorOverlap_cover`, `sectorOverlap_disjoint`, `sectorOverlap_antitone`, `overlap_disjoint`,
    nor `coordinate_constant` (only cofinality of the small discs and connectedness of sectors and
-   overlap pieces enter). Dropping these 16 fields would shrink HR N09aab/N09aac's inhabitation
+   overlap pieces enter). Dropping these 17 fields (`point_mem` is unused too — corrected at review) would shrink HR N09aab/N09aac's inhabitation
    obligations accordingly (charts and shrinking radii disappear from the native supplier); the
    proofs here would not change. Stage 5's choice, with HR.
 2. The small discs need not be indexed by ℕ: "every neighbourhood of pᵢ contains an open Dᵢ with a
