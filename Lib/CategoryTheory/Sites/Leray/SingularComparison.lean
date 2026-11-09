@@ -17,6 +17,8 @@ public import Lib.CategoryTheory.Sites.Leray.ResolutionPostnikov
 public import Lib.CategoryTheory.Sites.Leray.ResolutionCohomologyPresheaf
 public import Lib.Topology.Sheaves.Cohomology.Cech.Ext
 public import Lib.Topology.Sheaves.Cohomology.Cech.SheafificationComparison
+public import Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary
+public import Lib.Algebra.Homology.DerivedCategory.Ext.TwoStepResolutionNaturality
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Homotopy.LocallyContractible
@@ -39,6 +41,12 @@ On cohomology they give the unit `Hᵇ(f⁻¹U; ℤ) → Γ(U, Rᵇf_*ℤ_X)`, w
 isomorphism.  For a compact Hausdorff base, Čech cohomology of the presheaf `U ↦ Hᵇ(f⁻¹U; ℤ)`
 therefore agrees with `Hᵃ(Y; Rᵇf_*ℤ_X)`, which is the page-two term of the resolution Leray
 spectral sequence.
+
+Sheafifying `U ↦ C^•(f⁻¹U; ℤ)` gives a complex `𝒮^•_Y` of sheaves on the base whose homology
+sheaves have the same Čech cohomology as the singular cohomology presheaves.  The two Čech
+connecting maps of its canonical four-term sequence define the singular two-lift map
+`Ȟ⁰(Y; Hᵇ) → Ȟ²(Y; Hᵇ⁻¹)`, and the page-two comparison carries it to the resolution
+transgression (`pageTwoComparison_singularLift`).
 
 ## References
 
@@ -303,5 +311,237 @@ theorem pageTwoComparison_coordinate {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : Loc
           (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap (cohomologyUnit f hLC I b) a x) := by
   rw [pageTwoComparison, AddEquiv.trans_apply, AddEquiv.apply_symm_apply]
   rfl
+
+/-! ## Comparison of canonical two-extensions -/
+
+/-- The complex `𝒮^•_Y` of sheaves on the base obtained by sheafifying the presheaf complex
+`U ↦ C^•(f⁻¹U; ℤ)`. -/
+def singularSheafComplex {X Y : TopCat.{0}} (f : X ⟶ Y) :
+    CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} Y) ℕ :=
+  ((TopCat.Sheaf.sheafification Y).mapHomologicalComplex (ComplexShape.up ℕ)).obj (singularPresheafComplex f)
+
+/-- The unit `Hᵇ(f⁻¹U; ℤ) → Γ(U, Hᵇ(𝒮^•_Y))`: sheafification of the cohomology presheaf,
+followed by the identification of the sheafified homology with the homology of the sheafified
+complex (sheafification is exact). -/
+def singularHomologySheafUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (b : ℕ) :
+    preCohomology f b ⟶ ((singularSheafComplex f).homology b).obj :=
+  CategoryTheory.toSheafify (Opens.grothendieckTopology Y) (preCohomology f b) ≫
+    (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso (singularPresheafComplex f)
+      (TopCat.Sheaf.sheafification Y) b).inv.hom
+
+/-- On a compact Hausdorff base, the unit induces a bijection on Čech cohomology: Čech
+cohomology depends only on the sheafification of the coefficient presheaf (Godement II.5.10). -/
+theorem singularHomologySheafUnit_cech_bijective {X Y : TopCat.{0}} (f : X ⟶ Y)
+    [CompactSpace Y] [T2Space Y] (a b : ℕ) :
+    Function.Bijective (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap
+      (singularHomologySheafUnit f b) a) := by
+  have h1 : IsIso ((TopCat.Sheaf.sheafification Y).map (CategoryTheory.toSheafify
+      (Opens.grothendieckTopology Y) (preCohomology f b))) :=
+    ((Opens.grothendieckTopology Y).W_iff _).1 ((Opens.grothendieckTopology Y).W_toSheafify _)
+  have h2 : IsIso (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso (singularPresheafComplex f)
+      (TopCat.Sheaf.sheafification Y) b).inv.hom :=
+    Iso.isIso_hom ((TopCat.Sheaf.forget AddCommGrpCat Y).mapIso
+      (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso (singularPresheafComplex f)
+        (TopCat.Sheaf.sheafification Y) b).symm)
+  have : IsIso ((TopCat.Sheaf.sheafification Y).map (singularHomologySheafUnit f b)) := by
+    have e := (TopCat.Sheaf.sheafification Y).map_comp (CategoryTheory.toSheafify
+      (Opens.grothendieckTopology Y) (preCohomology f b)) (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
+        (singularPresheafComplex f) (TopCat.Sheaf.sheafification Y) b).inv.hom
+    have hc : IsIso ((TopCat.Sheaf.sheafification Y).map (CategoryTheory.toSheafify
+        (Opens.grothendieckTopology Y) (preCohomology f b)) ≫
+        (TopCat.Sheaf.sheafification Y).map (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
+          (singularPresheafComplex f) (TopCat.Sheaf.sheafification Y) b).inv.hom) := inferInstance
+    exact e ▸ hc
+  have hQ : IsZero (((singularSheafComplex f).homology b).obj.obj (op (⊥ : Opens Y))) :=
+    ((singularSheafComplex f).homology b).isTerminalOfEmpty.isZero
+  exact (ConcreteCategory.isIso_iff_bijective _).1
+    (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification
+      (singularHomologySheafUnit f b) (preCohomology_empty_isZero f b) hQ a)
+
+/-- The singular page-two term `Ȟᵃ(Y; U ↦ Hᵇ(f⁻¹U; ℤ))` is the Čech cohomology of the
+homology sheaf `Hᵇ(𝒮^•_Y)`. -/
+def singularHomologySheafCechEquiv {X Y : TopCat.{0}} (f : X ⟶ Y)
+    [CompactSpace Y] [T2Space Y] (a b : ℕ) :
+    singularPageTwo f a b ≃+ TopologicalSpace.OpenCover.SetOpenCover.cechCohomology (A := AddCommGrpCat.{0})
+      ((singularSheafComplex f).homology b).obj a :=
+  AddEquiv.ofBijective
+    (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap
+      (singularHomologySheafUnit f b) a).hom
+    (singularHomologySheafUnit_cech_bijective f a b)
+
+/-- The singular two-lift map `Ȟ⁰(Y; Hᵇ) → Ȟ²(Y; Hᵇ⁻¹)` for `b = q + 1`: the composite of the two
+Čech connecting maps of the canonical four-term sequence of `𝒮^•_Y` in degrees `q`, `q + 1`. -/
+def singularLift {X Y : TopCat.{0}} (f : X ⟶ Y) [CompactSpace Y] [T2Space Y] (q : ℕ) :
+    singularPageTwo f 0 (q + 1) →+ singularPageTwo f 2 q :=
+  (singularHomologySheafCechEquiv f 2 q).symm.toAddMonoidHom.comp
+    ((TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+      (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution (singularSheafComplex f) q)).hom.comp
+        (singularHomologySheafCechEquiv f 0 (q + 1)).toAddMonoidHom)
+
+/-- The comparison chain map `𝒮^•_Y → f_*I^•`: the sheafified comparison
+`C^•(f⁻¹U; ℤ) → Γ(U, f_*I^•)`. -/
+private def sheafComparison {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X)) :
+    singularSheafComplex f ⟶ _root_.CategoryTheory.Sheaf.Leray.pushedResolution f I :=
+  ((TopCat.Sheaf.sheafification Y).mapHomologicalComplex (ComplexShape.up ℕ)).map
+      (presheafComparison f hLC I) ≫
+    (_root_.CategoryTheory.Sheaf.Leray.sheafificationComplexIso
+      (_root_.CategoryTheory.Sheaf.Leray.pushedResolution f I)).hom
+
+/-- The map `Hᵇ(𝒮^•_Y) → Rᵇf_*ℤ_X` induced by the comparison chain map. -/
+private def homologySheafComparison {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X)) (b : ℕ) :
+    (singularSheafComplex f).homology b ⟶
+      _root_.CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) b :=
+  HomologicalComplex.homologyMap (sheafComparison f hLC I) b ≫
+    (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I b).inv
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The cohomology unit factors through the homology sheaf of `𝒮^•_Y`. -/
+private theorem singularHomologySheafUnit_comp_homologySheafComparison {X Y : TopCat.{0}} (f : X ⟶ Y)
+    (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X)) (b : ℕ) :
+    singularHomologySheafUnit f b ≫ (homologySheafComparison f hLC I b).hom =
+      cohomologyUnit f hLC I b := by
+  let sh := TopCat.Sheaf.sheafification Y
+  let J := _root_.CategoryTheory.Sheaf.Leray.pushedResolution f I
+  let A := (sh.mapHomologicalComplex (ComplexShape.up ℕ)).map (presheafComparison f hLC I)
+  let B := (_root_.CategoryTheory.Sheaf.Leray.sheafificationComplexIso J).hom
+  have hφ : HomologicalComplex.homologyMap (sheafComparison f hLC I) b =
+      HomologicalComplex.homologyMap A b ≫ HomologicalComplex.homologyMap B b :=
+    HomologicalComplex.homologyMap_comp _ _ _
+  have key : (_root_.CategoryTheory.Sheaf.Leray.mapComplexHomologyIso (singularPresheafComplex f)
+        sh b).inv ≫ (HomologicalComplex.homologyMap A b ≫ HomologicalComplex.homologyMap B b) ≫
+        (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I b).inv =
+      sh.map (HomologicalComplex.homologyMap (presheafComparison f hLC I) b) ≫
+        (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionSheafificationIso f
+          (TopCat.ConstantSheaf.integralSheaf X) I b).inv := by
+    rw [Category.assoc,
+      ← _root_.CategoryTheory.Sheaf.Leray.mapComplexHomologyIso_inv_naturality_assoc]
+    change _ = _ ≫ ((_root_.CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
+        (_root_.CategoryTheory.Sheaf.Leray.underlyingPresheafComplex J) sh b).inv ≫
+          HomologicalComplex.homologyMap B b) ≫
+        (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I b).inv
+    simp only [Category.assoc]
+    rfl
+  have key' := congrArg (fun φ => φ.hom) key
+  have nat := CategoryTheory.toSheafify_naturality (Opens.grothendieckTopology Y)
+    (HomologicalComplex.homologyMap (presheafComparison f hLC I) b)
+  calc singularHomologySheafUnit f b ≫ (homologySheafComparison f hLC I b).hom
+      = CategoryTheory.toSheafify (Opens.grothendieckTopology Y) (preCohomology f b) ≫
+          ((_root_.CategoryTheory.Sheaf.Leray.mapComplexHomologyIso (singularPresheafComplex f)
+            sh b).inv ≫ (HomologicalComplex.homologyMap A b ≫ HomologicalComplex.homologyMap B b) ≫
+            (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I b).inv).hom := by
+        change (_ ≫ _) ≫ (HomologicalComplex.homologyMap (sheafComparison f hLC I) b ≫ _).hom = _
+        rw [hφ, Category.assoc]
+        rfl
+    _ = CategoryTheory.toSheafify (Opens.grothendieckTopology Y) (preCohomology f b) ≫
+          (sh.map (HomologicalComplex.homologyMap (presheafComparison f hLC I) b)).hom ≫
+          (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionSheafificationIso f
+            (TopCat.ConstantSheaf.integralSheaf X) I b).inv.hom := by
+        rw [key']
+        rfl
+    _ = cohomologyUnit f hLC I b := by
+        change _ ≫ CategoryTheory.sheafifyMap _ _ ≫ _ = _
+        rw [← Category.assoc, ← nat, Category.assoc]
+        rfl
+
+section Private
+variable {Y : TopCat.{0}}
+
+/-- A chain map induces a map between the canonical four-term homology sequences
+`0 → Hⁿ → Kⁿ/Bⁿ → Zⁿ⁺¹ → Hⁿ⁺¹ → 0`. -/
+private def homologyTwoStepResolutionMap {K L : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} Y) ℕ}
+    (φ : K ⟶ L) (n : ℕ) :
+    CategoryTheory.Abelian.ExtTransgression.TwoStepResolution.Hom
+      (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution K n)
+      (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution L n) where
+  τF := HomologicalComplex.homologyMap φ n
+  τ₁ := HomologicalComplex.opcyclesMap φ n
+  τ₂ := HomologicalComplex.cyclesMap φ (n + 1)
+  τ₃ := HomologicalComplex.homologyMap φ (n + 1)
+  comm_ι := HomologicalComplex.homologyι_naturality φ n
+  comm_f := HomologicalComplex.opcyclesToCycles_naturality φ n (n + 1)
+  comm_g := (HomologicalComplex.homologyπ_naturality φ (n + 1)).symm
+
+/-- The Čech-to-Ext comparison commutes with change of coefficients along a map of sheaves. -/
+private theorem cechCohomologyToExt_coefficientMap [CompactSpace Y] [T2Space Y]
+    {F G : TopCat.Sheaf AddCommGrpCat.{0} Y} (θ : F ⟶ G) (a : ℕ)
+    (x : TopologicalSpace.OpenCover.SetOpenCover.cechCohomology (A := AddCommGrpCat.{0}) F.obj a) :
+    (((TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyToExt Y).app a).app G)
+        (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap θ.hom a x) =
+      ((((TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyToExt Y).app a).app F) x).comp
+        (Abelian.Ext.mk₀ θ) (add_zero a) :=
+  ConcreteCategory.congr_hom (((TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyToExt Y).app a).naturality θ) x
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The resolution transgression of a class pushed along a chain map into the pushed resolution
+is the two-step class of the source complex, pushed along the same map. -/
+private theorem resolutionTransgression_comparison {X : TopCat.{0}} (f : X ⟶ Y)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    {K : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} Y) ℕ}
+    (φ : K ⟶ _root_.CategoryTheory.Sheaf.Leray.pushedResolution f I) (q : ℕ)
+    (e : Abelian.Ext.{0} (TopCat.ConstantSheaf.integralSheaf Y) (K.homology (q + 1)) 0) :
+    _root_.CategoryTheory.Sheaf.Leray.resolutionTransgressionAddOfResolution f I q
+        (e.comp (Abelian.Ext.mk₀ (HomologicalComplex.homologyMap φ (q + 1) ≫
+          (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I (q + 1)).inv))
+          (add_zero 0)) =
+      ((CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution K q).connectingTwo
+          (TopCat.ConstantSheaf.integralSheaf Y) e).comp
+        (Abelian.Ext.mk₀ (HomologicalComplex.homologyMap φ q ≫
+          (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I q).inv))
+        (add_zero 2) := by
+  rw [_root_.CategoryTheory.Sheaf.Leray.resolutionTransgressionAddOfResolution_apply_eq_connectingTwo,
+    _root_.CategoryTheory.Sheaf.Leray.resolutionExtZeroIso_hom_apply,
+    _root_.CategoryTheory.Sheaf.Leray.resolutionCohomologyIso_hom_apply]
+  have h1 : Abelian.Ext.mk₀ (Abelian.Ext.addEquiv₀ (e.comp (Abelian.Ext.mk₀
+        (HomologicalComplex.homologyMap φ (q + 1) ≫
+          (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I (q + 1)).inv))
+          (add_zero 0)) ≫
+        (_root_.CategoryTheory.Sheaf.Leray.higherDirectImageResolutionIso f _ I (q + 1)).hom) =
+      e.comp (Abelian.Ext.mk₀ (HomologicalComplex.homologyMap φ (q + 1))) (add_zero 0) := by
+    rw [← Abelian.Ext.mk₀_comp_mk₀, Abelian.Ext.mk₀_addEquiv₀_apply,
+      Abelian.Ext.comp_assoc_of_third_deg_zero, Abelian.Ext.mk₀_comp_mk₀, Category.assoc,
+      Iso.inv_hom_id, Category.comp_id]
+  rw [h1]
+  erw [(homologyTwoStepResolutionMap φ q).connectingTwo_naturality]
+  rw [Abelian.Ext.comp_assoc_of_third_deg_zero, Abelian.Ext.mk₀_comp_mk₀]
+  rfl
+
+end Private
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Equation (K): the page-two comparison carries the singular two-lift map to the resolution
+transgression. Both sides are the image of `[δh]` for a refined pair `(z, h)`; formally, the
+sheafified comparison `𝒮^•_Y → f_*I^•` maps the canonical four-term sequence of `𝒮^•_Y` to that
+of `f_*I^•`, the Čech two-boundary is carried to the Ext two-step class, and that class is
+natural in maps of four-term sequences. -/
+theorem pageTwoComparison_singularLift {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X) (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X)) [T2Space X] [∀ V : Opens X, ParacompactSpace V] [CompactSpace Y] [T2Space Y] (q : ℕ)
+    (x : singularPageTwo f 0 (q + 1)) :
+    pageTwoComparison f hLC I 2 q (singularLift f q x) =
+    (_root_.CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv f I 2 q).symm
+      (_root_.CategoryTheory.Sheaf.Leray.resolutionTransgressionAddOfResolution f I q
+        (_root_.CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv f I 0 (q + 1)
+          (pageTwoComparison f hLC I 0 (q + 1) x))) := by
+  apply (_root_.CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv f I 2 q).injective
+  rw [AddEquiv.apply_symm_apply, pageTwoComparison_coordinate, pageTwoComparison_coordinate,
+    ← singularHomologySheafUnit_comp_homologySheafComparison f hLC I q,
+    ← singularHomologySheafUnit_comp_homologySheafComparison f hLC I (q + 1),
+    TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_comp,
+    TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_comp,
+    ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
+    cechCohomologyToExt_coefficientMap, cechCohomologyToExt_coefficientMap]
+  have hlift : TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap
+      (singularHomologySheafUnit f q) 2 (singularLift f q x) =
+      TopologicalSpace.OpenCover.SetOpenCover.refinedLift
+        (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution (singularSheafComplex f) q)
+        (TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap
+          (singularHomologySheafUnit f (q + 1)) 0 x) :=
+    (singularHomologySheafCechEquiv f 2 q).apply_symm_apply _
+  rw [hlift]
+  exact (congrArg (fun z => Abelian.Ext.comp z (Abelian.Ext.mk₀ (homologySheafComparison f hLC I q)) (add_zero 2))
+    (TopologicalSpace.OpenCover.SetOpenCover.refinedLift_compare
+      (CategoryTheory.Abelian.ExtTransgression.homologyTwoStepResolution (singularSheafComplex f) q) _)).trans
+    (resolutionTransgression_comparison f I (sheafComparison f hLC I) q _).symm
 
 end CategoryTheory.Sheaf.Leray.SingularComparison

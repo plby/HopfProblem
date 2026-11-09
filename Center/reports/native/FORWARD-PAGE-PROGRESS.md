@@ -495,3 +495,17 @@ that carries it.
   `CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv` and
   `CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary` (N15b outputs, dependency boundaries
   B-N15b-1/B-N15b-2), which do not exist at 655924a8; N15b is out of scope (Stage-5 amendment of N11/N11a).
+# Batch 15-prep — 2026-11-09T08:20:41+01:00
+Branch `seat/stage6-forward-page-15prep` from `seat/stage6-forward-page-12b` @ `8d873fc12` (verified at start).
+Ledger SHA-256 seen at start: `7379ee29b0e3a2ee590911a44848b75ee70bef5618d7f5ec9e214c7294ab5230` (differs from the
+frozen GO `dbce6872…`: N09–N11a amendment in progress); records verified against the extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Scope: N18d, N21, N21a, N22a, N21b (one commit per
+node). A line under Done without a hash is the commit that carries it.
+## Done
+- N18d (B-N18d, 6/6 outputs, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended)
+## In progress
+- N21
+## Next
+- N21a, N22a, N21b
+## Blocked
+- nothing

@@ -19564,3 +19564,16 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
 #check @CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
 #print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
+/-! forward-page N18d -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularSheafComplex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularSheafComplex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit_cech_bijective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafUnit_cech_bijective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafCechEquiv
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularHomologySheafCechEquiv
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularLift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularLift
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageTwoComparison_singularLift
