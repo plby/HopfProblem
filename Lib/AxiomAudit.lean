@@ -20735,3 +20735,7 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutArcSection
 #check @TopCat.Sheaf.OrientedSurface.cutArcSection_transition
 #print axioms TopCat.Sheaf.OrientedSurface.cutArcSection_transition
+#check @TopCat.Sheaf.OrientedSurface.cutBasedLoop
+#print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop
+#check @TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates
+#print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates

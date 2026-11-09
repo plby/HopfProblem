@@ -546,11 +546,14 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 - B-R13-F3a (12/12 outputs + 13 structure projections, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean`, registered in
   `Lib.lean`, audited in `Lib/AxiomAudit.lean`): c4d356a8; direct `SurfaceTop` import dropped: 377dc791
 - B-R13-F3b part 1 (27/29 outputs: caps, contraction, tripod retraction and homotopy, theta retraction and homotopy, cap
-  sections, loops, labels, arc sections and their transition; `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`)
+  sections, loops, labels, arc sections and their transition; `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`):
+  1d234bf4
+- B-R13-F3b part 2 (2/29: `cutBasedLoop`, `cutBasedLoop_generates`, by the two-simply-connected-open cover of
+  `Lib/AlgebraicTopology/FundamentalGroup/VanKampen/TwoSimplyConnectedCover.lean`: the sheets `U ∖ (closed tripod of one cap
+  joining its centre to its vertices)`, contracted by pushing the kites of that cap onto the seam and contracting the other cap)
 ## In progress
-- B-R13-F3b part 2: `cutBasedLoop`, `cutBasedLoop_generates` (two-simply-connected-open cover: delete from `U` the closed
-  tripod of the other cap joining its centre to its vertices; push the kites of the other cap onto the seam, contract the cap)
-## Next
 - B-R13-F3c
+## Next
+- comprehensive gate, receipt
 ## Blocked
 - nothing

@@ -1354,4 +1354,577 @@ theorem cutArcSection_transition {X : TopCat.{0}} (U : Opens X) (D : ThreePunctu
     exact cutArcInCap_eq D e t
   exact congrFun hfun t
 
+/-! ## Two contractible open sets covering the complement of the punctures -/
+
+/-- A point of the triangle lies in a kite when its smallest coordinate is unique. -/
+def cutKite (x : Fin 3 → ℝ) : Prop :=
+  cutMin x < cutMid x
+
+instance cutKite_decidable : DecidablePred cutKite :=
+  fun x => inferInstanceAs (Decidable (cutMin x < cutMid x))
+
+theorem cutKite_iff (x : Fin 3 → ℝ) (m : Fin 3) (hm : ∀ j, x m ≤ x j) :
+    cutKite x ↔ x m < x (m + 1) ∧ x m < x (m + 2) := by
+  obtain ⟨h1, -, h3⟩ := cut_sorted_min x m hm
+  rw [cutKite, h1, h3, lt_min_iff]
+
+/-- The push of a kite onto the edge opposite its smallest coordinate `λₘ`: at time `t` the
+coordinate `λₘ` becomes `(1 - t) λₘ` and the other two gain `t λₘ / 2`. -/
+def cutPushVector (t : ℝ) (x : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  fun j => x j + t / 2 * cutMin x * (1 - 3 * (max 0 (cutMid x - x j) / (cutMid x - cutMin x)))
+
+theorem cutPush_spec (t : ℝ) (x : Fin 3 → ℝ) (m : Fin 3) (hm : ∀ j, x m ≤ x j)
+    (hk : cutKite x) :
+    cutPushVector t x m = (1 - t) * x m ∧ cutPushVector t x (m + 1) = x (m + 1) + t / 2 * x m ∧
+      cutPushVector t x (m + 2) = x (m + 2) + t / 2 * x m := by
+  obtain ⟨h1, -, h3⟩ := cut_sorted_min x m hm
+  have hk' := hk
+  rw [cutKite, h1] at hk'
+  have hpos : 0 < cutMid x - x m := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [cutPushVector, h1]
+    rw [max_eq_right hpos.le, div_self hpos.ne']
+    ring
+  · simp only [cutPushVector, h1]
+    rw [max_eq_left (by rw [h3]; linarith [min_le_left (x (m + 1)) (x (m + 2))]), zero_div]
+    ring
+  · simp only [cutPushVector, h1]
+    rw [max_eq_left (by rw [h3]; linarith [min_le_right (x (m + 1)) (x (m + 2))]), zero_div]
+    ring
+
+theorem cutPushVector_of_min_zero (t : ℝ) {x : Fin 3 → ℝ} (h : cutMin x = 0) :
+    cutPushVector t x = x := by
+  funext j
+  simp [cutPushVector, h]
+
+theorem cutPushVector_zero (x : Fin 3 → ℝ) : cutPushVector 0 x = x := by
+  funext j
+  simp [cutPushVector]
+
+/-- The push keeps a kite in the triangle, away from the vertices, and in the kite. -/
+theorem cutPush_mem (t : unitInterval) (x : CutDisc) (hk : cutKite x.val) :
+    (∀ j, 0 ≤ cutPushVector t x.val j) ∧ ∑ j, cutPushVector t x.val j = 1 ∧
+      (∀ j, cutPushVector t x.val j < 1) ∧ cutKite (cutPushVector t x.val) := by
+  obtain ⟨m, hm⟩ := exists_min_index x.val
+  obtain ⟨h0, h1, h2⟩ := cutPush_spec t x.val m hm hk
+  obtain ⟨k1, k2⟩ := (cutKite_iff x.val m hm).mp hk
+  have ht0 : 0 ≤ (t : ℝ) := t.2.1
+  have ht1 : (t : ℝ) ≤ 1 := t.2.2
+  have hxm := x.property.1 m
+  have hs := cut_sum_rot x.val m
+  rw [cutDisc_sum] at hs
+  have e1 : (1 - (t : ℝ)) * x.val m ≤ x.val m := by nlinarith
+  refine ⟨fun j => ?_, ?_, fun j => ?_, ?_⟩
+  · rcases cut_index_cases m j with rfl | rfl | rfl
+    · rw [h0]; nlinarith
+    · rw [h1]; have := x.property.1 (m + 1); nlinarith
+    · rw [h2]; have := x.property.1 (m + 2); nlinarith
+  · rw [Fin.sum_univ_three, cut_sum_rot _ m, h0, h1, h2]
+    linear_combination -1 * hs
+  · rcases cut_index_cases m j with rfl | rfl | rfl
+    · rw [h0]; linarith
+    · rw [h1]; nlinarith
+    · rw [h2]; nlinarith
+  · have hm' : ∀ j, cutPushVector t x.val m ≤ cutPushVector t x.val j := by
+      intro j
+      rcases cut_index_cases m j with rfl | rfl | rfl
+      · exact le_rfl
+      · rw [h0, h1]; nlinarith
+      · rw [h0, h2]; nlinarith
+    rw [cutKite_iff _ m hm', h0, h1, h2]
+    constructor <;> nlinarith
+
+theorem cutPush_one_zero (x : Fin 3 → ℝ) {m : Fin 3} (hm : ∀ j, x m ≤ x j) (hk : cutKite x) :
+    cutPushVector 1 x m = 0 := by
+  rw [(cutPush_spec 1 x m hm hk).1]
+  ring
+
+section Sheets
+
+variable {X : TopCat.{0}} {U : Opens X} (D : ThreePunctureCut X U)
+
+/-- A cap point on the perimeter lies in a kite. -/
+theorem cutCap_kite_of_zero {i : Fin 2} (z : CutCap U D i) {k : Fin 3} (hk : z.val.val k = 0) :
+    cutKite z.val.val := by
+  have hm : ∀ j, z.val.val k ≤ z.val.val j := fun j => by rw [hk]; exact z.val.property.1 j
+  rw [cutKite_iff _ k hm, hk]
+  exact cutCap_perimeter D z hk
+
+/-- A cap point pushed along its kite. -/
+def cutPushCap {i : Fin 2} (t : unitInterval) (z : CutCap U D i) (h : cutKite z.val.val) :
+    CutCap U D i :=
+  cutCapMk D i ⟨cutPushVector t z.val.val, (cutPush_mem t z.val h).1,
+    (cutPush_mem t z.val h).2.1⟩
+    (cutPush_mem t z.val h).2.2.1
+
+theorem cutPushCap_val {i : Fin 2} (t : unitInterval) (z : CutCap U D i) (h : cutKite z.val.val) :
+    (cutPushCap D t z h).val.val = cutPushVector t z.val.val :=
+  rfl
+
+/-- The point of cap `k` with the reflected coordinates of a point of cap `j`. -/
+def cutCapReflect {j : Fin 2} (k : Fin 2) (y : CutCap U D j) : CutCap U D k :=
+  cutCapMk D k (cutDiscReflect y.val) fun i => cutCap_lt_one D y (-i)
+
+/-- A perimeter point of one cap and its reflection in the other cap are the same point of `U`. -/
+theorem cutCapReflect_eq {j k : Fin 2} (hkj : k ≠ j) (y : CutCap U D j) {m : Fin 3}
+    (hm : y.val.val m = 0) :
+    cutCapInclusion U D k (cutCapReflect D k y) = cutCapInclusion U D j y :=
+  (cutCapInclusion_eq_iff D k j hkj _ _).mpr ⟨rfl, m, hm⟩
+
+/-- The complement in `U` of the closed tripod of cap `j` joining its centre to its vertices:
+the points whose coordinates in cap `j`, if any, have a unique smallest coordinate. -/
+def cutSheet (j : Fin 2) : Set U :=
+  {u | ∀ z : CutCap U D j, cutCapInclusion U D j z = u → cutKite z.val.val}
+
+theorem isOpen_cutSheet (j : Fin 2) : IsOpen (cutSheet D j) := by
+  have : (cutSheet D j)ᶜ = cutCapInclusion U D j '' {z | ¬ cutKite z.val.val} := by
+    ext u
+    simp only [cutSheet, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall, Set.mem_image,
+      exists_prop]
+    constructor
+    · rintro ⟨z, hz, hk⟩; exact ⟨z, hk, hz⟩
+    · rintro ⟨z, hk, hz⟩; exact ⟨z, hz, hk⟩
+  rw [← isClosed_compl_iff, this]
+  refine (cutCapInclusion_isClosedEmbedding D j).isClosedMap _ ?_
+  have : {z : CutCap U D j | ¬ cutKite z.val.val} =
+      {z | cutMid z.val.val ≤ cutMin z.val.val} := by
+    ext z; simp [cutKite]
+  rw [this]
+  exact isClosed_le (continuous_cutMid.comp (continuous_subtype_val.comp continuous_subtype_val))
+    (continuous_cutMin.comp (continuous_subtype_val.comp continuous_subtype_val))
+
+/-- The other cap lies in the sheet. -/
+theorem cutCap_mem_cutSheet {j k : Fin 2} (hkj : k ≠ j) (z : CutCap U D k) :
+    cutCapInclusion U D k z ∈ cutSheet D j := by
+  intro z' hz'
+  obtain ⟨-, m, hm⟩ := (cutCapInclusion_eq_iff D k j hkj z z').mp hz'.symm
+  exact cutCap_kite_of_zero D z' hm
+
+theorem cutCap_mem_cutSheet_iff (j : Fin 2) (z : CutCap U D j) :
+    cutCapInclusion U D j z ∈ cutSheet D j ↔ cutKite z.val.val := by
+  constructor
+  · intro h; exact h z rfl
+  · intro h z' hz'
+    rw [cutCapInclusion_injective D j hz']
+    exact h
+
+/-- The two sheets cover `U`. -/
+theorem cutSheet_cover (j k : Fin 2) (hkj : k ≠ j) (u : U) :
+    u ∈ cutSheet D j ∨ u ∈ cutSheet D k := by
+  by_cases h : u ∈ cutSheet D j
+  · exact Or.inl h
+  · right
+    intro z hz
+    exfalso
+    apply h
+    rw [← hz]
+    exact cutCap_mem_cutSheet D hkj z
+
+end Sheets
+
+theorem continuous_cutPushVector {Z : Type*} [TopologicalSpace Z] {t : Z → ℝ}
+    {x : Z → Fin 3 → ℝ} (ht : Continuous t) (hx : Continuous x) (hk : ∀ z, cutKite (x z)) :
+    Continuous fun z => cutPushVector (t z) (x z) := by
+  refine continuous_pi fun j => ?_
+  have hm := continuous_cutMin.comp hx
+  have hM := continuous_cutMid.comp hx
+  have hj := (continuous_apply j).comp hx
+  have hd : ∀ z, cutMid (x z) - cutMin (x z) ≠ 0 := fun z => (sub_pos.mpr (hk z)).ne'
+  exact hj.add (((ht.div_const 2).mul hm).mul (continuous_const.sub (continuous_const.mul
+    ((continuous_const.max (hM.sub hj)).div (hM.sub hm) hd))))
+
+section SheetContraction
+
+variable {X : TopCat.{0}} {U : Opens X} (D : ThreePunctureCut X U) {j k : Fin 2} (hkj : k ≠ j)
+
+theorem cutCap_min_zero {i : Fin 2} (z : CutCap U D i) {m : Fin 3} (hm : z.val.val m = 0) :
+    cutMin z.val.val = 0 :=
+  le_antisymm ((cutMin_le _ m).trans_eq hm) (cutMin_nonneg _)
+
+/-- The push of the kites of cap `j` onto the seam, the identity on cap `k`. -/
+def cutSheetPushFun : unitInterval × U → U :=
+  cutGlue D k j hkj (fun p => cutCapInclusion U D k p.2)
+    (fun p => if h : cutKite p.2.val.val then cutCapInclusion U D j (cutPushCap D p.1 p.2 h)
+      else cutCapInclusion U D j p.2)
+
+include hkj in
+theorem cutSheetPush_compat (t : unitInterval) (z : CutCap U D k) (z' : CutCap U D j)
+    (h : cutCapInclusion U D k z = cutCapInclusion U D j z') :
+    (fun p : unitInterval × CutCap U D k => cutCapInclusion U D k p.2) (t, z) =
+      (fun p : unitInterval × CutCap U D j => if h : cutKite p.2.val.val then
+        cutCapInclusion U D j (cutPushCap D p.1 p.2 h) else cutCapInclusion U D j p.2) (t, z') := by
+  obtain ⟨-, m, hm⟩ := (cutCapInclusion_eq_iff D k j hkj z z').mp h
+  have hk := cutCap_kite_of_zero D z' hm
+  simp only [dif_pos hk]
+  rw [h]
+  congr 1
+  apply Subtype.ext; apply Subtype.ext
+  exact (cutPushVector_of_min_zero _ (cutCap_min_zero D z' hm)).symm
+
+theorem cutSheetPushFun_left (t : unitInterval) (z : CutCap U D k) :
+    cutSheetPushFun D hkj (t, cutCapInclusion U D k z) = cutCapInclusion U D k z :=
+  cutGlue_left D t z
+
+theorem cutSheetPushFun_right (t : unitInterval) (z : CutCap U D j) (h : cutKite z.val.val) :
+    cutSheetPushFun D hkj (t, cutCapInclusion U D j z) =
+      cutCapInclusion U D j (cutPushCap D t z h) := by
+  rw [cutSheetPushFun, cutGlue_right D (cutSheetPush_compat D hkj)]
+  simp only [dif_pos h]
+
+theorem cutSheetPushFun_mem (t : unitInterval) (w : cutSheet D j) :
+    cutSheetPushFun D hkj (t, w.val) ∈ cutSheet D j := by
+  obtain ⟨w, hw⟩ := w
+  rcases cutCapInclusion_cover D k j hkj w with ⟨z, rfl⟩ | ⟨z, rfl⟩
+  · rw [cutSheetPushFun_left]
+    exact cutCap_mem_cutSheet D hkj z
+  · have hk := (cutCap_mem_cutSheet_iff D j z).mp hw
+    rw [cutSheetPushFun_right D hkj t z hk, cutCap_mem_cutSheet_iff]
+    exact (cutPush_mem t z.val hk).2.2.2
+
+theorem continuous_cutSheetPushFun :
+    Continuous fun q : unitInterval × cutSheet D j => cutSheetPushFun D hkj (q.1, q.2.val) := by
+  refine continuous_cutGlue_restrict D (cutSheet D j) (cutSheetPush_compat D hkj) ?_ ?_
+  · exact (cutCapInclusion U D k).continuous.comp (continuous_snd.comp continuous_subtype_val)
+  · have : (fun p : {p : unitInterval × CutCap U D j // cutCapInclusion U D j p.2 ∈ cutSheet D j} =>
+        (fun p : unitInterval × CutCap U D j => if h : cutKite p.2.val.val then
+          cutCapInclusion U D j (cutPushCap D p.1 p.2 h) else cutCapInclusion U D j p.2) p.val) =
+        fun p => cutCapInclusion U D j (cutPushCap D p.val.1 p.val.2
+          ((cutCap_mem_cutSheet_iff D j _).mp p.property)) := by
+      funext p
+      simp only [dif_pos ((cutCap_mem_cutSheet_iff D j _).mp p.property)]
+    rw [this]
+    refine (cutCapInclusion U D j).continuous.comp ?_
+    refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
+    exact continuous_cutPushVector
+      (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
+      (continuous_subtype_val.comp (continuous_subtype_val.comp
+        (continuous_snd.comp continuous_subtype_val)))
+      fun p => (cutCap_mem_cutSheet_iff D j _).mp p.property
+
+/-- The retraction of the sheet onto cap `k`, the end of the push. -/
+def cutSheetRetract : C(cutSheet D j, cutSheet D j) :=
+  ⟨fun w => ⟨cutSheetPushFun D hkj (1, w.val), cutSheetPushFun_mem D hkj 1 w⟩,
+    ((continuous_cutSheetPushFun D hkj).comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
+
+/-- The push of the sheet onto cap `k`. -/
+def cutSheetPush : (ContinuousMap.id (cutSheet D j)).Homotopy (cutSheetRetract D hkj) where
+  toFun q := ⟨cutSheetPushFun D hkj (q.1, q.2.val), cutSheetPushFun_mem D hkj q.1 q.2⟩
+  continuous_toFun := (continuous_cutSheetPushFun D hkj).subtype_mk _
+  map_zero_left w := by
+    obtain ⟨w, hw⟩ := w
+    apply Subtype.ext
+    change cutSheetPushFun D hkj (0, w) = w
+    rcases cutCapInclusion_cover D k j hkj w with ⟨z, rfl⟩ | ⟨z, rfl⟩
+    · exact cutSheetPushFun_left D hkj 0 z
+    · rw [cutSheetPushFun_right D hkj 0 z ((cutCap_mem_cutSheet_iff D j z).mp hw)]
+      congr 1
+      apply Subtype.ext; apply Subtype.ext
+      exact cutPushVector_zero _
+  map_one_left w := rfl
+
+/-- The contraction of cap `k`, preceded on the kites of cap `j` by their pushed and reflected
+end points. -/
+def cutSheetContractFun : unitInterval × U → U :=
+  cutGlue D k j hkj (fun p => cutCapInclusion U D k (cutCapContraction U D k p))
+    (fun p => if h : cutKite p.2.val.val then cutCapInclusion U D k
+        (cutCapContraction U D k (p.1, cutCapReflect D k (cutPushCap D 1 p.2 h)))
+      else cutCapInclusion U D j p.2)
+
+include hkj in
+theorem cutSheetContract_compat (t : unitInterval) (z : CutCap U D k) (z' : CutCap U D j)
+    (h : cutCapInclusion U D k z = cutCapInclusion U D j z') :
+    (fun p : unitInterval × CutCap U D k => cutCapInclusion U D k (cutCapContraction U D k p))
+        (t, z) =
+      (fun p : unitInterval × CutCap U D j => if h : cutKite p.2.val.val then cutCapInclusion U D k
+          (cutCapContraction U D k (p.1, cutCapReflect D k (cutPushCap D 1 p.2 h)))
+        else cutCapInclusion U D j p.2) (t, z') := by
+  obtain ⟨hzz, m, hm⟩ := (cutCapInclusion_eq_iff D k j hkj z z').mp h
+  have hk := cutCap_kite_of_zero D z' hm
+  simp only [dif_pos hk]
+  congr 3
+  apply Subtype.ext; apply Subtype.ext
+  change z.val.val = fun i => cutPushVector 1 z'.val.val (-i)
+  rw [cutPushVector_of_min_zero _ (cutCap_min_zero D z' hm)]
+  exact hzz
+
+theorem cutSheetContractFun_left (t : unitInterval) (z : CutCap U D k) :
+    cutSheetContractFun D hkj (t, cutCapInclusion U D k z) =
+      cutCapInclusion U D k (cutCapContraction U D k (t, z)) :=
+  cutGlue_left D t z
+
+theorem cutSheetContractFun_right (t : unitInterval) (z : CutCap U D j) (h : cutKite z.val.val) :
+    cutSheetContractFun D hkj (t, cutCapInclusion U D j z) = cutCapInclusion U D k
+      (cutCapContraction U D k (t, cutCapReflect D k (cutPushCap D 1 z h))) := by
+  rw [cutSheetContractFun, cutGlue_right D (cutSheetContract_compat D hkj)]
+  simp only [dif_pos h]
+
+theorem cutSheetContractFun_mem (t : unitInterval) (w : cutSheet D j) :
+    cutSheetContractFun D hkj (t, w.val) ∈ cutSheet D j := by
+  obtain ⟨w, hw⟩ := w
+  rcases cutCapInclusion_cover D k j hkj w with ⟨z, rfl⟩ | ⟨z, rfl⟩
+  · rw [cutSheetContractFun_left]
+    exact cutCap_mem_cutSheet D hkj _
+  · rw [cutSheetContractFun_right D hkj t z ((cutCap_mem_cutSheet_iff D j z).mp hw)]
+    exact cutCap_mem_cutSheet D hkj _
+
+theorem continuous_cutSheetContractFun :
+    Continuous fun q : unitInterval × cutSheet D j =>
+      cutSheetContractFun D hkj (q.1, q.2.val) := by
+  refine continuous_cutGlue_restrict D (cutSheet D j) (cutSheetContract_compat D hkj) ?_ ?_
+  · exact (cutCapInclusion U D k).continuous.comp
+      ((cutCapContraction U D k).continuous.comp continuous_subtype_val)
+  · have : (fun p : {p : unitInterval × CutCap U D j // cutCapInclusion U D j p.2 ∈ cutSheet D j} =>
+        (fun p : unitInterval × CutCap U D j => if h : cutKite p.2.val.val then
+          cutCapInclusion U D k (cutCapContraction U D k (p.1, cutCapReflect D k
+            (cutPushCap D 1 p.2 h))) else cutCapInclusion U D j p.2) p.val) =
+        fun p => cutCapInclusion U D k (cutCapContraction U D k (p.val.1, cutCapReflect D k
+          (cutPushCap D 1 p.val.2 ((cutCap_mem_cutSheet_iff D j _).mp p.property)))) := by
+      funext p
+      simp only [dif_pos ((cutCap_mem_cutSheet_iff D j _).mp p.property)]
+    rw [this]
+    refine (cutCapInclusion U D k).continuous.comp ((cutCapContraction U D k).continuous.comp
+      ((continuous_fst.comp continuous_subtype_val).prodMk ?_))
+    refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
+    refine continuous_pi fun i => (continuous_apply (-i)).comp ?_
+    exact continuous_cutPushVector continuous_const
+      (continuous_subtype_val.comp (continuous_subtype_val.comp
+        (continuous_snd.comp continuous_subtype_val)))
+      fun p => (cutCap_mem_cutSheet_iff D j _).mp p.property
+
+/-- The contraction of the sheet, after the push, to the centre of cap `k`. -/
+def cutSheetContract : (cutSheetRetract D hkj).Homotopy
+    (ContinuousMap.const _ ⟨D.faceCentre U k, cutCap_mem_cutSheet D hkj (cutCapCentre U D k)⟩) where
+  toFun q := ⟨cutSheetContractFun D hkj (q.1, q.2.val), cutSheetContractFun_mem D hkj q.1 q.2⟩
+  continuous_toFun := (continuous_cutSheetContractFun D hkj).subtype_mk _
+  map_zero_left w := by
+    obtain ⟨w, hw⟩ := w
+    apply Subtype.ext
+    change cutSheetContractFun D hkj (0, w) = cutSheetPushFun D hkj (1, w)
+    rcases cutCapInclusion_cover D k j hkj w with ⟨z, rfl⟩ | ⟨z, rfl⟩
+    · rw [cutSheetContractFun_left, cutSheetPushFun_left, (cutCapContraction U D k).apply_zero]
+      rfl
+    · have hk := (cutCap_mem_cutSheet_iff D j z).mp hw
+      rw [cutSheetContractFun_right D hkj 0 z hk, cutSheetPushFun_right D hkj 1 z hk,
+        (cutCapContraction U D k).apply_zero]
+      obtain ⟨m, hm⟩ := exists_min_index z.val.val
+      exact cutCapReflect_eq D hkj _ (cutPush_one_zero z.val.val hm hk)
+  map_one_left w := by
+    obtain ⟨w, hw⟩ := w
+    apply Subtype.ext
+    change cutSheetContractFun D hkj (1, w) = D.faceCentre U k
+    rcases cutCapInclusion_cover D k j hkj w with ⟨z, rfl⟩ | ⟨z, rfl⟩
+    · rw [cutSheetContractFun_left, (cutCapContraction U D k).apply_one]
+      rfl
+    · rw [cutSheetContractFun_right D hkj 1 z ((cutCap_mem_cutSheet_iff D j z).mp hw),
+        (cutCapContraction U D k).apply_one]
+      rfl
+
+include hkj in
+/-- The sheet is contractible. -/
+theorem cutSheet_contractible : ContractibleSpace (cutSheet D j) := by
+  rw [contractible_iff_id_nullhomotopic]
+  exact ⟨_, ⟨(cutSheetPush D hkj).trans (cutSheetContract D hkj)⟩⟩
+
+include hkj in
+theorem cutSheet_isSimplyConnected : IsSimplyConnected (cutSheet D j) := by
+  have := cutSheet_contractible D hkj
+  show SimplyConnectedSpace (cutSheet D j)
+  infer_instance
+
+end SheetContraction
+
+/-! ## Generation of the fundamental group -/
+
+section Generation
+
+variable {X : TopCat.{0}} {U : Opens X} (D : ThreePunctureCut X U)
+
+/-- A segment from a kite point to the midpoint of the edge opposite its smallest coordinate
+stays in the kite. -/
+theorem cutKite_line {x w : CutDisc} {m : Fin 3} (hm : ∀ j, x.val m ≤ x.val j)
+    (hk : cutKite x.val) (hw : ∀ j, w.val j = if j = m then 0 else 1 / 2) (s : unitInterval) :
+    cutKite (cutDiscLine s x w).val := by
+  obtain ⟨k1, k2⟩ := (cutKite_iff x.val m hm).mp hk
+  have hs0 : 0 ≤ (s : ℝ) := s.2.1
+  have hs1 : (s : ℝ) ≤ 1 := s.2.2
+  have n1 := (cut_index_ne m).1
+  have n2 := (cut_index_ne m).2.1
+  have hv : ∀ j, (cutDiscLine s x w).val j = (1 - (s : ℝ)) * x.val j +
+      (s : ℝ) * (if j = m then 0 else 1 / 2) := fun j => by rw [cutDiscLine_value, hw]
+  have hm' : ∀ j, (cutDiscLine s x w).val m ≤ (cutDiscLine s x w).val j := by
+    intro j
+    rw [hv, hv, if_pos rfl]
+    have := hm j
+    split_ifs <;> nlinarith
+  rw [cutKite_iff _ m hm', hv, hv, hv, if_pos rfl, if_neg n1, if_neg n2]
+  by_cases hs : (s : ℝ) = 0
+  · rw [hs]; constructor <;> linarith
+  · have hs' : 0 < (s : ℝ) := lt_of_le_of_ne hs0 (Ne.symm hs)
+    constructor
+    · nlinarith [mul_nonneg (sub_nonneg.mpr hs1) (sub_pos.mpr k1).le]
+    · nlinarith [mul_nonneg (sub_nonneg.mpr hs1) (sub_pos.mpr k2).le]
+
+theorem cut_mid_lt_one {w : CutCircle} {m : Fin 3}
+    (hw : ∀ j, w.val.val j = if j = m then 0 else 1 / 2) (k : Fin 3) : w.val.val k < 1 := by
+  rw [hw]; split_ifs <;> norm_num
+
+/-- A kite point of a cap is joined, inside both sheets, to the midpoint of the edge opposite its
+smallest coordinate. -/
+theorem cutCap_joined {i i' : Fin 2} (hii : i ≠ i') (z : CutCap U D i) (hk : cutKite z.val.val)
+    {m : Fin 3} (hm : ∀ j, z.val.val m ≤ z.val.val j) (w : CutCircle)
+    (hw : ∀ j, w.val.val j = if j = m then 0 else 1 / 2) :
+    ∃ γ : Path (cutCapInclusion U D i z)
+        (cutCapInclusion U D i (cutCapMk D i w.val (cut_mid_lt_one hw))),
+      ∀ s, γ s ∈ cutSheet D i ∧ γ s ∈ cutSheet D i' := by
+  refine ⟨{
+    toFun := fun s => cutCapInclusion U D i (cutCapMk D i (cutDiscLine s z.val w.val)
+      fun k => cutDiscLine_lt_one (cutCap_lt_one D z k) (cut_mid_lt_one hw k) s)
+    continuous_toFun := (cutCapInclusion U D i).continuous.comp
+      ((continuous_cutDiscLine continuous_id continuous_const continuous_const).subtype_mk _)
+    source' := by
+      congr 1
+      exact Subtype.ext (cutDiscLine_zero _ _)
+    target' := by
+      congr 1
+      exact Subtype.ext (cutDiscLine_one _ _) }, fun s => ⟨?_, ?_⟩⟩
+  · change cutCapInclusion U D i _ ∈ _
+    rw [cutCap_mem_cutSheet_iff]
+    exact cutKite_line hm hk hw s
+  · exact cutCap_mem_cutSheet D hii _
+
+/-- Every point of the overlap of the two sheets is joined inside the overlap to the midpoint of
+an arc. -/
+theorem cutSheet_overlap_joined (y : U) (h₁ : y ∈ cutSheet D 1) (h₀ : y ∈ cutSheet D 0) :
+    ∃ e : Fin 3, JoinedIn (cutSheet D 1 ∩ cutSheet D 0) y (D.arcMid U e) := by
+  rcases cutCapInclusion_cover D 0 1 (by decide) y with ⟨z, rfl⟩ | ⟨z, rfl⟩
+  · have hk := (cutCap_mem_cutSheet_iff D 0 z).mp h₀
+    obtain ⟨m, hm⟩ := exists_min_index z.val.val
+    have hw := cutReflection_arc_half_of_opposite m
+    obtain ⟨γ, hγ⟩ := cutCap_joined D (i := 0) (i' := 1) (by decide) z hk hm _ hw
+    refine ⟨-(m + 2), ?_⟩
+    have hend : cutCapInclusion U D 0 (cutCapMk D 0 _ (cut_mid_lt_one hw)) =
+        D.arcMid U (-(m + 2)) := by
+      apply Subtype.ext
+      have := D.face_boundary 0 (cutReflection (cutArc (-(m + 2)) ⟨1 / 2, by norm_num⟩))
+      rw [cutBoundaryInclusion_value, if_pos rfl, cutReflection_cutReflection] at this
+      exact this
+    exact ⟨γ.cast rfl hend.symm, fun s => ⟨(hγ s).2, (hγ s).1⟩⟩
+  · have hk := (cutCap_mem_cutSheet_iff D 1 z).mp h₁
+    obtain ⟨m, hm⟩ := exists_min_index z.val.val
+    have hw := cutArc_half_of_opposite m
+    obtain ⟨γ, hγ⟩ := cutCap_joined D (i := 1) (i' := 0) (by decide) z hk hm _ hw
+    refine ⟨m + 1, ?_⟩
+    have hend : cutCapInclusion U D 1 (cutCapMk D 1 _ (cut_mid_lt_one hw)) =
+        D.arcMid U (m + 1) := by
+      apply Subtype.ext
+      have := D.face_boundary 1 (cutArc (m + 1) ⟨1 / 2, by norm_num⟩)
+      rw [cutBoundaryInclusion_value, if_neg (by decide)] at this
+      exact this
+    exact ⟨γ.cast rfl hend.symm, fun s => hγ s⟩
+
+theorem arcMid_mem_cutSheet {j k : Fin 2} (hkj : k ≠ j) (e : Fin 3) :
+    D.arcMid U e ∈ cutSheet D j := by
+  have : D.arcMid U e = cutCapInclusion U D k (cutArcInCap U D k e cutIntervalHalf) :=
+    Subtype.ext (cutArcInCap_value U D k e cutIntervalHalf).symm
+  rw [this]
+  exact cutCap_mem_cutSheet D hkj _
+
+theorem halfCrossing₀_mem (e : Fin 3) (t : unitInterval) :
+    D.halfCrossing₀ U e t ∈ cutSheet D 1 :=
+  cutCap_mem_cutSheet D (k := 0) (by decide)
+    ⟨cutRadial (cutReflection (cutArc e ⟨1 / 2, by norm_num⟩)) t, (D.face_mem_iff 0 _).mpr
+      (cutRadial_lt_one (cutReflection_lt_one (cutArc_half_lt_one e)) t)⟩
+
+theorem halfCrossing₁_mem (e : Fin 3) (t : unitInterval) :
+    D.halfCrossing₁ U e t ∈ cutSheet D 0 :=
+  cutCap_mem_cutSheet D (k := 1) (by decide)
+    ⟨cutRadial (cutArc e ⟨1 / 2, by norm_num⟩) (unitInterval.symm t), (D.face_mem_iff 1 _).mpr
+      (cutRadial_lt_one (cutArc_half_lt_one e) _)⟩
+
+/-- The two sheets: two simply connected open sets covering `U`, with the midpoint of arc `0` in
+both. -/
+abbrev cutTwoCover : FundamentalGroup.VanKampen.Cocone.TwoSimplyConnectedCover U where
+  U := ⟨cutSheet D 1, isOpen_cutSheet D 1⟩
+  V := ⟨cutSheet D 0, isOpen_cutSheet D 0⟩
+  cover := by
+    ext u
+    simp only [Set.mem_union, Set.mem_univ, iff_true]
+    exact cutSheet_cover D 1 0 (by decide) u
+  simplyU := cutSheet_isSimplyConnected D (j := 1) (k := 0) (by decide)
+  simplyV := cutSheet_isSimplyConnected D (j := 0) (k := 1) (by decide)
+  base := D.arcMid U 0
+  baseU := arcMid_mem_cutSheet D (j := 1) (k := 0) (by decide) 0
+  baseV := arcMid_mem_cutSheet D (j := 0) (k := 1) (by decide) 0
+
+theorem quot_symm_symm {Z : Type*} [TopologicalSpace Z] {a b : Z}
+    (γ : Path.Homotopic.Quotient a b) : γ.symm.symm = γ := by
+  induction γ using Path.Homotopic.Quotient.ind with | mk γ =>
+  rw [← Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.mk_symm, Path.symm_symm]
+
+theorem quot_symm_trans {Z : Type*} [TopologicalSpace Z] {a b c : Z}
+    (γ : Path.Homotopic.Quotient a b) (δ : Path.Homotopic.Quotient b c) :
+    (γ.trans δ).symm = δ.symm.trans γ.symm := by
+  induction γ using Path.Homotopic.Quotient.ind with | mk γ =>
+  induction δ using Path.Homotopic.Quotient.ind with | mk δ =>
+  rw [← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_symm,
+    ← Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.mk_symm,
+    ← Path.Homotopic.Quotient.mk_trans, Path.trans_symm]
+
+theorem quot_trans_symm_cancel {Z : Type*} [TopologicalSpace Z] {a b c : Z}
+    (γ : Path.Homotopic.Quotient a b) (r : Path.Homotopic.Quotient a c) :
+    γ.trans (γ.symm.trans r) = r := by
+  rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+    Path.Homotopic.Quotient.refl_trans]
+
+end Generation
+
+/-- The based loop of arc `e`: the path to the centre of the first face, the crossing of `e`,
+the reversed crossing of arc `0`, and back. -/
+def cutBasedLoop {X : TopCat.{0}} (U : Opens X) (D : ThreePunctureCut X U) (x : U)
+    (path₀ : Path x (D.faceCentre U 0)) (e : Fin 3) : FundamentalGroup U x :=
+  Path.Homotopic.Quotient.mk
+    (((path₀.trans (cutCrossing U D e)).trans (cutCrossing U D 0).symm).trans path₀.symm)
+
+/-- The switch class of the midpoint of arc `e`, moved to the base point `x`, is the based loop
+of `e`. -/
+theorem cutBasedLoop_eq_conj {X : TopCat.{0}} {U : Opens X} (D : ThreePunctureCut X U) (x : U)
+    (path₀ : Path x (D.faceCentre U 0)) (e : Fin 3) :
+    FundamentalGroup.fundamentalGroupMulEquivOfPath (path₀.trans (D.halfCrossing₀ U 0)).symm
+      (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk
+        (((D.halfCrossing₀ U 0).symm.trans (D.halfCrossing₀ U e)).trans
+          ((D.halfCrossing₁ U 0).trans (D.halfCrossing₁ U e).symm).symm))) =
+      cutBasedLoop U D x path₀ e := by
+  change (Path.Homotopic.Quotient.mk _).symm.trans
+    ((Path.Homotopic.Quotient.mk _).trans (Path.Homotopic.Quotient.mk _)) =
+      Path.Homotopic.Quotient.mk _
+  simp only [cutCrossing, Path.trans_symm, Path.symm_symm, Path.Homotopic.Quotient.mk_trans,
+    Path.Homotopic.Quotient.mk_symm, quot_symm_symm, quot_symm_trans,
+    Path.Homotopic.Quotient.trans_assoc, quot_trans_symm_cancel]
+
+/-- The based loops of the arcs generate the fundamental group of `U`. -/
+theorem cutBasedLoop_generates {X : TopCat.{0}} (U : Opens X) (D : ThreePunctureCut X U) (x : U)
+    (path₀ : Path x (D.faceCentre U 0)) :
+    Subgroup.closure (Set.range (cutBasedLoop U D x path₀)) = ⊤ := by
+  set φ := FundamentalGroup.fundamentalGroupMulEquivOfPath (path₀.trans (D.halfCrossing₀ U 0)).symm
+  set S := Subgroup.closure (Set.range (cutBasedLoop U D x path₀))
+  have hH : S.comap φ.toMonoidHom = ⊤ := by
+    apply (cutTwoCover D).subgroup_eq_top_of_switchClass_mem
+    intro y hyU hyV
+    obtain ⟨e, hj⟩ := cutSheet_overlap_joined D y hyU hyV
+    rw [(cutTwoCover D).switchClass_eq_of_joinedIn hyU hyV
+      (arcMid_mem_cutSheet D (j := 1) (k := 0) (by decide) e)
+      (arcMid_mem_cutSheet D (j := 0) (k := 1) (by decide) e) hj,
+      (cutTwoCover D).switchClass_eq_of_paths _ _
+        ((D.halfCrossing₀ U 0).symm.trans (D.halfCrossing₀ U e))
+        ((D.halfCrossing₁ U 0).trans (D.halfCrossing₁ U e).symm)
+        (Path.trans_mem _ _ (fun t => halfCrossing₀_mem D 0 _) (halfCrossing₀_mem D e))
+        (Path.trans_mem _ _ (halfCrossing₁_mem D 0) (fun t => halfCrossing₁_mem D e _))]
+    change φ _ ∈ S
+    rw [cutBasedLoop_eq_conj]
+    exact Subgroup.subset_closure ⟨e, rfl⟩
+  rw [eq_top_iff]
+  intro g _
+  have : φ.symm g ∈ S.comap φ.toMonoidHom := hH ▸ Subgroup.mem_top _
+  simpa using this
+
 end TopCat.Sheaf.OrientedSurface
