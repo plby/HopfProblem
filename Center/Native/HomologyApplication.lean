@@ -3615,4 +3615,10 @@ theorem nativeParabolicSheafIso_restrict
         nativeParabolicProjection nativeParabolicCovering).presheaf.map (homOfLE hWV).op :=
   (nativeParabolicSheafIso n).hom.hom.naturality (homOfLE hWV).op
 
+/-- The three punctures of the marking are the cusp and the two cone points, in this order. -/
+theorem nativeParabolicPuncturePoints (i : Fin 3) :
+    nativeThreePunctureMarking.val.points i = (![cuspPoint, FinitePoint.Charts.basePoint 0,
+      FinitePoint.Charts.basePoint 1] : Fin 3 → CompactBase) i :=
+  nativeThreePunctureMarking.property.2 i
+
 end Center.Native.Homology

@@ -160,5 +160,6 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `hom_isIso` with the landed stalk isomorphisms at `q(v)`.
 - Done: H09-N09au — `nativeParabolicSheafIso_stalk` (3c5e2935): the landed
   `stalkFunctorMap_comp_stalkEvaluation` for the pulled-back data.
-- Done: H09-N09av — `nativeParabolicSheafIso_restrict` (this commit): naturality.
-- Next: H09-N09aw.
+- Done: H09-N09av — `nativeParabolicSheafIso_restrict` (6d977e07): naturality.
+- Done: H09-N09aw — `nativeParabolicPuncturePoints` (this commit).
+- Next: H09-N09ax.
