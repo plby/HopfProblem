@@ -241,6 +241,7 @@ import Center.Native.ForwardStalks
 import Center.Native.ForwardSections
 import Center.Native.ForwardMiddle
 import Center.Native.ForwardMiddleColumn
+import Center.Native.ForwardClutching
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6629,3 +6630,16 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedTorusEvaluation_subtorus
 #check @Center.Native.ForwardPage.markedTorusVector
 #print axioms Center.Native.ForwardPage.markedTorusVector
+/-! ## `Center.Native.ForwardClutching` (forward-page N22) -/
+#check @Center.Native.ForwardPage.markedCharacterClasses
+#print axioms Center.Native.ForwardPage.markedCharacterClasses
+#check @Center.Native.ForwardPage.capCharacterAdd
+#print axioms Center.Native.ForwardPage.capCharacterAdd
+#check @Center.Native.ForwardPage.capCharacter
+#print axioms Center.Native.ForwardPage.capCharacter
+#check @Center.Native.ForwardPage.capCharacter_quotient
+#print axioms Center.Native.ForwardPage.capCharacter_quotient
+#check @Center.Native.ForwardPage.markedCapCharacter
+#print axioms Center.Native.ForwardPage.markedCapCharacter
+#check @Center.Native.ForwardPage.markedCharacterClassesFromCap
+#print axioms Center.Native.ForwardPage.markedCharacterClassesFromCap

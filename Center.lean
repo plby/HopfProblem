@@ -245,6 +245,7 @@ import Center.Native.ForwardStalks
 import Center.Native.ForwardSections
 import Center.Native.ForwardMiddle
 import Center.Native.ForwardMiddleColumn
+import Center.Native.ForwardClutching
 
 /-!
 # `Center`: material specific to the center construction

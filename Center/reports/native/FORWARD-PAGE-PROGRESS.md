@@ -396,13 +396,15 @@ node). A node listed under Done without a hash is the commit that carries that l
 ## Done
 - N24: f9dca114 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
 - N26: 4b31dc3b (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
-- N18b (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
+- N18b: 2ee791f3 (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
+- N22 (`Center/Native/ForwardClutching.lean`, new; registered in `Center.lean`, probed in
+  `Center/Proof/AxiomAudit.lean`)
 
 ## In progress
-- N22
+- N22b
 
 ## Next
-- N22b
+- final gate, receipt
 
 ## Blocked
 - none so far
@@ -424,3 +426,7 @@ node). A node listed under Done without a hash is the commit that carries that l
   (`pushedResolution`). The refinement squares are `FullCech.refine_coefficientMap`; the two
   quasi-isomorphisms are N17 `comparisonOnOpen_homology_isIso` and N18a
   `sectionsComparison_isIso` on `f⁻¹U`, by definitional unfolding of evaluation and pushforward.
+- N22: recorded bodies kept; the open obligation of `capCharacterAdd` (the relations `e_w`, `e_δ`
+  have first coordinate `0`) is `AddSubgroup.closure_le`. Imports `Center.Native.ToricClosed`,
+  `…ForwardPageGeometry`, `Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup`
+  (`integralCohomology`) and `…H1Character` (`h1ClassOfPi1`), as recorded.
