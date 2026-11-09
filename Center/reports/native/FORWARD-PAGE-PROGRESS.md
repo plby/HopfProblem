@@ -247,13 +247,14 @@ listed under Done without a hash is the commit that carries that line.
 - N10b: ef1bd989 (same file)
 - N12, boundary B-N12-1: ee967a58 (`Lib/RepresentationTheory/ParabolicCocycles.lean`, new)
 - N12a: 86acf472 (same file)
-- N12b (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
+- N12b: 73e2e01f (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
+- N13 (`Center/Native/ForwardMiddle.lean`, new)
 
 ## In progress
-- N13, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- N13a, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
 
 ## Next
-- N13a, N13b, N13c
+- N13b, N13c
 
 ## Blocked
 - none so far
@@ -285,3 +286,9 @@ listed under Done without a hash is the commit that carries that line.
   their lemmas). Import beyond the recorded set: `Mathlib.GroupTheory.SemidirectProduct`.
   `Parabolic.lean` is created by its B-N12b-2 part; the recorded `open CategoryTheory …` /
   `open scoped ContinuousMap` of its prelude need the B-N12-2 imports and are added with them.
+- N13: `fullFiniteCokernelCoordinate_value` through Lib's
+  `globalSectionsEquivOfStalkwiseSkyscraperBiprod_apply` (the recorded body unfolds to it) and the
+  stalk value `germ_{p_j}(Q x) = coord(x) • [g_b]`; surjectivity by the Chinese remainder
+  calculation `∀ p : ℤ/3 × ℤ/4, ∃ n < 12` (`decide`). `finiteCokernelModelEquiv_generator` is
+  computed pointwise (`cokernel.π_desc_apply` twice). Imports beyond the recorded set:
+  `Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction`, `Mathlib.Data.ZMod.QuotientGroup`.

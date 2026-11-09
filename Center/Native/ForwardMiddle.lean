@@ -1,0 +1,335 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Center.Native.ForwardSections
+import Lib.Topology.Sheaves.CokernelStalk
+import Lib.Topology.Sheaves.FiniteSupport.SkyscraperSupport
+import Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction
+import Mathlib.Data.ZMod.QuotientGroup
+
+/-!
+# The finite quotient `Q_b = coker ρ_b` of the middle column
+
+For `b = 1, 2` (indexed by `i : Fin 2`, `b = i + 1`) the restriction unit
+`ρ_b : F_b → j_* j^* F_b` is injective on stalks and its cokernel `Q_b` is supported at the two
+cone points (textbook P020, P020a).
+
+* `quotientSectionMap ℓ i : Γ(B, j_* L_b) → Γ(B, Q_b)` is the actual map on global sections.
+* `finiteCokernelStalk ℓ b j` is the stalk of `Q_b` at the cone point `p_j`, with the marked
+  generator `finiteCokernelGenerator` (the class of the germ of the nearby section `g_b`) of
+  order `finiteCokernelOrder b j` (`3, 4` for `b = 1`; `1, 2` for `b = 2`), and its coordinate
+  `finiteCokernelCoordinate : (Q_b)_{p_j} ≃ ℤ/(order)` normalized by `[g_b] ↦ 1`.
+* `finiteCokernel_supported`: `Q_b` vanishes away from the cone points, since `ρ_b` is an
+  isomorphism on the regular locus and, by (C), at the cusp.
+* `fullFiniteCokernelCoordinate : Γ(B, Q_b) ≃ ℤ/o₀ × ℤ/o₁` by finite-support reconstruction, with
+  value `n g_b ↦ (n mod o₀, n mod o₁)` on nearby sections (`fullFiniteCokernelCoordinate_value`),
+  so that the map on sections is onto (`quotientSectionMap_surjective_from_stalks`: the Chinese
+  remainder calculation for `b = 1`).
+* `finiteCokernelModelEquiv`: the stalk `(Q_b)_{p_j}` is the quotient `B / P(A)` of the model
+  square (F), which transports the cardinality and the element order of the generator.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Center.Native
+
+universe u v w
+
+namespace Center.Native.ForwardPage
+
+/-- The actual map `Γ(B, j_* L_b) → Γ(B, Q_b)` on global sections. -/
+def quotientSectionMap (ℓ : ℤ) (i : Fin 2) :
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (i.val + 1))).obj.obj (op ⊤) →+
+      (cokernel (restrictionUnit ℓ (i.val + 1))).obj.obj (op ⊤) :=
+  ((cokernel.π (restrictionUnit ℓ (i.val + 1))).hom.app (op ⊤)).hom
+
+/-- `ℤ → ℤ/3 × ℤ/4` is onto (the Chinese remainder theorem). -/
+private theorem intCast_three_four_surjective :
+    Function.Surjective (fun n : ℤ => ((n : ZMod 3), (n : ZMod 4))) := by
+  have h : ∀ p : ZMod 3 × ZMod 4, ∃ n : Fin 12, (((n : ℕ) : ℤ) : ZMod 3) = p.1 ∧
+      (((n : ℕ) : ℤ) : ZMod 4) = p.2 := by decide
+  intro p
+  obtain ⟨n, h₁, h₂⟩ := h p
+  exact ⟨n, Prod.ext h₁ h₂⟩
+
+/-- In the marked full quotient coordinates the section maps are `n ↦ (n mod 3, n mod 4)` and
+`n ↦ n mod 2`, hence onto (textbook P020a). -/
+theorem fullFiniteQuotient_surjective (ℓ : ℤ)
+    (ζ₁ : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ 1)).obj.obj (op ⊤) ≃+ ℤ)
+    (ζ₂ : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ 2)).obj.obj (op ⊤) ≃+ ℤ)
+    (q₁ : (cokernel (restrictionUnit ℓ 1)).obj.obj (op ⊤) ≃+ (ZMod 3 × ZMod 4))
+    (q₂ : (cokernel (restrictionUnit ℓ 2)).obj.obj (op ⊤) ≃+ ZMod 2)
+    (N04c_N04d_one : ∀ x, q₁ (quotientSectionMap ℓ 0 x) = ((ζ₁ x : ZMod 3), (ζ₁ x : ZMod 4)))
+    (N04c_N04d_two : ∀ x, q₂ (quotientSectionMap ℓ 1 x) = (ζ₂ x : ZMod 2)) :
+    ∀ i : Fin 2, Function.Surjective (quotientSectionMap ℓ i) := by
+  intro i
+  match i with
+  | 0 =>
+    intro t
+    obtain ⟨n, hn⟩ := intCast_three_four_surjective (q₁ t)
+    refine ⟨ζ₁.symm n, q₁.injective ?_⟩
+    rw [N04c_N04d_one, AddEquiv.apply_symm_apply]
+    exact hn
+  | 1 =>
+    intro t
+    refine ⟨ζ₂.symm (q₂ t).val, q₂.injective ?_⟩
+    rw [N04c_N04d_two, AddEquiv.apply_symm_apply]
+    exact ZMod.intCast_cast (q₂ t) |>.trans (by simp)
+
+/-- The stalk of the quotient `Q_b` at the cone point `p_j`. -/
+abbrev finiteCokernelStalk (ℓ : ℤ) (b : Fin 2) (j : Fin 2) : AddCommGrpCat.{0} :=
+  (cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.stalk (finiteBasePoint j)
+
+/-- The marked generator of `(Q_b)_{p_j}`: the class of the germ of the nearby section `g_b`. -/
+def finiteCokernelGenerator (ℓ : ℤ) (b : Fin 2) (j : Fin 2) : finiteCokernelStalk ℓ b j :=
+  ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (finiteBasePoint j)).map
+    (cokernel.π (restrictionUnit ℓ (b.val + 1))).hom)
+      (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) 1)
+
+/-- The orders of the finite quotients: `3, 4` in degree one and `1, 2` in degree two. -/
+def finiteCokernelOrder (b : Fin 2) (j : Fin 2) : ℕ :=
+  (![![3, 4], ![1, 2]] : Fin 2 → Fin 2 → ℕ) b j
+
+private theorem finiteCokernelOrder_pos (b j : Fin 2) : 0 < finiteCokernelOrder b j := by
+  fin_cases b <;> fin_cases j <;> decide
+
+/-- A group of the order of its marked generator is generated by it. -/
+theorem finiteCokernelGenerator_generates (ℓ : ℤ) (b : Fin 2) (j : Fin 2)
+    (N04c : Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j) :
+    ∀ x : finiteCokernelStalk ℓ b j, x ∈ AddSubgroup.zmultiples (finiteCokernelGenerator ℓ b j) := by
+  have hpos := finiteCokernelOrder_pos b j
+  have : Finite (finiteCokernelStalk ℓ b j) :=
+    Nat.finite_of_card_ne_zero (by rw [N04c]; exact hpos.ne')
+  have htop : AddSubgroup.zmultiples (finiteCokernelGenerator ℓ b j) = ⊤ :=
+    AddSubgroup.eq_top_of_card_eq _ (by rw [Nat.card_zmultiples, N04d, N04c])
+  intro x
+  rw [htop]
+  exact AddSubgroup.mem_top x
+
+/-- The coordinate `(Q_b)_{p_j} ≃ ℤ/(order)` normalized by `[g_b] ↦ 1`. -/
+def finiteCokernelCoordinate (ℓ : ℤ) (b : Fin 2) (j : Fin 2)
+    (N04c : Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j) :
+    finiteCokernelStalk ℓ b j ≃+ ZMod (finiteCokernelOrder b j) :=
+  (zmodAddEquivOfGenerator (finiteCokernelGenerator_generates ℓ b j N04c N04d) N04c).symm
+
+/-- The coordinate of `n [g_b]` is `n mod (order)`. -/
+theorem finiteCokernelCoordinate_generator (ℓ : ℤ) (b : Fin 2) (j : Fin 2)
+    (N04c : Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j) (n : ℤ) :
+    finiteCokernelCoordinate ℓ b j N04c N04d (n • finiteCokernelGenerator ℓ b j) = (n : ZMod (finiteCokernelOrder b j)) :=
+  zmodAddEquivOfGenerator_symm_apply_zsmul (finiteCokernelGenerator_generates ℓ b j N04c N04d) N04c n
+
+/-- `Q_b` vanishes away from the two cone points: `ρ_b` is an isomorphism on the stalks at the
+regular points and, by the bijective cusp stalk unit (C), at the cusp. -/
+theorem finiteCokernel_supported (ℓ : ℤ) (b : Fin 2)
+    (hCusp : Function.Bijective (stalkUnit ℓ (b.val + 1) cuspPoint)) :
+    ∀ y : CompactBase, y ≠ finiteBasePoint 0 → y ≠ finiteBasePoint 1 →
+      IsZero ((cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.stalk y) := by
+  intro y h₀ h₁
+  have hiso : IsIso (stalkUnit ℓ (b.val + 1) y) := by
+    by_cases hy : y ∈ regularOpen
+    · exact TopCat.Sheaf.OpenRestriction.nearbyStalkUnit_isIso_of_mem regularOpen
+        (directImage ℓ (b.val + 1)) y hy
+    · rcases (regularOpen_complement y).mp hy with rfl | ⟨j, rfl⟩
+      · exact (ConcreteCategory.isIso_iff_bijective _).mpr hCusp
+      · fin_cases j
+        · exact absurd rfl h₀
+        · exact absurd rfl h₁
+  have : Epi ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map
+      (restrictionUnit ℓ (b.val + 1)).hom) := by
+    change Epi (stalkUnit ℓ (b.val + 1) y)
+    infer_instance
+  exact TopCat.Sheaf.stalkCokernel_isZero_of_epi (restrictionUnit ℓ (b.val + 1)) y
+
+/-- The full coordinate `Γ(B, Q_b) ≃ ℤ/o₀ × ℤ/o₁` by finite-support reconstruction from the two
+stalk coordinates (textbook P020a). -/
+def fullFiniteCokernelCoordinate (ℓ : ℤ) (b : Fin 2)
+    (N04c : ∀ j : Fin 2, Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : ∀ j : Fin 2, addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j)
+    (N05a : ∀ y : CompactBase, y ≠ finiteBasePoint 0 → y ≠ finiteBasePoint 1 →
+      IsZero ((cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.stalk y)) :
+    (cokernel (restrictionUnit ℓ (b.val + 1))).obj.obj (op ⊤) ≃+
+      (ZMod (finiteCokernelOrder b 0) × ZMod (finiteCokernelOrder b 1)) := by
+  let e₀ : finiteCokernelStalk ℓ b 0 ≅ AddCommGrpCat.of (ZMod (finiteCokernelOrder b 0)) := (finiteCokernelCoordinate ℓ b 0 (N04c 0) (N04d 0)).toAddCommGrpIso
+  let e₁ : finiteCokernelStalk ℓ b 1 ≅ AddCommGrpCat.of (ZMod (finiteCokernelOrder b 1)) := (finiteCokernelCoordinate ℓ b 1 (N04c 1) (N04d 1)).toAddCommGrpIso
+  letI : IsIso e₀.hom := e₀.isIso_hom
+  letI : IsIso e₁.hom := e₁.isIso_hom
+  exact TopCat.Sheaf.FiniteSupport.globalSectionsEquivOfSkyscraperBiprodIso (X := CompactBaseCat) (F := cokernel (restrictionUnit ℓ (b.val + 1)))
+    (finiteBasePoint 0) (finiteBasePoint 1)
+    (AddCommGrpCat.of (ZMod (finiteCokernelOrder b 0))) (AddCommGrpCat.of (ZMod (finiteCokernelOrder b 1)))
+    (@TopCat.Sheaf.FiniteSupport.skyscraperBiprodIsoOfTwoPointSupport CompactBaseCat inferInstance (cokernel (restrictionUnit ℓ (b.val + 1)))
+      (finiteBasePoint 0) (finiteBasePoint 1)
+      (show finiteBasePoint 0 ≠ finiteBasePoint 1 from fun h => by
+        have hh : (0 : Fin 2) = 1 := finiteBasePoint_injective h
+        omega)
+      (AddCommGrpCat.of (ZMod (finiteCokernelOrder b 0)))
+      (AddCommGrpCat.of (ZMod (finiteCokernelOrder b 1))) e₀.hom e₁.hom e₀.isIso_hom e₁.isIso_hom N05a)
+
+/-- The integer germ of `n` is `n` times the integer germ of `1`. -/
+private theorem nearbyIntegerGerm_zsmul (ℓ : ℤ) (i : Fin 3) (y : CompactBase) (n : ℤ) :
+    nearbyIntegerGerm ℓ i y n = n • nearbyIntegerGerm ℓ i y 1 := by
+  unfold nearbyIntegerGerm
+  rw [← map_zsmul, ← map_zsmul, smul_eq_mul, mul_one]
+
+/-- The germ at `y` of a nearby global section is the integer germ of its coordinate. -/
+private theorem germ_eq_nearbyIntegerGerm (ℓ : ℤ) (i : Fin 3) (y : CompactBase)
+    (x : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (i.val + 1))).obj.obj (op ⊤)) :
+    ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (i.val + 1))).presheaf.germ
+      ⊤ y (by trivial) x = nearbyIntegerGerm ℓ i y (nearbyGlobalCoordinate ℓ i x) := by
+  unfold nearbyIntegerGerm
+  rw [AddEquiv.symm_apply_apply]
+
+/-- The stalk at a cone point of the image of a nearby section of coordinate `n` is
+`n [g_b]`. -/
+private theorem germ_quotientSectionMap (ℓ : ℤ) (b : Fin 2) (j : Fin 2)
+    (x : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (b.val + 1))).obj.obj (op ⊤)) :
+    (cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.germ ⊤ (finiteBasePoint j) (by trivial)
+        (quotientSectionMap ℓ b x) =
+      nearbyGlobalCoordinate ℓ b.castSucc x • finiteCokernelGenerator ℓ b j := by
+  obtain ⟨n, rfl⟩ : ∃ n, x = (nearbyGlobalCoordinate ℓ b.castSucc).symm n :=
+    ⟨_, (AddEquiv.symm_apply_apply _ x).symm⟩
+  rw [AddEquiv.apply_symm_apply]
+  have h := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ (finiteBasePoint j) (by trivial)
+    (cokernel.π (restrictionUnit ℓ (b.val + 1))).hom ((nearbyGlobalCoordinate ℓ b.castSucc).symm n)
+  refine h.symm.trans ?_
+  change ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} (finiteBasePoint j)).map
+    (cokernel.π (restrictionUnit ℓ (b.val + 1))).hom)
+      (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) n) = _
+  rw [nearbyIntegerGerm_zsmul]
+  exact map_zsmul _ n _
+
+/-- In the full coordinate, a nearby section of coordinate `n` maps to `(n mod o₀, n mod o₁)`
+(textbook P020a: `n γ ↦ (n mod 3, n mod 4)`, `n q ↦ n mod 2`). -/
+theorem fullFiniteCokernelCoordinate_value (ℓ : ℤ) (b : Fin 2)
+    (N04c : ∀ j : Fin 2, Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : ∀ j : Fin 2, addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j)
+    (N05a : ∀ y : CompactBase, y ≠ finiteBasePoint 0 → y ≠ finiteBasePoint 1 →
+      IsZero ((cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.stalk y))
+    (x : ((TopCat.Sheaf.OpenRestriction.nearbyExtension regularOpen).obj (directImage ℓ (b.val + 1))).obj.obj (op ⊤)) :
+    fullFiniteCokernelCoordinate ℓ b N04c N04d N05a (quotientSectionMap ℓ b x) =
+      ((nearbyGlobalCoordinate ℓ b.castSucc x : ZMod (finiteCokernelOrder b 0)),
+       (nearbyGlobalCoordinate ℓ b.castSucc x : ZMod (finiteCokernelOrder b 1))) := by
+  unfold fullFiniteCokernelCoordinate
+  dsimp only
+  refine (TopCat.Sheaf.FiniteSupport.globalSectionsEquivOfStalkwiseSkyscraperBiprod_apply
+    _ _ _ _ _ _ _ _).trans ?_
+  simp only [ConcreteCategory.comp_apply]
+  rw [germ_quotientSectionMap, germ_quotientSectionMap]
+  exact Prod.ext (finiteCokernelCoordinate_generator ℓ b 0 (N04c 0) (N04d 0) _)
+    (finiteCokernelCoordinate_generator ℓ b 1 (N04c 1) (N04d 1) _)
+
+/-- The map `Γ(B, j_* L_b) → Γ(B, Q_b)` is onto, from the stalk data: `n ↦ (n mod 3, n mod 4)`
+is onto by the Chinese remainder theorem, `n ↦ (0, n mod 2)` directly (textbook P020a). -/
+theorem quotientSectionMap_surjective_from_stalks (ℓ : ℤ) (b : Fin 2)
+    (N04c : ∀ j : Fin 2, Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j)
+    (N04d : ∀ j : Fin 2, addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j)
+    (N05a : ∀ y : CompactBase, y ≠ finiteBasePoint 0 → y ≠ finiteBasePoint 1 →
+      IsZero ((cokernel (restrictionUnit ℓ (b.val + 1))).presheaf.stalk y)) :
+    Function.Surjective (quotientSectionMap ℓ b) := by
+  have hcoord := fullFiniteCokernelCoordinate_value ℓ b N04c N04d N05a
+  have hint : Function.Surjective (fun n : ℤ =>
+      ((n : ZMod (finiteCokernelOrder b 0)), (n : ZMod (finiteCokernelOrder b 1)))) := by
+    fin_cases b
+    · show Function.Surjective (fun n : ℤ => ((n : ZMod 3), (n : ZMod 4)))
+      exact intCast_three_four_surjective
+    · show Function.Surjective (fun n : ℤ => ((n : ZMod 1), (n : ZMod 2)))
+      intro p
+      refine ⟨(p.2.val : ℤ), Prod.ext (Subsingleton.elim _ _) ?_⟩
+      simp
+  intro t
+  obtain ⟨n, hn⟩ := hint (fullFiniteCokernelCoordinate ℓ b N04c N04d N05a t)
+  refine ⟨(nearbyGlobalCoordinate ℓ b.castSucc).symm n,
+    (fullFiniteCokernelCoordinate ℓ b N04c N04d N05a).injective ?_⟩
+  rw [hcoord, AddEquiv.apply_symm_apply]
+  exact hn
+
+/-- The degree-two full coordinate `Γ(B, Q₂) ≃ ℤ/2`, the order-three stalk being zero. -/
+def fullDegreeTwoCokernelCoordinate (ℓ : ℤ)
+    (N04c : ∀ j : Fin 2, Nat.card (finiteCokernelStalk ℓ 1 j) = finiteCokernelOrder 1 j)
+    (N04d : ∀ j : Fin 2, addOrderOf (finiteCokernelGenerator ℓ 1 j) = finiteCokernelOrder 1 j)
+    (N05a : ∀ y : CompactBase, y ≠ finiteBasePoint 0 → y ≠ finiteBasePoint 1 →
+      IsZero ((cokernel (restrictionUnit ℓ 2)).presheaf.stalk y)) :
+    (cokernel (restrictionUnit ℓ 2)).obj.obj (op ⊤) ≃+ ZMod 2 := by
+  let e : (cokernel (restrictionUnit ℓ 2)).obj.obj (op ⊤) ≃+ (ZMod 1 × ZMod 2) := fullFiniteCokernelCoordinate ℓ 1 N04c N04d N05a
+  exact { toFun := fun x => (e x).2
+          invFun := fun z => e.symm (0, z)
+          left_inv := by
+            intro x
+            apply e.injective
+            rw [e.apply_symm_apply]
+            apply Prod.ext
+            · exact Subsingleton.elim _ _
+            · rfl
+          right_inv := by intro x; simp
+          map_add' := by intros; rw [map_add]; rfl }
+
+/-- The stalk `(Q_b)_{p_j}` is the quotient `B / P(A)` of the model square (F):
+`ν ∘ (stalk of ρ_b) = P ∘ e` with bijective `e`, `ν`. -/
+def finiteCokernelModelEquiv (ℓ : ℤ) (b : Fin 2) (j : Fin 2) (A B : AddCommGrpCat.{0})
+    (e : (directImage ℓ (b.val + 1)).presheaf.stalk (finiteBasePoint j) ≃+ A)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (b.val + 1)) (finiteBasePoint j) ≃+ B)
+    (P : A →+ B)
+    (h : ∀ z, ν (stalkUnit ℓ (b.val + 1) (finiteBasePoint j) z) = P (e z)) : finiteCokernelStalk ℓ b j ≃+ (B ⧸ P.range) := by
+  let eIso : (directImage ℓ (b.val + 1)).presheaf.stalk (finiteBasePoint j) ≅ A := e.toAddCommGrpIso
+  let νIso : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (b.val + 1)) (finiteBasePoint j) ≅ B := ν.toAddCommGrpIso
+  have w : stalkUnit ℓ (b.val + 1) (finiteBasePoint j) ≫ νIso.hom =
+      eIso.hom ≫ AddCommGrpCat.ofHom P := by
+    ext z
+    exact h z
+  exact ((TopCat.Sheaf.stalkCokernelIso (restrictionUnit ℓ (b.val + 1)) (finiteBasePoint j)) ≪≫
+    cokernel.mapIso (stalkUnit ℓ (b.val + 1) (finiteBasePoint j))
+      (AddCommGrpCat.ofHom P) eIso νIso w ≪≫
+    AddCommGrpCat.cokernelIsoQuotient (AddCommGrpCat.ofHom P)).addCommGroupIsoToAddEquiv
+
+/-- The model quotient sends the marked generator to the class of the marked nearby germ. -/
+theorem finiteCokernelModelEquiv_generator (ℓ : ℤ) (b : Fin 2) (j : Fin 2) (A B : AddCommGrpCat.{0})
+    (e : (directImage ℓ (b.val + 1)).presheaf.stalk (finiteBasePoint j) ≃+ A)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (b.val + 1)) (finiteBasePoint j) ≃+ B)
+    (P : A →+ B)
+    (h : ∀ z, ν (stalkUnit ℓ (b.val + 1) (finiteBasePoint j) z) = P (e z)) :
+    finiteCokernelModelEquiv ℓ b j A B e ν P h (finiteCokernelGenerator ℓ b j) =
+      QuotientAddGroup.mk (ν (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) 1)) := by
+  have h₁ := ConcreteCategory.congr_hom (TopCat.Sheaf.stalk_cokernelπ_comp_stalkCokernelIso_hom
+    (restrictionUnit ℓ (b.val + 1)) (finiteBasePoint j))
+    (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) 1)
+  have h₂ : (TopCat.Sheaf.stalkCokernelIso (restrictionUnit ℓ (b.val + 1)) (finiteBasePoint j)).hom
+      (finiteCokernelGenerator ℓ b j) =
+      cokernel.π (stalkUnit ℓ (b.val + 1) (finiteBasePoint j))
+        (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) 1) := h₁
+  show (AddCommGrpCat.cokernelIsoQuotient (AddCommGrpCat.ofHom P)).hom
+    ((cokernel.map (stalkUnit ℓ (b.val + 1) (finiteBasePoint j)) (AddCommGrpCat.ofHom P)
+        e.toAddCommGrpIso.hom ν.toAddCommGrpIso.hom (by ext z; exact h z))
+      ((TopCat.Sheaf.stalkCokernelIso (restrictionUnit ℓ (b.val + 1)) (finiteBasePoint j)).hom
+        (finiteCokernelGenerator ℓ b j))) = _
+  rw [h₂]
+  erw [cokernel.π_desc_apply]
+  exact cokernel.π_desc_apply (AddCommGrpCat.ofHom P) _ _ _
+
+/-- The order of the model quotient and of the class of the marked germ transport to the stalk
+of `Q_b` and its marked generator. -/
+theorem finiteCokernel_card_order_from_model (ℓ : ℤ) (b : Fin 2) (j : Fin 2) (A B : AddCommGrpCat.{0})
+    (e : (directImage ℓ (b.val + 1)).presheaf.stalk (finiteBasePoint j) ≃+ A)
+    (ν : TopCat.Sheaf.OpenRestriction.nearbySectionsStalk regularOpen
+      (directImage ℓ (b.val + 1)) (finiteBasePoint j) ≃+ B)
+    (P : A →+ B)
+    (h : ∀ z, ν (stalkUnit ℓ (b.val + 1) (finiteBasePoint j) z) = P (e z))
+    (Cone_N35_card : Nat.card (B ⧸ P.range) = finiteCokernelOrder b j)
+    (Cone_N35_N48_order : addOrderOf (QuotientAddGroup.mk
+      (ν (nearbyIntegerGerm ℓ b.castSucc (finiteBasePoint j) 1)) : B ⧸ P.range) = finiteCokernelOrder b j) :
+    Nat.card (finiteCokernelStalk ℓ b j) = finiteCokernelOrder b j ∧
+      addOrderOf (finiteCokernelGenerator ℓ b j) = finiteCokernelOrder b j := by
+  let E := finiteCokernelModelEquiv ℓ b j A B e ν P h
+  refine ⟨(Nat.card_congr E.toEquiv).trans Cone_N35_card, ?_⟩
+  rw [← Cone_N35_N48_order, ← finiteCokernelModelEquiv_generator ℓ b j A B e ν P h]
+  exact (AddEquiv.addOrderOf_eq E _).symm
+
+end Center.Native.ForwardPage

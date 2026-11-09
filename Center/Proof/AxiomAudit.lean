@@ -235,6 +235,7 @@ import Center.Native.ForwardPageGeometry
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
 import Center.Native.ForwardSections
+import Center.Native.ForwardMiddle
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6489,3 +6490,36 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.sourcePageClass
 #check @Center.Native.ForwardPage.sectionsAtZero
 #print axioms Center.Native.ForwardPage.sectionsAtZero
+/-! ## `Center.Native.ForwardMiddle` (forward-page N13) -/
+#check @Center.Native.ForwardPage.quotientSectionMap
+#print axioms Center.Native.ForwardPage.quotientSectionMap
+#check @Center.Native.ForwardPage.fullFiniteQuotient_surjective
+#print axioms Center.Native.ForwardPage.fullFiniteQuotient_surjective
+#check @Center.Native.ForwardPage.finiteCokernelStalk
+#print axioms Center.Native.ForwardPage.finiteCokernelStalk
+#check @Center.Native.ForwardPage.finiteCokernelGenerator
+#print axioms Center.Native.ForwardPage.finiteCokernelGenerator
+#check @Center.Native.ForwardPage.finiteCokernelOrder
+#print axioms Center.Native.ForwardPage.finiteCokernelOrder
+#check @Center.Native.ForwardPage.finiteCokernelGenerator_generates
+#print axioms Center.Native.ForwardPage.finiteCokernelGenerator_generates
+#check @Center.Native.ForwardPage.finiteCokernelCoordinate
+#print axioms Center.Native.ForwardPage.finiteCokernelCoordinate
+#check @Center.Native.ForwardPage.finiteCokernelCoordinate_generator
+#print axioms Center.Native.ForwardPage.finiteCokernelCoordinate_generator
+#check @Center.Native.ForwardPage.finiteCokernel_supported
+#print axioms Center.Native.ForwardPage.finiteCokernel_supported
+#check @Center.Native.ForwardPage.fullFiniteCokernelCoordinate
+#print axioms Center.Native.ForwardPage.fullFiniteCokernelCoordinate
+#check @Center.Native.ForwardPage.fullFiniteCokernelCoordinate_value
+#print axioms Center.Native.ForwardPage.fullFiniteCokernelCoordinate_value
+#check @Center.Native.ForwardPage.quotientSectionMap_surjective_from_stalks
+#print axioms Center.Native.ForwardPage.quotientSectionMap_surjective_from_stalks
+#check @Center.Native.ForwardPage.fullDegreeTwoCokernelCoordinate
+#print axioms Center.Native.ForwardPage.fullDegreeTwoCokernelCoordinate
+#check @Center.Native.ForwardPage.finiteCokernelModelEquiv
+#print axioms Center.Native.ForwardPage.finiteCokernelModelEquiv
+#check @Center.Native.ForwardPage.finiteCokernelModelEquiv_generator
+#print axioms Center.Native.ForwardPage.finiteCokernelModelEquiv_generator
+#check @Center.Native.ForwardPage.finiteCokernel_card_order_from_model
+#print axioms Center.Native.ForwardPage.finiteCokernel_card_order_from_model
