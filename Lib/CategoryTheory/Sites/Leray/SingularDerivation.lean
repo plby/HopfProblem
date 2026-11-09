@@ -47,7 +47,7 @@ section Helpers
 variable {X Y : TopCat.{0}} (f : X ⟶ Y) (q : ℕ)
 
 /-- Pullback along a refinement preserves cochains of singular cocycles. -/
-private theorem refine_isVerticalCocycle {ι κ : Type} {U : ι → Opens Y} {V : κ → Opens Y}
+theorem refine_isVerticalCocycle {ι κ : Type} {U : ι → Opens Y} {V : κ → Opens Y}
     (ρ : TopologicalSpace.OpenCover.Refinement V U) {a b : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0) :
@@ -110,7 +110,7 @@ private theorem verticalClass_eq_of_sub {ι : Type} {U : ι → Opens Y} {a : �
 
 /-- In degree zero, two full Čech cocycles with the same class in the refinement limit agree
 after a refinement. -/
-private theorem exists_refine_eq_of_classToRefined_eq {P : TopCat.Presheaf AddCommGrpCat.{0} Y}
+theorem exists_refine_eq_of_classToRefined_eq {P : TopCat.Presheaf AddCommGrpCat.{0} Y}
     {U : TopologicalSpace.OpenCover.SetOpenCover Y}
     (a b : TopologicalSpace.OpenCover.FullCech.cochains U.family P 0)
     (ha : TopologicalSpace.OpenCover.FullCech.differential U.family P 0 a = 0)

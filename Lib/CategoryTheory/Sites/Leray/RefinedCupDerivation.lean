@@ -38,14 +38,15 @@ section Transport
 variable {X Y : TopCat.{0}} (f : X ⟶ Y) {ι : Type} (U : ι → Opens Y)
 
 /-- Transport of full Čech cochains of singular cochains along equalities of both degrees. -/
-private def castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
+def castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n') a' := by
   subst ha
   subst hn
   exact x
 
-private theorem cast_eq_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
+/-- A transport along an equality of types of cochains is the transport along the degrees. -/
+theorem cast_eq_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
     (H : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a =
       TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n') a')
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
@@ -54,31 +55,36 @@ private theorem cast_eq_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
   subst hn
   rfl
 
-private theorem castC_rfl {a n : ℕ}
+/-- Transport along reflexivity is the identity. -/
+theorem castC_rfl {a n : ℕ}
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     castC f U (rfl : a = a) (rfl : n = n) x = x :=
   rfl
 
-private theorem castC_castC {a a' a'' n n' n'' : ℕ} (ha : a = a') (hn : n = n') (ha' : a' = a'')
+/-- Two successive transports are one transport. -/
+theorem castC_castC {a a' a'' n n' n'' : ℕ} (ha : a = a') (hn : n = n') (ha' : a' = a'')
     (hn' : n' = n'')
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     castC f U ha' hn' (castC f U ha hn x) = castC f U (ha.trans ha') (hn.trans hn') x := by
   subst ha ha' hn hn'
   rfl
 
-private theorem castC_add {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
+/-- Transport is additive. -/
+theorem castC_add {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
     (x y : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     castC f U ha hn (x + y) = castC f U ha hn x + castC f U ha hn y := by
   subst ha hn
   rfl
 
-private theorem castC_smul {a a' n n' : ℕ} (ha : a = a') (hn : n = n') (k : ℤ)
+/-- Transport commutes with integer multiples. -/
+theorem castC_smul {a a' n n' : ℕ} (ha : a = a') (hn : n = n') (k : ℤ)
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     castC f U ha hn (k • x) = k • castC f U ha hn x := by
   subst ha hn
   rfl
 
-private theorem differential_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
+/-- Transport commutes with the Čech differential. -/
+theorem differential_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     TopologicalSpace.OpenCover.FullCech.differential U ((singularPresheafComplex f).X n') a'
         (castC f U ha hn x) =
@@ -87,7 +93,8 @@ private theorem differential_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
   subst ha hn
   rfl
 
-private theorem coefficientMap_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
+/-- Transport commutes with the vertical differential. -/
+theorem coefficientMap_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
     (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
     TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d n' (n' + 1)) a'
         (castC f U ha hn x) =
@@ -96,7 +103,8 @@ private theorem coefficientMap_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n
   subst ha hn
   rfl
 
-private theorem cechCupTo_eq_castC (a b c d e g : ℕ) (ha : a + c = e) (hb : b + d = g)
+/-- The signed cup product into a prescribed bidegree is the transported signed cup product. -/
+theorem cechCupTo_eq_castC (a b c d e g : ℕ) (ha : a + c = e) (hb : b + d = g)
     (u : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (v : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X d) c) :
     cechCupTo f U a b c d e g ha hb u v = castC f U ha hb (cechCup f U a b c d u v) := by

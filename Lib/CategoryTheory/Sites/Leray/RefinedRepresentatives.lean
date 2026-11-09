@@ -67,7 +67,7 @@ theorem iCycles_app_injective (n : ℕ) (V : Opens Y) :
     ((_root_.CategoryTheory.Sheaf.Leray.presheafEvaluation (X := Y) V).map_mono (K.iCycles n))
 
 /-- On sections, the projection from cycles to homology is surjective. -/
-private theorem homologyπ_app_surjective (n : ℕ) (V : Opens Y) :
+theorem homologyπ_app_surjective (n : ℕ) (V : Opens Y) :
     Function.Surjective ((K.homologyπ n).app (op V)) := by
   have := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteColimits (X := Y) V
   exact (AddCommGrpCat.epi_iff_surjective _).1
@@ -172,7 +172,7 @@ theorem verticalClass_eq_of {a b : ℕ}
   exact (verticalClass_component f U a b z hz i w hw).trans hwc
 
 /-- The vertical class is compatible with the Čech differential. -/
-private theorem verticalClass_differential {a b : ℕ}
+theorem verticalClass_differential {a b : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0)
     (hz' : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) (a + 1)
@@ -221,7 +221,7 @@ theorem verticalClass_refine {κ : Type} {V : κ → Opens Y}
     rfl
 
 /-- The vertical class of a vertical boundary in positive degree vanishes. -/
-private theorem verticalClass_boundary {a m : ℕ}
+theorem verticalClass_boundary {a m : ℕ}
     (t : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X m) a)
     (ht : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d (m + 1) (m + 1 + 1)) a
       (TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d m (m + 1)) a t) = 0) :
@@ -250,7 +250,7 @@ theorem verticalClass_congr {a b : ℕ}
   rfl
 
 /-- The vertical class of the zero cochain vanishes. -/
-private theorem verticalClass_zero {a b : ℕ}
+theorem verticalClass_zero {a b : ℕ}
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a 0 = 0) :
     verticalClass f U a b 0 hz = 0 := by
   apply verticalClass_eq_of
@@ -259,7 +259,7 @@ private theorem verticalClass_zero {a b : ℕ}
 
 /-- The Čech differential of a cochain of singular cocycles is a cochain of singular
 cocycles. -/
-private theorem coefficientMap_d_differential {a b : ℕ}
+theorem coefficientMap_d_differential {a b : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
     (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) a z = 0) :
     TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d b (b + 1)) (a + 1)
@@ -267,7 +267,7 @@ private theorem coefficientMap_d_differential {a b : ℕ}
   rw [TopologicalSpace.OpenCover.FullCech.coefficientMap_differential, hz, map_zero]
 
 /-- The coefficient map of the vertical differential of a vertical differential vanishes. -/
-private theorem coefficientMap_d_d {a m : ℕ}
+theorem coefficientMap_d_d {a m : ℕ}
     (t : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X m) a) :
     TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d (m + 1) (m + 1 + 1)) a
       (TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d m (m + 1)) a t) = 0 := by
@@ -278,7 +278,7 @@ end VerticalClassMore
 
 /-- The class in the refinement limit of a full cocycle, pushed along a change of coefficients,
 is the class of the pushed cocycle. -/
-private theorem classToRefined_coefficientMap {Y : TopCat.{0}}
+theorem classToRefined_coefficientMap {Y : TopCat.{0}}
     {P Q : TopCat.Presheaf AddCommGrpCat.{0} Y} (η : P ⟶ Q)
     (U : TopologicalSpace.OpenCover.SetOpenCover Y) (a : ℕ)
     (z : TopologicalSpace.OpenCover.FullCech.cochains U.family P a)
@@ -323,14 +323,14 @@ theorem representative_isCocycle (r : RefinedRepresentative f q) :
 
 /-- The Čech differential of the second lift of a refined representative is a cochain of singular
 cocycles. -/
-private theorem representative_boundary_closed (r : RefinedRepresentative f q) :
+theorem representative_boundary_closed (r : RefinedRepresentative f q) :
     TopologicalSpace.OpenCover.FullCech.coefficientMap r.1.family ((singularPresheafComplex f).d q (q + 1)) 2
       (TopologicalSpace.OpenCover.FullCech.differential r.1.family ((singularPresheafComplex f).X q) 1 r.2.val.2) = 0 := by
   rw [TopologicalSpace.OpenCover.FullCech.coefficientMap_differential, ← r.2.property.2,
     TopologicalSpace.OpenCover.FullCech.differential_differential]
 
 /-- The vertical class of the Čech differential of the second lift is a Čech cocycle. -/
-private theorem representative_obstruction_isCocycle (r : RefinedRepresentative f q) :
+theorem representative_obstruction_isCocycle (r : RefinedRepresentative f q) :
     TopologicalSpace.OpenCover.FullCech.differential r.1.family (preCohomology f q) 2
       (verticalClass f r.1.family 2 q
         (TopologicalSpace.OpenCover.FullCech.differential r.1.family ((singularPresheafComplex f).X q) 1 r.2.val.2)
@@ -416,7 +416,7 @@ theorem representativeClass_surjective {X Y : TopCat.{0}} (f : X ⟶ Y) [Compact
 set_option backward.isDefEq.respectTransparency false in
 /-- For a left homology data preserved by a functor, the homology projection of the mapped short
 complex is the mapped homology projection, under the identifications given by the data. -/
-private theorem homologyπ_map_homologyIso_hom {C D : Type*} [Category C] [Category D]
+theorem homologyπ_map_homologyIso_hom {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] (S : ShortComplex C) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     (hl : S.LeftHomologyData) :
     (S.map F).homologyπ ≫ ((hl.map F).homologyIso ≪≫ F.mapIso hl.homologyIso.symm).hom =
@@ -429,7 +429,7 @@ private theorem homologyπ_map_homologyIso_hom {C D : Type*} [Category C] [Categ
 
 /-- For a functor preserving homology, the homology projection of the mapped short complex is
 the mapped homology projection, under the canonical identifications. -/
-private theorem homologyπ_mapHomologyIso_hom {C D : Type*} [Category C] [Category D]
+theorem homologyπ_mapHomologyIso_hom {C D : Type*} [Category C] [Category D]
     [Abelian C] [Abelian D] (S : ShortComplex C) (F : C ⥤ D) [F.Additive] [F.PreservesHomology] :
     (S.map F).homologyπ ≫ (S.mapHomologyIso F).hom = (S.mapCyclesIso F).hom ≫ F.map S.homologyπ := by
   rw [ShortComplex.LeftHomologyData.mapHomologyIso_eq S.leftHomologyData F,

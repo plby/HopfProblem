@@ -446,7 +446,7 @@ private theorem singularHomologySheafUnit_comp_homologySheafComparison {X Y : To
         rw [← Category.assoc, ← nat, Category.assoc]
         rfl
 
-section Private
+section TwoExtensions
 variable {Y : TopCat.{0}}
 
 /-- A chain map induces a map between the canonical four-term homology sequences
@@ -465,7 +465,7 @@ private def homologyTwoStepResolutionMap {K L : CochainComplex (TopCat.Sheaf Add
   comm_g := (HomologicalComplex.homologyπ_naturality φ (n + 1)).symm
 
 /-- The Čech-to-Ext comparison commutes with change of coefficients along a map of sheaves. -/
-private theorem cechCohomologyToExt_coefficientMap [CompactSpace Y] [T2Space Y]
+theorem cechCohomologyToExt_coefficientMap [CompactSpace Y] [T2Space Y]
     {F G : TopCat.Sheaf AddCommGrpCat.{0} Y} (θ : F ⟶ G) (a : ℕ)
     (x : TopologicalSpace.OpenCover.SetOpenCover.cechCohomology (A := AddCommGrpCat.{0}) F.obj a) :
     (((TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyToExt Y).app a).app G)
@@ -508,7 +508,7 @@ private theorem resolutionTransgression_comparison {X : TopCat.{0}} (f : X ⟶ Y
   rw [Abelian.Ext.comp_assoc_of_third_deg_zero, Abelian.Ext.mk₀_comp_mk₀]
   rfl
 
-end Private
+end TwoExtensions
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Equation (K): the page-two comparison carries the singular two-lift map to the resolution

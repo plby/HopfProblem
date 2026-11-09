@@ -507,10 +507,13 @@ node). A line under Done without a hash is the commit that carries it.
 - N21 B-N21-2 (`Lib/CategoryTheory/Sites/Leray/SingularDerivation.lean`, new, registered, 9/9) — N21 complete (16/16); seven
   generic helpers of `RefinedRepresentatives.lean` made public for it (see receipt): 38175841
 - N21a (B-N21a, `Lib/CategoryTheory/Sites/Leray/RefinedCupDerivation.lean`, new, registered, 1/1): e0bc8b1c
+- N21b (B-N21b, `Lib/CategoryTheory/Sites/Leray/MultiplicativeD2.lean`, new, registered, 13/13; generic helpers of
+  `RefinedRepresentatives`, `SingularDerivation`, `RefinedCupDerivation`, `SingularCechCup`, `SingularComparison` made
+  public for it, see receipt)
 ## In progress
-- N21b (`Lib/CategoryTheory/Sites/Leray/MultiplicativeD2.lean`, new)
-## Next
 - final gate, receipt
+## Next
+- coordinator: review; N22a back to Stage 5 (below)
 ## Blocked
 - N22a RETURNED to Stage 5 (boundary B-N22a stopped, nothing committed): `markedCharacterClasses_edge` (and hence
   `markedCharacterClasses_edge_from_fibreMarkings`) needs the regular-fibre evaluation of the singular edge, i.e. for a

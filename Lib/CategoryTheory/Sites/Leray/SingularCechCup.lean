@@ -390,7 +390,7 @@ private theorem map_tuple_congr {Y : TopCat.{0}} {ι : Type} (U : ι → Opens Y
 
 /-- A cast of full Čech cochains along an equality of Čech degrees acts by reindexing and
 restriction. -/
-private theorem cochains_cast_cech_apply {Y : TopCat.{0}} {ι : Type} (U : ι → Opens Y)
+theorem cochains_cast_cech_apply {Y : TopCat.{0}} {ι : Type} (U : ι → Opens Y)
     (P : TopCat.Presheaf AddCommGrpCat.{0} Y) {n m : ℕ} (h : n = m)
     (H : _root_.TopologicalSpace.OpenCover.FullCech.cochains U P n =
       _root_.TopologicalSpace.OpenCover.FullCech.cochains U P m)
@@ -898,7 +898,7 @@ private theorem existsUnique_sheafBilinear {Y : TopCat.{u}} {P Q : TopCat.Preshe
 
 
 /-- The sectionwise cup product commutes with restriction. -/
-private theorem preCohomologyCup_map {X Y : TopCat.{0}} (f : X ⟶ Y) (b d : ℕ) {U V : Opens Y} (i : V ⟶ U)
+theorem preCohomologyCup_map {X Y : TopCat.{0}} (f : X ⟶ Y) (b d : ℕ) {U V : Opens Y} (i : V ⟶ U)
     (x : (preCohomology f b).obj (op U)) (y : (preCohomology f d).obj (op U)) :
     (preCohomology f (b + d)).map i.op (preCohomologyCup f b d U x y) =
       preCohomologyCup f b d V ((preCohomology f b).map i.op x) ((preCohomology f d).map i.op y) := by

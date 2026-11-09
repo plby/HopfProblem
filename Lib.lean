@@ -1052,6 +1052,7 @@ import Lib.CategoryTheory.Sites.Leray.SingularCup
 import Lib.CategoryTheory.Sites.Leray.RefinedRepresentatives
 import Lib.CategoryTheory.Sites.Leray.SingularDerivation
 import Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
+import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 
 /-!
 # Reusable V10 Section 6 library

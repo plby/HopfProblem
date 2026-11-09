@@ -19614,3 +19614,30 @@ is an evidence command rather than library content.
 /-! forward-page N21a -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.filtrationTwo_derivation
+/-! forward-page N21b -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.PageRepresentative
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.PageRepresentative
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass_surjective
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeClass_surjective
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct_congr
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.pageRepresentativeProduct_congr
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_eq_transport
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_eq_transport
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_representatives
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_representatives
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_common_refinement
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPageProduct_common_refinement
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section
