@@ -9,6 +9,7 @@ import Center.Native.HomologyTopology
 import Lib.CategoryTheory.Sites.Leray.ResolutionAbutment
 import Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
+import Center.Native.HomologyApplication
 
 /-!
 # The homology receipts of the native zero member
@@ -86,5 +87,85 @@ theorem nativeFourCapSurjections :
   letI := nativeEuclideanChart
   PoincareDuality.fourCapSurjections_of_isPoincareDuality nativeOrientation_zero
     (PoincareDuality.isPoincareDuality (by norm_num) nativeOrientation_zero)
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The degree-zero and upper direct images at framing zero (textbook P017, P022) -/
+
+/-- The degree-zero unit `ℤ_B → F₀` is an isomorphism at framing zero. -/
+theorem degreeZeroUnit_zero_isIso : IsIso (ForwardPage.degreeZeroUnit 0) :=
+  ForwardPage.degreeZeroUnit_isIso 0 projectionTopology_zero
+
+/-- `Hⁿ(T⁴; ℤ) = 0` for `n > 4`. -/
+private theorem torusCohomology_subsingleton (n : ℕ) (hn : 4 < n + 1) :
+    Subsingleton (TorusCohomology (n + 1)) := by
+  have : Subsingleton (TorusHomology (n + 1)) :=
+    PeriodTorusHigherHomology.productTorus_homology_subsingleton_of_lt hn
+  have : Subsingleton (Module.Dual ℤ (TorusHomology (n + 1))) :=
+    ⟨fun f g => LinearMap.ext fun x => by rw [Subsingleton.elim x 0, map_zero, map_zero]⟩
+  exact (torusCohomologyDual n).injective.subsingleton
+
+/-- `F_b = 0` for `b > 4` at framing zero: its stalks vanish on the regular locus (torus fibres), at
+the two cone points and at the cusp. -/
+theorem directImage_zero_isZero_above_four (b : ℕ) (hb : 4 < b) :
+    IsZero (ForwardPage.directImage 0 b) := by
+  obtain ⟨n, rfl⟩ : ∃ n, b = n + 1 := ⟨b - 1, by omega⟩
+  apply ForwardPage.directImage_isZero_above_four 0 (n + 1) hb
+  · intro y
+    obtain ⟨z, rfl⟩ := isQuotientCoveringMap_regularMkOpen.surjective y
+    have := torusCohomology_subsingleton n hb
+    have hS := stalkMap_isIso 0 n z
+    exact (AddCommGrpCat.isZero_of_subsingleton
+      (AddCommGrpCat.of (TorusCohomology (n + 1)))).of_iso
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (ForwardPage.directImage 0 (n + 1))
+        (regularMkOpen z)) ≪≫ asIso (stalkMap 0 n z))
+  · intro y hy hc
+    obtain ⟨j, rfl⟩ := (nativePuncturedBaseData.2.2 y).1 hy
+    fin_cases j
+    · exact absurd rfl hc
+    · exact @AddCommGrpCat.isZero_of_subsingleton _ (finiteStalk_zero_above_four 0 (n + 1) hb)
+    · exact @AddCommGrpCat.isZero_of_subsingleton _ (finiteStalk_zero_above_four 1 (n + 1) hb)
+  · have := cuspStalk_zero_above_four (n + 1) hb
+    exact AddCommGrpCat.isZero_of_subsingleton _
+
+private theorem compactBase_pathConnectedSpace' : PathConnectedSpace CompactBase := by
+  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+    rw [← Module.finrank_eq_rank, finrank_euclideanSpace, Fintype.card_fin]
+    norm_num
+  have : PathConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere hrank 0 zero_le_one)
+  exact compactBaseHomeomorphSphere.symm.surjective.pathConnectedSpace
+    compactBaseHomeomorphSphere.symm.continuous
+
+/-- `H¹(B; ℤ) = H¹(S²; ℤ) = 0`. -/
+private theorem baseUnitSheaf_cohomologyOne_subsingleton' :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} baseUnitSheaf 1) := by
+  have := compactBase_pathConnectedSpace'
+  let _ : Module.Free ℤ ((AlgebraicTopology.SingularCochains.chains CompactBase).homology 0) :=
+    Module.Free.of_equiv (SingularHomology.connectedHomologyZeroEquiv CompactBase).symm
+  let _ : Module.Projective ℤ ((AlgebraicTopology.SingularCochains.chains CompactBase).homology 0) :=
+    Module.Projective.of_free
+  exact (TopCat.SingularCochainSheaf.constantSheafCohomology_subsingleton_iff_singular
+    CompactBaseCat IntegralCoefficients compactBase_locallyContractibleSpace 0).mpr
+    (AlgebraicTopology.SingularCochains.uliftIntCohomology_subsingleton_of_projective_of_homology
+      CompactBase 0 baseHomologyOne_subsingleton)
+
+/-- `E₂^{1,0} = H¹(B, F₀) = 0` at framing zero. -/
+theorem middleZero_zero :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 0) 1) := by
+  have := degreeZeroUnit_zero_isIso
+  have := baseUnitSheaf_cohomologyOne_subsingleton'
+  let e := asIso (ForwardPage.degreeZeroUnit 0)
+  refine ⟨fun x y => ?_⟩
+  have hback : ∀ t : CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 0) 1,
+      t = CategoryTheory.Sheaf.H.map e.hom 1 (CategoryTheory.Sheaf.H.map e.inv 1 t) := by
+    intro t
+    have h := CategoryTheory.Sheaf.H.map_comp_apply (n := 1) e.inv e.hom t
+    erw [e.inv_hom_id, CategoryTheory.Sheaf.H.map_id_apply] at h
+    exact h
+  rw [hback x, hback y, Subsingleton.elim (CategoryTheory.Sheaf.H.map e.inv 1 x)
+    (CategoryTheory.Sheaf.H.map e.inv 1 y)]
 
 end Center.Native.Homology

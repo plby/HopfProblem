@@ -6842,3 +6842,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.cuspIntegerGerm_zero
 #check @Center.Native.Homology.cuspIntegerGerm_zero_injective
 #print axioms Center.Native.Homology.cuspIntegerGerm_zero_injective
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N15) -/
+#check @Center.Native.Homology.degreeZeroUnit_zero_isIso
+#print axioms Center.Native.Homology.degreeZeroUnit_zero_isIso
+#check @Center.Native.Homology.directImage_zero_isZero_above_four
+#print axioms Center.Native.Homology.directImage_zero_isZero_above_four
+#check @Center.Native.Homology.middleZero_zero
+#print axioms Center.Native.Homology.middleZero_zero

@@ -187,11 +187,18 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   `index_N35_*`, `line_intersection_N18e/f/g` and `cohomology_vanishing_N11` supply the rest; the
   cokernel coordinate is `ZMod.lift` of the integer-germ classes (kernel by the line image,
   bijective by the cokernel order).
-- Done: H11 (N14a) — the nine cusp outputs at framing zero (this commit). Import
+- Done: H11 (N14a) — the nine cusp outputs at framing zero (517e0010). Import
   `Center.Native.CuspFibre.NearbyUnit` added (record module). Route: the comparison of the nearby
   extensions of `B°` and `B ∖ {∞}` (bijective on neighbourhoods avoiding the cone points), the CF
   `nativeStalkEquivAll`, `nativeNearbyCoordinates`, `nativeNearbyUnit_eq_specialization`,
   `nativeSpecialization`; vanishing above four from `fibreCohomologyCoordinates` (rank 0); the
   germ of coordinate 1 is nonzero because a regular section vanishing near the cusp (a radial
   punctured disc of N09ay) vanishes on the connected regular locus.
-- Next: H12 (N15).
+- Done: H12 (N15) — \`degreeZeroUnit_zero_isIso\`, \`directImage_zero_isZero_above_four\`,
+  \`middleZero_zero\` (this commit), in Center/Native/HomologyReceipts.lean (import of
+  \`Center.Native.HomologyApplication\` added, a record module). Upper vanishing stalkwise through the
+  landed FP \`directImage_isZero_above_four\`: regular stalks are \`H^{n+1}(T⁴) = 0\` (dual of the torus
+  homology, zero above rank four), finite and cusp stalks by H10/H11; \`H¹(B; F₀) = 0\` by the unit
+  isomorphism and \`H¹(S²; ℤ) = 0\` (the two small private helpers of ForwardMiddleColumn.lean are
+  re-proved locally, being private there).
+- Next: H13 (N16a, N16b).
