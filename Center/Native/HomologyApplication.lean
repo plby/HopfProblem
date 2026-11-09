@@ -3561,4 +3561,34 @@ theorem nativeParabolicCoefficientAction_eq
     g • v = nativeParabolicEndpoint g • v :=
   rfl
 
+/-! ### The coefficient-sheaf isomorphism on the universal regular cover (textbook P018j, P018k) -/
+
+/-- The comparison data of `Rⁿ⁺¹ f_* ℤ|_{B°}` with the local system of `p : E → U`, pulled back
+from the regular comparison data along the based intermediate covering `q : E → ℍ°`. -/
+def nativeParabolicComparisonData (n : ℕ) :
+    PrincipalCoverLocalSystem.StalkComparisonData (M := TorusCohomology (n + 1))
+      nativeParabolicProjection nativeParabolicCovering (RegularSheaf 0 n) :=
+  PrincipalCoverLocalSystem.StalkComparisonData.pullback nativeParabolicProjection
+    nativeParabolicCovering regularMkOpen isQuotientCoveringMap_regularMkOpen nativeParabolicEndpoint
+    ⟨PeriodConvention.regularIntermediate nativeMarkingBasepoint,
+      (PeriodConvention.three_covers nativeMarkingBasepoint).2.2.2.2.1.continuous⟩
+    nativeIntermediate_over nativeIntermediate_equivariant (RegularSheaf 0 n)
+    (regularComparisonData 0 n)
+
+/-- Every pulled-back stalk comparison is an isomorphism: it is the regular one at `q(v)`. -/
+private theorem nativeParabolicComparisonData_stalkMap_isIso (n : ℕ) (v : NativeParabolicCover) :
+    IsIso ((nativeParabolicComparisonData n).stalkMap v) := by
+  change IsIso (eqToHom _ ≫ stalkMap 0 n (PeriodConvention.regularIntermediate nativeMarkingBasepoint v))
+  have := stalkMap_isIso 0 n (PeriodConvention.regularIntermediate nativeMarkingBasepoint v)
+  infer_instance
+
+/-- The coefficient-sheaf isomorphism `ε : Rⁿ⁺¹ f_* ℤ|_{B°} ≅ L_F(Hⁿ⁺¹(T⁴; ℤ), p)`, equation
+(18k). -/
+def nativeParabolicSheafIso (n : ℕ) :
+    RegularSheaf 0 n ≅ PrincipalCoverLocalSystem.sheaf
+      (M := TorusCohomology (n + 1)) nativeParabolicProjection nativeParabolicCovering :=
+  haveI := nativeParabolicComparisonData_stalkMap_isIso n
+  haveI := (nativeParabolicComparisonData n).hom_isIso
+  asIso (nativeParabolicComparisonData n).hom
+
 end Center.Native.Homology

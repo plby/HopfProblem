@@ -155,4 +155,7 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
   Lib/Geometry/Complex/Surface/Covering.lean is exposed by the public wrapper
   `RiemannSurface.pathCover_monodromy_base` (no proof term there changes) (f659bb13).
 - Done: H09-N09ar — `nativeParabolicCoefficientAction_eq` (this commit; `rfl`).
-- Next: H09-N09at.
+- Done: H09-N09at — `nativeParabolicComparisonData`, `nativeParabolicSheafIso` (this commit): the landed
+  regular comparison data pulled back along `q` (landed `StalkComparisonData.pullback`), then
+  `hom_isIso` with the landed stalk isomorphisms at `q(v)`.
+- Next: H09-N09au.
