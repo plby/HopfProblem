@@ -229,6 +229,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.Realization.Integral
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5980,3 +5981,93 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_2
 #check @Center.Native.FinitePoint.Specialization.both_finite_conditions_3
 #print axioms Center.Native.FinitePoint.Specialization.both_finite_conditions_3
+
+/-! ## `Center.Native.Realization.Integral` (realization functor B04) -/
+#check @RealizationFunctor.Native.AssemblyDatum
+#print axioms RealizationFunctor.Native.AssemblyDatum
+#check @RealizationFunctor.Native.AssemblyDatum.mk
+#print axioms RealizationFunctor.Native.AssemblyDatum.mk
+#check @RealizationFunctor.Native.AssemblyDatum.cusp
+#print axioms RealizationFunctor.Native.AssemblyDatum.cusp
+#check @RealizationFunctor.Native.AssemblyDatum.order_eq
+#print axioms RealizationFunctor.Native.AssemblyDatum.order_eq
+#check @RealizationFunctor.Native.baseRepresentation
+#print axioms RealizationFunctor.Native.baseRepresentation
+#check @RealizationFunctor.Native.baseRepresentation_generators
+#print axioms RealizationFunctor.Native.baseRepresentation_generators
+#check @RealizationFunctor.Native.OpenAssembly
+#print axioms RealizationFunctor.Native.OpenAssembly
+#check @RealizationFunctor.Native.openMk
+#print axioms RealizationFunctor.Native.openMk
+#check @RealizationFunctor.Native.integralEnd
+#print axioms RealizationFunctor.Native.integralEnd
+#check @RealizationFunctor.Native.integralEnd_mk
+#print axioms RealizationFunctor.Native.integralEnd_mk
+#check @RealizationFunctor.Native.integralAttachment
+#print axioms RealizationFunctor.Native.integralAttachment
+#check @RealizationFunctor.Native.IntegralAssembly
+#print axioms RealizationFunctor.Native.IntegralAssembly
+#check @RealizationFunctor.Native.integralOpenProjection
+#print axioms RealizationFunctor.Native.integralOpenProjection
+#check @RealizationFunctor.Native.integralOpenProjection_mk
+#print axioms RealizationFunctor.Native.integralOpenProjection_mk
+#check @RealizationFunctor.Native.integralCapProjection
+#print axioms RealizationFunctor.Native.integralCapProjection
+#check @RealizationFunctor.Native.integralProjection_overlap
+#print axioms RealizationFunctor.Native.integralProjection_overlap
+#check @RealizationFunctor.Native.integralProjection
+#print axioms RealizationFunctor.Native.integralProjection
+#check @RealizationFunctor.Native.integralCharts
+#print axioms RealizationFunctor.Native.integralCharts
+#check @RealizationFunctor.Native.integralAssembly_properties
+#print axioms RealizationFunctor.Native.integralAssembly_properties
+#check @RealizationFunctor.Native.integralGeometry
+#print axioms RealizationFunctor.Native.integralGeometry
+#check @RealizationFunctor.Native.integralGeometry_values
+#print axioms RealizationFunctor.Native.integralGeometry_values
+#check @RealizationFunctor.Native.integralOpenCharts
+#print axioms RealizationFunctor.Native.integralOpenCharts
+#check @RealizationFunctor.Native.integralCharts_local
+#print axioms RealizationFunctor.Native.integralCharts_local
+#check @RealizationFunctor.Native.integralMap
+#print axioms RealizationFunctor.Native.integralMap
+#check @RealizationFunctor.Native.integralMap_values
+#print axioms RealizationFunctor.Native.integralMap_values
+#check @RealizationFunctor.Native.integralMap_identity
+#print axioms RealizationFunctor.Native.integralMap_identity
+#check @RealizationFunctor.Native.integralMap_composition
+#print axioms RealizationFunctor.Native.integralMap_composition
+#check @RealizationFunctor.Native.integralOpenCharts_quotient
+#print axioms RealizationFunctor.Native.integralOpenCharts_quotient
+#check @RealizationFunctor.Native.nativeDatum
+#print axioms RealizationFunctor.Native.nativeDatum
+#check @RealizationFunctor.Native.nativeDatum_spec
+#print axioms RealizationFunctor.Native.nativeDatum_spec
+#check @RealizationFunctor.Native.nativeAssemblyDatum
+#print axioms RealizationFunctor.Native.nativeAssemblyDatum
+#check @RealizationFunctor.Native.nativeAssemblyDatum_cusp
+#print axioms RealizationFunctor.Native.nativeAssemblyDatum_cusp
+#check @RealizationFunctor.Native.nativeOpenEvaluation
+#print axioms RealizationFunctor.Native.nativeOpenEvaluation
+#check @RealizationFunctor.Native.nativeOpenEvaluation_mk
+#print axioms RealizationFunctor.Native.nativeOpenEvaluation_mk
+#check @RealizationFunctor.Native.nativeCapEvaluation
+#print axioms RealizationFunctor.Native.nativeCapEvaluation
+#check @RealizationFunctor.Native.nativeIntegralEvaluation
+#print axioms RealizationFunctor.Native.nativeIntegralEvaluation
+#check @RealizationFunctor.Native.nativeIntegralEvaluation_values
+#print axioms RealizationFunctor.Native.nativeIntegralEvaluation_values
+#check @RealizationFunctor.Native.nativeCapEvaluation_dense
+#print axioms RealizationFunctor.Native.nativeCapEvaluation_dense
+#check @RealizationFunctor.Native.nativeBoundaryEvaluation
+#print axioms RealizationFunctor.Native.nativeBoundaryEvaluation
+#check @RealizationFunctor.Native.nativeEvaluation_collar_squares
+#print axioms RealizationFunctor.Native.nativeEvaluation_collar_squares
+#check @RealizationFunctor.Native.nativeIntegralEvaluation_smooth
+#print axioms RealizationFunctor.Native.nativeIntegralEvaluation_smooth
+#check @RealizationFunctor.Native.splittingEvaluation
+#print axioms RealizationFunctor.Native.splittingEvaluation
+#check @RealizationFunctor.Native.splittingEvaluation_coherence
+#print axioms RealizationFunctor.Native.splittingEvaluation_coherence
+#check @RealizationFunctor.Native.splittingEvaluation_smooth
+#print axioms RealizationFunctor.Native.splittingEvaluation_smooth

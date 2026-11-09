@@ -501,3 +501,110 @@ ComplexGeometry.HolomorphicUnitCocycle : ℕ → ℝ → Type
     ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (Glue.transitionRL hf e) (Set.range f) →
       IsManifold (modelWithCornersSelf 𝕜 E) n (Glue e f)
 ```
+
+## B04 reused suppliers (22 names, all resolve at the working head)
+
+```text
+Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates : ∀ (ell : ℤ),
+  (Center.Native.Algebra.nativeReconstruction Center.Native.eγ Center.Native.γ_eγ).totalEquiv (0, ell) =
+    ell • Center.Native.eγ
+Center.Native.Algebra.NoetherComplement.cusp_shift_values : Center.Native.paperData.cuspShift =
+    (1 / 12) • ![-1, 1, -1, 4] ∧
+  (Center.Native.M₀ℝ - 1).mulVec Center.Native.paperData.cuspShift = (1 / 12) • ![0, 0, 1, 1]
+Center.Native.Algebra.NoetherComplement.finite_norms : ∑ j ∈ Finset.range 3,
+      (Center.Native.Algebra.nativeExtension.R Center.Native.a₁ ^ j)
+        (Center.Native.Algebra.NoetherComplement.presentation.eta Center.Native.a₁) =
+    0 ∧
+  ∑ j ∈ Finset.range 4,
+        (Center.Native.Algebra.nativeExtension.R Center.Native.a₂ ^ j)
+          (Center.Native.Algebra.NoetherComplement.presentation.eta Center.Native.a₂) =
+      0 ∧
+    ∀ (i : Fin 2),
+      (Center.Native.Algebra.nativeExtension.R (![Center.Native.a₁, Center.Native.a₂] i))
+              (Center.Native.Algebra.NoetherComplement.presentation.mark i) -
+            Center.Native.Algebra.NoetherComplement.presentation.mark i +
+          Center.Native.Algebra.NoetherComplement.presentation.charge i •
+            Center.Native.Algebra.NoetherComplement.presentation.eta (![Center.Native.a₁, Center.Native.a₂] i) =
+        0
+Center.Native.Algebra.NoetherComplement.geometric_charge : ∀ (ell : ℤ),
+  Center.Native.deckCharacter (Center.Native.meridianRelator ell) = Multiplicative.ofAdd (Center.Native.p ell) ∧
+    Center.Native.p ell = 12 * ell - 1 ∧
+      Center.Native.p ell = 12 * ell - 4 * Center.Native.ℓ₁ - 3 * Center.Native.ℓ₂ ∧
+        (Center.Native.R ell).det = -Center.Native.p ell
+Center.Native.Algebra.NoetherComplement.marked_coordinates : ↑(Center.Native.Algebra.NoetherComplement.presentation.eta
+        Center.Native.a₁) =
+    ![0, 6, -6, -2] ∧
+  ↑(Center.Native.Algebra.NoetherComplement.presentation.eta Center.Native.a₂) = ![0, 0, -6, 3] ∧
+    ↑(Center.Native.Algebra.NoetherComplement.presentation.eta Center.Native.a₀) = -Center.Native.eδ ∧
+      Center.Native.Algebra.NoetherComplement.presentation.charge = ![1, -1] ∧
+        ↑(Center.Native.Algebra.NoetherComplement.presentation.mark 0) = ![0, 2, -4, 0] ∧
+          ↑(Center.Native.Algebra.NoetherComplement.presentation.mark 1) = ![0, -3, 3, 0]
+Center.Native.Algebra.NoetherComplement.reconstructed_zero_smooth : ∀ (s : Center.Native.Λ)
+  (hs : Center.Native.γ s = 1),
+  ContMDiff (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ↑⊤
+      ⇑(Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph s hs 0) ∧
+    ContMDiff (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ↑⊤
+      ⇑(Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph s hs 0).symm
+Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph : (s : Center.Native.Λ) →
+  (hs : Center.Native.γ s = 1) →
+    (ell : ℤ) → Center.Native.Algebra.NoetherComplement.Reconstructed s hs ell ≃ₜ Center.Native.ToricClosed ell
+Center.Native.Algebra.NoetherComplement.reconstruction_values : ∀ (s : Center.Native.Λ) (hs : Center.Native.γ s = 1)
+  (ell : ℤ),
+  (∀ (x : Center.Native.Algebra.NoetherComplement.SplitOpen s hs),
+      (Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph s hs ell)
+          (Glue.inl (Center.Native.Algebra.NoetherComplement.splitEnd s hs)
+            (Center.Native.Algebra.NoetherComplement.splitCollar s hs ∘
+              ⇑(Center.Native.Algebra.NoetherComplement.splitShear s hs ell).symm)
+            x) =
+        Center.Native.toricCuspCap.inclusion ell ((Center.Native.Algebra.nativeSplitOrbitHomeomorph s hs) x)) ∧
+    (∀ (x : Center.Native.ToricCap.Cap),
+        (Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph s hs ell)
+            (Glue.inr (Center.Native.Algebra.NoetherComplement.splitEnd s hs)
+              (Center.Native.Algebra.NoetherComplement.splitCollar s hs ∘
+                ⇑(Center.Native.Algebra.NoetherComplement.splitShear s hs ell).symm)
+              x) =
+          Center.Native.toricCuspCap.capInclusion ell x) ∧
+      ∀ (x : Center.Native.Algebra.NoetherComplement.Reconstructed s hs ell),
+        Center.Native.toricProjection ell
+            ((Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph s hs ell) x) =
+          Center.Native.Algebra.NoetherComplement.reconstructedProjection s hs ell x
+Center.Native.Algebra.NoetherComplement.signed_unit_framing : Center.Native.ℓ₁ = 1 ∧
+  Center.Native.ℓ₂ = -1 ∧
+    Center.Native.p 0 = -1 ∧
+      ∀ (ell : ℤ),
+        ((Center.Native.p ell).natAbs = 1 ↔ ell = 0) ∧ (ell = 0 ↔ Center.Native.p ell = -1) ∧ Center.Native.p ell ≠ 1
+Center.Native.Algebra.NoetherComplement.splittingComparison : (s t : Center.Native.Λ) →
+  (hs : Center.Native.γ s = 1) →
+    (ht : Center.Native.γ t = 1) →
+      (ell : ℤ) →
+        Center.Native.Algebra.NoetherComplement.Reconstructed s hs ell ≃ₜ
+          Center.Native.Algebra.NoetherComplement.Reconstructed t ht ell
+Center.Native.Algebra.NoetherComplement.splittingComparison_comp : ∀ (s t u : Center.Native.Λ)
+  (hs : Center.Native.γ s = 1) (ht : Center.Native.γ t = 1) (hu : Center.Native.γ u = 1) (ell : ℤ),
+  (Center.Native.Algebra.NoetherComplement.splittingComparison s t hs ht ell).trans
+      (Center.Native.Algebra.NoetherComplement.splittingComparison t u ht hu ell) =
+    Center.Native.Algebra.NoetherComplement.splittingComparison s u hs hu ell
+Center.Native.Algebra.NoetherComplement.splittingComparison_identity : ∀ (s : Center.Native.Λ)
+  (hs : Center.Native.γ s = 1) (ell : ℤ),
+  Center.Native.Algebra.NoetherComplement.splittingComparison s s hs hs ell =
+    Homeomorph.refl (Center.Native.Algebra.NoetherComplement.Reconstructed s hs ell)
+Center.Native.Algebra.nativeAffineData : MarkedLatticeExtension.FiniteAffineData Center.Native.Λ
+Center.Native.Algebra.nativeAffineData_values : Center.Native.Algebra.nativeAffineData.order = ![3, 4] ∧
+  Center.Native.Algebra.nativeAffineData.linear =
+      ![Center.Native.Algebra.nativeAction Center.Native.a₁, Center.Native.Algebra.nativeAction Center.Native.a₂] ∧
+    Center.Native.Algebra.nativeAffineData.vector = ![Center.Native.v₁, Center.Native.v₂]
+Center.Native.Algebra.nativeBasePerm : MarkedLatticeExtension.CyclicFreeProduct
+    Center.Native.Algebra.nativeAffineData.order →*
+  Equiv.Perm UpperHalfPlane
+Center.Native.Complex.CuspFilling.nativeFanHomeomorph_dense : ∀
+  (P : ComplexGeometry.CuspFilling.PeriodicFan 2 Center.Native.Complex.NativeFanIndex)
+  (hP : P.fan = Center.Native.Complex.nativeSmoothFan) (ρ : ℝ) (t : ↥(ComplexGeometry.ToricOpen 2 ρ)),
+  Center.Native.Complex.CuspFilling.nativeFanHomeomorph (cast ⋯ ↑(ComplexGeometry.CuspFilling.denseTorusPoint P ρ t)) =
+    Center.Native.ToricCap.torusMk ![(↑t).1 0, (↑t).1 1, (↑t).2]
+Center.Native.ToricClosed : ℤ → Type
+Center.Native.baseCuspEnd : (R : ℝ) → 0 < R → Center.Native.Circle₁ × ↑Center.Native.Collar → Center.Native.BaseOrbifold
+Center.Native.baseMk : UpperHalfPlane → Center.Native.BaseOrbifold
+Center.Native.horoPoint : (R : ℝ) → 0 < R → ℝ → ↑Center.Native.Collar → UpperHalfPlane
+Center.Native.toricProjection : (ℓ : ℤ) → Center.Native.ToricClosed ℓ → Center.Native.CompactBase
+Center.Native.toricSmoothZero : Center.Native.ToricCap.toricCuspDataHalf.toCuspCapData.SmoothZero
+```

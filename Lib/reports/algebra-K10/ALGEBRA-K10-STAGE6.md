@@ -95,6 +95,51 @@ Files: `Lib/Topology/Gluing/DiagramComparison.lean` and `Lib/Geometry/Manifold/G
   is the comparison of the inverse diagram. The holomorphic comparison uses the holomorphic
   gluing criterion on the two pieces.
 
+### B04 — N10–N13 (integral assembly, functor, native evaluation, splitting evaluation)
+
+Files: `Lib/Topology/Gluing/CompactCompletion.lean` (new, FREE, registered in `Lib.lean`),
+`Center/Native/Realization/Integral.lean` (new, CHARGED, registered in `Center.lean` and probed in
+`Center/Proof/AxiomAudit.lean`). The `MarkedFunctor` part of N10 was landed in B02
+(`MarkedRealization.lean`); it is probed again in the B04 section of `Lib/AxiomAudit.lean`.
+
+- Signatures: 4 + 41 ledger declaration headers occur verbatim (0 mismatches); the 11
+  `MarkedFunctor` headers were checked with B02.
+- Focused check: `lake.sh build Lib.Topology.Gluing.CompactCompletion Center.Native.Realization.Integral Lib.AxiomAudit Center.Proof.AxiomAudit` — `Build completed successfully (9970 jobs)`.
+- Axioms: all 85 public outputs of the boundary `[propext, Classical.choice, Quot.sound]`.
+- Suppliers: 22/22 resolve (`geometric_charge`, `signed_unit_framing` through
+  `Center.Native.Algebra.NoetherComplement.SignedCharge` in the supplier context).
+- Import note: `Integral.lean` additionally imports `Center.Native.Complex.FilledCuspComparison`
+  (for the supplier `nativeFanHomeomorph_dense` and the native fan homeomorphism), a CHARGED
+  Center module; nothing of `Hopf`, `Shared.Proof.LCP`, `W4W1` or `Unused` enters.
+- Mathematics. P018 (completion): Hausdorffness by separating an open-piece point from a
+  zero-height cap point through the base, compactness from one compact cap sublevel and one compact
+  truncation. P016/P018 for the open piece: the free product acts on `ℍ` through the native
+  triangle group; the deck group of the cusp datum acts on `ℍ × ℝ⁴` in the cusp coordinates freely
+  (factor-freeness, finite base stabilizers, torsion conjugate into a factor) and properly
+  discontinuously (finitely many lattice points in a compact set), so the open piece carries the
+  quotient charts of `ℍ × ℝ⁴` (`integralOpenCharts_quotient`). The end
+  `([x, s], r) ↦ [z(s, r), [x]]` is well defined because the peripheral element acts on the base by
+  `s ↦ s + 1`, injective by precise invariance of the horoball of radius `1/2`, open and a local
+  diffeomorphism (through the horocyclic parameters). Truncations are compact by the covering of
+  `ℍ` by translates of the closed quadrilateral, as for the native core. The attachment is the
+  pure collar after the attachment shear; both are local diffeomorphisms for the boundary charts,
+  so the transitions are smooth and the glued charts make a manifold with both inclusions local
+  diffeomorphisms. The cap projection is the angle and modulus of the height; it is continuous at
+  height zero because compact sets of the base miss deep horoball ends. P019 (functor): the open
+  map of an isomorphism is the identity in the coordinates `ℍ × ℝ⁴`, the cap map is the transport
+  along the equality of fans. P020–P021 (native evaluation): the native datum
+  (`nativeDatum_spec`), the open piece is the open center (the deck quotient through the two-stage
+  comparison), the boundary is the cusp mapping torus (the torus comparison conjugates the
+  peripheral transformation `[x] ↦ [N x + c₀]` to `x ↦ M₀ x + c₀`, with `ν(c₀)` the cusp shift),
+  the pure cap of the negated native block is the toric cap (its pure action by `m` is the deck
+  translation by `(-m₁, m₀)` in the native charts), and both collar squares commute: in the
+  coordinates `(z, y) = ν(x)` the pure collar is
+  `(exp(-L y₁ + 2πi y₂), exp(L y₀ + 2πi y₃), e^L)` with `ν` of the positive polynomial equal to the
+  cusp polynomial and `ν` of the attachment shear polynomial equal to `-a_ℓ(s)`, which is the toric
+  collar after `s_ℓ⁻¹`. P022: at framing zero the evaluation is a diffeomorphism (open piece through
+  the two coverings of `ℍ × ℝ⁴`; cap through holomorphy of the native fan homeomorphism on the
+  tubes), and the splitting evaluations are the Noether reconstructions followed by its inverse.
+
 ## Returns
 
 None so far.

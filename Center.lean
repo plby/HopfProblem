@@ -231,6 +231,7 @@ import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
+import Center.Native.Realization.Integral
 
 /-!
 # `Center`: material specific to the center construction

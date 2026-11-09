@@ -997,6 +997,7 @@ import Lib.Topology.Covering.AffineSmoothNaturality
 import Lib.Geometry.Complex.Cusp.LogarithmicEstimate
 import Lib.Geometry.Manifold.Toric.MarkedRealization
 import Lib.Geometry.Complex.Gluing.DiagramComparison
+import Lib.Topology.Gluing.CompactCompletion
 
 /-!
 # Reusable V10 Section 6 library

@@ -17587,3 +17587,87 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.Glue.diagramHomeomorph_smooth
 #check @RealizationFunctor.Glue.diagramHomeomorph_bihol
 #print axioms RealizationFunctor.Glue.diagramHomeomorph_bihol
+
+/-! ## `Lib.Topology.Gluing.CompactCompletion`, `Lib.Geometry.Manifold.Toric.MarkedRealization` (realization functor B04) -/
+#check @RealizationFunctor.Completion.Datum
+#print axioms RealizationFunctor.Completion.Datum
+#check @RealizationFunctor.Completion.Datum.mk
+#print axioms RealizationFunctor.Completion.Datum.mk
+#check @RealizationFunctor.Completion.Datum.e
+#print axioms RealizationFunctor.Completion.Datum.e
+#check @RealizationFunctor.Completion.Datum.j
+#print axioms RealizationFunctor.Completion.Datum.j
+#check @RealizationFunctor.Completion.Datum.e_open
+#print axioms RealizationFunctor.Completion.Datum.e_open
+#check @RealizationFunctor.Completion.Datum.j_open
+#print axioms RealizationFunctor.Completion.Datum.j_open
+#check @RealizationFunctor.Completion.Datum.height
+#print axioms RealizationFunctor.Completion.Datum.height
+#check @RealizationFunctor.Completion.Datum.height_continuous
+#print axioms RealizationFunctor.Completion.Datum.height_continuous
+#check @RealizationFunctor.Completion.Datum.height_nonnegative
+#print axioms RealizationFunctor.Completion.Datum.height_nonnegative
+#check @RealizationFunctor.Completion.Datum.height_lt_one
+#print axioms RealizationFunctor.Completion.Datum.height_lt_one
+#check @RealizationFunctor.Completion.Datum.range_j
+#print axioms RealizationFunctor.Completion.Datum.range_j
+#check @RealizationFunctor.Completion.Datum.cusp
+#print axioms RealizationFunctor.Completion.Datum.cusp
+#check @RealizationFunctor.Completion.Datum.openProjection
+#print axioms RealizationFunctor.Completion.Datum.openProjection
+#check @RealizationFunctor.Completion.Datum.capProjection
+#print axioms RealizationFunctor.Completion.Datum.capProjection
+#check @RealizationFunctor.Completion.Datum.open_continuous
+#print axioms RealizationFunctor.Completion.Datum.open_continuous
+#check @RealizationFunctor.Completion.Datum.cap_continuous
+#print axioms RealizationFunctor.Completion.Datum.cap_continuous
+#check @RealizationFunctor.Completion.Datum.overlap
+#print axioms RealizationFunctor.Completion.Datum.overlap
+#check @RealizationFunctor.Completion.Datum.open_avoids
+#print axioms RealizationFunctor.Completion.Datum.open_avoids
+#check @RealizationFunctor.Completion.Datum.cap_zero
+#print axioms RealizationFunctor.Completion.Datum.cap_zero
+#check @RealizationFunctor.Completion.Datum.cap_compact
+#print axioms RealizationFunctor.Completion.Datum.cap_compact
+#check @RealizationFunctor.Completion.Datum.truncation_compact
+#print axioms RealizationFunctor.Completion.Datum.truncation_compact
+#check @RealizationFunctor.Completion.Space
+#print axioms RealizationFunctor.Completion.Space
+#check @RealizationFunctor.Completion.projection
+#print axioms RealizationFunctor.Completion.projection
+#check @RealizationFunctor.Completion.compact_completion
+#print axioms RealizationFunctor.Completion.compact_completion
+#check @RealizationFunctor.MarkedFunctor.Iso
+#print axioms RealizationFunctor.MarkedFunctor.Iso
+#check @RealizationFunctor.MarkedFunctor.Iso.mk
+#print axioms RealizationFunctor.MarkedFunctor.Iso.mk
+#check @RealizationFunctor.MarkedFunctor.Iso.affine
+#print axioms RealizationFunctor.MarkedFunctor.Iso.affine
+#check @RealizationFunctor.MarkedFunctor.Iso.coordinates
+#print axioms RealizationFunctor.MarkedFunctor.Iso.coordinates
+#check @RealizationFunctor.MarkedFunctor.Iso.block
+#print axioms RealizationFunctor.MarkedFunctor.Iso.block
+#check @RealizationFunctor.MarkedFunctor.Iso.fan
+#print axioms RealizationFunctor.MarkedFunctor.Iso.fan
+#check @RealizationFunctor.MarkedFunctor.Iso.attachment
+#print axioms RealizationFunctor.MarkedFunctor.Iso.attachment
+#check @RealizationFunctor.MarkedFunctor.identity
+#print axioms RealizationFunctor.MarkedFunctor.identity
+#check @RealizationFunctor.MarkedFunctor.comp
+#print axioms RealizationFunctor.MarkedFunctor.comp
+#check @RealizationFunctor.MarkedFunctor.inverse
+#print axioms RealizationFunctor.MarkedFunctor.inverse
+#check @RealizationFunctor.MarkedFunctor.capMap
+#print axioms RealizationFunctor.MarkedFunctor.capMap
+#check @RealizationFunctor.MarkedFunctor.capMap_dense
+#print axioms RealizationFunctor.MarkedFunctor.capMap_dense
+#check @RealizationFunctor.MarkedFunctor.boundaryMap
+#print axioms RealizationFunctor.MarkedFunctor.boundaryMap
+#check @RealizationFunctor.MarkedFunctor.boundaryMap_mk
+#print axioms RealizationFunctor.MarkedFunctor.boundaryMap_mk
+#check @RealizationFunctor.MarkedFunctor.collar_square
+#print axioms RealizationFunctor.MarkedFunctor.collar_square
+#check @RealizationFunctor.MarkedFunctor.iso_values
+#print axioms RealizationFunctor.MarkedFunctor.iso_values
+#check @RealizationFunctor.MarkedFunctor.iso_groupoid_laws
+#print axioms RealizationFunctor.MarkedFunctor.iso_groupoid_laws
