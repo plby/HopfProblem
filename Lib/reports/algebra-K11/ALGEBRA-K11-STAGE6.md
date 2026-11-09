@@ -568,6 +568,23 @@ bundle into the cap sheet domain is. The rest instantiates B22–B26:
 - the base is the marked cusp coordinate. Its biholomorphy comes from the two `HolOn` clauses of
   `compactBase_compatibility`. Its node-height clause comes from `nativeChartRadius`.
 
+### B28F — N28fa–N28fc → new `Lib/LinearAlgebra/TensorProduct/RightComplexification.lean` (FREE)
+
+Outputs (18): `Carrier` … `basis_tmul` (N28fa), `dualExtension`, `dualExtension_tmul`,
+`dualExtension_basis` (N28fb), `tensorEvaluation`, `tensorEvaluation_value`,
+`tensorEvaluation_matrixUnit`, `matrix_coordinates` (N28fc). The module header is
+`module` / `public import` / `@[expose] public section`, as the ledger prescribes, and it is
+registered in `Lib.lean`. Build: `Build completed successfully`. Signature comparison: 17/17 pass
+(the abbrev `Carrier` has no separate type). `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 18.
+
+Proof-route notes: the complex structure is transported along `TensorProduct.comm`, so `toLeft` is
+linear by `apply_symm_apply`. The coordinates are those of `Basis.baseChange`
+(`baseChange_repr_tmul`). The dual extension is `IsBaseChange.toDualBaseChange` for the left base
+change `TensorProduct.isBaseChange`, conjugated by `toLeft`. A local instance
+`TensorProduct.instModule` avoids the `ℤ`-module diamond with `AddCommGroup.toIntModule`.
+`matrix_coordinates` is `LinearMap.toMatrix_mulVec_repr`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

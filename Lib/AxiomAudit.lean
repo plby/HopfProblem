@@ -18647,3 +18647,42 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.shrinkNode_reconstruction_pieces
 #check @ComplexGeometry.Conifold.shrinkNode_pieces
 #print axioms ComplexGeometry.Conifold.shrinkNode_pieces
+
+/-! ## `Lib.LinearAlgebra.TensorProduct.RightComplexification` -/
+
+#check @RightComplexification.Carrier
+#print axioms RightComplexification.Carrier
+#check @RightComplexification.complexModule
+#print axioms RightComplexification.complexModule
+#check @RightComplexification.toLeft
+#print axioms RightComplexification.toLeft
+#check @RightComplexification.toLeft_tmul
+#print axioms RightComplexification.toLeft_tmul
+#check @RightComplexification.scalar_tmul
+#print axioms RightComplexification.scalar_tmul
+#check @RightComplexification.coordinates
+#print axioms RightComplexification.coordinates
+#check @RightComplexification.basis
+#print axioms RightComplexification.basis
+#check @RightComplexification.coordinates_tmul
+#print axioms RightComplexification.coordinates_tmul
+#check @RightComplexification.coordinates_inverse
+#print axioms RightComplexification.coordinates_inverse
+#check @RightComplexification.coordinates_inverse_finTwo
+#print axioms RightComplexification.coordinates_inverse_finTwo
+#check @RightComplexification.basis_tmul
+#print axioms RightComplexification.basis_tmul
+#check @RightComplexification.dualExtension
+#print axioms RightComplexification.dualExtension
+#check @RightComplexification.dualExtension_tmul
+#print axioms RightComplexification.dualExtension_tmul
+#check @RightComplexification.dualExtension_basis
+#print axioms RightComplexification.dualExtension_basis
+#check @RightComplexification.tensorEvaluation
+#print axioms RightComplexification.tensorEvaluation
+#check @RightComplexification.tensorEvaluation_value
+#print axioms RightComplexification.tensorEvaluation_value
+#check @RightComplexification.tensorEvaluation_matrixUnit
+#print axioms RightComplexification.tensorEvaluation_matrixUnit
+#check @RightComplexification.matrix_coordinates
+#print axioms RightComplexification.matrix_coordinates
