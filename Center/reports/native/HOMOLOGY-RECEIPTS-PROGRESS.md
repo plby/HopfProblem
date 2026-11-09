@@ -161,5 +161,10 @@ av, aw, ax, ay, az, H10, H11, H12, H13, H16.
 - Done: H09-N09au — `nativeParabolicSheafIso_stalk` (3c5e2935): the landed
   `stalkFunctorMap_comp_stalkEvaluation` for the pulled-back data.
 - Done: H09-N09av — `nativeParabolicSheafIso_restrict` (6d977e07): naturality.
-- Done: H09-N09aw — `nativeParabolicPuncturePoints` (this commit).
-- Next: H09-N09ax.
+- Done: H09-N09aw — `nativeParabolicPuncturePoints` (9c8e6ac4).
+- Done: H09-N09ax — `nativePunctureOpen`, `nativePunctureFixed`, `nativePunctureLift`,
+  `nativeParabolicPunctureEvaluation` (this commit): `ν` = `ε` followed by the landed
+  `CyclicComponentData.sectionsEquiv` (import of `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections`
+  added); the stabilizer of the component of `vᵢ` is `⟨wᵢ⟩` by the landed local-monodromy criterion,
+  conjugation of deck elements (`deck_conj`), N09ap and the marking equation.
+- Next: H09-N09ay.
