@@ -18713,3 +18713,43 @@ is an evidence command rather than library content.
 #print axioms AddEquiv.Parabolic.difference_eq_inverse_difference
 #check @AddEquiv.Parabolic.residual_le_numerator
 #print axioms AddEquiv.Parabolic.residual_le_numerator
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles`, `Lib.Topology.Sheaves.Cohomology.Parabolic` (forward-page N12b) -/
+#check @AddEquiv.Parabolic.principalCocycle_apply
+#print axioms AddEquiv.Parabolic.principalCocycle_apply
+#check @AddEquiv.Parabolic.normalized_mem
+#print axioms AddEquiv.Parabolic.normalized_mem
+#check @AddEquiv.Parabolic.normalizationEquiv
+#print axioms AddEquiv.Parabolic.normalizationEquiv
+#check @AddEquiv.Parabolic.normalizationEquiv_mk
+#print axioms AddEquiv.Parabolic.normalizationEquiv_mk
+#check @AddEquiv.Parabolic.inverseRepresentative
+#print axioms AddEquiv.Parabolic.inverseRepresentative
+#check @AddEquiv.Parabolic.inverseRepresentative_values
+#print axioms AddEquiv.Parabolic.inverseRepresentative_values
+#check @AddEquiv.Parabolic.normalizationEquiv_symm_mk
+#print axioms AddEquiv.Parabolic.normalizationEquiv_symm_mk
+#check @AddEquiv.Parabolic.mapParabolicCocycles
+#print axioms AddEquiv.Parabolic.mapParabolicCocycles
+#check @AddEquiv.Parabolic.mapParabolicQuotient
+#print axioms AddEquiv.Parabolic.mapParabolicQuotient
+#check @AddEquiv.Parabolic.mapResidualNumerator
+#print axioms AddEquiv.Parabolic.mapResidualNumerator
+#check @AddEquiv.Parabolic.mapResidualQuotient
+#print axioms AddEquiv.Parabolic.mapResidualQuotient
+#check @AddEquiv.Parabolic.normalizationEquiv_natural
+#print axioms AddEquiv.Parabolic.normalizationEquiv_natural
+/-! ## `Lib.RepresentationTheory.ParabolicCocycles` (forward-page N12b, public helpers) -/
+#check @AddEquiv.Parabolic.cocycle_ext
+#print axioms AddEquiv.Parabolic.cocycle_ext
+#check @AddEquiv.Parabolic.generatorCocycle
+#print axioms AddEquiv.Parabolic.generatorCocycle
+#check @AddEquiv.Parabolic.generatorCocycle_mul
+#print axioms AddEquiv.Parabolic.generatorCocycle_mul
+#check @AddEquiv.Parabolic.normalizationHom
+#print axioms AddEquiv.Parabolic.normalizationHom
+#check @AddEquiv.Parabolic.inverseRepresentativeHom
+#print axioms AddEquiv.Parabolic.inverseRepresentativeHom
+#check @AddEquiv.Parabolic.parabolicCocycle_ext
+#print axioms AddEquiv.Parabolic.parabolicCocycle_ext
+#check @AddEquiv.Parabolic.map_difference
+#print axioms AddEquiv.Parabolic.map_difference

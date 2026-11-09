@@ -246,13 +246,14 @@ listed under Done without a hash is the commit that carries that line.
 - N10a: a42b26b3 (same file)
 - N10b: ef1bd989 (same file)
 - N12, boundary B-N12-1: ee967a58 (`Lib/RepresentationTheory/ParabolicCocycles.lean`, new)
-- N12a (same file)
+- N12a: 86acf472 (same file)
+- N12b (`ParabolicCocycles.lean`; `Lib/Topology/Sheaves/Cohomology/Parabolic.lean`, new, its B-N12b-2 part)
 
 ## In progress
-- N12b (algebra), then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- N13, then N12 boundary B-N12-2 (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
 
 ## Next
-- N13, N13a, N13b, N13c
+- N13a, N13b, N13c
 
 ## Blocked
 - none so far
@@ -275,3 +276,12 @@ listed under Done without a hash is the commit that carries that line.
 - N10b: `sourceCoordinate` is `AddEquiv.ofBijective` of `x ↦ R_b x / k_b` (additive and bijective by
   the divisibility of every value, from the recorded image); the recorded bodies of
   `sourceLerayCoordinate`, `sourcePageClass`, `sectionsAtZero` are used verbatim.
+- N12b: crossed cocycles on `F(a₁, a₂)` with prescribed generator values are built through the
+  section `FreeGroup.lift (aᵢ ↦ (vᵢ, aᵢ))` into `Multiplicative M ⋊ Π` (`generatorCocycle`), and are
+  determined by those values (`cocycle_ext`, `FreeGroup.induction_on`). The normalization is
+  `QuotientAddGroup.lift` of `z ↦ [z(a₁) - (S₁ - 1) m]` with a chosen primitive; helpers used inside
+  exposed definitions are public (`multiplicativeAction`, `generatorLift`, `generatorCocycle`,
+  `peripheralPrimitive`, `NormalizedQuotient`, `normalizationHom`, `inverseRepresentativeHom`, and
+  their lemmas). Import beyond the recorded set: `Mathlib.GroupTheory.SemidirectProduct`.
+  `Parabolic.lean` is created by its B-N12b-2 part; the recorded `open CategoryTheory …` /
+  `open scoped ContinuousMap` of its prelude need the B-N12-2 imports and are added with them.
