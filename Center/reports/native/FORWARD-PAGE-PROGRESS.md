@@ -395,13 +395,14 @@ node). A node listed under Done without a hash is the commit that carries that l
 
 ## Done
 - N24: f9dca114 (`Lib/Algebra/Ring/Int/Cancellation.lean`)
-- N26 (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
+- N26: 4b31dc3b (`Lib/Algebra/Homology/SpectralObject/ThreeColumn.lean`)
+- N18b (`Lib/CategoryTheory/Sites/Leray/SingularComparison.lean`)
 
 ## In progress
-- N18b
+- N22
 
 ## Next
-- N22, N22b
+- N22b
 
 ## Blocked
 - none so far
@@ -417,3 +418,9 @@ node). A node listed under Done without a hash is the commit that carries that l
   page is the auxiliary `threeColumnPageThreeIsoStable.go` (`let rec`); its zero differentials are
   proved inline because the recorded `@[expose]` context forbids private helpers in a definition
   body. `hcolumns` is unused in `pageThreeZeroIsoKernel` (kept as recorded, linter off there).
+- N18b: recorded bodies kept (`ForwardPageInterfaceCheck.` → `_root_.`). Imports additionally
+  `…Cech.FullRefinement`, `…SingularCochainSheaf.AllOpenComparison`, `…InjectiveComparison`
+  (the recorded proposed imports, now landed) and `Lib.CategoryTheory.Sites.Leray.ResolutionTransgression`
+  (`pushedResolution`). The refinement squares are `FullCech.refine_coefficientMap`; the two
+  quasi-isomorphisms are N17 `comparisonOnOpen_homology_isIso` and N18a
+  `sectionsComparison_isIso` on `f⁻¹U`, by definitional unfolding of evaluation and pushforward.

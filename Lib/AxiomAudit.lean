@@ -18948,3 +18948,32 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff
 #check @CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
+/-! ## `Lib.CategoryTheory.Sites.Leray.SingularComparison` (forward-page N18b) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.integerResolution
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.integerResolution
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.presheafPushforward_additive
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.presheafPushforward_additive
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularPresheafComplex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularPresheafComplex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafifiedSingularPresheafComplex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafifiedSingularPresheafComplex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.presheafUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.presheafUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.presheafResolutionMap
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.presheafResolutionMap
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.presheafComparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.presheafComparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.unitCechMap
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.unitCechMap
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.unitCechMap_refine
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.unitCechMap_refine
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.unitSections_isIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.unitSections_isIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap_refine
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionCechMap_refine
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.resolutionSections_isIso

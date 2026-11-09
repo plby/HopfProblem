@@ -1037,6 +1037,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.AllOpenComparison
 import Lib.Topology.Sheaves.SingularCochainSheaf.InjectiveComparison
 import Lib.Algebra.Ring.Int.Cancellation
 import Lib.Algebra.Homology.SpectralObject.ThreeColumn
+import Lib.CategoryTheory.Sites.Leray.SingularComparison
 
 /-!
 # Reusable V10 Section 6 library
