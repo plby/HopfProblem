@@ -20679,3 +20679,59 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.face_interior_open
 #check @TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
 #print axioms TopCat.Sheaf.OrientedSurface.ThreePunctureCut.puncture_eq
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover` (forward-page R13-F3b, boundary B-R13-F3b) -/
+#check @TopCat.Sheaf.OrientedSurface.CutCap
+#print axioms TopCat.Sheaf.OrientedSurface.CutCap
+#check @TopCat.Sheaf.OrientedSurface.cutCapInclusion
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapInclusion
+#check @TopCat.Sheaf.OrientedSurface.cutCapCentre
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapCentre
+#check @TopCat.Sheaf.OrientedSurface.cutCapContraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction
+#check @TopCat.Sheaf.OrientedSurface.cutCapContraction_value
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction_value
+#check @TopCat.Sheaf.OrientedSurface.cutTheta
+#print axioms TopCat.Sheaf.OrientedSurface.cutTheta
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
+#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
+#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
+#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
+#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection_lifts
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection_lifts
+#check @TopCat.Sheaf.OrientedSurface.cutCapSection_centre
+#print axioms TopCat.Sheaf.OrientedSurface.cutCapSection_centre
+#check @TopCat.Sheaf.OrientedSurface.cutLoop
+#print axioms TopCat.Sheaf.OrientedSurface.cutLoop
+#check @TopCat.Sheaf.OrientedSurface.cutLabel
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel
+#check @TopCat.Sheaf.OrientedSurface.cutLabel_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.cutCrossing_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.cutCrossing_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.cutArcInCap
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcInCap
+#check @TopCat.Sheaf.OrientedSurface.cutArcInCap_value
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcInCap_value
+#check @TopCat.Sheaf.OrientedSurface.cutArcSection
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcSection
+#check @TopCat.Sheaf.OrientedSurface.cutArcSection_transition
+#print axioms TopCat.Sheaf.OrientedSurface.cutArcSection_transition

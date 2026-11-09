@@ -544,9 +544,12 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 (`python3 mkprobe.py R13-F3a <module>`; run with `lake.sh env lean`).
 ## Done
 - B-R13-F3a (12/12 outputs + 13 structure projections, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean`, registered in
-  `Lib.lean`, audited in `Lib/AxiomAudit.lean`)
+  `Lib.lean`, audited in `Lib/AxiomAudit.lean`): c4d356a8; direct `SurfaceTop` import dropped: 377dc791
+- B-R13-F3b part 1 (27/29 outputs: caps, contraction, tripod retraction and homotopy, theta retraction and homotopy, cap
+  sections, loops, labels, arc sections and their transition; `Lib/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`)
 ## In progress
-- B-R13-F3b
+- B-R13-F3b part 2: `cutBasedLoop`, `cutBasedLoop_generates` (two-simply-connected-open cover: delete from `U` the closed
+  tripod of the other cap joining its centre to its vertices; push the kites of the other cap onto the seam, contract the cap)
 ## Next
 - B-R13-F3c
 ## Blocked
