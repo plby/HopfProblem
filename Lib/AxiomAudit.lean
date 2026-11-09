@@ -17521,6 +17521,51 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy
 #check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.TotalComparison` (forward-page N08c) -/
+#check @TopologicalSpace.OpenCover.FullCech.homologyMap_refinementMap_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.homologyMap_refinementMap_eq
+#check @TopologicalSpace.OpenCover.FullCech.cohomologySystem
+#print axioms TopologicalSpace.OpenCover.FullCech.cohomologySystem
+#check @TopologicalSpace.OpenCover.FullCech.refinedTotalCohomology
+#print axioms TopologicalSpace.OpenCover.FullCech.refinedTotalCohomology
+#check @TopologicalSpace.OpenCover.FullCech.toRefinedTotal
+#print axioms TopologicalSpace.OpenCover.FullCech.toRefinedTotal
+#check @TopologicalSpace.OpenCover.FullCech.sheafifiedComplex
+#print axioms TopologicalSpace.OpenCover.FullCech.sheafifiedComplex
+#check @TopologicalSpace.OpenCover.FullCech.underlyingComplex
+#print axioms TopologicalSpace.OpenCover.FullCech.underlyingComplex
+#check @TopologicalSpace.OpenCover.FullCech.sheafificationUnit
+#print axioms TopologicalSpace.OpenCover.FullCech.sheafificationUnit
+#check @TopologicalSpace.OpenCover.FullCech.sheafificationUnit_component
+#print axioms TopologicalSpace.OpenCover.FullCech.sheafificationUnit_component
+#check @TopologicalSpace.OpenCover.FullCech.sectionsIntegerComplex
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionsIntegerComplex
+#check @TopologicalSpace.OpenCover.FullCech.sectionsIntegerMap
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionsIntegerMap
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficient
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficient
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficient_totalDifferential
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficient_totalDifferential
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficientMap
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficientMap
+#check @TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_component
+#print axioms TopologicalSpace.OpenCover.FullCech.totalCoefficientMap_component
+#check @TopologicalSpace.OpenCover.FullCech.sectionRestriction
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionRestriction
+#check @TopologicalSpace.OpenCover.FullCech.differential_sectionRestriction
+#print axioms TopologicalSpace.OpenCover.FullCech.differential_sectionRestriction
+#check @TopologicalSpace.OpenCover.FullCech.coefficientMap_sectionRestriction
+#print axioms TopologicalSpace.OpenCover.FullCech.coefficientMap_sectionRestriction
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_of_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_of_zero
+#check @TopologicalSpace.OpenCover.FullCech.augmentationComponent
+#print axioms TopologicalSpace.OpenCover.FullCech.augmentationComponent
+#check @TopologicalSpace.OpenCover.FullCech.augmentationComponent_differential
+#print axioms TopologicalSpace.OpenCover.FullCech.augmentationComponent_differential
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_component
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_component
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere
