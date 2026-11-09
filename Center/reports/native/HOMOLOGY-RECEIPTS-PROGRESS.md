@@ -144,9 +144,14 @@ Worklist (§3 order, restricted to boundaries with suppliers at HEAD): H09-N09ai
 av, aw, ax, ay, az, H10, H11, H12, H13, H16.
 
 - Done: H09-N09ai — `nativeParabolicEndpoint_puncture` (7757c923).
-- Done: H09-N09ao — `nativeThreePunctureMarking` (this commit): the geometry discs/charts of
+- Done: H09-N09ao — `nativeThreePunctureMarking` (4f203f01): the geometry discs/charts of
   N09aab, the K7 positive meridian witnesses transported by the coarse coordinate (private
   `PeripheralWitness`), annulus points on the witness circles, `cᵢ` = minus the winding number
   (bijective: `Dᵢ ∩ B°` is homeomorphic to the punctured plane by the chart, so its `π₁` is cyclic,
   and the witness circle winds once).
-- Next: H09-N09ap (`nativeParabolicMonodromy_eq`).
+- Done: H09-N09ap — `nativeParabolicMonodromy_eq` (this commit): reduced along the base
+  homeomorphism (`deckMonodromyHom_homeomorph_comp`) to the path cover, whose monodromy from the
+  base point ends at the path class; for this the private `monodromy_base` of
+  Lib/Geometry/Complex/Surface/Covering.lean is exposed by the public wrapper
+  `RiemannSurface.pathCover_monodromy_base` (no proof term there changes).
+- Next: H09-N09ar.

@@ -6749,3 +6749,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09ao) -/
 #check @Center.Native.Homology.nativeThreePunctureMarking
 #print axioms Center.Native.Homology.nativeThreePunctureMarking
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09ap) -/
+#check @Center.Native.Homology.nativeParabolicMonodromy_eq
+#print axioms Center.Native.Homology.nativeParabolicMonodromy_eq

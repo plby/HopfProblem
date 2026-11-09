@@ -931,6 +931,13 @@ theorem isQuotientCoveringMap_pathCoverProjection [ChartedSpace ℂ B] [Connecte
     IsQuotientCoveringMap (pathCoverProjection b) (FundamentalGroup B b)ᵐᵒᵖ :=
   isQuotientCoveringMap_projection b (pathCoverProjection_surjective b)
 
+/-- Monodromy of the path cover along a path class `γ` from `b` carries the base point to the
+class `γ` itself. -/
+theorem pathCover_monodromy_base [ChartedSpace ℂ B] {b : B}
+    (cov : IsCoveringMap (pathCoverProjection b)) {y : B} (γ : Path.Homotopic.Quotient b y) :
+    (cov.monodromy γ ⟨pathCoverBase b, rfl⟩).1 = ⟨y, γ⟩ :=
+  monodromy_base cov γ
+
 theorem universal_path_cover [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
     [ConnectedSpace B] (b : B) :
     IsCoveringMap (pathCoverProjection b) ∧ Function.Surjective (pathCoverProjection b) ∧

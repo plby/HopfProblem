@@ -3501,4 +3501,56 @@ def nativeThreePunctureMarking :
      fundamentalMarking := nativeFundamentalMarking
      peripheral_marking := peripheral_marking }, rfl, fun _ => rfl⟩
 
+/-! ### The covering monodromy of the universal regular cover (textbook P018h) -/
+
+attribute [local instance] RiemannSurface.prependAction in
+/-- The deck monodromy of the universal regular cover at the base lift is the ordinary-group
+marking `κ`, equation (18h). -/
+theorem nativeParabolicMonodromy_eq :
+    TopCat.Sheaf.Parabolic.coverLoopMonodromy regularOpen nativeParabolicProjection
+      nativeParabolicCovering nativeParabolicBasepoint =
+    nativeThreePunctureMarking.val.fundamentalMarking.toMonoidHom := by
+  let _ := PeriodConvention.regularBaseAtlas.charts
+  have : ConnectedSpace regularBase :=
+    isQuotientCoveringMap_regularMk.surjective.connectedSpace
+      isQuotientCoveringMap_regularMk.continuous
+  have h₀ := RiemannSurface.isQuotientCoveringMap_pathCoverProjection
+    (regularMk nativeMarkingBasepoint)
+  have hF := isQuotientCoveringMap_of_mulEquiv h₀ nativeTraversalMarking.val (fun _ _ => rfl)
+  let H := FundamentalGroup.mulEquivOfHomeomorph (x := regularMk nativeMarkingBasepoint)
+    (y := regularMkOpen nativeMarkingBasepoint) regularBaseHomeo rfl
+  apply MonoidHom.ext
+  intro lam
+  obtain ⟨γ, rfl⟩ := H.surjective lam
+  have hR : nativeThreePunctureMarking.val.fundamentalMarking.toMonoidHom (H γ) =
+      (nativeTraversalMarking.val.symm (MulOpposite.op γ))⁻¹ := by
+    change nativeTraversalMarking.val.symm (MulEquiv.inv' _ (H.symm (H γ))) = _
+    rw [MulEquiv.symm_apply_apply, ← map_inv]
+    rfl
+  have hH : H γ = (FundamentalGroup.map ⟨regularBaseHomeo, regularBaseHomeo.continuous⟩
+      (regularMk nativeMarkingBasepoint) γ :
+        FundamentalGroup regularOpen (regularMkOpen nativeMarkingBasepoint)) :=
+    (FundamentalGroup.mulEquivOfHomeomorph_apply _ _ γ).trans
+      (FundamentalGroup.map_eq_mapOfEq _ _ γ).symm
+  have hdeck : (hF.fundamentalGroupToMulOpposite
+      (⟨nativeParabolicBasepoint, rfl⟩ : RiemannSurface.pathCoverProjection
+        (regularMk nativeMarkingBasepoint) ⁻¹' {regularMk nativeMarkingBasepoint}) γ).unop =
+      nativeTraversalMarking.val.symm (MulOpposite.op γ) := by
+    apply hF.isCancelSMul.right_cancel _ _ nativeParabolicBasepoint
+    rw [hF.unop_fundamentalGroupToMulOpposite_smul]
+    erw [RiemannSurface.pathCover_monodromy_base]
+    change _ = (⟨regularMk nativeMarkingBasepoint,
+      (nativeTraversalMarking.val (nativeTraversalMarking.val.symm (MulOpposite.op γ))).unop.trans
+        (Path.Homotopic.Quotient.refl _)⟩ : NativeParabolicCover)
+    rw [MulEquiv.apply_symm_apply, MulOpposite.unop_op, Path.Homotopic.Quotient.trans_refl]
+  refine Eq.trans ?_ hR.symm
+  rw [hH]
+  have hL := PrincipalCoverLocalSystem.deckMonodromyHom_homeomorph_comp hF regularBaseHomeo
+    (⟨nativeParabolicBasepoint, rfl⟩ : RiemannSurface.pathCoverProjection
+        (regularMk nativeMarkingBasepoint) ⁻¹' {regularMk nativeMarkingBasepoint}) γ
+  change PrincipalCoverLocalSystem.deckMonodromyHom nativeParabolicCovering _ _ = _
+  erw [hL]
+  change ((hF.fundamentalGroupToMulOpposite _ γ).unop)⁻¹ = _
+  rw [hdeck]
+
 end Center.Native.Homology
