@@ -18873,3 +18873,14 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.cup_eq_library
 #check @AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
 #print axioms AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCup`, `…CoefficientIso` (forward-page N20) -/
+#check @PeriodTorusHigherHomology.periodClass
+#print axioms PeriodTorusHigherHomology.periodClass
+#check @PeriodTorusHigherHomology.periodClass_evaluation
+#print axioms PeriodTorusHigherHomology.periodClass_evaluation
+#check @PeriodTorusHigherHomology.periodClass_unique
+#print axioms PeriodTorusHigherHomology.periodClass_unique
+#check @AlgebraicTopology.SingularCochains.coefficientMap
+#print axioms AlgebraicTopology.SingularCochains.coefficientMap
+#check @AlgebraicTopology.SingularCochains.coefficientIso
+#print axioms AlgebraicTopology.SingularCochains.coefficientIso

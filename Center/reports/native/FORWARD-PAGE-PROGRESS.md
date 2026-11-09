@@ -350,13 +350,14 @@ base `61845e14` (center/native; verified). Ledger SHA-256
 N06b (one commit per node). A node listed under Done without a hash is the commit carrying the line.
 
 ## Done
-- N19 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
+- N19: da47c0e5 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
+- N20 (`Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean`, new; 5 outputs)
 
 ## In progress
-- N20
+- N20b (N20a deferred: see Notes)
 
 ## Next
-- N20a, N20b, N20c, N06b; receipt section in FORWARD-PAGE-STAGE6.md; final gate
+- N20c, N06b, then N20a; receipt section in FORWARD-PAGE-STAGE6.md; final gate
 
 ## Blocked
 - none yet
@@ -365,3 +366,7 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
 - Signature probes are generated mechanically from the records' `production_declaration`
   strings (`example : ∀ binders, type := @name`) in a separate importing scratch file.
 - The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule).
+- N20a (`Kunneth.crossProduct_bijective`, generic finite-CW Künneth, Hatcher 3.15) is not used by
+  the N20b proof: N20b/N20c are obtained by transport of the landed torus ring
+  (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a is
+  attempted last; its imports are independent of N20b/N20c/N06b.
