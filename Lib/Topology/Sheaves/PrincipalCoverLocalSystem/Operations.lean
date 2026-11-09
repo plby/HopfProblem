@@ -435,3 +435,223 @@ def tensorSection (A D : TopCat.Sheaf AddCommGrpCat (TopCat.of B)) (U : Opens B)
   (TopCat.SheafificationLocal.unit (tensorPresheaf A D)).app (op U) (s ⊗ₜ[ℤ] t)
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+/-- The right complexification. -/
+abbrev RightComplex (U : Type) [AddCommGroup U] [Module ℤ U] := U ⊗[ℤ] ℂ
+
+/-- The complex structure of the right complexification. -/
+abbrev rightComplexModule (U : Type) [AddCommGroup U] [Module ℤ U] : Module ℂ (U ⊗[ℤ] ℂ) :=
+  letI : Module ℤ (U ⊗[ℤ] ℂ) := TensorProduct.instModule
+  letI : Module ℤ (ℂ ⊗[ℤ] U) := TensorProduct.instModule
+  (TensorProduct.comm ℤ U ℂ).toAddEquiv.module ℂ
+
+attribute [instance] rightComplexModule
+
+/-- The complexified automorphism `u ⊗ z ↦ e u ⊗ z`. -/
+def complexifiedEquiv {U : Type} [AddCommGroup U] [Module ℤ U] (f : U ≃ₗ[ℤ] U) :
+    RightComplex U ≃ₗ[ℂ] RightComplex U :=
+  (RightComplexification.toLeft U).trans
+    ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl ℂ ℂ) f).trans (RightComplexification.toLeft U).symm)
+
+theorem complexifiedEquiv_tmul {U : Type} [AddCommGroup U] [Module ℤ U] (f : U ≃ₗ[ℤ] U) (u : U) (z : ℂ) :
+    complexifiedEquiv f (u ⊗ₜ[ℤ] z) = f u ⊗ₜ[ℤ] z := rfl
+
+theorem complexifiedEquiv_ext {U : Type} [AddCommGroup U] [Module ℤ U] {f g : RightComplex U ≃ₗ[ℂ] RightComplex U}
+    (h : ∀ u z, f (u ⊗ₜ[ℤ] z) = g (u ⊗ₜ[ℤ] z)) : f = g := by
+  ext x
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | tmul u z => exact h u z
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+/-- The complexified representation. -/
+def complexifiedRepresentation {U : Type} [AddCommGroup U] [Module ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U)) :
+    G →* (RightComplex U ≃ₗ[ℂ] RightComplex U) where
+  toFun g := complexifiedEquiv (ρ g)
+  map_one' := complexifiedEquiv_ext fun u z => by
+    rw [complexifiedEquiv_tmul, map_one]; rfl
+  map_mul' g h := complexifiedEquiv_ext fun u z => by
+    rw [complexifiedEquiv_tmul, map_mul]; rfl
+
+theorem complexifiedRepresentation_value {U : Type} [AddCommGroup U] [Module ℤ U] (ρ : G →* (U ≃ₗ[ℤ] U)) (g : G) (u : U) (z : ℂ) :
+    complexifiedRepresentation ρ g (u ⊗ₜ[ℤ] z) = ρ g u ⊗ₜ[ℤ] z := rfl
+
+/-- The complex dual representation `λ ↦ λ ∘ ρ(g)⁻¹`. -/
+def complexDualRepresentation {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) :
+    G →* (Module.Dual ℂ S ≃ₗ[ℂ] Module.Dual ℂ S) where
+  toFun g := (ρ g).symm.dualMap
+  map_one' := by
+    ext l x
+    simp only [map_one, LinearEquiv.dualMap_apply]
+    rfl
+  map_mul' g h := by
+    ext l x
+    simp only [map_mul, LinearEquiv.dualMap_apply]
+    rfl
+
+theorem complexDualRepresentation_value {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) (g : G)
+    (l : Module.Dual ℂ S) (s : S) :
+    complexDualRepresentation ρ g l s = l ((ρ g).symm s) := rfl
+
+/-- The extension of integral duals to complex duals. -/
+def extendedDualEquiv {U : Type} [AddCommGroup U] [Module ℤ U] [Module.Free ℤ U] [Module.Finite ℤ U] :
+    RightComplex (Module.Dual ℤ U) ≃ₗ[ℂ] Module.Dual ℂ (RightComplex U) := RightComplexification.dualExtension
+
+theorem extendedDualEquiv_value {U : Type} [AddCommGroup U] [Module ℤ U] [Module.Free ℤ U] [Module.Finite ℤ U]
+    (l : Module.Dual ℤ U) (u : U) (z w : ℂ) : extendedDualEquiv (l ⊗ₜ[ℤ] z) (u ⊗ₜ[ℤ] w) = z*w*(l u : ℂ) :=
+  RightComplexification.dualExtension_tmul l u z w
+
+/-- The conjugation representation on endomorphisms. -/
+def endRepresentation {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) :
+    G →* (Module.End ℂ S ≃ₗ[ℂ] Module.End ℂ S) where
+  toFun g := (ρ g).conj
+  map_one' := by
+    ext A x
+    simp only [map_one, LinearEquiv.conj_apply]
+    rfl
+  map_mul' g h := by
+    ext A x
+    simp only [map_mul, LinearEquiv.conj_apply]
+    rfl
+
+theorem endRepresentation_value {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) (g : G) (A : Module.End ℂ S) :
+    endRepresentation ρ g A = (ρ g).toLinearMap ∘ₗ A ∘ₗ (ρ g).symm.toLinearMap := rfl
+
+end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+/-- Scalar multiplication of sections of a complex local system. -/
+def representationSmul {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) (U : (Opens B)ᵒᵖ)
+    (z : ℂ) (s : (representationSheaf p hp ρ).presheaf.obj U) : (representationSheaf p hp ρ).presheaf.obj U :=
+  letI := representationAction ρ
+  ⟨z • s.val, fun g e => by
+    change z • s.val (liftedAction p hp (unop U) g e) = ρ g (z • s.val e)
+    rw [map_smul]
+    exact congrArg (z • ·) (s.property g e)⟩
+
+/-- The complex structure on sections of a complex local system. -/
+def representationSectionModule {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) (U : (Opens B)ᵒᵖ) :
+    Module ℂ ((representationSheaf p hp ρ).presheaf.obj U) :=
+  letI : SMul ℂ ((representationSheaf p hp ρ).presheaf.obj U) := ⟨representationSmul p hp ρ U⟩
+  Function.Injective.module ℂ
+    (⟨⟨fun s : (representationSheaf p hp ρ).presheaf.obj U =>
+        (s.val : LocallyConstant (LiftedOpen p (unop U)) S), rfl⟩, fun _ _ => rfl⟩ :
+      (representationSheaf p hp ρ).presheaf.obj U →+ LocallyConstant (LiftedOpen p (unop U)) S)
+    (fun _ _ h => Subtype.ext h) (fun _ _ => rfl)
+
+attribute [instance] representationSectionModule
+
+theorem representationSectionModule_value {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) (U : Opens B)
+    (z : ℂ) (s : (representationSheaf p hp ρ).presheaf.obj (op U)) (e : LiftedOpen p U) : (z • s).val e = z • s.val e := rfl
+
+/-- Restriction of sections of a complex local system, as a complex linear map. -/
+def representationRestriction {S : Type} [AddCommGroup S] [Module ℂ S] (ρ : G →* (S ≃ₗ[ℂ] S)) {U V : Opens B} (h : U ≤ V) :
+    (representationSheaf p hp ρ).presheaf.obj (op V) →ₗ[ℂ] (representationSheaf p hp ρ).presheaf.obj (op U) :=
+  { toFun := (representationSheaf p hp ρ).presheaf.map (homOfLE h).op, map_add' := fun _ _ => map_add _ _ _,
+    map_smul' := fun _ _ => rfl }
+
+/-- The presheaf of complex tensor products of sections. -/
+def complexTensorPresheaf {S T : Type} [AddCommGroup S] [Module ℂ S] [AddCommGroup T] [Module ℂ T]
+    (ρ : G →* (S ≃ₗ[ℂ] S)) (τ : G →* (T ≃ₗ[ℂ] T)) : TopCat.Presheaf AddCommGrpCat (TopCat.of B) where
+  obj U := AddCommGrpCat.of ((representationSheaf p hp ρ).presheaf.obj U ⊗[ℂ] (representationSheaf p hp τ).presheaf.obj U)
+  map h := AddCommGrpCat.ofHom (TensorProduct.map (representationRestriction p hp ρ (leOfHom h.unop))
+    (representationRestriction p hp τ (leOfHom h.unop))).toAddMonoidHom
+  map_id U := by
+    ext x
+    induction x using TensorProduct.induction_on with
+    | zero => simp
+    | tmul a d => rfl
+    | add x y hx hy =>
+      simp only [AddCommGrpCat.hom_ofHom, AddCommGrpCat.hom_id] at *
+      simp only [map_add, hx, hy]
+  map_comp f g := by
+    ext x
+    induction x using TensorProduct.induction_on with
+    | zero => simp
+    | tmul a d => rfl
+    | add x y hx hy =>
+      simp only [AddCommGrpCat.hom_ofHom, AddCommGrpCat.hom_comp] at *
+      simp only [map_add, hx, hy]
+
+/-- The sheaf of complex tensor products of sections. -/
+def complexTensorSheaf {S T : Type} [AddCommGroup S] [Module ℂ S] [AddCommGroup T] [Module ℂ T]
+    (ρ : G →* (S ≃ₗ[ℂ] S)) (τ : G →* (T ≃ₗ[ℂ] T)) : TopCat.Sheaf AddCommGrpCat (TopCat.of B) :=
+  TopCat.SheafificationLocal.sheaf (complexTensorPresheaf p hp ρ τ)
+
+omit [TopologicalSpace E] [TopologicalSpace B] [Group G] [MulAction G E] in
+theorem fiber_eq {b : B} (e : p ⁻¹' {b}) : p e.val = b := e.property
+
+/-- Evaluation at a lift in a given fibre identifies the stalk with the coefficients. -/
+def evaluationAtFiberLift {M : Type} [AddCommGroup M] [DistribMulAction G M] {b : B} (e : p ⁻¹' {b}) :
+    (associatedSheaf (M := M) p hp).presheaf.stalk b ≅ AddCommGrpCat.of M :=
+  eqToIso (congrArg (associatedSheaf (M := M) p hp).presheaf.stalk (fiber_eq p e).symm) ≪≫
+    stalkIsoCoefficientAtLift p hp e.val
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+theorem fiberLift_mem {b : B} (e : p ⁻¹' {b}) (U : Opens B) (hb : b ∈ U) : p e.val ∈ U := by
+  rw [show p e.val = b from e.property]; exact hb
+
+theorem evaluationAtFiberLift_germ {M : Type} [AddCommGroup M] [DistribMulAction G M] {b : B} (e : p ⁻¹' {b})
+    (U : Opens B) (hb : b ∈ U) (s : equivariantSections (M := M) p hp U) :
+    (evaluationAtFiberLift p hp e).hom ((associatedSheaf (M := M) p hp).presheaf.germ U b hb s) =
+      s.val ⟨e.val,fiberLift_mem p e U hb⟩ := by
+  have h : (evaluationAtFiberLift p hp e).hom =
+      eqToHom (congrArg (associatedSheaf (M := M) p hp).presheaf.stalk (fiber_eq p e).symm) ≫
+        (stalkIsoCoefficientAtLift p hp e.val).hom := rfl
+  rw [h, ConcreteCategory.comp_apply]
+  exact (congrArg (stalkIsoCoefficientAtLift p hp e.val).hom
+    (germ_eqToHom (associatedSheaf (M := M) p hp).presheaf (fiber_eq p e).symm U hb s)).trans
+      (stalkEvaluation_germ p hp e.val U _ s)
+
+/-- Transport of the stalk around a loop. -/
+def associatedLoopTransport {M : Type} [AddCommGroup M] [DistribMulAction G M] {b : B} (e : p ⁻¹' {b})
+    (δ : FundamentalGroup B b) :
+    (associatedSheaf (M := M) p hp).presheaf.stalk b ≅ (associatedSheaf (M := M) p hp).presheaf.stalk b :=
+  evaluationAtFiberLift p hp e ≪≫ (evaluationAtFiberLift p hp (hp.isCoveringMap.monodromy δ e)).symm
+
+theorem evaluationAtFiberLift_smul {M : Type} [AddCommGroup M] [DistribMulAction G M] {b : B}
+    (e : p ⁻¹' {b}) (g : G) (e' : p ⁻¹' {b}) (he' : e'.val = g • e.val)
+    (s : (associatedSheaf (M := M) p hp).presheaf.stalk b) :
+    (evaluationAtFiberLift p hp e').hom s = g • (evaluationAtFiberLift p hp e).hom s := by
+  obtain ⟨U, hU, t, rfl⟩ := (associatedSheaf (M := M) p hp).presheaf.exists_germ_eq s
+  refine (evaluationAtFiberLift_germ p hp e' U hU t).trans ?_
+  refine Eq.trans ?_ (congrArg (g • ·) (evaluationAtFiberLift_germ p hp e U hU t)).symm
+  have h : (⟨e'.val, fiberLift_mem p e' U hU⟩ : LiftedOpen p U) =
+      liftedAction p hp U g ⟨e.val, fiberLift_mem p e U hU⟩ := Subtype.ext he'
+  rw [h]
+  exact t.property g _
+
+theorem associatedLoopTransport_value {M : Type} [AddCommGroup M] [DistribMulAction G M] {b : B} (e : p ⁻¹' {b})
+    (δ : FundamentalGroup B b) (m : M) :
+    (evaluationAtFiberLift p hp e).hom ((associatedLoopTransport p hp e δ).hom ((evaluationAtFiberLift p hp e).inv m)) =
+      deckMonodromyHom hp e δ • m := by
+  set e' := hp.isCoveringMap.monodromy δ e
+  set h := (hp.fundamentalGroupToMulOpposite e δ).unop
+  have he' : e'.val = h • e.val := ((hp.fundamentalGroupToMulOpposite_apply_eq_Iff).1 rfl).symm
+  set x := (evaluationAtFiberLift p hp e').inv m
+  have hx : (evaluationAtFiberLift p hp e').hom x = m := by
+    show ((evaluationAtFiberLift p hp e').inv ≫ (evaluationAtFiberLift p hp e').hom) m = m
+    rw [Iso.inv_hom_id]; rfl
+  have hT : (associatedLoopTransport p hp e δ).hom ((evaluationAtFiberLift p hp e).inv m) = x := by
+    show (evaluationAtFiberLift p hp e').inv ((evaluationAtFiberLift p hp e).hom ((evaluationAtFiberLift p hp e).inv m)) = x
+    congr 1
+    show ((evaluationAtFiberLift p hp e).inv ≫ (evaluationAtFiberLift p hp e).hom) m = m
+    rw [Iso.inv_hom_id]; rfl
+  rw [hT]
+  have h1 := evaluationAtFiberLift_smul p hp e h e' he' x
+  rw [hx] at h1
+  have h2 : (evaluationAtFiberLift p hp e).hom x = h⁻¹ • m := by
+    rw [h1, inv_smul_smul]
+  rw [h2]
+  rfl
+
+end PrincipalCoverLocalSystem
