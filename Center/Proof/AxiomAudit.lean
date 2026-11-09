@@ -5993,3 +5993,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyApplication` (homology receipts N09aa) -/
 #check @Center.Native.Homology.nativeMarkingBasepoint
 #print axioms Center.Native.Homology.nativeMarkingBasepoint
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aba) -/
+#check @Center.Native.Homology.nativePuncturedBaseData
+#print axioms Center.Native.Homology.nativePuncturedBaseData

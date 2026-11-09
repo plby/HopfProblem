@@ -16,10 +16,11 @@ hash is the commit that carries that line.
 - H06 (N06, `Lib/Algebra/Homology/SpectralSequence/UnitFirstDifferential.lean`): 0be68316
 - H07 (N07, `Lib/Algebra/Homology/SpectralSequence/ThreeColumnProducts.lean`): de1747e9
 - H08 (N08, `Lib/AlgebraicTopology/SingularHomology/Orientation/DualityConsequences.lean`): d0b6332a
-- H09-N09aa (N09aa, `Center/Native/HomologyApplication.lean`)
+- H09-N09aa (N09aa, `Center/Native/HomologyApplication.lean`): 15b3026f
+- H09-N09aba (N09aba; helpers `basePoint_zero_ne_one`, `cuspPoint_notMem_regularOpen`, `basePoint_notMem_regularOpen`)
 
 ## In progress
-- H09-N09aba (N09aba)
+- H09-N09ad (N09ad)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits

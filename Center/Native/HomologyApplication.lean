@@ -31,3 +31,86 @@ def nativeMarkingBasepoint : regularLocus :=
   Classical.choice (show Nonempty regularLocus from ⟨Classical.choose PeriodConvention.native_surface_supplier.2.2.2.2.2.1, Classical.choose_spec PeriodConvention.native_surface_supplier.2.2.2.2.2.1⟩)
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The two cone points of the base lie in different `Γ`-orbits: the coarse coordinate takes
+the values `0` and `1` at them. -/
+theorem basePoint_zero_ne_one :
+    FinitePoint.Charts.basePoint 0 ≠ FinitePoint.Charts.basePoint 1 := by
+  intro h
+  have h' : baseMk (FinitePoint.Charts.point 0) = baseMk (FinitePoint.Charts.point 1) :=
+    OnePoint.coe_injective h
+  have hc := congrArg Complex.constructedCoarseCoordinate h'
+  rw [Complex.constructedCoarseCoordinate_mk, Complex.constructedCoarseCoordinate_mk] at hc
+  have h0 : FinitePoint.Charts.point 0 = Complex.nativeFirstPoint :=
+    UpperHalfPlane.ext (by rw [FinitePoint.Charts.point_values.1]; simp [Complex.nativeFirstPoint])
+  have h1 : FinitePoint.Charts.point 1 = Complex.nativeSecondPoint :=
+    UpperHalfPlane.ext (by rw [FinitePoint.Charts.point_values.2]; simp [Complex.nativeSecondPoint])
+  rw [h0, h1, Complex.nativeCoarseCoordinate_values.1, Complex.nativeCoarseCoordinate_values.2]
+    at hc
+  exact zero_ne_one hc
+
+/-- The cusp is not a point of the regular open. -/
+theorem cuspPoint_notMem_regularOpen : cuspPoint ∉ regularOpen := by
+  rw [mem_regularOpen_iff]
+  rintro ⟨z, -, hz⟩
+  exact OnePoint.coe_ne_infty _ hz
+
+/-- A cone point is not a point of the regular open. -/
+theorem basePoint_notMem_regularOpen (i : Fin 2) :
+    FinitePoint.Charts.basePoint i ∉ regularOpen := by
+  rw [mem_regularOpen_iff]
+  rintro ⟨z, hz, hzi⟩
+  obtain ⟨g, hg⟩ := Quotient.exact (OnePoint.coe_injective hzi)
+  have hg' : g • FinitePoint.Charts.point i = z := hg
+  exact CharacterSection.smul_point_notMem_regularLocus i g (hg' ▸ hz)
+
+set_option linter.unusedVariables false in
+/-- The compactified base `B` is a two-sphere, its three exceptional points (the cusp and the two
+cone points) are distinct, and they are exactly the points outside the regular open `B°`. -/
+def nativePuncturedBaseData :
+    {s : CompactBase ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 //
+      Function.Injective (![cuspPoint, FinitePoint.Charts.basePoint 0,
+        FinitePoint.Charts.basePoint 1] : Fin 3 → CompactBase) ∧
+      ∀ y : CompactBase, y ∉ regularOpen ↔ ∃ i : Fin 3,
+        y = (![cuspPoint, FinitePoint.Charts.basePoint 0,
+          FinitePoint.Charts.basePoint 1] : Fin 3 → CompactBase) i} :=
+  ⟨compactBaseHomeomorphSphere, by
+    have hc : ∀ i : Fin 2, cuspPoint ≠ FinitePoint.Charts.basePoint i := fun i h =>
+      OnePoint.coe_ne_infty _ h.symm
+    intro i j h
+    fin_cases i <;> fin_cases j <;> simp at h ⊢
+    · exact hc 0 h
+    · exact hc 1 h
+    · exact hc 0 h.symm
+    · exact basePoint_zero_ne_one h
+    · exact hc 1 h.symm
+    · exact basePoint_zero_ne_one h.symm, by
+    intro y
+    constructor
+    · intro hy
+      induction y using OnePoint.rec with
+      | infty => exact ⟨0, rfl⟩
+      | coe b =>
+        induction b using Quotient.inductionOn with
+        | h z =>
+          have hz : z ∉ regularLocus := fun hz => hy (mem_regularOpen_iff.mpr ⟨z, hz, rfl⟩)
+          obtain ⟨i, g, rfl⟩ := CharacterSection.exists_eq_smul_point_of_notMem_regularLocus hz
+          have hb : ((Quotient.mk _ (g • FinitePoint.Charts.point i) : BaseOrbifold) :
+              CompactBase) = FinitePoint.Charts.basePoint i := by
+            show ((baseMk (g • FinitePoint.Charts.point i) : BaseOrbifold) : CompactBase) =
+              (baseMk (FinitePoint.Charts.point i) : CompactBase)
+            congr 1
+            exact Quotient.sound ⟨g, rfl⟩
+          rw [hb]
+          fin_cases i
+          · exact ⟨1, rfl⟩
+          · exact ⟨2, rfl⟩
+    · rintro ⟨i, rfl⟩
+      fin_cases i
+      · exact cuspPoint_notMem_regularOpen
+      · exact basePoint_notMem_regularOpen 0
+      · exact basePoint_notMem_regularOpen 1⟩
+
+end Center.Native.Homology
