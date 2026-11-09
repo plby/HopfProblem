@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Lib.Geometry.Complex.CompactOrbitSheet
 import Lib.Geometry.Complex.Toric.OrbitStrata
 import Center.Native.Complex.NativeRealization
+import Lib.Geometry.Complex.Conifold.Contraction
 
 /-!
 # The conifold edge of the native filling
@@ -1144,5 +1145,303 @@ def nativeChartRadius {c : ℂ} {hc : AdmissibleConstant c} (A : NativeFilledCom
       rw [Metric.mem_ball, dist_zero_right]
       exact lt_of_lt_of_le (hsmall _ hn) (min_le_right _ _)
   exact ⟨Classical.choose hex, Classical.choose_spec hex⟩
+
+end Center.Native.Complex.ConifoldEdge
+
+namespace Center.Native.Complex.ConifoldEdge
+open _root_.ComplexGeometry ComplexGeometry.Conifold FixedCarrier CuspFilling
+attribute [local instance] C5CorrectedFilling.topology
+
+/-- The comparison at the selected parameter. -/
+def selectedComparison := initialComparison selectedParameter selectedParameter_admissible
+
+/-- The filling sheet of the selected comparison. -/
+def selectedSheet : FillingSheet selectedParameter selectedParameter_admissible selectedComparison.attachment.filling :=
+  fillingSheet _ _ _
+
+/-- A radius of a closed disc bundle mapped into the selected cap. -/
+def selectedCapRadius : {ε : ℝ // 0 < ε ∧ closedDisc false ε ⊆ capSheetDomain selectedComparison selectedSheet} :=
+  let r := sheetRadius selectedSheet
+  let s := capSheetRadius selectedComparison selectedSheet r.val r.property.1 r.property.2
+  ⟨s.val,s.property.1,s.property.2.2⟩
+
+/-- The radius of the native conifold neighbourhood. -/
+def selectedRadius : {ε : ℝ // 0 < ε ∧ closedDisc false ε ⊆ capSheetDomain selectedComparison selectedSheet} :=
+  let r := nativeChartRadius selectedComparison selectedSheet selectedCapRadius.val selectedCapRadius.property.1 selectedCapRadius.property.2
+  ⟨r.val,r.property.1,fun x hx => selectedCapRadius.property.2
+    (le_trans (show incidenceNorm false x ≤ r.val from hx) r.property.2.1.le)⟩
+
+theorem selectedRadius_inclusion :
+    IsOpenEmbedding (fun x : openDisc false selectedRadius.val => (⟨x.val, openDisc_sub_capSheet selectedComparison
+      selectedSheet selectedRadius.val selectedRadius.property.2 x⟩ : capSheetDomain selectedComparison selectedSheet)) :=
+  Topology.IsOpenEmbedding.of_comp _ (capSheetDomain selectedComparison selectedSheet).isOpen.isOpenEmbedding_subtypeVal
+    (openDisc false selectedRadius.val).isOpen.isOpenEmbedding_subtypeVal
+
+theorem selectedRadius_inclusion_hol :
+    Hol (openDiscAtlas false selectedRadius.val).charts
+      (letI := columnAtlas.charts; (inferInstance : ChartedSpace (Fin 3 → ℂ) (capSheetDomain selectedComparison selectedSheet)))
+      (fun x : openDisc false selectedRadius.val => (⟨x.val, openDisc_sub_capSheet selectedComparison
+        selectedSheet selectedRadius.val selectedRadius.property.2 x⟩ : capSheetDomain selectedComparison selectedSheet)) := by
+  let := columnAtlas.charts
+  have := columnAtlas.manifold
+  exact (ComplexManifold.holomorphic_into_open_iff _ _).2 contMDiff_subtype_val
+
+/-- The native conifold neighbourhood of the fixed carrier. -/
+def nativeNeighborhood : Neighborhood E₃ (_root_.Center.Native.closedCenter.Space 0) where
+  atlas := fixedCarrierAtlas selectedAnalyticCenterData
+  dimension := by simp
+  radius := selectedRadius.val
+  positive := selectedRadius.property.1
+  j := nativeNeighborhoodMap selectedComparison selectedSheet selectedRadius.val selectedRadius.property.1 selectedRadius.property.2
+  embedding := (nativeSheetMap_spec selectedComparison selectedSheet).1.comp selectedRadius_inclusion
+  holomorphic := hol_comp _ _ _ selectedRadius_inclusion_hol (nativeSheetMap_spec selectedComparison selectedSheet).2
+
+/-- The native embedded curve. -/
+def nativeCurve : Line → _root_.Center.Native.closedCenter.Space 0 := nativeNeighborhood.section
+
+theorem nativeCurve_spec : IsEmbedding nativeCurve ∧ IsCompact (range nativeCurve) ∧
+    Hol (inferInstance : ChartedSpace ℂ Line) selectedAnalyticCenterData.atlas nativeCurve ∧
+    ∀ l, nativeCurve l = nativeNeighborhood.j ⟨columnZero l,columnZero_mem_openDisc nativeNeighborhood.positive l⟩ := by
+  have hz : Continuous (fun l : Line => (⟨columnZero l, columnZero_mem_openDisc nativeNeighborhood.positive l⟩ :
+      openDisc false nativeNeighborhood.radius)) :=
+    (Continuous.subtype_mk (continuous_const.prodMk continuous_id) _).subtype_mk _
+  have hc : Continuous nativeCurve := nativeNeighborhood.embedding.continuous.comp hz
+  have hinj : Injective nativeCurve := fun l l' h => by
+    have := nativeNeighborhood.embedding.injective h
+    exact congrArg (fun x : openDisc false nativeNeighborhood.radius => x.val.val.2) this
+  refine ⟨(hc.isClosedEmbedding hinj).isEmbedding, isCompact_range hc, ?_, fun _ => rfl⟩
+  have h1 : Hol (inferInstance : ChartedSpace ℂ Line) (openDiscAtlas false nativeNeighborhood.radius).charts
+      (fun l : Line => (⟨columnZero l, columnZero_mem_openDisc nativeNeighborhood.positive l⟩ :
+        openDisc false nativeNeighborhood.radius)) := by
+    let := columnAtlas.charts
+    have := columnAtlas.manifold
+    exact (ComplexManifold.holomorphic_into_open_iff _ _).2 columnZero_holomorphic.1
+  exact hol_comp _ _ _ (g := nativeNeighborhood.j) h1 nativeNeighborhood.holomorphic
+
+
+/-- The domain of the normal map in the two-chart model. -/
+def nativeNormalDomain : TopologicalSpace.Opens TwoChartSpace :=
+  ⟨incidenceComparison.val ⁻¹' (openDisc false nativeNeighborhood.radius : Set ColumnIncidence),
+    (openDisc false nativeNeighborhood.radius).isOpen.preimage incidenceComparison.val.continuous⟩
+
+/-- The normal map of the native curve from the two-chart model. -/
+def nativeNormalMap (x : nativeNormalDomain) : _root_.Center.Native.closedCenter.Space 0 :=
+  nativeNeighborhood.j ⟨incidenceComparison.val x.val,x.property⟩
+
+theorem nativeNormal_zero : range zeroSection ⊆ nativeNormalDomain := by
+  rintro _ ⟨l, rfl⟩
+  show incidenceComparison.val (zeroSection l) ∈ openDisc false nativeNeighborhood.radius
+  rw [show incidenceComparison.val (zeroSection l) = columnZero l from congrFun columnZero_holomorphic.2 l]
+  exact columnZero_mem_openDisc nativeNeighborhood.positive l
+
+theorem nativeNormal_inclusion :
+    IsOpenEmbedding (fun x : nativeNormalDomain => (⟨incidenceComparison.val x.val, x.property⟩ :
+      openDisc false nativeNeighborhood.radius)) :=
+  Topology.IsOpenEmbedding.of_comp _ (openDisc false nativeNeighborhood.radius).isOpen.isOpenEmbedding_subtypeVal
+    (incidenceComparison.val.isOpenEmbedding.comp nativeNormalDomain.isOpen.isOpenEmbedding_subtypeVal)
+
+theorem nativeNormal_embedding : IsOpenEmbedding nativeNormalMap :=
+  nativeNeighborhood.embedding.comp nativeNormal_inclusion
+
+theorem nativeNormal_hol :
+    Hol (restrictComplexAtlas twoChartAtlas nativeNormalDomain).charts nativeNeighborhood.atlas.charts nativeNormalMap := by
+  have h : Hol (restrictComplexAtlas twoChartAtlas nativeNormalDomain).charts
+      (openDiscAtlas false nativeNeighborhood.radius).charts
+      (fun x : nativeNormalDomain => (⟨incidenceComparison.val x.val, x.property⟩ :
+        openDisc false nativeNeighborhood.radius)) := by
+    let := twoChartAtlas.charts
+    have := twoChartAtlas.manifold
+    let := columnAtlas.charts
+    have := columnAtlas.manifold
+    exact (ComplexManifold.holomorphic_into_open_iff _ _).2
+      ((incidenceComparison.property.1.1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 incidenceComparison.val).comp
+        contMDiff_subtype_val)
+  exact hol_comp _ _ _ (g := nativeNeighborhood.j) h nativeNeighborhood.holomorphic
+
+theorem nativeNormalSection : transportedSection nativeNormalDomain nativeNormalMap nativeNormal_zero = nativeCurve := by
+  funext l
+  show nativeNeighborhood.j _ = nativeNeighborhood.j _
+  congr 1
+  exact Subtype.ext (congrFun columnZero_holomorphic.2 l)
+
+/-- The normal bundle of the native curve is the sum of two tautological bundles. -/
+def nativeNormalIso :
+    {e : SectionNormalTotal nativeNeighborhood.atlas (transportedSection nativeNormalDomain nativeNormalMap nativeNormal_zero) ≃ₜ TautologicalSum //
+      Bihol (transportedNormalAtlas nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain nativeNormalMap
+        nativeNormal_embedding nativeNormal_hol nativeNormal_zero).charts
+        tautologicalSumAtlas.charts e ∧
+      ∀ p, (e p).val = (p.1,(transportedNormalMap nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain
+        nativeNormalMap nativeNormal_embedding nativeNormal_hol nativeNormal_zero p.1 p.2).1.val,
+        (transportedNormalMap nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain nativeNormalMap
+          nativeNormal_embedding nativeNormal_hol nativeNormal_zero p.1 p.2).2.val)} :=
+  transportedNormalIso nativeNeighborhood.atlas nativeNeighborhood.dimension nativeNormalDomain nativeNormalMap
+    nativeNormal_embedding nativeNormal_hol nativeNormal_zero
+
+/-- The native contracted space. -/
+abbrev NativeCollapse := Collapse nativeNeighborhood
+
+/-- The native contraction. -/
+def nativeCollapse : _root_.Center.Native.closedCenter.Space 0 → NativeCollapse := collapse nativeNeighborhood
+
+/-- The native contracted space with its reduced structure. -/
+def nativeCollapseEvaluated := collapseEvaluated nativeNeighborhood
+
+/-- The native contraction as a holomorphic map. -/
+def nativeCollapseHolomorphic : ReducedAnalytic.EvaluatedMap (ReducedAnalytic.manifoldEvaluated nativeNeighborhood.atlas)
+    nativeCollapseEvaluated := collapseHolomorphic nativeNeighborhood
+
+theorem nativeCollapse_spec : IsProperMap nativeCollapse ∧ Surjective nativeCollapse ∧
+    ReducedAnalytic.IsReducedAnalytic nativeCollapseEvaluated ∧
+    ReducedAnalytic.singularLocus nativeCollapseEvaluated = {collapsedPoint nativeNeighborhood} ∧
+    (∀ x, nativeCollapseHolomorphic.map.base x = nativeCollapse x) ∧
+    ∀ x : openDisc false nativeNeighborhood.radius,
+      (collapseNodeChart nativeNeighborhood ⟨nativeCollapse (nativeNeighborhood.j x),nativeNeighborhood.j x,⟨x,rfl⟩,rfl⟩).val =
+        columnProjection x.val :=
+  ⟨collapse_proper nativeNeighborhood, collapse_surjective nativeNeighborhood,
+    collapse_reducedAnalytic nativeNeighborhood, collapse_singular nativeNeighborhood, fun _ => rfl,
+    collapseNodeChart_value nativeNeighborhood⟩
+
+
+/-- The radii `ε/4 < ε/2 < 3ε/4` of the native neighbourhood. -/
+def nativeRadii : Radii nativeNeighborhood.radius where
+  a := nativeNeighborhood.radius/4
+  r := nativeNeighborhood.radius/2
+  b := 3*nativeNeighborhood.radius/4
+  positive := by have := nativeNeighborhood.positive; linarith
+  a_r := by have := nativeNeighborhood.positive; linarith
+  r_b := by have := nativeNeighborhood.positive; linarith
+  b_ε := by have := nativeNeighborhood.positive; linarith
+
+/-- The fixed carrier as the annular exterior glued to the disc bundle. -/
+def nativeOriginalReconstruction : AnnularFilling false nativeNeighborhood nativeRadii ≃ₜ
+    _root_.Center.Native.closedCenter.Space 0 :=
+  originalReconstruction nativeNeighborhood nativeRadii
+
+theorem nativeOriginalReconstruction_spec :
+    Bihol (originalAnnularAtlas nativeNeighborhood nativeRadii).charts nativeNeighborhood.atlas.charts nativeOriginalReconstruction ∧
+    (∀ x, nativeOriginalReconstruction (annularInl false nativeNeighborhood nativeRadii x) = x.val) ∧
+    ∀ y, nativeOriginalReconstruction (annularInr false nativeNeighborhood nativeRadii y) =
+      nativeNeighborhood.j ⟨y.val,openDisc_b_le nativeNeighborhood nativeRadii y.property⟩ :=
+  ⟨(originalReconstruction_spec nativeNeighborhood nativeRadii).1, fun _ => rfl, fun _ => rfl⟩
+
+/-- The native contracted space as the node gluing. -/
+def nativeTargetReconstruction : ReducedAnalytic.EvaluatedIso (annularNodeEvaluated nativeNeighborhood nativeRadii)
+    nativeCollapseEvaluated :=
+  nodeReconstructionIso nativeNeighborhood nativeRadii
+
+theorem nativeTargetReconstruction_spec :
+    (∀ x, nativeTargetReconstruction.iso.hom.base (annularNodeInl nativeNeighborhood nativeRadii x) = nativeCollapse x.val) ∧
+    ∀ A, nativeTargetReconstruction.iso.hom.base (annularNodeInr nativeNeighborhood nativeRadii A) =
+      ((collapseNodeChart nativeNeighborhood).symm ⟨A.val,nodeBall_b_le nativeNeighborhood nativeRadii A.property⟩).val :=
+  ⟨fun _ => rfl, fun _ => rfl⟩
+
+/-- The native flop. -/
+abbrev NativeOpposite := AnnularFilling true nativeNeighborhood nativeRadii
+
+/-- The native flop over the contracted space. -/
+def nativeOppositeCollapse : NativeOpposite → NativeCollapse := annularOppositeCollapse nativeNeighborhood nativeRadii
+
+theorem continuous_nativeOppositeCollapse : Continuous nativeOppositeCollapse :=
+  (continuous_oppositeCollapse nativeNeighborhood).comp (oppositeReconstruction nativeNeighborhood nativeRadii).continuous
+
+theorem nativeOpposite_pullback_hol (V : TopologicalSpace.Opens NativeCollapse) (s : collapseSectionRing nativeNeighborhood V)
+    (Q : TopologicalSpace.Opens NativeOpposite) (hQ : ∀ z ∈ Q, nativeOppositeCollapse z ∈ V) :
+    letI := (oppositeAnnularAtlas nativeNeighborhood nativeRadii).charts
+    ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, ℂ) 1
+      (fun z : Q => collapseSectionValue nativeNeighborhood V s ⟨nativeOppositeCollapse z.val, hQ z.val z.property⟩) := by
+  let K := nativeNeighborhood
+  let H := oppositeReconstruction K nativeRadii
+  let W : TopologicalSpace.Opens (Opposite K) := ⟨oppositeCollapse K ⁻¹' (V : Set (Collapse K)),
+    V.isOpen.preimage (continuous_oppositeCollapse K)⟩
+  have h1 := oppositeCollapse_pullback_hol K V s W fun z hz => hz
+  let φ : Q → W := fun z => ⟨H z.val, hQ z.val z.property⟩
+  let := (oppositeAnnularAtlas K nativeRadii).charts
+  have := (oppositeAnnularAtlas K nativeRadii).manifold
+  let := (oppositeAtlas K).charts
+  have := (oppositeAtlas K).manifold
+  have hφ : ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 φ :=
+    (ComplexManifold.holomorphic_into_open_iff _ _).2
+      (((oppositeReconstruction_bihol K nativeRadii).1 : ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 H).comp contMDiff_subtype_val)
+  exact h1.comp hφ
+
+/-- The native flop over the contracted space, as a holomorphic map. -/
+def nativeOppositeHolomorphic : ReducedAnalytic.EvaluatedMap
+    (ReducedAnalytic.manifoldEvaluated (oppositeAnnularAtlas nativeNeighborhood nativeRadii)) nativeCollapseEvaluated :=
+  ReducedAnalytic.EvaluatedMap.ofModels (ReducedAnalytic.manifoldModel (oppositeAnnularAtlas nativeNeighborhood nativeRadii))
+    (collapseModel nativeNeighborhood)
+    (TopCat.ofHom ⟨nativeOppositeCollapse, continuous_nativeOppositeCollapse⟩)
+    (fun V s => ⟨⟨fun z => collapseSectionValue nativeNeighborhood V s ⟨nativeOppositeCollapse z.val, z.property⟩, by
+        let := (oppositeAnnularAtlas nativeNeighborhood nativeRadii).charts
+        have := (oppositeAnnularAtlas nativeNeighborhood nativeRadii).manifold
+        exact ReducedAnalytic.contMDiff_infty_of_one (nativeOpposite_pullback_hol V s _ fun z hz => hz)⟩, rfl⟩)
+    (fun y a ha => (collapseEvaluation_isUnit nativeNeighborhood y a).2 ha)
+
+theorem nativeOpposite_spec : CompactSpace NativeOpposite ∧ IsProperMap nativeOppositeCollapse ∧
+    (∀ x, nativeOppositeHolomorphic.map.base x = nativeOppositeCollapse x) ∧
+    (∀ x, nativeOppositeCollapse (annularInl true nativeNeighborhood nativeRadii x) = nativeCollapse x.val) ∧
+    ∀ y, nativeOppositeCollapse (annularInr true nativeNeighborhood nativeRadii y) =
+      ((collapseNodeChart nativeNeighborhood).symm ⟨rowProjection y.val,
+        show incidenceNorm true y.val < nativeNeighborhood.radius from lt_trans y.property nativeRadii.b_ε⟩).val := by
+  have h := oppositeReconstruction_spec nativeNeighborhood nativeRadii
+  exact ⟨h.2.2.2.2.2.2 inferInstance, h.2.2.2.2.2.1, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+
+theorem markedCuspCoordinate_holOn :
+    HolOn markedCompactBaseAtlas.charts complexCharts markedCuspCoordinate markedCuspCoordinate.source ∧
+    HolOn complexCharts markedCompactBaseAtlas.charts markedCuspCoordinate.symm markedCuspCoordinate.target := by
+  obtain ⟨-, -, h1, h2, -⟩ := Classical.choose_spec compactBase_compatibility.2.2
+  exact ⟨h1, h2⟩
+
+theorem markedCuspCoordinate_bihol :
+    Bihol (restrictComplexAtlas markedCompactBaseAtlas ⟨markedCuspCoordinate.source,markedCuspCoordinate.open_source⟩).charts
+      (inferInstance : ChartedSpace ℂ (⟨markedCuspCoordinate.target,markedCuspCoordinate.open_target⟩ : TopologicalSpace.Opens ℂ))
+      markedCuspCoordinate.toHomeomorphSourceTarget := by
+  let := markedCompactBaseAtlas.charts
+  have := markedCompactBaseAtlas.manifold
+  have h := markedCuspCoordinate_holOn
+  let S : TopologicalSpace.Opens _root_.Center.Native.CompactBase := ⟨markedCuspCoordinate.source,markedCuspCoordinate.open_source⟩
+  let T : TopologicalSpace.Opens ℂ := ⟨markedCuspCoordinate.target,markedCuspCoordinate.open_target⟩
+  have h1 : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun x : S => markedCuspCoordinate x) :=
+    (ComplexManifold.holomorphic_on_open_iff S _).1 h.1
+  have h2 : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun y : T => markedCuspCoordinate.symm y) :=
+    (ComplexManifold.holomorphic_on_open_iff T _).1 h.2
+  exact ⟨(ComplexManifold.holomorphic_into_open_iff T _).2 h1, (ComplexManifold.holomorphic_into_open_iff S _).2 h2⟩
+
+theorem selected_baseAtlas : selectedAnalyticCenterData.baseAtlas = markedCompactBaseAtlas :=
+  (constructedAnalyticCenterData_atlases selectedParameter selectedParameter_admissible).2
+
+theorem selected_projection_hol :
+    Hol nativeNeighborhood.atlas.charts markedCompactBaseAtlas.charts selectedAnalyticCenterData.centerProjection := by
+  unfold Hol
+  rw [← selected_baseAtlas]
+  exact selectedAnalyticCenterData.projection_holomorphic
+
+/-- The marked base of the native neighbourhood. -/
+def nativeBaseData : BaseData nativeNeighborhood ℂ _root_.Center.Native.CompactBase where
+  atlas := markedCompactBaseAtlas
+  domain := ⟨markedCuspCoordinate.source,markedCuspCoordinate.open_source⟩
+  range := ⟨markedCuspCoordinate.target,markedCuspCoordinate.open_target⟩
+  q := markedCuspCoordinate.toHomeomorphSourceTarget
+  biholomorphic := markedCuspCoordinate_bihol
+  p := selectedAnalyticCenterData.centerProjection
+  holomorphic := selected_projection_hol
+  heightRange := (nativeChartRadius selectedComparison selectedSheet selectedCapRadius.val selectedCapRadius.property.1
+    selectedCapRadius.property.2).property.2.2.2
+  localValue := fun x => by
+    have h := (nativeChartRadius selectedComparison selectedSheet selectedCapRadius.val selectedCapRadius.property.1
+      selectedCapRadius.property.2).property.2.2.1 ⟨x.val, openDisc_sub_capSheet selectedComparison selectedSheet
+        selectedRadius.val selectedRadius.property.2 x⟩ (le_of_lt x.property)
+    exact ⟨h.1, h.2⟩
+
+/-- The native contracted space over the marked base. -/
+def nativeCollapsedBase := collapsedBase nativeNeighborhood nativeBaseData
+
+/-- The native flop over the marked base. -/
+def nativeOppositeBase : NativeOpposite → _root_.Center.Native.CompactBase :=
+  annularOppositeBase nativeNeighborhood nativeRadii nativeBaseData
+
+theorem nativeBase_square : nativeCollapsedBase.map.base ∘ nativeCollapse = selectedAnalyticCenterData.centerProjection ∧
+    nativeOppositeBase = nativeCollapsedBase.map.base ∘ nativeOppositeCollapse ∧
+    Hol (oppositeAnnularAtlas nativeNeighborhood nativeRadii).charts markedCompactBaseAtlas.charts nativeOppositeBase :=
+  ⟨rfl, rfl, (oppositeBase_spec nativeNeighborhood nativeRadii nativeBaseData).2.1⟩
 
 end Center.Native.Complex.ConifoldEdge

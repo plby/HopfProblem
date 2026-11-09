@@ -549,6 +549,25 @@ Proof-route notes:
     punctured flop.
   - Each piece uses `contMDiffAt_of_comp_isLocalDiffeomorphAt` with `open_inclusion`.
 
+### B27 — N27a–N27e → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED)
+
+Outputs (29): `selectedComparison` … `nativeBase_square` (N27a, N27aa, N27b, N27c, N27ca, N27d,
+N27e). `Center.Native.Complex.ConifoldEdge` now also imports
+`Lib.Geometry.Complex.Conifold.Contraction`, as the ledger's import list prescribes. Build:
+`Build completed successfully`. Signature comparison: 24/24 pass. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 29 (probes in `Center/Proof/AxiomAudit.lean`).
+
+Proof-route notes: the selected local analytic data are definitionally the data of the selected
+comparison, so the cap sheet map of B21 restricted to the open disc bundle of the chart radius is
+the neighbourhood map. It is an open embedding and holomorphic because the inclusion of the disc
+bundle into the cap sheet domain is. The rest instantiates B22–B26:
+- the normal bundle is `transportedNormalIso` (B03) through the two-chart comparison;
+- the contraction, the reconstructions and the flop come from Contraction;
+- the flop's map to the contracted space is `EvaluatedMap.ofModels`, through the flop
+  reconstruction;
+- the base is the marked cusp coordinate. Its biholomorphy comes from the two `HolOn` clauses of
+  `compactBase_compatibility`. Its node-height clause comes from `nativeChartRadius`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

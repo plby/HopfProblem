@@ -41,10 +41,11 @@ Signature transcript (exact Lean of all 242 records):
   a9654821 and the final "B25" commit (see `git log`).
 - B26 (N26a–N26g, N26j) → `Lib/Geometry/Complex/Conifold/Contraction.lean` (FREE) — commits fb456fb8,
   296425ed, 55f886a8, d6b4d822 and the final "B26" commit.
+- B27 (N27a–N27e) → `Center/Native/Complex/ConifoldEdge.lean` (CHARGED) — the "B27" commit.
 
 ## In progress
 
-- B27 next.
+- B28F next.
 
 ## Next
 
