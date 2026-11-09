@@ -18909,3 +18909,26 @@ is an evidence command rather than library content.
 #print axioms PeriodTorusHigherHomology.exteriorAlgebraCohomology
 #check @PeriodTorusHigherHomology.gradedCohomology_mul_components
 #print axioms PeriodTorusHigherHomology.gradedCohomology_mul_components
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusEvaluation` (forward-page N20c) -/
+#check @PeriodTorusHigherHomology.determinantCoordinateMap
+#print axioms PeriodTorusHigherHomology.determinantCoordinateMap
+#check @PeriodTorusHigherHomology.determinantCoordinateMap_bijective
+#print axioms PeriodTorusHigherHomology.determinantCoordinateMap_bijective
+#check @PeriodTorusHigherHomology.zeroDegreePointEvaluation
+#print axioms PeriodTorusHigherHomology.zeroDegreePointEvaluation
+#check @PeriodTorusHigherHomology.subtorusEvaluation
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation
+#check @PeriodTorusHigherHomology.subtorusEvaluation_succ
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_succ
+#check @PeriodTorusHigherHomology.determinantCoordinate
+#print axioms PeriodTorusHigherHomology.determinantCoordinate
+#check @PeriodTorusHigherHomology.determinantCoordinate_ιMulti
+#print axioms PeriodTorusHigherHomology.determinantCoordinate_ιMulti
+#check @PeriodTorusHigherHomology.subtorusEvaluation_exteriorCohomology
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_exteriorCohomology
+#check @PeriodTorusHigherHomology.evaluationMarking
+#print axioms PeriodTorusHigherHomology.evaluationMarking
+#check @PeriodTorusHigherHomology.evaluationMarking_exteriorCohomology
+#print axioms PeriodTorusHigherHomology.evaluationMarking_exteriorCohomology
+#check @PeriodTorusHigherHomology.subtorusEvaluation_zero
+#print axioms PeriodTorusHigherHomology.subtorusEvaluation_zero

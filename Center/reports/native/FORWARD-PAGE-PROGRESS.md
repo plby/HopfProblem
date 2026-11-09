@@ -352,10 +352,11 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
 ## Done
 - N19: da47c0e5 (`Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`, appended; 10 outputs)
 - N20: 330ca0a5 (`Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean`, new; 5 outputs)
-- N20b (`Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean`, new; 12 outputs)
+- N20b: 7de291ad (`Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean`, new; 12 outputs)
+- N20c (`Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean`, new; 11 outputs)
 
 ## In progress
-- N20c (N20a deferred: see Notes)
+- N06b (N20a deferred: see Notes)
 
 ## Next
 - N20c, N06b, then N20a; receipt section in FORWARD-PAGE-STAGE6.md; final gate
