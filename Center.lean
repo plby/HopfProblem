@@ -238,6 +238,7 @@ import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
+import Center.Native.ForwardSections
 
 /-!
 # `Center`: material specific to the center construction

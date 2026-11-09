@@ -228,3 +228,38 @@ node listed under Done without a hash is the commit that carries that line.
   morphisms compose to identities. The compact Hausdorff space is paracompact by instance. The
   composite identities are read off degreewise with `congrArg` (the recorded `TopCat.Sheaf`
   statements do not rewrite under the `Sheaf` instances).
+
+# Forward-page Stage 6 — batch 10 progress (2026-11-09T03:25:03+01:00)
+
+Branch `seat/stage6-forward-page-10`, base `f68e5459` (center/native; `git rev-parse HEAD` verified
+before editing). Ledger SHA-256 at start
+`8b71c820fc89c4fab7e221f3e7b1349984d6961313de82b641bbc9ecebb670bf` (the Stage-5 amendment of
+N09–N09d; not the frozen `d3bba007…`); each of the ten record extracts
+`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` was checked to occur verbatim, once,
+in that ledger. Model Claude Opus 5.5, effort high.
+
+Order: N10, N10a, N10b, N12, N12a, N12b, N13, N13a, N13b, N13c (one commit per node). A node
+listed under Done without a hash is the commit that carries that line.
+
+## Done
+- N10 (`Center/Native/ForwardSections.lean`, new)
+
+## In progress
+- N10a
+
+## Next
+- N10b, N12 (B-N12-1 algebra, B-N12-2 sheaf comparison), N12a, N12b, N13, N13a, N13b, N13c
+
+## Blocked
+- none so far
+
+## Notes
+- Signature probes: every recorded `production_declaration` is restated under a fresh name in a
+  scratch file and compared by `type_of% @probe = type_of% @name := rfl`.
+- N10: `regularOpen_complement` and `finiteBasePoint_injective` come from
+  `Center.Native.CharacterSection.{regularOpen_complement, exceptionalValues_distinct}`
+  (`finiteBasePoint j = finiteValue j` by `rfl`); `nearbyGlobalCoordinate_unit` from Lib's
+  `nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app`; regular stalk units are isomorphisms by
+  `nearbyStalkUnit_isIso_of_mem`. Imports beyond the recorded set (landed modules):
+  `Center.Native.CharacterSection`, `Lib.Topology.Sheaves.FiniteComplementExtension`,
+  `Lib.Topology.Sheaves.OpenRestriction.StalkCriterion`.

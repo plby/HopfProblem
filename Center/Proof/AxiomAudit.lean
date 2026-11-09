@@ -234,6 +234,7 @@ import Center.Native.Complex.SmoothObstruction
 import Center.Native.ForwardPageGeometry
 import Center.Native.Algebra.SelectedRoundTrip
 import Center.Native.ForwardStalks
+import Center.Native.ForwardSections
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -6431,3 +6432,34 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.cuspMarkedUnit_square
 #check @Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
 #print axioms Center.Native.ForwardPage.cuspMarkedUnit_all_degrees
+/-! ## `Center.Native.ForwardSections` (forward-page N10) -/
+#check @Center.Native.ForwardPage.regularRestriction
+#print axioms Center.Native.ForwardPage.regularRestriction
+#check @Center.Native.ForwardPage.regularRestriction_injective
+#print axioms Center.Native.ForwardPage.regularRestriction_injective
+#check @Center.Native.ForwardPage.nearbyGlobalCoordinate
+#print axioms Center.Native.ForwardPage.nearbyGlobalCoordinate
+#check @Center.Native.ForwardPage.nearbyGlobalCoordinate_unit
+#print axioms Center.Native.ForwardPage.nearbyGlobalCoordinate_unit
+#check @Center.Native.ForwardPage.nearbyIntegerGerm
+#print axioms Center.Native.ForwardPage.nearbyIntegerGerm
+#check @Center.Native.ForwardPage.finiteBasePoint
+#print axioms Center.Native.ForwardPage.finiteBasePoint
+#check @Center.Native.ForwardPage.finiteBasePoint_injective
+#print axioms Center.Native.ForwardPage.finiteBasePoint_injective
+#check @Center.Native.ForwardPage.regularOpen_complement
+#print axioms Center.Native.ForwardPage.regularOpen_complement
+#check @Center.Native.ForwardPage.stalkUnit_injective_from_fibre_squares
+#print axioms Center.Native.ForwardPage.stalkUnit_injective_from_fibre_squares
+#check @Center.Native.ForwardPage.regularRestriction_injective_from_fibre_squares
+#print axioms Center.Native.ForwardPage.regularRestriction_injective_from_fibre_squares
+#check @Center.Native.ForwardPage.singularBasePoint
+#print axioms Center.Native.ForwardPage.singularBasePoint
+#check @Center.Native.ForwardPage.singularMonodromy
+#print axioms Center.Native.ForwardPage.singularMonodromy
+#check @Center.Native.ForwardPage.singularCommonGenerator
+#print axioms Center.Native.ForwardPage.singularCommonGenerator
+#check @Center.Native.ForwardPage.singularCommonGenerator_infinite
+#print axioms Center.Native.ForwardPage.singularCommonGenerator_infinite
+#check @Center.Native.ForwardPage.regularRestriction_injective_from_models
+#print axioms Center.Native.ForwardPage.regularRestriction_injective_from_models
