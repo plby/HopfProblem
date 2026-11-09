@@ -80,11 +80,11 @@ each remaining boundary also waits on an FP node above. Per boundary (computed a
 - H16: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H09-N09aaa, H09-N09ap, H09-N09at, H09-N09az, H10, H11, H12
 - H15: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N11, FP:N11a, FP:N23; via H09-N09ab, H09-N09ac, H09-N09at, H09-N09av, H12, H13, H14
 - H17: waiting on supplier Stage 6 (FP:N12, FP:N23); direct FP:N23; via H09-N09at, H09-N09av
-- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N23; via H12, H13, H15, H17
-- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
-- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H20
-- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H24
-- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H26
+- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23); direct FP:N21b, FP:N23; via H12, H13, H15, H17
+- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
+- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H20
+- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H24
+- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H26
 No boundary was returned to Stage 5 or Stages 1–3.
 
 ## Notes

@@ -84,11 +84,11 @@ landed P-1).
 - H16: waiting on supplier Stage 6 (FP:N10, FP:N12); direct —; via H09-N09aaa, H09-N09ap, H09-N09at, H09-N09az, H10, H11, H12
 - H15: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N11, FP:N11a, FP:N23; via H09-N09ab, H09-N09ac, H09-N09at, H09-N09av, H12, H13, H14
 - H17: waiting on supplier Stage 6 (FP:N12, FP:N23); direct FP:N23; via H09-N09at, H09-N09av
-- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23); direct FP:N23; via H12, H13, H15, H17
-- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
-- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H20
-- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H24
-- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N23, FP:N25b); direct —; via H26
+- H18: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23); direct FP:N21b, FP:N23; via H12, H13, H15, H17
+- H20: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct FP:N10b, FP:N25b; via H12, H13, H14, H15, H16, H17, H18
+- H24: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H20
+- H26: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H24
+- H27: waiting on supplier Stage 6 (FP:N09, FP:N10, FP:N10b, FP:N11, FP:N11a, FP:N12, FP:N21b, FP:N23, FP:N25b); direct —; via H26
 
 Missing or incomplete supplier boundaries at `a511967b`: FP N09, N09b, N09c, N09d, N10, N10a,
 N10b, N11, N11a, N12, N21b, N23, N23a–N23e, N25b (forward-page batches 9 rest, 10, 11, 13–15,
@@ -101,6 +101,14 @@ reached, so the Placeholders-free endpoint wrapper is not added yet.
   `RiemannSurface.isQuotientCoveringMap_pathCoverProjection` of the existing private
   `isQuotientCoveringMap_projection` added (needed by N09ak; no proof term changed).
 - Recorded preludes' `set_option maxHeartbeats 4000000` omitted (seat rule); nothing needs it.
+- Imports beyond the records' `imports` fields (all inside the allowed layers): `HomologyTopology.lean`
+  (`Center.Native.CharacterSection`, `Center.Native.CuspFibre.Geometry`, `Lib.Geometry.Toric.A2.HomologySurjectivity`,
+  for the three fibre models); `HomologyReceipts.lean` (`Center.Native.LowerPage`, where the supplier
+  `totalCohomologyEquiv` lives, and `Center.Native.HomologyTopology`); `ThreeColumnProducts.lean`
+  (`Mathlib.Tactic.Linarith`, `Mathlib.Tactic.IntervalCases`, non-`public`);
+  `SingularCochainSheaf/SimplyConnected.lean` (`…Vanishing`, `…CoefficientNormalization`).
+- Abbreviations in the waiting lists: `FP:N23` stands for N23 and N23a–e, `FP:N09` for N09 and N09b–d,
+  `FP:N10` for N10 and N10a.
 - N05 and N09as sit in reopened namespaces declaring the recorded `universe u v w` / `u uF uG`
   order, so the universe parameters match the certificates.
 - `@[instance_reducible]` on the class-valued defs of N09aj, N09aq, N24b; one
