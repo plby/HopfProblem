@@ -102,7 +102,7 @@ No boundary was returned to Stage 5 or Stages 1–3.
   `Lib/Geometry/Complex/Surface/Covering.lean`; `prependAction` was made public and a public
   wrapper `RiemannSurface.isQuotientCoveringMap_pathCoverProjection` added (no proof term changed).
 
-## Parabolic finite-cover data — 2026-11-09T11:40:00+01:00
+## Parabolic finite-cover data — 2026-11-09T08:48:44+01:00
 
 Seat `stage6-homology-parabolic`, branch `seat/stage6-homology-parabolic`, base
 `647e3d29` (seat/stage6-parabolic-criterion: center/native `124e5180` + the landed FREE
@@ -117,5 +117,9 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
   `nativeTwoOpenParabolicGeometry_piece`, `nativeTwoOpenParabolicGeometry_points`
   (Center/Native/HomologyApplication.lean; private helpers for the square charts, the chart at
   the cusp in `ℂ ∪ {∞}`, the radial sectors at the cone points and the main sectors at the cusp).
-- In progress: H09-N09aac (coefficients, gauge, matrix identities).
-- Next: H09-N09aaa, N18b registration, H16.
+- Done: H09-N09aac — `nativeParabolicOneCoordinate`, `nativeParabolicTwoCoordinate`,
+  `nativeParabolicOneAction`, `nativeParabolicTwoAction`, `nativeTwoOpenParabolicCoefficients`,
+  `nativeParabolicOneAction_matrix`, `nativeParabolicTwoAction_matrix` (same file). Proof route
+  and the textbook gap it exposes (the natural gauge gives `1, S₁⁻¹, (S₁S₂)⁻¹`; the recorded
+  `1, S₁, S₁S₂` follow by the integral reflection `J`) are in HOMOLOGY-RECEIPTS-STAGE6.md.
+- Next: H09-N09aaa, N18b registration; H16 waits on N13a/N14a/N15 (H10–H12).

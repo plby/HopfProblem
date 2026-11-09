@@ -6,6 +6,9 @@ Authors: Fabian Franz
 import Center.Native.Algebra.PeriodConvention
 import Center.Native.HomologyTopology
 import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
+import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Restriction
+import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Trivialization
+import Center.Native.TorusInvariants
 
 /-!
 # The native marking data of the homology receipts
@@ -1090,7 +1093,7 @@ private theorem mem_nativeSmallDisc_regular (i : Fin 3) (n : ℕ) (u : regularOp
 /-! ### Sectors at the cone points -/
 
 private theorem continuousOn_coneFinite (c : ℂ) : ContinuousOn (coneFinite c) (coneSquare c) := by
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   exact (coneModelChart c).continuous
 
 /-- The part of the square at `c` whose chart value lies in `T`. -/
@@ -1299,7 +1302,7 @@ private theorem cuspOverlap_mono {R S : ℝ} (h : R ≤ S) (e : Fin 2) : cuspOve
 private theorem cuspSector_cover (R : ℝ) (hR : 1 ≤ R) :
     cuspSector R 0 ∪ cuspSector R 1 = {w | R < cuspRadius w} := by
   ext w
-  simp only [cuspSector, Set.mem_union, Set.mem_setOf_eq, Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [cuspSector, Set.mem_union, Set.mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   constructor
   · rintro (h | h) <;> exact h.1
@@ -1323,7 +1326,7 @@ private theorem cuspSector_cover (R : ℝ) (hR : 1 ≤ R) :
 private theorem cuspOverlap_cover (R : ℝ) :
     cuspOverlap R 0 ∪ cuspOverlap R 1 = cuspSector R 0 ∩ cuspSector R 1 := by
   ext w
-  simp only [cuspSector, cuspOverlap, Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq,
+  simp only [cuspSector, cuspOverlap, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   constructor
   · rintro (⟨h, h1⟩ | ⟨h, h1⟩)
@@ -1396,7 +1399,7 @@ private theorem isConnected_cuspSector (R : ℝ) (hR : 1 ≤ R) (s : Fin 2) : Is
         {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
         {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if false then 0 < w.re else w.re < 0)}) := by
       ext w
-      simp only [cuspSector, Matrix.cons_val_zero, Set.mem_setOf_eq, Set.mem_union, if_true,
+      simp only [cuspSector, Matrix.cons_val_zero, Set.mem_ofPred_eq, Set.mem_union, if_true,
         Bool.false_eq_true, if_false, cuspRadius, hiff]
       constructor
       · rintro ⟨h | h, h'⟩
@@ -1430,7 +1433,7 @@ private theorem isConnected_cuspSector (R : ℝ) (hR : 1 ≤ R) (s : Fin 2) : Is
         {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
         {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if false then 0 < w.re else w.re < 0)}) := by
       ext w
-      simp only [cuspSector, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_setOf_eq,
+      simp only [cuspSector, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_ofPred_eq,
         Set.mem_union, if_true, Bool.false_eq_true, if_false, cuspRadius, hiff]
       constructor
       · rintro ⟨h | h, h'⟩
@@ -1471,7 +1474,7 @@ private theorem isConnected_cuspOverlap (R : ℝ) (hR : 1 ≤ R) (e : Fin 2) : I
         {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if true then 1 < w.re else w.re < 1)}) ∪
         {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if true then 1 < w.re else w.re < 1)} := by
       ext w
-      simp only [cuspOverlap, Matrix.cons_val_zero, Set.mem_setOf_eq, Set.mem_union, if_true,
+      simp only [cuspOverlap, Matrix.cons_val_zero, Set.mem_ofPred_eq, Set.mem_union, if_true,
         Bool.false_eq_true, if_false, cuspRadius, hiff]
       constructor
       · rintro ⟨h | h, h'⟩
@@ -1495,7 +1498,7 @@ private theorem isConnected_cuspOverlap (R : ℝ) (hR : 1 ≤ R) (e : Fin 2) : I
         {w : ℂ | (if true then R < w.im else w.im < R) ∧ (if false then 0 < w.re else w.re < 0)}) ∪
         {w : ℂ | (if false then -R < w.im else w.im < -R) ∧ (if false then 0 < w.re else w.re < 0)} := by
       ext w
-      simp only [cuspOverlap, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_setOf_eq,
+      simp only [cuspOverlap, Matrix.cons_val_one, Matrix.cons_val_fin_one, Set.mem_ofPred_eq,
         Set.mem_union, if_true, Bool.false_eq_true, if_false, cuspRadius, hiff]
       constructor
       · rintro ⟨h | h, h'⟩
@@ -1910,5 +1913,1191 @@ theorem nativeTwoOpenParabolicGeometry_piece (s : Fin 2) :
 theorem nativeTwoOpenParabolicGeometry_points :
     nativeTwoOpenParabolicGeometry.points = ![cuspPoint, FinitePoint.Charts.basePoint 0, FinitePoint.Charts.basePoint 1] :=
   rfl
+
+/-! ### Two-open coefficients from sections of a principal cover -/
+
+section CoverCoefficients
+
+open PrincipalCoverLocalSystem
+
+variable {G E X M : Type} [Group G] [TopologicalSpace E] [TopologicalSpace X]
+  [MulAction G E] [AddCommGroup M] [DistribMulAction G M]
+
+/-- The value at a section point of the restricted constant section of value `m`. -/
+private theorem constantRestriction_value (p : E → X) (hp : IsQuotientCoveringMap p G) (U : Opens X)
+    (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (m : M) (x : U) :
+    ((restrictionGlobalEquiv U (sheaf (M := M) p hp)
+      ((constantSheafRestrictionIsoOfSection (M := M) p hp U s hs).hom.hom.app (op ⊤)
+        ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m))).1
+        ⟨s x, by rw [hs]; exact x.2⟩) = m := by
+  let c := (constantSheafRestrictionIsoOfSection (M := M) p hp U s hs).hom.hom.app (op ⊤)
+        ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m)
+  have h1 : ((restrictionGlobalEquiv U (sheaf (M := M) p hp) c).1 ⟨s x, by rw [hs]; exact x.2⟩) =
+      ((show equivariantSections (M := M) p hp ((openImage (X := TopCat.of X) U).obj ⊤) from c).1
+        ⟨s x, by
+          change p (s x) ∈ (openImage (X := TopCat.of X) U).obj ⊤
+          rw [openImage_top, hs]; exact x.2⟩) := rfl
+  let _ := restrictedMulAction p hp U
+  let hpU := restrictedProjection_isQuotientCoveringMap p hp U
+  let c₀ := (constantSheafIsoOfSection (M := M) (restrictedProjection p U) hpU
+      (restrictedCoverSection p U s hs)
+      (restrictedProjection_restrictedCoverSection p U s hs)).hom.hom.app (op ⊤)
+        ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m)
+  have h2 : ((show equivariantSections (M := M) p hp ((openImage (X := TopCat.of X) U).obj ⊤)
+        from c).1 ⟨s x, by
+          change p (s x) ∈ (openImage (X := TopCat.of X) U).obj ⊤
+          rw [openImage_top, hs]; exact x.2⟩) =
+      ((show equivariantSections (M := M) (restrictedProjection p U) hpU ⊤ from c₀).1
+        ⟨restrictedCoverSection p U s hs x, trivial⟩) := rfl
+  have h3a : ((show equivariantSections (M := M) (restrictedProjection p U) hpU ⊤ from c₀).1
+        ⟨restrictedCoverSection p U s hs x, trivial⟩) =
+      (constantComparisonData (M := M) (restrictedProjection p U) hpU
+        (restrictedCoverSection p U s hs)
+        (restrictedProjection_restrictedCoverSection p U s hs)).stalkMap
+          (restrictedCoverSection p U s hs x)
+        ((TopCat.ConstantSheaf.sheaf (TopCat.of U) (AddCommGrpCat.of M)).presheaf.germ ⊤ _ trivial
+          ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m)) := rfl
+  have h3b : ((TopCat.ConstantSheaf.stalkIso (TopCat.of U) (AddCommGrpCat.of M)
+      (restrictedProjection p U (restrictedCoverSection p U s hs x))).hom
+        ((TopCat.ConstantSheaf.sheaf (TopCat.of U) (AddCommGrpCat.of M)).presheaf.germ ⊤ _ trivial
+          ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m))) = m :=
+    ConcreteCategory.congr_hom (TopCat.ConstantSheaf.unit_germ_stalkIso_hom (TopCat.of U)
+      (AddCommGrpCat.of M) (restrictedProjection p U (restrictedCoverSection p U s hs x)) ⊤ trivial) m
+  have h3c : sectionCoordinate (restrictedProjection p U) hpU (restrictedCoverSection p U s hs)
+      (restrictedProjection_restrictedCoverSection p U s hs)
+      (restrictedCoverSection p U s hs x) = 1 := by
+    unfold sectionCoordinate
+    rw [IsQuotientCoveringMap.fiberEquivGroup_eq_iff, one_smul]
+    simp [restrictedProjection_restrictedCoverSection]
+  rw [h1, h2, h3a]
+  exact (congrArg₂ (fun (g : G) (v : M) => g • v) h3c h3b).trans (one_smul G m)
+
+/-- The trivialization of a sheaf isomorphic to a principal-cover local system along a section
+over an open. -/
+private def sectionTrivialization (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp) (U : Opens X)
+    (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) :
+    (restriction U).obj F ≅ TopCat.ConstantSheaf.sheaf (TopCat.of U) (AddCommGrpCat.of M) :=
+  (restriction U).mapIso φ ≪≫ (constantSheafRestrictionIsoOfSection (M := M) p hp U s hs).symm
+
+/-- A section of `F` read as an equivariant function on the total space of the cover. -/
+private def coverSection (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp) (V : Opens X) :
+    Sections F V →+ equivariantSections (M := M) p hp V :=
+  ConcreteCategory.hom (φ.hom.hom.app (op V))
+
+private theorem coverSection_constant (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp) (U : Opens X)
+    (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (m : M) (x : U) :
+    (coverSection p hp F φ U (constantSection (L := F) U (sectionTrivialization p hp F φ U s hs) m)).1
+      ⟨s x, by rw [hs]; exact x.2⟩ = m := by
+  unfold coverSection constantSection
+  erw [← restrictionGlobalEquiv_naturality]
+  have key : ((restriction U).map φ.hom).hom.app (op ⊤)
+      ((sectionTrivialization p hp F φ U s hs).inv.hom.app (op ⊤)
+        ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m)) =
+      (constantSheafRestrictionIsoOfSection (M := M) p hp U s hs).hom.hom.app (op ⊤)
+        ((TopCat.ConstantSheaf.unit (TopCat.of U) (AddCommGrpCat.of M)).app (op ⊤) m) := by
+    have hc : (sectionTrivialization p hp F φ U s hs).inv ≫ (restriction U).map φ.hom =
+        (constantSheafRestrictionIsoOfSection (M := M) p hp U s hs).hom := by
+      simp [sectionTrivialization]
+    rw [← hc]
+    rfl
+  rw [key]
+  exact constantRestriction_value p hp U s hs m x
+
+private theorem coverSection_restrict (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp)
+    {V W : Opens X} (h : W ≤ V) (t : Sections F V) (e : LiftedOpen p W) :
+    (coverSection p hp F φ W (sectionRestrict F h t)).1 e =
+      (coverSection p hp F φ V t).1 ⟨e.1, h e.2⟩ := by
+  have := ConcreteCategory.congr_hom (φ.hom.hom.naturality (homOfLE h).op) t
+  unfold coverSection sectionRestrict
+  erw [← ConcreteCategory.comp_apply, this]
+  rfl
+
+private theorem coverSection_injective (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp) (V : Opens X) :
+    Function.Injective (coverSection p hp F φ V) := by
+  intro a b hab
+  have h := congrArg (φ.inv.hom.app (op V)).hom hab
+  have hinv : ∀ t, (φ.inv.hom.app (op V)).hom (coverSection p hp F φ V t) = t := fun t => by
+    change ((φ.hom ≫ φ.inv).hom.app (op V)).hom t = t
+    rw [φ.hom_inv_id]
+    rfl
+  rwa [hinv, hinv] at h
+
+/-- The point of the lifted open `p⁻¹ V` given by a section over a larger open. -/
+private def sectionPoint (p : E → X) {U V : Opens X} (s : C(U, E)) (hs : ∀ x, p (s x) = x.1)
+    (hV : V ≤ U) (x : V) : LiftedOpen p V :=
+  ⟨s ⟨x.1, hV x.2⟩, by rw [hs]; exact x.2⟩
+
+private theorem continuous_sectionPoint (p : E → X) {U V : Opens X} (s : C(U, E))
+    (hs : ∀ x, p (s x) = x.1) (hV : V ≤ U) : Continuous (sectionPoint p s hs hV) :=
+  (s.continuous.comp (continuous_inclusion hV)).subtype_mk _
+
+/-- On a connected open below the domain of a section, an equivariant locally constant function
+takes the same value at all section points. -/
+private theorem sectionPoint_const (p : E → X) (hp : IsQuotientCoveringMap p G) {U V : Opens X}
+    (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (hV : V ≤ U) [ConnectedSpace V]
+    (f : equivariantSections (M := M) p hp V) (x y : V) :
+    f.1 (sectionPoint p s hs hV x) = f.1 (sectionPoint p s hs hV y) :=
+  (f.1.isLocallyConstant.comp_continuous (continuous_sectionPoint p s hs hV)).apply_eq_of_preconnectedSpace
+    x y
+
+/-- An equivariant function vanishing at one section point of a connected open vanishes. -/
+private theorem eq_zero_of_sectionPoint (p : E → X) (hp : IsQuotientCoveringMap p G)
+    {U V : Opens X} (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (hV : V ≤ U) [ConnectedSpace V]
+    (f : equivariantSections (M := M) p hp V) (x : V) (hf : f.1 (sectionPoint p s hs hV x) = 0) :
+    f = 0 := by
+  apply Subtype.ext
+  apply LocallyConstant.ext
+  intro e
+  let y : V := ⟨p e.1, e.2⟩
+  obtain ⟨g, hg⟩ : e.1 ∈ MulAction.orbit G (sectionPoint p s hs hV y).1 :=
+    hp.apply_eq_iff_mem_orbit.mp (by simp [sectionPoint, hs, y])
+  have he : e = liftedAction p hp V g (sectionPoint p s hs hV y) := Subtype.ext hg.symm
+  rw [he, f.2 g, sectionPoint_const p hp s hs hV f y x, hf, smul_zero]
+  rfl
+
+/-- The coordinate of a section over a connected open below a piece: its value at a section
+point. -/
+private def sectionValueHom (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp)
+    {U V : Opens X} (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (hV : V ≤ U) (x : V) :
+    Sections F V →+ M where
+  toFun t := (coverSection p hp F φ V t).1 (sectionPoint p s hs hV x)
+  map_zero' := by rw [map_zero]; rfl
+  map_add' a b := by rw [map_add]; rfl
+
+private theorem sectionValueHom_bijective (p : E → X) (hp : IsQuotientCoveringMap p G)
+    (F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)) (φ : F ≅ sheaf (M := M) p hp)
+    {U V : Opens X} (s : C(U, E)) (hs : ∀ x, p (s x) = x.1) (hV : V ≤ U) [ConnectedSpace V]
+    (x : V) : Function.Bijective (sectionValueHom p hp F φ s hs hV x) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro t ht
+    apply coverSection_injective p hp F φ V
+    rw [map_zero]
+    exact eq_zero_of_sectionPoint p hp s hs hV _ x ht
+  · intro m
+    refine ⟨sectionRestrict F hV (constantSection (L := F) U (sectionTrivialization p hp F φ U s hs) m), ?_⟩
+    change (coverSection p hp F φ V _).1 _ = m
+    rw [coverSection_restrict]
+    exact coverSection_constant p hp F φ U s hs m ⟨x.1, hV x.2⟩
+
+/-- Two-open coefficient data from a principal cover: given a sheaf isomorphic to the local
+system of a principal `G`-cover, continuous sections of the cover over the two pieces and elements
+`t₀, t₁, t₂ ∈ G` with `σ₀ = tₖ σ₁` on the `k`-th overlap component, whose actions are the three
+transitions of `ρ`, the trivializations along the sections and the values at section points form
+two-open parabolic coefficient data. -/
+private def coverCoefficients {Y : TopCat.{0}} (U : Opens Y) {E' : Type} [TopologicalSpace E']
+    [MulAction G E'] (L : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of U))
+    (Gm : TwoOpenParabolicGeometry U) (p : E' → U) (hp : IsQuotientCoveringMap p G)
+    (φ : L ≅ sheaf (M := M) p hp) (σ : ∀ s, C(Gm.piece s, E')) (hσ : ∀ s x, p (σ s x) = x.1)
+    (t : Fin 3 → G)
+    (ht : ∀ k (x : U) (hx : x ∈ Gm.overlap k),
+      σ 0 ⟨x, Gm.overlap_le k 0 hx⟩ = t k • σ 1 ⟨x, Gm.overlap_le k 1 hx⟩)
+    (ρ : FreeGroup (Fin 2) →* Multiplicative (M ≃+ M)) (hρ : ∀ k m, transition ρ k m = t k • m) :
+    TwoOpenParabolicCoefficients U L ρ Gm where
+  trivialization s := sectionTrivialization p hp L φ (Gm.piece s) (σ s) (hσ s)
+  coordinate s V hV hC :=
+    letI := hC
+    AddEquiv.ofBijective (sectionValueHom p hp L φ (σ s) (hσ s) hV (Classical.arbitrary V))
+      (sectionValueHom_bijective p hp L φ (σ s) (hσ s) hV _)
+  coordinate_constant s m := by
+    have := Gm.connected s
+    exact coverSection_constant p hp L φ (Gm.piece s) (σ s) (hσ s) m _
+  coordinate_restrict s V W hV hWV hC hD t := by
+    have := hC
+    have := hD
+    change (coverSection p hp L φ W (sectionRestrict L hWV t)).1 _ =
+      (coverSection p hp L φ V t).1 _
+    rw [coverSection_restrict]
+    exact sectionPoint_const p hp (σ s) (hσ s) hV _ ⟨_, hWV (Classical.arbitrary W).2⟩ _
+  transition_eq k t' := by
+    have := Gm.overlap_connected k
+    change (coverSection p hp L φ _ t').1 (sectionPoint p (σ 0) (hσ 0) _ _) =
+      transition ρ k ((coverSection p hp L φ _ t').1 (sectionPoint p (σ 1) (hσ 1) _ _))
+    rw [hρ]
+    have he : sectionPoint p (σ 0) (hσ 0) (Gm.overlap_le k 0) (Classical.arbitrary (Gm.overlap k)) =
+        liftedAction p hp _ (t k)
+          (sectionPoint p (σ 1) (hσ 1) (Gm.overlap_le k 1) (Classical.arbitrary (Gm.overlap k))) :=
+      Subtype.ext (ht k _ (Classical.arbitrary (Gm.overlap k)).2)
+    rw [he, (coverSection p hp L φ _ t').2]
+
+end CoverCoefficients
+
+/-! ### Sections of the regular cover over the two slit pieces (textbook P018r) -/
+
+private theorem nativePiece_simplyConnected (s : Fin 2) : SimplyConnectedSpace (nativePiece s) :=
+  have : ContractibleSpace (nativePiece s) := nativeTwoOpenParabolicGeometry.contractible s
+  SimplyConnectedSpace.ofContractible _
+
+private theorem nativePiece_locallyPathConnected (s : Fin 2) :
+    LocallyPathConnectedSpace (nativePiece s) :=
+  (nativeOpen_isOpenEmbedding (slitPiece s)).locallyPathConnectedSpace
+
+/-- The point of `B°` with coarse coordinate `w ∈ ℂ ∖ {0, 1}`. -/
+private def planePoint (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) : regularOpen :=
+  nativeFiniteCoordinate.symm ⟨w, hw⟩
+
+private theorem nativeFiniteCoordinate_planePoint (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) :
+    nativeFiniteCoordinate (planePoint w hw) = ⟨w, hw⟩ :=
+  nativeFiniteCoordinate.apply_symm_apply _
+
+/-- A continuous lift through the cover `ℍ° → B°` of the inclusion of a slit piece, with a
+prescribed value at one point. -/
+private theorem exists_pieceLift (s : Fin 2) (a : nativePiece s) (e : regularLocus)
+    (he : regularMkOpen e = a.1) :
+    ∃ F : C(nativePiece s, regularLocus), F a = e ∧ ∀ x, regularMkOpen (F x) = x.1 := by
+  have := nativePiece_simplyConnected s
+  have := nativePiece_locallyPathConnected s
+  obtain ⟨F, ⟨h0, h1⟩, -⟩ :=
+    isQuotientCoveringMap_regularMkOpen.isCoveringMap.existsUnique_continuousMap_lifts
+      ⟨Subtype.val, continuous_subtype_val⟩ a e he
+  exact ⟨F, h0, fun x => congrFun h1 x⟩
+
+private theorem ne_quarter : (-1 / 4 : ℂ) ≠ 0 ∧ (-1 / 4 : ℂ) ≠ 1 := by
+  constructor <;> norm_num
+
+/-- The base point `-1/4` of the first overlap strip. -/
+private def stripBasePoint : regularOpen := planePoint (-1 / 4) ne_quarter
+
+private theorem stripBasePoint_mem (s : Fin 2) : stripBasePoint ∈ nativePiece s := by
+  change nativeFiniteCoordinate (planePoint _ _) ∈ slitPiece s
+  rw [nativeFiniteCoordinate_planePoint, mem_slitPiece_iff]
+  fin_cases s <;> (right; constructor <;> norm_num)
+
+/-- A chosen point of `ℍ°` over the base point. -/
+private def stripBaseLift : regularLocus :=
+  (isQuotientCoveringMap_regularMkOpen.surjective stripBasePoint).choose
+
+private theorem stripBaseLift_spec : regularMkOpen stripBaseLift = stripBasePoint :=
+  (isQuotientCoveringMap_regularMkOpen.surjective stripBasePoint).choose_spec
+
+/-- The lift over the first piece. -/
+private def pieceLiftZero : C(nativePiece 0, regularLocus) :=
+  (exists_pieceLift 0 ⟨_, stripBasePoint_mem 0⟩ stripBaseLift stripBaseLift_spec).choose
+
+private theorem pieceLiftZero_spec :
+    pieceLiftZero ⟨_, stripBasePoint_mem 0⟩ = stripBaseLift ∧
+      ∀ x, regularMkOpen (pieceLiftZero x) = x.1 :=
+  (exists_pieceLift 0 ⟨_, stripBasePoint_mem 0⟩ stripBaseLift stripBaseLift_spec).choose_spec
+
+/-- The lift over the second piece, agreeing with the first at the base point. -/
+private def pieceLiftOne : C(nativePiece 1, regularLocus) :=
+  (exists_pieceLift 1 ⟨_, stripBasePoint_mem 1⟩ stripBaseLift stripBaseLift_spec).choose
+
+private theorem pieceLiftOne_spec :
+    pieceLiftOne ⟨_, stripBasePoint_mem 1⟩ = stripBaseLift ∧
+      ∀ x, regularMkOpen (pieceLiftOne x) = x.1 :=
+  (exists_pieceLift 1 ⟨_, stripBasePoint_mem 1⟩ stripBaseLift stripBaseLift_spec).choose_spec
+
+/-- The raw lifts over the two pieces. -/
+private def pieceLift : (s : Fin 2) → C(nativePiece s, regularLocus)
+  | 0 => pieceLiftZero
+  | 1 => pieceLiftOne
+
+private theorem pieceLift_spec (s : Fin 2) (x : nativePiece s) : regularMkOpen (pieceLift s x) = x.1 := by
+  fin_cases s
+  · exact pieceLiftZero_spec.2 x
+  · exact pieceLiftOne_spec.2 x
+
+private theorem pieceLift_base : pieceLift 0 ⟨_, stripBasePoint_mem 0⟩ = pieceLift 1 ⟨_, stripBasePoint_mem 1⟩ :=
+  pieceLiftZero_spec.1.trans pieceLiftOne_spec.1.symm
+
+/-- `Γ` acts freely on the regular locus. -/
+private theorem regularLocus_smul_injective (z : regularLocus) {g h : Γ} (hgh : g • z = h • z) : g = h := by
+  have h1 : (h⁻¹ * g) • z.1 = z.1 := by
+    have := congrArg Subtype.val hgh
+    change g • z.1 = h • z.1 at this
+    rw [mul_smul, this, inv_smul_smul]
+  have := z.2 _ h1
+  rw [inv_mul_eq_one] at this
+  exact this.symm
+
+private theorem pieceLift_same_fiber (x : regularOpen) (h0 : x ∈ nativePiece 0) (h1 : x ∈ nativePiece 1) :
+    ∃ g : Γ, pieceLift 0 ⟨x, h0⟩ = g • pieceLift 1 ⟨x, h1⟩ := by
+  obtain ⟨g, hg⟩ : pieceLift 0 ⟨x, h0⟩ ∈ MulAction.orbit Γ (pieceLift 1 ⟨x, h1⟩) :=
+    isQuotientCoveringMap_regularMkOpen.apply_eq_iff_mem_orbit.mp
+      ((pieceLift_spec 0 ⟨x, h0⟩).trans (pieceLift_spec 1 ⟨x, h1⟩).symm)
+  exact ⟨g, hg.symm⟩
+
+/-- The points `-1/4, 1/4, 5/4` of the three overlap strips. -/
+private def stripPointValue : Fin 3 → ℂ := ![-1 / 4, 1 / 4, 5 / 4]
+
+private theorem stripPointValue_ne (k : Fin 3) : stripPointValue k ≠ 0 ∧ stripPointValue k ≠ 1 := by
+  fin_cases k <;> (constructor <;> norm_num [stripPointValue])
+
+private theorem stripPoint_mem (k : Fin 3) :
+    planePoint (stripPointValue k) (stripPointValue_ne k) ∈ nativeOverlap k := by
+  change nativeFiniteCoordinate (planePoint _ _) ∈ slitComponent k
+  rw [nativeFiniteCoordinate_planePoint, mem_slitComponent_iff]
+  fin_cases k <;> norm_num [stripSet', stripPointValue]
+
+/-- The raw transition element on the `k`-th overlap strip: `σ₀ = tₖ σ₁` at the strip point. -/
+private def rawTransition (k : Fin 3) : Γ :=
+  (pieceLift_same_fiber _ (nativeTwoOpenParabolicGeometry.overlap_le k 0 (stripPoint_mem k))
+    (nativeTwoOpenParabolicGeometry.overlap_le k 1 (stripPoint_mem k))).choose
+
+/-- On the whole overlap strip the two lifts differ by the raw transition element. -/
+private theorem rawTransition_spec (k : Fin 3) (x : regularOpen) (hx : x ∈ nativeOverlap k) :
+    pieceLift 0 ⟨x, nativeTwoOpenParabolicGeometry.overlap_le k 0 hx⟩ =
+      rawTransition k • pieceLift 1 ⟨x, nativeTwoOpenParabolicGeometry.overlap_le k 1 hx⟩ := by
+  have : ConnectedSpace (nativeOverlap k) := nativeTwoOpenParabolicGeometry.overlap_connected k
+  let f₁ : nativeOverlap k → regularLocus := fun y =>
+    pieceLift 0 ⟨y.1, nativeTwoOpenParabolicGeometry.overlap_le k 0 y.2⟩
+  let f₂ : nativeOverlap k → regularLocus := fun y =>
+    rawTransition k • pieceLift 1 ⟨y.1, nativeTwoOpenParabolicGeometry.overlap_le k 1 y.2⟩
+  have hc₁ : Continuous f₁ :=
+    (pieceLift 0).continuous.comp (continuous_inclusion (nativeTwoOpenParabolicGeometry.overlap_le k 0))
+  have hc₂ : Continuous f₂ :=
+    (isQuotientCoveringMap_regularMkOpen.continuous_const_smul (rawTransition k)).comp
+      ((pieceLift 1).continuous.comp
+        (continuous_inclusion (nativeTwoOpenParabolicGeometry.overlap_le k 1)))
+  have hp : regularMkOpen ∘ f₁ = regularMkOpen ∘ f₂ := by
+    funext y
+    simp only [Function.comp_apply, f₁, f₂, isQuotientCoveringMap_regularMkOpen.map_smul]
+    rw [pieceLift_spec, pieceLift_spec]
+  have h := isQuotientCoveringMap_regularMkOpen.isCoveringMap.eq_of_comp_eq hc₁ hc₂ hp
+    ⟨_, stripPoint_mem k⟩
+    (pieceLift_same_fiber _ (nativeTwoOpenParabolicGeometry.overlap_le k 0 (stripPoint_mem k))
+      (nativeTwoOpenParabolicGeometry.overlap_le k 1 (stripPoint_mem k))).choose_spec
+  exact congrFun h ⟨x, hx⟩
+
+private theorem rawTransition_zero : rawTransition 0 = 1 := by
+  have hx : stripBasePoint ∈ nativeOverlap 0 := stripPoint_mem 0
+  have h := rawTransition_spec 0 stripBasePoint hx
+  have hb := pieceLift_base
+  rw [hb] at h
+  exact (regularLocus_smul_injective _ (h.symm.trans (one_smul _ _).symm))
+
+/-! ### The two finite meridians -/
+
+/-- Monodromy of a covering along a path inside the domain of a continuous section. -/
+private theorem monodromy_of_section {E B : Type} [TopologicalSpace E] [TopologicalSpace B]
+    {p : E → B} (hp : IsCoveringMap p) (W : Set B) (τ : W → E) (hτ : Continuous τ)
+    (hτp : ∀ w, p (τ w) = w.1) {b b' : B} (γ : Path b b') (hγ : ∀ t, γ t ∈ W)
+    (e : p ⁻¹' {b}) (he : e.1 = τ ⟨γ 0, hγ 0⟩) :
+    (hp.monodromy (Path.Homotopic.Quotient.mk γ) e).1 = τ ⟨γ 1, hγ 1⟩ := by
+  let Γ' : Path e.1 (τ ⟨γ 1, hγ 1⟩) :=
+    { toFun := fun t => τ ⟨γ t, hγ t⟩
+      continuous_toFun := hτ.comp (γ.continuous.subtype_mk _)
+      source' := he.symm
+      target' := rfl }
+  have hey : τ ⟨γ 1, hγ 1⟩ ∈ p ⁻¹' {b'} := by
+    change p _ = b'
+    rw [hτp]; exact γ.target
+  have := hp.monodromy_eq_of_map_eq (γ := Path.Homotopic.Quotient.mk γ) (ex := e)
+    (ey := ⟨τ ⟨γ 1, hγ 1⟩, hey⟩) (Path.Homotopic.Quotient.mk Γ') (by
+    rw [← Path.Homotopic.Quotient.mk_map]
+    refine Eq.trans ?_ (Path.Homotopic.Quotient.mk_cast γ (show p e.1 = b from e.2)
+      (show p (τ ⟨γ 1, hγ 1⟩) = b' from hey))
+    congr 1
+    ext t
+    exact hτp _)
+  rw [this]
+
+/-- The point of the circle of radius `1/4` about `c` at angle `θ`. -/
+private def arcPoint (c : ℂ) (θ : ℝ) : ℂ := c + ((1 / 4 : ℝ) : ℂ) * Complex.exp (θ * Complex.I)
+
+private theorem arcPoint_re (c : ℂ) (θ : ℝ) : (arcPoint c θ).re = c.re + 1 / 4 * Real.cos θ := by
+  simp [arcPoint, Complex.exp_ofReal_mul_I_re]
+
+private theorem arcPoint_im (c : ℂ) (θ : ℝ) : (arcPoint c θ).im = c.im + 1 / 4 * Real.sin θ := by
+  simp [arcPoint, Complex.exp_ofReal_mul_I_im]
+
+private theorem arcPoint_ne (c : ℂ) (hc : c = 0 ∨ c = 1) (θ : ℝ) :
+    arcPoint c θ ≠ 0 ∧ arcPoint c θ ≠ 1 := by
+  have hn : ‖arcPoint c θ - c‖ = 1 / 4 := by
+    simp only [arcPoint, add_sub_cancel_left, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+      Complex.norm_real, Real.norm_eq_abs]
+    norm_num
+  rcases hc with rfl | rfl
+  · refine ⟨fun h => by rw [h] at hn; norm_num at hn, fun h => by rw [h] at hn; norm_num at hn⟩
+  · refine ⟨fun h => by rw [h] at hn; norm_num at hn, fun h => by rw [h] at hn; norm_num at hn⟩
+
+private theorem arcPoint_mem_slit (c : ℂ) (hc : c = 0 ∨ c = 1) (θ : ℝ) (s : Fin 2)
+    (hs : if s = 0 then 0 ≤ Real.sin θ else Real.sin θ ≤ 0) : arcPoint c θ ∈ slitSet s := by
+  have hcim : c.im = 0 := by rcases hc with rfl | rfl <;> simp
+  have hre : arcPoint c θ ≠ 0 → arcPoint c θ ≠ 1 → Real.sin θ = 0 →
+      (arcPoint c θ).re ≠ 0 ∧ (arcPoint c θ).re ≠ 1 := by
+    intro _ _ h0
+    have hcos : Real.cos θ = 1 ∨ Real.cos θ = -1 := by
+      have := Real.sin_sq_add_cos_sq θ
+      rw [h0] at this
+      have : (Real.cos θ - 1) * (Real.cos θ + 1) = 0 := by nlinarith
+      rcases mul_eq_zero.mp this with h | h
+      · left; linarith
+      · right; linarith
+    rw [arcPoint_re]
+    rcases hc with rfl | rfl <;> rcases hcos with h | h <;> rw [h] <;> norm_num
+  obtain ⟨h0, h1⟩ := arcPoint_ne c hc θ
+  fin_cases s
+  · simp only [Fin.zero_eta, Fin.isValue, if_true] at hs
+    rcases hs.lt_or_eq with h | h
+    · left; rw [arcPoint_im, hcim]; linarith
+    · right; exact hre h0 h1 h.symm
+  · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, if_false] at hs
+    rcases hs.lt_or_eq with h | h
+    · left; rw [arcPoint_im, hcim]; linarith
+    · right; exact hre h0 h1 h
+
+/-- The arc `t ↦ c + e^{i(θ₀ + π t)}/4`, `t ∈ [0, 1]`, as a path in the regular base. -/
+private def arcPath (c : ℂ) (hc : c = 0 ∨ c = 1) (θ₀ : ℝ) {b b' : regularBase}
+    (hb : PeriodConvention.regularCoarseCoordinate.symm ⟨arcPoint c θ₀, arcPoint_ne c hc θ₀⟩ = b)
+    (hb' : PeriodConvention.regularCoarseCoordinate.symm
+      ⟨arcPoint c (θ₀ + Real.pi), arcPoint_ne c hc (θ₀ + Real.pi)⟩ = b') : Path b b' where
+  toFun t := PeriodConvention.regularCoarseCoordinate.symm
+    ⟨arcPoint c (θ₀ + Real.pi * t), arcPoint_ne c hc _⟩
+  continuous_toFun := by
+    refine PeriodConvention.regularCoarseCoordinate.symm.continuous.comp (Continuous.subtype_mk ?_ _)
+    unfold arcPoint
+    fun_prop
+  source' := by simpa using hb
+  target' := by simpa using hb'
+
+private theorem arcPath_apply (c : ℂ) (hc : c = 0 ∨ c = 1) (θ₀ : ℝ) {b b' : regularBase}
+    (hb) (hb') (t : unitInterval) :
+    arcPath c hc θ₀ (b := b) (b' := b') hb hb' t = PeriodConvention.regularCoarseCoordinate.symm
+      ⟨arcPoint c (θ₀ + Real.pi * t), arcPoint_ne c hc _⟩ := rfl
+
+/-- The part of the regular base over a slit piece. -/
+private def basePiece (s : Fin 2) : Set regularBase := {b | regularBaseHomeo b ∈ nativePiece s}
+
+/-- The translated lift over a slit piece, as a section on the regular base. -/
+private def baseSection (s : Fin 2) (g : Γ) (b : basePiece s) : regularLocus :=
+  g • pieceLift s ⟨regularBaseHomeo b.1, b.2⟩
+
+private theorem continuous_baseSection (s : Fin 2) (g : Γ) : Continuous (baseSection s g) :=
+  (isQuotientCoveringMap_regularMk.continuous_const_smul g).comp
+    ((pieceLift s).continuous.comp ((regularBaseHomeo.continuous.comp continuous_subtype_val).subtype_mk _))
+
+private theorem regularMk_baseSection (s : Fin 2) (g : Γ) (b : basePiece s) :
+    regularMk (baseSection s g b) = b.1 := by
+  apply regularBaseHomeo.injective
+  have h := pieceLift_spec s ⟨regularBaseHomeo b.1, b.2⟩
+  rw [regularMkOpen_eq] at h
+  simp only [baseSection, isQuotientCoveringMap_regularMk.map_smul]
+  exact h
+
+private theorem regularCoarseCoordinate_symm_mem_basePiece (s : Fin 2) (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1)
+    (hws : w ∈ slitSet s) :
+    PeriodConvention.regularCoarseCoordinate.symm ⟨w, hw⟩ ∈ basePiece s := by
+  change nativeFiniteCoordinate (regularBaseHomeo _) ∈ slitPiece s
+  rw [mem_slitPiece_iff]
+  simpa [nativeFiniteCoordinate] using hws
+
+private theorem planePoint_eq (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) :
+    planePoint w hw = regularBaseHomeo (PeriodConvention.regularCoarseCoordinate.symm ⟨w, hw⟩) := rfl
+
+private theorem planePoint_mem_piece (s : Fin 2) (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) (hws : w ∈ slitSet s) :
+    planePoint w hw ∈ nativePiece s := by
+  change nativeFiniteCoordinate (planePoint w hw) ∈ slitPiece s
+  rw [nativeFiniteCoordinate_planePoint, mem_slitPiece_iff]
+  exact hws
+
+private theorem arcPoint_two_pi (c : ℂ) : arcPoint c (Real.pi + Real.pi) = arcPoint c 0 := by
+  simp only [arcPoint, Complex.ofReal_zero, zero_mul, Complex.exp_zero]
+  congr 1
+  have : ((Real.pi + Real.pi : ℝ) : ℂ) * Complex.I = 2 * Real.pi * Complex.I := by push_cast; ring
+  rw [this, Complex.exp_two_pi_mul_I]
+
+private theorem arcPoint_zero (c : ℂ) : arcPoint c 0 = c + ((1 / 4 : ℝ) : ℂ) := by
+  simp [arcPoint]
+
+private theorem arcPoint_pi (c : ℂ) : arcPoint c Real.pi = c - ((1 / 4 : ℝ) : ℂ) := by
+  simp [arcPoint, Complex.exp_pi_mul_I, sub_eq_add_neg]
+
+private theorem arcPoint_mem_zero (c : ℂ) (hc : c = 0 ∨ c = 1) (s : Fin 2) :
+    arcPoint c 0 ∈ slitSet s :=
+  arcPoint_mem_slit c hc 0 s (by fin_cases s <;> simp)
+
+private theorem arcPoint_mem_pi (c : ℂ) (hc : c = 0 ∨ c = 1) (s : Fin 2) :
+    arcPoint c Real.pi ∈ slitSet s :=
+  arcPoint_mem_slit c hc Real.pi s (by fin_cases s <;> simp)
+
+private theorem upperArc_mem (c : ℂ) (hc : c = 0 ∨ c = 1) (t : unitInterval) :
+    arcPoint c (0 + Real.pi * t) ∈ slitSet 0 :=
+  arcPoint_mem_slit c hc _ 0 (by
+    simp only [if_true, zero_add]
+    exact Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le t.2.1)
+      (by nlinarith [Real.pi_pos, t.2.2]))
+
+private theorem lowerArc_mem (c : ℂ) (hc : c = 0 ∨ c = 1) (t : unitInterval) :
+    arcPoint c (Real.pi + Real.pi * t) ∈ slitSet 1 :=
+  arcPoint_mem_slit c hc _ 1 (by
+    simp only [Fin.isValue, one_ne_zero, if_false]
+    rw [add_comm, Real.sin_add_pi]
+    exact neg_nonpos.mpr (Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le t.2.1)
+      (by nlinarith [Real.pi_pos, t.2.2])))
+
+private theorem baseSection_eq (s : Fin 2) (g : Γ) (b : regularBase) (hb : b ∈ basePiece s)
+    (x : regularOpen) (hx : x ∈ nativePiece s) (h : regularBaseHomeo b = x) :
+    baseSection s g ⟨b, hb⟩ = g • pieceLift s ⟨x, hx⟩ := by
+  unfold baseSection
+  congr 2
+  exact Subtype.ext h
+
+private theorem regularBaseHomeo_arcPath (c : ℂ) (hc : c = 0 ∨ c = 1) (θ₀ : ℝ) {b b' : regularBase}
+    (hb) (hb') (t : unitInterval) (θ : ℝ) (hθ : arcPoint c (θ₀ + Real.pi * t) = arcPoint c θ) :
+    regularBaseHomeo (arcPath c hc θ₀ (b := b) (b' := b') hb hb' t) =
+      planePoint (arcPoint c θ) (arcPoint_ne c hc θ) := by
+  rw [arcPath_apply, planePoint_eq]
+  congr 2
+  exact Subtype.ext hθ
+
+/-- The positive finite meridian about `c ∈ {0, 1}` through `c + 1/4`: its endpoint applied to the
+lift over the first piece is the second lift translated by `g`, when the two agree at `c - 1/4`
+after translation by `g`. -/
+private theorem finiteMeridian (c : ℂ) (hc : c = 0 ∨ c = 1) (g : Γ)
+    (hmid : pieceLift 0 ⟨planePoint (arcPoint c Real.pi) (arcPoint_ne c hc _),
+        planePoint_mem_piece 0 _ _ (arcPoint_mem_pi c hc 0)⟩ =
+      g • pieceLift 1 ⟨planePoint (arcPoint c Real.pi) (arcPoint_ne c hc _),
+        planePoint_mem_piece 1 _ _ (arcPoint_mem_pi c hc 1)⟩) :
+    ∃ α : RiemannSurface.TraversalGroup (regularMk (pieceLift 0
+        ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0), planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩)),
+      RiemannSurface.IsPositiveMeridian (PeriodConvention.regularCoarseCoordinate (regularMk (pieceLift 0
+          ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0), planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩))) c
+        (RiemannSurface.traversalMap ⟨PeriodConvention.regularCoarseCoordinate,
+          PeriodConvention.regularCoarseCoordinate.continuous⟩ _ α) ∧
+      PeriodConvention.regularEndpoint (pieceLift 0
+          ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0), planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩) α •
+        (pieceLift 0 ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0),
+          planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩) =
+        g • pieceLift 1 ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0),
+          planePoint_mem_piece 1 _ _ (arcPoint_mem_zero c hc 1)⟩ := by
+  set z := pieceLift 0 ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0),
+    planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩ with hz
+  have hb : PeriodConvention.regularCoarseCoordinate.symm ⟨arcPoint c 0, arcPoint_ne c hc 0⟩ =
+      regularMk z := by
+    apply regularBaseHomeo.injective
+    rw [← planePoint_eq]
+    have h := pieceLift_spec 0 ⟨planePoint (arcPoint c 0) (arcPoint_ne c hc 0),
+      planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0)⟩
+    rw [regularMkOpen_eq] at h
+    exact h.symm
+  let Q := PeriodConvention.regularCoarseCoordinate.symm ⟨arcPoint c Real.pi, arcPoint_ne c hc _⟩
+  let upper : Path (regularMk z) Q := arcPath c hc 0 (by simpa using hb) (by simp [Q])
+  let lower : Path Q (regularMk z) := arcPath c hc Real.pi rfl (by
+    rw [← hb]; congr 2; exact arcPoint_two_pi c)
+  let α : RiemannSurface.TraversalGroup (regularMk z) :=
+    MulOpposite.op (Path.Homotopic.Quotient.mk (upper.trans lower))
+  refine ⟨α, ?_, ?_⟩
+  · refine ⟨1 / 4, by norm_num, by norm_num, PeriodConvention.regularCoarseCoordinate (regularMk z),
+      ?_, Path.refl _, (upper.trans lower).map PeriodConvention.regularCoarseCoordinate.continuous,
+      ?_, ?_⟩
+    · rw [← hb, Homeomorph.apply_symm_apply]
+      exact arcPoint_zero c
+    · intro t
+      rw [Path.map_coe, Function.comp_apply, Path.trans_apply]
+      split_ifs with h
+      · rw [arcPath_apply, Homeomorph.apply_symm_apply]
+        simp only [arcPoint]
+        congr 2
+        push_cast
+        ring_nf
+      · rw [arcPath_apply, Homeomorph.apply_symm_apply]
+        simp only [arcPoint]
+        congr 2
+        push_cast
+        ring_nf
+    · rw [RiemannSurface.traversalMap_apply]
+      change Path.Homotopic.Quotient.map (Path.Homotopic.Quotient.mk (upper.trans lower)) _ = _
+      rw [← Path.Homotopic.Quotient.mk_map, Path.Homotopic.Quotient.mk_trans,
+        Path.Homotopic.Quotient.mk_trans, Path.refl_symm, Path.Homotopic.Quotient.mk_refl,
+        Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl]
+  · have hU : ∀ t, upper t ∈ basePiece 0 := fun t =>
+      regularCoarseCoordinate_symm_mem_basePiece 0 _ _ (upperArc_mem c hc t)
+    have hL : ∀ t, lower t ∈ basePiece 1 := fun t =>
+      regularCoarseCoordinate_symm_mem_basePiece 1 _ _ (lowerArc_mem c hc t)
+    have hcov := isQuotientCoveringMap_regularMk.isCoveringMap
+    let e₀ : regularMk ⁻¹' {regularMk z} := ⟨z, rfl⟩
+    have hsmul := isQuotientCoveringMap_regularMk.unop_fundamentalGroupToMulOpposite_smul
+      (e := e₀) (γ := α.unop)
+    change (isQuotientCoveringMap_regularMk.fundamentalGroupToMulOpposite e₀ α.unop).unop • z = _
+    rw [hsmul]
+    change (hcov.monodromy ((Path.Homotopic.Quotient.mk upper).trans
+      (Path.Homotopic.Quotient.mk lower)) e₀).1 = _
+    rw [hcov.monodromy_trans_apply]
+    have h1 := monodromy_of_section hcov (basePiece 0) (baseSection 0 1) (continuous_baseSection 0 1)
+      (regularMk_baseSection 0 1) upper hU e₀ (by
+        rw [baseSection_eq 0 1 _ _ _ (planePoint_mem_piece 0 _ _ (arcPoint_mem_zero c hc 0))
+          (regularBaseHomeo_arcPath c hc 0 _ _ 0 0 (by simp)), one_smul])
+    rw [monodromy_of_section hcov (basePiece 1) (baseSection 1 g) (continuous_baseSection 1 g)
+      (regularMk_baseSection 1 g) lower hL _ (by
+        rw [h1, baseSection_eq 0 1 _ _ _ (planePoint_mem_piece 0 _ _ (arcPoint_mem_pi c hc 0))
+            (regularBaseHomeo_arcPath c hc 0 _ _ 1 Real.pi (by simp)), one_smul, hmid,
+          baseSection_eq 1 g _ _ _ (planePoint_mem_piece 1 _ _ (arcPoint_mem_pi c hc 1))
+            (regularBaseHomeo_arcPath c hc Real.pi _ _ 0 Real.pi (by simp))])]
+    exact baseSection_eq 1 g _ _ _ _
+      (regularBaseHomeo_arcPath c hc Real.pi _ _ 1 0 (by simpa using arcPoint_two_pi c))
+
+/-! ### The raw transitions generate `Γ` -/
+
+/-- The image of a continuous section of the regular cover over an open is open. -/
+private theorem isOpen_range_section (V : Opens regularOpen) (σ : C(V, regularLocus))
+    (hσ : ∀ x, regularMkOpen (σ x) = x.1) : IsOpen (Set.range σ) := by
+  rw [isOpen_iff_forall_mem_open]
+  rintro _ ⟨x, rfl⟩
+  obtain ⟨φ, hxφ, hφ⟩ := isQuotientCoveringMap_regularMkOpen.isCoveringMap.isLocalHomeomorph (σ x)
+  let O : Set regularLocus := φ.source ∩ regularMkOpen ⁻¹' (Subtype.val '' (σ ⁻¹' φ.source))
+  refine ⟨O, ?_, ?_, ?_⟩
+  · rintro e ⟨he, ⟨x', hx', hx'e⟩⟩
+    refine ⟨x', ?_⟩
+    apply φ.injOn hx' he
+    rw [← hφ, hσ, hx'e]
+  · refine φ.open_source.inter ((V.isOpen.isOpenMap_subtype_val _
+      (φ.open_source.preimage σ.continuous)).preimage isQuotientCoveringMap_regularMkOpen.continuous)
+  · exact ⟨hxφ, x, hxφ, (hσ x).symm⟩
+
+/-- The subgroup generated by the two raw transitions. -/
+private def rawTransitionGroup : Subgroup Γ := Subgroup.closure {rawTransition 1, rawTransition 2}
+
+private theorem rawTransition_mem (k : Fin 3) : rawTransition k ∈ rawTransitionGroup := by
+  fin_cases k
+  · change rawTransition 0 ∈ _
+    rw [rawTransition_zero]; exact one_mem _
+  · exact Subgroup.subset_closure (Or.inl rfl)
+  · exact Subgroup.subset_closure (Or.inr rfl)
+
+private theorem mem_of_lift_eq {h g : Γ} (hh : h ∈ rawTransitionGroup) (s s' : Fin 2)
+    (x : nativePiece s) (x' : nativePiece s') (heq : h • pieceLift s x = g • pieceLift s' x') :
+    g ∈ rawTransitionGroup := by
+  have hxx : x.1 = x'.1 := by
+    have := congrArg regularMkOpen heq
+    rwa [isQuotientCoveringMap_regularMkOpen.map_smul, isQuotientCoveringMap_regularMkOpen.map_smul,
+      pieceLift_spec, pieceLift_spec] at this
+  have hov : x.1 ∈ nativePiece 0 ⊓ nativePiece 1 → ∃ k, x.1 ∈ nativeOverlap k := by
+    intro hx
+    have hc : (⨆ k, nativeOverlap k) = nativePiece 0 ⊓ nativePiece 1 :=
+      nativeTwoOpenParabolicGeometry.overlap_cover
+    rw [← hc] at hx
+    simpa only [Opens.mem_iSup] using hx
+  fin_cases s <;> fin_cases s'
+  · have : x = x' := Subtype.ext hxx
+    subst this
+    rw [regularLocus_smul_injective _ heq] at hh
+    exact hh
+  · obtain ⟨k, hk⟩ := hov ⟨x.2, hxx ▸ x'.2⟩
+    have h0 := rawTransition_spec k x.1 hk
+    have hx' : x' = ⟨x.1, nativeTwoOpenParabolicGeometry.overlap_le k 1 hk⟩ := Subtype.ext hxx.symm
+    subst hx'
+    change h • pieceLift 0 ⟨x.1, _⟩ = _ at heq
+    rw [h0, smul_smul] at heq
+    rw [← regularLocus_smul_injective _ heq]
+    exact mul_mem hh (rawTransition_mem k)
+  · obtain ⟨k, hk⟩ := hov ⟨hxx ▸ x'.2, x.2⟩
+    have h0 := rawTransition_spec k x.1 hk
+    have hx' : x' = ⟨x.1, nativeTwoOpenParabolicGeometry.overlap_le k 0 hk⟩ := Subtype.ext hxx.symm
+    subst hx'
+    change _ = g • pieceLift 0 ⟨x.1, _⟩ at heq
+    rw [h0, smul_smul] at heq
+    have := regularLocus_smul_injective _ heq
+    have hg : g = h * (rawTransition k)⁻¹ := by rw [this]; group
+    rw [hg]
+    exact mul_mem hh (inv_mem (rawTransition_mem k))
+  · have : x = x' := Subtype.ext hxx
+    subst this
+    rw [regularLocus_smul_injective _ heq] at hh
+    exact hh
+
+/-- The raw transitions generate `Γ`: the translates of the two lifts by the generated subgroup
+form an open and closed part of the connected regular locus. -/
+private theorem rawTransitionGroup_eq_top : rawTransitionGroup = ⊤ := by
+  have hconn : ConnectedSpace regularLocus := isConnected_iff_connectedSpace.mp isPathConnected_regularLocus.isConnected
+  let S : Set regularLocus := {e | ∃ h ∈ rawTransitionGroup, ∃ s, ∃ x : nativePiece s, e = h • pieceLift s x}
+  have hopen : ∀ (P : Γ → Prop), IsOpen {e : regularLocus | ∃ h, P h ∧ ∃ s, ∃ x : nativePiece s,
+      e = h • pieceLift s x} := by
+    intro P
+    have : {e : regularLocus | ∃ h, P h ∧ ∃ s, ∃ x : nativePiece s, e = h • pieceLift s x} =
+        ⋃ (h : Γ) (_ : P h) (s : Fin 2), (h⁻¹ • ·) ⁻¹' Set.range (pieceLift s) := by
+      ext e
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage, Set.mem_range]
+      constructor
+      · rintro ⟨h, hP, s, x, rfl⟩
+        exact ⟨h, hP, s, x, by rw [inv_smul_smul]⟩
+      · rintro ⟨h, hP, s, x, hx⟩
+        exact ⟨h, hP, s, x, by rw [hx, smul_inv_smul]⟩
+    rw [this]
+    refine isOpen_iUnion fun h => isOpen_iUnion fun _ => isOpen_iUnion fun s => ?_
+    exact (isOpen_range_section _ (pieceLift s) (pieceLift_spec s)).preimage
+      (isQuotientCoveringMap_regularMkOpen.continuous_const_smul h⁻¹)
+  have hcompl : Sᶜ = {e : regularLocus | ∃ h, h ∉ rawTransitionGroup ∧ ∃ s, ∃ x : nativePiece s,
+      e = h • pieceLift s x} := by
+    ext e
+    constructor
+    · intro he
+      have hcov : regularMkOpen e ∈ nativePiece 0 ⊔ nativePiece 1 := by
+        have hc : nativePiece 0 ⊔ nativePiece 1 = ⊤ := nativeTwoOpenParabolicGeometry.cover
+        rw [hc]; trivial
+      obtain ⟨s, hs⟩ : ∃ s, regularMkOpen e ∈ nativePiece s := by
+        rcases hcov with h | h
+        · exact ⟨0, h⟩
+        · exact ⟨1, h⟩
+      obtain ⟨g, hg⟩ : e ∈ MulAction.orbit Γ (pieceLift s ⟨_, hs⟩) :=
+        isQuotientCoveringMap_regularMkOpen.apply_eq_iff_mem_orbit.mp
+          (pieceLift_spec s ⟨regularMkOpen e, hs⟩).symm
+      refine ⟨g, fun hgH => he ⟨g, hgH, s, _, hg.symm⟩, s, _, hg.symm⟩
+    · rintro ⟨g, hg, s, x, rfl⟩ ⟨h, hh, s', x', heq⟩
+      exact hg (mem_of_lift_eq hh s' s x' x heq.symm)
+  have hclopen : IsClopen S := ⟨by
+      rw [← isOpen_compl_iff, hcompl]
+      exact hopen (fun h => h ∉ rawTransitionGroup),
+    hopen (fun h => h ∈ rawTransitionGroup)⟩
+  have hne : S.Nonempty := ⟨pieceLift 0 ⟨_, stripBasePoint_mem 0⟩,
+    1, one_mem _, 0, _, (one_smul _ _).symm⟩
+  have huniv : S = Set.univ := (isClopen_iff.mp hclopen).resolve_left hne.ne_empty
+  rw [eq_top_iff]
+  intro g _
+  have : g • pieceLift 0 ⟨_, stripBasePoint_mem 0⟩ ∈ S := huniv ▸ Set.mem_univ _
+  obtain ⟨h, hh, s, x, heq⟩ := this
+  exact mem_of_lift_eq hh s 0 x _ heq.symm
+
+/-! ### The common gauge -/
+
+private theorem planePoint_mem_overlap (k : Fin 3) (w : ℂ) (hw : w ≠ 0 ∧ w ≠ 1) (hwk : w ∈ stripSet' k) :
+    planePoint w hw ∈ nativeOverlap k := by
+  change nativeFiniteCoordinate (planePoint w hw) ∈ slitComponent k
+  rw [nativeFiniteCoordinate_planePoint, mem_slitComponent_iff]
+  exact hwk
+
+/-- The endpoint of the positive meridian at `0` is `t₁⁻¹`, so `t₁⁻¹` is conjugate to `a₁`. -/
+private theorem rawTransition_one_conj : ∃ w : Γ, (rawTransition 1)⁻¹ = w * a₁ * w⁻¹ := by
+  have hpt : planePoint (arcPoint 0 Real.pi) (arcPoint_ne 0 (Or.inl rfl) _) = stripBasePoint := by
+    unfold stripBasePoint planePoint
+    congr 1
+    refine Subtype.ext ?_
+    show arcPoint 0 Real.pi = -1 / 4
+    rw [arcPoint_pi]; push_cast; ring
+  obtain ⟨α, hα, hend⟩ := finiteMeridian 0 (Or.inl rfl) 1 (by
+    rw [one_smul]
+    convert pieceLift_base using 3)
+  obtain ⟨w, hw⟩ := (PeriodConvention.positive_regular_meridian_endpoints _ α).1 hα
+  refine ⟨w, ?_⟩
+  rw [← hw]
+  have hx : planePoint (arcPoint 0 0) (arcPoint_ne 0 (Or.inl rfl) 0) ∈ nativeOverlap 1 :=
+    planePoint_mem_overlap 1 _ _ (by rw [arcPoint_zero]; norm_num [stripSet'])
+  have ht : pieceLift 0 ⟨_, planePoint_mem_piece 0 _ _ (arcPoint_mem_zero 0 (Or.inl rfl) 0)⟩ =
+      rawTransition 1 • pieceLift 1 ⟨_, planePoint_mem_piece 1 _ _ (arcPoint_mem_zero 0 (Or.inl rfl) 1)⟩ :=
+    rawTransition_spec 1 _ hx
+  rw [one_smul] at hend
+  apply regularLocus_smul_injective (pieceLift 0 ⟨_, planePoint_mem_piece 0 _ _ (arcPoint_mem_zero 0 (Or.inl rfl) 0)⟩)
+  rw [hend]
+  conv_lhs => rw [ht]
+  rw [inv_smul_smul]
+
+/-- The endpoint of the positive meridian at `1` is `t₁ t₂⁻¹`, so it is conjugate to `a₂`. -/
+private theorem rawTransition_two_conj :
+    ∃ w : Γ, rawTransition 1 * (rawTransition 2)⁻¹ = w * a₂ * w⁻¹ := by
+  have hm : planePoint (arcPoint 1 Real.pi) (arcPoint_ne 1 (Or.inr rfl) _) ∈ nativeOverlap 1 :=
+    planePoint_mem_overlap 1 _ _ (by rw [arcPoint_pi]; norm_num [stripSet'])
+  obtain ⟨α, hα, hend⟩ := finiteMeridian 1 (Or.inr rfl) (rawTransition 1)
+    (rawTransition_spec 1 _ hm)
+  obtain ⟨w, hw⟩ := (PeriodConvention.positive_regular_meridian_endpoints _ α).2 hα
+  refine ⟨w, ?_⟩
+  rw [← hw]
+  have hx : planePoint (arcPoint 1 0) (arcPoint_ne 1 (Or.inr rfl) 0) ∈ nativeOverlap 2 :=
+    planePoint_mem_overlap 2 _ _ (by
+      rw [arcPoint_zero, show stripSet' 2 = {w : ℂ | 1 < w.re} from rfl]; norm_num)
+  have ht : pieceLift 0 ⟨_, planePoint_mem_piece 0 _ _ (arcPoint_mem_zero 1 (Or.inr rfl) 0)⟩ =
+      rawTransition 2 • pieceLift 1 ⟨_, planePoint_mem_piece 1 _ _ (arcPoint_mem_zero 1 (Or.inr rfl) 1)⟩ :=
+    rawTransition_spec 2 _ hx
+  apply regularLocus_smul_injective (pieceLift 0 ⟨_, planePoint_mem_piece 0 _ _ (arcPoint_mem_zero 1 (Or.inr rfl) 0)⟩)
+  rw [hend]
+  conv_lhs => rw [ht]
+  rw [smul_smul, mul_assoc, inv_mul_cancel, mul_one]
+
+/-- Two conjugates of `a₁` and `a₂` generating `Γ = C₃ * C₄` are simultaneously conjugate to
+`a₁` and `a₂`. -/
+private theorem common_conjugator (x y g h : Γ) (hx : x = g * a₁ * g⁻¹) (hy : y = h * a₂ * h⁻¹)
+    (hgen : Subgroup.closure {x, y} = ⊤) : ∃ c : Γ, x = c * a₁ * c⁻¹ ∧ y = c * a₂ * c⁻¹ := by
+  let t := g⁻¹ * h
+  let K := Subgroup.closure
+    (Set.range (Monoid.Coprod.inl : Multiplicative (ZMod 3) →* Γ) ∪
+     Set.range (fun b : Multiplicative (ZMod 4) => t * Monoid.Coprod.inr b * t⁻¹))
+  have hK : K = ⊤ := by
+    rw [eq_top_iff]
+    intro z _
+    have hle : Subgroup.closure {x, y} ≤ K.map (MulAut.conj g).toMonoidHom := by
+      rw [Subgroup.closure_le]
+      rintro _ (rfl | rfl)
+      · refine ⟨a₁, Subgroup.subset_closure (Or.inl ⟨Multiplicative.ofAdd 1, rfl⟩), ?_⟩
+        simp [hx]
+      · refine ⟨t * a₂ * t⁻¹, Subgroup.subset_closure (Or.inr ⟨Multiplicative.ofAdd 1, rfl⟩), ?_⟩
+        simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, hy, t]
+        group
+    obtain ⟨z', hz', hzz⟩ := hle (hgen ▸ Subgroup.mem_top (g * z * g⁻¹))
+    have : z' = z := by
+      simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply] at hzz
+      have := congrArg (fun u => g⁻¹ * u * g) hzz
+      simpa [mul_assoc] using this
+    rwa [← this]
+  have : Fact (1 < (4 : ℕ)) := ⟨by decide⟩
+  obtain ⟨a, b, hab⟩ := (Monoid.Coprod.conjugate_factors_generate_iff t).mp hK
+  have ha : Monoid.Coprod.inl a * a₁ * (Monoid.Coprod.inl a)⁻¹ = a₁ := by
+    unfold a₁
+    rw [← map_inv, ← map_mul, ← map_mul]
+    congr 1
+    simp
+  have hb : Monoid.Coprod.inr b * a₂ * (Monoid.Coprod.inr b)⁻¹ = a₂ := by
+    unfold a₂
+    rw [← map_inv, ← map_mul, ← map_mul]
+    congr 1
+    simp
+  have hh : h = g * (Monoid.Coprod.inl a * Monoid.Coprod.inr b) := by
+    rw [← hab]
+    dsimp [t]
+    group
+  refine ⟨g * Monoid.Coprod.inl a, ?_, ?_⟩
+  · rw [hx]
+    calc
+      g * a₁ * g⁻¹ = g * (Monoid.Coprod.inl a * a₁ * (Monoid.Coprod.inl a)⁻¹) * g⁻¹ := by rw [ha]
+      _ = _ := by group
+  · rw [hy, hh]
+    calc
+      _ = (g * Monoid.Coprod.inl a) * (Monoid.Coprod.inr b * a₂ * (Monoid.Coprod.inr b)⁻¹) *
+          (g * Monoid.Coprod.inl a)⁻¹ := by group
+      _ = _ := by rw [hb]
+
+/-- The raw transitions in a common gauge: `t₁ = c a₁⁻¹ c⁻¹`, `t₂ = c (a₁ a₂)⁻¹ c⁻¹`. -/
+private theorem exists_nativeGauge :
+    ∃ c : Γ, rawTransition 1 = c * a₁⁻¹ * c⁻¹ ∧ rawTransition 2 = c * (a₁ * a₂)⁻¹ * c⁻¹ := by
+  obtain ⟨g, hg⟩ := rawTransition_one_conj
+  obtain ⟨h, hh⟩ := rawTransition_two_conj
+  have hgen : Subgroup.closure {(rawTransition 1)⁻¹, rawTransition 1 * (rawTransition 2)⁻¹} = ⊤ := by
+    rw [eq_top_iff, ← rawTransitionGroup_eq_top, rawTransitionGroup, Subgroup.closure_le]
+    rintro _ (rfl | rfl)
+    · have := inv_mem (Subgroup.subset_closure (Set.mem_insert (rawTransition 1)⁻¹
+        {rawTransition 1 * (rawTransition 2)⁻¹}) :
+        (rawTransition 1)⁻¹ ∈ Subgroup.closure _)
+      rwa [inv_inv] at this
+    · have h1 : (rawTransition 1)⁻¹ ∈ Subgroup.closure {(rawTransition 1)⁻¹,
+          rawTransition 1 * (rawTransition 2)⁻¹} := Subgroup.subset_closure (Set.mem_insert _ _)
+      have h2 : rawTransition 1 * (rawTransition 2)⁻¹ ∈ Subgroup.closure {(rawTransition 1)⁻¹,
+          rawTransition 1 * (rawTransition 2)⁻¹} :=
+        Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl)
+      have := inv_mem (mul_mem h1 h2)
+      simpa [mul_assoc] using this
+  obtain ⟨c, hc1, hc2⟩ := common_conjugator _ _ g h hg hh hgen
+  refine ⟨c, ?_, ?_⟩
+  · have := congrArg (·⁻¹) hc1
+    simpa [mul_assoc] using this
+  · have h2 : rawTransition 2 = (rawTransition 1 * (rawTransition 2)⁻¹)⁻¹ * rawTransition 1 := by group
+    have h1' : rawTransition 1 = c * a₁⁻¹ * c⁻¹ := by
+      have := congrArg (·⁻¹) hc1
+      simpa [mul_assoc] using this
+    rw [h2, hc2, h1']
+    group
+
+/-- The gauge element. -/
+private def nativeGauge : Γ := exists_nativeGauge.choose
+
+/-- The lifts over the two pieces in the common gauge. -/
+private def nativeLift (s : Fin 2) : C(nativePiece s, regularLocus) :=
+  ⟨fun x => nativeGauge⁻¹ • pieceLift s x,
+    (isQuotientCoveringMap_regularMkOpen.continuous_const_smul _).comp (pieceLift s).continuous⟩
+
+private theorem nativeLift_spec (s : Fin 2) (x : nativePiece s) : regularMkOpen (nativeLift s x) = x.1 := by
+  change regularMkOpen (nativeGauge⁻¹ • pieceLift s x) = x.1
+  rw [isQuotientCoveringMap_regularMkOpen.map_smul, pieceLift_spec]
+
+/-- The three transitions in the common gauge: `1, a₁⁻¹, (a₁ a₂)⁻¹`. -/
+private def nativeTransition : Fin 3 → Γ := ![1, a₁⁻¹, (a₁ * a₂)⁻¹]
+
+private theorem nativeTransition_spec (k : Fin 3) (x : regularOpen) (hx : x ∈ nativeOverlap k) :
+    nativeLift 0 ⟨x, nativeTwoOpenParabolicGeometry.overlap_le k 0 hx⟩ =
+      nativeTransition k • nativeLift 1 ⟨x, nativeTwoOpenParabolicGeometry.overlap_le k 1 hx⟩ := by
+  change nativeGauge⁻¹ • pieceLift 0 _ = nativeTransition k • nativeGauge⁻¹ • pieceLift 1 _
+  rw [rawTransition_spec k x hx, smul_smul, smul_smul]
+  congr 1
+  obtain ⟨h1, h2⟩ := exists_nativeGauge.choose_spec
+  fin_cases k
+  · change nativeGauge⁻¹ * rawTransition 0 = 1 * nativeGauge⁻¹
+    rw [rawTransition_zero]; group
+  · change nativeGauge⁻¹ * rawTransition 1 = a₁⁻¹ * nativeGauge⁻¹
+    rw [h1]; unfold nativeGauge; group
+  · change nativeGauge⁻¹ * rawTransition 2 = (a₁ * a₂)⁻¹ * nativeGauge⁻¹
+    rw [h2]; unfold nativeGauge; group
+
+/-! ### The degree-one and degree-two coordinates and the peripheral matrices -/
+
+open scoped Matrix
+
+/-- The dual coordinates of `H¹(T⁴; ℤ)` in the ordered homology basis. -/
+def nativeParabolicOneCoordinate : TorusCohomology 1 ≃+ (Fin 4 → ℤ) :=
+  (torusCohomologyDual 0).trans (dualCoords (coordinateH1Equiv 4).symm).toAddEquiv
+
+/-- The dual coordinates of `H²(T⁴; ℤ)` in the ordered homology basis. -/
+def nativeParabolicTwoCoordinate : TorusCohomology 2 ≃+ (Fin 6 → ℤ) :=
+  (torusCohomologyDual 1).trans (dualCoords coordinateTorusH2Coordinates).toAddEquiv
+
+/-- The action of `F₂` on `H¹(T⁴; ℤ)` read in the dual coordinates. -/
+def nativeParabolicOneAction : FreeGroup (Fin 2) →* Multiplicative ((Fin 4 → ℤ) ≃+ (Fin 4 → ℤ)) :=
+  coordinateAction nativeParabolicOneCoordinate (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology 1))
+
+/-- The action of `F₂` on `H²(T⁴; ℤ)` read in the dual coordinates. -/
+def nativeParabolicTwoAction : FreeGroup (Fin 2) →* Multiplicative ((Fin 6 → ℤ) ≃+ (Fin 6 → ℤ)) :=
+  coordinateAction nativeParabolicTwoCoordinate (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology 2))
+
+/-- Precomposition with a linear map of matrix `E` in the coordinates acts on dual coordinates by
+`Eᵀ`. -/
+private theorem dualCoords_comp {r b : ℕ} (coords : TorusHomology b ≃ₗ[ℤ] (Fin r → ℤ))
+    (f : TorusHomology b →ₗ[ℤ] TorusHomology b) (E : Matrix (Fin r) (Fin r) ℤ)
+    (hE : ∀ a, coords (f a) = E *ᵥ coords a) (φ : Module.Dual ℤ (TorusHomology b)) :
+    dualCoords coords (φ.comp f) = Eᵀ *ᵥ dualCoords coords φ := by
+  set z := dualCoords coords φ with hz
+  have hφ : φ = (dualCoords coords).symm z := by rw [hz, LinearEquiv.symm_apply_apply]
+  have hcomp : φ.comp f = (dualCoords coords).symm (z ᵥ* E) := by
+    ext a
+    rw [LinearMap.comp_apply, hφ, dualCoords_symm_apply, dualCoords_symm_apply, hE,
+      Matrix.dotProduct_mulVec]
+  rw [hcomp, LinearEquiv.apply_symm_apply, Matrix.mulVec_transpose]
+
+private theorem nativeParabolicOneCoordinate_smul (g : Γ) (m : TorusCohomology 1) :
+    nativeParabolicOneCoordinate (g • m) =
+      ((paperData.linRep g⁻¹ : Matrix (Fin 4) (Fin 4) ℤ))ᵀ *ᵥ nativeParabolicOneCoordinate m := by
+  change dualCoords _ (torusCohomologyDual 0 (g • m)) = _ *ᵥ dualCoords _ (torusCohomologyDual 0 m)
+  rw [torusCohomologyDual_smul, singularHomologyMap_torusActionMap]
+  exact dualCoords_comp _ _ _ (fun a => by
+    obtain ⟨v, rfl⟩ := (coordinateH1Equiv 4).surjective a
+    rw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_eq, singularHomologyMap_one]
+    exact coordinateH1_matrix_natural _ v) _
+
+private theorem nativeParabolicTwoCoordinate_smul (g : Γ) (m : TorusCohomology 2) :
+    nativeParabolicTwoCoordinate (g • m) =
+      (LocalSystemMatrices.exteriorSquare (paperData.linRep g⁻¹ : Matrix (Fin 4) (Fin 4) ℤ))ᵀ *ᵥ
+        nativeParabolicTwoCoordinate m := by
+  change dualCoords _ (torusCohomologyDual 1 (g • m)) = _ *ᵥ dualCoords _ (torusCohomologyDual 1 m)
+  rw [torusCohomologyDual_smul, singularHomologyMap_torusActionMap]
+  exact dualCoords_comp _ _ _ (fun a => coordinateTorusH2Coordinates_matrix _ a) _
+
+private theorem nativeParabolicEndpoint_of_zero : nativeParabolicEndpoint (FreeGroup.of 0) = a₁ :=
+  nativeTraversalMarking.2.1
+
+private theorem nativeParabolicEndpoint_of_one : nativeParabolicEndpoint (FreeGroup.of 1) = a₂ :=
+  nativeTraversalMarking.2.2.1
+
+private theorem nativeParabolicOneAction_apply (g : FreeGroup (Fin 2)) (x : Fin 4 → ℤ) :
+    (nativeParabolicOneAction g).toAdd x =
+      nativeParabolicOneCoordinate (nativeParabolicEndpoint g • nativeParabolicOneCoordinate.symm x) :=
+  rfl
+
+private theorem nativeParabolicTwoAction_apply (g : FreeGroup (Fin 2)) (x : Fin 6 → ℤ) :
+    (nativeParabolicTwoAction g).toAdd x =
+      nativeParabolicTwoCoordinate (nativeParabolicEndpoint g • nativeParabolicTwoCoordinate.symm x) :=
+  rfl
+
+private theorem nativeParabolicOneAction_of_zero (x : Fin 4 → ℤ) :
+    (nativeParabolicOneAction (FreeGroup.of 0)).toAdd x = T₁ *ᵥ x := by
+  rw [nativeParabolicOneAction_apply, nativeParabolicEndpoint_of_zero, nativeParabolicOneCoordinate_smul,
+    linRep_a₁_inv, ← T₁_eq, AddEquiv.apply_symm_apply]
+
+private theorem nativeParabolicOneAction_of_one (x : Fin 4 → ℤ) :
+    (nativeParabolicOneAction (FreeGroup.of 1)).toAdd x = T₂ *ᵥ x := by
+  rw [nativeParabolicOneAction_apply, nativeParabolicEndpoint_of_one, nativeParabolicOneCoordinate_smul,
+    linRep_a₂_inv, ← T₂_eq, AddEquiv.apply_symm_apply]
+
+private theorem nativeParabolicTwoAction_of_zero (x : Fin 6 → ℤ) :
+    (nativeParabolicTwoAction (FreeGroup.of 0)).toAdd x = wedge2 T₁ *ᵥ x := by
+  rw [nativeParabolicTwoAction_apply, nativeParabolicEndpoint_of_zero, nativeParabolicTwoCoordinate_smul,
+    linRep_a₁_inv, exteriorSquare_transpose, ← T₁_eq, ← wedge2_eq_exteriorSquare,
+    AddEquiv.apply_symm_apply]
+
+private theorem nativeParabolicTwoAction_of_one (x : Fin 6 → ℤ) :
+    (nativeParabolicTwoAction (FreeGroup.of 1)).toAdd x = wedge2 T₂ *ᵥ x := by
+  rw [nativeParabolicTwoAction_apply, nativeParabolicEndpoint_of_one, nativeParabolicTwoCoordinate_smul,
+    linRep_a₂_inv, exteriorSquare_transpose, ← T₂_eq, ← wedge2_eq_exteriorSquare,
+    AddEquiv.apply_symm_apply]
+
+/-- In a matrix action of `F₂` with `a₁ ↦ A`, `a₂ ↦ B`, the cusp loop `(a₁ a₂)⁻¹` acts by any
+matrix `C` with `A B C = 1`. -/
+private theorem matrixAction_cusp {r : ℕ} (ρ : FreeGroup (Fin 2) →* Multiplicative ((Fin r → ℤ) ≃+ (Fin r → ℤ)))
+    (A B C : Matrix (Fin r) (Fin r) ℤ) (hA : ∀ x, (ρ (FreeGroup.of 0)).toAdd x = A *ᵥ x)
+    (hB : ∀ x, (ρ (FreeGroup.of 1)).toAdd x = B *ᵥ x) (hC : A * B * C = 1) (x : Fin r → ℤ) :
+    (ρ (FreeGroup.of 0 * FreeGroup.of 1)⁻¹).toAdd x = C *ᵥ x := by
+  rw [map_inv]
+  change (ρ (FreeGroup.of 0 * FreeGroup.of 1)).toAdd.symm x = C *ᵥ x
+  rw [AddEquiv.symm_apply_eq, map_mul]
+  change x = (ρ (FreeGroup.of 0)).toAdd ((ρ (FreeGroup.of 1)).toAdd (C *ᵥ x))
+  rw [hB, hA, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hC, Matrix.one_mulVec]
+
+theorem nativeParabolicOneAction_matrix : ∀ (j : Fin 3) (x : Fin 4 → ℤ),
+    (nativeParabolicOneAction (AddEquiv.Parabolic.punctureLoop j)).toAdd x =
+      ((![T₀, T₁, T₂] : Fin 3 → Matrix (Fin 4) (Fin 4) ℤ) j).mulVec x := by
+  intro j x
+  fin_cases j
+  · exact matrixAction_cusp _ T₁ T₂ T₀ nativeParabolicOneAction_of_zero nativeParabolicOneAction_of_one
+      T₁_mul_T₂_mul_T₀ x
+  · exact nativeParabolicOneAction_of_zero x
+  · exact nativeParabolicOneAction_of_one x
+
+theorem nativeParabolicTwoAction_matrix : ∀ (j : Fin 3) (x : Fin 6 → ℤ),
+    (nativeParabolicTwoAction (AddEquiv.Parabolic.punctureLoop j)).toAdd x =
+      (wedge2 ((![T₀, T₁, T₂] : Fin 3 → Matrix (Fin 4) (Fin 4) ℤ) j)).mulVec x := by
+  intro j x
+  fin_cases j
+  · exact matrixAction_cusp _ (wedge2 T₁) (wedge2 T₂) (wedge2 T₀) nativeParabolicTwoAction_of_zero
+      nativeParabolicTwoAction_of_one (by rw [wedge2_T₁, wedge2_T₂, wedge2_T₀]; decide) x
+  · exact nativeParabolicTwoAction_of_zero x
+  · exact nativeParabolicTwoAction_of_one x
+
+/-! ### The native coefficient data -/
+
+/-- The reflected marking `a₁ ↦ a₁⁻¹`, `a₂ ↦ a₁ a₂⁻¹ a₁⁻¹`, which inverts `a₁` and `a₁ a₂`. -/
+private def nativeTwist : FreeGroup (Fin 2) →* FreeGroup (Fin 2) :=
+  FreeGroup.lift ![(FreeGroup.of 0)⁻¹, FreeGroup.of 0 * (FreeGroup.of 1)⁻¹ * (FreeGroup.of 0)⁻¹]
+
+/-- The action of `F₂` on `Hᵇ⁺¹(T⁴; ℤ)` through the reflected marking. -/
+private def nativeTwistedAction (b : Fin 2) :
+    FreeGroup (Fin 2) →* Multiplicative (TorusCohomology (b.val + 1) ≃+ TorusCohomology (b.val + 1)) :=
+  (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology (b.val + 1))).comp nativeTwist
+
+private theorem nativeTwistedAction_transition (b : Fin 2) (k : Fin 3) (m : TorusCohomology (b.val + 1)) :
+    transition (nativeTwistedAction b) k m = nativeTransition k • m := by
+  fin_cases k
+  · change m = (1 : Γ) • m
+    rw [one_smul]
+  · change nativeParabolicEndpoint (nativeTwist (FreeGroup.of 0)) • m = a₁⁻¹ • m
+    simp [nativeTwist, nativeParabolicEndpoint_of_zero]
+  · change nativeParabolicEndpoint (nativeTwist (FreeGroup.of 0 * FreeGroup.of 1)) • m = (a₁ * a₂)⁻¹ • m
+    congr 1
+    simp only [nativeTwist, map_mul, map_inv, FreeGroup.lift_apply_of, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, nativeParabolicEndpoint_of_zero,
+      nativeParabolicEndpoint_of_one]
+    group
+
+/-- The coefficient data in the gauge of the two lifts, for the reflected action. -/
+private def nativeTwistedCoefficients (b : Fin 2) :
+    TwoOpenParabolicCoefficients regularOpen (RegularSheaf 0 b.val) (nativeTwistedAction b)
+      nativeTwoOpenParabolicGeometry :=
+  coverCoefficients regularOpen (RegularSheaf 0 b.val) nativeTwoOpenParabolicGeometry regularMkOpen
+    isQuotientCoveringMap_regularMkOpen (regularSheafIso 0 b.val) nativeLift nativeLift_spec
+    nativeTransition nativeTransition_spec (nativeTwistedAction b) (nativeTwistedAction_transition b)
+
+/-- The additive involution `x ↦ J x` of `ℤʳ` for a matrix with `J² = 1`. -/
+private def matrixInvolution {r : ℕ} (J : Matrix (Fin r) (Fin r) ℤ) (hJ : J * J = 1) :
+    (Fin r → ℤ) ≃+ (Fin r → ℤ) where
+  toFun x := J *ᵥ x
+  invFun x := J *ᵥ x
+  left_inv x := by simp only [Matrix.mulVec_mulVec, hJ, Matrix.one_mulVec]
+  right_inv x := by simp only [Matrix.mulVec_mulVec, hJ, Matrix.one_mulVec]
+  map_add' x y := Matrix.mulVec_add J x y
+
+private theorem matrixAction_inv {r : ℕ} (ρ : FreeGroup (Fin 2) →* Multiplicative ((Fin r → ℤ) ≃+ (Fin r → ℤ)))
+    (g : FreeGroup (Fin 2)) (M M' : Matrix (Fin r) (Fin r) ℤ) (hM : ∀ x, (ρ g).toAdd x = M *ᵥ x)
+    (hMM : M * M' = 1) (x : Fin r → ℤ) : (ρ g⁻¹).toAdd x = M' *ᵥ x := by
+  rw [map_inv]
+  change (ρ g).toAdd.symm x = M' *ᵥ x
+  rw [AddEquiv.symm_apply_eq, hM, Matrix.mulVec_mulVec, hMM, Matrix.one_mulVec]
+
+/-- A matrix action of `F₂` with `a₁ ↦ A`, `a₂ ↦ B` composed with the reflected marking is its
+conjugate by an involution `J` with `J A J = A²` and `J B J = A B³ A²`. -/
+private theorem twist_intertwine {r : ℕ}
+    (ρ : FreeGroup (Fin 2) →* Multiplicative ((Fin r → ℤ) ≃+ (Fin r → ℤ)))
+    (A B J : Matrix (Fin r) (Fin r) ℤ) (hA : ∀ x, (ρ (FreeGroup.of 0)).toAdd x = A *ᵥ x)
+    (hB : ∀ x, (ρ (FreeGroup.of 1)).toAdd x = B *ᵥ x) (hA3 : A ^ 3 = 1) (hB4 : B ^ 4 = 1)
+    (hJ : J * J = 1) (h0 : A ^ 2 = J * A * J) (h1 : A * B ^ 3 * A ^ 2 = J * B * J) :
+    ρ.comp nativeTwist = coordinateAction (matrixInvolution J hJ) ρ := by
+  have hAi : ∀ x, (ρ (FreeGroup.of 0)⁻¹).toAdd x = A ^ 2 *ᵥ x :=
+    matrixAction_inv ρ _ A (A ^ 2) hA (by rw [← pow_succ', hA3])
+  have hBi : ∀ x, (ρ (FreeGroup.of 1)⁻¹).toAdd x = B ^ 3 *ᵥ x :=
+    matrixAction_inv ρ _ B (B ^ 3) hB (by rw [← pow_succ', hB4])
+  apply FreeGroup.ext_hom
+  intro i
+  apply Multiplicative.toAdd.injective
+  apply AddEquiv.ext
+  intro x
+  change (ρ (nativeTwist (FreeGroup.of i))).toAdd x = J *ᵥ (ρ (FreeGroup.of i)).toAdd (J *ᵥ x)
+  fin_cases i
+  · change (ρ (FreeGroup.of 0)⁻¹).toAdd x = J *ᵥ (ρ (FreeGroup.of 0)).toAdd (J *ᵥ x)
+    rw [hAi, hA, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, h0]
+  · change (ρ (FreeGroup.of 0 * (FreeGroup.of 1)⁻¹ * (FreeGroup.of 0)⁻¹)).toAdd x =
+      J *ᵥ (ρ (FreeGroup.of 1)).toAdd (J *ᵥ x)
+    rw [ρ.map_mul, ρ.map_mul]
+    change (ρ (FreeGroup.of 0)).toAdd ((ρ (FreeGroup.of 1)⁻¹).toAdd
+      ((ρ (FreeGroup.of 0)⁻¹).toAdd x)) = _
+    rw [hAi, hBi, hA, hB, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+      Matrix.mulVec_mulVec, h1]
+
+/-- The matrix of the reflection on `H¹(T⁴; ℤ)` in the dual coordinates. -/
+private def nativeReflectionOne : Matrix (Fin 4) (Fin 4) ℤ :=
+  !![-1, 0, 6, 0; 0, -1, 1, 1; 0, 0, 1, 0; 0, 0, 0, 1]
+
+/-- The matrix of the reflection on `H²(T⁴; ℤ)` in the dual coordinates, `∧² J`. -/
+private def nativeReflectionTwo : Matrix (Fin 6) (Fin 6) ℤ :=
+  !![1, -1, -1, 6, 0, 6; 0, -1, 0, 0, 0, 0; 0, 0, -1, 0, 0, 6; 0, 0, 0, -1, 0, -1;
+    0, 0, 0, 0, -1, 1; 0, 0, 0, 0, 0, 1]
+
+private theorem nativeReflectionOne_sq : nativeReflectionOne * nativeReflectionOne = 1 := by decide
+
+private theorem nativeReflectionTwo_sq : nativeReflectionTwo * nativeReflectionTwo = 1 := by decide
+
+/-- The coordinate intertwiner of the reflected and the literal actions. -/
+private def nativeIntertwiner : (b : Fin 2) → TorusCohomology (b.val + 1) ≃+ TorusCohomology (b.val + 1)
+  | 0 => nativeParabolicOneCoordinate.trans
+      ((matrixInvolution nativeReflectionOne nativeReflectionOne_sq).trans nativeParabolicOneCoordinate.symm)
+  | 1 => nativeParabolicTwoCoordinate.trans
+      ((matrixInvolution nativeReflectionTwo nativeReflectionTwo_sq).trans nativeParabolicTwoCoordinate.symm)
+
+private theorem nativeIntertwiner_spec (b : Fin 2) (g : FreeGroup (Fin 2)) (m : TorusCohomology (b.val + 1)) :
+    nativeIntertwiner b ((nativeTwistedAction b g).toAdd m) =
+      (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology (b.val + 1)) g).toAdd
+        (nativeIntertwiner b m) := by
+  fin_cases b
+  · have h := congrArg (fun ρ : FreeGroup (Fin 2) →* _ => (ρ g).toAdd (nativeParabolicOneCoordinate m))
+      (twist_intertwine nativeParabolicOneAction T₁ T₂ nativeReflectionOne nativeParabolicOneAction_of_zero
+        nativeParabolicOneAction_of_one T₁_pow_three T₂_pow_four nativeReflectionOne_sq
+        (by decide) (by decide))
+    simp only [MonoidHom.comp_apply] at h
+    apply nativeParabolicOneCoordinate.injective
+    change nativeParabolicOneCoordinate (nativeParabolicOneCoordinate.symm
+        (nativeReflectionOne *ᵥ nativeParabolicOneCoordinate (nativeTwist g • m))) =
+      nativeParabolicOneCoordinate (g • nativeParabolicOneCoordinate.symm
+        (nativeReflectionOne *ᵥ nativeParabolicOneCoordinate m))
+    rw [AddEquiv.apply_symm_apply]
+    have h' : (nativeParabolicOneAction (nativeTwist g)).toAdd (nativeParabolicOneCoordinate m) =
+        nativeParabolicOneCoordinate (nativeTwist g • m) := by
+      change nativeParabolicOneCoordinate (nativeTwist g • nativeParabolicOneCoordinate.symm
+        (nativeParabolicOneCoordinate m)) = _
+      rw [AddEquiv.symm_apply_apply]
+    rw [← h', h]
+    change nativeReflectionOne *ᵥ (nativeReflectionOne *ᵥ nativeParabolicOneCoordinate (g •
+      nativeParabolicOneCoordinate.symm (nativeReflectionOne *ᵥ nativeParabolicOneCoordinate m))) = _
+    rw [Matrix.mulVec_mulVec, nativeReflectionOne_sq, Matrix.one_mulVec]
+  · have h := congrArg (fun ρ : FreeGroup (Fin 2) →* _ => (ρ g).toAdd (nativeParabolicTwoCoordinate m))
+      (twist_intertwine nativeParabolicTwoAction (wedge2 T₁) (wedge2 T₂) nativeReflectionTwo
+        nativeParabolicTwoAction_of_zero nativeParabolicTwoAction_of_one wedge2_T₁_pow_three
+        wedge2_T₂_pow_four nativeReflectionTwo_sq
+        (by rw [wedge2_T₁]; decide) (by rw [wedge2_T₁, wedge2_T₂]; decide))
+    simp only [MonoidHom.comp_apply] at h
+    apply nativeParabolicTwoCoordinate.injective
+    change nativeParabolicTwoCoordinate (nativeParabolicTwoCoordinate.symm
+        (nativeReflectionTwo *ᵥ nativeParabolicTwoCoordinate (nativeTwist g • m))) =
+      nativeParabolicTwoCoordinate (g • nativeParabolicTwoCoordinate.symm
+        (nativeReflectionTwo *ᵥ nativeParabolicTwoCoordinate m))
+    rw [AddEquiv.apply_symm_apply]
+    have h' : (nativeParabolicTwoAction (nativeTwist g)).toAdd (nativeParabolicTwoCoordinate m) =
+        nativeParabolicTwoCoordinate (nativeTwist g • m) := by
+      change nativeParabolicTwoCoordinate (nativeTwist g • nativeParabolicTwoCoordinate.symm
+        (nativeParabolicTwoCoordinate m)) = _
+      rw [AddEquiv.symm_apply_apply]
+    rw [← h', h]
+    change nativeReflectionTwo *ᵥ (nativeReflectionTwo *ᵥ nativeParabolicTwoCoordinate (g •
+      nativeParabolicTwoCoordinate.symm (nativeReflectionTwo *ᵥ nativeParabolicTwoCoordinate m))) = _
+    rw [Matrix.mulVec_mulVec, nativeReflectionTwo_sq, Matrix.one_mulVec]
+
+/-- The trivializations of the actual regular sheaf `Rᵇ⁺¹ f_* ℤ|_{B°}` on the two slit pieces, the
+section coordinates and the transitions `1, S₁, S₁ S₂` for the literal action of `F₂` through the
+marked endpoints. -/
+def nativeTwoOpenParabolicCoefficients (b : Fin 2) :
+    TopCat.Sheaf.Parabolic.TwoOpenParabolicCoefficients regularOpen (RegularSheaf 0 b.val)
+      (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology (b.val + 1)))
+      nativeTwoOpenParabolicGeometry :=
+  (TwoOpenParabolicData.coefficientEquiv regularOpen (RegularSheaf 0 b.val) (nativeTwistedAction b)
+    (DistribMulAction.toAddAut (FreeGroup (Fin 2)) (TorusCohomology (b.val + 1)))
+    (nativeIntertwiner b) (nativeIntertwiner_spec b)
+    ⟨nativeTwoOpenParabolicGeometry, nativeTwistedCoefficients b⟩).coefficients
 
 end Center.Native.Homology
