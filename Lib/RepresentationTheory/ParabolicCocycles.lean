@@ -158,14 +158,6 @@ theorem action_one (x : M) : (ρ 1).toAdd x = x := by
   rw [map_one]
   rfl
 
-/-- The peripheral monodromies satisfy `S₀ S₁ S₂ = 1`. -/
-theorem peripheral_product (x : M) :
-    (ρ (punctureLoop 0)).toAdd ((ρ (punctureLoop 1)).toAdd ((ρ (punctureLoop 2)).toAdd x)) = x := by
-  rw [← action_mul, ← action_mul]
-  have h : punctureLoop 0 * punctureLoop 1 * punctureLoop 2 = 1 := by
-    simp [punctureLoop, mul_assoc]
-  rw [h, action_one]
-
 /-- A crossed cocycle vanishes at the identity. -/
 theorem cocycle_one (z : FreeGroup (Fin 2) → M)
     (hz : ∀ g h, z (g * h) = z g + (ρ g).toAdd (z h)) : z 1 = 0 := by

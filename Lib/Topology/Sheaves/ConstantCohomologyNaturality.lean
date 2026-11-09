@@ -2424,6 +2424,111 @@ theorem positiveCofinal_isIso {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
 
 end Cofinal
 
+/-! ## The identity pushforward of a constant sheaf -/
+
+section IdentityPushforward
+
+/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is bijective on the sections over every open set: it
+preserves the values of sections, which determine them. -/
+private theorem pushforwardHom_id_app_bijective (X : TopCat.{0}) (A : AddCommGrpCat.{0})
+    (U : (Opens X)ᵒᵖ) :
+    Function.Bijective ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := by
+  constructor
+  · intro s t hst
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) U.unop s t
+    intro x hx
+    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
+    have h₁ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop s ⟨x, hx⟩
+    have h₂ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
+    change TopCat.ConstantSheaf.sectionValue U.unop s ⟨x, hx⟩ =
+      TopCat.ConstantSheaf.sectionValue U.unop t ⟨x, hx⟩
+    exact h₁.symm.trans ((congrArg (fun r => TopCat.ConstantSheaf.sectionValue _ r ⟨x, hx⟩) hst).trans h₂)
+  · intro t
+    refine ⟨t, ?_⟩
+    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) _ _ t
+    intro x hx
+    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
+    exact ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
+
+/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is an isomorphism of sheaves. -/
+theorem pushforwardHom_id_isIso (X : TopCat.{0}) (A : AddCommGrpCat.{0}) :
+    IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)) := by
+  have : ∀ U, IsIso ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := fun U =>
+    (ConcreteCategory.isIso_iff_bijective _).mpr (pushforwardHom_id_app_bijective X A U)
+  have : IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom := NatIso.isIso_of_isIso_app _
+  have : IsIso ((sheafToPresheaf _ _).map (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X))) :=
+    inferInstanceAs (IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom)
+  exact isIso_of_fully_faithful (sheafToPresheaf _ _) _
+
+end IdentityPushforward
+
+/-! ## Degree-zero classes on a neighbourhood of a finite closed subspace -/
+
+section NeighborhoodDegreeZero
+
+/-- A degree-zero class on a neighbourhood `V` of a finite closed subspace `i : T → X`,
+restricted to the subspace, is the class of a global section `g₀` of `G` as soon as the section
+of `i_* G` over `V` that it represents is `g₀`. -/
+theorem neighborhoodCohomologyEquiv_zero_eq {T X : TopCat.{0}} [T2Space T] (i : T ⟶ X)
+    (hi : IsClosedMap i) (hfinite : ∀ x : X, (i ⁻¹' ({x} : Set X)).Finite)
+    (V : Opens X) (hV : ∀ t : T, i t ∈ V)
+    {F : TopCat.Sheaf AddCommGrpCat.{0} X} {G : TopCat.Sheaf AddCommGrpCat.{0} T}
+    (κ : F ⟶ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} i).obj G)
+    (φ : TopCat.Sheaf.OpenRestriction.freeOpen V ⟶ F) (g₀ : G.obj.obj (op ⊤))
+    (h : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G
+      (κ.hom.app (op V) (TopCat.Sheaf.OpenRestriction.freeHomEquiv V F φ)) = g₀) :
+    CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi hfinite G 0
+        (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ)) =
+      (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀ := by
+  have := (TopCat.FiniteClosedPushforward.pushforward_preservesFiniteLimitsAndColimits i hi hfinite).1
+  have := TopCat.FiniteClosedPushforward.pushforward_preservesFiniteColimits i hi hfinite
+  -- the class `(H.equiv₀ G).symm g₀` is `mk₀ ψ` for the morphism `ψ : ℤ_T ⟶ G` with section `g₀`
+  let x : CategoryTheory.Sheaf.H.{0} G 0 :=
+    (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀
+  let ψ : TopCat.ConstantSheaf.integralSheaf T ⟶ G :=
+    @CategoryTheory.Abelian.Ext.addEquiv₀ (Sheaf (Opens.grothendieckTopology T) AddCommGrpCat.{0}) _ _
+      (IsGrothendieckAbelian.hasExt _) _ _ x
+  have hmk : (CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀ =
+      CategoryTheory.Abelian.Ext.mk₀ ψ :=
+    (CategoryTheory.Abelian.Ext.mk₀_addEquiv₀_apply x).symm
+  have hψval : TopCat.ConstantSheaf.integralHomGlobalEquiv T G ψ = g₀ := by
+    change CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))
+      ((CategoryTheory.Sheaf.H.equiv₀ G (isTerminalTop : IsTerminal (⊤ : Opens T))).symm g₀) = g₀
+    exact AddEquiv.apply_symm_apply _ _
+  have hnhe : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodHomEquiv i V hV G ψ =
+      φ ≫ κ := by
+    apply (TopCat.Sheaf.OpenRestriction.freeHomEquiv V _).injective
+    apply (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G).injective
+    exact (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodHomEquiv_sections i V hV G _).trans
+      (hψval.trans (h.symm.trans (congrArg
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.sectionsEquiv i V hV G)
+        (TopCat.Sheaf.OpenRestriction.freeHomEquiv_naturality V φ κ).symm)))
+  have key : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV hi
+      hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ) =
+      CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ) := by
+    change CategoryTheory.Abelian.Ext.ExactFunctorComparison.map
+      (TopCat.Sheaf.pushforward AddCommGrpCat.{0} i)
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodUnit i V hV) G 0
+      (CategoryTheory.Abelian.Ext.mk₀ _) = _
+    exact (CategoryTheory.Abelian.Ext.ExactFunctorComparison.map_mk₀ _ _ _).trans
+      (congrArg CategoryTheory.Abelian.Ext.mk₀
+        ((CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodUnit_comp i V hV _).trans hnhe))
+  have e₁ : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ (φ ≫ κ)) =
+      CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi hfinite G 0
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV hi
+          hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ)) :=
+    congrArg _ key.symm
+  have e₂ : CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0 (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyForward i V hV
+        hi hfinite G 0 (CategoryTheory.Abelian.Ext.mk₀ ψ)) =
+      (CategoryTheory.Abelian.Ext.mk₀ ψ : CategoryTheory.Sheaf.H.{0} G 0) := by
+    exact (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.neighborhoodCohomologyEquiv i V hV hi
+      hfinite G 0).apply_symm_apply (CategoryTheory.Abelian.Ext.mk₀ ψ)
+  exact e₁.trans (e₂.trans hmk.symm)
+
+end NeighborhoodDegreeZero
+
 end ConstantCohomologyNaturality
 
 end

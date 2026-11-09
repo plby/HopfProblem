@@ -213,10 +213,6 @@ def cuspPreimageHomeo (ℓ : ℤ) :
         exact ⟨_, h, rfl⟩)
     (fun o ho => discBase_mem_range_capInclusion ℓ _ ho)
 
-theorem cuspPreimageHomeo_val (ℓ : ℤ) (c : {c : ToricCap.Cap // capHeight c ∈ (cuspDomain : Set ℂ)}) :
-    (cuspPreimageHomeo ℓ c).1 = toricCuspCap.capInclusion ℓ c.1 :=
-  rfl
-
 /-- The base embedding of the chart. -/
 def cuspBase (d : cuspDomain) : CompactBaseCat := discBase d
 
@@ -266,12 +262,5 @@ def cuspChart (ℓ : ℤ) : _root_.Geometry.Toric.A2.BaseChart
     show (toricCuspCap.projectionHom ℓ) (toricCuspCap.capInclusion ℓ (nativeCapEquiv x.1)) =
       discBase (_root_.Geometry.Toric.A2.q x.1)
     rw [toricProjection_capInclusion, nativeCapEquiv_q]
-
-theorem cuspChart_total_val (ℓ : ℤ)
-    (x : (Opens.map (TopCat.ofHom _root_.Geometry.Toric.A2.q)).obj cuspDomain) :
-    ((cuspChart ℓ).total x).1 = toricCuspCap.capInclusion ℓ (nativeCapEquiv x.1) :=
-  rfl
-
-theorem cuspChart_base (ℓ : ℤ) (d : cuspDomain) : (cuspChart ℓ).base d = discBase d := rfl
 
 end Center.Native.CuspFibre

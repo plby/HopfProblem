@@ -116,15 +116,8 @@ universe u
 /-- A sheaf of abelian groups whose stalks all vanish is zero: every section has zero germ at each
 point, hence agrees with the zero section by the uniqueness half of the sheaf axiom. -/
 theorem isZero_of_stalks {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
-    (h : ∀ x : X, IsZero (F.presheaf.stalk x)) : IsZero F := by
-  refine IsZero.of_full_of_faithful_of_isZero (TopCat.Sheaf.forget AddCommGrpCat.{u} X) F ?_
-  refine Functor.isZero _ fun U => ?_
-  have hzero : ∀ (x : X) (g : ToType (F.presheaf.stalk x)), g = 0 := fun x g => by
-    simpa using congrArg (fun φ : F.presheaf.stalk x ⟶ F.presheaf.stalk x => φ g)
-      ((h x).eq_of_src (𝟙 _) 0)
-  refine (IsZero.iff_id_eq_zero _).2 ?_
-  ext s
-  exact TopCat.Presheaf.section_ext F (unop U) _ _ fun x _ => (hzero x _).trans (hzero x _).symm
+    (h : ∀ x : X, IsZero (F.presheaf.stalk x)) : IsZero F :=
+  (TopCat.Sheaf.isZero_iff_stalkFunctor_obj_isZero F).2 h
 
 end TopCat.Sheaf
 

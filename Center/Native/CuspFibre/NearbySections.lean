@@ -205,15 +205,6 @@ theorem nativeSectorValue_eq (ℓ : ℤ) (O : Sector) (hO : O.domain ≤ cuspDom
       nativeSectorValue ℓ O hO n s t' (sectorBase_mem ℓ O hO t') :=
   (nativeSectorValue_isLocallyConstant ℓ O hO n s).apply_eq_of_preconnectedSpace t t'
 
-/-- The value of a restricted section is the value of the section. -/
-theorem nativeSectorValue_restrict (ℓ : ℤ) (O : Sector) (hO : O.domain ≤ cuspDomain) (n : ℕ)
-    {U V : Opens CompactBaseCat} (h : V ≤ U) (s : (nativeDirectImage ℓ n).obj.obj (Opposite.op U))
-    (t : O.domain) (ht : sectorBase ℓ O hO t ∈ V) :
-    nativeSectorValue ℓ O hO n ((nativeDirectImage ℓ n).obj.map (homOfLE h).op s) t ht =
-      nativeSectorValue ℓ O hO n s t (h ht) := by
-  unfold nativeSectorValue
-  rw [TopCat.Presheaf.germ_res_apply]
-
 /-- On a connected sector the values of a section over a larger open are constant. -/
 theorem nativeSectorValue_eq_of_le (ℓ : ℤ) (O : Sector) (hO : O.domain ≤ cuspDomain)
     [PreconnectedSpace O.domain] (n : ℕ) {U : Opens CompactBaseCat} (hOU : nativeSectorOpen ℓ O ≤ U)

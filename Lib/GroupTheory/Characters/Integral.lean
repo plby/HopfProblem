@@ -33,9 +33,6 @@ namespace MonoidHom
 theorem intCharacter_eq_zero_of_isOfFinOrder {G : Type u} [Group G]
     (χ : G →* Multiplicative ℤ) (g : G) (hg : IsOfFinOrder g) :
     (χ g).toAdd = 0 := by
-  obtain ⟨m, hm, hgm⟩ := hg.exists_pow_eq_one
-  have h : ((χ g) ^ m).toAdd = 0 := by rw [← map_pow, hgm, map_one]; rfl
-  rw [toAdd_pow, nsmul_eq_mul] at h
-  exact (mul_eq_zero.mp h).resolve_left (by exact_mod_cast hm.ne')
+  rw [(χ.isOfFinOrder hg).eq_one']; rfl
 
 end MonoidHom
