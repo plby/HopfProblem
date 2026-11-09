@@ -1086,6 +1086,7 @@ import Lib.CategoryTheory.Sites.Leray.RefinedRepresentatives
 import Lib.CategoryTheory.Sites.Leray.SingularDerivation
 import Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
 import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
+import Lib.CategoryTheory.Abelian.Injective.ExtConnecting
 
 /-!
 # Reusable V10 Section 6 library

@@ -8,6 +8,7 @@ import Unused.AlgebraicTopology.SingularCochains.H1Character
 import Unused.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris
 import Unused.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
 import Unused.Topology.Sheaves.ConstantCohomologyNaturality
+import Unused.Topology.Sheaves.Cohomology.Cech.FullAlternation
 
 /-!
 # Further modules of the `Unused` tree
@@ -24,4 +25,6 @@ This file registers further modules of `Unused` (same rules as `Unused.lean`, wh
   `intersectionRight_eq`, `exists_compactSupport_stage_eq_zero`.
 * `Unused.Topology.Sheaves.ConstantCohomologyNaturality`: the private
   `pushforwardHom_id_app_bijective`, helper of the former proof of `pushforwardHom_id_isIso`.
+* `Unused.Topology.Sheaves.Cohomology.Cech.FullAlternation`: the degree-zero case
+  `TupleFunction.homotopy_spec_zero` of the cone-homotopy formula.
 -/

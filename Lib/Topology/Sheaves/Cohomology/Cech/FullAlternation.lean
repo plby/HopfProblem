@@ -359,12 +359,6 @@ theorem homotopy_spec (n : ℕ) (F : (Fin (n + 2) → ι) → M) :
     refine homotopy_step (m + 1) (fun K => ?_) F
     rw [← ih K, map_add, coboundary_coboundary, add_zero]
 
-/-- The homotopy formula in degree zero: both sides vanish. -/
-theorem homotopy_spec_zero (F : (Fin 1 → ι) → M) :
-    homotopy 0 (coboundary 0 F) = F - alternate 0 F := by
-  rw [alternate_zero, sub_self]
-  rfl
-
 /-! ## Locality and naturality -/
 
 /-- Alternation at a tuple only involves values on tuples with the same entries. -/
