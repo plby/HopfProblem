@@ -193,6 +193,17 @@ Segre map is a continuous bijection from the compact `ℙ¹ × ℙ¹` onto the H
 point with a nonzero entry `(i, k)` its inverse is `[v] ↦ ([column k], [row i])`, holomorphic in
 the affine chart of that entry, which gives the holomorphic extensions of the sections.
 
+### B09 — N09a–N09e → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (7): `puncturedFlop`, `puncturedFlopHol`, `flopOverIdentity`,
+`noContinuousFlopExtension`, `basedTranspose`, `basedTranspose_biholomorphic`,
+`transposeProjectionSquare`. Focused check and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 7/7 pass. `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 7.
+
+Proof-route note: along `t ↦ (t l mᵀ, l)` the flop is `(t l mᵀ, m)`, so a continuous extension
+would send the zero-fibre point over `l` to the zero-fibre point over every `m`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

@@ -47,6 +47,8 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   by the two rows, its zero fibre and its punctured isomorphism; projective three-space with its
   affine charts, the quadric `p₀ p₃ = p₁ p₂` and the Segre isomorphism `ℙ¹ × ℙ¹ ≅` quadric
   (`segreIso`), whose inverse reads off the column and row lines of a rank-one matrix.
+* The flop: the punctured isomorphism between the two resolutions over the identity of the node,
+  which has no continuous extension (`noContinuousFlopExtension`), and the based transposition.
 -/
 
 noncomputable section
@@ -8557,5 +8559,131 @@ theorem segreInverse_ordered (A : Node) (h : A.val ≠ 0) :
   · show (lineOf2 (rowOf (projectiveMatrix A h).val.rep i)).submodule = _
     rw [hrep', rowOf_smul, rowOf_matVec, lineOf2_smul hrow hc, lineOf2_eq hrow,
       range_eq_col_line hdT i hrow]
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The flop off the zero fibres: from the column resolution to the row resolution. -/
+def puncturedFlop : columnPuncture ≃ₜ rowPuncture :=
+  puncturedColumnInverse.val.symm.trans puncturedRowInverse.val
+
+/-- The punctured flop is an isomorphism of reduced spaces. -/
+def puncturedFlopHol : {e : ReducedAnalytic.EvaluatedIso
+    ((ReducedAnalytic.manifoldEvaluated columnAtlas).restrict columnPuncture)
+    ((ReducedAnalytic.manifoldEvaluated rowAtlas).restrict rowPuncture) //
+      ∀ p, e.iso.hom.base p = puncturedFlop p} :=
+  ⟨puncturedColumnIso.val.symm.trans puncturedRowIso.val, fun _ => rfl⟩
+
+theorem flopOverIdentity (x : columnPuncture) :
+    rowProjection (puncturedFlop x).val = columnProjection x.val := rfl
+
+/-- The transposition of the incidence varieties over the transposition of the node. -/
+def basedTranspose : ColumnIncidence ≃ₜ RowIncidence where
+  toFun p := ⟨(⟨p.val.1.val.transpose,by rw [Matrix.det_transpose]; exact p.val.1.property⟩,p.val.2),by
+    show LinearMap.range (Matrix.toLin' p.val.1.val.transpose.transpose) ≤ p.val.2.submodule
+    rw [Matrix.transpose_transpose]; exact p.property⟩
+  invFun p := ⟨(⟨p.val.1.val.transpose,by rw [Matrix.det_transpose]; exact p.val.1.property⟩,p.val.2),
+    p.property⟩
+  left_inv p := Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_transpose _)) rfl)
+  right_inv p := Subtype.ext (Prod.ext (Subtype.ext (Matrix.transpose_transpose _)) rfl)
+  continuous_toFun := rowColumnHomeo.symm.continuous
+  continuous_invFun := rowColumnHomeo.continuous
+
+theorem basedTranspose_eq : basedTranspose = rowColumnHomeo.symm := Homeomorph.ext fun _ => rfl
+
+theorem basedTranspose_biholomorphic : Bihol columnAtlas.charts rowAtlas.charts basedTranspose := by
+  rw [basedTranspose_eq]
+  exact Bihol.symm _ _ rowColumnHomeo_bihol
+
+theorem transposeProjectionSquare (x : ColumnIncidence) :
+    (rowProjection (basedTranspose x)).val = (columnProjection x).val.transpose := rfl
+
+section NoExtension
+
+theorem rep_mem_submodule (l : Line) : l.rep ∈ l.submodule := by
+  have hl : l.submodule = Submodule.span ℂ {l.rep} := by
+    conv_lhs => rw [← projMk_rep l]
+    exact Projectivization.submodule_mk _ _
+  rw [hl]; exact Submodule.mem_span_singleton_self _
+
+/-- The rank-one matrix `t · l mᵀ`. -/
+def rankOneMat (t : ℂ) (l m : Fin 2 → ℂ) : Mat := Matrix.of fun i j => t * (l i * m j)
+
+theorem rankOneMat_det (t : ℂ) (l m : Fin 2 → ℂ) : (rankOneMat t l m).det = 0 := by
+  rw [Matrix.det_fin_two]; simp [rankOneMat]; ring
+
+theorem rankOneMat_col (t : ℂ) (l : Line) (m : Fin 2 → ℂ) :
+    LinearMap.range (Matrix.toLin' (rankOneMat t l.rep m)) ≤ l.submodule := by
+  refine (range_toLin'_le_iff _ _).2 fun j => ?_
+  have : (rankOneMat t l.rep m).col j = (t * m j) • l.rep := by
+    funext i; simp [rankOneMat, Matrix.col]; ring
+  rw [this]
+  exact Submodule.smul_mem _ _ (rep_mem_submodule l)
+
+theorem rankOneMat_row (t : ℂ) (l : Fin 2 → ℂ) (m : Line) :
+    LinearMap.range (Matrix.toLin' (rankOneMat t l m.rep).transpose) ≤ m.submodule := by
+  refine (range_toLin'_le_iff _ _).2 fun j => ?_
+  have : (rankOneMat t l m.rep).transpose.col j = (t * l j) • m.rep := by
+    funext i; simp [rankOneMat, Matrix.col]; ring
+  rw [this]
+  exact Submodule.smul_mem _ _ (rep_mem_submodule m)
+
+theorem continuous_rankOneMat (l m : Fin 2 → ℂ) : Continuous fun t : ℂ => rankOneMat t l m :=
+  (contDiff_mat_of fun i j => by
+    simp only [rankOneMat, Matrix.of_apply]; fun_prop).continuous
+
+theorem rankOneMat_ne_zero {t : ℂ} (ht : t ≠ 0) (l m : Line) : rankOneMat t l.rep m.rep ≠ 0 := by
+  intro h
+  obtain ⟨i, hi⟩ : ∃ i, l.rep i ≠ 0 := by
+    by_contra hc; push_neg at hc; exact l.rep_nonzero (funext hc)
+  obtain ⟨j, hj⟩ : ∃ j, m.rep j ≠ 0 := by
+    by_contra hc; push_neg at hc; exact m.rep_nonzero (funext hc)
+  have := congrFun (congrFun h i) j
+  simp [rankOneMat] at this
+  tauto
+
+end NoExtension
+
+theorem noContinuousFlopExtension : ¬ ∃ f : ColumnIncidence → RowIncidence,
+    Continuous f ∧ ∀ x : columnPuncture, f x.val = (puncturedFlop x).val := by
+  rintro ⟨f, hf, hext⟩
+  have key : ∀ l m : Line, f (columnZero l) = rowZero m := by
+    intro l m
+    let p : ℂ → ColumnIncidence := fun t =>
+      ⟨(⟨rankOneMat t l.rep m.rep, rankOneMat_det t _ _⟩, l), rankOneMat_col t l m.rep⟩
+    let q : ℂ → RowIncidence := fun t =>
+      ⟨(⟨rankOneMat t l.rep m.rep, rankOneMat_det t _ _⟩, m), rankOneMat_row t l.rep m⟩
+    have hp : Continuous p := Continuous.subtype_mk ((Continuous.subtype_mk
+      (continuous_rankOneMat _ _) _).prodMk continuous_const) _
+    have hq : Continuous q := Continuous.subtype_mk ((Continuous.subtype_mk
+      (continuous_rankOneMat _ _) _).prodMk continuous_const) _
+    have hp0 : p 0 = columnZero l := Subtype.ext (Prod.ext (Subtype.ext (by
+      ext i j; simp [p, rankOneMat, columnZero])) rfl)
+    have hq0 : q 0 = rowZero m := Subtype.ext (Prod.ext (Subtype.ext (by
+      ext i j; simp [q, rankOneMat, rowZero])) rfl)
+    have hfq : ∀ t, t ≠ 0 → f (p t) = q t := fun t ht => by
+      have hmem : p t ∈ columnPuncture := rankOneMat_ne_zero ht l m
+      have := hext ⟨p t, hmem⟩
+      refine this.trans (Subtype.ext (Prod.ext rfl ?_))
+      exact lineOfMat_unique (nodeTranspose (p t).val.1).property
+        (nodeTranspose_ne_zero hmem) (rankOneMat_row t l.rep m)
+    have h1 : Filter.Tendsto (f ∘ p) (𝓝[≠] 0) (𝓝 (f (p 0))) :=
+      ((hf.comp hp).tendsto 0).mono_left nhdsWithin_le_nhds
+    have h2 : Filter.Tendsto (f ∘ p) (𝓝[≠] 0) (𝓝 (q 0)) := by
+      refine ((hq.tendsto 0).mono_left nhdsWithin_le_nhds).congr' ?_
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      exact (hfq t ht).symm
+    rw [← hp0, ← hq0]
+    exact tendsto_nhds_unique h1 h2
+  have h := (key (projectiveSouth 0) (projectiveSouth 0)).symm.trans (key (projectiveSouth 0) (projectiveNorth 0))
+  have h' := congrArg (fun r : RowIncidence => r.val.2) h
+  simp only [rowZero] at h'
+  have := (mem_range_projectiveNorth (projectiveSouth 0)).1 (h' ▸ ⟨0, rfl⟩)
+  have h1 : (projectiveSouth (0:ℂ)).rep 1 = 0 := by
+    rw [projectiveSouth, rep_projMk_eq_zero_iff]; simp
+  exact this h1
 
 end ComplexGeometry.Conifold

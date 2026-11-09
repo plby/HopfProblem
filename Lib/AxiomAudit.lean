@@ -17967,3 +17967,20 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.segreIso
 #check @ComplexGeometry.Conifold.segreInverse_ordered
 #print axioms ComplexGeometry.Conifold.segreInverse_ordered
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.puncturedFlop
+#print axioms ComplexGeometry.Conifold.puncturedFlop
+#check @ComplexGeometry.Conifold.puncturedFlopHol
+#print axioms ComplexGeometry.Conifold.puncturedFlopHol
+#check @ComplexGeometry.Conifold.flopOverIdentity
+#print axioms ComplexGeometry.Conifold.flopOverIdentity
+#check @ComplexGeometry.Conifold.noContinuousFlopExtension
+#print axioms ComplexGeometry.Conifold.noContinuousFlopExtension
+#check @ComplexGeometry.Conifold.basedTranspose
+#print axioms ComplexGeometry.Conifold.basedTranspose
+#check @ComplexGeometry.Conifold.basedTranspose_biholomorphic
+#print axioms ComplexGeometry.Conifold.basedTranspose_biholomorphic
+#check @ComplexGeometry.Conifold.transposeProjectionSquare
+#print axioms ComplexGeometry.Conifold.transposeProjectionSquare
