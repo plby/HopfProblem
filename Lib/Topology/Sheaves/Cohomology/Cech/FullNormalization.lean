@@ -6,7 +6,9 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
+public import Lib.Algebra.Homology.CocycleClass
 public import Lib.Topology.Sheaves.Cohomology.Cech.CohomologySystem
+public import Lib.Topology.Sheaves.Cohomology.Cech.Colimit
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
@@ -136,5 +138,27 @@ theorem toOrdered_component (P : TopCat.Presheaf AddCommGrpCat.{u} X) (U : Topol
     (TopologicalSpace.OpenCover.OrderedCech.π P U.family a i) ((toOrdered P U).f a z) = z i := by
   change (Limits.Pi.lift (evaluate P U a) ≫ OrderedCech.π P U.family a i) z = z i
   exact ConcreteCategory.congr_hom (lift_π P U a i) z
+
+/-! ## Refinement of full complexes and classes in the refinement limit -/
+
+/-- The morphism of full Čech complexes induced by a refinement of set-valued covers: pullback
+of cochains along the chosen indices. -/
+def coefficientRefinementMap (P : TopCat.Presheaf AddCommGrpCat.{u} X) {U V : TopologicalSpace.OpenCover.SetOpenCover X} (r : TopologicalSpace.OpenCover.Refinement V.family U.family) : complex P U ⟶ complex P V :=
+  CochainComplex.ofHom (fun a => AddCommGrpCat.ofHom (refine r P a)) (fun a => by
+    rw [complex_d, complex_d]
+    apply AddCommGrpCat.hom_ext
+    exact (refine_differential r P a).symm)
+
+/-- The class in the refinement limit of Čech cohomology represented by a full cocycle on a
+set-valued cover: project to the normalized alternating complex and pass to the limit. -/
+def classToRefined {X : TopCat.{0}} (P : TopCat.Presheaf AddCommGrpCat.{0} X) (U : TopologicalSpace.OpenCover.SetOpenCover X) (a : ℕ)
+    (z : cochains U.family P a) (hz : differential U.family P a z = 0) :
+    TopologicalSpace.OpenCover.SetOpenCover.cechCohomology (A := AddCommGrpCat.{0}) P a :=
+  TopologicalSpace.OpenCover.SetOpenCover.toCechCohomology P a U
+    (HomologicalComplex.homologyMap (toOrdered P U) a
+      (CochainCocycle.cocycleClass (complex P U) a
+        (CochainCocycle.mkCocycle (complex P U) a z (by
+          rw [complex_d]
+          exact hz))))
 
 end TopologicalSpace.OpenCover.FullCech

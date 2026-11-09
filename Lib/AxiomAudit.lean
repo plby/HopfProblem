@@ -17425,3 +17425,34 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.toOrdered
 #check @TopologicalSpace.OpenCover.FullCech.toOrdered_component
 #print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_component
+/-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullRefinement`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization`,
+`Lib.Topology.Sheaves.Cohomology.Cech.FullNerve` (forward-page N08b) -/
+#check @TopologicalSpace.OpenCover.FullCech.refine_id
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_id
+#check @TopologicalSpace.OpenCover.FullCech.refine_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.refine_comp
+#check @TopologicalSpace.OpenCover.FullCech.prismIndex
+#print axioms TopologicalSpace.OpenCover.FullCech.prismIndex
+#check @TopologicalSpace.OpenCover.FullCech.prismIntersection_le
+#print axioms TopologicalSpace.OpenCover.FullCech.prismIntersection_le
+#check @TopologicalSpace.OpenCover.FullCech.prism
+#print axioms TopologicalSpace.OpenCover.FullCech.prism
+#check @TopologicalSpace.OpenCover.FullCech.prism_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.prism_apply
+#check @TopologicalSpace.OpenCover.FullCech.prism_identity
+#print axioms TopologicalSpace.OpenCover.FullCech.prism_identity
+#check @TopologicalSpace.OpenCover.FullCech.refinementHomotopy
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementHomotopy
+#check @TopologicalSpace.OpenCover.FullCech.coefficientRefinementMap
+#print axioms TopologicalSpace.OpenCover.FullCech.coefficientRefinementMap
+#check @TopologicalSpace.OpenCover.FullCech.classToRefined
+#print axioms TopologicalSpace.OpenCover.FullCech.classToRefined
+#check @TopologicalSpace.OpenCover.FullCech.totalPrism
+#print axioms TopologicalSpace.OpenCover.FullCech.totalPrism
+#check @TopologicalSpace.OpenCover.FullCech.refinementHomotopy_totalPrism
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementHomotopy_totalPrism
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_id
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_id
+#check @TopologicalSpace.OpenCover.FullCech.refinementMap_comp
+#print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_comp

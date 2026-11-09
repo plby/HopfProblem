@@ -55,16 +55,27 @@ node listed under Done without a hash is the commit that carries that line.
   `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended)
 - N08: d92515f1 — `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new),
   `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended)
-- N08a: `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean` (both new)
+- N08a: 221acfa3 — `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `FullNormalization.lean` (both new)
 
 ## In progress
-- N08b (`FullRefinement.lean`, `FullNormalization.lean` appended; `FullNerve.lean` new)
+- N08b, partial (14 of 17 outputs): `FullRefinement.lean` appended (B-N08b-1 complete: `refine_id`,
+  `refine_comp`, `prismIndex`, `prismIntersection_le`, `prism`, `prism_apply`, `prism_identity`,
+  `refinementHomotopy`), `FullNerve.lean` new (B-N08b-3 complete: `totalPrism`,
+  `refinementHomotopy_totalPrism`, `refinementMap_id`, `refinementMap_comp`), `FullNormalization.lean`
+  appended (B-N08b-2 partial: `coefficientRefinementMap`, `classToRefined` landed; `toOrdered_quasiIso`,
+  `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` open, see Blocked).
 
 ## Next
-- N08c, N08d, N09, N09a, N09b, N09c, N09d, N09e
+- N09e (depends on N08 only)
 
 ## Blocked
-- none
+- N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
+  them N08c, N08d, N09, N09a, N09b, N09c, N09d: all three need the chain homotopy between the
+  identity of the full Čech complex and the alternation projector (Stacks 01FG, Godement II.5.2;
+  the explicit formula is a double sum over positions and shuffles, whose verification both sources
+  omit). The statements are correct; the inhabitant is a large self-contained formalisation, not a
+  mismatch. `OrderedCech.refinementMap` is built from `alternatingEvaluation`, so the square with
+  `toOrdered` commutes only up to exactly this homotopy.
 
 ## Notes
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; omitted (seat rule); nothing needs it.
@@ -90,3 +101,10 @@ node listed under Done without a hash is the commit that carries that line.
   linter is switched off for that statement only). Helper definitions used in exposed bodies
   (`degreeCast`, `totalComponent`, `refineTotal`, `evaluate`) are public; private names cannot
   appear in `@[expose]`d definitions.
+- N08b: `prism_identity` is reduced to a combinatorial identity for an arbitrary function on tuples
+  (`prism_sum_identity`, private): the off-diagonal terms cancel through the piecewise pair bijection
+  on `Fin (a + 1) × Fin (a + 2)`, the two diagonals telescope to the two ends of the prism. The
+  homotopy `refinementHomotopy` has sparse components `prismHom` (a `dite` on `j + 1 = i`) whose
+  value is the negative of `homotopyPrism` transported by `totalDegreeCast`; `totalPrism` is
+  `homotopyPrism`. `classToRefined` follows the recorded body with the cocycle condition read off
+  `complex_d`.
