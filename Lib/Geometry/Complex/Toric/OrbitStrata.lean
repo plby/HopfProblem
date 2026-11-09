@@ -16,7 +16,9 @@ of the strata of the cones containing its cone (`orbitStratum_closure`), and two
 meet exactly when their cones lie in a common cone (`orbitClosures_intersect`). For two adjacent
 cones of a three-dimensional fan, the stratum of their common two-dimensional face is the punctured
 zero section of the two-chart threefold and its closure is the whole zero section
-(`commonEdgeClosure`).
+(`commonEdgeClosure`). The corrected unit-shear actions of height-one fans move labels by the
+real lattice shear (`correctedAction_label`) and hence permute orbit closures
+(`correctedAction_orbitClosure`).
 -/
 
 noncomputable section
@@ -1084,5 +1086,115 @@ theorem commonEdgeClosure {ι : Type u} [Countable ι] (fan : SmoothFan 3 ι) (d
       exact north_zero_ne_south z (hzs.injective (hA.injective he)).symm
 
 end CommonEdgeClosure
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry
+
+theorem correctedChartAction_zero_iff
+    {r : ℕ} {ι : Type u} (fan : SmoothFan (r+1) ι)
+    (hfan : HeightOneFan fan)
+    (B : Matrix (Fin r) (Fin r) ℤ) (S : ShearInvariantFan fan B)
+    (ρ : ℝ) (U : HolomorphicUnitCocycle r ρ)
+    (ell : Fin r → ℤ) (i : ι) (p : (fan.cone i).characterPoint)
+    (hp : ‖toricHeight fan hfan (toricChartMap fan i p)‖ < ρ)
+    (m : (fan.cone (S.permutation (Multiplicative.ofAdd ell) i)).characterMonoid) :
+    correctedChartAction fan hfan B S ρ U ell i p hp (Multiplicative.ofAdd m)=0 ↔
+      p (Multiplicative.ofAdd ⟨shearCharacter B ell m.val,
+        shearCharacter_mem fan B S ell i m⟩)=0 := by
+  rw [correctedChartAction_character]
+  have hu : (∏ j : Fin r, U.value ell (toricHeight fan hfan (toricChartMap fan i p)) j ^ m.val j.castSucc) ≠ 0 :=
+    Finset.prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (U.nonzero ell _ hp j)
+  constructor
+  · intro h; exact (mul_eq_zero.1 h).resolve_left hu
+  · intro h; rw [h, mul_zero]
+
+end ComplexGeometry
+
+namespace ComplexGeometry.Conifold
+
+section CorrectedLabels
+
+variable {r : ℕ} {ι : Type u}
+
+theorem permutation_inv (fan : SmoothFan (r+1) ι) (B : Matrix (Fin r) (Fin r) ℤ) (S : ShearInvariantFan fan B)
+    (ell : Fin r → ℤ) (i : ι) :
+    S.permutation (Multiplicative.ofAdd (-ell)) (S.permutation (Multiplicative.ofAdd ell) i) = i := by
+  rw [← Equiv.Perm.mul_apply, ← map_mul, ← ofAdd_add, neg_add_cancel, ofAdd_zero, map_one]; rfl
+
+theorem zeroFaceFree_shear (fan : SmoothFan (r+1) ι) (B : Matrix (Fin r) (Fin r) ℤ) (S : ShearInvariantFan fan B)
+    (ell : Fin r → ℤ) (i : ι) (p : (fan.cone i).characterPoint)
+    (q : (fan.cone (S.permutation (Multiplicative.ofAdd ell) i)).characterPoint)
+    (hq : ∀ m, q (Multiplicative.ofAdd m) ≠ 0 ↔
+      p (Multiplicative.ofAdd ⟨shearCharacter B ell m.val, shearCharacter_mem fan B S ell i m⟩) ≠ 0) :
+    zeroFaceFree (fan.cone (S.permutation (Multiplicative.ofAdd ell) i)) q =
+      realLatticeShear B ell '' zeroFaceFree (fan.cone i) p := by
+  set i' := S.permutation (Multiplicative.ofAdd ell) i
+  have hpair : ∀ (m : Fin (r+1) → ℤ) (w : Fin (r+1) → ℝ),
+      realPair m (realLatticeShear B ell w) = realPair (shearCharacter B ell m) w := fun m w =>
+    (shearCharacter_pair B ell m w).symm
+  have hback : ∀ m0 : (fan.cone i).characterMonoid, ∃ m : (fan.cone i').characterMonoid,
+      shearCharacter B ell m.val = m0.val := fun m0 => by
+    have hmem : shearCharacter B (-ell) m0.val ∈ (fan.cone i').characterMonoid := by
+      have := shearCharacter_mem fan B S (-ell) i' ⟨m0.val, by rw [permutation_inv]; exact m0.property⟩
+      exact this
+    refine ⟨⟨_, hmem⟩, ?_⟩
+    show shearCharacter B ell (shearCharacter B (-ell) m0.val) = m0.val
+    rw [shearCharacter_comp, neg_add_cancel, shearCharacter_zero]
+  ext v
+  constructor
+  · rintro ⟨hv, hz⟩
+    have hv' := hv
+    rw [← S.cones] at hv'
+    obtain ⟨w, hw, rfl⟩ := hv'
+    refine ⟨w, ⟨hw, fun m0 hm0 => ?_⟩, rfl⟩
+    obtain ⟨m, hm⟩ := hback m0
+    have hpm : p (Multiplicative.ofAdd ⟨shearCharacter B ell m.val, shearCharacter_mem fan B S ell i m⟩) ≠ 0 := by
+      have e : (⟨shearCharacter B ell m.val, shearCharacter_mem fan B S ell i m⟩ : (fan.cone i).characterMonoid) = m0 :=
+        Subtype.ext hm
+      rw [e]; exact hm0
+    have := hz m ((hq m).2 hpm)
+    rw [hpair, hm] at this
+    exact this
+  · rintro ⟨w, ⟨hw, hz⟩, rfl⟩
+    refine ⟨by rw [← S.cones]; exact ⟨w, hw, rfl⟩, fun m hm => ?_⟩
+    rw [hpair]
+    exact hz ⟨_, shearCharacter_mem fan B S ell i m⟩ ((hq m).1 hm)
+
+theorem correctedAction_label {r : ℕ} {ι : Type u} (fan : SmoothFan (r+1) ι)
+    (hfan : HeightOneFan fan) (B : Matrix (Fin r) (Fin r) ℤ) (S : ShearInvariantFan fan B)
+    (ρ : ℝ) (U : HolomorphicUnitCocycle r ρ) (ell : Fin r → ℤ) (x : ToricTube fan hfan ρ) :
+    (orbitLabel fan (correctedToricAction fan hfan B S ρ U ell x).val).val =
+      realLatticeShear B ell '' (orbitLabel fan x.val).val := by
+  obtain ⟨y, hy⟩ := x
+  obtain ⟨i, p, rfl⟩ := toricChartMap_surjective fan y
+  rw [correctedToricAction_chart, orbitLabel_descends, orbitLabel_descends, zeroCoordinateFace_eq,
+    zeroCoordinateFace_eq]
+  refine zeroFaceFree_shear fan B S ell i p _ fun m => ?_
+  exact not_congr (correctedChartAction_zero_iff fan hfan B S ρ U ell i p hy m)
+
+theorem correctedAction_orbitClosure {r : ℕ} {ι : Type u} (fan : SmoothFan (r+1) ι)
+    (hfan : HeightOneFan fan) (B : Matrix (Fin r) (Fin r) ℤ) (S : ShearInvariantFan fan B)
+    (ρ : ℝ) (U : HolomorphicUnitCocycle r ρ) (ell : Fin r → ℤ) (C D : FanCone fan)
+    (hD : D.val = realLatticeShear B ell '' C.val) :
+    correctedToricAction fan hfan B S ρ U ell ''
+      (Subtype.val ⁻¹' closure (orbitStratum fan C)) =
+      Subtype.val ⁻¹' closure (orbitStratum fan D) := by
+  set T := correctedToricAction fan hfan B S ρ U ell
+  have hcl : ∀ E : FanCone fan, closure (orbitStratum fan E) = {y | E.val ⊆ (orbitLabel fan y).val} := fun E => by
+    rw [orbitStratum_closure]
+    ext y
+    simp only [mem_iUnion, orbitStratum, mem_preimage, mem_singleton_iff, mem_ofPred_eq, exists_prop]
+    exact ⟨fun ⟨D, hCD, hy⟩ => hy ▸ hCD, fun h => ⟨orbitLabel fan y, h, rfl⟩⟩
+  have hinj : Function.Injective (realLatticeShear B ell) := (realShearEquiv B ell).injective
+  rw [hcl, hcl, Homeomorph.image_eq_preimage_symm]
+  ext y
+  show C.val ⊆ (orbitLabel fan (T.symm y).val).val ↔ D.val ⊆ (orbitLabel fan y.val).val
+  have hy : (orbitLabel fan y.val).val = realLatticeShear B ell '' (orbitLabel fan (T.symm y).val).val := by
+    rw [← correctedAction_label fan hfan B S ρ U ell (T.symm y)]
+    simp [T]
+  rw [hy, hD, Set.image_subset_image_iff hinj]
+
+end CorrectedLabels
 
 end ComplexGeometry.Conifold

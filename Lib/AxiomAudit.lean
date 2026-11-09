@@ -18223,3 +18223,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.commonEdgeClosure
 #check @ComplexGeometry.Conifold.orbitClosures_intersect
 #print axioms ComplexGeometry.Conifold.orbitClosures_intersect
+
+/-! ## `Lib.Geometry.Complex.Toric.OrbitStrata` -/
+
+#check @ComplexGeometry.correctedChartAction_zero_iff
+#print axioms ComplexGeometry.correctedChartAction_zero_iff
+#check @ComplexGeometry.Conifold.correctedAction_label
+#print axioms ComplexGeometry.Conifold.correctedAction_label
+#check @ComplexGeometry.Conifold.correctedAction_orbitClosure
+#print axioms ComplexGeometry.Conifold.correctedAction_orbitClosure

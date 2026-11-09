@@ -329,6 +329,18 @@ Proof-route note: `T_m` is the filled toric action of `-m` by definition (`rfl`)
 back along `m ↦ -m`, and freeness is its cancellation property. The unit formula is
 `cuspUnit` at `-m` with `mulVec_neg`.
 
+### B17 — N17a–N17c → `Lib/Geometry/Complex/Toric/OrbitStrata.lean` (FREE)
+
+Outputs (3): `ComplexGeometry.correctedChartAction_zero_iff`, `correctedAction_label`,
+`correctedAction_orbitClosure`. Focused check and `Lib.AxiomAudit` build: `Build completed
+successfully`. Signature comparison: 3/3 pass. `#print axioms`: `[propext, Classical.choice,
+Quot.sound]` for all 3.
+
+Proof-route note: the corrected chart action multiplies the sheared character by units, so it
+vanishes exactly where the sheared character does; the shear pullback maps the characters of the
+image cone onto those of the source cone (its inverse is the shear by `-ℓ`), so the basis-free
+vanishing face is carried by the real shear; orbit closures are `{y | C ⊆ label y}` by B15.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
