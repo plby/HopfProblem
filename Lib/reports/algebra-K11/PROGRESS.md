@@ -14,7 +14,15 @@ Signature transcript (exact Lean of all 242 records):
 
 ## In progress
 
-- B03 (N03a–N03f).
+- B03 (N03a–N03f). Development file (not yet in the repo):
+  `/home/goblin/seats/stage6-algebra-K11/scratch/dev/B03.lean` (imports the built LocalModel; at
+  commit time its body is appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean`). Done there:
+  N03a–N03e, `NormalFiber`, `normalQuotientMap` (+ north/south). Remaining: the general section
+  normal bundle (`sectionNormalAtlas` etc.) and the original/transported normal isomorphisms.
+  Planned return to Stage 5: `sectionTangentAtlas`, `sectionTangentAtlas_spec`,
+  `normalProjection_submersion` (N03f) — stated for an arbitrary complex normed `E`; an atlas on the
+  pulled-back tangent bundle needs `C¹` transition derivatives, available only for finite-dimensional
+  `E` (C¹ ⇒ C^∞); request `[FiniteDimensional ℂ E]` (all uses have `finrank E = 3`).
 
 ## Next
 
