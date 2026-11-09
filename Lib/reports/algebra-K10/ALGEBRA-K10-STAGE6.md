@@ -373,4 +373,27 @@ outputs probed in `Center/Proof/AxiomAudit.lean`).
 
 ## Returns
 
-None so far.
+None. All eleven boundaries B01–B11 (N01–N35) were proved as frozen; no mismatch and no
+false node was found.
+
+## Retired-citation checks
+
+No changed `.lean` file (audit files excepted) imports or names `Shared.Proof`, `Hopf`, `LCP` or
+`Unused`; no FREE Lib file imports `Shared`/`Hopf`/`Center`/`W4W1`/`Unused`; nothing in
+`Center/` imports `W4W1`.
+
+## Final checks (2026-11-09T08:12:49+01:00)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10249 jobs)`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9786 jobs)`.
+- `git diff --check a66e9181 HEAD` — clean. No `sorry`/`axiom`/`opaque`/`native_decide`/
+  `maxHeartbeats` in committed files.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Closure lines:
+  - `Center.Native.mathoverflow_1973_of_native_realization`: 118944 constants, 0 from `Hopf`
+    (unchanged).
+  - `RealizationFunctor.Native.selectedEvaluation_native`: 86194 constants; 0 from `Hopf`, 0 from
+    `Shared.Proof.LCP`, 0 from `Unused`.
+  - `RealizationFunctor.Native.generalSelectedEvaluation_native`: 87391 constants; 0 from
+    `Hopf`, 0 from `Shared.Proof.LCP`, 0 from `Unused`.

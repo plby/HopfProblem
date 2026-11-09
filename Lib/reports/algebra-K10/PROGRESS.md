@@ -17,13 +17,13 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 
 - B09 (N26–N28): canonical quotient presentation, restricted embedding and restricted comparison appended to Realization/Analytic. Commit 3064bf30.
 - B10 (N29–N31): Realization/BoundaryComparison (new; positive and actual discrepancy) and supported_canonical_square in Realization/Analytic. Commit 390234c4.
-- B11 (N32–N35): intrinsic and selected evaluations, literal projection inequality, compatible comparisons in Realization/Analytic. Commit: see git log.
+- B11 (N32–N35): intrinsic and selected evaluations, literal projection inequality, compatible comparisons in Realization/Analytic. Commit 0f2edec1.
 
 ## In progress
-- Final gate.
+- none (final gate passed; see receipt).
 
 ## Next
-- Final gate and final report. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
+- none. Analytic.lean already holds the B06 declarations; later boundaries append their declarations to it.
 
 ## Blocked / returned
 - none
