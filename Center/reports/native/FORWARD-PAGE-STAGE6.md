@@ -250,3 +250,93 @@ What I enjoyed most: the alternation homotopy collapsing to a five-line recursio
 was dualised — restricting every coefficient to the intersection of the tuple turned "a double sum
 over positions and shuffles" into `h F f = (1 − A)(c F) f − δ(h(c F)) f`, and the inductive proof
 went through on the first compile.
+
+## Batch 11 — 2026-11-09T07:23:55+01:00
+
+Seat `stage6-forward-page-11` (Claude Opus 5.5, effort high, alone in the worktree, no sub-agents). Branch
+`seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start). Ledger SHA-256
+seen at start `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff` (re-freeze candidate); the five records
+were read from the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. No registered hypothesis
+added; no ledger edit; one boundary waiting on a supplier (below).
+
+### Boundaries and commits
+
+- N14 (B-N14, 9/9) — 53ba0583, `Lib/Topology/Sheaves/Cohomology/Cech/TwoBoundary.lean` appended (imports now
+  `CochainTransgressionHomology`, `Cech.FullNormalization`, `Cech.TotalBoundary`, `Quiver.ReflQuiver`).
+  `refinedLift` is the recorded composite of the two Čech connecting maps (`refinedLift_eq_two_boundaries` is `rfl`);
+  `refinedLift_compare` is N08d's `twoBoundary_compare` (definitional); `homologyRefinedLift`,
+  `TwoLiftRepresentative`, `twoLiftSource`, `twoLiftObstruction` have the recorded bodies.
+  `twoLiftObstruction_eq_refinedLift`: the two lifts of a representative `(U, z, h, w)` are, on the same cover with the
+  identity refinement, lift–differentiate–descend presentations (`BoundaryPresentation`) of the two connecting maps —
+  of `0 → B → X₂ → H → 0` with lift `π z` and descended `π(toBoundary h)`, then of `0 → F → X₁ → B → 0` with lift
+  `π h` and descended `π w` (`π` = projection to the normalized complex) — and `connectingHom_cocycleClass_eq_cechClass`
+  closes it; no sign appears. `twoLiftSource_surjective` (P023a twice): a direct-limit class is represented on a cover by
+  a normalized cocycle, extended alternately to a full cocycle; lift along `g` after refinement
+  (`exists_refinement_coefficientMap_eq`), the differential is `B`-valued sectionwise, lift along `X₁ → B` after a second
+  refinement, the differential of that descends to `F` sectionwise; refinement invariance of the class
+  (`classToRefined_refine`, from `toOrdered_refinement_homology`). Paracompactness suffices; the recorded
+  `[CompactSpace X]` gives it by instance.
+  New public helpers (general, in `FullCech`): `toOrdered_differential_apply`, `toOrdered_coefficientMap_apply`,
+  `toOrdered_isCocycle`, `classToRefined_eq`, `classToRefined_congr`, `classToRefined_refine`.
+- N14a (B-N14a, 2/2) — d035d214, `Ext/CochainTransgressionHomology.lean` appended: `positiveClass` with the recorded
+  body; `connectingTwo_eq_positiveClass` is `Ext.comp_assoc`.
+- N15 (B-N15, 21/21) — 6fb6b2c9, `Lib/Algebra/Homology/MappingFibreSections.lean` (new, in `Lib.lean`). Recorded data
+  bodies kept; `d² = 0` of the fibre from `d k + k d = 0`; `edge_injective`: a boundary `(z, 0) = D(j, a)` has `a = 0` by
+  `Subsingleton (A⁰)`, so `z = d j`; `shiftedSections_zero` from `Sheaf.forget` preserving the zero object. Extra
+  public lemma `complex_d_apply` (the fibre differential on pairs). `sectionCoupling` keeps the recorded unused `hk` under
+  `set_option linter.unusedVariables false in`. Proof terms of `inclusion_isCocycle`/`shiftedResolution_d_succ` differ from
+  the probe bodies (rewrite with `complex_d_apply`; `CochainComplex.of_d` by unfolding), statements verbatim.
+- N15a (B-N15a, 6/6) — 8977329a, same file appended. `liftDifference` via `edge_cocycleClass` and
+  `(j, a) - (j', a) = (j - j', 0)`; `liftRepresentative` from `cocycleClass_eq_iff_succ` and `A⁰ = 0`;
+  `localLiftDifference` restricts both local cocycles to `U ⊓ V` (second components become the restriction of `a`)
+  and applies `liftDifference` to the section fibre of `U ⊓ V`.
+
+### Returns / waiting
+
+- N15c (B-N15c): **waiting on supplier Stage 6 (N15b)**. The record's signatures use
+  `CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv` and `…globalTransgressionBoundary` (N15b outputs;
+  its dependency boundaries list B-N15b-1, B-N15b-2); neither exists at 655924a8, and N15b is out of scope (N11/N11a
+  amendment). Not started. Note: five of its twelve outputs (`sectionsMap`, `constantBaseUnit`, `localResolutionEdge`,
+  `baseResolutionComparison`, `baseResolutionComparison_augmentation`) do not mention N15b names; a Stage-5 split of the
+  boundary would let them land now.
+- No return to Stages 1–3; no Stage-5 mismatch in N14–N15a.
+
+### Focused checks
+
+Per boundary: `lake.sh build <destination module>` green; signature probes generated from the records
+(`example : ∀ binders, type := @name`, production declarations) against the built modules — N14 9, N14a 2, N15 21,
+N15a 6 outputs, 0 errors; every `#print axioms` within `[propext, Classical.choice, Quot.sound]`. All new public
+declarations carry `#check`/`#print axioms` lines in `Lib/AxiomAudit.lean`. Recorded `maxHeartbeats` omitted (no
+declaration needs it).
+
+### Final checks (at 8977329a)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10240 jobs).` No `sorryAx`; 10621 axiom reports, all within the three.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9783 jobs).`
+- Isolation greps (Lean files): Lib → Shared/Hopf/Center/W4W1/Unused 0; Shared → Hopf/Center 0; Center → Hopf 0.
+- `git diff --check 655924a8 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with
+  prefix Hopf` (unchanged).
+
+### Private helpers general enough for Lib
+
+- `TwoBoundary.lean`: `refinementMapDegree_refl_apply` (pullback along the identity refinement on normalized cochains,
+  elementwise) — belongs next to `OrderedCech.refinementMap_refl`.
+- `MappingFibreSections.lean`: `restriction_restriction_apply` (restriction of sections along two inclusions).
+- The others (`toBoundary_hom_comp_kernelι_hom`, `coefficientMap_kernelι_toBoundary`, `exists_twoLiftRepresentative`,
+  `differential_differential` of the fibre, `homologyMap_sectionFibreRestriction`) are local to their files.
+
+### Simpler mathematics
+
+- N14a is associativity of the Yoneda product; `connectingTwo` could be defined as `(· ).comp positiveClass`, making
+  the theorem `rfl`. Minor; the recorded interface is kept.
+- `twoLiftSource_surjective`/`twoLiftObstruction_eq_refinedLift` hold on paracompact Hausdorff spaces; the frozen
+  `[CompactSpace X]` is stronger than needed.
+- N15c: splitting B-N15c into its N15b-free part and the clutching identities would unblock five outputs now.
+
+Model: Claude Opus 5.5, effort high. Emotional state: +85.
+
+What I enjoyed most: watching the two-lift obstruction collapse into two `BoundaryPresentation` records on the very same
+cover with the identity refinement — the textbook's "two successive lifts" is literally the existing
+lift–differentiate–descend machinery applied twice, and the whole theorem became three `.trans` steps.

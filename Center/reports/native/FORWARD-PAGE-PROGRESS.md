@@ -189,10 +189,11 @@ that carries it.
 - N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended): 53ba0583
 - N14a (B-N14a, 2/2 outputs, `Ext/CochainTransgressionHomology.lean` appended): d035d214
 - N15 (B-N15, 21/21 outputs, `Lib/Algebra/Homology/MappingFibreSections.lean` new, registered in `Lib.lean`): 6fb6b2c9
-- N15a (B-N15a, 6/6 outputs, same file appended)
+- N15a (B-N15a, 6/6 outputs, same file appended): 8977329a
+- final gate green (at 8977329a), receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Batch 11"
 
 ## In progress
-- the final gate and the receipt
+- nothing — scope complete except N15c (blocked)
 
 ## Next
 - N15c once N15b has landed (outside this seat)
