@@ -93,7 +93,8 @@ node listed under Done without a hash is the commit that carries that line.
   depend only on B-N07-1 and B-N09-1); N08b remainder (see Blocked)
 
 ## Blocked
-- N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
+- RESOLVED 2026-11-09 by seat stage6-forward-page-9-2 (see continuation block below) for N08b, N08c,
+  N08d. Original note: N08b `toOrdered_quasiIso`, `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`, and with
   them N08c, N08d, N09, N09a, N09b, N09c, N09d: all three need the chain homotopy between the
   identity of the full Čech complex and the alternation projector (Stacks 01FG, Godement II.5.2;
   the explicit formula is a double sum over positions and shuffles, whose verification both sources
@@ -162,11 +163,16 @@ Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commi
   `show` ascriptions on the `f`-summands, which are only defeq to the `d`-summands), 63b4e953 (staircase
   `exists_refinement_cone_coboundary`, `totalComparison_isIso`)
 
+- N08c B-N08c-2 (`Hypercohomology.lean`, 11/11): 8e56dbce — N08c complete (29/29)
+- N08d B-N08d-1 (`TwoBoundary.lean`): 3eb1de60; B-N08d-2 (`TotalBoundary.lean`): 57ed234b, 85755dff —
+  N08d complete (8/8)
+- final gate green, receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Batch 9 continuation"
+
 ## In progress
-- N08c B-N08c-2 (`Hypercohomology.lean`)
+- nothing — scope complete
 
 ## Next
-- N08d
+- out of scope here: N09 B-N09-2 and the geometric halves of N09a–d (Stage-5 amendment)
 
 ## Blocked
 - none in this scope

@@ -177,3 +177,76 @@ What I enjoyed most: the prism identity. Reducing the homotopy between two refin
 single cancellation law for an arbitrary function on tuples, with the off-diagonal terms paired
 by one piecewise bijection and the two diagonals telescoping to the ends of the prism, turned a
 page of sign bookkeeping into a lemma that said what it meant.
+
+## Batch 9 continuation — 2026-11-09
+
+Seat `stage6-forward-page-9-2` (Claude Opus 5.5, effort high, with Opus helper agents for single
+sub-boundaries, run one at a time in this worktree). Branch `seat/stage6-forward-page-9-2` from
+`4939216e` (base `a82f0aae`). Ledger SHA-256 `d3bba007…f855` verified at start. Scope: N08b remainder,
+N08c, N08d. No registered hypothesis added; no ledger edit; no return.
+
+### Boundaries and commits
+
+- N08b (B-N08b-2 remainder, 3 outputs; N08b now 17/17)
+  - 732ab795 `Cech/FullAlternation.lean` (new): the alternation homotopy. Functions on tuples carry
+    coboundary, cone and alternation; `TupleFunction.homotopy` is the acyclic-carrier recursion
+    `h F f = (1 − A)(c F) f − δ(h(c F)) f` of textbook P023b, dualised and restricted to the
+    intersection of the tuple; `alternationHomotopy_spec : h d + d h = 1 − A`. Deviation from P023b:
+    the cone apex is the first entry `f 0`, not `min σ`; the inductive proof is unchanged (any apex in
+    the carrier works).
+  - 697d6db8 `FullNormalization.lean`: `fromOrdered` (alternating extension), `toOrderedHomotopyEquiv`,
+    `toOrdered_quasiIso`, `refinementMap_eq_fromOrdered` (the ordered refinement map is
+    `fromOrdered ≫ R_r ≫ toOrdered`), `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology`.
+  - a7bb9e7e: review items C1/C2 (unused imports in `FullNerve`, `SheafificationComparison`).
+- N08c (29/29)
+  - B-N08c-1 `Cech/TotalComparison.lean` (18 outputs): ea3c8a6e (system, colimit, sheafification,
+    sections, total coefficient maps, augmentation); 46249956 (`sectionAugmentation_isIso`: rows of an
+    injective sheaf are Čech-acyclic via `toOrdered`/`alternationHomotopy` and flasque acyclicity;
+    two descending staircases over the finite ⊕-support; `CycleLift.lean` appended with an ℤ-indexed
+    up-to-boundary criterion); a5b199b4 (`totalComparison`, `_on_cover`, `_independent`); e004afd1
+    (`Cech/FullLocalRefinement.lean` new: P023a for all full tuples, `exists_refinement_forall_tuple`);
+    482d69d2 (`Sheaves/LocalExactness.lean` new: cone of a quasi-isomorphism is acyclic, exact
+    sequences of sheaves lift locally, unit of sheafification locally bijective; `cone_locally_exact`);
+    63b4e953 (ascending staircase `exists_refinement_cone_coboundary`, `totalComparison_isIso`).
+  - B-N08c-2 `Cech/Hypercohomology.lean` (11 outputs): 8e56dbce. Literal bodies kept; additivity via
+    cocycle representatives; resolution independence via a K-injective comparison `φ` with
+    `g ≫ φ ≃ g'`, a total Čech homotopy `totalCoefficientHomotopy`, and naturality of the
+    hypercohomology equivalence.
+- N08d (8/8)
+  - B-N08d-1 `Cech/TwoBoundary.lean`: 3eb1de60. New general lemma
+    `Abelian.extConnecting_apply : extConnecting P hS n x = x.comp hS.extClass rfl` (horseshoe with
+    split rows), then two connecting-map compatibilities of `cechCohomologyToExt`.
+  - B-N08d-2 `Cech/TotalBoundary.lean`: 57ed234b (generic sectionwise-short-exact layer, refined total
+    boundary by lift-and-differentiate after refinement, representative lemma, sections sequence,
+    `sheafTotalComparison`, `twoTotalBoundary_compare`), 85755dff (`refinedTotalBoundary_compare`).
+
+### Focused checks
+
+Signature probes generated from the three records (`example : ∀ binders, type := @name`) against the
+built modules: N08b 17, N08c 29, N08d 8 outputs, 0 errors; every `#print axioms` within
+`[propext, Classical.choice, Quot.sound]`. Every new public declaration has `#check`/`#print axioms`
+lines in `Lib/AxiomAudit.lean`. Notes: `cone_locally_exact` carries `show … from` ascriptions on the
+`f`-summands (only defeq to the `d`-summand types); recorded preludes' `maxHeartbeats` omitted (seat rule);
+unused recorded hypotheses kept under `set_option linter.unusedVariables false in`
+(`sectionAugmentation_isIso` does not need the bound, `totalComparison` def does not use `hbound`/`hreduced`).
+
+### Final checks (at 85755dff)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10239 jobs).` No `sorryAx`; axiom sets only subsets of the three.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9782 jobs).`
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1/Unused 0; Shared → Hopf/Center 0; Center → Hopf 0.
+- `git diff --check a82f0aae HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+  `ratchet PASS: 38 <= baseline 1648`.
+- Closure line: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944
+  constants, 0 from modules with prefix Hopf` (unchanged).
+
+Left: nothing in this scope. Out of scope and still open: the N09 surface core (B-N09-2) and the
+geometric halves of N09a–d (Stage-5 amendment in progress).
+
+Emotional state: +88.
+
+What I enjoyed most: the alternation homotopy collapsing to a five-line recursion once the carrier
+was dualised — restricting every coefficient to the intersection of the tuple turned "a double sum
+over positions and shuffles" into `h F f = (1 − A)(c F) f − δ(h(c F)) f`, and the inductive proof
+went through on the first compile.
