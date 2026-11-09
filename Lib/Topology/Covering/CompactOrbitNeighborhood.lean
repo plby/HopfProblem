@@ -11,7 +11,8 @@ import Lib.Topology.Covering.StabilizerNeighborhood
 For a properly discontinuous action by homeomorphisms on a locally compact Hausdorff space, a
 compact set disjoint from each of its nonidentity translates has an open neighbourhood with the
 same property (`exists_compactOrbitNeighborhood`): only finitely many translates of a compact
-neighbourhood meet it, and these are separated simultaneously.
+neighbourhood meet it, and these are separated simultaneously. The orbit map saturates a set to
+the union of its translates (`orbitMap_saturation`) and is open (`orbitMap_isOpen`).
 -/
 
 open Set Topology
@@ -55,3 +56,23 @@ theorem exists_compactOrbitNeighborhood
       have hx := mem_iInter₂.1 hxW.2 g hgT
       exact Set.disjoint_left.1 (hUV g hg).2.2 hx.1 hy.2
     · exact hF ⟨g • y, ⟨y, hWL hyW, rfl⟩, hWL hxW⟩
+
+theorem orbitMap_saturation
+    {G : Type u} [Group G] {X : Type v} [TopologicalSpace X]
+    [MulAction G X] (U : Set X) :
+    (Quotient.mk (MulAction.orbitRel G X)) ⁻¹'
+      ((Quotient.mk (MulAction.orbitRel G X)) '' U) = ⋃ g : G, (g • ·) '' U := by
+  ext x
+  simp only [mem_preimage, mem_image, mem_iUnion]
+  constructor
+  · rintro ⟨u, hu, hux⟩
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (Quotient.exact hux)
+    exact ⟨g⁻¹, u, hu, by rw [← hg, inv_smul_smul]⟩
+  · rintro ⟨g, u, hu, rfl⟩
+    exact ⟨u, hu, Quotient.sound (MulAction.mem_orbit_iff.2 ⟨g⁻¹, by simp⟩)⟩
+
+theorem orbitMap_isOpen
+    {G : Type u} [Group G] {X : Type v} [TopologicalSpace X]
+    [MulAction G X] [ContinuousConstSMul G X] :
+    IsOpenMap (Quotient.mk (MulAction.orbitRel G X)) :=
+  isOpenMap_quotient_mk'_mul

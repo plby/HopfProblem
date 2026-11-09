@@ -286,6 +286,17 @@ Proof-route note: a compact neighbourhood `L` of `K` meets only finitely many of
 for those `g ≠ 1` separate `K` from `gK` by open sets `U_g`, `V_g` and take
 `W = int L ∩ ⋂ (U_g ∩ g⁻¹V_g)`.
 
+### B14 — N14a–N14c → `Lib/Topology/Covering/CompactOrbitNeighborhood.lean` and new `Lib/Geometry/Complex/CompactOrbitSheet.lean` (FREE, registered in `Lib.lean`)
+
+Outputs (3): `orbitMap_saturation`, `orbitMap_isOpen`, `ComplexGeometry.compactOrbitSheet_biholomorphic`.
+Focused check and `Lib.AxiomAudit` build: `Build completed successfully`. Signature comparison: 3/3
+pass. `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 3.
+
+Proof-route note: on `W` the holomorphic orbit map is injective because two points of one orbit
+in `W` differ by an element `g` with `gW ∩ W ≠ ∅`, hence `g = 1`; B01's
+`inverseActualImage` (injective holomorphic maps in equal dimensions are biholomorphisms onto their
+open images) finishes.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

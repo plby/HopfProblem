@@ -22,11 +22,13 @@ Signature transcript (exact Lean of all 242 records):
 - B10 (N10a–N10f) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 9f1a76ba.
 - B11 (N11a–N11g) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 7a619bdd.
 - B12 (N12a–N12f) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 2f776477.
-- B13 (N13) → new `Lib/Topology/Covering/CompactOrbitNeighborhood.lean` — commit: see `git log` ("B13").
+- B13 (N13) → new `Lib/Topology/Covering/CompactOrbitNeighborhood.lean` — commit 67456413.
+- B14 (N14a–N14c) → `CompactOrbitNeighborhood.lean` and new `Lib/Geometry/Complex/CompactOrbitSheet.lean` —
+  commit: see `git log` ("B14").
 
 ## In progress
 
-- B14 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
+- B15 next. Development files in `/home/goblin/seats/stage6-algebra-K11/scratch/dev/Bnn.lean`, appended
   to the destination at commit time with `scratch/assemble.py`).
 
 ## Next

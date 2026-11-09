@@ -18178,3 +18178,15 @@ is an evidence command rather than library content.
 
 #check @exists_compactOrbitNeighborhood
 #print axioms exists_compactOrbitNeighborhood
+
+/-! ## `Lib.Topology.Covering.CompactOrbitNeighborhood` -/
+
+#check @orbitMap_saturation
+#print axioms orbitMap_saturation
+#check @orbitMap_isOpen
+#print axioms orbitMap_isOpen
+
+/-! ## `Lib.Geometry.Complex.CompactOrbitSheet` -/
+
+#check @ComplexGeometry.compactOrbitSheet_biholomorphic
+#print axioms ComplexGeometry.compactOrbitSheet_biholomorphic
