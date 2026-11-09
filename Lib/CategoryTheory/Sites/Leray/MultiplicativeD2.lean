@@ -393,24 +393,6 @@ private theorem cast_zero_cech {P : TopCat.Presheaf AddCommGrpCat.{0} Y} {a a' :
   subst h
   rfl
 
-/-- Transport along an equality of Čech degrees is additive. -/
-private theorem cast_add_cech {P : TopCat.Presheaf AddCommGrpCat.{0} Y} {a a' : ℕ} (h : a = a')
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U P a =
-      TopologicalSpace.OpenCover.FullCech.cochains U P a')
-    (x y : TopologicalSpace.OpenCover.FullCech.cochains U P a) :
-    cast H (x + y) = cast H x + cast H y := by
-  subst h
-  rfl
-
-/-- Transport along an equality of Čech degrees commutes with integer multiples. -/
-private theorem cast_zsmul_cech {P : TopCat.Presheaf AddCommGrpCat.{0} Y} {a a' : ℕ} (h : a = a')
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U P a =
-      TopologicalSpace.OpenCover.FullCech.cochains U P a') (k : ℤ)
-    (x : TopologicalSpace.OpenCover.FullCech.cochains U P a) :
-    cast H (k • x) = k • cast H x := by
-  subst h
-  rfl
-
 /-- The signed cup product of cochains of singular cocycles is a cochain of singular cocycles. -/
 private theorem cechCup_isVerticalCocycle {a b c d : ℕ}
     (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
@@ -1255,54 +1237,6 @@ theorem literalPageProduct_eq_transport {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : 
 section Derivation
 
 variable {X Y : TopCat.{0}} (f : X ⟶ Y)
-
-/-- The signed cup product into a prescribed bidegree is the transported signed cup product. -/
-private theorem cechCupTo_eq_cast {ι : Type} (U : ι → Opens Y) (a b c d e g : ℕ) (ha : a + c = e)
-    (hb : b + d = g)
-    (u : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X b) a)
-    (v : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X d) c)
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X (b + d)) (a + c) =
-      TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X g) e) :
-    cechCupTo f U a b c d e g ha hb u v = cast H (cechCup f U a b c d u v) := by
-  subst ha hb
-  rfl
-
-/-- Vertical classes commute with transport along an equality of singular degrees. -/
-private theorem verticalClass_castS {ι : Type} (U : ι → Opens Y) {a n n' : ℕ} (h : n = n')
-    (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a)
-    (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d n (n + 1)) a z = 0)
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a =
-      TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n') a)
-    (H' : TopologicalSpace.OpenCover.FullCech.cochains U (preCohomology f n) a =
-      TopologicalSpace.OpenCover.FullCech.cochains U (preCohomology f n') a)
-    (hz' : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d n' (n' + 1)) a (cast H z) = 0) :
-    verticalClass f U a n' (cast H z) hz' = cast H' (verticalClass f U a n z hz) := by
-  subst h
-  rfl
-
-/-- Transport along an equality of singular degrees preserves cochains of singular cocycles. -/
-private theorem castS_isVerticalCocycle {ι : Type} (U : ι → Opens Y) {a n n' : ℕ} (h : n = n')
-    (z : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a)
-    (hz : TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d n (n + 1)) a z = 0)
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a =
-      TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n') a) :
-    TopologicalSpace.OpenCover.FullCech.coefficientMap U ((singularPresheafComplex f).d n' (n' + 1)) a (cast H z) = 0 := by
-  subst h
-  exact hz
-
-/-- Classes in the refinement limit commute with transport along an equality of singular
-degrees. -/
-private theorem classToRefined_castS (U : TopologicalSpace.OpenCover.SetOpenCover Y) {a n n' : ℕ} (h : n = n')
-    (x : TopologicalSpace.OpenCover.FullCech.cochains U.family (preCohomology f n) a)
-    (hx : TopologicalSpace.OpenCover.FullCech.differential U.family (preCohomology f n) a x = 0)
-    (H : TopologicalSpace.OpenCover.FullCech.cochains U.family (preCohomology f n) a =
-      TopologicalSpace.OpenCover.FullCech.cochains U.family (preCohomology f n') a)
-    (hx' : TopologicalSpace.OpenCover.FullCech.differential U.family (preCohomology f n') a (cast H x) = 0) :
-    TopologicalSpace.OpenCover.FullCech.classToRefined (preCohomology f n') U a (cast H x) hx' =
-      cast (congrArg (fun k => (singularPageTwo f a k : Type)) h)
-        (TopologicalSpace.OpenCover.FullCech.classToRefined (preCohomology f n) U a x hx) := by
-  subst h
-  rfl
 
 /-- The singular page product into a prescribed bidegree is the transported product. -/
 private theorem singularPageProduct_eq_cast [CompactSpace Y] [T2Space Y] (a b c d e g : ℕ)

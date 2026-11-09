@@ -9,6 +9,8 @@ import Unused.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayer
 import Unused.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
 import Unused.Topology.Sheaves.ConstantCohomologyNaturality
 import Unused.Topology.Sheaves.Cohomology.Cech.FullAlternation
+import Unused.CategoryTheory.Sites.Leray.MultiplicativeD2
+import Unused.CategoryTheory.Sites.Leray.RefinedCupDerivation
 
 /-!
 # Further modules of the `Unused` tree
@@ -27,4 +29,8 @@ This file registers further modules of `Unused` (same rules as `Unused.lean`, wh
   `pushforwardHom_id_app_bijective`, helper of the former proof of `pushforwardHom_id_isIso`.
 * `Unused.Topology.Sheaves.Cohomology.Cech.FullAlternation`: the degree-zero case
   `TupleFunction.homotopy_spec_zero` of the cone-homotopy formula.
+* `Unused.CategoryTheory.Sites.Leray.MultiplicativeD2`: six private transport lemmas
+  (`cast_add_cech`, `cast_zsmul_cech`, `cechCupTo_eq_cast`, `verticalClass_castS`,
+  `castS_isVerticalCocycle`, `classToRefined_castS`).
+* `Unused.CategoryTheory.Sites.Leray.RefinedCupDerivation`: `castC_rfl`.
 -/
