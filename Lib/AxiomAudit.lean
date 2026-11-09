@@ -19562,54 +19562,6 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist_mk
 #check @TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
 #print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09, boundary B-N09-2) -/
-#check @TopCat.Sheaf.OrientedSurface.triangleIncidence
-#print axioms TopCat.Sheaf.OrientedSurface.triangleIncidence
-#check @TopCat.Sheaf.OrientedSurface.simplexCentre
-#print axioms TopCat.Sheaf.OrientedSurface.simplexCentre
-#check @TopCat.Sheaf.OrientedSurface.SurfaceCore
-#print axioms TopCat.Sheaf.OrientedSurface.SurfaceCore
-#check @TopCat.Sheaf.OrientedSurface.coreFaceCentre
-#print axioms TopCat.Sheaf.OrientedSurface.coreFaceCentre
-#check @TopCat.Sheaf.OrientedSurface.coreEdgeCentre
-#print axioms TopCat.Sheaf.OrientedSurface.coreEdgeCentre
-#check @TopCat.Sheaf.OrientedSurface.dualSource
-#print axioms TopCat.Sheaf.OrientedSurface.dualSource
-#check @TopCat.Sheaf.OrientedSurface.dualTarget
-#print axioms TopCat.Sheaf.OrientedSurface.dualTarget
-#check @TopCat.Sheaf.OrientedSurface.dualIncidence
-#print axioms TopCat.Sheaf.OrientedSurface.dualIncidence
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
-#check @TopCat.Sheaf.OrientedSurface.dualGraph
-#print axioms TopCat.Sheaf.OrientedSurface.dualGraph
-#check @TopCat.Sheaf.OrientedSurface.dualRoot
-#print axioms TopCat.Sheaf.OrientedSurface.dualRoot
-#check @TopCat.Sheaf.OrientedSurface.exists_dualParent
-#print axioms TopCat.Sheaf.OrientedSurface.exists_dualParent
-#check @TopCat.Sheaf.OrientedSurface.dualTreePathAux
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreePathAux
-#check @TopCat.Sheaf.OrientedSurface.dualTreePaths
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreePaths
-#check @TopCat.Sheaf.OrientedSurface.dualLoop
-#print axioms TopCat.Sheaf.OrientedSurface.dualLoop
-#check @TopCat.Sheaf.OrientedSurface.dualLabel
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel
-#check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09a, boundary B-N09a-2) -/
-#check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
-#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
-#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
-#check @TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
-#print axioms TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients` (forward-page N09c, boundary B-N09c-3; moved verbatim from `SurfaceTop`) -/
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap

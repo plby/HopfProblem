@@ -636,7 +636,6 @@ import Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
-import Lib.Topology.Sheaves.Cohomology.SurfaceTop
 import Lib.Topology.Sheaves.Cohomology.OpenClosedSequence
 import Lib.Topology.Sheaves.Cohomology.ShortExactTopCokernel
 import Lib.Topology.Sheaves.Cohomology.CutCellModels

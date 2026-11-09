@@ -140,5 +140,9 @@ Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `
 FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"), then the approved Unused sweep.
 - Done: F4a ed993c83b, F4b 1232b3c90, coefficient-map extraction e038fa4f9, F5a f94f44a62, F5b 95d73ec8f, N11 5897ffa6d
   (FORWARD-PAGE-PROGRESS.md); N09abb is the quotation of FP R13-F3a (`puncturedSphereCut`, landed; signature probe
-  passes, no code); N09ab `nativeSurfaceCut` (HomologyApplication) + N09ac `nativeCutPaths` (HomologyReceipts): this commit
-- Next: N17+N18+N18a, then the Unused sweep.
+  passes, no code); N09ab `nativeSurfaceCut` (HomologyApplication) + N09ac `nativeCutPaths` (HomologyReceipts): 54a6d4e76;
+  N17 is the FREE supplier quotation (199 signatures probe against landed Lib; no code); Unused sweep: this commit
+- Waiting: N18, N18a — predecessors not landed on this base (`ForwardPage.pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`,
+  `Center/Native/ForwardProducts.lean` geometric cup identities).
+- Next: receipts, final gate.

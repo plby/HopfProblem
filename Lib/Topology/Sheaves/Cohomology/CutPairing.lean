@@ -6,7 +6,18 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
-public import Lib.Topology.Sheaves.Cohomology.SurfaceTop
+public import Lib.Topology.Sheaves.Cohomology.AddCommGroup
+public import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
+public import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
+public import Lib.Topology.Sheaves.OpenRestriction
+public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Tactic.Group
+public import Mathlib.Topology.Homotopy.Lifting
 public import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 public import Lib.Topology.Sheaves.FiniteClosedPushforward.Cohomology
 public import Lib.Topology.Sheaves.Cohomology.ShortExactAcyclicQuotient

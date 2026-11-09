@@ -38,6 +38,9 @@ every dual edge closes up to a loop, and its monodromy in a quotient covering `E
 `G` is the label of the edge (Hatcher, *Algebraic Topology*, 1.3; the dual cell decomposition of
 a triangulated surface).  Following a breadth-first spanning tree of the dual graph gives a
 choice of paths in which the edges of the tree have trivial labels.
+
+Moved verbatim from `Lib.Topology.Sheaves.Cohomology.SurfaceTop`: the top comparison of a surface
+is computed through a three-puncture cut instead (`Lib.Topology.Sheaves.Cohomology.CutTop`).
 -/
 
 @[expose] public noncomputable section
@@ -1751,3 +1754,50 @@ theorem geometricTopQuotientSum_bijective {X : TopCat.{0}} [CompactSpace X] [T2S
   exact htree.comp ret.symm.bijective
 
 end TopCat.Sheaf.OrientedSurface
+
+#check @TopCat.Sheaf.OrientedSurface.triangleIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.triangleIncidence
+#check @TopCat.Sheaf.OrientedSurface.simplexCentre
+#print axioms TopCat.Sheaf.OrientedSurface.simplexCentre
+#check @TopCat.Sheaf.OrientedSurface.SurfaceCore
+#print axioms TopCat.Sheaf.OrientedSurface.SurfaceCore
+#check @TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#check @TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#check @TopCat.Sheaf.OrientedSurface.dualSource
+#print axioms TopCat.Sheaf.OrientedSurface.dualSource
+#check @TopCat.Sheaf.OrientedSurface.dualTarget
+#print axioms TopCat.Sheaf.OrientedSurface.dualTarget
+#check @TopCat.Sheaf.OrientedSurface.dualIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.dualIncidence
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#check @TopCat.Sheaf.OrientedSurface.dualGraph
+#print axioms TopCat.Sheaf.OrientedSurface.dualGraph
+#check @TopCat.Sheaf.OrientedSurface.dualRoot
+#print axioms TopCat.Sheaf.OrientedSurface.dualRoot
+#check @TopCat.Sheaf.OrientedSurface.exists_dualParent
+#print axioms TopCat.Sheaf.OrientedSurface.exists_dualParent
+#check @TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#check @TopCat.Sheaf.OrientedSurface.dualTreePaths
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePaths
+#check @TopCat.Sheaf.OrientedSurface.dualLoop
+#print axioms TopCat.Sheaf.OrientedSurface.dualLoop
+#check @TopCat.Sheaf.OrientedSurface.dualLabel
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
+#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
+#check @TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective

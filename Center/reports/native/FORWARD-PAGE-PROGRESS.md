@@ -606,10 +606,14 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 - B-R13-F5a (7/7 outputs, `Lib/Topology/Sheaves/Cohomology/CutTop.lean`): f94f44a62
 - B-R13-F5b (4/4 outputs, `Lib/Topology/Sheaves/Cohomology/CutPairing.lean`): 95d73ec8f
 - B-N11 (23/23 outputs, `Center/Native/ForwardTargets.lean`, registered in `Center.lean`, audited in
-  `Center/Proof/AxiomAudit.lean`): this commit
-## In progress
-- HR N09abb (quotation of F3a), N09ab+N09ac `Center/Native/HomologyApplication.lean`
+  `Center/Proof/AxiomAudit.lean`): 5897ffa6d
+- HR N09ab+N09ac: 54a6d4e76 (N09abb, N17: quotations, signature probes pass, no code)
+- approved Unused sweep (`SurfaceTop.lean` core → `Unused/Lib/Topology/Sheaves/Cohomology/SurfaceTop.lean`,
+  receipt `Lib/reports/unused/fixed-cut-surface-core.md`): this commit
+## Waiting
+- HR N18, N18a: predecessors not landed (`pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `targetPageClass`, `lowerTargetCoordinate`, `Center/Native/ForwardProducts.lean`)
 ## Next
-- HR N17+N18+N18a, Unused sweep
+- receipts, final gate
 ## Blocked
 - nothing
