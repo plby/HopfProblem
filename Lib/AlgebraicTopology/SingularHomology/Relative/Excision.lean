@@ -237,4 +237,103 @@ theorem excisionEquiv_apply (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcove
       relativeHomologyMap (subtypeInclusion V) (mapsTo_subtypeInclusion_trace U V) n a :=
   rfl
 
+/-! ### Excision for interiors covering, as a chain homotopy equivalence -/
+
+/-- **The small simplices theorem for sets whose interiors cover**: subdivision lands every chain
+in chains small for the interiors, hence for the sets. -/
+theorem smallInclusion_quasiIso_of_interior (U V : Set X)
+    (hcover : interior U ∪ interior V = Set.univ) : QuasiIso (smallInclusion U V) := by
+  apply smallInclusion_quasiIso_of_deformation U V (subdivision X) (subdivisionHomotopy X)
+  · exact fun k n c => subdivision_boundary k n c
+  · exact fun k n c hc => subdivisionHomotopy_boundary_of_cycle k n c hc
+  · exact fun k n c hc => subdivisionHomotopy_mem_small U V k n c hc
+  · intro n c
+    obtain ⟨N, hN⟩ := eventually_subdivision_mem_small (interior U) (interior V) isOpen_interior
+      isOpen_interior hcover n c
+    exact ⟨N, sup_le_sup (supportedChainSubmodule_mono interior_subset n)
+      (supportedChainSubmodule_mono interior_subset n) (hN N le_rfl)⟩
+
+/-- **Excision** for `U`, `V` whose interiors cover: `(V, V ∩ U) → (X, U)` is a
+quasi-isomorphism on relative chains. -/
+theorem excision_quasiIso_of_interior (U V : Set X)
+    (hcover : interior U ∪ interior V = Set.univ) :
+    QuasiIso (relativeChainMap (subtypeInclusion V) (mapsTo_subtypeInclusion_trace U V)) := by
+  rw [excisionChainMap_eq]
+  have h := smallInclusion_quasiIso_of_interior U V hcover
+  rw [smallInclusion_eq] at h
+  have := (quasiIso_iff_comp_left (smallComplexIso U V).hom _).mp h
+  have := ChainSubmodule.relativeToQuotient_quasiIso
+    (ChainSubmodule.le_sup_left (supportedSubmodule U) (supportedSubmodule V))
+  infer_instance
+
+open scoped Classical in
+/-- Killing the simplices supported in `A`. -/
+def killSupported (A : Set X) (n : ℕ) : Chains X n →ₗ[ℤ] Chains X n :=
+  chainLift X n fun σ => if Set.range σ ⊆ A then 0 else simplexChain X n σ
+
+theorem killSupported_eq_zero (A : Set X) (n : ℕ) (c : Chains X n)
+    (hc : c ∈ supportedChainSubmodule A n) : killSupported A n c = 0 := by
+  classical
+  refine LinearMap.eqOn_span (R := ℤ) (f := killSupported A n) (g := 0) ?_ hc
+  rintro _ ⟨σ, hσ, rfl⟩
+  change killSupported A n (simplexChain X n σ) = 0
+  have hσ' : Set.range σ ⊆ A := hσ
+  rw [killSupported, chainLift_simplex, if_pos hσ']
+
+theorem sub_killSupported_mem (A : Set X) (n : ℕ) (c : Chains X n) :
+    c - killSupported A n c ∈ supportedChainSubmodule A n := by
+  classical
+  have h : Submodule.span ℤ (Set.range (simplexChain X n)) ≤
+      (supportedChainSubmodule A n).comap (LinearMap.id - killSupported A n) := by
+    rw [Submodule.span_le]
+    rintro _ ⟨σ, rfl⟩
+    change simplexChain X n σ - killSupported A n (simplexChain X n σ) ∈
+      supportedChainSubmodule A n
+    rw [killSupported, chainLift_simplex]
+    split_ifs with hσ
+    · rw [sub_zero]
+      exact simplexChain_mem_supported A n σ hσ
+    · rw [sub_self]
+      exact Submodule.zero_mem _
+  exact h (by rw [simplexChain_span]; trivial)
+
+/-- The relative chain groups are projective: killing the supported simplices splits the
+projection. -/
+theorem relativeComplex_projective (A : Set X) (n : ℕ) :
+    CategoryTheory.Projective ((relativeComplex X A).X n) := by
+  have : Module.Projective ℤ (Chains X n) := Module.Projective.of_basis (chainBasis X n)
+  let i : (relativeComplex X A).X n →ₗ[ℤ] Chains X n :=
+    Submodule.liftQ ((supportedSubmodule A).carrier n) (killSupported A n) fun c hc => by
+      rw [LinearMap.mem_ker]
+      exact killSupported_eq_zero A n c hc
+  have : Module.Projective ℤ ((relativeComplex X A).X n) :=
+    Module.Projective.of_split i ((supportedSubmodule A).π.f n).hom (LinearMap.ext fun x => by
+      induction x using Submodule.Quotient.induction_on with
+      | H c =>
+        change Submodule.Quotient.mk (killSupported A n c) =
+          (Submodule.Quotient.mk c : (relativeComplex X A).X n)
+        exact ((Submodule.Quotient.eq _).mpr (by
+          rw [← neg_mem_iff, neg_sub]
+          exact sub_killSupported_mem A n c)))
+  infer_instance
+
+/-- **Excision as a chain homotopy equivalence** (Hatcher, Theorem 2.20): for `Z ⊆ A` with
+`closure Z ⊆ interior A`, the inclusion `(X ∖ Z, A ∖ Z) → (X, A)` is a chain homotopy
+equivalence of relative chain complexes. -/
+theorem excisionChainHomotopyEquiv (A Z : Set X) (_hZA : Z ⊆ A) (hcl : closure Z ⊆ interior A) :
+    ∃ e : HomotopyEquiv (relativeComplex (Zᶜ : Set X) (trace A Zᶜ)) (relativeComplex X A),
+      e.hom = relativeChainMap (subtypeInclusion Zᶜ) (mapsTo_subtypeInclusion_trace A Zᶜ) := by
+  have hcover : interior A ∪ interior Zᶜ = Set.univ := by
+    rw [interior_compl, eq_univ_iff_forall]
+    intro x
+    by_cases hx : x ∈ closure Z
+    · exact Or.inl (hcl hx)
+    · exact Or.inr hx
+  have h1 : ∀ n, CategoryTheory.Projective
+      ((relativeComplex (Zᶜ : Set X) (trace A Zᶜ)).X n) := relativeComplex_projective _
+  have h2 : ∀ n, CategoryTheory.Projective ((relativeComplex X A).X n) :=
+    relativeComplex_projective A
+  have := excision_quasiIso_of_interior A Zᶜ hcover
+  exact (ChainComplex.quasiIso_iff_of_projective _).mp this
+
 end RelativeSingularHomology

@@ -13,9 +13,10 @@ public import Lib.AlgebraicTopology.SingularHomology.Orientation.EuclideanDualit
 
 The statement of Poincaré duality for a closed oriented `n`-manifold is recorded as the hypothesis
 structure `PoincareDuality.IsPoincareDuality hn μ` ("every absolute duality map
-`φ ↦ [M] ⌢ φ : H^k(M) → H_{n-k}(M)` is bijective"); its proof (the Mayer–Vietoris and union
-inductions of Hatcher's Theorem 3.35, Lemma 3.36) is registered in
-`Lib/reports/poincare/PLACEHOLDERS.md` and not formalized here.  What this file proves:
+`φ ↦ [M] ⌢ φ : H^k(M) → H_{n-k}(M)` is bijective"); it is inhabited for every closed oriented
+manifold by `PoincareDuality.isPoincareDuality_of_compactSpace` (`DualityUnions.lean`, the
+Mayer–Vietoris and union inductions of Hatcher's Theorem 3.35, Lemma 3.36).  What this file
+proves:
 
 * unconditional consequences of the universal coefficient theorem: `H^0(X)` is torsion-free,
   `H^{q+1}(X)` is torsion-free when `H_q(X)` is projective, and `H^{q+1}(X) = 0` when moreover
@@ -131,9 +132,9 @@ variable {M : Type} [TopologicalSpace M] {n : ℕ} [ChartedSpace (EuclideanSpace
   [T2Space M] [CompactSpace M]
 
 /-- **Poincaré duality** for a closed oriented `n`-manifold, as a hypothesis: every absolute
-duality map `H^k(M; ℤ) → H_{n-k}(M; ℤ)`, `φ ↦ [M] ⌢ φ`, is bijective.  (The proof by the
-Mayer–Vietoris induction of Hatcher 3.35/3.36 is not formalized; see
-`Lib/reports/poincare/PLACEHOLDERS.md`.) -/
+duality map `H^k(M; ℤ) → H_{n-k}(M; ℤ)`, `φ ↦ [M] ⌢ φ`, is bijective.  It is inhabited by
+`PoincareDuality.isPoincareDuality` (the Mayer–Vietoris induction of Hatcher 3.35/3.36, in
+`DualityUnions.lean`); the structure is kept as the interface its consumers were stated against. -/
 structure IsPoincareDuality (hn : 2 ≤ n) (μ : Orientation M n) : Prop where
   /-- Every duality map is bijective. -/
   bijective : ∀ (k l : ℕ) (h : k + l = n), Function.Bijective (absoluteDualityMap hn μ k l h)

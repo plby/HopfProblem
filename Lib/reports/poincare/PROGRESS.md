@@ -62,3 +62,37 @@ Seat: Claude Fable 5.1 (`claude-fable-5-1`). Branch `lib/poincare`, worktree `/h
 
 `PLACEHOLDERS.md`: one entry, **P-1** `PoincareDuality.IsPoincareDuality hn μ` (Poincaré duality for
 closed oriented manifolds; the Mayer–Vietoris induction of Hatcher 3.35/3.36).
+
+## Stage 6 (2026-11-09, seat stage6-lib-poincare)
+
+Seat: Claude Opus 5.5, effort high. Branch `seat/stage6-lib-poincare` from `a3544ccf`; frozen ledger
+`LIB_POINCARE_DUALITY_LEDGER.md` (sha256 `aa6850c2…62d7b`, verified). Receipt: `STAGE6.md`.
+
+* **Done.** B-N05 (`f6e4a986`: `mvSignChange`, `mv_sign_conjugacy`); B-N15 (compact-support
+  extension maps, restricted orientations, the exact compact-support Mayer–Vietoris sequence,
+  `Orientation/CompactSupportMayerVietoris.lean`, `4dfa04f3`); B-N16 (`IsCompactSupportDuality`,
+  `limitDualityMap_extend` and its open-embedding form, `908b44b5`); B-N13 (the cap product on
+  quotients by face-closed subcomplexes, `CapProduct/SmallRelative.lean`, `a628f5f9`); B-N17
+  (representatives in the intersection, `Orientation/DualityRepresentatives.lean`, `4113823f`);
+  B-N18 (`duality_connecting`, sign `(-1)^(q+1)` proved, `e829ecb2`); B-N20 (duality for
+  `ℝ^{m+2}` with compact supports).
+* **B-N21 done** (`Orientation/DualityUnions.lean`): Poincaré duality with compact supports for
+  second countable oriented manifolds and `isPoincareDuality` for closed ones — **P-1 DISCHARGED**.
+* **B-N25 done** (`Orientation/TopEvaluation.lean`, `7a26e236`).
+* **B-N22 done** (`Orientation/FiniteGeneration.lean`, `4f336076`): `homology_finite`, `cohomology_finite`.
+* **B-N33 done** (`Orientation/SixManifold.lean`, `Orientation/SheafConsequences.lean`, `87546085`).
+* **B-N23 done** (`Orientation/FourManifold.lean`, `e4675170`).
+* **B-N24 done** (`Orientation/UnimodularIntersection.lean`, `0c1e975c`).
+* **B-N26 done** (`SingularCochains/CoverTransfer.lean`, `17275b37`).
+* **B-N28 done** (`SingularHomology/OrientedManifold.lean`, `2134806c`).
+* **B-N08, B-N09 done** (`Orientation/Orientation.lean`, `8555edc6`).
+* **B-N19 done** (`Orientation/SimplexGenerator.lean`, `e63e57d5`).
+* **B-N03, B-N04 done** (`Relative/Excision.lean`, `SingularCochains/Relative.lean`, `Relative/MayerVietoris.lean`, `9295942c`).
+* **B-N31 done** (`Algebra/Homology/FiniteCyclicTotal.lean`, `2a65c8b9`).
+* **Gate at `2a65c8b9`:** `lake.sh build Lib Lib.AxiomAudit` → `Build completed successfully (9720
+  jobs)`, 7912 probes within the three axioms; `lake.sh build Shared Center Center.Proof.AxiomAudit
+  W4W1` → `Build completed successfully (10072 jobs)`, 2461 probes, none outside; `lake.sh build
+  Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9775 jobs)`; isolation grep
+  empty; `git diff --check a3544ccf HEAD` clean; census ratchet PASS 38 <= 1648.
+* **Not inhabited.** B-N02, B-N06, B-N29 (effort; see `STAGE6.md`). No returns.
+* **Blocked.** Nothing.

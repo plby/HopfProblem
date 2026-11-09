@@ -2,6 +2,7 @@ import Lib.Algebra.Group.Prod
 import Lib.Algebra.Group.DeterminingFamily
 import Lib.Algebra.Group.Ker
 import Lib.Algebra.Group.Opposite
+import Lib.Algebra.Homology.FiniteCyclicTotal
 import Lib.Algebra.Homology.MayerVietorisShortExact
 import Lib.Algebra.Homology.ChainSubmodule
 import Lib.Algebra.Homology.QuasiIsoTauOne
@@ -54,6 +55,16 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMap
 import Lib.AlgebraicTopology.SingularHomology.Orientation.EuclideanDuality
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences
 import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupport
+import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupportMayerVietoris
+import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityRepresentatives
+import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityMayerVietoris
+import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
+import Lib.AlgebraicTopology.SingularHomology.Orientation.TopEvaluation
+import Lib.AlgebraicTopology.SingularHomology.Orientation.FiniteGeneration
+import Lib.AlgebraicTopology.SingularHomology.Orientation.FourManifold
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SixManifold
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SheafConsequences
+import Lib.AlgebraicTopology.SingularHomology.Orientation.UnimodularIntersection
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
 import Lib.AlgebraicTopology.SingularHomology.Coproduct
@@ -743,6 +754,7 @@ import Lib.AlgebraicTopology.SingularCochains.CapProduct.Chain
 import Lib.AlgebraicTopology.SingularCochains.Relative
 import Lib.AlgebraicTopology.SingularCochains.RelativeMayerVietoris
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Relative
+import Lib.AlgebraicTopology.SingularCochains.CapProduct.SmallRelative
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison

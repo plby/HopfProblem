@@ -9,6 +9,7 @@ public import Mathlib
 public import Lib.AlgebraicTopology.SingularHomology.Relative.Excision
 public import Lib.AlgebraicTopology.SingularHomology.MayerVietoris.BiprodSequence
 public import Lib.AlgebraicTopology.SingularHomology.MayerVietoris.SmallHomology
+public import Lib.AlgebraicTopology.SingularCochains.Relative
 
 /-!
 # The relative Mayer–Vietoris sequence
@@ -39,6 +40,8 @@ is a quasi-isomorphism for open `A`, `B` (the small simplices theorem for the co
 * `RelativeSingularHomology.relativeConnecting A B hA hB n : H_{n+1}(X, A ∪ B) → H_n(X, A ∩ B)`;
 * `RelativeSingularHomology.relative_exact_at_inter`, `relative_exact_at_pair`,
   `relative_exact_at_union` : exactness; `relativeRightMap_zero_surjective`.
+* `RelativeSingularHomology.mvSignChange`, `mv_sign_conjugacy` : the passage to the
+  diagonal/difference convention.
 
 ## References
 
@@ -334,5 +337,54 @@ theorem relativeRightMap_zero_surjective (A B : Set X) (hA : IsOpen A) (hB : IsO
   rw [relativeRightMap_eq A B hA hB]
   exact rightTransport_second_surjective (unionComparisonEquiv A B hA hB 0) (relativeRightMapSup A B 0)
     (biprodSequence_second_zero_surjective (relativeChainSequence_shortExact A B))
+
+/-! ### The diagonal/difference convention -/
+
+/-- The automorphism `(x, y) ↦ (x, -y)` of `B × C`.  Conjugating the middle term of a
+Mayer–Vietoris sequence by it exchanges the anti-diagonal/sum convention (used here and in the
+absolute sequence) with the diagonal/difference convention, and fixes the two outer terms. -/
+def mvSignChange (B C : Type) [AddCommGroup B] [AddCommGroup C] : (B × C) ≃+ (B × C) :=
+  (AddEquiv.refl B).prodCongr (AddEquiv.neg C)
+
+/-- The sign change carries the diagonal `(f a, g a)` to the anti-diagonal `(f a, -g a)`, and the
+sum `p b + q c` after it is the difference `p b - q c`. -/
+theorem mv_sign_conjugacy {A B C D : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    [AddCommGroup D] (f : A →+ B) (g : A →+ C) (p : B →+ D) (q : C →+ D) (a : A) (b : B) (c : C) :
+    mvSignChange B C (f a, g a) = (f a, -(g a)) ∧
+      (p.coprod q) (mvSignChange B C (b, c)) = p b - q c := by
+  constructor
+  · rfl
+  · change p b + q (-c) = p b - q c
+    simp [sub_eq_add_neg]
+
+/-! ### The comparison as a chain homotopy equivalence -/
+
+open RelativeSingularCohomology in
+
+/-- A quotient of the singular chains by a chain submodule spanned by simplices is projective in
+each degree: the complement section splits the projection. -/
+theorem quotientComplex_projective {S : ChainSubmodule (singularComplex X)}
+    {P : ∀ n, SingularSimplex X n → Prop} (hP : ∀ n, IsSpannedBy S n (P n)) (n : ℕ) :
+    CategoryTheory.Projective (S.quotientComplex.X n) := by
+  have : Module.Projective ℤ (Chains X n) :=
+    Module.Projective.of_basis (TopCat.SingularSmallChains.chainBasis X n)
+  have : Module.Projective ℤ (S.quotientComplex.X n) :=
+    Module.Projective.of_split (complementSection (hP n)) (S.π.f n).hom
+      (LinearMap.ext (π_complementSection (hP n)))
+  infer_instance
+
+/-- **The comparison `C(X)/(C(A) + C(B)) → C(X, A ∪ B)` is a chain homotopy equivalence** for
+open `A`, `B`: a quasi-isomorphism between bounded-below complexes of projectives. -/
+theorem unionComparisonHomotopyEquiv (A B : Set X) (hA : IsOpen A) (hB : IsOpen B) :
+    ∃ e : HomotopyEquiv ((supportedSubmodule A ⊔ supportedSubmodule B).quotientComplex)
+      (relativeComplex X (A ∪ B)), e.hom = unionComparison A B := by
+  have h1 : ∀ n, CategoryTheory.Projective
+      ((supportedSubmodule A ⊔ supportedSubmodule B).quotientComplex.X n) :=
+    quotientComplex_projective (RelativeSingularCohomology.isSpannedBy_sup A B)
+  have h2 : ∀ n, CategoryTheory.Projective ((relativeComplex X (A ∪ B)).X n) :=
+    quotientComplex_projective (P := fun n σ => Set.range σ ⊆ A ∪ B)
+      (RelativeSingularCohomology.isSpannedBy_supportedSubmodule (A ∪ B))
+  exact (ChainComplex.quasiIso_iff_of_projective (unionComparison A B)).mp
+    (unionComparison_quasiIso A B hA hB)
 
 end RelativeSingularHomology

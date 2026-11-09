@@ -863,6 +863,19 @@ theorem pullback_transfer_of_invariant {X Y : TopCat.{0}}
   rw [LinearMap.comp_apply, LinearMap.sum_apply] at h
   rw [h, Finset.sum_congr rfl (fun g _ => hc g), Finset.sum_const, Finset.card_univ, hcard]
 
+/-- **Pullback along a finite covering is injective on torsion-free cohomology**: the transfer
+composed with the pullback is multiplication by the degree `m > 0`. -/
+theorem pullback_injective_of_isTorsionFree {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ)
+    [Module.IsTorsionFree ℤ (SingularIntegralCohomology.Coh Y r)] :
+    Function.Injective (SingularIntegralCohomology.pullback p r) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  have h := LinearMap.congr_fun (transfer_degree p m hm hp hdegree r) x
+  rw [LinearMap.comp_apply, hx, map_zero, LinearMap.smul_apply, LinearMap.id_apply] at h
+  have h' : (m : ℤ) • x = 0 := by rw [natCast_zsmul]; exact h.symm
+  exact (smul_eq_zero.mp h').resolve_left (by exact_mod_cast hm.ne')
+
 end SingularCohomologyCoverTransfer
 
 end
