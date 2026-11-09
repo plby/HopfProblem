@@ -19502,6 +19502,11 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference
 #check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_change
 #print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_change
+/-! ## `Lib.Topology.Sheaves.Cohomology.ParabolicLocalSplitting` (forward-page N12f, boundary B-N12f) -/
+#check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_local
+#print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_local
+#check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_parabolic
+#print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_parabolic
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist
