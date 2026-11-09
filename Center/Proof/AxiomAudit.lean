@@ -6523,3 +6523,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.finiteCokernelModelEquiv_generator
 #check @Center.Native.ForwardPage.finiteCokernel_card_order_from_model
 #print axioms Center.Native.ForwardPage.finiteCokernel_card_order_from_model
+/-! ## `Center.Native.LatticeTableHigher` (forward-page N13a) -/
+#check @Center.Native.ForwardLattice.oneParabolic_numerator
+#print axioms Center.Native.ForwardLattice.oneParabolic_numerator
+#check @Center.Native.ForwardLattice.oneParabolic_denominator
+#print axioms Center.Native.ForwardLattice.oneParabolic_denominator

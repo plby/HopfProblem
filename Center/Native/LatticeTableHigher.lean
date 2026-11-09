@@ -409,4 +409,65 @@ theorem volumeCoinvariantEquiv_symm (n : ℤ) :
     volumeCoinvariantEquiv.symm n = QuotientAddGroup.mk n := by
   rw [AddEquiv.symm_apply_eq, volumeCoinvariantEquiv_mk]
 
+/-! ## The parabolic numerators and denominators (textbook P020, P021)
+
+For the middle column, `A_b = (T₁ - I) M ∩ (T₀ - I) M` and `D_b = (T₁ - I) M^{T₂}` on
+`M = V` and `M = ∧² V`; both are the same line, `ℤ (2γ - u)` resp. `ℤ γu`, with the explicit
+integral preimages of P020 and P021. -/
+
+/-- The action of `T₀ - I` on `V`. -/
+private theorem T₀_sub_one_mulVec (y : V) :
+    (T₀ - 1).mulVec y = ![y 3, -y 2, 0, 0] := by
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+  ext i
+  fin_cases i <;> simp [T₀, dotProduct, Fin.sum_univ_succ]
+
+/-- The action of `∧² T₀ - I` on `∧² V`. -/
+private theorem wedge2_T₀_sub_one_mulVec (y : Fin 6 → ℤ) :
+    (wedge2 T₀ - 1).mulVec y = ![-y 1 - y 4 + y 5, -y 5, 0, 0, -y 5, 0] := by
+  rw [wedge2_T₀, Matrix.sub_mulVec, Matrix.one_mulVec]
+  ext i
+  fin_cases i
+  all_goals (simp [dotProduct, Fin.sum_univ_succ]; try ring)
+
+/-- `A₁ = (T₁ - I) V ∩ (T₀ - I) V = ℤ (2γ - u)` (textbook P020). -/
+theorem oneParabolic_numerator (x : Fin 4 → ℤ) :
+    ((∃ y, x = (T₁ - 1).mulVec y) ∧ (∃ z, x = (T₀ - 1).mulVec z)) ↔
+      ∃ k : ℤ, x = k • (![2, -1, 0, 0] : Fin 4 → ℤ) := by
+  constructor
+  · rintro ⟨⟨y, hy⟩, ⟨z, hz⟩⟩
+    rw [T₁_sub_one_mulVec] at hy
+    rw [T₀_sub_one_mulVec] at hz
+    have a0 := congrFun hy 0; have a1 := congrFun hy 1; have a2 := congrFun hy 2
+    have b2 := congrFun hz 2; have b3 := congrFun hz 3; have a3 := congrFun hy 3
+    simp at a0 a1 a2 a3 b2 b3
+    refine ⟨-x 1, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> omega
+  · rintro ⟨k, rfl⟩
+    refine ⟨⟨![0, k, 0, k], ?_⟩, ⟨![0, 0, k, 2 * k], ?_⟩⟩
+    · rw [T₁_sub_one_mulVec]; funext i; fin_cases i <;> simp <;> ring
+    · rw [T₀_sub_one_mulVec]; funext i; fin_cases i <;> simp; ring
+
+/-- `D₁ = (T₁ - I) V^{T₂} = ℤ (2γ - u)`: the `T₂`-invariant `η₂ = u + w + 2δ` has
+`(T₁ - I) η₂ = -(2γ - u)` (textbook P020). -/
+theorem oneParabolic_denominator (x : Fin 4 → ℤ) :
+    (∃ y, (T₂).mulVec y = y ∧ x = (T₁ - 1).mulVec y) ↔
+      ∃ k : ℤ, x = k • (![2, -1, 0, 0] : Fin 4 → ℤ) := by
+  constructor
+  · rintro ⟨y, hfix, hy⟩
+    rw [T₂_mulVec] at hfix
+    rw [T₁_sub_one_mulVec] at hy
+    have c1 := congrFun hfix 1; have c2 := congrFun hfix 2; have c0 := congrFun hfix 0
+    have a0 := congrFun hy 0; have a1 := congrFun hy 1; have a2 := congrFun hy 2
+    have a3 := congrFun hy 3
+    simp at c0 c1 c2 a0 a1 a2 a3
+    refine ⟨-y 1, ?_⟩
+    funext i
+    fin_cases i <;> simp <;> omega
+  · rintro ⟨k, rfl⟩
+    refine ⟨![0, -k, -k, -2 * k], ?_, ?_⟩
+    · rw [T₂_mulVec]; funext i; fin_cases i <;> simp <;> ring
+    · rw [T₁_sub_one_mulVec]; funext i; fin_cases i <;> simp <;> ring
+
 end Center.Native.ForwardLattice
