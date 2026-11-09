@@ -122,4 +122,5 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
   `nativeParabolicOneAction_matrix`, `nativeParabolicTwoAction_matrix` (same file). Proof route
   and the textbook gap it exposes (the natural gauge gives `1, S₁⁻¹, (S₁S₂)⁻¹`; the recorded
   `1, S₁, S₁S₂` follow by the integral reflection `J`) are in HOMOLOGY-RECEIPTS-STAGE6.md.
-- Next: H09-N09aaa, N18b registration; H16 waits on N13a/N14a/N15 (H10–H12).
+- Done: H09-N09aaa — `nativeParabolicFiniteCoverData` (same file).
+- Next: N18b registration; H16 waits on N13a/N14a/N15 (H10–H12).

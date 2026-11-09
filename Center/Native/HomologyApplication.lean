@@ -3100,4 +3100,15 @@ def nativeTwoOpenParabolicCoefficients (b : Fin 2) :
     (nativeIntertwiner b) (nativeIntertwiner_spec b)
     ⟨nativeTwoOpenParabolicGeometry, nativeTwistedCoefficients b⟩).coefficients
 
+/-! ### The native finite-cover data (textbook P018p) -/
+
+/-- The two-open parabolic data of the actual regular sheaf `Rᵇ⁺¹ f_* ℤ|_{B°}` for the literal
+action of `F₂` through the marked endpoints. -/
+def nativeParabolicFiniteCoverData (b : Fin 2) :
+    TopCat.Sheaf.Parabolic.TwoOpenParabolicData regularOpen
+      (RegularSheaf 0 b.val)
+      (DistribMulAction.toAddAut (FreeGroup (Fin 2))
+        (TorusCohomology (b.val + 1))) :=
+  ⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩
+
 end Center.Native.Homology

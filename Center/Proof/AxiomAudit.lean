@@ -6076,6 +6076,9 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeParabolicOneAction_matrix
 #check @Center.Native.Homology.nativeParabolicTwoAction_matrix
 #print axioms Center.Native.Homology.nativeParabolicTwoAction_matrix
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09aaa) -/
+#check @Center.Native.Homology.nativeParabolicFiniteCoverData
+#print axioms Center.Native.Homology.nativeParabolicFiniteCoverData
 /-! ## `Center.Native.HomologyReceipts` (homology receipts N22) -/
 #check @Center.Native.Homology.totalCohomologyAddEquiv_zero
 #print axioms Center.Native.Homology.totalCohomologyAddEquiv_zero
