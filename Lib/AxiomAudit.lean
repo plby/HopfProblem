@@ -19201,6 +19201,47 @@ is an evidence command rather than library content.
 #print axioms AddEquiv.Parabolic.parabolicCocycle_ext
 #check @AddEquiv.Parabolic.map_difference
 #print axioms AddEquiv.Parabolic.map_difference
+/-! ## `Lib.Topology.Sheaves.Cohomology.ParabolicGeometry` (forward-page N12, boundary B-N12-geometry) -/
+#check @TopCat.Sheaf.Parabolic.puncturedDiscOpen
+#print axioms TopCat.Sheaf.Parabolic.puncturedDiscOpen
+#check @TopCat.Sheaf.Parabolic.puncturedDiscInclusion
+#print axioms TopCat.Sheaf.Parabolic.puncturedDiscInclusion
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.mk
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.mk
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.sphere
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.sphere
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.points
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.points
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.points_injective
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.points_injective
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.complement
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.complement
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.disc
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.disc
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.point_mem
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.point_mem
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.disjoint
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.disjoint
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart_point
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.chart_point
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.annulusPoint
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.annulusPoint
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.paths
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.paths
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheralCoordinate
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheralCoordinate
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.fundamentalMarking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.fundamentalMarking
+#check @TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheral_marking
+#print axioms TopCat.Sheaf.Parabolic.ThreePunctureMarking.peripheral_marking
+#check @TopCat.Sheaf.Parabolic.coverLoopMonodromy
+#print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy
+#check @TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
+#print axioms TopCat.Sheaf.Parabolic.coverLoopMonodromy_lift
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist

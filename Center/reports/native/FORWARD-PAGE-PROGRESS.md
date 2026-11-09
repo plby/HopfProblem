@@ -452,3 +452,25 @@ node). A node listed under Done without a hash is the commit that carries that l
   `marked_overlap_hypotheses` (kernel, meridian and period from the marked data, via
   `deckCharacter_dTrans`, `capCharacter_quotient`, `deckCharacter_meridianRelator`); the
   cohomology forms use `h1ClassOfPi1_naturality`, `h1_ext_loops`, `h1ClassOfPi1_loop`.
+
+# Parabolic criterion — 2026-11-09T07:36:03+01:00
+
+Branch `seat/stage6-parabolic-criterion`, base `124e5180` (center/native). Ledger
+`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_FORWARD_PAGE_LEDGER.md`, SHA-256
+`dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4` (verified at start). Records: the
+amended `### N12 — …`, `### N12c`–`### N12h`, `### N13c — …` (full records; `grep -n` in the ledger).
+Mathematics: R12 review Addendum A5. Order: B-N12-geometry, B-N12c, B-N12d, B-N12g, B-N12e, B-N12f,
+B-N12h, B-N12-criterion, B-N13c-restatement (one commit per boundary). A boundary listed under Done
+without a hash is the commit that carries that line.
+
+## Done
+- B-N12-geometry (`Lib/Topology/Sheaves/Cohomology/ParabolicGeometry.lean`)
+
+## In progress
+- B-N12c
+
+## Next
+- B-N12d, B-N12g, B-N12e, B-N12f, B-N12h, B-N12-criterion, B-N13c-restatement
+
+## Blocked
+- none
