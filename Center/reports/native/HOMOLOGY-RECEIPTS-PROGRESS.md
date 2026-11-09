@@ -24,9 +24,10 @@ hash is the commit that carries that line.
 - H09-N09ag (N09ag)
 - H09-N09ah (N09ah)
 - H09-N09aha (N09aha)
+- H09-N09aj (N09aj)
 
 ## In progress
-- H09-N09aj (N09aj)
+- H09-N09ak (N09ak)
 
 ## Next
 - H03 … in §3 order, skipping supplier waits
@@ -35,5 +36,8 @@ hash is the commit that carries that line.
 - (computed at start; to be listed per boundary)
 
 ## Notes
+- 2026-11-09: merged center/native @ 1640da61 (Poincaré duality packet, `PoincareDuality.isPoincareDuality`
+  landed) into this branch as 70d734b3; `lake build Lib Center` green after the merge. New base for
+  supplier checks: 1640da61.
 - The recorded preludes carry `set_option maxHeartbeats 4000000`; the seat rules forbid
   `maxHeartbeats` in committed files, so it is omitted.

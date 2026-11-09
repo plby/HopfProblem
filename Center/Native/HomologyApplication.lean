@@ -188,3 +188,31 @@ theorem nativeParabolicEndpoint_surjective : Function.Surjective nativeParabolic
     nativeTraversalMarking.val.surjective
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The universal cover `E` of the regular base, as the path cover at `b = [z]`. -/
+abbrev NativeParabolicCover : Type :=
+  PeriodConvention.UniversalRegular (regularMk nativeMarkingBasepoint)
+
+/-- The deck action of `F₂` on `E`: prepending the marked loop `m(g)`. -/
+@[instance_reducible]
+def nativeParabolicDeckAction : MulAction (FreeGroup (Fin 2)) NativeParabolicCover :=
+  { smul := fun g v => RiemannSurface.prepend (regularMk nativeMarkingBasepoint)
+        (nativeTraversalMarking.val g) v
+    one_smul := fun v => by
+      obtain ⟨y, γ⟩ := v
+      show (⟨y, (nativeTraversalMarking.val 1).unop.trans γ⟩ : NativeParabolicCover) = ⟨y, γ⟩
+      rw [map_one]
+      exact congrArg (Sigma.mk y) (Path.Homotopic.Quotient.refl_trans γ)
+    mul_smul := fun g h v => by
+      obtain ⟨y, γ⟩ := v
+      show (⟨y, (nativeTraversalMarking.val (g * h)).unop.trans γ⟩ : NativeParabolicCover) =
+        ⟨y, (nativeTraversalMarking.val g).unop.trans
+          ((nativeTraversalMarking.val h).unop.trans γ)⟩
+      rw [map_mul, RiemannSurface.traversal_mul]
+      exact congrArg (Sigma.mk y) (Path.Homotopic.Quotient.trans_assoc _ _ _) }
+attribute [local instance] nativeParabolicDeckAction
+
+end Center.Native.Homology
+attribute [local instance] Center.Native.Homology.nativeParabolicDeckAction
