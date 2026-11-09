@@ -495,3 +495,21 @@ that carries it.
   `CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv` and
   `CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary` (N15b outputs, dependency boundaries
   B-N15b-1/B-N15b-2), which do not exist at 655924a8; N15b is out of scope (Stage-5 amendment of N11/N11a).
+# Parabolic criterion — 2026-11-09T07:36:03+01:00
+Branch `seat/stage6-parabolic-criterion`, base `124e5180` (center/native). Ledger
+`dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4` (verified at start). Records: the
+amended `### N12 — …`, `### N12c`–`### N12h`, `### N13c — …` (full records; `grep -n` in the ledger).
+Mathematics: R12 review Addendum A5. Order: B-N12-geometry, B-N12c, B-N12d, B-N12g, B-N12e, B-N12f,
+B-N12h, B-N12-criterion, B-N13c-restatement (one commit per boundary). A boundary listed under Done
+- B-N12-geometry: 60816c00 (`Lib/Topology/Sheaves/Cohomology/ParabolicGeometry.lean`)
+- B-N12c: 9ec2dfd2 (`Lib/Topology/Sheaves/Cohomology/TwoOpenParabolicData.lean`)
+- B-N12d: 0562b9a1 (`Lib/Topology/Sheaves/Cohomology/IntegerExtensions.lean`)
+- B-N12g: a7d6198d (`Lib/Topology/Sheaves/Cohomology/ParabolicFiniteAlgebra.lean`)
+- B-N12e: 83338abe (`Lib/Topology/Sheaves/Cohomology/TwoOpenIntegerExtensions.lean`)
+- B-N12f: ab47c554 (`Lib/Topology/Sheaves/Cohomology/ParabolicLocalSplitting.lean`)
+- B-N12h: 89dde342 (`Lib/Topology/Sheaves/Cohomology/ParabolicGluing.lean`)
+- B-N12-criterion: 677bdc4a (`Lib/Topology/Sheaves/Cohomology/Parabolic.lean`)
+- B-N13c-restatement: 48eb3c28 (`Center/Native/ForwardMiddleColumn.lean`)
+- comprehensive gate green; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "Parabolic criterion"
+- nothing — all nine boundaries done
+- HR items 10–14 (another seat)

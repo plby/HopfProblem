@@ -1047,3 +1047,90 @@ Model: Claude Opus 5.5, effort high. Emotional state: +85.
 What I enjoyed most: watching the two-lift obstruction collapse into two `BoundaryPresentation` records on the very same
 cover with the identity refinement — the textbook's "two successive lifts" is literally the existing
 lift–differentiate–descend machinery applied twice, and the whole theorem became three `.trans` steps.
+## Parabolic criterion — 2026-11-09T08:11:17+01:00
+Seat `stage6-parabolic-criterion`, model Claude Opus 5.5, effort high (implementation seat).
+Branch `seat/stage6-parabolic-criterion`, base `124e51804` (center/native; `git rev-parse HEAD`
+verified before editing). Ledger SHA-256 seen at start
+`dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4` (the frozen GO hash). Records: the
+amended full records `### N12 — …`, `### N12c`–`### N12h`, `### N13c — …` of the ledger; mathematics
+R12 review Addendum A5 (one extension, two lifts, three-component difference, local splitting at the
+punctures, two-open coboundary, gluing, adjoint retraction).
+file (not committed) with `example : <recorded ∀-type> := @<name>` for every theorem recorded in
+`∀` form, a whitespace-normalized textual comparison of every recorded `def`/`abbrev`/`structure`
+declaration (with its recorded body) against the source, and `#print axioms` of every output and
+generated projection/constructor: all within `[propext, Classical.choice, Quot.sound]`. No new
+registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats`.
+| Boundary | Commit | File | Outputs |
+| B-N12-geometry | 60816c00 | `Lib/Topology/Sheaves/Cohomology/ParabolicGeometry.lean` (new) | `puncturedDiscOpen`, `puncturedDiscInclusion`, `ThreePunctureMarking` + `mk` + 14 projections, `coverLoopMonodromy`, `coverLoopMonodromy_lift` (20) |
+| B-N12c | 9ec2dfd2 | `…/TwoOpenParabolicData.lean` (new) | `Sections`, `sectionRestrict`, `peripheralEdge`, `TwoOpenParabolicGeometry` (+ `mk`, 38 projections), `transition`, `constantSection`, `TwoOpenParabolicCoefficients` (+ `mk`, 5), `TwoOpenParabolicData` (+ `mk`, 2), `coordinateAction`, `TwoOpenParabolicData.{coefficientEquiv, sector_gauge, sector_shrink}`, `TwicePuncturedPlane`, `slitPiece`, `slitComponent`, `slitPiece_{cover, contractible, locallyContractible, metrizable}`, `slitComponent_{connected, disjoint, cover}`, `radialSector`, `radialSectorOverlap`, `radialSector_{cover, connected, mono}`, `radialSectorOverlap_{cover, connected, disjoint, mono}` (78 with generated) |
+| B-N12d | 0562b9a1 | `…/IntegerExtensions.lean` (new) | `IntegerExtension` (+ 6), `.class`, `integerOne`, `IntegerExtension.Lift` (+ 3), `directImage`, `restrictionCounit`, `RestrictedIntegerExtension` (+ 9), `IntegerExtension.{exists_class, class_eq_zero_of_retraction, lift_of_class_eq_zero}`, `integerExtension_lift_of_hOne_subsingleton`, `integerExtension_localLift`, `integerExtension_retraction_of_lift`, `restrictionCounit_isIso`, `integerExtension_restrict`, `integerExtension_restrict_class` (34) |
+| B-N12g | a7d6198d | `…/ParabolicFiniteAlgebra.lean` (new) | `twoOpenCoboundary`, `twoOpenCocycle`, `twoOpenCocycle_{crossed, peripheral, add_coboundary}`, `twoOpenCoboundary_of_parabolicQuotient` (6) |
+| B-N12e | 83338abe | `…/TwoOpenIntegerExtensions.lean` (new) | `TwoOpenLiftDifference` (+ 4), `.cochain`, `piece_hOne_subsingleton`, `twoOpenLifts`, `integerExtensionTwoOpenDifference`, `…_change` (10) |
+| B-N12f | ab47c554 | `…/ParabolicLocalSplitting.lean` (new) | `integerExtensionTwoOpenDifference_local`, `…_parabolic` (2) |
+| B-N12h | 89dde342 | `…/ParabolicGluing.lean` (new) | `adjointRetraction`, `integerExtension_globalLift_of_twoOpenCoboundary`, `retraction_of_restriction_retraction`, `integerExtension_class_eq_zero_of_twoOpenCoboundary` (4) |
+| B-N12-criterion | 677bdc4a | `Lib/Topology/Sheaves/Cohomology/Parabolic.lean` (appended) | `TopCat.Sheaf.Parabolic.cohomologyOne_subsingleton_of_parabolicQuotient` |
+| B-N13c-restatement | 48eb3c28 | `Center/Native/ForwardMiddleColumn.lean` | `Center.Native.ForwardPage.middleColumn_subsingleton` (two binders → implications; `.injective.subsingleton` → `N12_one hq` / `N12_two hq`; nothing else changed) |
+All namespaces `TopCat.Sheaf.Parabolic` (FREE, `Lib`); new modules registered in `Lib.lean` and
+probed in `Lib/AxiomAudit.lean`. The landed algebra of `ParabolicCocycles.lean` is byte-exact. The
+two N13c supplier applications (`parabolic_one`, `parabolic_two`: the criterion at `regularOpen`
+for `(restriction regularOpen).obj (directImage ℓ b)`, b = 1, 2) elaborate against the real
+constants, as does the full restated N13c signature.
+Proof routes. Geometry: `coverLoopMonodromy_lift` from `unop_fundamentalGroupToMulOpposite_smul`.
+N12c: each slit piece is homeomorphic to its set in ℂ and contracts by a vertical push into a
+half-plane followed by straight-line contraction (the private proof in `Surface/Covering.lean`,
+re-proved with a sign ε = ±1); local contractibility from the open embedding into ℂ; strips convex;
+slit discs star-shaped about (±r/2, 0); `coefficientEquiv` composes coordinates with e and the
+trivialization with `constantSheaf.mapIso`. N12d: representatives by pulling an injective envelope
+back along a preimage of ξ under the connecting map (`extClass_naturality`); zero class ⇒ lift via
+`covariant_sequence_exact₃`; lift ⇒ splitting via `Splitting.ofExactOfSection`; (ℤ_X)|_U ≅ ℤ_U for
+an arbitrary open (stalkwise isomorphism; the landed `restrictionHom_isIso` needs local
+connectedness); counit iso by `Adjunction.isIso_counit_of_iso` with (j_*L)|_U ≅ L. N12e: H¹ vanishing
+transported along the trivialization; differences by sectionwise exactness. N12f: the third lift on
+the punctured small disc, coordinates on sectors, a gauge lemma for connected subopens of an overlap
+component. N12h: `existsUnique_gluing'` / `eq_of_locally_eq'`; the adjoint retraction by unit
+naturality and `right_triangle_components` of `pullbackPushforwardAdjunction.ofNatIsoLeft`.
+Helpers (all private). TwoOpenParabolicData: `constantSheaf_map_unit`, `constantSection_trans`,
+`mem_slitPiece_{zero,one}`, `contractibleSpace_of_vertical`, `openHomeomorph`, `slitSet_ne`,
+`isOpen_twicePuncturedPlane`, `stripSet` (+ `_re`, `_ne`, `_convex`, `_nonempty`),
+`mem_slitComponent`, `mem_radialSector*`, `radialSector_starConvex`. IntegerExtensions:
+`pullbackComplex`, `pullback_shortExact`, `integerOne_restrict`, `constantRestriction_stalk`,
+`constantRestriction_isIso`, `quotientIsoOf` (+ `_one`), `restrictExtension`,
+`restrictionAdjunction` (+ `_counit`), `pushforwardRestrictionIso`. N12e/f/h files:
+`sections_injective`, `exists_sections_eq` (copies of the landed
+`…Cech.TotalBoundary.sections_injective_of_shortExact` / `exists_sections_eq_of_shortExact`, to
+avoid importing the Čech tree), `hom_sectionRestrict`, `sectionRestrict_sectionRestrict`,
+`integerOne_restrict'`, `hOne_subsingleton_of_iso`, `coordinate_transition`, `action_inv`,
+`cocycle_inv`, `restrictionAdjunction'` (+ unit/counit). General enough for Lib:
+`constantRestriction_isIso` (restriction of a constant sheaf to any open is constant — would let
+`OpenEmbeddingCohomology.restrictionHom_isIso` drop `LocallyConnectedSpace`),
+`contractibleSpace_of_vertical`, `pullback_shortExact`, `hOne_subsingleton_of_iso`, the
+sectionwise exactness pair (duplicated in three files here; one public home would remove the copies).
+Deviations of form.
+- `IntegerExtensions.lean` sets `backward.isDefEq.respectTransparency false` file-wide (the
+  `TopCat.Sheaf` / `CategoryTheory.Sheaf` spellings defeated `rw`); other files do not.
+- Theorems recorded as `theorem n : ∀ binders, T` are written with binders; the `∀`-type probe
+  confirms identical types.
+- The recorded imports were reduced to the modules actually needed (e.g. ParabolicGeometry imports
+  ParabolicCocycles, OpenRestriction, DeckTranslate, FundamentalGroup, PiL2).
+Returns: none.
+1. The criterion uses only part of `TwoOpenParabolicGeometry`/`Coefficients`: never `disc`,
+   `chart`, `chart_point`, `disc_disjoint`, `points_injective`, `complement`, `smallDisc_le`,
+   `smallDisc_mem`, `smallDisc_antitone`, `smallDisc_chart`, `sector_antitone`,
+   `sectorOverlap_cover`, `sectorOverlap_disjoint`, `sectorOverlap_antitone`, `overlap_disjoint`,
+   nor `coordinate_constant` (only cofinality of the small discs and connectedness of sectors and
+   overlap pieces enter). Dropping these 17 fields (`point_mem` is unused too — corrected at review) would shrink HR N09aab/N09aac's inhabitation
+   obligations accordingly (charts and shrinking radii disappear from the native supplier); the
+   proofs here would not change. Stage 5's choice, with HR.
+2. The small discs need not be indexed by ℕ: "every neighbourhood of pᵢ contains an open Dᵢ with a
+   two-sector cover of Dᵢ ∩ U as recorded" is all that N12f uses.
+### Final checks (at 48eb3c28; receipt commit follows)
+  `Build completed successfully (10306 jobs).` No `error`, no `sorryAx`; 11889 axiom lines, all
+  within `[propext, Classical.choice, Quot.sound]`; no warning from the new or edited files.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9828 jobs).`
+- `git diff --check 124e51804 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`:
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from
+  modules with prefix Hopf`.
+Emotional state: +88 (nine boundaries, no return; the gluing and the criterion compiled on the first
+build).
+What I enjoyed most: watching the six-step A5 proof become a seven-line term — each `obtain` is one
+paragraph of the textbook.
