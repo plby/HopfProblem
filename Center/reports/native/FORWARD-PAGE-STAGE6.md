@@ -88,7 +88,7 @@ No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHe
 | N05a | fb01aa3f | same | `…ForwardPage.{cuspPullback_bijective, cuspSpecialization, cuspSpecialization_bijective}` |
 | N05b | c746070e | same | `…ForwardPage.{cuspUnit_square, cuspMarkedUnit_square, cuspMarkedUnit_all_degrees}` |
 
-60 public outputs, all CHARGED (`Center/Native/ForwardStalks.lean`, new, 59 outputs; `Center/Native/ForwardPageGeometry.lean`, one output appended). The new module is registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`. N03e was landed as its two recorded commit boundaries (B-N03e-1, B-N03e-2), one commit each.
+59 public outputs, all CHARGED (`Center/Native/ForwardStalks.lean`, new, 58 outputs; `Center/Native/ForwardPageGeometry.lean`, one output appended). The new module is registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`. N03e was landed as its two recorded commit boundaries (B-N03e-1, B-N03e-2), one commit each.
 
 ### Returns
 
