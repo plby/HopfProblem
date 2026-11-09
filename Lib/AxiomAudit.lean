@@ -19481,6 +19481,27 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.twoOpenCocycle_add_coboundary
 #check @TopCat.Sheaf.Parabolic.twoOpenCoboundary_of_parabolicQuotient
 #print axioms TopCat.Sheaf.Parabolic.twoOpenCoboundary_of_parabolicQuotient
+/-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenIntegerExtensions` (forward-page N12e, boundary B-N12e) -/
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.mk
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.mk
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.lift
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.lift
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.difference
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.difference
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.injection_difference
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.injection_difference
+#check @TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.cochain
+#print axioms TopCat.Sheaf.Parabolic.TwoOpenLiftDifference.cochain
+#check @TopCat.Sheaf.Parabolic.piece_hOne_subsingleton
+#print axioms TopCat.Sheaf.Parabolic.piece_hOne_subsingleton
+#check @TopCat.Sheaf.Parabolic.twoOpenLifts
+#print axioms TopCat.Sheaf.Parabolic.twoOpenLifts
+#check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference
+#print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference
+#check @TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_change
+#print axioms TopCat.Sheaf.Parabolic.integerExtensionTwoOpenDifference_change
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist

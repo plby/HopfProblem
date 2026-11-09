@@ -993,6 +993,7 @@ import Lib.Topology.Sheaves.Cohomology.ParabolicGeometry
 import Lib.Topology.Sheaves.Cohomology.TwoOpenParabolicData
 import Lib.Topology.Sheaves.Cohomology.IntegerExtensions
 import Lib.Topology.Sheaves.Cohomology.ParabolicFiniteAlgebra
+import Lib.Topology.Sheaves.Cohomology.TwoOpenIntegerExtensions
 import Lib.Topology.MappingTorus.RadialTranslation
 import Lib.Topology.MappingTorus.RadialCap
 import Lib.Topology.Gluing.TruncatedEnd
