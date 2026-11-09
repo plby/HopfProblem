@@ -950,4 +950,46 @@ theorem cuspModelEvaluation_bijective (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     Function.Bijective (cuspModelEvaluation ℓ C1 S hS b) :=
   finiteModelEvaluation_bijective ℓ C1 cuspPoint S hS b Cusp_N46
 
+/-! ## Upper-degree vanishing from the evaluations -/
+
+/-- The source of a bijective homomorphism into a zero group is zero. -/
+private theorem isZero_of_bijective_of_isZero {A B : AddCommGrpCat.{0}} (f : A ⟶ B)
+    (hf : Function.Bijective f) (hB : IsZero B) : IsZero A := by
+  have : IsIso f := (ConcreteCategory.isIso_iff_bijective f).mpr hf
+  exact hB.of_iso (asIso f)
+
+/-- `F_b = 0` for `b > 4` from the actual evaluation stalks: on the regular locus, at the cone
+points and at the cusp the literal fibre evaluation is bijective and the fibre cohomology
+vanishes (textbook P022a; the regular, cone-point and cusp-fibre inputs). -/
+theorem directImage_isZero_above_four_of_evaluation (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (b : ℕ) (hb : 4 < b)
+    (RG_evaluation : ∀ y : regularOpen, Function.Bijective (literalFibreEvaluation ℓ C1 y.val b))
+    (RG_upper : ∀ y : regularOpen, IsZero (literalFibreCohomology ℓ y.val b))
+    (Cone_N41 : ∀ y : CompactBase, y ∉ regularOpen → y ≠ cuspPoint →
+      ∀ (U : Opens CompactBase), y ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : y ∈ V),
+        Function.Bijective (literalFibreOpenEvaluation ℓ C1 y b V hyV))
+    (Cone_N32 : ∀ y : CompactBase, y ∉ regularOpen → y ≠ cuspPoint → IsZero (literalFibreCohomology ℓ y b))
+    (Cusp_N46 : ∀ (U : Opens CompactBase), cuspPoint ∈ U → ∃ (V : Opens CompactBase) (_hVU : V ≤ U) (hyV : cuspPoint ∈ V),
+        Function.Bijective (literalFibreOpenEvaluation ℓ C1 cuspPoint b V hyV))
+    (Cusp_N17_N39 : IsZero (literalFibreCohomology ℓ cuspPoint b)) : IsZero (directImage ℓ b) := by
+  apply directImage_isZero_above_four ℓ b hb
+  · intro y
+    have he := RG_evaluation y
+    have hz := RG_upper y
+    exact isZero_of_bijective_of_isZero _ he hz
+  · intro y hy hc
+    have he := literalFibreEvaluation_bijective ℓ C1 y b (Cone_N41 y hy hc)
+    have hz := Cone_N32 y hy hc
+    exact isZero_of_bijective_of_isZero _ he hz
+  · have he := literalFibreEvaluation_bijective ℓ C1 cuspPoint b Cusp_N46
+    exact isZero_of_bijective_of_isZero _ he Cusp_N17_N39
+
+/-- The literal fibre cohomology vanishes when the cohomology of a model fibre does. -/
+theorem literalFibre_isZero_of_model (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (y : CompactBase)
+    (S : Type) [TopologicalSpace S] [T2Space S]
+    (hS : S ≃ₜ CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.Fibre (toricCuspCap.projectionHom ℓ) y) (b : ℕ)
+    (hvanish : IsZero (AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0}
+      (TopCat.ConstantSheaf.sheaf (TopCat.of S) IntegralCoefficients) b))) :
+    IsZero (literalFibreCohomology ℓ y b) :=
+  isZero_of_bijective_of_isZero _ (fibreModelPullback_bijective ℓ C1 y S hS b) hvanish
+
 end Center.Native.ForwardPage

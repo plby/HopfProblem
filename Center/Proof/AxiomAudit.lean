@@ -6090,3 +6090,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.ForwardPageGeometry` (forward-page N03e) -/
 #check @Center.Native.ForwardPage.directImage_isZero_above_four
 #print axioms Center.Native.ForwardPage.directImage_isZero_above_four
+/-! ## `Center.Native.ForwardStalks` (forward-page N03e) -/
+#check @Center.Native.ForwardPage.directImage_isZero_above_four_of_evaluation
+#print axioms Center.Native.ForwardPage.directImage_isZero_above_four_of_evaluation
+#check @Center.Native.ForwardPage.literalFibre_isZero_of_model
+#print axioms Center.Native.ForwardPage.literalFibre_isZero_of_model

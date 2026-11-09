@@ -84,3 +84,4 @@ No new registered hypothesis; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHe
 | N04d | (see git log) | same | `…ForwardPage.{finitePullback_common_line, finiteCommonGenerator, finiteSpecialization_common_line}` |
 | N05 | (see git log) | same | `…ForwardPage.{cuspEvaluation_bijective, literalCuspEvaluationPositive_bijective, cuspModelEvaluation, cuspModelEvaluation_bijective}` |
 | N03e (B-N03e-1) | (see git log) | `Center/Native/ForwardPageGeometry.lean` (appended) | `…ForwardPage.directImage_isZero_above_four` |
+| N03e (B-N03e-2) | (see git log) | `Center/Native/ForwardStalks.lean` | `…ForwardPage.{directImage_isZero_above_four_of_evaluation, literalFibre_isZero_of_model}` |
