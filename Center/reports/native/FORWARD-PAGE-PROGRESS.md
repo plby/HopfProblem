@@ -154,11 +154,19 @@ Scope: N08b remainder, N08c, N08d. A line under Done without a hash is the commi
   `toOrderedHomotopy`, `toOrderedHomotopyEquiv`, `toOrdered_quasiIso`, `refinementMap_eq_fromOrdered`,
   `toOrderedRefinementHomotopy`, `toOrdered_refinement_homology` — N08b complete (17/17).
 
+- N08b remainder: 697d6db8; unused-import cleanup: a7bb9e7e
+- N08c B-N08c-1 (`TotalComparison.lean`, 18/18 outputs): ea3c8a6e (refinement system, sheafification,
+  sections, coefficient maps, augmentation), 46249956 (`sectionAugmentation_isIso`; `CycleLift.lean` appended),
+  a5b199b4 (`totalComparison`, `_on_cover`, `_independent`), e004afd1 (`FullLocalRefinement.lean` new:
+  `exists_refinement_forall_tuple`), 482d69d2 (`LocalExactness.lean` new; `cone_locally_exact`; recorded-style
+  `show` ascriptions on the `f`-summands, which are only defeq to the `d`-summands), 63b4e953 (staircase
+  `exists_refinement_cone_coboundary`, `totalComparison_isIso`)
+
 ## In progress
-- N08c (`TotalComparison.lean`, `Hypercohomology.lean`)
+- N08c B-N08c-2 (`Hypercohomology.lean`)
 
 ## Next
-- N08c, then N08d
+- N08d
 
 ## Blocked
 - none in this scope
