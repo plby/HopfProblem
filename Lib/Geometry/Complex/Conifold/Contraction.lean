@@ -105,6 +105,9 @@ theorem collapse_equations (K : Neighborhood E M) (x y : M) :
     · exact h
   · exact fun h => Or.inr ⟨h, _, rfl⟩
 
+theorem collapse_eq_collapsedPoint_iff (K : Neighborhood E M) (x : M) :
+    collapse K x = collapsedPoint K ↔ x ∈ K.curve := (collapse_equations K x x).2.1
+
 theorem continuous_collapse (K : Neighborhood E M) : Continuous (collapse K) := continuous_quotient_mk'
 
 theorem isQuotientMap_collapse (K : Neighborhood E M) : IsQuotientMap (collapse K) := isQuotientMap_quotient_mk'
@@ -431,5 +434,900 @@ theorem collapse_secondCountable (K : Neighborhood E M) : SecondCountableTopolog
     · exact ⟨true, hz⟩
   exact @TopologicalSpace.secondCountableTopology_of_countable_cover _ _ Bool _ U hU
     (fun b => by cases b <;> exact TopologicalSpace.Opens.isOpen _) hcover
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem collapseNodeChart_symm_projection (K : Neighborhood E M) (x : openDisc false K.radius) :
+    (collapseNodeChart K).symm ⟨columnProjection x.val, x.property⟩ = ⟨collapse K (K.j x), K.j x, ⟨x, rfl⟩, rfl⟩ := by
+  rw [Homeomorph.symm_apply_eq]
+  exact Subtype.ext (collapseNodeChart_value K x).symm
+
+/-- The part of the node ball corresponding to an open subset of the contracted space. -/
+def collapseNodeOpen (K : Neighborhood E M) (U : Opens (Collapse K)) : Opens Node :=
+  ⟨{A | ∃ hA : A ∈ nodeBall K.radius, ((collapseNodeChart K).symm ⟨A,hA⟩).val ∈ U},by
+    have : {A | ∃ hA : A ∈ nodeBall K.radius, ((collapseNodeChart K).symm ⟨A,hA⟩).val ∈ U} =
+        Subtype.val '' ((fun B : nodeBall K.radius => ((collapseNodeChart K).symm B).val) ⁻¹'
+          (U : Set (Collapse K))) := by
+      ext A
+      constructor
+      · rintro ⟨hA, h⟩; exact ⟨⟨A, hA⟩, h, rfl⟩
+      · rintro ⟨B, hB, rfl⟩; exact ⟨B.property, hB⟩
+    rw [this]
+    exact (nodeBall K.radius).isOpen.isOpenMap_subtype_val _ (U.isOpen.preimage
+      (continuous_subtype_val.comp (collapseNodeChart K).symm.continuous))⟩
+
+/-- The part of the exterior corresponding to an open subset of the contracted space. -/
+def collapseExteriorOpen (K : Neighborhood E M) (U : Opens (Collapse K)) : Opens M :=
+  ⟨{x | x ∉ K.curve ∧ collapse K x ∈ U},K.curve_closed.isOpen_compl.inter (U.isOpen.preimage (continuous_collapse K))⟩
+
+theorem projection_mem_collapseNodeOpen (K : Neighborhood E M) {U : Opens (Collapse K)} (x : openDisc false K.radius)
+    (hx : collapse K (K.j x) ∈ U) : columnProjection x.val ∈ collapseNodeOpen K U :=
+  ⟨x.property, by rw [collapseNodeChart_symm_projection]; exact hx⟩
+
+omit [T2Space M] in
+theorem collapseNodeOpen_mono (K : Neighborhood E M) {U V : Opens (Collapse K)} (h : U ≤ V) :
+    collapseNodeOpen K U ≤ collapseNodeOpen K V := fun _ hA => ⟨hA.1, h hA.2⟩
+
+theorem collapseExteriorOpen_mono (K : Neighborhood E M) {U V : Opens (Collapse K)} (h : U ≤ V) :
+    collapseExteriorOpen K U ≤ collapseExteriorOpen K V := fun _ hx => ⟨hx.1, h hx.2⟩
+
+/-- Sections of the contracted space: a locally extendible function on the node part and a
+holomorphic function on the exterior part which agree through the disc bundle. -/
+def collapseSectionRing (K : Neighborhood E M) (U : Opens (Collapse K)) :
+    Subring ((collapseNodeOpen K U → ℂ) × (collapseExteriorOpen K U → ℂ)) where
+  carrier := {fg | fg.1 ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K U) ∧
+    (letI := K.atlas.charts
+     _root_.ComplexGeometry.Hol (inferInstance : ChartedSpace E (collapseExteriorOpen K U)) complexCharts fg.2) ∧
+    ∀ x : openDisc false K.radius, ∀ hx : K.j x ∈ collapseExteriorOpen K U,
+      fg.1 ⟨columnProjection x.val,projection_mem_collapseNodeOpen K x hx.2⟩ = fg.2 ⟨K.j x,hx⟩}
+  zero_mem' := ⟨(sectionRing _ _).zero_mem, by let := K.atlas.charts; exact contMDiff_const, fun _ _ => rfl⟩
+  one_mem' := ⟨(sectionRing _ _).one_mem, by let := K.atlas.charts; exact contMDiff_const, fun _ _ => rfl⟩
+  add_mem' {a b} ha hb := ⟨(sectionRing _ _).add_mem ha.1 hb.1, by
+      let := K.atlas.charts
+      exact (ha.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 a.2).add hb.2.1,
+    fun x hx => by
+      show a.1 _ + b.1 _ = a.2 _ + b.2 _
+      rw [ha.2.2 x hx, hb.2.2 x hx]⟩
+  mul_mem' {a b} ha hb := ⟨(sectionRing _ _).mul_mem ha.1 hb.1, by
+      let := K.atlas.charts
+      exact (ha.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 a.2).mul hb.2.1,
+    fun x hx => by
+      show a.1 _ * b.1 _ = a.2 _ * b.2 _
+      rw [ha.2.2 x hx, hb.2.2 x hx]⟩
+  neg_mem' {a} ha := ⟨(sectionRing _ _).neg_mem ha.1, by
+      let := K.atlas.charts
+      exact (ha.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 a.2).neg,
+    fun x hx => by
+      show -a.1 _ = -a.2 _
+      rw [ha.2.2 x hx]⟩
+
+/-- Restriction of sections of the contracted space. -/
+def collapseRestriction (K : Neighborhood E M) {U V : Opens (Collapse K)} (h : U ≤ V) :
+    collapseSectionRing K V →+* collapseSectionRing K U where
+  toFun fg := ⟨((fun x => fg.val.1 ⟨x.val,collapseNodeOpen_mono K h x.property⟩),
+      (fun x => fg.val.2 ⟨x.val,collapseExteriorOpen_mono K h x.property⟩)),
+    locallyExtendible_restrict _ (collapseNodeOpen_mono K h) fg.property.1, by
+      let := K.atlas.charts
+      exact (fg.property.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 fg.val.2).comp
+        (contMDiff_inclusion (collapseExteriorOpen_mono K h)),
+    fun x hx => fg.property.2.2 x ⟨hx.1, h hx.2⟩⟩
+  map_zero' := rfl
+  map_one' := rfl
+  map_add' := fun _ _ => rfl
+  map_mul' := fun _ _ => rfl
+
+/-- The presheaf of the contracted space. -/
+def collapsePresheaf (K : Neighborhood E M) : TopCat.Presheaf CommRingCat (TopCat.of (Collapse K)) where
+  obj U := CommRingCat.of (collapseSectionRing K (unop U))
+  map h := CommRingCat.ofHom (collapseRestriction K (leOfHom h.unop))
+  map_id := fun _ => rfl
+  map_comp := fun _ _ => rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- Holomorphy on an open subset of a charted space is local. -/
+theorem contMDiff_opens_of_local {N : Type} [TopologicalSpace N] [ChartedSpace E N] (W : Opens N) (g : W → ℂ)
+    (h : ∀ x : W, ∃ V : Opens N, ∃ hV : V ≤ W, x.val ∈ V ∧
+      ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 (fun y : V => g ⟨y.val, hV y.property⟩)) :
+    ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 g := by
+  classical
+  intro x
+  obtain ⟨V, hV, hxV, hg⟩ := h x
+  let G : N → ℂ := fun y => if hy : y ∈ W then g ⟨y, hy⟩ else 0
+  have h1 : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 (fun y : V => G y.val) ⟨x.val, hxV⟩ := by
+    have : (fun y : V => G y.val) = (fun y : V => g ⟨y.val, hV y.property⟩) :=
+      funext fun y => dif_pos (hV y.property)
+    rw [this]; exact hg _
+  rw [contMDiffAt_subtype_iff] at h1
+  have h2 : ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 (fun y : W => G y.val) x := contMDiffAt_subtype_iff.2 h1
+  refine h2.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)
+  show g y = (if hy : y.val ∈ W then g ⟨y.val, hy⟩ else 0)
+  rw [dif_pos y.property]
+
+theorem collapsePresheaf_isSheaf (K : Neighborhood E M) : (collapsePresheaf K).IsSheaf := by
+  rw [TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing]
+  intro ι U sf hsf
+  have hnode : ∀ i j (A : Node) (hi : A ∈ collapseNodeOpen K (U i)) (hj : A ∈ collapseNodeOpen K (U j)),
+      (sf i).val.1 ⟨A, hi⟩ = (sf j).val.1 ⟨A, hj⟩ := fun i j A hi hj =>
+    congrArg (fun t : collapseSectionRing K (U i ⊓ U j) => t.val.1 ⟨A, hi.1, hi.2, hj.2⟩) (hsf i j)
+  have hext : ∀ i j (x : M) (hi : x ∈ collapseExteriorOpen K (U i)) (hj : x ∈ collapseExteriorOpen K (U j)),
+      (sf i).val.2 ⟨x, hi⟩ = (sf j).val.2 ⟨x, hj⟩ := fun i j x hi hj =>
+    congrArg (fun t : collapseSectionRing K (U i ⊓ U j) => t.val.2 ⟨x, hi.1, hi.2, hj.2⟩) (hsf i j)
+  have hcovN : ∀ A : collapseNodeOpen K (iSup U), ∃ i, A.val ∈ collapseNodeOpen K (U i) := fun A => by
+    obtain ⟨hA, h⟩ := A.property
+    obtain ⟨i, hi⟩ := Opens.mem_iSup.1 h
+    exact ⟨i, hA, hi⟩
+  have hcovE : ∀ x : collapseExteriorOpen K (iSup U), ∃ i, x.val ∈ collapseExteriorOpen K (U i) := fun x => by
+    obtain ⟨hx, h⟩ := x.property
+    obtain ⟨i, hi⟩ := Opens.mem_iSup.1 h
+    exact ⟨i, hx, hi⟩
+  let f : collapseNodeOpen K (iSup U) → ℂ := fun A => (sf (hcovN A).choose).val.1 ⟨A.val, (hcovN A).choose_spec⟩
+  let g : collapseExteriorOpen K (iSup U) → ℂ := fun x => (sf (hcovE x).choose).val.2 ⟨x.val, (hcovE x).choose_spec⟩
+  have hf : ∀ (i : ι) (A : collapseNodeOpen K (iSup U)) (hA : A.val ∈ collapseNodeOpen K (U i)),
+      f A = (sf i).val.1 ⟨A.val, hA⟩ :=
+    fun i A hA => hnode (hcovN A).choose i A.val (hcovN A).choose_spec hA
+  have hg : ∀ (i : ι) (x : collapseExteriorOpen K (iSup U)) (hx : x.val ∈ collapseExteriorOpen K (U i)),
+      g x = (sf i).val.2 ⟨x.val, hx⟩ :=
+    fun i x hx => hext (hcovE x).choose i x.val (hcovE x).choose_spec hx
+  have hle : ∀ i, U i ≤ iSup U := fun i => le_iSup U i
+  have hmem : (f, g) ∈ collapseSectionRing K (iSup U) := by
+    refine ⟨fun A => ?_, ?_, fun x hx => ?_⟩
+    · obtain ⟨i, hi⟩ := hcovN A
+      obtain ⟨W, hW, hAW, h, hh, he⟩ := (sf i).property.1 ⟨A.val, hi⟩
+      obtain ⟨O, hO, hOV⟩ := isOpen_induced_iff.1 (collapseNodeOpen K (U i)).isOpen
+      have hAO : A.val.val ∈ O := (Set.ext_iff.1 hOV A.val).2 hi
+      refine ⟨W ∩ O, hW.inter hO, ⟨hAW, hAO⟩, h, hh.mono inter_subset_left, fun B hB => ?_⟩
+      have hBi : B.val ∈ collapseNodeOpen K (U i) := (Set.ext_iff.1 hOV B.val).1 hB.2
+      exact (he ⟨B.val, hBi⟩ hB.1).trans (hf i B hBi).symm
+    · let := K.atlas.charts
+      refine contMDiff_opens_of_local _ g fun x => ?_
+      obtain ⟨i, hi⟩ := hcovE x
+      refine ⟨collapseExteriorOpen K (U i), collapseExteriorOpen_mono K (hle i), hi, ?_⟩
+      have : (fun y : collapseExteriorOpen K (U i) => g ⟨y.val, collapseExteriorOpen_mono K (hle i) y.property⟩) =
+          (sf i).val.2 := funext fun y =>
+        hg i ⟨y.val, collapseExteriorOpen_mono K (hle i) y.property⟩ y.property
+      rw [this]
+      exact (sf i).property.2.1
+    · obtain ⟨i, hi⟩ := hcovE ⟨K.j x, hx⟩
+      refine (hf i ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩
+        (projection_mem_collapseNodeOpen K x hi.2)).trans (((sf i).property.2.2 x hi).trans ?_)
+      exact (hg i ⟨K.j x, hx⟩ hi).symm
+  refine ⟨⟨(f, g), hmem⟩, fun i => ?_, fun s hs => ?_⟩
+  · apply Subtype.ext
+    apply Prod.ext
+    · funext A
+      exact hf i ⟨A.val, collapseNodeOpen_mono K (hle i) A.property⟩ A.property
+    · funext x
+      exact hg i ⟨x.val, collapseExteriorOpen_mono K (hle i) x.property⟩ x.property
+  · apply Subtype.ext
+    apply Prod.ext
+    · funext A
+      obtain ⟨i, hi⟩ := hcovN A
+      have := congrArg (fun t : collapseSectionRing K (U i) => t.val.1 ⟨A.val, hi⟩) (hs i)
+      exact this.trans (hf i A hi).symm
+    · funext x
+      obtain ⟨i, hi⟩ := hcovE x
+      have := congrArg (fun t : collapseSectionRing K (U i) => t.val.2 ⟨x.val, hi⟩) (hs i)
+      exact this.trans (hg i x hi).symm
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+omit [T2Space M] in
+theorem chart_mem_collapseNodeOpen (K : Neighborhood E M) (U : Opens (Collapse K)) (z : U)
+    (hz : z.val ∈ nodeChartDomain K) : (collapseNodeChart K ⟨z.val,hz⟩).val ∈ collapseNodeOpen K U :=
+  ⟨(collapseNodeChart K ⟨z.val,hz⟩).property, by
+    show ((collapseNodeChart K).symm (collapseNodeChart K ⟨z.val, hz⟩)).val ∈ U
+    rw [Homeomorph.symm_apply_apply]; exact z.property⟩
+
+omit [T2Space M] in
+theorem collapsedPoint_mem_nodeChartDomain (K : Neighborhood E M) : collapsedPoint K ∈ nodeChartDomain K :=
+  ⟨_, ⟨_, rfl⟩, rfl⟩
+
+theorem mem_collapseExterior_of_not_mem (K : Neighborhood E M) {z : Collapse K} (hz : z ∉ nodeChartDomain K) :
+    z ∈ collapseExterior K :=
+  fun h => hz (h ▸ collapsedPoint_mem_nodeChartDomain K)
+
+theorem exteriorSymm_mem_collapseExteriorOpen (K : Neighborhood E M) (U : Opens (Collapse K)) (z : U)
+    (hz : z.val ∈ collapseExterior K) :
+    ((exteriorHomeomorph K).symm ⟨z.val,hz⟩).val ∈ collapseExteriorOpen K U :=
+  ⟨((exteriorHomeomorph K).symm ⟨z.val,hz⟩).property, by
+    rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]; exact z.property⟩
+
+/-- The value of a section of the contracted space at a point. -/
+def collapseSectionValue (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U) (z : U) : ℂ := by
+  classical
+  exact if hz : z.val ∈ nodeChartDomain K then fg.val.1 ⟨(collapseNodeChart K ⟨z.val,hz⟩).val,chart_mem_collapseNodeOpen K U z hz⟩
+  else fg.val.2 ⟨((exteriorHomeomorph K).symm ⟨z.val,mem_collapseExterior_of_not_mem K hz⟩).val,
+    exteriorSymm_mem_collapseExteriorOpen K U z _⟩
+
+theorem collapseSectionValue_node (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U)
+    (z : U) (hz : z.val ∈ nodeChartDomain K) :
+    collapseSectionValue K U fg z = fg.val.1 ⟨(collapseNodeChart K ⟨z.val,hz⟩).val, chart_mem_collapseNodeOpen K U z hz⟩ :=
+  dif_pos hz
+
+theorem collapseSectionValue_disc (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U)
+    (x : openDisc false K.radius) (hx : collapse K (K.j x) ∈ U) :
+    collapseSectionValue K U fg ⟨collapse K (K.j x), hx⟩ =
+      fg.val.1 ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx⟩ := by
+  rw [collapseSectionValue_node K U fg _ ⟨K.j x, ⟨x, rfl⟩, rfl⟩]
+  exact congrArg fg.val.1 (Subtype.ext (collapseNodeChart_value K x))
+
+theorem collapseSectionValue_exterior (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U)
+    (z : U) (hz : z.val ∈ collapseExterior K) :
+    collapseSectionValue K U fg z = fg.val.2 ⟨((exteriorHomeomorph K).symm ⟨z.val,hz⟩).val,
+      exteriorSymm_mem_collapseExteriorOpen K U z hz⟩ := by
+  by_cases hn : z.val ∈ nodeChartDomain K
+  · rw [collapseSectionValue_node K U fg z hn]
+    have hn' := hn
+    obtain ⟨_, ⟨x, rfl⟩, hxz⟩ := hn'
+    have hjx : K.j x ∉ K.curve := fun h => hz (by rw [← hxz]; exact (collapse_eq_collapsedPoint_iff K _).2 h)
+    have h1 : ((exteriorHomeomorph K).symm ⟨z.val, hz⟩).val = K.j x := by
+      have : (exteriorHomeomorph K) ⟨K.j x, hjx⟩ = ⟨z.val, hz⟩ := Subtype.ext hxz
+      rw [← this, Homeomorph.symm_apply_apply]
+    have h2 : (collapseNodeChart K ⟨z.val, hn⟩).val = columnProjection x.val := by
+      have e : (⟨z.val, hn⟩ : nodeChartDomain K) = ⟨collapse K (K.j x), K.j x, ⟨x, rfl⟩, rfl⟩ :=
+        Subtype.ext hxz.symm
+      rw [e]; exact collapseNodeChart_value K x
+    have hxU : collapse K (K.j x) ∈ U := by rw [hxz]; exact z.property
+    have hc := fg.property.2.2 x ⟨hjx, hxU⟩
+    exact (congrArg fg.val.1 (Subtype.ext h2)).trans (hc.trans (congrArg fg.val.2 (Subtype.ext h1.symm)))
+  · exact dif_neg hn
+
+theorem collapseSectionValue_off (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U)
+    (x : M) (hx : x ∈ collapseExteriorOpen K U) :
+    collapseSectionValue K U fg ⟨collapse K x, hx.2⟩ = fg.val.2 ⟨x, hx⟩ := by
+  rw [collapseSectionValue_exterior K U fg _ (exteriorHomeomorph K ⟨x, hx.1⟩).property]
+  apply congrArg fg.val.2
+  apply Subtype.ext
+  show ((exteriorHomeomorph K).symm (exteriorHomeomorph K ⟨x, hx.1⟩)).val = x
+  rw [Homeomorph.symm_apply_apply]
+
+theorem collapseSectionValue_restrict (K : Neighborhood E M) {U V : Opens (Collapse K)} (h : U ≤ V)
+    (fg : collapseSectionRing K V) (z : U) :
+    collapseSectionValue K U (collapseRestriction K h fg) z = collapseSectionValue K V fg ⟨z.val, h z.property⟩ := by
+  unfold collapseSectionValue
+  split_ifs <;> rfl
+
+/-- Evaluation of sections at a point, as a ring homomorphism. -/
+def collapseValueHom (K : Neighborhood E M) {U : Opens (Collapse K)} (z : U) : collapseSectionRing K U →+* ℂ where
+  toFun fg := collapseSectionValue K U fg z
+  map_one' := by unfold collapseSectionValue; split_ifs <;> rfl
+  map_mul' _ _ := by unfold collapseSectionValue; split_ifs <;> rfl
+  map_zero' := by unfold collapseSectionValue; split_ifs <;> rfl
+  map_add' _ _ := by unfold collapseSectionValue; split_ifs <;> rfl
+
+/-- The evaluation cocone over the neighbourhoods of a point. -/
+def collapseEvaluateCocone (K : Neighborhood E M) (z : TopCat.of (Collapse K)) :
+    Limits.Cocone ((OpenNhds.inclusion z).op ⋙ collapsePresheaf K) :=
+  ⟨CommRingCat.of ℂ, ⟨fun U => CommRingCat.ofHom (collapseValueHom K (U := (unop U).1) ⟨z, (unop U).2⟩),
+    fun U V i => by
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro fg
+      exact collapseSectionValue_restrict K (leOfHom i.unop) fg ⟨z, (unop V).2⟩⟩⟩
+
+/-- Evaluation of germs of the contracted space. -/
+def collapseEvaluation (K : Neighborhood E M) (z : Collapse K) : (collapsePresheaf K).stalk z →+* ℂ :=
+  (Limits.colimit.desc _ (collapseEvaluateCocone K z)).hom
+
+theorem collapseEvaluation_germ (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U) (z : U) :
+    collapseEvaluation K z.val ((collapsePresheaf K).germ U z.val z.property fg) = collapseSectionValue K U fg z := by
+  have h : (collapsePresheaf K).germ U z.val z.property ≫ Limits.colimit.desc _ (collapseEvaluateCocone K z.val) =
+      CommRingCat.ofHom (collapseValueHom K z) := Limits.colimit.ι_desc _ _
+  exact congrArg (fun a => a.hom fg) h
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem nodeChart_symm_exists (K : Neighborhood E M) (B : Node) (hB : B ∈ nodeBall K.radius) :
+    ∃ y : openDisc false K.radius, columnProjection y.val = B ∧
+      ((collapseNodeChart K).symm ⟨B, hB⟩).val = collapse K (K.j y) := by
+  obtain ⟨y, hy⟩ := (nodeChartResolution_isQuotientMap K).surjective ⟨B, hB⟩
+  have hy' : columnProjection y.val = B := congrArg Subtype.val hy
+  refine ⟨y, hy', ?_⟩
+  have : (⟨B, hB⟩ : nodeBall K.radius) = ⟨columnProjection y.val, y.property⟩ := Subtype.ext hy'.symm
+  rw [this, collapseNodeChart_symm_projection]
+
+omit [T2Space M] in
+theorem collapse_mem_range_of_nodeChartDomain (K : Neighborhood E M) {x : M}
+    (hx : collapse K x ∈ nodeChartDomain K) : x ∈ range K.j := by
+  have : x ∈ collapse K ⁻¹' (collapse K '' range K.j) := hx
+  rwa [collapse_preimage_image_of_subset K K.curve_subset_range] at this
+
+theorem locallyExtendible_inv {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] (Z : Set F) (U : Opens Z)
+    {f : U → ℂ} (hf : LocallyExtendible Z U f) (h0 : ∀ y, f y ≠ 0) : LocallyExtendible Z U (fun y => (f y)⁻¹) := by
+  intro y
+  obtain ⟨W, hW, hyW, h, hh, he⟩ := hf y
+  have hO : IsOpen (W ∩ h ⁻¹' {0}ᶜ) := (hh.continuousOn).isOpen_inter_preimage hW isOpen_compl_singleton
+  refine ⟨W ∩ h ⁻¹' {0}ᶜ, hO, ⟨hyW, ?_⟩, fun z => (h z)⁻¹, (hh.mono inter_subset_left).inv (fun z hz => hz.2),
+    fun y' hy' => ?_⟩
+  · show h y.val.val ≠ 0
+    rw [he y hyW]; exact h0 y
+  · show (h y'.val.val)⁻¹ = (f y')⁻¹
+    rw [he y' hy'.1]
+
+theorem collapseSection_isUnit (K : Neighborhood E M) {V : Opens (Collapse K)} (fg : collapseSectionRing K V)
+    (h1 : ∀ A, fg.val.1 A ≠ 0) (h2 : ∀ x, fg.val.2 x ≠ 0) : IsUnit fg := by
+  have hmem : ((fun A => (fg.val.1 A)⁻¹, fun x => (fg.val.2 x)⁻¹) :
+      (collapseNodeOpen K V → ℂ) × (collapseExteriorOpen K V → ℂ)) ∈ collapseSectionRing K V := by
+    refine ⟨locallyExtendible_inv _ _ fg.property.1 h1, ?_, fun x hx => ?_⟩
+    · let := K.atlas.charts
+      exact (fg.property.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 fg.val.2).inv₀ h2
+    · show (fg.val.1 _)⁻¹ = (fg.val.2 _)⁻¹
+      rw [fg.property.2.2 x hx]
+  refine IsUnit.of_mul_eq_one ⟨_, hmem⟩ (Subtype.ext (Prod.ext (funext fun A => ?_) (funext fun x => ?_)))
+  · exact mul_inv_cancel₀ (h1 A)
+  · exact mul_inv_cancel₀ (h2 x)
+
+/-- Near a point where a section does not vanish there is a smaller neighbourhood on which its
+restriction vanishes nowhere. -/
+theorem collapseSection_nonvanishing (K : Neighborhood E M) (U : Opens (Collapse K)) (fg : collapseSectionRing K U)
+    (z : U) (hv : collapseSectionValue K U fg z ≠ 0) :
+    ∃ V : Opens (Collapse K), ∃ hVU : V ≤ U, z.val ∈ V ∧
+      (∀ A, (collapseRestriction K hVU fg).val.1 A ≠ 0) ∧ ∀ x, (collapseRestriction K hVU fg).val.2 x ≠ 0 := by
+  by_cases hn : z.val ∈ nodeChartDomain K
+  · rw [collapseSectionValue_node K U fg z hn] at hv
+    obtain ⟨W, hW, hAW, h, hh, he⟩ := fg.property.1 ⟨_, chart_mem_collapseNodeOpen K U z hn⟩
+    let S : Set Mat := W ∩ h ⁻¹' {0}ᶜ
+    have hS : IsOpen S := (hh.continuousOn).isOpen_inter_preimage hW isOpen_compl_singleton
+    let T : Set (nodeChartDomain K) := {w | w.val ∈ U ∧ (collapseNodeChart K w).val.val ∈ S}
+    have hT : IsOpen T := (U.isOpen.preimage continuous_subtype_val).inter
+      (hS.preimage (continuous_subtype_val.comp (continuous_subtype_val.comp (collapseNodeChart K).continuous)))
+    let V : Opens (Collapse K) := ⟨Subtype.val '' T, (nodeChartDomain K).isOpen.isOpenMap_subtype_val _ hT⟩
+    have hVU : V ≤ U := by rintro _ ⟨w, hw, rfl⟩; exact hw.1
+    have hnode : ∀ A : collapseNodeOpen K V, (collapseRestriction K hVU fg).val.1 A ≠ 0 := by
+      intro A
+      obtain ⟨hB, w, hw, hwB⟩ := A.property
+      have hw' : w = (collapseNodeChart K).symm ⟨A.val, hB⟩ := Subtype.ext hwB
+      have hcw : (collapseNodeChart K w).val.val = A.val.val := by rw [hw', Homeomorph.apply_symm_apply]
+      have hS' : A.val.val ∈ S := hcw ▸ hw.2
+      show fg.val.1 ⟨A.val, _⟩ ≠ 0
+      rw [← he ⟨A.val, collapseNodeOpen_mono K hVU A.property⟩ hS'.1]
+      exact hS'.2
+    refine ⟨V, hVU, ⟨⟨z.val, hn⟩, ⟨z.property, hAW, ?_⟩, rfl⟩, hnode, fun x => ?_⟩
+    · show h _ ≠ 0
+      rw [he _ hAW]; exact hv
+    · obtain ⟨y, hy⟩ := collapse_mem_range_of_nodeChartDomain K
+        (show collapse K x.val ∈ nodeChartDomain K from by obtain ⟨w, -, hw⟩ := x.property.2; rw [← hw]; exact w.property)
+      have hjext : K.j y ∈ collapseExteriorOpen K V := by rw [hy]; exact x.property
+      have hc := fg.property.2.2 y (collapseExteriorOpen_mono K hVU hjext)
+      have e : (⟨x.val, collapseExteriorOpen_mono K hVU x.property⟩ : collapseExteriorOpen K U) =
+          ⟨K.j y, collapseExteriorOpen_mono K hVU hjext⟩ := Subtype.ext hy.symm
+      show fg.val.2 ⟨x.val, _⟩ ≠ 0
+      rw [e, ← hc]
+      exact hnode ⟨columnProjection y.val, projection_mem_collapseNodeOpen K y hjext.2⟩
+  · have hz := mem_collapseExterior_of_not_mem K hn
+    rw [collapseSectionValue_exterior K U fg z hz] at hv
+    have hcont : Continuous fg.val.2 := by
+      let := K.atlas.charts
+      exact (fg.property.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 fg.val.2).continuous
+    let N : Set M := Subtype.val '' {x : collapseExteriorOpen K U | fg.val.2 x ≠ 0}
+    have hN : IsOpen N := (collapseExteriorOpen K U).isOpen.isOpenMap_subtype_val _
+      (isOpen_ne.preimage hcont)
+    have hNC : Disjoint N K.curve := by
+      rw [Set.disjoint_left]; rintro _ ⟨x, -, rfl⟩; exact x.property.1
+    let V : Opens (Collapse K) := ⟨collapse K '' N, collapse_isOpen_image K hN (Or.inl hNC)⟩
+    have hVU : V ≤ U := by rintro _ ⟨_, ⟨x, -, rfl⟩, rfl⟩; exact x.property.2
+    have hext : ∀ x : collapseExteriorOpen K V, (collapseRestriction K hVU fg).val.2 x ≠ 0 := by
+      intro x
+      have hxN : x.val ∈ N := by
+        have : x.val ∈ collapse K ⁻¹' (collapse K '' N) := x.property.2
+        rwa [collapse_preimage_image_of_disjoint K hNC] at this
+      obtain ⟨w, hw, hwx⟩ := hxN
+      show fg.val.2 ⟨x.val, _⟩ ≠ 0
+      have : (⟨x.val, collapseExteriorOpen_mono K hVU x.property⟩ : collapseExteriorOpen K U) = w :=
+        Subtype.ext hwx.symm
+      rw [this]; exact hw
+    refine ⟨V, hVU, ?_, fun A => ?_, hext⟩
+    · refine ⟨((exteriorHomeomorph K).symm ⟨z.val, hz⟩).val, ⟨_, hv, rfl⟩, ?_⟩
+      rw [← exteriorHomeomorph_value, Homeomorph.apply_symm_apply]
+    · obtain ⟨hB, hBV⟩ := A.property
+      obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K A.val hB
+      rw [hyc] at hBV
+      have hjN : K.j y ∈ N := by
+        have : K.j y ∈ collapse K ⁻¹' (collapse K '' N) := hBV
+        rwa [collapse_preimage_image_of_disjoint K hNC] at this
+      have hjext : K.j y ∈ collapseExteriorOpen K V := ⟨fun h => hNC.ne_of_mem hjN h rfl, hBV⟩
+      have hc := (collapseRestriction K hVU fg).property.2.2 y hjext
+      have e : (⟨columnProjection y.val, projection_mem_collapseNodeOpen K y hjext.2⟩ : collapseNodeOpen K V) = A :=
+        Subtype.ext hy
+      rw [e] at hc
+      rw [hc]
+      exact hext ⟨K.j y, hjext⟩
+
+theorem collapseEvaluation_isUnit (K : Neighborhood E M) (z : Collapse K) (a : (collapsePresheaf K).stalk z) :
+    IsUnit a ↔ collapseEvaluation K z a ≠ 0 := by
+  constructor
+  · intro ha
+    exact (ha.map (collapseEvaluation K z)).ne_zero
+  · intro ha
+    obtain ⟨U, hzU, fg, rfl⟩ := (collapsePresheaf K).exists_germ_eq a
+    have hv : collapseSectionValue K U fg ⟨z, hzU⟩ ≠ 0 := by
+      rw [← collapseEvaluation_germ K U fg ⟨z, hzU⟩]; exact ha
+    obtain ⟨V, hVU, hzV, h1, h2⟩ := collapseSection_nonvanishing K U fg ⟨z, hzU⟩ hv
+    have hres : (collapsePresheaf K).germ U z hzU fg =
+        (collapsePresheaf K).germ V z hzV (collapseRestriction K hVU fg) :=
+      (TopCat.Presheaf.germ_res_apply (collapsePresheaf K) (homOfLE hVU) z hzV fg).symm
+    rw [hres]
+    exact (collapseSection_isUnit K _ h1 h2).map (ConcreteCategory.hom ((collapsePresheaf K).germ V z hzV))
+
+theorem collapse_isLocalRing (K : Neighborhood E M) (z : Collapse K) :
+    IsLocalRing ((collapsePresheaf K).stalk z) := by
+  have hu := collapseEvaluation_isUnit K z
+  have : Nontrivial ((collapsePresheaf K).stalk z) := ⟨⟨0, 1, fun h => by
+    have := congrArg (collapseEvaluation K z) h
+    simp at this⟩⟩
+  refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
+  by_cases ha : collapseEvaluation K z a = 0
+  · right; rw [hu, map_sub, map_one, ha]; simp
+  · left; exact (hu a).2 ha
+
+/-- The contracted space as an evaluated space. -/
+def collapseEvaluated (K : Neighborhood E M) : EvaluatedSpace where
+  ringed :=
+    { carrier := TopCat.of (Collapse K)
+      presheaf := collapsePresheaf K
+      IsSheaf := collapsePresheaf_isSheaf K
+      isLocalRing := collapse_isLocalRing K }
+  evaluate := collapseEvaluation K
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem collapseSectionValue_chartSymm (K : Neighborhood E M) (V : Opens (Collapse K)) (fg : collapseSectionRing K V)
+    (A : collapseNodeOpen K V) :
+    collapseSectionValue K V fg ⟨((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).val, A.property.2⟩ = fg.val.1 A := by
+  rw [collapseSectionValue_node K V fg _ ((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).property]
+  apply congrArg fg.val.1
+  apply Subtype.ext
+  show (collapseNodeChart K ((collapseNodeChart K).symm ⟨A.val, A.property.1⟩)).val = A.val
+  rw [Homeomorph.apply_symm_apply]
+
+/-- Sections of the contracted space are functions. -/
+def collapseModel (K : Neighborhood E M) : FunctionModel (collapseEvaluated K) where
+  val V := RingHom.pi fun z => collapseValueHom K (U := V) z
+  injective V s t hst := by
+    have hv : ∀ z, collapseSectionValue K V s z = collapseSectionValue K V t z := fun z => congrFun hst z
+    apply Subtype.ext
+    apply Prod.ext
+    · funext A
+      have h := hv ⟨((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).val, A.property.2⟩
+      exact (collapseSectionValue_chartSymm K V s A).symm.trans (h.trans (collapseSectionValue_chartSymm K V t A))
+    · funext x
+      have h := hv ⟨collapse K x.val, x.property.2⟩
+      exact (collapseSectionValue_off K V s x.val x.property).symm.trans
+        (h.trans (collapseSectionValue_off K V t x.val x.property))
+  restrict {V W} i s := funext fun z => collapseSectionValue_restrict K (leOfHom i) s z
+  evaluate V x hx s := collapseEvaluation_germ K V s ⟨x, hx⟩
+
+theorem collapse_proper (K : Neighborhood E M) : IsProperMap (collapse K) := by
+  refine isProperMap_iff_isClosedMap_and_compact_fibers.2 ⟨continuous_collapse K, collapse_closed K, fun z => ?_⟩
+  obtain ⟨x, rfl⟩ := collapse_surjective K z
+  by_cases hx : x ∈ K.curve
+  · have : collapse K ⁻¹' {collapse K x} = K.curve := by
+      ext y
+      simp only [mem_preimage, mem_singleton_iff]
+      rw [(collapse_equations K y x).1]
+      constructor
+      · rintro (rfl | ⟨hy, -⟩)
+        · exact hx
+        · exact hy
+      · exact fun hy => Or.inr ⟨hy, hx⟩
+    rw [this]; exact K.curve_compact
+  · have : collapse K ⁻¹' {collapse K x} = {x} := by
+      ext y
+      simp only [mem_preimage, mem_singleton_iff]
+      rw [(collapse_equations K y x).1]
+      constructor
+      · rintro (rfl | ⟨-, h⟩)
+        · rfl
+        · exact absurd h hx
+      · rintro rfl; exact Or.inl rfl
+    rw [this]; exact isCompact_singleton
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [CompactSpace M]
+
+theorem collapse_compact (K : Neighborhood E M) : CompactSpace (Collapse K) := Quotient.compactSpace
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
+
+theorem Neighborhood.finiteDimensional (K : Neighborhood E M) : FiniteDimensional ℂ E :=
+  FiniteDimensional.of_finrank_pos (by rw [K.dimension]; norm_num)
+
+/-- The image of the disc bundle. -/
+def Neighborhood.image (K : Neighborhood E M) : TopologicalSpace.Opens M := ⟨range K.j, K.embedding.isOpen_range⟩
+
+/-- The disc bundle onto its image. -/
+def Neighborhood.onto (K : Neighborhood E M) (x : openDisc false K.radius) : K.image := ⟨K.j x, x, rfl⟩
+
+/-- The disc bundle is biholomorphic to its image. -/
+def Neighborhood.discIso (K : Neighborhood E M) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    Diffeomorph 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) (openDisc false K.radius) K.image 1 :=
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  haveI := K.atlas.manifold
+  haveI := incidenceAtlas_manifold false
+  haveI := K.finiteDimensional
+  have hhol : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.onto :=
+    (ComplexManifold.holomorphic_into_open_iff K.image K.onto).2 K.holomorphic
+  have hinj : Injective K.onto := fun x y h => K.embedding.injective (congrArg Subtype.val h)
+  have hsurj : Surjective K.onto := by rintro ⟨_, x, rfl⟩; exact ⟨x, rfl⟩
+  have hdim : Module.finrank ℂ (Fin 3 → ℂ) = Module.finrank ℂ E := by rw [K.dimension]; simp
+  (isLocalDiffeomorph_of_bijective_mfderiv K.onto hhol
+    (bijective_mfderiv_of_injective hdim _ hhol hinj)).diffeomorphOfBijective ⟨hinj, hsurj⟩
+
+theorem Neighborhood.discIso_apply (K : Neighborhood E M) (x : openDisc false K.radius) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    (K.discIso x).val = K.j x := rfl
+
+theorem Neighborhood.discIso_symm (K : Neighborhood E M) (x : openDisc false K.radius) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    K.discIso.symm (K.onto x) = x :=
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  K.discIso.symm_apply_apply x
+
+theorem Neighborhood.j_discIso_symm (K : Neighborhood E M) (y : K.image) :
+    letI := K.atlas.charts
+    letI := (incidenceAtlas false).charts
+    K.j (K.discIso.symm y) = y.val :=
+  letI := K.atlas.charts
+  letI := (incidenceAtlas false).charts
+  congrArg Subtype.val (K.discIso.apply_symm_apply y)
+
+/-- A locally extendible function composed with a holomorphic map is holomorphic. -/
+theorem locallyExtendible_comp_hol {F G : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedAddCommGroup G] [NormedSpace ℂ G] (Z : Set F) (V : TopologicalSpace.Opens Z) {s : V → ℂ}
+    (hs : LocallyExtendible Z V s) {N : Type} [TopologicalSpace N] [ChartedSpace G N] (g : N → V)
+    (hg : ContMDiff 𝓘(ℂ,G) 𝓘(ℂ,F) 1 (fun y => ((g y).val.val : F))) :
+    ContMDiff 𝓘(ℂ,G) 𝓘(ℂ,ℂ) 1 (s ∘ g) := by
+  intro y
+  obtain ⟨W, hW, hyW, h, hh, he⟩ := hs (g y)
+  have hev : (fun y' => h ((g y').val.val)) =ᶠ[𝓝 y] s ∘ g := by
+    filter_upwards [(hW.preimage hg.continuous).mem_nhds hyW] with y' hy'
+    exact he (g y') hy'
+  have hc : ContMDiffAt 𝓘(ℂ,G) 𝓘(ℂ,ℂ) 1 (fun y' => h ((g y').val.val)) y :=
+    ((hh.contDiffAt (hW.mem_nhds hyW)).contMDiffAt).comp y (hg y)
+  exact hc.congr_of_eventuallyEq hev.symm
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+attribute [local instance] matSelfCharted
+
+theorem collapseSectionValue_congr (K : Neighborhood E M) (V : Opens (Collapse K)) (s : collapseSectionRing K V)
+    {z z' : Collapse K} (h : z = z') (hz : z ∈ V) (hz' : z' ∈ V) :
+    collapseSectionValue K V s ⟨z, hz⟩ = collapseSectionValue K V s ⟨z', hz'⟩ := by
+  subst h; rfl
+
+/-- The values of a section of the contracted space, pulled back to `M`, are holomorphic. -/
+theorem collapseSectionValue_hol (K : Neighborhood E M) (V : Opens (Collapse K)) (s : collapseSectionRing K V)
+    (W : Opens M) (hW : ∀ y ∈ W, collapse K y ∈ V) :
+    letI := K.atlas.charts
+    ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 (fun y : W => collapseSectionValue K V s ⟨collapse K y.val, hW y.val y.property⟩) := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  have := K.atlas.manifold
+  refine contMDiff_opens_of_local W _ fun y => ?_
+  by_cases hy : y.val ∈ K.curve
+  · refine ⟨W ⊓ K.image, inf_le_left, ⟨y.property, K.curve_subset_range hy⟩, ?_⟩
+    have hmem : ∀ y' : (W ⊓ K.image : Opens M),
+        collapse K (K.j (K.discIso.symm ⟨y'.val, y'.property.2⟩)) ∈ V := fun y' => by
+      rw [K.j_discIso_symm]; exact hW _ y'.property.1
+    let g : (W ⊓ K.image : Opens M) → collapseNodeOpen K V := fun y' =>
+      ⟨columnProjection (K.discIso.symm ⟨y'.val, y'.property.2⟩).val,
+        projection_mem_collapseNodeOpen K _ (hmem y')⟩
+    have key : (fun y' : (W ⊓ K.image : Opens M) =>
+        collapseSectionValue K V s ⟨collapse K y'.val, hW y'.val (inf_le_left (a := W) y'.property)⟩) =
+        s.val.1 ∘ g := by
+      funext y'
+      have e : collapse K y'.val = collapse K (K.j (K.discIso.symm ⟨y'.val, y'.property.2⟩)) := by
+        rw [K.j_discIso_symm]
+      rw [collapseSectionValue_congr K V s e _ (hmem y'), collapseSectionValue_disc]
+      rfl
+    rw [key]
+    refine locallyExtendible_comp_hol _ _ s.property.1 g ?_
+    have h1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1
+        (fun y' : (W ⊓ K.image : Opens M) => K.discIso.symm ⟨y'.val, y'.property.2⟩) :=
+      K.discIso.symm.contMDiff.comp (contMDiff_inclusion (inf_le_right : W ⊓ K.image ≤ K.image))
+    exact (incidence_matrix_holomorphic false).comp (contMDiff_subtype_val.comp h1)
+  · let X : Opens M := ⟨K.curveᶜ, K.curve_closed.isOpen_compl⟩
+    have hle : W ⊓ X ≤ collapseExteriorOpen K V := fun x hx => ⟨hx.2, hW x hx.1⟩
+    refine ⟨W ⊓ X, inf_le_left, ⟨y.property, hy⟩, ?_⟩
+    have key : (fun y' : (W ⊓ X : Opens M) =>
+        collapseSectionValue K V s ⟨collapse K y'.val, hW y'.val (inf_le_left (a := W) y'.property)⟩) =
+        s.val.2 ∘ TopologicalSpace.Opens.inclusion hle := by
+      funext y'
+      exact collapseSectionValue_off K V s y'.val (hle y'.property)
+    rw [key]
+    exact (s.property.2.1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 s.val.2).comp (contMDiff_inclusion hle)
+
+/-- The contraction is holomorphic. -/
+def collapseHolomorphic (K : Neighborhood E M) : ReducedAnalytic.EvaluatedMap (ReducedAnalytic.manifoldEvaluated K.atlas) (collapseEvaluated K) :=
+  EvaluatedMap.ofModels (manifoldModel K.atlas) (collapseModel K)
+    (TopCat.ofHom ⟨collapse K, continuous_collapse K⟩)
+    (fun V s => ⟨⟨fun y => collapseSectionValue K V s ⟨collapse K y.val, y.property⟩, by
+        let := K.atlas.charts
+        have := K.atlas.manifold
+        have := K.finiteDimensional
+        exact contMDiff_infty_of_one (collapseSectionValue_hol K V s _ fun y hy => hy)⟩, rfl⟩)
+    (fun y a ha => (collapseEvaluation_isUnit K y a).2 ha)
+
+theorem collapseHolomorphic_base (K : Neighborhood E M) (x : M) : (collapseHolomorphic K).map.base x = collapse K x := rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+attribute [local instance] matSelfCharted
+
+theorem collapseExteriorOpen_le_image (K : Neighborhood E M) {Q : Opens (Collapse K)} (hQ : Q ≤ nodeChartDomain K) :
+    collapseExteriorOpen K Q ≤ K.image := fun _x hx => collapse_mem_range_of_nodeChartDomain K (hQ hx.2)
+
+/-- The node part of a section over an open subset of the node chart domain, transported to the
+exterior part through the disc bundle. -/
+theorem nodeSection_extend (K : Neighborhood E M) {Q : Opens (Collapse K)} (hQ : Q ≤ nodeChartDomain K)
+    (f : collapseNodeOpen K Q → ℂ) (hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K Q)) :
+    ∃ g : collapseExteriorOpen K Q → ℂ, (f, g) ∈ collapseSectionRing K Q := by
+  let := K.atlas.charts
+  let := (incidenceAtlas false).charts
+  have := K.atlas.manifold
+  have hle := collapseExteriorOpen_le_image K hQ
+  have hmem : ∀ x : collapseExteriorOpen K Q,
+      collapse K (K.j (K.discIso.symm (TopologicalSpace.Opens.inclusion hle x))) ∈ Q := fun x => by
+    rw [K.j_discIso_symm]; exact x.property.2
+  let φ : collapseExteriorOpen K Q → collapseNodeOpen K Q := fun x =>
+    ⟨columnProjection (K.discIso.symm (TopologicalSpace.Opens.inclusion hle x)).val,
+      projection_mem_collapseNodeOpen K _ (hmem x)⟩
+  refine ⟨f ∘ φ, hf, ?_, fun x hx => ?_⟩
+  · refine locallyExtendible_comp_hol _ _ hf φ ?_
+    have h1 : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, Fin 3 → ℂ) 1
+        (fun x : collapseExteriorOpen K Q => K.discIso.symm (TopologicalSpace.Opens.inclusion hle x)) :=
+      K.discIso.symm.contMDiff.comp (contMDiff_inclusion hle)
+    exact (incidence_matrix_holomorphic false).comp (contMDiff_subtype_val.comp h1)
+  · show f _ = f _
+    congr 1
+    apply Subtype.ext
+    show columnProjection x.val = columnProjection (K.discIso.symm (K.onto x)).val
+    rw [K.discIso_symm]
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- On the image of the disc bundle the contracted space is the node ball. -/
+def collapseNodeIso (K : Neighborhood E M) :
+    EvaluatedIso ((collapseEvaluated K).restrict (nodeChartDomain K)) (nodeEvaluated.restrict (nodeBall K.radius)) := by
+  classical
+  let mA := restrictModel (collapseModel K) (nodeChartDomain K)
+  let mB := restrictModel (subsetModel {A : Mat | A.det = 0} : FunctionModel nodeEvaluated) (nodeBall K.radius)
+  let h : ((collapseEvaluated K).restrict (nodeChartDomain K)).Space ≃ₜ (nodeEvaluated.restrict (nodeBall K.radius)).Space :=
+    collapseNodeChart K
+  refine EvaluatedIso.ofModels mA mB h ?_ ?_
+  · intro W s
+    let X : Opens (collapseEvaluated K).Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((nodeChartDomain K).isOpen.isOpenEmbedding_subtypeVal (X := (collapseEvaluated K).Space)).isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let Y : Opens nodeEvaluated.Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((nodeBall K.radius).isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap).obj W
+    have hQ : X ≤ nodeChartDomain K := by rintro _ ⟨p, -, rfl⟩; exact p.property
+    have hXY : collapseNodeOpen K X ≤ Y := by
+      rintro A ⟨hA, p, hp, hpA⟩
+      have hp' : p = (collapseNodeChart K).symm ⟨A, hA⟩ := Subtype.ext hpA
+      refine ⟨⟨A, hA⟩, ?_, rfl⟩
+      have h2 : h p = ⟨A, hA⟩ := by rw [hp']; exact (collapseNodeChart K).apply_symm_apply _
+      rw [← h2]; exact hp
+    let s' : sectionRing {A : Mat | A.det = 0} Y := s
+    let f : collapseNodeOpen K X → ℂ := fun A => s'.val ⟨A.val, hXY A.property⟩
+    have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K X) :=
+      locallyExtendible_restrict _ hXY s'.property
+    obtain ⟨g, hg⟩ := nodeSection_extend K hQ f hf
+    refine ⟨⟨(f, g), hg⟩, ?_⟩
+    funext y
+    show collapseSectionValue K X ⟨(f, g), hg⟩ ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩ =
+      s'.val ⟨(h y.val).val, ⟨h y.val, y.property, rfl⟩⟩
+    rw [collapseSectionValue_node K X _ _ y.val.property]
+    rfl
+  · intro W t
+    let X : Opens (collapseEvaluated K).Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((nodeChartDomain K).isOpen.isOpenEmbedding_subtypeVal (X := (collapseEvaluated K).Space)).isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let Y : Opens nodeEvaluated.Space :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((nodeBall K.radius).isOpen.isOpenEmbedding_subtypeVal (X := nodeEvaluated.Space)).isOpenMap).obj W
+    have hYX : Y ≤ collapseNodeOpen K X := by
+      rintro A ⟨w, hw, rfl⟩
+      refine ⟨w.property, (collapseNodeChart K).symm w, ?_, rfl⟩
+      show h ((collapseNodeChart K).symm w) ∈ W
+      rw [show h ((collapseNodeChart K).symm w) = w from (collapseNodeChart K).apply_symm_apply w]
+      exact hw
+    let t' : collapseSectionRing K X := t
+    refine ⟨⟨fun A => t'.val.1 ⟨A.val, hYX A.property⟩, locallyExtendible_restrict _ hYX t'.property.1⟩, ?_⟩
+    funext y
+    show collapseSectionValue K X t' ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩ =
+      t'.val.1 ⟨(h y.val).val, hYX ⟨h y.val, y.property, rfl⟩⟩
+    rw [collapseSectionValue_node K X _ _ y.val.property]
+    rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+open CategoryTheory Opposite TopologicalSpace ReducedAnalytic
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M] [T2Space M]
+
+theorem collapseNodeIso_base (K : Neighborhood E M) (x : nodeChartDomain K) :
+    (collapseNodeIso K).iso.hom.base x = collapseNodeChart K x := rfl
+
+theorem collapseNodeOpen_ne_zero (K : Neighborhood E M) {Y : Opens (Collapse K)} (hY : Y ≤ collapseExterior K)
+    (A : collapseNodeOpen K Y) : A.val.val ≠ 0 := by
+  intro h0
+  obtain ⟨hA, hAY⟩ := A.property
+  obtain ⟨y, hy, hyc⟩ := nodeChart_symm_exists K A.val hA
+  have hcurve : K.j y ∈ K.curve := (K.j_mem_curve_iff y).2 (by rw [hy]; exact h0)
+  apply hY hAY
+  rw [hyc]; exact (collapse_eq_collapsedPoint_iff K _).2 hcurve
+
+/-- The part of the disc bundle mapped into an open subset of `M`, as an open subset of the column
+resolution. -/
+def discPart (K : Neighborhood E M) (X : Opens M) : Opens ColumnIncidence :=
+  ⟨{q | ∃ hq : q ∈ openDisc false K.radius, K.j ⟨q, hq⟩ ∈ X},by
+    have : {q | ∃ hq : q ∈ openDisc false K.radius, K.j ⟨q, hq⟩ ∈ X} =
+        Subtype.val '' (K.j ⁻¹' (X : Set M)) := by
+      ext q
+      constructor
+      · rintro ⟨hq, h⟩; exact ⟨⟨q, hq⟩, h, rfl⟩
+      · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
+    rw [this]
+    exact (openDisc false K.radius).isOpen.isOpenMap_subtype_val _ (X.isOpen.preimage K.embedding.continuous)⟩
+
+omit [T2Space M] in
+theorem discPart_le (K : Neighborhood E M) (X : Opens M) : discPart K X ≤ openDisc false K.radius :=
+  fun _ hq => hq.1
+
+/-- A Hausdorff complex manifold is Hausdorff as an evaluated space. -/
+instance manifoldEvaluated_t2 {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {N : Type} [TopologicalSpace N]
+    [T2Space N] (a : Atlas F N) : T2Space (ReducedAnalytic.manifoldEvaluated a).Space :=
+  inferInstanceAs (T2Space N)
+
+/-- Off the curve the contracted space is the exterior. -/
+def collapseExteriorIso (K : Neighborhood E M) :
+    EvaluatedIso ((manifoldEvaluated K.atlas).restrict (exterior K)) ((collapseEvaluated K).restrict (collapseExterior K)) := by
+  classical
+  let mA := restrictModel (manifoldModel K.atlas) (exterior K : Opens M)
+  let mB := restrictModel (collapseModel K) (collapseExterior K)
+  let h : ((manifoldEvaluated K.atlas).restrict (exterior K : Opens M)).Space ≃ₜ
+      ((collapseEvaluated K).restrict (collapseExterior K)).Space := exteriorHomeomorph K
+  have hextOpen : IsOpen ((exterior K : Opens M) : Set M) := (exterior K).isOpen
+  refine EvaluatedIso.ofModels mA mB h ?_ ?_
+  · intro W s
+    let := K.atlas.charts
+    have := K.atlas.manifold
+    have := K.finiteDimensional
+    let X : Opens M :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        hextOpen.isOpenEmbedding_subtypeVal.isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let Y : Opens (Collapse K) :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((collapseExterior K).isOpen.isOpenEmbedding_subtypeVal (X := (collapseEvaluated K).Space)).isOpenMap).obj W
+    let s' : collapseSectionRing K Y := s
+    have hW : ∀ y ∈ X, collapse K y ∈ Y := by
+      rintro _ ⟨p, hp, rfl⟩; exact ⟨h p, hp, rfl⟩
+    refine ⟨⟨fun y => collapseSectionValue K Y s' ⟨collapse K y.val, hW y.val y.property⟩,
+      contMDiff_infty_of_one (collapseSectionValue_hol K Y s' X hW)⟩, ?_⟩
+    funext y
+    rfl
+  · intro W u
+    let := K.atlas.charts
+    have := K.atlas.manifold
+    have := K.finiteDimensional
+    let X : Opens M :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        hextOpen.isOpenEmbedding_subtypeVal.isOpenMap).obj
+        ((Opens.map (TopCat.isoOfHomeo h).hom).obj W)
+    let Y : Opens (Collapse K) :=
+      (IsOpenMap.functor (f := TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+        ((collapseExterior K).isOpen.isOpenEmbedding_subtypeVal (X := (collapseEvaluated K).Space)).isOpenMap).obj W
+    let u' : ContMDiffMap 𝓘(ℂ, E) 𝓘(ℂ, ℂ) X ℂ ∞ := u
+    have hextX : collapseExteriorOpen K Y ≤ X := by
+      rintro x ⟨hx1, w, hw, hwx⟩
+      refine ⟨⟨x, hx1⟩, ?_, rfl⟩
+      show h ⟨x, hx1⟩ ∈ W
+      have : h ⟨x, hx1⟩ = w := Subtype.ext hwx.symm
+      rw [this]; exact hw
+    have hY : Y ≤ collapseExterior K := by rintro _ ⟨w, -, rfl⟩; exact w.property
+    let g : collapseExteriorOpen K Y → ℂ := fun x => u' ⟨x.val, hextX x.property⟩
+    have hg : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 g :=
+      ((u'.contMDiff.of_le (by exact_mod_cast le_top)).comp (contMDiff_inclusion hextX))
+    have hlift : ∀ A : collapseNodeOpen K Y,
+        K.j ⟨columnLiftOf A.val (collapseNodeOpen_ne_zero K hY A), A.property.1⟩ ∈ collapseExteriorOpen K Y :=
+      fun A => by
+        refine ⟨(K.j_mem_curve_iff _).not.2 (collapseNodeOpen_ne_zero K hY A), ?_⟩
+        have e : collapse K (K.j ⟨columnLiftOf A.val (collapseNodeOpen_ne_zero K hY A), A.property.1⟩) =
+            ((collapseNodeChart K).symm ⟨A.val, A.property.1⟩).val :=
+          (congrArg Subtype.val (collapseNodeChart_symm_projection K
+            ⟨columnLiftOf A.val (collapseNodeOpen_ne_zero K hY A), A.property.1⟩)).symm
+        rw [e]; exact A.property.2
+    let f : collapseNodeOpen K Y → ℂ := fun A => g ⟨_, hlift A⟩
+    have hf : f ∈ sectionRing {A : Mat | A.det = 0} (collapseNodeOpen K Y) := by
+      intro A0
+      let Uc := discPart K (collapseExteriorOpen K Y)
+      let fc : Uc → ℂ := fun q => g ⟨K.j ⟨q.val, q.property.1⟩, q.property.2⟩
+      have hfc : letI := columnAtlas.charts; ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, ℂ) 1 fc := by
+        let := columnAtlas.charts
+        have := columnAtlas.manifold
+        have h1 : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1
+            (fun q : Uc => (⟨K.j ⟨q.val, q.property.1⟩, q.property.2⟩ : collapseExteriorOpen K Y)) :=
+          (ComplexManifold.holomorphic_into_open_iff _ _).2
+            ((K.holomorphic : ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, E) 1 K.j).comp
+              (contMDiff_inclusion (discPart_le K (collapseExteriorOpen K Y))))
+        exact hg.comp h1
+      have hmemU : ∀ A : collapseNodeOpen K Y, columnLiftOf A.val (collapseNodeOpen_ne_zero K hY A) ∈ Uc :=
+        fun A => ⟨A.property.1, hlift A⟩
+      obtain ⟨W', hW', hAW', g', hg', he'⟩ :=
+        node_localExtension Uc fc hfc A0.val (collapseNodeOpen_ne_zero K hY A0) (hmemU A0)
+      exact ⟨W', hW', hAW', g', hg', fun B hB => he' B.val (collapseNodeOpen_ne_zero K hY B) (hmemU B) hB⟩
+    have hcompat : ∀ x : openDisc false K.radius, ∀ hx : K.j x ∈ collapseExteriorOpen K Y,
+        f ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩ = g ⟨K.j x, hx⟩ := by
+      intro x hx
+      show g _ = g _
+      congr 1
+      apply Subtype.ext
+      show K.j _ = K.j x
+      congr 1
+      apply Subtype.ext
+      exact columnLiftOf_eq _ (collapseNodeOpen_ne_zero K hY
+        ⟨columnProjection x.val, projection_mem_collapseNodeOpen K x hx.2⟩) x.val rfl
+    refine ⟨⟨(f, g), hf, hg, hcompat⟩, ?_⟩
+    funext y
+    show u' ⟨y.val.val, ⟨y.val, y.property, rfl⟩⟩ = collapseSectionValue K Y ⟨(f, g), hf, hg, hcompat⟩
+      ⟨(h y.val).val, ⟨h y.val, y.property, rfl⟩⟩
+    rw [collapseSectionValue_exterior K Y _ _ (h y.val).property]
+    show u' _ = u' _
+    have e : (y.val : exterior K).val = ((exteriorHomeomorph K).symm (exteriorHomeomorph K y.val)).val :=
+      congrArg (fun q : exterior K => q.val) ((exteriorHomeomorph K).symm_apply_apply y.val).symm
+    exact congrArg u' (Subtype.ext e)
+
+theorem collapseExteriorIso_base (K : Neighborhood E M) (x : exterior K) :
+    (collapseExteriorIso K).iso.hom.base x = exteriorHomeomorph K x := rfl
 
 end ComplexGeometry.Conifold
