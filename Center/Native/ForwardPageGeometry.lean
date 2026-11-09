@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.ToricClosed
 import Center.Native.FinitePointCharts
 import Lib.Topology.Connected.Preimage
+import Lib.Topology.Sheaves.StalkwiseSectionRange
 
 /-!
 # The projection `X_ℓ → ℍ/Γ ∪ {cusp}`: topology, pieces and the degree-zero direct image
@@ -30,6 +31,9 @@ below that need it take it as an explicit argument.
 * `degreeZeroUnit ℓ : ℤ_B → R⁰ f_* ℤ` is the unit of the degree-zero direct image; under C1 it is
   an isomorphism on every stalk and hence an isomorphism (textbook P022: `F₀ = ℤ_B`), because
   small connected open sets of the base `B ≅ S²` have connected inverse images.
+* `directImage_isZero_above_four`: `F_b = 0` for `b > 4` as soon as its stalks vanish on the
+  regular locus, at the cone points and at the cusp (textbook P022a), a sheaf with vanishing stalks
+  being zero.
 -/
 
 noncomputable section
@@ -225,5 +229,26 @@ theorem degreeZeroUnit_isIso (ℓ : ℤ) (C1 : ProjectionTopology ℓ) :
       ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{0} y).map (degreeZeroUnit ℓ).hom) :=
     degreeZeroUnit_stalk_isIso ℓ C1
   exact TopCat.Presheaf.isIso_of_stalkFunctor_map_iso (degreeZeroUnit ℓ)
+
+/-! ## Upper-degree vanishing -/
+
+set_option linter.unusedVariables false in
+/-- `F_b = 0` for `b > 4`: a sheaf of abelian groups whose stalks all vanish is zero, and the
+stalks of `F_b` vanish on the regular locus, at the cone points and at the cusp (textbook P022a;
+the vanishing at the special points is supplied as the cone-point and cusp-fibre inputs). -/
+theorem directImage_isZero_above_four (ℓ : ℤ) (b : ℕ) (hb : 4 < b)
+    (regular : ∀ y : regularOpen, IsZero ((directImage ℓ b).presheaf.stalk y.val))
+    (Cone_N32_N45 : ∀ y : CompactBase, y ∉ regularOpen → y ≠ cuspPoint →
+      IsZero ((directImage ℓ b).presheaf.stalk y))
+    (Cusp_N17_N39_N48 : IsZero ((directImage ℓ b).presheaf.stalk cuspPoint)) :
+    IsZero (directImage ℓ b) := by
+  apply TopCat.Sheaf.isZero_of_stalks (directImage ℓ b)
+  intro y
+  by_cases hy : y ∈ regularOpen
+  · exact regular ⟨y, hy⟩
+  · by_cases hc : y = cuspPoint
+    · subst y
+      exact Cusp_N17_N39_N48
+    · exact Cone_N32_N45 y hy hc
 
 end Center.Native.ForwardPage

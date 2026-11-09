@@ -6087,3 +6087,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.cuspModelEvaluation
 #check @Center.Native.ForwardPage.cuspModelEvaluation_bijective
 #print axioms Center.Native.ForwardPage.cuspModelEvaluation_bijective
+/-! ## `Center.Native.ForwardPageGeometry` (forward-page N03e) -/
+#check @Center.Native.ForwardPage.directImage_isZero_above_four
+#print axioms Center.Native.ForwardPage.directImage_isZero_above_four

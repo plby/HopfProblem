@@ -59,11 +59,13 @@ first half of N03e. A node listed under Done without a hash is the commit that c
 - N04b: 88f39015 — `finitePullback_kernel`, `finiteSpecialization_kernel`.
 - N04c: 1e50c6df — the cokernel orders.
 - N04d: d64e8e9d — the common-line intersections and `finiteCommonGenerator`.
-- N05: (this commit) — the cusp evaluation.
+- N05: fe20345d — the cusp evaluation.
+- N03e, boundary B-N03e-1: (this commit) — `directImage_isZero_above_four` appended to
+  `Center/Native/ForwardPageGeometry.lean` (import `Lib.Topology.Sheaves.StalkwiseSectionRange`).
 
 ## In progress
-- N03e (next: `directImage_isZero_above_four` in `ForwardPageGeometry.lean`, then the evaluation
-  form and `literalFibre_isZero_of_model` in `ForwardStalks.lean`).
+- N03e, boundary B-N03e-2 (next: `directImage_isZero_above_four_of_evaluation`,
+  `literalFibre_isZero_of_model` in `ForwardStalks.lean`).
 
 ## Next
 - N05a, N05b.
