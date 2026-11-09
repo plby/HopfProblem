@@ -18736,3 +18736,26 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist_mk
 #check @TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
 #print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09, boundary B-N09-2) -/
+#check @TopCat.Sheaf.OrientedSurface.triangleIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.triangleIncidence
+#check @TopCat.Sheaf.OrientedSurface.simplexCentre
+#print axioms TopCat.Sheaf.OrientedSurface.simplexCentre
+#check @TopCat.Sheaf.OrientedSurface.SurfaceCore
+#print axioms TopCat.Sheaf.OrientedSurface.SurfaceCore
+#check @TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#check @TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#check @TopCat.Sheaf.OrientedSurface.dualSource
+#print axioms TopCat.Sheaf.OrientedSurface.dualSource
+#check @TopCat.Sheaf.OrientedSurface.dualTarget
+#print axioms TopCat.Sheaf.OrientedSurface.dualTarget
+#check @TopCat.Sheaf.OrientedSurface.dualIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.dualIncidence
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
