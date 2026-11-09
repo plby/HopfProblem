@@ -11,6 +11,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityUnions
 import Center.Native.HomologyApplication
 import Center.Native.ForwardMiddleColumn
+import Center.Native.ForwardProducts
 import Lib.Topology.Sheaves.Cohomology.Parabolic
 
 /-!
@@ -398,5 +399,39 @@ theorem middleColumn_zero_allThree (b : Fin 3) :
   rcases b with ⟨_ | k, hk⟩
   · exact middleZero_zero
   · exact middleColumn_zero_positive ⟨k, by omega⟩
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The edge Leibniz rule of the native resolution differential (textbook P028) -/
+
+/-- The page-two differential of the native Leray spectral sequence at framing zero is a
+derivation of the page product on `E₂^{0,1} × E₂^{0,2}`:
+`d₂(xy) = d₂(x) y - x d₂(y)` in `E₂^{2,2}`. -/
+theorem literalEdgeLeibniz_zero_1_2
+    (x : ((toricCuspCap.spectralSequence 0).page 2).X (0, 1))
+    (y : ((toricCuspCap.spectralSequence 0).page 2).X (0, 2)) :
+    ((toricCuspCap.spectralSequence 0).page 2).d (0, 3) (2, 2) (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 0 2 0 3 rfl rfl x y) =
+      ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (((toricCuspCap.spectralSequence 0).page 2).d (0, 1) (2, 0) (x)) y +
+      (-1 : ℤ) ^ 1 • ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl x (((toricCuspCap.spectralSequence 0).page 2).d (0, 2) (2, 1) (y)) := by
+  let _ : T2Space (ToricClosed 0) := projectionTopology_zero.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed 0), ParacompactSpace V := projectionTopology_zero.2.2.2.2.2.1
+  exact CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+    (toricCuspCap.projectionHom 0) projectionTopology_zero.2.2.2.2.1 (toricCuspCap.Resolution 0) 0 1 x y
+
+/-- The page-two differential of the native Leray spectral sequence at framing zero is a
+derivation of the page product on `E₂^{0,2} × E₂^{0,3}`:
+`d₂(xy) = d₂(x) y + x d₂(y)` in `E₂^{2,4}`. -/
+theorem literalEdgeLeibniz_zero_2_3
+    (x : ((toricCuspCap.spectralSequence 0).page 2).X (0, 2))
+    (y : ((toricCuspCap.spectralSequence 0).page 2).X (0, 3)) :
+    ((toricCuspCap.spectralSequence 0).page 2).d (0, 5) (2, 4) (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 0 3 0 5 rfl rfl x y) =
+      ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl (((toricCuspCap.spectralSequence 0).page 2).d (0, 2) (2, 1) (x)) y +
+      (-1 : ℤ) ^ 2 • ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl x (((toricCuspCap.spectralSequence 0).page 2).d (0, 3) (2, 2) (y)) := by
+  let _ : T2Space (ToricClosed 0) := projectionTopology_zero.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed 0), ParacompactSpace V := projectionTopology_zero.2.2.2.2.2.1
+  exact CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
+    (toricCuspCap.projectionHom 0) projectionTopology_zero.2.2.2.2.1 (toricCuspCap.Resolution 0) 1 2 x y
 
 end Center.Native.Homology

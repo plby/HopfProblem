@@ -7211,3 +7211,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology receipts N19a) -/
 #check @Center.Native.Homology.middleColumn_zero_allThree
 #print axioms Center.Native.Homology.middleColumn_zero_allThree
+/-! ## `Center.Native.HomologyReceipts` (homology receipts N20a) -/
+#check @Center.Native.Homology.literalEdgeLeibniz_zero_1_2
+#print axioms Center.Native.Homology.literalEdgeLeibniz_zero_1_2
+#check @Center.Native.Homology.literalEdgeLeibniz_zero_2_3
+#print axioms Center.Native.Homology.literalEdgeLeibniz_zero_2_3

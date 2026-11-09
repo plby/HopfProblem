@@ -253,5 +253,10 @@ Readiness recomputed at `950c204b`: H16-N19a ready; H17 (N20a) ready (its suppli
 `source_one_cup_two` and N18 `targetGenerator_zero`; H24 (N24a) waits on N23 (H20)
 `lowSheafCohomology_zero`.
 - Done: H16-N19a — `middleColumn_zero_allThree` (this commit; a `Fin 3` split over `middleZero_zero`
-  and `middleColumn_zero_positive`).
-- Next: H17 (N20a).
+  and `middleColumn_zero_positive`) (f3b0ea4d).
+- Done: H17 (N20a) — `literalEdgeLeibniz_zero_1_2`, `literalEdgeLeibniz_zero_2_3` (the landed
+  `SingularComparison.literal_d2_leibniz` at `(q, r) = (0, 1), (1, 2)` for the native projection, with
+  the C1 instances of `projectionTopology_zero` as in `pageProduct`; import of
+  `Center.Native.ForwardProducts` added, a record module); type certificates match verbatim
+  (`pp.fullNames`, `pp.universes`, `pp.proofs`).
+- Next: the final gate. Then nothing in this seat's scope: H18 and H24 wait (above).
