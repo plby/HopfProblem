@@ -1449,3 +1449,229 @@ theorem dualEvaluationHom_value
 end DualEvaluation
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+section Quotient
+
+variable {M : Type} [AddCommGroup M] [DistribMulAction G M] (A : AddSubgroup M) (hA : ∀ g : G, ∀ x ∈ A, g • x ∈ A)
+
+theorem subgroupInclusion_stalk (e : E) (y : (letI := subgroupAction A hA; associatedSheaf (M := A) p hp).presheaf.stalk (p e)) :
+    letI := subgroupAction A hA
+    stalkEvaluation (M := M) p hp e ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom y) =
+      (stalkEvaluation (M := A) p hp e y).val := by
+  letI := subgroupAction A hA
+  obtain ⟨W, hW, a, rfl⟩ := (associatedSheaf (M := A) p hp).presheaf.exists_germ_eq y
+  rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, stalkEvaluation_germ, stalkEvaluation_germ]
+  rfl
+
+theorem quotient_zero_cond (e : E) :
+    letI := subgroupAction A hA
+    (TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom ≫
+      stalkEvaluation (M := M) p hp e ≫ AddCommGrpCat.ofHom (QuotientAddGroup.mk' A) = 0 := by
+  letI := subgroupAction A hA
+  ext y
+  show QuotientAddGroup.mk (stalkEvaluation (M := M) p hp e
+    ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom y)) = (0 : M ⧸ A)
+  exact (congrArg (QuotientAddGroup.mk : M → M ⧸ A) (subgroupInclusion_stalk p hp A hA e y)).trans
+    ((QuotientAddGroup.eq_zero_iff _).2 (stalkEvaluation (M := A) p hp e y).property)
+
+/-- The quotient map on stalks, read at a lift. -/
+def quotientStalkCokernelMap (e : E) :
+    letI := subgroupAction A hA
+    cokernel ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom) ⟶
+      AddCommGrpCat.of (M ⧸ A) :=
+  letI := subgroupAction A hA
+  cokernel.desc _ (stalkEvaluation (M := M) p hp e ≫ AddCommGrpCat.ofHom (QuotientAddGroup.mk' A))
+    (quotient_zero_cond p hp A hA e)
+
+theorem quotientStalkCokernelMap_π (e : E) (y : (associatedSheaf (M := M) p hp).presheaf.stalk (p e)) :
+    letI := subgroupAction A hA
+    quotientStalkCokernelMap p hp A hA e (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map
+      (subgroupInclusion p hp A hA).hom) y) = QuotientAddGroup.mk (stalkEvaluation (M := M) p hp e y) := by
+  letI := subgroupAction A hA
+  exact ConcreteCategory.congr_hom (cokernel.π_desc _ _ _) y
+
+theorem quotientStalkCokernelMap_bijective (e : E) :
+    letI := subgroupAction A hA
+    Function.Bijective (quotientStalkCokernelMap p hp A hA e) := by
+  letI := subgroupAction A hA
+  have hπ : Function.Surjective (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map
+      (subgroupInclusion p hp A hA).hom)) := (AddCommGrpCat.epi_iff_surjective _).1 inferInstance
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro z hz
+    obtain ⟨y, rfl⟩ := hπ z
+    have hz' := (quotientStalkCokernelMap_π p hp A hA e y).symm.trans hz
+    rw [QuotientAddGroup.eq_zero_iff] at hz'
+    obtain ⟨a, ha⟩ := stalkEvaluation_surjective (M := A) p hp e ⟨_, hz'⟩
+    have hy : (TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom a = y := by
+      apply stalkEvaluation_injective (M := M) p hp e
+      exact (subgroupInclusion_stalk p hp A hA e a).trans (congrArg Subtype.val ha)
+    rw [← hy]
+    exact (ConcreteCategory.congr_hom (cokernel.condition
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map (subgroupInclusion p hp A hA).hom)) a).trans rfl
+  · intro m
+    induction m using QuotientAddGroup.induction_on with
+    | H m =>
+      obtain ⟨y, hy⟩ := stalkEvaluation_surjective (M := M) p hp e m
+      exact ⟨cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat (p e)).map
+        (subgroupInclusion p hp A hA).hom) y, (quotientStalkCokernelMap_π p hp A hA e y).trans (congrArg _ hy)⟩
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+/-- The stalk of a cokernel sheaf is the cokernel of the stalk map. -/
+def cokernelStalkIso {F F' : TopCat.Sheaf AddCommGrpCat (TopCat.of B)} (f : F ⟶ F') (x : B) :
+    (TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).obj (cokernel f).obj ≅
+      cokernel ((TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).map f.hom) :=
+  PreservesCokernel.iso
+    (TopCat.Sheaf.forget AddCommGrpCat (TopCat.of B) ⋙ TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x) f
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+theorem cokernelStalkIso_π {F F' : TopCat.Sheaf AddCommGrpCat (TopCat.of B)} (f : F ⟶ F') (x : B) :
+    (TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).map (cokernel.π f).hom ≫ (cokernelStalkIso f x).hom =
+      cokernel.π ((TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).map f.hom) :=
+  PreservesCokernel.π_iso_hom
+    (TopCat.Sheaf.forget AddCommGrpCat (TopCat.of B) ⋙ TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x) f
+
+/-- The quotient map read at a lift on the stalks of the cokernel sheaf. -/
+def cokernelStalkMap (e : E) :
+    letI := subgroupAction A hA
+    (cokernel (subgroupInclusion p hp A hA)).presheaf.stalk (p e) ⟶ AddCommGrpCat.of (M ⧸ A) :=
+  letI := subgroupAction A hA
+  (cokernelStalkIso (subgroupInclusion p hp A hA) (p e)).hom ≫ quotientStalkCokernelMap p hp A hA e
+
+theorem cokernelStalkMap_germ (e : E) (V : Opens B) (hV : p e ∈ V) (s : equivariantSections (M := M) p hp V) :
+    letI := subgroupAction A hA
+    cokernelStalkMap p hp A hA e ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ V (p e) hV
+      ((cokernel.π (subgroupInclusion p hp A hA)).hom.app (op V) s)) = QuotientAddGroup.mk (s.val ⟨e, hV⟩) := by
+  letI := subgroupAction A hA
+  have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply V (p e) hV (cokernel.π (subgroupInclusion p hp A hA)).hom s
+  have h2 := ConcreteCategory.congr_hom (cokernelStalkIso_π (subgroupInclusion p hp A hA) (p e))
+    ((associatedSheaf (M := M) p hp).presheaf.germ V (p e) hV s)
+  refine (congrArg (cokernelStalkMap p hp A hA e) h1.symm).trans ?_
+  refine (congrArg (quotientStalkCokernelMap p hp A hA e) h2).trans ?_
+  exact (quotientStalkCokernelMap_π p hp A hA e _).trans (congrArg _ (stalkEvaluation_germ p hp e V hV s))
+
+theorem cokernel_local (U : Opens B)
+    (c : (letI := subgroupAction A hA; cokernel (subgroupInclusion p hp A hA)).presheaf.obj (op U)) (x : B) (hx : x ∈ U) :
+    letI := subgroupAction A hA
+    ∃ (W : Opens B) (h : W ≤ U) (_ : x ∈ W) (s : equivariantSections (M := M) p hp W),
+      (cokernel (subgroupInclusion p hp A hA)).presheaf.map (homOfLE h).op c =
+        (cokernel.π (subgroupInclusion p hp A hA)).hom.app (op W) s := by
+  letI := subgroupAction A hA
+  let f := subgroupInclusion p hp A hA
+  let y := (cokernel f).presheaf.germ U x hx c
+  obtain ⟨w, hw⟩ := (AddCommGrpCat.epi_iff_surjective (cokernel.π ((TopCat.Presheaf.stalkFunctor AddCommGrpCat x).map f.hom))).1
+    inferInstance ((cokernelStalkIso f x).hom y)
+  have hwy : (TopCat.Presheaf.stalkFunctor AddCommGrpCat x).map (cokernel.π f).hom w = y := by
+    apply (ConcreteCategory.bijective_of_isIso (cokernelStalkIso f x).hom).1
+    exact (ConcreteCategory.congr_hom (cokernelStalkIso_π f x) w).trans hw
+  obtain ⟨V, hV, s, rfl⟩ := (associatedSheaf (M := M) p hp).presheaf.exists_germ_eq w
+  have h1 := TopCat.Presheaf.stalkFunctor_map_germ_apply V x hV (cokernel.π f).hom s
+  rw [h1] at hwy
+  obtain ⟨W, hxW, iU, iV, hUV⟩ := (cokernel f).presheaf.germ_eq x hx hV c ((cokernel.π f).hom.app (op V) s) hwy.symm
+  refine ⟨W, iU.le, hxW, (associatedSheaf (M := M) p hp).presheaf.map iV.op s, hUV.trans ?_⟩
+  exact ConcreteCategory.congr_hom ((cokernel.π f).hom.naturality iV.op).symm s
+
+include hp in
+theorem lc_of_local {X : Type} (U : Opens B) (f : LiftedOpen p U → X)
+    (h : ∀ e₀ : LiftedOpen p U, ∃ (W : Opens B) (hW : W ≤ U) (_ : p e₀.1 ∈ W) (g : LiftedOpen p W → X),
+      IsLocallyConstant g ∧ ∀ e : LiftedOpen p W, f ⟨e.1, hW e.2⟩ = g e) : IsLocallyConstant f := by
+  rw [IsLocallyConstant.iff_exists_open]
+  intro e₀
+  obtain ⟨W, hW, he₀, g, hg, hfg⟩ := h e₀
+  let e₀' : LiftedOpen p W := ⟨e₀.1, he₀⟩
+  let A' : Set (LiftedOpen p W) := {e | g e = g e₀'}
+  have hA : IsOpen A' := hg.isOpen_fiber _
+  have hA' : IsOpen (Subtype.val '' A') := (W.isOpen.preimage hp.continuous).isOpenMap_subtype_val _ hA
+  refine ⟨Subtype.val ⁻¹' (Subtype.val '' A'), hA'.preimage continuous_subtype_val, ⟨e₀', rfl, rfl⟩, ?_⟩
+  rintro e ⟨e', he', hee'⟩
+  have h1 : f e = g e' := by
+    rw [← hfg e']
+    congr 1
+    exact Subtype.ext hee'.symm
+  rw [h1, he', ← hfg e₀']
+
+theorem quotientCokernel_lc (U : Opens B)
+    (c : (letI := subgroupAction A hA; cokernel (subgroupInclusion p hp A hA)).presheaf.obj (op U)) :
+    letI := subgroupAction A hA
+    IsLocallyConstant fun e : LiftedOpen p U =>
+      cokernelStalkMap p hp A hA e.1 ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p e.1) e.2 c) := by
+  letI := subgroupAction A hA
+  apply lc_of_local p hp U
+  intro e₀
+  obtain ⟨W, hW, he₀, s, hs⟩ := cokernel_local p hp A hA U c (p e₀.1) e₀.2
+  refine ⟨W, hW, he₀, fun e => QuotientAddGroup.mk (s.val e), s.val.isLocallyConstant.comp_continuous continuous_id |>.comp
+    (fun m => (QuotientAddGroup.mk m : M ⧸ A)) |> fun h => ?_, fun e => ?_⟩
+  · exact (s.val.isLocallyConstant).comp _
+  · have h1 := TopCat.Presheaf.germ_res_apply (cokernel (subgroupInclusion p hp A hA)).presheaf (homOfLE hW) (p e.1) e.2 c
+    refine (congrArg (cokernelStalkMap p hp A hA e.1) h1.symm).trans ?_
+    rw [hs]
+    exact cokernelStalkMap_germ p hp A hA e.1 W e.2 s
+
+theorem quotientCokernel_eq (U : Opens B)
+    (c : (letI := subgroupAction A hA; cokernel (subgroupInclusion p hp A hA)).presheaf.obj (op U)) (g : G)
+    (e : LiftedOpen p U) :
+    letI := subgroupAction A hA
+    letI := quotientAction A hA
+    cokernelStalkMap p hp A hA (g • e.1) ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p (g • e.1))
+      (smul_mem_lifted p hp g e) c) =
+      g • cokernelStalkMap p hp A hA e.1 ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p e.1) e.2 c) := by
+  letI := subgroupAction A hA
+  letI := quotientAction A hA
+  obtain ⟨W, hW, he, s, hs⟩ := cokernel_local p hp A hA U c (p e.1) e.2
+  have hv : ∀ (x : E) (hxU : p x ∈ U) (hxW : p x ∈ W),
+      cokernelStalkMap p hp A hA x ((cokernel (subgroupInclusion p hp A hA)).presheaf.germ U (p x) hxU c) =
+        QuotientAddGroup.mk (s.val ⟨x, hxW⟩) := by
+    intro x hxU hxW
+    have h1 := TopCat.Presheaf.germ_res_apply (cokernel (subgroupInclusion p hp A hA)).presheaf (homOfLE hW) (p x) hxW c
+    refine (congrArg (cokernelStalkMap p hp A hA x) h1.symm).trans ?_
+    rw [hs]
+    exact cokernelStalkMap_germ p hp A hA x W hxW s
+  have hW' : p (g • e.1) ∈ W := by rw [hp.map_smul]; exact he
+  rw [hv _ _ hW', hv _ _ he]
+  have h2 : s.val ⟨g • e.1, hW'⟩ = g • s.val ⟨e.1, he⟩ := s.property g ⟨e.1, he⟩
+  rw [h2]
+  rfl
+
+/-- The comparison data of the quotient of local systems. -/
+def quotientComparison :
+    letI := subgroupAction A hA
+    letI := quotientAction A hA
+    StalkComparisonData (M := M ⧸ A) p hp (cokernel (subgroupInclusion p hp A hA)) :=
+  letI := subgroupAction A hA
+  letI := quotientAction A hA
+  { stalkMap := cokernelStalkMap p hp A hA
+    section_isLocallyConstant := quotientCokernel_lc p hp A hA
+    section_equivariant := quotientCokernel_eq p hp A hA }
+
+/-- The cokernel of the inclusion of an invariant subgroup is the local system of the quotient. -/
+def associatedQuotientIso :
+    letI := quotientAction A hA
+    cokernel (subgroupInclusion p hp A hA) ≅ associatedSheaf (M := M ⧸ A) p hp :=
+  letI := subgroupAction A hA
+  letI := quotientAction A hA
+  @asIso _ _ _ _ (quotientComparison p hp A hA).hom (by
+    have : ∀ e : E, IsIso ((quotientComparison p hp A hA).stalkMap e) := fun e => by
+      have h2 : IsIso (quotientStalkCokernelMap p hp A hA e) :=
+        (ConcreteCategory.isIso_iff_bijective _).2 (quotientStalkCokernelMap_bijective p hp A hA e)
+      exact @IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_hom (cokernelStalkIso (subgroupInclusion p hp A hA) (p e))) h2
+    exact (quotientComparison p hp A hA).hom_isIso)
+
+theorem associatedQuotientIso_square :
+    letI := quotientAction A hA
+    cokernel.π (subgroupInclusion p hp A hA) ≫ (associatedQuotientIso p hp A hA).hom = quotientHom p hp A hA := by
+  letI := subgroupAction A hA
+  letI := quotientAction A hA
+  apply ObjectProperty.hom_ext
+  ext U s
+  apply Subtype.ext
+  refine LocallyConstant.ext fun e => ?_
+  exact cokernelStalkMap_germ p hp A hA e.1 (unop U) e.2 s
+
+end Quotient
+
+end PrincipalCoverLocalSystem
