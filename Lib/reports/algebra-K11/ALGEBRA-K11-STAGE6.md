@@ -224,6 +224,35 @@ maps are real smooth (`contMDiffAt_real_of_complex`, `isManifold_real_of_complex
 Hermitian incidence structure is the column structure transported along
 `(A, L) ↦ (A, P_L)` (`transport_real_smooth`).
 
+### B11 — N11a–N11g → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
+
+Outputs (41): `outer`, `hermitianNorm`, `outer_frobeniusNorm`, `RModel`, `Link`, `linkAtlas`,
+`linkInclusion`, `link_regularLevel`, `UnitVector`, `oppositeWeightSetoid`, `SpinorQuotient`,
+`spinorQuotientAtlas`, `PositiveSlice`, `positiveSliceAtlas`, `sliceInclusion`, `sliceOpen`,
+`sliceDiffeomorph`, `sliceCover`, `positiveSliceSmoothCoordinates`, `normalizedFactor`,
+`linkFactorization`, `qi`, `qj`, `leftQuaternion`, `rightQuaternion`, `ImaginaryUnit`,
+`QuaternionUnit`, `imaginaryUnitAtlas`, `quaternionUnitAtlas`, `sphereProductAtlas`,
+`sphereTwoCoordinateHomeomorph`, `sphereThreeCoordinateHomeomorph`, `quaternionSphereAtlases_spec`,
+`quaternionLink`, `quaternionLink_spec`, `hopfLiftPlus`, `hopfLiftMinus`, `quaternionPair`,
+`quaternionLinkInverse`, `quaternionLinkInverse_spec`, `linkSphereProduct`. Focused check and
+`Lib.AxiomAudit` build: `Build completed successfully`. Signature comparison: 34 typed
+comparisons pass; the seven abbreviation bodies and the explicit bodies of `oppositeWeightSetoid`,
+`sliceInclusion`, `sliceOpen` and `linkInclusion` checked by `rfl`. `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all 41.
+
+Proof-route notes: the Mathlib unit spheres carry the primary smooth structures, transported to
+the imaginary and unit quaternions; `S² × S³` is changed to the model `ℝ⁵` along a linear
+equivalence (`realModelChange`). `[s, l] ↦ (u i u⁻¹, u v)` is well defined because
+`u(ts) = u·t`, `v(t⁻¹l) = t⁻¹·v`, injective because a quaternion commuting with `i` is complex, and
+surjective by the Hopf lifts `(1 - x i)/|1 - x i|` (`(1 - x i) i = x (1 - x i)` as `x² = -1`) and
+`j · lift(j⁻¹ x j)`; compact to Hausdorff gives the homeomorphism, and the quotient and the link
+get the transported structures. The factorization is inverted on the link by
+`A ↦ (u i u⁻¹, u · v(row/Aᵢⱼ))` with `u` the quaternion of the `j`-th column, a rational function
+of the entries; this left inverse, the column charts `(s₁/s₀, s₀l₀, s₀l₁)` of the node and the
+immersion of the spheres give smoothness and injectivity of the differential of the link
+inclusion. The kernel of `d‖A‖²` is five-dimensional because the radial curve `eᵗA` has
+`‖eᵗA‖² = e²ᵗ`, and the range is contained in it because `‖A‖² = 1` on the link.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

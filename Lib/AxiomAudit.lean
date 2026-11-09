@@ -18035,3 +18035,88 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.hermitianIncidenceDiffeomorph
 #check @ComplexGeometry.Conifold.hermitianProjectionSquare
 #print axioms ComplexGeometry.Conifold.hermitianProjectionSquare
+
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+
+#check @ComplexGeometry.Conifold.outer
+#print axioms ComplexGeometry.Conifold.outer
+#check @ComplexGeometry.Conifold.hermitianNorm
+#print axioms ComplexGeometry.Conifold.hermitianNorm
+#check @ComplexGeometry.Conifold.outer_frobeniusNorm
+#print axioms ComplexGeometry.Conifold.outer_frobeniusNorm
+#check @ComplexGeometry.Conifold.RModel
+#print axioms ComplexGeometry.Conifold.RModel
+#check @ComplexGeometry.Conifold.Link
+#print axioms ComplexGeometry.Conifold.Link
+#check @ComplexGeometry.Conifold.linkAtlas
+#print axioms ComplexGeometry.Conifold.linkAtlas
+#check @ComplexGeometry.Conifold.linkInclusion
+#print axioms ComplexGeometry.Conifold.linkInclusion
+#check @ComplexGeometry.Conifold.link_regularLevel
+#print axioms ComplexGeometry.Conifold.link_regularLevel
+#check @ComplexGeometry.Conifold.UnitVector
+#print axioms ComplexGeometry.Conifold.UnitVector
+#check @ComplexGeometry.Conifold.oppositeWeightSetoid
+#print axioms ComplexGeometry.Conifold.oppositeWeightSetoid
+#check @ComplexGeometry.Conifold.SpinorQuotient
+#print axioms ComplexGeometry.Conifold.SpinorQuotient
+#check @ComplexGeometry.Conifold.spinorQuotientAtlas
+#print axioms ComplexGeometry.Conifold.spinorQuotientAtlas
+#check @ComplexGeometry.Conifold.PositiveSlice
+#print axioms ComplexGeometry.Conifold.PositiveSlice
+#check @ComplexGeometry.Conifold.positiveSliceAtlas
+#print axioms ComplexGeometry.Conifold.positiveSliceAtlas
+#check @ComplexGeometry.Conifold.sliceInclusion
+#print axioms ComplexGeometry.Conifold.sliceInclusion
+#check @ComplexGeometry.Conifold.sliceOpen
+#print axioms ComplexGeometry.Conifold.sliceOpen
+#check @ComplexGeometry.Conifold.sliceDiffeomorph
+#print axioms ComplexGeometry.Conifold.sliceDiffeomorph
+#check @ComplexGeometry.Conifold.sliceCover
+#print axioms ComplexGeometry.Conifold.sliceCover
+#check @ComplexGeometry.Conifold.positiveSliceSmoothCoordinates
+#print axioms ComplexGeometry.Conifold.positiveSliceSmoothCoordinates
+#check @ComplexGeometry.Conifold.normalizedFactor
+#print axioms ComplexGeometry.Conifold.normalizedFactor
+#check @ComplexGeometry.Conifold.linkFactorization
+#print axioms ComplexGeometry.Conifold.linkFactorization
+#check @ComplexGeometry.Conifold.qi
+#print axioms ComplexGeometry.Conifold.qi
+#check @ComplexGeometry.Conifold.qj
+#print axioms ComplexGeometry.Conifold.qj
+#check @ComplexGeometry.Conifold.leftQuaternion
+#print axioms ComplexGeometry.Conifold.leftQuaternion
+#check @ComplexGeometry.Conifold.rightQuaternion
+#print axioms ComplexGeometry.Conifold.rightQuaternion
+#check @ComplexGeometry.Conifold.ImaginaryUnit
+#print axioms ComplexGeometry.Conifold.ImaginaryUnit
+#check @ComplexGeometry.Conifold.QuaternionUnit
+#print axioms ComplexGeometry.Conifold.QuaternionUnit
+#check @ComplexGeometry.Conifold.imaginaryUnitAtlas
+#print axioms ComplexGeometry.Conifold.imaginaryUnitAtlas
+#check @ComplexGeometry.Conifold.quaternionUnitAtlas
+#print axioms ComplexGeometry.Conifold.quaternionUnitAtlas
+#check @ComplexGeometry.Conifold.sphereProductAtlas
+#print axioms ComplexGeometry.Conifold.sphereProductAtlas
+#check @ComplexGeometry.Conifold.sphereTwoCoordinateHomeomorph
+#print axioms ComplexGeometry.Conifold.sphereTwoCoordinateHomeomorph
+#check @ComplexGeometry.Conifold.sphereThreeCoordinateHomeomorph
+#print axioms ComplexGeometry.Conifold.sphereThreeCoordinateHomeomorph
+#check @ComplexGeometry.Conifold.quaternionSphereAtlases_spec
+#print axioms ComplexGeometry.Conifold.quaternionSphereAtlases_spec
+#check @ComplexGeometry.Conifold.quaternionLink
+#print axioms ComplexGeometry.Conifold.quaternionLink
+#check @ComplexGeometry.Conifold.quaternionLink_spec
+#print axioms ComplexGeometry.Conifold.quaternionLink_spec
+#check @ComplexGeometry.Conifold.hopfLiftPlus
+#print axioms ComplexGeometry.Conifold.hopfLiftPlus
+#check @ComplexGeometry.Conifold.hopfLiftMinus
+#print axioms ComplexGeometry.Conifold.hopfLiftMinus
+#check @ComplexGeometry.Conifold.quaternionPair
+#print axioms ComplexGeometry.Conifold.quaternionPair
+#check @ComplexGeometry.Conifold.quaternionLinkInverse
+#print axioms ComplexGeometry.Conifold.quaternionLinkInverse
+#check @ComplexGeometry.Conifold.quaternionLinkInverse_spec
+#print axioms ComplexGeometry.Conifold.quaternionLinkInverse_spec
+#check @ComplexGeometry.Conifold.linkSphereProduct
+#print axioms ComplexGeometry.Conifold.linkSphereProduct

@@ -53,6 +53,12 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
   real structure of the projector space and its diffeomorphism with `ℙ¹` (`projectorDiffeomorph`),
   and the Hermitian incidence variety, diffeomorphic to the column resolution
   (`hermitianIncidenceDiffeomorph`).
+* The link of the node: the unit matrices of the node, the quotient `(S³ × S³)/S¹` of pairs of
+  unit vectors by the circle acting with opposite weights, its positive slices, the factorization
+  `[s, l] ↦ s lᵀ` (`linkFactorization`), the quaternionic map `[s, l] ↦ (u i u⁻¹, u v)` onto
+  `S² × S³` with its Hopf lifts (`quaternionLink`, `quaternionLinkInverse`), the diffeomorphism
+  of the link with `S² × S³` (`linkSphereProduct`), and the link as a compact regular level of
+  `‖A‖²` on the smooth part of the node (`link_regularLevel`).
 -/
 
 noncomputable section
@@ -9622,5 +9628,2121 @@ def hermitianIncidenceDiffeomorph :
 
 theorem hermitianProjectionSquare :
     (fun x : HermitianIncidence => x.val.1) ∘ hermitianIncidenceDiffeomorph.val = columnProjection := rfl
+
+end ComplexGeometry.Conifold
+
+namespace ComplexGeometry.Conifold
+
+open Geometry.Toric.A2 ReducedAnalytic CategoryTheory Opposite TopologicalSpace
+
+/-- The outer product `s lᵀ`. -/
+def outer (s l : Fin 2 → ℂ) : Mat := fun i j => s i * l j
+
+/-- The Hermitian length of a vector of `ℂ²`. -/
+def hermitianNorm (s : Fin 2 → ℂ) : ℝ := Real.sqrt (∑ i, Complex.normSq (s i))
+
+theorem hermitianNorm_sq (s : Fin 2 → ℂ) : hermitianNorm s ^ 2 = ∑ i, Complex.normSq (s i) :=
+  Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _)
+
+theorem outer_frobeniusNorm (s l : Fin 2 → ℂ) : ‖outer s l‖ = hermitianNorm s * hermitianNorm l := by
+  rw [Matrix.frobenius_norm_def, hermitianNorm, hermitianNorm, ← Real.sqrt_mul
+    (Finset.sum_nonneg fun i _ => Complex.normSq_nonneg _), ← Real.sqrt_eq_rpow]
+  congr 1
+  rw [Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [outer, norm_mul, Real.rpow_two, mul_pow, Complex.sq_norm, Complex.sq_norm]
+
+/-- The Euclidean model space of dimension `n`. -/
+abbrev RModel (n : ℕ) := EuclideanSpace ℝ (Fin n)
+
+/-- The quaternion `i`. -/
+def qi : Quaternion ℝ := ⟨0,1,0,0⟩
+
+/-- The quaternion `j`. -/
+def qj : Quaternion ℝ := ⟨0,0,1,0⟩
+
+/-- `s ↦ s₀ + j s₁`. -/
+def leftQuaternion (s : Fin 2 → ℂ) : Quaternion ℝ := Quaternion.ofComplex (s 0) + qj * Quaternion.ofComplex (s 1)
+
+/-- `l ↦ l₀ + l₁ j`. -/
+def rightQuaternion (s : Fin 2 → ℂ) : Quaternion ℝ := Quaternion.ofComplex (s 0) + Quaternion.ofComplex (s 1) * qj
+
+/-- Imaginary unit quaternions. -/
+abbrev ImaginaryUnit := {x : Quaternion ℝ // x.re = 0 ∧ ‖x‖ = 1}
+
+/-- Unit quaternions. -/
+abbrev QuaternionUnit := {x : Quaternion ℝ // ‖x‖ = 1}
+
+section Spheres
+
+theorem quaternion_norm_sq (x : Quaternion ℝ) :
+    ‖x‖ ^ 2 = x.re ^ 2 + x.imI ^ 2 + x.imJ ^ 2 + x.imK ^ 2 := by
+  rw [sq, ← Quaternion.normSq_eq_norm_mul_self, Quaternion.normSq_def']
+
+theorem euclid3_norm_sq (a b c : ℝ) : ‖(!₂[a, b, c] : RModel 3)‖ ^ 2 = a^2 + b^2 + c^2 := by
+  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
+  simp [Fin.sum_univ_three]
+
+theorem euclid4_norm_sq (a b c d : ℝ) : ‖(!₂[a, b, c, d] : RModel 4)‖ ^ 2 = a^2 + b^2 + c^2 + d^2 := by
+  rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
+  simp [Fin.sum_univ_four]
+
+theorem norm_eq_one_iff_sq {x : ℝ} (hx : 0 ≤ x) : x = 1 ↔ x ^ 2 = 1 := by
+  constructor
+  · rintro rfl; norm_num
+  · intro h; nlinarith [sq_nonneg (x - 1), sq_nonneg (x + 1)]
+
+/-- Imaginary unit quaternions as the unit sphere of `ℝ³`. -/
+def sphereTwoCoordinateHomeomorph : ImaginaryUnit ≃ₜ Metric.sphere (0 : RModel 3) 1 where
+  toFun x := ⟨!₂[x.val.imI,x.val.imJ,x.val.imK], by
+    rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_sq (norm_nonneg _), euclid3_norm_sq]
+    have h := quaternion_norm_sq x.val
+    rw [x.property.2, x.property.1] at h
+    linarith⟩
+  invFun v := ⟨Quaternion.linearIsometryEquivTuple.symm !₂[0, v.val 0, v.val 1, v.val 2], rfl, by
+    rw [LinearIsometryEquiv.norm_map, norm_eq_one_iff_sq (norm_nonneg _), euclid4_norm_sq]
+    have hv := v.property
+    rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_sq (norm_nonneg _), EuclideanSpace.norm_eq,
+      Real.sq_sqrt (by positivity)] at hv
+    simp only [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs] at hv
+    linarith⟩
+  left_inv x := by
+    apply Subtype.ext
+    ext <;> simp [x.property.1]
+  right_inv v := by
+    apply Subtype.ext
+    ext i; fin_cases i <;> rfl
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
+    fin_cases i
+    · exact Quaternion.continuous_imI.comp continuous_subtype_val
+    · exact Quaternion.continuous_imJ.comp continuous_subtype_val
+    · exact Quaternion.continuous_imK.comp continuous_subtype_val
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    have h : ∀ i : Fin 3, Continuous fun v : Metric.sphere (0 : RModel 3) 1 => v.val i := fun i =>
+      (PiLp.continuous_apply 2 _ i).comp continuous_subtype_val
+    have : Continuous fun v : Metric.sphere (0 : RModel 3) 1 => (!₂[0, v.val 0, v.val 1, v.val 2] : RModel 4) := by
+      refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
+      fin_cases i
+      · exact continuous_const
+      · exact h 0
+      · exact h 1
+      · exact h 2
+    exact Quaternion.linearIsometryEquivTuple.symm.continuous.comp this
+
+/-- Unit quaternions as the unit sphere of `ℝ⁴`. -/
+def sphereThreeCoordinateHomeomorph : QuaternionUnit ≃ₜ Metric.sphere (0 : RModel 4) 1 where
+  toFun x := ⟨!₂[x.val.re,x.val.imI,x.val.imJ,x.val.imK], by
+    rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_sq (norm_nonneg _), euclid4_norm_sq]
+    have h := quaternion_norm_sq x.val
+    rw [x.property] at h
+    linarith⟩
+  invFun v := ⟨Quaternion.linearIsometryEquivTuple.symm v.val, by
+    rw [LinearIsometryEquiv.norm_map]; exact mem_sphere_zero_iff_norm.1 v.property⟩
+  left_inv x := by
+    apply Subtype.ext
+    ext <;> rfl
+  right_inv v := by
+    apply Subtype.ext
+    ext i; fin_cases i <;> rfl
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact Quaternion.linearIsometryEquivTuple.continuous.comp continuous_subtype_val
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact Quaternion.linearIsometryEquivTuple.symm.continuous.comp continuous_subtype_val
+
+end Spheres
+
+/-- The smooth structure of the imaginary unit quaternions, from the sphere. -/
+def imaginaryUnitAtlas : RealAtlas (RModel 2) ImaginaryUnit :=
+  ⟨ManifoldAtlasTransport.chartedSpace sphereTwoCoordinateHomeomorph.symm,
+    ManifoldAtlasTransport.isManifold 𝓘(ℝ, RModel 2) ∞ sphereTwoCoordinateHomeomorph.symm⟩
+
+/-- The smooth structure of the unit quaternions, from the sphere. -/
+def quaternionUnitAtlas : RealAtlas (RModel 3) QuaternionUnit :=
+  ⟨ManifoldAtlasTransport.chartedSpace sphereThreeCoordinateHomeomorph.symm,
+    ManifoldAtlasTransport.isManifold 𝓘(ℝ, RModel 3) ∞ sphereThreeCoordinateHomeomorph.symm⟩
+
+/-- The product structure on `S² × S³`. -/
+def sphereProductAtlas : RealAtlas (RModel 2 × RModel 3) (ImaginaryUnit × QuaternionUnit) :=
+  letI := imaginaryUnitAtlas.charts
+  letI := quaternionUnitAtlas.charts
+  ⟨prodChartedSpace (RModel 2) ImaginaryUnit (RModel 3) QuaternionUnit,by
+    have := imaginaryUnitAtlas.smooth
+    have := quaternionUnitAtlas.smooth
+    rw [modelWithCornersSelf_prod]
+    exact IsManifold.prod (I := 𝓘(ℝ, RModel 2)) (I' := 𝓘(ℝ, RModel 3)) ImaginaryUnit QuaternionUnit⟩
+
+theorem quaternionSphereAtlases_spec :
+    letI := imaginaryUnitAtlas.charts
+    letI := quaternionUnitAtlas.charts
+    (∀ x, (sphereTwoCoordinateHomeomorph x).val = !₂[x.val.imI,x.val.imJ,x.val.imK]) ∧
+    (∀ x, (sphereThreeCoordinateHomeomorph x).val = !₂[x.val.re,x.val.imI,x.val.imJ,x.val.imK]) ∧
+    ContMDiff 𝓘(ℝ,RModel 2) 𝓘(ℝ,RModel 2) ∞ sphereTwoCoordinateHomeomorph ∧
+    ContMDiff 𝓘(ℝ,RModel 2) 𝓘(ℝ,RModel 2) ∞ sphereTwoCoordinateHomeomorph.symm ∧
+    ContMDiff 𝓘(ℝ,RModel 3) 𝓘(ℝ,RModel 3) ∞ sphereThreeCoordinateHomeomorph ∧
+    ContMDiff 𝓘(ℝ,RModel 3) 𝓘(ℝ,RModel 3) ∞ sphereThreeCoordinateHomeomorph.symm := by
+  have h2 := transport_real_smooth (E := RModel 2) sphereTwoCoordinateHomeomorph.symm
+  have h3 := transport_real_smooth (E := RModel 3) sphereThreeCoordinateHomeomorph.symm
+  exact ⟨fun _ => rfl, fun _ => rfl, h2.2, h2.1, h3.2, h3.1⟩
+
+section RealModelChange
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M]
+
+/-- The real structure obtained by changing the model along `L : E ≃L[ℝ] F`. -/
+@[instance_reducible]
+def realModelChange (L : E ≃L[ℝ] F) : ChartedSpace F M where
+  atlas := (fun e : OpenPartialHomeomorph M E => e.trans L.toHomeomorph.toOpenPartialHomeomorph) ''
+    atlas E M
+  chartAt x := (chartAt E x).trans L.toHomeomorph.toOpenPartialHomeomorph
+  mem_chart_source x := by simp [mem_chart_source]
+  chart_mem_atlas x := ⟨chartAt E x, chart_mem_atlas E x, rfl⟩
+
+theorem realModelChange_isManifold [IsManifold 𝓘(ℝ, E) ∞ M] (L : E ≃L[ℝ] F) :
+    letI := realModelChange (M := M) L
+    IsManifold 𝓘(ℝ, F) ∞ M := by
+  let _i := realModelChange (M := M) L
+  refine isManifold_of_contDiffOn 𝓘(ℝ, F) ∞ M ?_
+  rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+  have hc : ContDiffOn ℝ ∞ (e' ∘ e.symm) (e.target ∩ e.symm ⁻¹' e'.source) := by
+    have h := (contDiffGroupoid ∞ 𝓘(ℝ, E)).compatible he he'
+    rw [contDiffGroupoid, mem_groupoid_of_pregroupoid] at h
+    simpa [contDiffPregroupoid, OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_source]
+      using h.1
+  simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id,
+    Function.id_comp, range_id, preimage_id, inter_univ]
+  have key : ContDiffOn ℝ ∞ (L ∘ (e' ∘ e.symm) ∘ L.symm)
+      (L.symm ⁻¹' (e.target ∩ e.symm ⁻¹' e'.source)) :=
+    L.contDiff.comp_contDiffOn (hc.comp L.symm.contDiff.contDiffOn (mapsTo_preimage _ _))
+  refine key.congr_mono (fun z _ => rfl) ?_
+  intro z hz
+  simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
+    mem_inter_iff, mem_preimage,
+    Homeomorph.toOpenPartialHomeomorph_source, Homeomorph.toOpenPartialHomeomorph_target,
+    mem_univ, true_and, and_true, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+    OpenPartialHomeomorph.coe_trans, Function.comp_apply] at hz
+  exact hz
+
+variable {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {X : Type} [TopologicalSpace X] [ChartedSpace G X]
+
+/-- Smoothness into a manifold does not see a change of model. -/
+theorem realModelChange_target_iff (L : E ≃L[ℝ] F) {f : X → M} {x : X} :
+    ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, E) ∞ f x ↔
+    @ContMDiffAt ℝ _ G _ _ G _ 𝓘(ℝ, G) X _ _ F _ _ F _ 𝓘(ℝ, F) M _ (realModelChange L) ∞ f x := by
+  rw [contMDiffAt_iff,
+    @contMDiffAt_iff ℝ _ G _ _ G _ 𝓘(ℝ, G) X _ _ F _ _ F _ 𝓘(ℝ, F) M _ (realModelChange L)]
+  refine and_congr Iff.rfl ⟨fun h => L.contDiff.contDiffAt.comp_contDiffWithinAt _ h, fun h => ?_⟩
+  have h' : ContDiffWithinAt ℝ ∞ (L.symm ∘ (L ∘ (extChartAt 𝓘(ℝ, E) (f x) ∘ f ∘
+      (extChartAt 𝓘(ℝ, G) x).symm))) (range 𝓘(ℝ, G)) (extChartAt 𝓘(ℝ, G) x x) :=
+    L.symm.contDiff.contDiffAt.comp_contDiffWithinAt _ h
+  simpa [Function.comp_def] using h'
+
+/-- Smoothness out of a manifold does not see a change of model. -/
+theorem realModelChange_source_iff (L : E ≃L[ℝ] F) {f : M → X} {x : M} :
+    ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, G) ∞ f x ↔
+    @ContMDiffAt ℝ _ F _ _ F _ 𝓘(ℝ, F) M _ (realModelChange L) G _ _ G _ 𝓘(ℝ, G) X _ _ ∞ f x := by
+  rw [contMDiffAt_iff,
+    @contMDiffAt_iff ℝ _ F _ _ F _ 𝓘(ℝ, F) M _ (realModelChange L) G _ _ G _ 𝓘(ℝ, G) X _ _]
+  refine and_congr Iff.rfl ⟨fun h => ?_, fun h => ?_⟩
+  · have h3 : ContDiffAt ℝ ∞ ((extChartAt 𝓘(ℝ, G) (f x) ∘ f ∘ (extChartAt 𝓘(ℝ, E) x).symm) ∘ L.symm)
+        (L (extChartAt 𝓘(ℝ, E) x x)) := by
+      refine ContDiffAt.comp _ ?_ L.symm.contDiff.contDiffAt
+      rw [L.symm_apply_apply]
+      exact h.contDiffAt (by simp)
+    exact h3.contDiffWithinAt
+  · have h0 : ContDiffAt ℝ ∞ (extChartAt 𝓘(ℝ, G) (f x) ∘ f ∘ (extChartAt 𝓘(ℝ, E) x).symm ∘ L.symm)
+        (L (extChartAt 𝓘(ℝ, E) x x)) := h.contDiffAt (by simp)
+    have h3 := h0.comp (extChartAt 𝓘(ℝ, E) x x) L.contDiff.contDiffAt
+    simpa [Function.comp_def] using h3.contDiffWithinAt (s := range 𝓘(ℝ, E))
+
+end RealModelChange
+
+section IntoOpen
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M]
+  {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {X : Type} [TopologicalSpace X] [ChartedSpace G X]
+
+/-- A map into an open subset is smooth exactly when its composite with the inclusion is. -/
+theorem real_contMDiffAt_into_open {U : TopologicalSpace.Opens M} {f : X → U} {x : X} :
+    ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, E) ∞ f x ↔ ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, E) ∞ (fun z => (f z : M)) x := by
+  rw [contMDiffAt_iff, contMDiffAt_iff, Topology.IsInducing.subtypeVal.continuousAt_iff]
+  rfl
+
+end IntoOpen
+
+section QuaternionAlgebra
+
+open Quaternion
+
+attribute [local simp] Quaternion.re_mul Quaternion.imI_mul Quaternion.imJ_mul Quaternion.imK_mul
+
+@[simp] theorem qi_re : qi.re = 0 := rfl
+@[simp] theorem qi_imI : qi.imI = 1 := rfl
+@[simp] theorem qi_imJ : qi.imJ = 0 := rfl
+@[simp] theorem qi_imK : qi.imK = 0 := rfl
+@[simp] theorem qj_re : qj.re = 0 := rfl
+@[simp] theorem qj_imI : qj.imI = 0 := rfl
+@[simp] theorem qj_imJ : qj.imJ = 1 := rfl
+@[simp] theorem qj_imK : qj.imK = 0 := rfl
+
+theorem qi_eq : qi = ((Complex.I : ℂ) : Quaternion ℝ) := by
+  ext <;> simp
+
+theorem qi_mul_qi : qi * qi = -1 := by
+  ext <;> simp
+
+theorem qj_mul_qj : qj * qj = -1 := by
+  ext <;> simp
+
+theorem norm_qi : ‖qi‖ = 1 := by
+  rw [norm_eq_one_iff_sq (norm_nonneg _), quaternion_norm_sq]; simp
+
+theorem norm_qj : ‖qj‖ = 1 := by
+  rw [norm_eq_one_iff_sq (norm_nonneg _), quaternion_norm_sq]; simp
+
+theorem leftQuaternion_comps (s : Fin 2 → ℂ) :
+    (leftQuaternion s).re = (s 0).re ∧ (leftQuaternion s).imI = (s 0).im ∧
+    (leftQuaternion s).imJ = (s 1).re ∧ (leftQuaternion s).imK = -(s 1).im := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [leftQuaternion]
+
+theorem rightQuaternion_comps (s : Fin 2 → ℂ) :
+    (rightQuaternion s).re = (s 0).re ∧ (rightQuaternion s).imI = (s 0).im ∧
+    (rightQuaternion s).imJ = (s 1).re ∧ (rightQuaternion s).imK = (s 1).im := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [rightQuaternion]
+
+theorem leftQuaternion_injective : Injective leftQuaternion := by
+  intro s s' h
+  obtain ⟨a1, a2, a3, a4⟩ := leftQuaternion_comps s
+  obtain ⟨b1, b2, b3, b4⟩ := leftQuaternion_comps s'
+  have h1 := congrArg (·.re) h
+  have h2 := congrArg (·.imI) h
+  have h3 := congrArg (·.imJ) h
+  have h4 := congrArg (·.imK) h
+  funext i
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · exact Complex.ext (by linarith) (by linarith)
+  · exact Complex.ext (by linarith) (by linarith)
+
+theorem rightQuaternion_injective : Injective rightQuaternion := by
+  intro s s' h
+  obtain ⟨a1, a2, a3, a4⟩ := rightQuaternion_comps s
+  obtain ⟨b1, b2, b3, b4⟩ := rightQuaternion_comps s'
+  have h1 := congrArg (·.re) h
+  have h2 := congrArg (·.imI) h
+  have h3 := congrArg (·.imJ) h
+  have h4 := congrArg (·.imK) h
+  funext i
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · exact Complex.ext (by linarith) (by linarith)
+  · exact Complex.ext (by linarith) (by linarith)
+
+theorem leftQuaternion_smul (c : ℂ) (s : Fin 2 → ℂ) :
+    leftQuaternion (c • s) = leftQuaternion s * (c : Quaternion ℝ) := by
+  ext <;> simp [leftQuaternion] <;> ring
+
+theorem rightQuaternion_smul (c : ℂ) (s : Fin 2 → ℂ) :
+    rightQuaternion (c • s) = (c : Quaternion ℝ) * rightQuaternion s := by
+  ext <;> simp [rightQuaternion]
+
+theorem hermitianNorm_sq' (s : Fin 2 → ℂ) :
+    hermitianNorm s ^ 2 = (s 0).re ^ 2 + (s 0).im ^ 2 + (s 1).re ^ 2 + (s 1).im ^ 2 := by
+  rw [hermitianNorm_sq, Fin.sum_univ_two, Complex.normSq_apply, Complex.normSq_apply]; ring
+
+theorem hermitianNorm_nonneg (s : Fin 2 → ℂ) : 0 ≤ hermitianNorm s := Real.sqrt_nonneg _
+
+theorem norm_leftQuaternion (s : Fin 2 → ℂ) : ‖leftQuaternion s‖ = hermitianNorm s := by
+  rw [← sq_eq_sq₀ (norm_nonneg _) (hermitianNorm_nonneg _), quaternion_norm_sq, hermitianNorm_sq']
+  obtain ⟨a1, a2, a3, a4⟩ := leftQuaternion_comps s
+  rw [a1, a2, a3, a4]; ring
+
+theorem norm_rightQuaternion (s : Fin 2 → ℂ) : ‖rightQuaternion s‖ = hermitianNorm s := by
+  rw [← sq_eq_sq₀ (norm_nonneg _) (hermitianNorm_nonneg _), quaternion_norm_sq, hermitianNorm_sq']
+  obtain ⟨a1, a2, a3, a4⟩ := rightQuaternion_comps s
+  rw [a1, a2, a3, a4]
+
+theorem hermitianNorm_smul (c : ℂ) (s : Fin 2 → ℂ) : hermitianNorm (c • s) = ‖c‖ * hermitianNorm s := by
+  rw [← norm_rightQuaternion, rightQuaternion_smul, norm_mul, norm_rightQuaternion]
+  congr 1
+  rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), quaternion_norm_sq, Complex.sq_norm,
+    Complex.normSq_apply]
+  simp; ring
+
+theorem commute_qi {t : Quaternion ℝ} (h : t * qi = qi * t) :
+    t = ((⟨t.re, t.imI⟩ : ℂ) : Quaternion ℝ) := by
+  have hJ := congrArg (·.imJ) h
+  have hK := congrArg (·.imK) h
+  simp at hJ hK
+  ext <;> simp <;> linarith
+
+theorem re_mul_comm (a b : Quaternion ℝ) : (a * b).re = (b * a).re := by
+  simp; ring
+
+theorem re_conj (u x : Quaternion ℝ) (hu : u ≠ 0) : (u * x * u⁻¹).re = x.re := by
+  rw [re_mul_comm, ← mul_assoc, inv_mul_cancel₀ hu, one_mul]
+
+theorem norm_conj (u x : Quaternion ℝ) (hu : u ≠ 0) : ‖u * x * u⁻¹‖ = ‖x‖ := by
+  rw [norm_mul, norm_mul, norm_inv, mul_comm ‖u‖, mul_assoc, mul_inv_cancel₀ (norm_ne_zero_iff.2 hu),
+    mul_one]
+
+theorem coeComplex_commute (a b : ℂ) : (a : Quaternion ℝ) * b = b * a := by
+  rw [← Quaternion.coeComplex_mul, ← Quaternion.coeComplex_mul, mul_comm]
+
+theorem coeComplex_inv (c : ℂ) : ((c⁻¹ : ℂ) : Quaternion ℝ) = (c : Quaternion ℝ)⁻¹ :=
+  map_inv₀ Quaternion.ofComplex c
+
+theorem norm_coeComplex (c : ℂ) : ‖(c : Quaternion ℝ)‖ = ‖c‖ := by
+  rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), quaternion_norm_sq, Complex.sq_norm,
+    Complex.normSq_apply]
+  simp; ring
+
+end QuaternionAlgebra
+
+section HopfLink
+
+open Quaternion
+
+attribute [local simp] Quaternion.re_mul Quaternion.imI_mul Quaternion.imJ_mul Quaternion.imK_mul
+
+/-- Unit vectors of `ℂ²`. -/
+abbrev UnitVector := {s : Fin 2 → ℂ // hermitianNorm s = 1}
+
+theorem unit_ne_zero {u : Quaternion ℝ} (hu : ‖u‖ = 1) : u ≠ 0 := by
+  rintro rfl; simp at hu
+
+/-- Pairs of unit vectors up to the circle acting with opposite weights. -/
+def oppositeWeightSetoid : Setoid (UnitVector × UnitVector) where
+  r p q := ∃ t : ℂ, ‖t‖ = 1 ∧ q.1.val = t • p.1.val ∧ q.2.val = t⁻¹ • p.2.val
+  iseqv := by
+    refine ⟨fun p => ⟨1, by simp, by simp, by simp⟩, ?_, ?_⟩
+    · rintro p q ⟨t, ht, h1, h2⟩
+      have ht0 : t ≠ 0 := by rintro rfl; simp at ht
+      refine ⟨t⁻¹, by simp [ht], ?_, ?_⟩
+      · rw [h1, smul_smul, inv_mul_cancel₀ ht0, one_smul]
+      · rw [h2, smul_smul, inv_inv, mul_inv_cancel₀ ht0, one_smul]
+    · rintro p q r ⟨t, ht, h1, h2⟩ ⟨t', ht', h1', h2'⟩
+      refine ⟨t' * t, by simp [ht, ht'], ?_, ?_⟩
+      · rw [h1', h1, smul_smul]
+      · rw [h2', h2, smul_smul, mul_inv, mul_comm t'⁻¹]
+
+/-- The quotient `(S³ × S³)/S¹`. -/
+abbrev SpinorQuotient := Quotient oppositeWeightSetoid
+
+theorem leftQuaternion_unit (s : UnitVector) : ‖leftQuaternion s.val‖ = 1 := by
+  rw [norm_leftQuaternion, s.property]
+
+theorem rightQuaternion_unit (s : UnitVector) : ‖rightQuaternion s.val‖ = 1 := by
+  rw [norm_rightQuaternion, s.property]
+
+/-- The conjugate of `i` by a unit quaternion, as an imaginary unit. -/
+def conjQi (u : Quaternion ℝ) (hu : ‖u‖ = 1) : ImaginaryUnit :=
+  ⟨u * qi * u⁻¹, by rw [re_conj _ _ (unit_ne_zero hu)]; rfl, by
+    rw [norm_conj _ _ (unit_ne_zero hu), norm_qi]⟩
+
+/-- The pair `(u i u⁻¹, u v)` of a pair of unit vectors. -/
+def linkMap (p : UnitVector × UnitVector) : ImaginaryUnit × QuaternionUnit :=
+  (conjQi (leftQuaternion p.1.val) (leftQuaternion_unit p.1),
+    ⟨leftQuaternion p.1.val * rightQuaternion p.2.val, by
+      rw [norm_mul, leftQuaternion_unit, rightQuaternion_unit, one_mul]⟩)
+
+theorem linkMap_respects (p q : UnitVector × UnitVector) (h : oppositeWeightSetoid p q) :
+    linkMap p = linkMap q := by
+  obtain ⟨t, ht, h1, h2⟩ := h
+  have ht0 : (t : Quaternion ℝ) ≠ 0 := by
+    intro h0; rw [← norm_eq_zero, norm_coeComplex, ht] at h0; exact one_ne_zero h0
+  have hu : leftQuaternion q.1.val = leftQuaternion p.1.val * t := by
+    rw [h1, leftQuaternion_smul]
+  have hv : rightQuaternion q.2.val = (t : Quaternion ℝ)⁻¹ * rightQuaternion p.2.val := by
+    rw [h2, rightQuaternion_smul, coeComplex_inv]
+  refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
+  · show leftQuaternion p.1.val * qi * (leftQuaternion p.1.val)⁻¹ =
+      leftQuaternion q.1.val * qi * (leftQuaternion q.1.val)⁻¹
+    rw [hu, mul_inv_rev, qi_eq]
+    have hc : (t : Quaternion ℝ) * (Complex.I : Quaternion ℝ) = (Complex.I : Quaternion ℝ) * t :=
+      coeComplex_commute _ _
+    calc leftQuaternion p.1.val * ↑Complex.I * (leftQuaternion p.1.val)⁻¹
+        = leftQuaternion p.1.val * (↑Complex.I * (↑t * (↑t)⁻¹)) * (leftQuaternion p.1.val)⁻¹ := by
+          rw [mul_inv_cancel₀ ht0, mul_one]
+      _ = leftQuaternion p.1.val * ↑t * ↑Complex.I * ((↑t)⁻¹ * (leftQuaternion p.1.val)⁻¹) := by
+          rw [← mul_assoc (Complex.I : Quaternion ℝ), ← hc]; simp only [mul_assoc]
+  · show leftQuaternion p.1.val * rightQuaternion p.2.val =
+      leftQuaternion q.1.val * rightQuaternion q.2.val
+    rw [hu, hv, mul_assoc, ← mul_assoc (t : Quaternion ℝ), mul_inv_cancel₀ ht0, one_mul]
+
+/-- The map `[s, l] ↦ (u i u⁻¹, u v)` with `u = s₀ + j s₁` and `v = l₀ + l₁ j`. -/
+def quaternionLink (h : SpinorQuotient) : ImaginaryUnit × QuaternionUnit :=
+  Quotient.lift linkMap linkMap_respects h
+
+theorem quaternionLink_mk (p : UnitVector × UnitVector) :
+    quaternionLink (Quotient.mk oppositeWeightSetoid p) = linkMap p := rfl
+
+theorem quaternionLink_injective : Injective quaternionLink := by
+  intro a b hab
+  induction a using Quotient.inductionOn with | h p => ?_
+  induction b using Quotient.inductionOn with | h q => ?_
+  rw [quaternionLink_mk, quaternionLink_mk] at hab
+  apply Quotient.sound
+  set u := leftQuaternion p.1.val
+  set u' := leftQuaternion q.1.val
+  have hu0 : u ≠ 0 := unit_ne_zero (leftQuaternion_unit p.1)
+  have hu0' : u' ≠ 0 := unit_ne_zero (leftQuaternion_unit q.1)
+  have e1 : u * qi * u⁻¹ = u' * qi * u'⁻¹ := congrArg (fun y => y.1.val) hab
+  have e2 : u * rightQuaternion p.2.val = u' * rightQuaternion q.2.val :=
+    congrArg (fun y => y.2.val) hab
+  set t := u⁻¹ * u'
+  have hcomm : t * qi = qi * t := by
+    have : u⁻¹ * (u * qi * u⁻¹) * u' = u⁻¹ * (u' * qi * u'⁻¹) * u' := by rw [e1]
+    simp only [mul_assoc, inv_mul_cancel_left₀ hu0, inv_mul_cancel₀ hu0', mul_one] at this
+    simp only [t, mul_assoc]
+    exact this.symm
+  set c : ℂ := ⟨t.re, t.imI⟩
+  have htc : t = c := commute_qi hcomm
+  have hnt : ‖t‖ = 1 := by
+    rw [norm_mul, norm_inv, leftQuaternion_unit, leftQuaternion_unit, inv_one, one_mul]
+  have hc : ‖c‖ = 1 := by rw [← norm_coeComplex, ← htc, hnt]
+  have hc0 : (c : Quaternion ℝ) ≠ 0 := by rw [← htc]; exact unit_ne_zero hnt
+  have hu' : u' = u * c := by rw [← htc]; simp only [t, ← mul_assoc, mul_inv_cancel₀ hu0, one_mul]
+  refine ⟨c, hc, leftQuaternion_injective ?_, rightQuaternion_injective ?_⟩
+  · rw [leftQuaternion_smul]; exact hu'
+  · rw [rightQuaternion_smul, coeComplex_inv]
+    rw [hu', mul_assoc] at e2
+    have := congrArg (fun y => (c : Quaternion ℝ)⁻¹ * (u⁻¹ * y)) e2
+    simp only [← mul_assoc, inv_mul_cancel₀ hu0, one_mul, inv_mul_cancel₀ hc0] at this
+    exact this.symm
+
+/-- The normalized lift `(1 - x i)/|1 - x i|`. -/
+def hopfLiftPlus (x : Quaternion ℝ) : Quaternion ℝ := (‖1-x*qi‖⁻¹ : ℝ) • (1-x*qi)
+
+/-- The lift `j · hopfLiftPlus (j⁻¹ x j)`. -/
+def hopfLiftMinus (x : Quaternion ℝ) : Quaternion ℝ := qj * hopfLiftPlus (qj⁻¹*x*qj)
+
+/-- The pair of unit vectors of two unit quaternions. -/
+def quaternionPair (u v : Quaternion ℝ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) : UnitVector × UnitVector :=
+  (⟨![⟨u.re,u.imI⟩,⟨u.imJ,-u.imK⟩],by
+    have h := quaternion_norm_sq u
+    rw [hu] at h
+    rw [← sq_eq_sq₀ (hermitianNorm_nonneg _) zero_le_one, hermitianNorm_sq']
+    simp; linarith⟩,⟨![⟨v.re,v.imI⟩,⟨v.imJ,v.imK⟩],by
+    have h := quaternion_norm_sq v
+    rw [hv] at h
+    rw [← sq_eq_sq₀ (hermitianNorm_nonneg _) zero_le_one, hermitianNorm_sq']
+    simp; linarith⟩)
+
+theorem leftQuaternion_pair (u v : Quaternion ℝ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
+    leftQuaternion (quaternionPair u v hu hv).1.val = u := by
+  ext <;> simp [leftQuaternion, quaternionPair]
+
+theorem rightQuaternion_pair (u v : Quaternion ℝ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
+    rightQuaternion (quaternionPair u v hu hv).2.val = v := by
+  ext <;> simp [rightQuaternion, quaternionPair]
+
+theorem imaginary_mul_self {x : Quaternion ℝ} (h0 : x.re = 0) (h1 : ‖x‖ = 1) : x * x = -1 := by
+  have h := quaternion_norm_sq x
+  rw [h1, h0] at h
+  ext <;> simp [h0] <;> nlinarith
+
+theorem qi_inv : qi⁻¹ = -qi := by
+  rw [inv_eq_of_mul_eq_one_right]; rw [mul_neg, qi_mul_qi, neg_neg]
+
+theorem qj_inv : qj⁻¹ = -qj := by
+  rw [inv_eq_of_mul_eq_one_right]; rw [mul_neg, qj_mul_qj, neg_neg]
+
+theorem one_sub_mul_qi_ne_zero {x : Quaternion ℝ} (hx : x ≠ -qi) : 1 - x * qi ≠ 0 := by
+  intro h
+  apply hx
+  have : x * qi = 1 := (sub_eq_zero.1 h).symm
+  rw [← qi_inv]; exact eq_inv_of_mul_eq_one_left this
+
+theorem hopfLiftPlus_spec {x : Quaternion ℝ} (h0 : x.re = 0) (h1 : ‖x‖ = 1) (hx : x ≠ -qi) :
+    ‖hopfLiftPlus x‖ = 1 ∧ hopfLiftPlus x * qi * (hopfLiftPlus x)⁻¹ = x := by
+  have ha := one_sub_mul_qi_ne_zero hx
+  have hn : ‖1 - x * qi‖ ≠ 0 := norm_ne_zero_iff.2 ha
+  refine ⟨?_, ?_⟩
+  · rw [hopfLiftPlus, norm_smul, Real.norm_eq_abs, abs_inv, abs_norm, inv_mul_cancel₀ hn]
+  · have hr : (‖1-x*qi‖⁻¹ : ℝ) ≠ 0 := inv_ne_zero hn
+    have key : (1 - x * qi) * qi = x * (1 - x * qi) := by
+      rw [sub_mul, mul_sub, one_mul, mul_one, mul_assoc, qi_mul_qi, ← mul_assoc,
+        imaginary_mul_self h0 h1]
+      noncomm_ring
+    have hr' : ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ) ≠ 0 := by
+      intro h; exact hr (Quaternion.coe_injective h)
+    have e : hopfLiftPlus x = ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ) * (1 - x * qi) :=
+      (Quaternion.coe_mul_eq_smul _ _).symm
+    have k2 : (1 - x * qi) * qi * (1 - x * qi)⁻¹ = x := by
+      rw [key, mul_assoc, mul_inv_cancel₀ ha, mul_one]
+    rw [e, mul_inv_rev]
+    calc ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ) * (1 - x * qi) * qi *
+          ((1 - x * qi)⁻¹ * ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ)⁻¹)
+        = ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ) * ((1 - x * qi) * qi * (1 - x * qi)⁻¹) *
+          ((‖1-x*qi‖⁻¹ : ℝ) : Quaternion ℝ)⁻¹ := by simp only [mul_assoc]
+      _ = x := by rw [k2, Quaternion.coe_commutes, mul_assoc, mul_inv_cancel₀ hr', mul_one]
+
+theorem conj_qj_imaginary {x : Quaternion ℝ} (h0 : x.re = 0) (h1 : ‖x‖ = 1) :
+    (qj⁻¹ * x * qj).re = 0 ∧ ‖qj⁻¹ * x * qj‖ = 1 := by
+  have hj : qj⁻¹ ≠ 0 := inv_ne_zero (unit_ne_zero norm_qj)
+  have e : qj⁻¹ * x * qj = qj⁻¹ * x * qj⁻¹⁻¹ := by rw [inv_inv]
+  rw [e, re_conj _ _ hj, norm_conj _ _ hj]
+  exact ⟨h0, h1⟩
+
+theorem hopfLiftMinus_spec {x : Quaternion ℝ} (h0 : x.re = 0) (h1 : ‖x‖ = 1) (hx : x ≠ qi) :
+    ‖hopfLiftMinus x‖ = 1 ∧ hopfLiftMinus x * qi * (hopfLiftMinus x)⁻¹ = x := by
+  obtain ⟨h0', h1'⟩ := conj_qj_imaginary h0 h1
+  have hj0 : qj ≠ 0 := unit_ne_zero norm_qj
+  have hx' : qj⁻¹ * x * qj ≠ -qi := by
+    intro h
+    apply hx
+    have : x = qj * (qj⁻¹ * x * qj) * qj⁻¹ := by
+      simp only [mul_assoc, mul_inv_cancel₀ hj0, mul_one, mul_inv_cancel_left₀ hj0]
+    rw [this, h, qj_inv]
+    ext <;> simp
+  obtain ⟨n, c⟩ := hopfLiftPlus_spec h0' h1' hx'
+  refine ⟨by rw [hopfLiftMinus, norm_mul, norm_qj, n, one_mul], ?_⟩
+  rw [hopfLiftMinus, mul_inv_rev, mul_assoc, mul_assoc, ← mul_assoc qi, ← mul_assoc (hopfLiftPlus _),
+    ← mul_assoc (hopfLiftPlus _), c]
+  simp only [mul_assoc, mul_inv_cancel₀ hj0, mul_one, mul_inv_cancel_left₀ hj0]
+
+theorem linkMap_pair {u w : Quaternion ℝ} (hu : ‖u‖ = 1) (hw : ‖w‖ = 1) :
+    linkMap (quaternionPair u (u⁻¹ * w) hu (by rw [norm_mul, norm_inv, hu, hw]; simp)) =
+      (conjQi u hu, ⟨w, hw⟩) := by
+  refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
+  · show leftQuaternion _ * qi * (leftQuaternion _)⁻¹ = u * qi * u⁻¹
+    rw [leftQuaternion_pair]
+  · show leftQuaternion _ * rightQuaternion _ = w
+    rw [leftQuaternion_pair, rightQuaternion_pair, mul_inv_cancel_left₀ (unit_ne_zero hu)]
+
+theorem quaternionLink_surjective : Surjective quaternionLink := by
+  rintro ⟨x, w⟩
+  by_cases hx : x.val = -qi
+  · have hx' : x.val ≠ qi := by
+      rw [hx]; intro h; have := congrArg (·.imI) h; simp at this; linarith
+    obtain ⟨n, c⟩ := hopfLiftMinus_spec x.property.1 x.property.2 hx'
+    refine ⟨Quotient.mk _ (quaternionPair _ ((hopfLiftMinus x.val)⁻¹ * w.val) n
+      (by simp [norm_mul, n, w.property])), ?_⟩
+    rw [quaternionLink_mk, linkMap_pair n w.property]
+    exact Prod.ext (Subtype.ext c) rfl
+  · obtain ⟨n, c⟩ := hopfLiftPlus_spec x.property.1 x.property.2 hx
+    refine ⟨Quotient.mk _ (quaternionPair _ ((hopfLiftPlus x.val)⁻¹ * w.val) n
+      (by simp [norm_mul, n, w.property])), ?_⟩
+    rw [quaternionLink_mk, linkMap_pair n w.property]
+    exact Prod.ext (Subtype.ext c) rfl
+
+end HopfLink
+
+section HopfTopology
+
+theorem contDiff_coeComplex : ContDiff ℝ ∞ (fun z : ℂ => (z : Quaternion ℝ)) :=
+  (LinearMap.toContinuousLinearMap Quaternion.ofComplex.toLinearMap).contDiff
+
+theorem contDiff_leftQuaternion : ContDiff ℝ ∞ leftQuaternion := by
+  unfold leftQuaternion
+  exact (contDiff_coeComplex.comp (contDiff_apply ℝ ℂ (0 : Fin 2))).add
+    (contDiff_const.mul (contDiff_coeComplex.comp (contDiff_apply ℝ ℂ (1 : Fin 2))))
+
+theorem contDiff_rightQuaternion : ContDiff ℝ ∞ rightQuaternion := by
+  unfold rightQuaternion
+  exact (contDiff_coeComplex.comp (contDiff_apply ℝ ℂ (0 : Fin 2))).add
+    ((contDiff_coeComplex.comp (contDiff_apply ℝ ℂ (1 : Fin 2))).mul contDiff_const)
+
+theorem continuous_hermitianNorm : Continuous hermitianNorm := by
+  unfold hermitianNorm
+  fun_prop
+
+theorem unitVector_isCompact : IsCompact {s : Fin 2 → ℂ | hermitianNorm s = 1} := by
+  refine Metric.isCompact_of_isClosed_isBounded (isClosed_eq continuous_hermitianNorm continuous_const) ?_
+  refine (Metric.isBounded_closedBall (x := (0 : Fin 2 → ℂ)) (r := 1)).subset ?_
+  intro s hs
+  rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
+  intro i
+  have h := hermitianNorm_sq s
+  have hs' : hermitianNorm s = 1 := hs
+  rw [hs', Fin.sum_univ_two] at h
+  have h0 := Complex.normSq_nonneg (s 0)
+  have h1 := Complex.normSq_nonneg (s 1)
+  rw [← sq_le_one_iff₀ (norm_nonneg _), Complex.sq_norm]
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · linarith
+  · linarith
+
+instance : CompactSpace UnitVector := isCompact_iff_compactSpace.1 unitVector_isCompact
+
+theorem continuous_linkMap : Continuous linkMap := by
+  have hL : Continuous fun p : UnitVector × UnitVector => leftQuaternion p.1.val :=
+    contDiff_leftQuaternion.continuous.comp (continuous_subtype_val.comp continuous_fst)
+  have hR : Continuous fun p : UnitVector × UnitVector => rightQuaternion p.2.val :=
+    contDiff_rightQuaternion.continuous.comp (continuous_subtype_val.comp continuous_snd)
+  refine Continuous.prodMk (Continuous.subtype_mk ?_ _) (Continuous.subtype_mk (hL.mul hR) _)
+  exact (hL.mul continuous_const).mul (hL.inv₀ fun p => unit_ne_zero (leftQuaternion_unit p.1))
+
+theorem continuous_quaternionLink : Continuous quaternionLink :=
+  continuous_quot_lift _ continuous_linkMap
+
+/-- `quaternionLink` as a homeomorphism. -/
+def quaternionLinkHomeo : SpinorQuotient ≃ₜ ImaginaryUnit × QuaternionUnit :=
+  continuous_quaternionLink.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective quaternionLink ⟨quaternionLink_injective, quaternionLink_surjective⟩)
+
+theorem quaternionLinkHomeo_apply (h : SpinorQuotient) : quaternionLinkHomeo h = quaternionLink h := rfl
+
+end HopfTopology
+
+section SpinorAtlas
+
+/-- A linear identification of `ℝ² × ℝ³` with `ℝ⁵`. -/
+def modelFiveEquiv : (RModel 2 × RModel 3) ≃L[ℝ] RModel 5 :=
+  (LinearEquiv.ofFinrankEq (RModel 2 × RModel 3) (RModel 5) (by simp)).toContinuousLinearEquiv
+
+/-- The product of spheres modelled on `ℝ⁵`. -/
+def sphereProductFiveAtlas : RealAtlas (RModel 5) (ImaginaryUnit × QuaternionUnit) :=
+  letI := sphereProductAtlas.charts
+  ⟨realModelChange modelFiveEquiv, by
+    have := sphereProductAtlas.smooth
+    exact realModelChange_isManifold modelFiveEquiv⟩
+
+/-- The smooth structure of `(S³ × S³)/S¹`, from `S² × S³`. -/
+def spinorQuotientAtlas : RealAtlas (RModel 5) SpinorQuotient :=
+  letI := sphereProductFiveAtlas.charts
+  ⟨ManifoldAtlasTransport.chartedSpace quaternionLinkHomeo.symm, by
+    have := sphereProductFiveAtlas.smooth
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℝ, RModel 5) ∞ quaternionLinkHomeo.symm⟩
+
+theorem quaternionLinkHomeo_smooth :
+    letI := spinorQuotientAtlas.charts
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) ∞ quaternionLinkHomeo ∧
+    ContMDiff 𝓘(ℝ,RModel 2 × RModel 3) 𝓘(ℝ,RModel 5) ∞ quaternionLinkHomeo.symm := by
+  let := sphereProductAtlas.charts
+  let := sphereProductFiveAtlas.charts
+  let := spinorQuotientAtlas.charts
+  have h := transport_real_smooth (E := RModel 5) quaternionLinkHomeo.symm
+  refine ⟨fun x => ?_, fun y => ?_⟩
+  · exact (realModelChange_target_iff (M := ImaginaryUnit × QuaternionUnit) modelFiveEquiv).2 (h.2 x)
+  · exact (realModelChange_source_iff (M := ImaginaryUnit × QuaternionUnit) modelFiveEquiv).2 (h.1 y)
+
+theorem quaternionLink_spec :
+    letI := spinorQuotientAtlas.charts
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) ∞ quaternionLink ∧
+    ∀ p : UnitVector × UnitVector,
+      let u := leftQuaternion p.1.val
+      let v := rightQuaternion p.2.val
+      ((quaternionLink (Quotient.mk oppositeWeightSetoid p)).1.val,
+       (quaternionLink (Quotient.mk oppositeWeightSetoid p)).2.val) = (u*qi*u⁻¹,u*v) :=
+  ⟨quaternionLinkHomeo_smooth.1, fun _ => rfl⟩
+
+/-- The inverse of `quaternionLink`. -/
+def quaternionLinkInverse : ImaginaryUnit × QuaternionUnit → SpinorQuotient := quaternionLinkHomeo.symm
+
+theorem quaternionLinkInverse_spec :
+    letI := spinorQuotientAtlas.charts
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 2 × RModel 3) 𝓘(ℝ,RModel 5) ∞ quaternionLinkInverse ∧
+    LeftInverse quaternionLinkInverse quaternionLink ∧ RightInverse quaternionLinkInverse quaternionLink ∧
+    ∀ y : ImaginaryUnit × QuaternionUnit,
+      (y.1.val ≠ -qi → ∃ hu : ‖hopfLiftPlus y.1.val‖ = 1,
+        ∃ hv : ‖(hopfLiftPlus y.1.val)⁻¹*y.2.val‖ = 1,
+        quaternionLinkInverse y = Quotient.mk oppositeWeightSetoid
+          (quaternionPair (hopfLiftPlus y.1.val) ((hopfLiftPlus y.1.val)⁻¹*y.2.val) hu hv)) ∧
+      (y.1.val ≠ qi → ∃ hu : ‖hopfLiftMinus y.1.val‖ = 1,
+        ∃ hv : ‖(hopfLiftMinus y.1.val)⁻¹*y.2.val‖ = 1,
+        quaternionLinkInverse y = Quotient.mk oppositeWeightSetoid
+          (quaternionPair (hopfLiftMinus y.1.val) ((hopfLiftMinus y.1.val)⁻¹*y.2.val) hu hv)) := by
+  refine ⟨quaternionLinkHomeo_smooth.2, quaternionLinkHomeo.symm_apply_apply,
+    quaternionLinkHomeo.apply_symm_apply, fun y => ⟨fun hy => ?_, fun hy => ?_⟩⟩
+  · obtain ⟨n, c⟩ := hopfLiftPlus_spec y.1.property.1 y.1.property.2 hy
+    refine ⟨n, by simp [norm_mul, n, y.2.property], ?_⟩
+    apply quaternionLinkHomeo.injective
+    rw [quaternionLinkInverse, quaternionLinkHomeo.apply_symm_apply, quaternionLinkHomeo_apply,
+      quaternionLink_mk, linkMap_pair n y.2.property]
+    exact Prod.ext (Subtype.ext c.symm) rfl
+  · obtain ⟨n, c⟩ := hopfLiftMinus_spec y.1.property.1 y.1.property.2 hy
+    refine ⟨n, by simp [norm_mul, n, y.2.property], ?_⟩
+    apply quaternionLinkHomeo.injective
+    rw [quaternionLinkInverse, quaternionLinkHomeo.apply_symm_apply, quaternionLinkHomeo_apply,
+      quaternionLink_mk, linkMap_pair n y.2.property]
+    exact Prod.ext (Subtype.ext c.symm) rfl
+
+end SpinorAtlas
+
+section Slices
+
+open Quaternion
+
+attribute [local simp] Quaternion.re_mul Quaternion.imI_mul Quaternion.imJ_mul Quaternion.imK_mul
+
+theorem unit_inv_eq_star {u : Quaternion ℝ} (hu : ‖u‖ = 1) : u⁻¹ = star u := by
+  have h : u * star u = 1 := by
+    rw [Quaternion.self_mul_star, Quaternion.normSq_eq_norm_mul_self, hu, mul_one]; rfl
+  exact (eq_inv_of_mul_eq_one_right h).symm
+
+theorem conjQi_imI (s : UnitVector) :
+    (conjQi (leftQuaternion s.val) (leftQuaternion_unit s)).val.imI =
+      Complex.normSq (s.val 0) - Complex.normSq (s.val 1) := by
+  show (leftQuaternion s.val * qi * (leftQuaternion s.val)⁻¹).imI = _
+  rw [unit_inv_eq_star (leftQuaternion_unit s)]
+  obtain ⟨a1, a2, a3, a4⟩ := leftQuaternion_comps s.val
+  simp only [Quaternion.imI_mul, Quaternion.re_mul, Quaternion.imJ_mul, Quaternion.imK_mul,
+    Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star, Quaternion.imK_star, a1, a2, a3, a4,
+    qi_re, qi_imI, qi_imJ, qi_imK, Complex.normSq_apply]
+  ring
+
+theorem normSq_sum (s : UnitVector) : Complex.normSq (s.val 0) + Complex.normSq (s.val 1) = 1 := by
+  have h := hermitianNorm_sq s.val
+  rw [s.property, Fin.sum_univ_two] at h
+  linarith
+
+theorem imaginary_eq_neg_qi_iff (x : ImaginaryUnit) : x.val = -qi ↔ x.val.imI = -1 := by
+  constructor
+  · intro h; rw [h]; simp
+  · intro h
+    have hn := quaternion_norm_sq x.val
+    rw [x.property.2, x.property.1, h] at hn
+    have hJ : x.val.imJ = 0 := by nlinarith [sq_nonneg x.val.imJ, sq_nonneg x.val.imK]
+    have hK : x.val.imK = 0 := by nlinarith [sq_nonneg x.val.imJ, sq_nonneg x.val.imK]
+    ext <;> simp [x.property.1, h, hJ, hK]
+
+theorem imaginary_eq_qi_iff (x : ImaginaryUnit) : x.val = qi ↔ x.val.imI = 1 := by
+  constructor
+  · intro h; rw [h]; simp
+  · intro h
+    have hn := quaternion_norm_sq x.val
+    rw [x.property.2, x.property.1, h] at hn
+    have hJ : x.val.imJ = 0 := by nlinarith [sq_nonneg x.val.imJ, sq_nonneg x.val.imK]
+    have hK : x.val.imK = 0 := by nlinarith [sq_nonneg x.val.imJ, sq_nonneg x.val.imK]
+    ext <;> simp [x.property.1, h, hJ, hK]
+
+/-- The pole avoided by the `i`-th slice. -/
+def slicePole (i : Fin 2) : Quaternion ℝ := if i = 0 then -qi else qi
+
+theorem linkMap_ne_pole_iff (i : Fin 2) (p : UnitVector × UnitVector) :
+    (linkMap p).1.val ≠ slicePole i ↔ p.1.val i ≠ 0 := by
+  have hs := normSq_sum p.1
+  have hI : (linkMap p).1.val.imI = _ := conjQi_imI p.1
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · rw [show slicePole 0 = -qi from rfl, Ne, imaginary_eq_neg_qi_iff]
+    rw [hI, Ne, ← Complex.normSq_eq_zero]
+    constructor <;> intro h h' <;> apply h <;> linarith
+  · rw [show slicePole 1 = qi from rfl, Ne, imaginary_eq_qi_iff]
+    rw [hI, Ne, ← Complex.normSq_eq_zero]
+    constructor <;> intro h h' <;> apply h <;> linarith
+
+/-- Pairs whose `i`-th first coordinate is a positive real number. -/
+abbrev PositiveSlice (i : Fin 2) := {p : UnitVector × UnitVector // (p.1.val i).im = 0 ∧ 0 < (p.1.val i).re}
+
+/-- The slice in the quotient. -/
+def sliceInclusion (i : Fin 2) (p : PositiveSlice i) : SpinorQuotient := Quotient.mk _ p.val
+
+/-- The phase normalising the `i`-th coordinate. -/
+def slicePhase (z : ℂ) : ℂ := star z / (‖z‖ : ℂ)
+
+theorem norm_slicePhase {z : ℂ} (hz : z ≠ 0) : ‖slicePhase z‖ = 1 := by
+  simp [slicePhase, hz]
+
+theorem slicePhase_mul {z : ℂ} (hz : z ≠ 0) : slicePhase z * z = (‖z‖ : ℂ) := by
+  have hn : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 hz)
+  rw [slicePhase, div_mul_eq_mul_div, Complex.star_def, Complex.conj_mul', sq, mul_div_assoc,
+    div_self hn, mul_one]
+
+/-- Normalising a pair into the `i`-th slice. -/
+def normalizeSlice (i : Fin 2) (p : UnitVector × UnitVector) (h : p.1.val i ≠ 0) : PositiveSlice i :=
+  ⟨(⟨slicePhase (p.1.val i) • p.1.val, by rw [hermitianNorm_smul, norm_slicePhase h, p.1.property, one_mul]⟩,
+    ⟨(slicePhase (p.1.val i))⁻¹ • p.2.val, by
+      rw [hermitianNorm_smul, norm_inv, norm_slicePhase h, p.2.property, inv_one, one_mul]⟩), by
+    show ((slicePhase (p.1.val i) • p.1.val) i).im = 0 ∧ 0 < ((slicePhase (p.1.val i) • p.1.val) i).re
+    rw [Pi.smul_apply, smul_eq_mul, slicePhase_mul h]
+    simp [h]⟩
+
+theorem normalizeSlice_rel (i : Fin 2) (p : UnitVector × UnitVector) (h : p.1.val i ≠ 0) :
+    oppositeWeightSetoid p (normalizeSlice i p h).val :=
+  ⟨slicePhase (p.1.val i), norm_slicePhase h, rfl, rfl⟩
+
+theorem mem_range_sliceInclusion_iff (i : Fin 2) (z : SpinorQuotient) :
+    z ∈ range (sliceInclusion i) ↔ (quaternionLink z).1.val ≠ slicePole i := by
+  induction z using Quotient.inductionOn with | h p => ?_
+  rw [quaternionLink_mk, linkMap_ne_pole_iff]
+  constructor
+  · rintro ⟨q, hq⟩
+    have hq' : quaternionLink (sliceInclusion i q) = quaternionLink (Quotient.mk _ p) := by rw [hq]
+    rw [sliceInclusion, quaternionLink_mk, quaternionLink_mk] at hq'
+    rw [← linkMap_ne_pole_iff, ← hq', linkMap_ne_pole_iff]
+    intro h0; have := q.property.2; rw [h0] at this; simp at this
+  · intro h
+    exact ⟨normalizeSlice i p h, (Quotient.sound (normalizeSlice_rel i p h)).symm⟩
+
+/-- The open image of a slice. -/
+def sliceOpen (i : Fin 2) : TopologicalSpace.Opens SpinorQuotient := ⟨range (sliceInclusion i),by
+  have : range (sliceInclusion i) = quaternionLink ⁻¹' {y | y.1.val ≠ slicePole i} := by
+    ext z; exact mem_range_sliceInclusion_iff i z
+  rw [this]
+  exact (isOpen_ne.preimage (continuous_subtype_val.comp continuous_fst)).preimage
+    continuous_quaternionLink⟩
+
+theorem sliceCover : (⋃ i : Fin 2, (sliceOpen i : Set SpinorQuotient)) = univ := by
+  refine eq_univ_of_forall fun z => ?_
+  induction z using Quotient.inductionOn with | h p => ?_
+  have : p.1.val 0 ≠ 0 ∨ p.1.val 1 ≠ 0 := by
+    by_contra hc; push Not at hc
+    have := normSq_sum p.1
+    rw [hc.1, hc.2] at this; simp at this
+  rcases this with h | h
+  · exact mem_iUnion.2 ⟨0, normalizeSlice 0 p h, (Quotient.sound (normalizeSlice_rel 0 p h)).symm⟩
+  · exact mem_iUnion.2 ⟨1, normalizeSlice 1 p h, (Quotient.sound (normalizeSlice_rel 1 p h)).symm⟩
+
+theorem sliceInclusion_injective (i : Fin 2) : Injective (sliceInclusion i) := by
+  intro p q h
+  obtain ⟨t, ht, h1, h2⟩ := Quotient.exact h
+  have hpi := p.property
+  have hqi := q.property
+  have hti : q.val.1.val i = t * p.val.1.val i := by rw [h1]; rfl
+  have hp0 : p.val.1.val i ≠ 0 := by intro h0; rw [h0] at hpi; simp at hpi
+  have hpr : p.val.1.val i = ((p.val.1.val i).re : ℂ) := Complex.ext rfl (by simp [hpi.1])
+  have hqr : q.val.1.val i = ((q.val.1.val i).re : ℂ) := Complex.ext rfl (by simp [hqi.1])
+  have htr : t = (((q.val.1.val i).re / (p.val.1.val i).re : ℝ) : ℂ) := by
+    rw [eq_div_of_mul_eq hp0 hti.symm, Complex.ofReal_div, ← hpr, ← hqr]
+  have ht1 : t = 1 := by
+    rw [htr] at ht ⊢
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (div_pos hqi.2 hpi.2)] at ht
+    rw [ht]; simp
+  subst ht1
+  apply Subtype.ext
+  refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
+  · rw [h1, one_smul]
+  · rw [h2, inv_one, one_smul]
+
+end Slices
+
+section QuaternionSmooth
+
+/-- The Hopf lift used on the `i`-th slice. -/
+def sliceLift (i : Fin 2) (x : Quaternion ℝ) : Quaternion ℝ := if i = 0 then hopfLiftPlus x else hopfLiftMinus x
+
+theorem contDiff_qre : ContDiff ℝ ∞ (fun u : Quaternion ℝ => u.re) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 4)).contDiff.comp Quaternion.linearIsometryEquivTuple.contDiff
+
+theorem contDiff_qimI : ContDiff ℝ ∞ (fun u : Quaternion ℝ => u.imI) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 4)).contDiff.comp Quaternion.linearIsometryEquivTuple.contDiff
+
+theorem contDiff_qimJ : ContDiff ℝ ∞ (fun u : Quaternion ℝ => u.imJ) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).contDiff.comp Quaternion.linearIsometryEquivTuple.contDiff
+
+theorem contDiff_qimK : ContDiff ℝ ∞ (fun u : Quaternion ℝ => u.imK) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).contDiff.comp Quaternion.linearIsometryEquivTuple.contDiff
+
+theorem contDiff_complex_mk {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {f g : X → ℝ}
+    (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) : ContDiff ℝ ∞ fun x => (⟨f x, g x⟩ : ℂ) :=
+  Complex.equivRealProdCLM.symm.contDiff.comp (hf.prodMk hg)
+
+theorem contDiffAt_complex_mk {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {f g : X → ℝ} {x : X}
+    (hf : ContDiffAt ℝ ∞ f x) (hg : ContDiffAt ℝ ∞ g x) : ContDiffAt ℝ ∞ (fun x => (⟨f x, g x⟩ : ℂ)) x :=
+  Complex.equivRealProdCLM.symm.contDiff.contDiffAt.comp x (hf.prodMk hg)
+
+/-- The first vector of a quaternion. -/
+def leftVec (u : Quaternion ℝ) : Fin 2 → ℂ := ![⟨u.re,u.imI⟩,⟨u.imJ,-u.imK⟩]
+
+/-- The second vector of a quaternion. -/
+def rightVec (v : Quaternion ℝ) : Fin 2 → ℂ := ![⟨v.re,v.imI⟩,⟨v.imJ,v.imK⟩]
+
+@[simp] theorem leftVec_zero_re (u : Quaternion ℝ) : (leftVec u 0).re = u.re := rfl
+@[simp] theorem leftVec_zero_im (u : Quaternion ℝ) : (leftVec u 0).im = u.imI := rfl
+@[simp] theorem leftVec_one_re (u : Quaternion ℝ) : (leftVec u 1).re = u.imJ := rfl
+@[simp] theorem leftVec_one_im (u : Quaternion ℝ) : (leftVec u 1).im = -u.imK := rfl
+
+theorem sliceLift_zero : sliceLift 0 = hopfLiftPlus := funext fun _ => if_pos rfl
+theorem sliceLift_one : sliceLift 1 = hopfLiftMinus := funext fun _ => if_neg (by decide)
+
+theorem contDiff_leftVec : ContDiff ℝ ∞ leftVec := by
+  refine contDiff_pi.2 fun k => ?_
+  obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
+  · exact contDiff_complex_mk contDiff_qre contDiff_qimI
+  · exact contDiff_complex_mk contDiff_qimJ contDiff_qimK.neg
+
+theorem contDiff_rightVec : ContDiff ℝ ∞ rightVec := by
+  refine contDiff_pi.2 fun k => ?_
+  obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
+  · exact contDiff_complex_mk contDiff_qre contDiff_qimI
+  · exact contDiff_complex_mk contDiff_qimJ contDiff_qimK
+
+theorem quaternionPair_val (u v : Quaternion ℝ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
+    (quaternionPair u v hu hv).1.val = leftVec u ∧ (quaternionPair u v hu hv).2.val = rightVec v :=
+  ⟨rfl, rfl⟩
+
+theorem contDiffAt_qinv {x : Quaternion ℝ} (hx : x ≠ 0) : ContDiffAt ℝ ∞ (fun y : Quaternion ℝ => y⁻¹) x := by
+  have h := contDiffAt_ringInverse ℝ (n := ∞) (Units.mk0 x hx)
+  rw [Ring.inverse_eq_inv'] at h
+  exact h
+
+theorem contDiffAt_hopfLiftPlus {x : Quaternion ℝ} (hx : 1 - x * qi ≠ 0) :
+    ContDiffAt ℝ ∞ hopfLiftPlus x := by
+  have hl : ContDiff ℝ ∞ (fun x : Quaternion ℝ => 1 - x * qi) := contDiff_const.sub (contDiff_id.mul contDiff_const)
+  have hn : ContDiffAt ℝ ∞ (fun x : Quaternion ℝ => ‖1 - x * qi‖) x :=
+    (contDiffAt_norm ℝ hx).comp x hl.contDiffAt
+  exact (hn.inv (norm_ne_zero_iff.2 hx)).smul hl.contDiffAt
+
+theorem contDiffAt_hopfLiftMinus {x : Quaternion ℝ} (hx : 1 - (qj⁻¹ * x * qj) * qi ≠ 0) :
+    ContDiffAt ℝ ∞ hopfLiftMinus x := by
+  have hc : ContDiff ℝ ∞ (fun x : Quaternion ℝ => qj⁻¹ * x * qj) := (contDiff_const.mul contDiff_id).mul contDiff_const
+  have h2 : ContDiffAt ℝ ∞ (hopfLiftPlus ∘ fun x => qj⁻¹ * x * qj) x :=
+    (contDiffAt_hopfLiftPlus hx).comp x hc.contDiffAt
+  exact contDiffAt_const.mul h2
+
+end QuaternionSmooth
+
+section SliceHomeo
+
+open Quaternion
+
+attribute [local simp] Quaternion.re_mul Quaternion.imI_mul Quaternion.imJ_mul Quaternion.imK_mul
+
+
+theorem imI_gt_neg_one (x : ImaginaryUnit) (hx : x.val ≠ -qi) : -1 < x.val.imI := by
+  have hn := quaternion_norm_sq x.val
+  rw [x.property.2, x.property.1] at hn
+  have h1 : x.val.imI ≠ -1 := fun h => hx ((imaginary_eq_neg_qi_iff x).2 h)
+  have h2 : -1 ≤ x.val.imI := by nlinarith [sq_nonneg x.val.imJ, sq_nonneg x.val.imK, sq_nonneg (x.val.imI + 1)]
+  exact lt_of_le_of_ne h2 (Ne.symm h1)
+
+theorem hopfLiftPlus_comps (x : ImaginaryUnit) (hx : x.val ≠ -qi) :
+    (hopfLiftPlus x.val).imI = 0 ∧ 0 < (hopfLiftPlus x.val).re := by
+  have hr : 0 < (‖1 - x.val * qi‖⁻¹ : ℝ) :=
+    inv_pos.2 (norm_pos_iff.2 (one_sub_mul_qi_ne_zero hx))
+  have h0 := x.property.1
+  have hI := imI_gt_neg_one x hx
+  refine ⟨?_, ?_⟩
+  · simp [hopfLiftPlus, h0]
+  · simp only [hopfLiftPlus, Quaternion.re_smul, smul_eq_mul, Quaternion.re_sub, Quaternion.re_one,
+      Quaternion.re_mul, qi_re, qi_imI, qi_imJ, qi_imK]
+    apply mul_pos hr; linarith
+
+theorem sliceLift_spec (i : Fin 2) (x : ImaginaryUnit) (hx : x.val ≠ slicePole i) :
+    ‖sliceLift i x.val‖ = 1 ∧ sliceLift i x.val * qi * (sliceLift i x.val)⁻¹ = x.val ∧
+      ((leftVec (sliceLift i x.val)) i).im = 0 ∧ 0 < ((leftVec (sliceLift i x.val)) i).re := by
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · have hx' : x.val ≠ -qi := hx
+    obtain ⟨n, c⟩ := hopfLiftPlus_spec x.property.1 x.property.2 hx'
+    obtain ⟨c1, c2⟩ := hopfLiftPlus_comps x hx'
+    rw [sliceLift_zero]
+    exact ⟨n, c, by simpa using c1, by simpa using c2⟩
+  · have hx' : x.val ≠ qi := hx
+    obtain ⟨n, c⟩ := hopfLiftMinus_spec x.property.1 x.property.2 hx'
+    obtain ⟨h0', h1'⟩ := conj_qj_imaginary x.property.1 x.property.2
+    let x' : ImaginaryUnit := ⟨qj⁻¹ * x.val * qj, h0', h1'⟩
+    have hj0 : qj ≠ 0 := unit_ne_zero norm_qj
+    have hx'' : x'.val ≠ -qi := by
+      intro h
+      apply hx'
+      have : x.val = qj * x'.val * qj⁻¹ := by
+        show x.val = qj * (qj⁻¹ * x.val * qj) * qj⁻¹
+        simp only [mul_assoc, mul_inv_cancel₀ hj0, mul_one, mul_inv_cancel_left₀ hj0]
+      rw [this, h, qj_inv]
+      ext <;> simp
+    obtain ⟨c1, c2⟩ := hopfLiftPlus_comps x' hx''
+    rw [sliceLift_one]
+    refine ⟨n, c, ?_, ?_⟩
+    · have : (hopfLiftPlus (qj⁻¹ * x.val * qj)).imI = 0 := c1
+      simp [hopfLiftMinus, this]
+    · have : 0 < (hopfLiftPlus (qj⁻¹ * x.val * qj)).re := c2
+      simpa [hopfLiftMinus] using this
+
+/-- The point of the `i`-th slice over a point of `S² × S³` off the pole. -/
+def sliceSection (i : Fin 2) (y : ImaginaryUnit × QuaternionUnit) (hy : y.1.val ≠ slicePole i) :
+    PositiveSlice i :=
+  ⟨quaternionPair (sliceLift i y.1.val) ((sliceLift i y.1.val)⁻¹ * y.2.val) (sliceLift_spec i y.1 hy).1
+    (by simp [norm_mul, (sliceLift_spec i y.1 hy).1, y.2.property]),
+    (sliceLift_spec i y.1 hy).2.2⟩
+
+theorem quaternionLink_sliceSection (i : Fin 2) (y : ImaginaryUnit × QuaternionUnit)
+    (hy : y.1.val ≠ slicePole i) :
+    quaternionLink (sliceInclusion i (sliceSection i y hy)) = y := by
+  rw [sliceInclusion, quaternionLink_mk]
+  refine (linkMap_pair (sliceLift_spec i y.1 hy).1 y.2.property).trans ?_
+  exact Prod.ext (Subtype.ext (sliceLift_spec i y.1 hy).2.1) rfl
+
+theorem contDiffAt_sliceLift (i : Fin 2) {x : Quaternion ℝ} (hx : x ≠ slicePole i) (_h0 : x.re = 0)
+    (_h1 : ‖x‖ = 1) : ContDiffAt ℝ ∞ (sliceLift i) x := by
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · rw [sliceLift_zero]; exact contDiffAt_hopfLiftPlus (one_sub_mul_qi_ne_zero hx)
+  · have hx' : x ≠ qi := hx
+    have hj0 : qj ≠ 0 := unit_ne_zero norm_qj
+    have hx'' : qj⁻¹ * x * qj ≠ -qi := by
+      intro h
+      apply hx'
+      have : x = qj * (qj⁻¹ * x * qj) * qj⁻¹ := by
+        simp only [mul_assoc, mul_inv_cancel₀ hj0, mul_one, mul_inv_cancel_left₀ hj0]
+      rw [this, h, qj_inv]
+      ext <;> simp
+    rw [sliceLift_one]; exact contDiffAt_hopfLiftMinus (one_sub_mul_qi_ne_zero hx'')
+
+theorem continuous_sliceLift (i : Fin 2) :
+    ContinuousOn (sliceLift i) {x | x ≠ slicePole i ∧ x.re = 0 ∧ ‖x‖ = 1} := fun _ hx =>
+  (contDiffAt_sliceLift i hx.1 hx.2.1 hx.2.2).continuousAt.continuousWithinAt
+
+/-- A slice is homeomorphic to its open image. -/
+def sliceHomeo (i : Fin 2) : PositiveSlice i ≃ₜ sliceOpen i where
+  toFun p := ⟨sliceInclusion i p, p, rfl⟩
+  invFun z := sliceSection i (quaternionLink z.val) ((mem_range_sliceInclusion_iff i z.val).1 z.property)
+  left_inv p := by
+    apply sliceInclusion_injective i
+    apply quaternionLink_injective
+    rw [quaternionLink_sliceSection]
+  right_inv z := by
+    apply Subtype.ext
+    apply quaternionLink_injective
+    exact quaternionLink_sliceSection i _ _
+  continuous_toFun := Continuous.subtype_mk (continuous_quotient_mk'.comp continuous_subtype_val) _
+  continuous_invFun := by
+    have hq : Continuous fun z : sliceOpen i => quaternionLink z.val :=
+      continuous_quaternionLink.comp continuous_subtype_val
+    have hx : Continuous fun z : sliceOpen i => (quaternionLink z.val).1.val :=
+      continuous_subtype_val.comp (continuous_fst.comp hq)
+    have hw : Continuous fun z : sliceOpen i => (quaternionLink z.val).2.val :=
+      continuous_subtype_val.comp (continuous_snd.comp hq)
+    have hu : Continuous fun z : sliceOpen i => sliceLift i (quaternionLink z.val).1.val := by
+      refine (continuous_sliceLift i).comp_continuous hx fun z => ?_
+      exact ⟨(mem_range_sliceInclusion_iff i z.val).1 z.property, (quaternionLink z.val).1.property⟩
+    have hu0 : ∀ z : sliceOpen i, sliceLift i (quaternionLink z.val).1.val ≠ 0 := fun z =>
+      unit_ne_zero (sliceLift_spec i _ ((mem_range_sliceInclusion_iff i z.val).1 z.property)).1
+    refine Continuous.subtype_mk (Continuous.prodMk (Continuous.subtype_mk ?_ _)
+      (Continuous.subtype_mk ?_ _)) _
+    · exact contDiff_leftVec.continuous.comp hu
+    · exact contDiff_rightVec.continuous.comp ((hu.inv₀ hu0).mul hw)
+
+/-- The smooth structure of a slice, from its open image. -/
+def positiveSliceAtlas (i : Fin 2) : RealAtlas (RModel 5) (PositiveSlice i) :=
+  letI := spinorQuotientAtlas.charts
+  ⟨ManifoldAtlasTransport.chartedSpace (sliceHomeo i).symm, by
+    have := spinorQuotientAtlas.smooth
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℝ, RModel 5) ∞ (sliceHomeo i).symm⟩
+
+theorem sliceHomeo_smooth (i : Fin 2) :
+    letI := (positiveSliceAtlas i).charts
+    letI := spinorQuotientAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) ∞ (sliceHomeo i) ∧
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) ∞ (sliceHomeo i).symm := by
+  let := spinorQuotientAtlas.charts
+  have h := transport_real_smooth (E := RModel 5) (sliceHomeo i).symm
+  exact ⟨h.2, h.1⟩
+
+/-- A slice is diffeomorphic to its open image. -/
+def sliceDiffeomorph (i : Fin 2) :
+    letI := (positiveSliceAtlas i).charts
+    letI := spinorQuotientAtlas.charts
+    {e : Diffeomorph 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) (PositiveSlice i) (sliceOpen i) ∞ //
+      ∀ p, (e p).val = Quotient.mk oppositeWeightSetoid p.val} :=
+  letI := (positiveSliceAtlas i).charts
+  letI := spinorQuotientAtlas.charts
+  ⟨{ toEquiv := (sliceHomeo i).toEquiv
+     contMDiff_toFun := (sliceHomeo_smooth i).1
+     contMDiff_invFun := (sliceHomeo_smooth i).2 }, fun _ => rfl⟩
+
+end SliceHomeo
+
+section LinkFactor
+
+open Quaternion
+
+/-- The unit matrices of the node. -/
+abbrev Link := {A : Node // ‖A.val‖ = 1}
+
+theorem link_ne_zero (x : Link) : x.val.val ≠ 0 := by
+  intro h; have := x.property; rw [h, norm_zero] at this; exact zero_ne_one this
+
+/-- The link inside the smooth part of the node. -/
+def linkInclusion (x : Link) : nodePuncture := ⟨x.val,link_ne_zero x⟩
+
+theorem outer_det (s l : Fin 2 → ℂ) : (outer s l).det = 0 := by
+  rw [Matrix.det_fin_two]; simp only [outer]; ring
+
+/-- The unit matrix `s lᵀ` of a pair of unit vectors. -/
+def outerLink (p : UnitVector × UnitVector) : Link :=
+  ⟨⟨outer p.1.val p.2.val, outer_det _ _⟩, by rw [outer_frobeniusNorm, p.1.property, p.2.property, one_mul]⟩
+
+theorem outer_smul (t : ℂ) (ht : t ≠ 0) (s l : Fin 2 → ℂ) : outer (t • s) (t⁻¹ • l) = outer s l := by
+  funext a b
+  simp only [outer, Pi.smul_apply, smul_eq_mul]
+  field_simp
+
+theorem outerLink_respects (p q : UnitVector × UnitVector) (h : oppositeWeightSetoid p q) :
+    outerLink p = outerLink q := by
+  obtain ⟨t, ht, h1, h2⟩ := h
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht
+  apply Subtype.ext; apply Subtype.ext
+  show outer p.1.val p.2.val = outer q.1.val q.2.val
+  rw [h1, h2, outer_smul t ht0]
+
+/-- The matrix of a point of the quotient. -/
+def linkOfSpinor (h : SpinorQuotient) : Link := Quotient.lift outerLink outerLink_respects h
+
+theorem conj_mul_coeComplex (u : Quaternion ℝ) {c : ℂ} (hc : c ≠ 0) :
+    (u * c) * qi * (u * c)⁻¹ = u * qi * u⁻¹ := by
+  have ht0 : (c : Quaternion ℝ) ≠ 0 := by
+    intro h0; rw [← norm_eq_zero, norm_coeComplex, norm_eq_zero] at h0; exact hc h0
+  rw [mul_inv_rev, qi_eq]
+  have hcomm : (c : Quaternion ℝ) * (Complex.I : Quaternion ℝ) = (Complex.I : Quaternion ℝ) * c :=
+    coeComplex_commute _ _
+  calc u * ↑c * ↑Complex.I * ((↑c)⁻¹ * u⁻¹) = u * (↑c * ↑Complex.I) * ((↑c)⁻¹ * u⁻¹) := by
+        simp only [mul_assoc]
+    _ = u * (↑Complex.I * ↑c) * ((↑c)⁻¹ * u⁻¹) := by rw [hcomm]
+    _ = u * ↑Complex.I * u⁻¹ := by simp only [mul_assoc, mul_inv_cancel_left₀ ht0]
+
+/-- The retraction `A ↦ (u i u⁻¹, u v)` read off from the `j`-th column and the `i`-th row. -/
+def linkRetraction (i j : Fin 2) (A : Fin 2 → Fin 2 → ℂ) : Quaternion ℝ × Quaternion ℝ :=
+  (leftQuaternion (fun k => A k j) * qi * (leftQuaternion (fun k => A k j))⁻¹,
+    leftQuaternion (fun k => A k j) * rightQuaternion (fun k => A i k / A i j))
+
+theorem linkRetraction_outer (i j : Fin 2) (p : UnitVector × UnitVector)
+    (h : outer p.1.val p.2.val i j ≠ 0) :
+    linkRetraction i j (outer p.1.val p.2.val) = ((linkMap p).1.val, (linkMap p).2.val) := by
+  have hs : p.1.val i ≠ 0 := left_ne_zero_of_mul h
+  have hl : p.2.val j ≠ 0 := right_ne_zero_of_mul h
+  have hcol : (fun k => outer p.1.val p.2.val k j) = p.2.val j • p.1.val := by
+    funext k; simp [outer, mul_comm]
+  have hrow : (fun k => outer p.1.val p.2.val i k / outer p.1.val p.2.val i j) = (p.2.val j)⁻¹ • p.2.val := by
+    funext k; simp only [outer, Pi.smul_apply, smul_eq_mul]; field_simp
+  have hl0 : (p.2.val j : Quaternion ℝ) ≠ 0 := by
+    intro h0; rw [← norm_eq_zero, norm_coeComplex, norm_eq_zero] at h0; exact hl h0
+  simp only [linkRetraction, hcol, hrow, leftQuaternion_smul, rightQuaternion_smul, coeComplex_inv]
+  refine Prod.ext (conj_mul_coeComplex _ hl) ?_
+  show leftQuaternion p.1.val * ↑(p.2.val j) * ((↑(p.2.val j))⁻¹ * rightQuaternion p.2.val) =
+    leftQuaternion p.1.val * rightQuaternion p.2.val
+  rw [mul_assoc, mul_inv_cancel_left₀ hl0]
+
+theorem exists_matEntry_ne_zero {A : Mat} (h : A ≠ 0) : ∃ i j, A i j ≠ 0 := by
+  by_contra hc; push Not at hc
+  exact h (funext fun i => funext fun j => hc i j)
+
+theorem linkOfSpinor_injective : Injective linkOfSpinor := by
+  intro a b hab
+  induction a using Quotient.inductionOn with | h p => ?_
+  induction b using Quotient.inductionOn with | h q => ?_
+  have hm : outer p.1.val p.2.val = outer q.1.val q.2.val :=
+    congrArg (fun x : Link => x.val.val) hab
+  obtain ⟨i, j, hij⟩ := exists_matEntry_ne_zero (link_ne_zero (outerLink p))
+  have hij' : outer q.1.val q.2.val i j ≠ 0 := by rw [← hm]; exact hij
+  have e := (linkRetraction_outer i j p hij).symm.trans ((congrArg (linkRetraction i j) hm).trans
+    (linkRetraction_outer i j q hij'))
+  apply quaternionLink_injective
+  rw [quaternionLink_mk, quaternionLink_mk]
+  exact Prod.ext (Subtype.ext (congrArg Prod.fst e)) (Subtype.ext (congrArg Prod.snd e))
+
+theorem rank_one_entry {A : Mat} (hA : A.det = 0) (i j k m : Fin 2) :
+    A k m * A i j = A k j * A i m := by
+  rw [Matrix.det_fin_two] at hA
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases m <;> simp <;>
+    first | ring1 | linear_combination hA | linear_combination -hA
+
+theorem sum_star_outer {s : Fin 2 → ℂ} (hs : hermitianNorm s = 1) (w : Fin 2 → ℂ) :
+    (fun k => ∑ l, star (s l) * outer s w l k) = w := by
+  have h := hermitianNorm_sq s
+  rw [hs, Fin.sum_univ_two] at h
+  have h' : star (s 0) * s 0 + star (s 1) * s 1 = 1 := by
+    have e : ∀ z : ℂ, star z * z = ((Complex.normSq z : ℝ) : ℂ) := fun z => by
+      rw [mul_comm]; exact Complex.mul_conj z
+    rw [e, e]
+    exact_mod_cast (by linarith : Complex.normSq (s 0) + Complex.normSq (s 1) = 1)
+  funext k
+  simp only [outer, Fin.sum_univ_two]
+  linear_combination (w k) * h'
+
+theorem normalizedFactor_vector (A : Link) (i j : Fin 2) (h : A.val.val i j ≠ 0) :
+    let v : Fin 2 → ℂ := fun k => A.val.val k j
+    let s : Fin 2 → ℂ := fun k => star (A.val.val i j) / (‖A.val.val i j‖ : ℂ) * v k / (hermitianNorm v : ℂ)
+    hermitianNorm s = 1 ∧ A.val.val = outer s (fun k => ∑ l, star (s l) * A.val.val l k) := by
+  intro v s
+  have hv0 : hermitianNorm v ≠ 0 := by
+    intro h0
+    have h2 := hermitianNorm_sq v
+    rw [h0, Fin.sum_univ_two] at h2
+    have := Complex.normSq_nonneg (v 0)
+    have := Complex.normSq_nonneg (v 1)
+    have hvi : Complex.normSq (v i) = 0 := by
+      obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+      · linarith
+      · linarith
+    exact h (Complex.normSq_eq_zero.1 hvi)
+  set c : ℂ := star (A.val.val i j) / (‖A.val.val i j‖ : ℂ) / (hermitianNorm v : ℂ)
+  have hsc : s = c • v := by
+    funext k; simp only [s, c, Pi.smul_apply, smul_eq_mul]; ring
+  have hc0 : c ≠ 0 := by
+    simp only [c]
+    refine div_ne_zero (div_ne_zero (by simpa using h) ?_) (by exact_mod_cast hv0)
+    exact_mod_cast norm_ne_zero_iff.2 h
+  have hcn : ‖c‖ * hermitianNorm v = 1 := by
+    simp only [c, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_norm, Complex.star_def,
+      Complex.norm_conj,
+      abs_of_nonneg (hermitianNorm_nonneg v)]
+    field_simp [norm_ne_zero_iff.2 h]
+  have hs1 : hermitianNorm s = 1 := by rw [hsc, hermitianNorm_smul, hcn]
+  refine ⟨hs1, ?_⟩
+  have hA : A.val.val = outer s (c⁻¹ • fun k => A.val.val i k / A.val.val i j) := by
+    rw [hsc, outer_smul c hc0]
+    funext a b
+    simp only [outer, v]
+    field_simp
+    exact rank_one_entry A.val.property i j a b
+  conv_rhs => rw [hA, sum_star_outer hs1, ← hA]
+
+/-- The normalized factorization of a unit matrix of the node with a nonzero entry. -/
+def normalizedFactor (A : Link) (i j : Fin 2) (h : A.val.val i j ≠ 0) : UnitVector × UnitVector :=
+  let v : Fin 2 → ℂ := fun k => A.val.val k j
+  let s : Fin 2 → ℂ := fun k => star (A.val.val i j) / (‖A.val.val i j‖ : ℂ) * v k / (hermitianNorm v : ℂ)
+  (⟨s,(normalizedFactor_vector A i j h).1⟩, ⟨fun k => ∑ l, star (s l) * A.val.val l k,by
+    have h2 := congrArg norm (normalizedFactor_vector A i j h).2
+    rw [A.property, outer_frobeniusNorm, (normalizedFactor_vector A i j h).1, one_mul] at h2
+    exact h2.symm⟩)
+
+theorem outerLink_normalizedFactor (A : Link) (i j : Fin 2) (h : A.val.val i j ≠ 0) :
+    outerLink (normalizedFactor A i j h) = A := by
+  apply Subtype.ext; apply Subtype.ext
+  exact (normalizedFactor_vector A i j h).2.symm
+
+theorem linkOfSpinor_surjective : Surjective linkOfSpinor := by
+  intro A
+  obtain ⟨i, j, hij⟩ := exists_matEntry_ne_zero (link_ne_zero A)
+  exact ⟨Quotient.mk _ (normalizedFactor A i j hij), outerLink_normalizedFactor A i j hij⟩
+
+theorem continuous_outerLink : Continuous outerLink := by
+  refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
+  refine continuous_pi fun a => continuous_pi fun b => ?_
+  exact ((continuous_apply a).comp (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_apply b).comp (continuous_subtype_val.comp continuous_snd))
+
+/-- The quotient is homeomorphic to the link. -/
+def linkHomeo : SpinorQuotient ≃ₜ Link :=
+  (continuous_quot_lift _ continuous_outerLink).homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective linkOfSpinor ⟨linkOfSpinor_injective, linkOfSpinor_surjective⟩)
+
+theorem linkHomeo_apply (h : SpinorQuotient) : linkHomeo h = linkOfSpinor h := rfl
+
+/-- The smooth structure of the link, from the quotient. -/
+def linkAtlas : RealAtlas (RModel 5) Link :=
+  letI := spinorQuotientAtlas.charts
+  ⟨ManifoldAtlasTransport.chartedSpace linkHomeo, by
+    have := spinorQuotientAtlas.smooth
+    exact ManifoldAtlasTransport.isManifold 𝓘(ℝ, RModel 5) ∞ linkHomeo⟩
+
+theorem linkHomeo_smooth :
+    letI := spinorQuotientAtlas.charts
+    letI := linkAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) ∞ linkHomeo ∧
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) ∞ linkHomeo.symm := by
+  let := spinorQuotientAtlas.charts
+  exact transport_real_smooth (E := RModel 5) linkHomeo
+
+/-- The factorization `[s, l] ↦ s lᵀ` as a diffeomorphism onto the link. -/
+def linkFactorization :
+    letI := spinorQuotientAtlas.charts
+    letI := linkAtlas.charts
+    {e : Diffeomorph 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) SpinorQuotient Link ∞ //
+      (∀ p : UnitVector × UnitVector, (e (Quotient.mk oppositeWeightSetoid p)).val.val = outer p.1.val p.2.val) ∧
+      ∀ (A : Link) (i j : Fin 2) (h : A.val.val i j ≠ 0),
+        e.symm A = Quotient.mk oppositeWeightSetoid (normalizedFactor A i j h)} :=
+  letI := spinorQuotientAtlas.charts
+  letI := linkAtlas.charts
+  ⟨{ toEquiv := linkHomeo.toEquiv
+     contMDiff_toFun := linkHomeo_smooth.1
+     contMDiff_invFun := linkHomeo_smooth.2 }, fun _ => rfl, fun A i j h => by
+    apply linkHomeo.injective
+    show linkHomeo (linkHomeo.symm A) = _
+    rw [linkHomeo.apply_symm_apply, linkHomeo_apply]
+    exact (outerLink_normalizedFactor A i j h).symm⟩
+
+end LinkFactor
+
+section ImmersionTools
+
+variable {E₁ E₂ E₃ E₄ : Type} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂]
+  [NormedSpace ℝ E₂] [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [NormedAddCommGroup E₄] [NormedSpace ℝ E₄]
+  {H₁ H₂ H₃ H₄ : Type} [TopologicalSpace H₁] [TopologicalSpace H₂] [TopologicalSpace H₃]
+  [TopologicalSpace H₄]
+  {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂} {I₃ : ModelWithCorners ℝ E₃ H₃}
+  {I₄ : ModelWithCorners ℝ E₄ H₄}
+  {M₁ M₂ M₃ M₄ : Type} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [TopologicalSpace M₂]
+  [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃] [TopologicalSpace M₄]
+  [ChartedSpace H₄ M₄]
+
+/-- A map whose composite with a differentiable map has injective differential has injective
+differential. -/
+theorem mfderiv_injective_of_comp {f : M₁ → M₂} {g : M₂ → M₃} {h : M₁ → M₃} {x : M₁}
+    (hf : MDifferentiableAt I₁ I₂ f x) (hg : MDifferentiableAt I₂ I₃ g (f x))
+    (he : g ∘ f =ᶠ[𝓝 x] h) (hh : Injective (mfderiv I₁ I₃ h x)) :
+    Injective (mfderiv I₁ I₂ f x) := by
+  have e : ∀ v, mfderiv I₁ I₃ h x v = mfderiv I₂ I₃ g (f x) (mfderiv I₁ I₂ f x v) := fun v => by
+    have := DFunLike.congr_fun (mfderiv_comp x hg hf) v
+    rw [he.mfderiv_eq] at this
+    exact this
+  intro v w hvw
+  apply hh
+  rw [e, e, hvw]
+
+/-- A map with a differentiable left inverse near a point has injective differential. -/
+theorem mfderiv_injective_of_leftInverse {f : M₁ → M₂} {g : M₂ → M₁} {x : M₁}
+    (hf : MDifferentiableAt I₁ I₂ f x) (hg : MDifferentiableAt I₂ I₁ g (f x))
+    (he : g ∘ f =ᶠ[𝓝 x] id) : Injective (mfderiv I₁ I₂ f x) := by
+  refine mfderiv_injective_of_comp hf hg he ?_
+  rw [mfderiv_id]
+  exact fun _ _ h => h
+
+/-- Differentials of product maps into a product of vector spaces. -/
+theorem mfderiv_prodMap_injective {f₁ : M₁ → E₃} {f₂ : M₂ → E₄} {x : M₁ × M₂}
+    (h₁ : MDifferentiableAt I₁ 𝓘(ℝ, E₃) f₁ x.1) (h₂ : MDifferentiableAt I₂ 𝓘(ℝ, E₄) f₂ x.2)
+    (i₁ : Injective (mfderiv I₁ 𝓘(ℝ, E₃) f₁ x.1)) (i₂ : Injective (mfderiv I₂ 𝓘(ℝ, E₄) f₂ x.2)) :
+    Injective (mfderiv (I₁.prod I₂) 𝓘(ℝ, E₃ × E₄) (fun y => (f₁ y.1, f₂ y.2)) x) := by
+  have hm : MDifferentiableAt (I₁.prod I₂) 𝓘(ℝ, E₃ × E₄) (fun y => (f₁ y.1, f₂ y.2)) x :=
+    (h₁.comp x mdifferentiableAt_fst).prodMk_space (h₂.comp x mdifferentiableAt_snd)
+  have hfst : MDifferentiableAt 𝓘(ℝ, E₃ × E₄) 𝓘(ℝ, E₃) Prod.fst (f₁ x.1, f₂ x.2) :=
+    (contDiff_fst (𝕜 := ℝ) (n := 1)).contMDiff.mdifferentiableAt one_ne_zero
+  have hsnd : MDifferentiableAt 𝓘(ℝ, E₃ × E₄) 𝓘(ℝ, E₄) Prod.snd (f₁ x.1, f₂ x.2) :=
+    (contDiff_snd (𝕜 := ℝ) (n := 1)).contMDiff.mdifferentiableAt one_ne_zero
+  have e₁ := mfderiv_comp x hfst hm
+  have e₁' := mfderiv_comp x h₁ (mdifferentiableAt_fst (I := I₁) (I' := I₂) (x := x))
+  have e₂ := mfderiv_comp x hsnd hm
+  have e₂' := mfderiv_comp x h₂ (mdifferentiableAt_snd (I := I₁) (I' := I₂) (x := x))
+  have c₁ : Prod.fst ∘ (fun y : M₁ × M₂ => (f₁ y.1, f₂ y.2)) = f₁ ∘ Prod.fst := rfl
+  have c₂ : Prod.snd ∘ (fun y : M₁ × M₂ => (f₁ y.1, f₂ y.2)) = f₂ ∘ Prod.snd := rfl
+  have d₁ : mfderiv 𝓘(ℝ, E₃ × E₄) 𝓘(ℝ, E₃) Prod.fst (f₁ x.1, f₂ x.2) = ContinuousLinearMap.fst ℝ E₃ E₄ := by
+    rw [mfderiv_eq_fderiv, fderiv_fst]
+  have d₂ : mfderiv 𝓘(ℝ, E₃ × E₄) 𝓘(ℝ, E₄) Prod.snd (f₁ x.1, f₂ x.2) = ContinuousLinearMap.snd ℝ E₃ E₄ := by
+    rw [mfderiv_eq_fderiv, fderiv_snd]
+  rw [c₁, e₁', mfderiv_fst, d₁] at e₁
+  rw [c₂, e₂', mfderiv_snd, d₂] at e₂
+  intro v w hvw
+  have a₁ := DFunLike.congr_fun e₁ v
+  have b₁ := DFunLike.congr_fun e₁ w
+  have a₂ := DFunLike.congr_fun e₂ v
+  have b₂ := DFunLike.congr_fun e₂ w
+  refine Prod.ext (i₁ ?_) (i₂ ?_)
+  · have := a₁.trans ((congrArg Prod.fst hvw).trans b₁.symm)
+    exact this
+  · have := a₂.trans ((congrArg Prod.snd hvw).trans b₂.symm)
+    exact this
+
+end ImmersionTools
+
+section SphereInclusion
+
+variable {E₁ E₂ E₃ : Type} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂]
+  [NormedSpace ℝ E₂] [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
+  {H₁ H₂ H₃ : Type} [TopologicalSpace H₁] [TopologicalSpace H₂] [TopologicalSpace H₃]
+  {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂} {I₃ : ModelWithCorners ℝ E₃ H₃}
+  {M₁ M₂ M₃ : Type} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [TopologicalSpace M₂]
+  [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
+
+theorem mfderiv_comp_injective {f : M₁ → M₂} {g : M₂ → M₃} {x : M₁}
+    (hf : MDifferentiableAt I₁ I₂ f x) (hg : MDifferentiableAt I₂ I₃ g (f x))
+    (i₁ : Injective (mfderiv I₁ I₂ f x)) (i₂ : Injective (mfderiv I₂ I₃ g (f x))) :
+    Injective (mfderiv I₁ I₃ (g ∘ f) x) := by
+  rw [mfderiv_comp x hg hf]
+  exact i₂.comp i₁
+
+end SphereInclusion
+
+section SphereInclusion'
+
+local instance factFinrankThree : Fact (Module.finrank ℝ (RModel 3) = 2 + 1) :=
+  ⟨finrank_euclideanSpace_fin⟩
+
+local instance factFinrankFour : Fact (Module.finrank ℝ (RModel 4) = 3 + 1) :=
+  ⟨finrank_euclideanSpace_fin⟩
+
+theorem sphere_coe_mfderiv_injective {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
+    [Fact (Module.finrank ℝ E = n + 1)] (v : Metric.sphere (0 : E) 1) :
+    Injective (mfderiv (𝓡 n) 𝓘(ℝ, E) (Subtype.val : Metric.sphere (0 : E) 1 → E) v) := by
+  convert! injective_mvfderiv_subtypeVal_sphere v
+
+/-- `ℝ³ → ℍ`, `v ↦ v₀ i + v₁ j + v₂ k`. -/
+def imaginaryEmbed (v : RModel 3) : Quaternion ℝ := Quaternion.linearIsometryEquivTuple.symm !₂[0, v 0, v 1, v 2]
+
+theorem contDiff_imaginaryEmbed : ContDiff ℝ ∞ imaginaryEmbed := by
+  refine Quaternion.linearIsometryEquivTuple.symm.contDiff.comp (contDiff_piLp' 2 fun k => ?_)
+  fin_cases k
+  · exact contDiff_const
+  · exact (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).contDiff
+  · exact (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).contDiff
+  · exact (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).contDiff
+
+/-- `ℍ → ℝ³`, the imaginary coordinates. -/
+def imaginaryCoords (q : Quaternion ℝ) : RModel 3 := !₂[q.imI, q.imJ, q.imK]
+
+theorem contDiff_imaginaryCoords : ContDiff ℝ ∞ imaginaryCoords := by
+  refine contDiff_piLp' 2 fun k => ?_
+  fin_cases k
+  · exact contDiff_qimI
+  · exact contDiff_qimJ
+  · exact contDiff_qimK
+
+theorem imaginaryUnit_val_eq :
+    (Subtype.val : ImaginaryUnit → Quaternion ℝ) =
+      imaginaryEmbed ∘ Subtype.val ∘ sphereTwoCoordinateHomeomorph := by
+  funext x
+  exact (congrArg Subtype.val (sphereTwoCoordinateHomeomorph.symm_apply_apply x)).symm
+
+theorem quaternionUnit_val_eq :
+    (Subtype.val : QuaternionUnit → Quaternion ℝ) =
+      Quaternion.linearIsometryEquivTuple.symm ∘ Subtype.val ∘ sphereThreeCoordinateHomeomorph := by
+  funext x
+  exact (congrArg Subtype.val (sphereThreeCoordinateHomeomorph.symm_apply_apply x)).symm
+
+theorem imaginaryUnit_val_smooth :
+    letI := imaginaryUnitAtlas.charts
+    ContMDiff 𝓘(ℝ, RModel 2) 𝓘(ℝ, Quaternion ℝ) ∞ (Subtype.val : ImaginaryUnit → Quaternion ℝ) := by
+  let := imaginaryUnitAtlas.charts
+  rw [imaginaryUnit_val_eq]
+  exact contDiff_imaginaryEmbed.contMDiff.comp ((contMDiff_coe_sphere (E := RModel 3) (n := 2)).comp quaternionSphereAtlases_spec.2.2.1)
+
+theorem quaternionUnit_val_smooth :
+    letI := quaternionUnitAtlas.charts
+    ContMDiff 𝓘(ℝ, RModel 3) 𝓘(ℝ, Quaternion ℝ) ∞ (Subtype.val : QuaternionUnit → Quaternion ℝ) := by
+  let := quaternionUnitAtlas.charts
+  rw [quaternionUnit_val_eq]
+  exact Quaternion.linearIsometryEquivTuple.symm.contDiff.contMDiff.comp
+    ((contMDiff_coe_sphere (E := RModel 4) (n := 3)).comp quaternionSphereAtlases_spec.2.2.2.2.1)
+
+theorem imaginaryUnit_val_injective (x : ImaginaryUnit) :
+    letI := imaginaryUnitAtlas.charts
+    Injective (mfderiv 𝓘(ℝ, RModel 2) 𝓘(ℝ, Quaternion ℝ) (Subtype.val : ImaginaryUnit → Quaternion ℝ) x) := by
+  let := imaginaryUnitAtlas.charts
+  have hφ := quaternionSphereAtlases_spec.2.2.1
+  have hφ' := quaternionSphereAtlases_spec.2.2.2.1
+  have i1 : Injective (mfderiv 𝓘(ℝ, RModel 2) 𝓘(ℝ, RModel 2) sphereTwoCoordinateHomeomorph x) :=
+    mfderiv_injective_of_leftInverse ((hφ x).mdifferentiableAt (by simp))
+      ((hφ' _).mdifferentiableAt (by simp))
+      (Filter.Eventually.of_forall fun y => sphereTwoCoordinateHomeomorph.symm_apply_apply y)
+  have i2 := mfderiv_comp_injective ((hφ x).mdifferentiableAt (by simp))
+    ((contMDiff_coe_sphere (E := RModel 3) (n := 2) (m := ∞) _).mdifferentiableAt (by simp)) i1
+    (sphere_coe_mfderiv_injective (E := RModel 3) (n := 2) (sphereTwoCoordinateHomeomorph x))
+  refine mfderiv_injective_of_comp ((imaginaryUnit_val_smooth x).mdifferentiableAt (by simp))
+    (contDiff_imaginaryCoords.contMDiff.mdifferentiableAt (by simp)) ?_ i2
+  refine Filter.Eventually.of_forall fun y => ?_
+  rfl
+
+theorem quaternionUnit_val_injective (x : QuaternionUnit) :
+    letI := quaternionUnitAtlas.charts
+    Injective (mfderiv 𝓘(ℝ, RModel 3) 𝓘(ℝ, Quaternion ℝ) (Subtype.val : QuaternionUnit → Quaternion ℝ) x) := by
+  let := quaternionUnitAtlas.charts
+  have hφ := quaternionSphereAtlases_spec.2.2.2.2.1
+  have hφ' := quaternionSphereAtlases_spec.2.2.2.2.2
+  have i1 : Injective (mfderiv 𝓘(ℝ, RModel 3) 𝓘(ℝ, RModel 3) sphereThreeCoordinateHomeomorph x) :=
+    mfderiv_injective_of_leftInverse ((hφ x).mdifferentiableAt (by simp))
+      ((hφ' _).mdifferentiableAt (by simp))
+      (Filter.Eventually.of_forall fun y => sphereThreeCoordinateHomeomorph.symm_apply_apply y)
+  have i2 := mfderiv_comp_injective ((hφ x).mdifferentiableAt (by simp))
+    ((contMDiff_coe_sphere (E := RModel 4) (n := 3) (m := ∞) _).mdifferentiableAt (by simp)) i1
+    (sphere_coe_mfderiv_injective (E := RModel 4) (n := 3) (sphereThreeCoordinateHomeomorph x))
+  refine mfderiv_injective_of_comp ((quaternionUnit_val_smooth x).mdifferentiableAt (by simp))
+    ((Quaternion.linearIsometryEquivTuple.contDiff (n := ∞)).contMDiff.mdifferentiableAt (by simp)) ?_ i2
+  refine Filter.Eventually.of_forall fun y => ?_
+  rfl
+
+/-- `S² × S³ ⊂ ℍ × ℍ`. -/
+def sphereProductInclusion (y : ImaginaryUnit × QuaternionUnit) : Quaternion ℝ × Quaternion ℝ :=
+  (y.1.val, y.2.val)
+
+theorem sphereProductInclusion_smooth :
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ, RModel 2 × RModel 3) 𝓘(ℝ, Quaternion ℝ × Quaternion ℝ) ∞ sphereProductInclusion := by
+  let := sphereProductAtlas.charts
+  have h := (letI := imaginaryUnitAtlas.charts; letI := quaternionUnitAtlas.charts
+    (imaginaryUnit_val_smooth.comp contMDiff_fst).prodMk_space (quaternionUnit_val_smooth.comp contMDiff_snd))
+  rw [modelWithCornersSelf_prod]
+  exact h
+
+theorem sphereProductInclusion_injective (y : ImaginaryUnit × QuaternionUnit) :
+    letI := sphereProductAtlas.charts
+    Injective (mfderiv 𝓘(ℝ, RModel 2 × RModel 3) 𝓘(ℝ, Quaternion ℝ × Quaternion ℝ)
+      sphereProductInclusion y) := by
+  let := sphereProductAtlas.charts
+  have h := (letI := imaginaryUnitAtlas.charts; letI := quaternionUnitAtlas.charts
+    mfderiv_prodMap_injective (x := y) ((imaginaryUnit_val_smooth _).mdifferentiableAt (by simp))
+    ((quaternionUnit_val_smooth _).mdifferentiableAt (by simp))
+    (imaginaryUnit_val_injective _) (quaternionUnit_val_injective _))
+  rw [modelWithCornersSelf_prod]
+  exact h
+
+end SphereInclusion'
+
+section NodePunctureSmooth
+
+attribute [local instance] matSelfCharted
+
+theorem nodePuncture_realManifold :
+    letI := puncturedNodeAtlas.charts
+    IsManifold 𝓘(ℝ, Fin 3 → ℂ) ∞ nodePuncture := by
+  let := puncturedNodeAtlas.charts
+  have := puncturedNodeAtlas.manifold
+  exact isManifold_real_of_complex
+
+theorem nodePuncture_entry_smooth (i j : Fin 2) :
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, ℂ) ∞ (fun A : nodePuncture => A.val.val i j) := by
+  let := puncturedNodeAtlas.charts
+  have := puncturedNodeAtlas.manifold
+  have h : ContMDiff 𝓘(ℂ, Mat) 𝓘(ℂ, ℂ) 1 (fun A : Mat => A i j) := (entryCLM i j).contMDiff
+  have h1 := contMDiff_infty_of_one (h.comp puncturedNode_matrix_holomorphic)
+  exact fun x => contMDiffAt_real_of_complex (n := ⊤) (h1 x)
+
+theorem nodePuncture_entries_smooth :
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, Fin 2 → Fin 2 → ℂ) ∞
+      (fun A : nodePuncture => (fun i j => A.val.val i j : Fin 2 → Fin 2 → ℂ)) := by
+  let := puncturedNodeAtlas.charts
+  exact contMDiff_pi_space.2 fun i => contMDiff_pi_space.2 fun j => nodePuncture_entry_smooth i j
+
+variable {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {X : Type} [TopologicalSpace X] [ChartedSpace G X]
+
+theorem puncturedColumnInverse_symm_smooth :
+    letI := columnAtlas.charts
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, Fin 3 → ℂ) ∞ puncturedColumnInverse.val.symm := by
+  let := columnAtlas.charts
+  let := puncturedNodeAtlas.charts
+  have := columnAtlas.manifold
+  have := puncturedNodeAtlas.manifold
+  have h := contMDiff_infty_of_one puncturedColumnInverse_bihol.2
+  exact fun x => contMDiffAt_real_of_complex (n := ⊤) (h x)
+
+theorem nodePuncture_contMDiffAt_of_column {F : X → nodePuncture} {g : X → Fin 3 → ℂ} {x : X}
+    (c : (Fin 3 → ℂ) → ColumnIncidence)
+    (hc : Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts c)
+    (hg : ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, Fin 3 → ℂ) ∞ g x)
+    (heq : ∀ᶠ y in 𝓝 x, (F y).val = (c (g y)).val.1) :
+    letI := puncturedNodeAtlas.charts
+    ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, Fin 3 → ℂ) ∞ F x := by
+  let := columnAtlas.charts
+  let := puncturedNodeAtlas.charts
+  have := columnAtlas.manifold
+  set e := puncturedColumnInverse.val
+  have hF : F = e.symm ∘ (e ∘ F) := by funext y; simp
+  have hcs : ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, Fin 3 → ℂ) ∞ c := by
+    have h := contMDiff_infty_of_one hc
+    exact fun x => contMDiffAt_real_of_complex (n := ⊤) (h x)
+  have hmem : ∀ y, (F y).val = (c (g y)).val.1 → c (g y) ∈ columnPuncture := fun y hy => by
+    show (c (g y)).val.1.val ≠ 0
+    rw [← hy]; exact (F y).property
+  have hval : ∀ᶠ y in 𝓝 x, ((e ∘ F) y : ColumnIncidence) = c (g y) := by
+    filter_upwards [heq] with y hy
+    have : e (F y) = ⟨c (g y), hmem y hy⟩ := by
+      apply e.symm.injective
+      rw [e.symm_apply_apply, puncturedColumnInverse.property.2]
+      exact Subtype.ext hy
+    exact congrArg Subtype.val this
+  have h2 : ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ, Fin 3 → ℂ) ∞ (e ∘ F) x := by
+    rw [real_contMDiffAt_into_open]
+    exact ((hcs (g x)).comp x hg).congr_of_eventuallyEq hval
+  rw [hF]
+  exact (puncturedColumnInverse_symm_smooth _).comp x h2
+
+end NodePunctureSmooth
+
+section LinkSmooth
+
+/-- The pair of vectors over a point of `ℍ × ℍ` in the `i`-th chart. -/
+def pairAmbient (i : Fin 2) (q : Quaternion ℝ × Quaternion ℝ) : (Fin 2 → ℂ) × (Fin 2 → ℂ) :=
+  (leftVec (sliceLift i q.1), rightVec ((sliceLift i q.1)⁻¹ * q.2))
+
+theorem contDiffAt_pairAmbient (i : Fin 2) {q : Quaternion ℝ × Quaternion ℝ} (hx : q.1 ≠ slicePole i)
+    (h0 : q.1.re = 0) (h1 : ‖q.1‖ = 1) : ContDiffAt ℝ ∞ (pairAmbient i) q := by
+  have hl : ContDiffAt ℝ ∞ (fun q : Quaternion ℝ × Quaternion ℝ => sliceLift i q.1) q :=
+    (contDiffAt_sliceLift i hx h0 h1).comp q contDiffAt_fst
+  have hne : sliceLift i q.1 ≠ 0 := unit_ne_zero (sliceLift_spec i ⟨q.1, h0, h1⟩ hx).1
+  have hinv : ContDiffAt ℝ ∞ (fun q : Quaternion ℝ × Quaternion ℝ => (sliceLift i q.1)⁻¹) q :=
+    (contDiffAt_qinv hne).comp q hl
+  exact (contDiff_leftVec.contDiffAt.comp q hl).prodMk
+    (contDiff_rightVec.contDiffAt.comp q (hinv.mul contDiffAt_snd))
+
+theorem pairAmbient_ne_zero (i : Fin 2) (y : ImaginaryUnit × QuaternionUnit) (hy : y.1.val ≠ slicePole i) :
+    (pairAmbient i (sphereProductInclusion y)).1 i ≠ 0 := by
+  intro h
+  have := (sliceLift_spec i y.1 hy).2.2.2
+  have h' : (leftVec (sliceLift i y.1.val) i).re = 0 := by
+    have := congrArg Complex.re h; exact this
+  linarith
+
+/-- Coordinates of the column chart through `s lᵀ`. -/
+def columnCoords (i : Fin 2) (p : (Fin 2 → ℂ) × (Fin 2 → ℂ)) : Fin 3 → ℂ :=
+  if i = 0 then ![p.1 1 / p.1 0, p.1 0 * p.2 0, p.1 0 * p.2 1]
+  else ![p.1 0 / p.1 1, p.1 1 * p.2 0, p.1 1 * p.2 1]
+
+/-- The `i`-th column chart. -/
+def columnChart (i : Fin 2) : (Fin 3 → ℂ) → ColumnIncidence := if i = 0 then columnNorth else columnSouth
+
+theorem columnChart_hol (i : Fin 2) :
+    Hol (inferInstance : ChartedSpace (Fin 3 → ℂ) (Fin 3 → ℂ)) columnAtlas.charts (columnChart i) := by
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · exact columnNorth_holomorphic
+  · exact columnSouth_holomorphic
+
+theorem columnChart_outer (i : Fin 2) (p : (Fin 2 → ℂ) × (Fin 2 → ℂ)) (h : p.1 i ≠ 0) :
+    (columnChart i (columnCoords i p)).val.1.val = outer p.1 p.2 := by
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · show columnMatrix₀ _ = _
+    funext a b
+    fin_cases a <;> fin_cases b <;> simp [columnMatrix₀, columnCoords, outer] <;> field_simp
+  · show columnMatrix₁ _ = _
+    funext a b
+    fin_cases a <;> fin_cases b <;> simp [columnMatrix₁, columnCoords, outer] <;> field_simp
+
+theorem contDiffAt_complex_inv {z : ℂ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (fun w : ℂ => w⁻¹) z :=
+  contDiffAt_inv ℝ hz
+
+theorem contDiffAt_columnCoords (i : Fin 2) {p : (Fin 2 → ℂ) × (Fin 2 → ℂ)} (h : p.1 i ≠ 0) :
+    ContDiffAt ℝ ∞ (columnCoords i) p := by
+  have c1 : ∀ k, ContDiff ℝ ∞ (fun p : (Fin 2 → ℂ) × (Fin 2 → ℂ) => p.1 k) := fun k =>
+    (contDiff_apply ℝ ℂ k).comp contDiff_fst
+  have c2 : ∀ k, ContDiff ℝ ∞ (fun p : (Fin 2 → ℂ) × (Fin 2 → ℂ) => p.2 k) := fun k =>
+    (contDiff_apply ℝ ℂ k).comp contDiff_snd
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · have e : columnCoords 0 = fun p => ![p.1 1 / p.1 0, p.1 0 * p.2 0, p.1 0 * p.2 1] :=
+      funext fun _ => if_pos rfl
+    rw [e]
+    refine contDiffAt_pi.2 fun m => ?_
+    fin_cases m
+    · simp only [div_eq_mul_inv]
+      exact (c1 1).contDiffAt.mul ((contDiffAt_complex_inv h).comp p (c1 0).contDiffAt)
+    · exact ((c1 0).mul (c2 0)).contDiffAt
+    · exact ((c1 0).mul (c2 1)).contDiffAt
+  · have e : columnCoords 1 = fun p => ![p.1 0 / p.1 1, p.1 1 * p.2 0, p.1 1 * p.2 1] :=
+      funext fun _ => if_neg (by decide)
+    rw [e]
+    refine contDiffAt_pi.2 fun m => ?_
+    fin_cases m
+    · simp only [div_eq_mul_inv]
+      exact (c1 0).contDiffAt.mul ((contDiffAt_complex_inv h).comp p (c1 1).contDiffAt)
+    · exact ((c1 1).mul (c2 0)).contDiffAt
+    · exact ((c1 1).mul (c2 1)).contDiffAt
+
+/-- The point of the node over a point of `S² × S³`. -/
+def linkPoint (y : ImaginaryUnit × QuaternionUnit) : nodePuncture :=
+  linkInclusion (linkHomeo (quaternionLinkHomeo.symm y))
+
+theorem quaternionLinkHomeo_symm_slice (i : Fin 2) (y : ImaginaryUnit × QuaternionUnit)
+    (hy : y.1.val ≠ slicePole i) :
+    quaternionLinkHomeo.symm y = sliceInclusion i (sliceSection i y hy) := by
+  apply quaternionLinkHomeo.injective
+  rw [quaternionLinkHomeo.apply_symm_apply, quaternionLinkHomeo_apply, quaternionLink_sliceSection]
+
+theorem linkPoint_val (i : Fin 2) (y : ImaginaryUnit × QuaternionUnit) (hy : y.1.val ≠ slicePole i) :
+    (linkPoint y).val.val =
+      outer (pairAmbient i (sphereProductInclusion y)).1 (pairAmbient i (sphereProductInclusion y)).2 := by
+  rw [linkPoint, quaternionLinkHomeo_symm_slice i y hy]
+  rfl
+
+theorem exists_off_pole (x : ImaginaryUnit) : ∃ i : Fin 2, x.val ≠ slicePole i := by
+  by_cases h : x.val = -qi
+  · refine ⟨1, ?_⟩
+    show x.val ≠ qi
+    rw [h]; intro h'; have := congrArg (·.imI) h'; simp at this; linarith
+  · exact ⟨0, h⟩
+
+theorem isOpen_offPole (i : Fin 2) : IsOpen {y : ImaginaryUnit × QuaternionUnit | y.1.val ≠ slicePole i} :=
+  isOpen_ne.preimage (continuous_subtype_val.comp continuous_fst)
+
+theorem linkPoint_smooth :
+    letI := sphereProductAtlas.charts
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℝ, RModel 2 × RModel 3) 𝓘(ℝ, Fin 3 → ℂ) ∞ linkPoint := by
+  let := sphereProductAtlas.charts
+  let := puncturedNodeAtlas.charts
+  intro y
+  obtain ⟨i, hy⟩ := exists_off_pole y.1
+  have hne := pairAmbient_ne_zero i y hy
+  have hg : ContMDiffAt 𝓘(ℝ, RModel 2 × RModel 3) 𝓘(ℝ, Fin 3 → ℂ) ∞
+      (columnCoords i ∘ pairAmbient i ∘ sphereProductInclusion) y :=
+    ((contDiffAt_columnCoords i hne).comp _ (contDiffAt_pairAmbient i hy y.1.property.1
+      y.1.property.2)).comp_contMDiffAt (sphereProductInclusion_smooth y)
+  refine nodePuncture_contMDiffAt_of_column (columnChart i) (columnChart_hol i) hg ?_
+  filter_upwards [(isOpen_offPole i).mem_nhds hy] with y' hy'
+  apply Subtype.ext
+  rw [linkPoint_val i y' hy']
+  exact (columnChart_outer i _ (pairAmbient_ne_zero i y' hy')).symm
+
+end LinkSmooth
+
+section LinkImmersion
+
+theorem contDiffAt_linkRetraction (i j : Fin 2) {A : Fin 2 → Fin 2 → ℂ} (h : A i j ≠ 0) :
+    ContDiffAt ℝ ∞ (linkRetraction i j) A := by
+  have hcol : ContDiff ℝ ∞ (fun A : Fin 2 → Fin 2 → ℂ => fun k => A k j) :=
+    contDiff_pi.2 fun k => contDiff_apply_apply ℝ ℂ k j
+  have hL : ContDiff ℝ ∞ (fun A : Fin 2 → Fin 2 → ℂ => leftQuaternion fun k => A k j) :=
+    contDiff_leftQuaternion.comp hcol
+  have hL0 : leftQuaternion (fun k => A k j) ≠ 0 := by
+    intro h0
+    have : (fun k => A k j) = 0 := leftQuaternion_injective (h0.trans (by
+      ext <;> simp [leftQuaternion]))
+    exact h (congrFun this i)
+  have hrow : ContDiffAt ℝ ∞ (fun A : Fin 2 → Fin 2 → ℂ => fun k => A i k / A i j) A := by
+    refine contDiffAt_pi.2 fun k => ?_
+    simp only [div_eq_mul_inv]
+    exact (contDiff_apply_apply ℝ ℂ i k).contDiffAt.mul
+      ((contDiffAt_complex_inv h).comp A (contDiff_apply_apply ℝ ℂ i j).contDiffAt)
+  have hinv := (contDiffAt_qinv hL0).comp A hL.contDiffAt
+  exact ((hL.contDiffAt.mul contDiffAt_const).mul hinv).prodMk
+    (hL.contDiffAt.mul (contDiff_rightQuaternion.contDiffAt.comp A hrow))
+
+theorem linkPoint_outer (y : ImaginaryUnit × QuaternionUnit) :
+    (linkPoint y).val.val = outer (quaternionLinkHomeo.symm y).out.1.val (quaternionLinkHomeo.symm y).out.2.val := by
+  have e : quaternionLinkHomeo.symm y = Quotient.mk _ (quaternionLinkHomeo.symm y).out :=
+    (Quotient.out_eq _).symm
+  rw [linkPoint]
+  conv_lhs => rw [e]
+  rfl
+
+theorem linkRetraction_linkPoint (i j : Fin 2) (y : ImaginaryUnit × QuaternionUnit)
+    (h : (linkPoint y).val.val i j ≠ 0) :
+    linkRetraction i j (linkPoint y).val.val = sphereProductInclusion y := by
+  set p := (quaternionLinkHomeo.symm y).out
+  have hp : quaternionLink (Quotient.mk _ p) = y := by
+    rw [Quotient.out_eq, ← quaternionLinkHomeo_apply, quaternionLinkHomeo.apply_symm_apply]
+  rw [linkPoint_outer] at h ⊢
+  rw [linkRetraction_outer i j p h, ← hp]
+  rfl
+
+theorem linkPoint_injective (y : ImaginaryUnit × QuaternionUnit) :
+    letI := sphereProductAtlas.charts
+    letI := puncturedNodeAtlas.charts
+    Injective (mfderiv 𝓘(ℝ, RModel 2 × RModel 3) 𝓘(ℝ, Fin 3 → ℂ) linkPoint y) := by
+  let := sphereProductAtlas.charts
+  let := puncturedNodeAtlas.charts
+  have := nodePuncture_realManifold
+  obtain ⟨i, j, hij⟩ := exists_matEntry_ne_zero (linkPoint y).property
+  have hent : ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, Fin 2 → Fin 2 → ℂ) ∞
+      (fun A : nodePuncture => (fun i j => A.val.val i j : Fin 2 → Fin 2 → ℂ)) :=
+    nodePuncture_entries_smooth
+  have hg : MDifferentiableAt 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, Quaternion ℝ × Quaternion ℝ)
+      (fun A : nodePuncture => linkRetraction i j (fun i j => A.val.val i j)) (linkPoint y) :=
+    ((contDiffAt_linkRetraction i j hij).comp_contMDiffAt
+      (f := fun A : nodePuncture => (fun i j => A.val.val i j : Fin 2 → Fin 2 → ℂ)) (hent _)).mdifferentiableAt (by simp)
+  have hO : IsOpen {y' : ImaginaryUnit × QuaternionUnit | (linkPoint y').val.val i j ≠ 0} :=
+    isOpen_ne.preimage ((nodePuncture_entry_smooth i j).continuous.comp linkPoint_smooth.continuous)
+  refine mfderiv_injective_of_comp ((linkPoint_smooth y).mdifferentiableAt (by simp)) hg ?_
+    (sphereProductInclusion_injective y)
+  filter_upwards [hO.mem_nhds hij] with y' hy'
+  exact linkRetraction_linkPoint i j y' hy'
+
+end LinkImmersion
+
+section RegularLevel
+
+theorem mat_norm_sq (A : Mat) : ‖A‖ ^ 2 = ∑ i, ∑ j, ‖A i j‖ ^ 2 := by
+  rw [Matrix.frobenius_norm_def]
+  have hX : 0 ≤ ∑ i, ∑ j, ‖A i j‖ ^ (2:ℝ) := by positivity
+  rw [← Real.rpow_natCast, ← Real.rpow_mul hX]
+  norm_num
+
+theorem nodePuncture_normSq_smooth :
+    letI := puncturedNodeAtlas.charts
+    ContMDiff 𝓘(ℝ, Fin 3 → ℂ) 𝓘(ℝ, ℝ) ∞ (fun A : nodePuncture => ‖A.val.val‖^2) := by
+  let := puncturedNodeAtlas.charts
+  have h : ContDiff ℝ ∞ (fun B : Fin 2 → Fin 2 → ℂ => ∑ i, ∑ j, ‖B i j‖ ^ 2) :=
+    ContDiff.sum fun i _ => ContDiff.sum fun j _ =>
+      (contDiff_norm_sq ℝ).comp (contDiff_apply_apply ℝ ℂ i j)
+  have e : (fun A : nodePuncture => ‖A.val.val‖^2) =
+      (fun B : Fin 2 → Fin 2 → ℂ => ∑ i, ∑ j, ‖B i j‖ ^ 2) ∘
+        (fun A : nodePuncture => (fun i j => A.val.val i j : Fin 2 → Fin 2 → ℂ)) := by
+    funext A; exact mat_norm_sq _
+  rw [e]
+  exact h.comp_contMDiff nodePuncture_entries_smooth
+
+theorem outer_smul_right (r : ℂ) (s l : Fin 2 → ℂ) : outer s (r • l) = r • outer s l := by
+  funext a b; simp only [outer, Pi.smul_apply, Matrix.smul_apply, smul_eq_mul]; ring
+
+/-- The radial curve `t ↦ eᵗ A` through a point of the node. -/
+def radialCurve (A : nodePuncture) (t : ℝ) : nodePuncture :=
+  ⟨⟨(Real.exp t : ℂ) • A.val.val, by rw [Matrix.det_smul, A.val.property, mul_zero]⟩, by
+    show (Real.exp t : ℂ) • A.val.val ≠ 0
+    exact smul_ne_zero (by exact_mod_cast (Real.exp_pos t).ne') A.property⟩
+
+theorem radialCurve_zero (A : nodePuncture) : radialCurve A 0 = A := by
+  apply Subtype.ext; apply Subtype.ext
+  simp [radialCurve]
+
+theorem radialCurve_smooth (y : ImaginaryUnit × QuaternionUnit) :
+    letI := puncturedNodeAtlas.charts
+    ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin 3 → ℂ) ∞ (radialCurve (linkPoint y)) 0 := by
+  let := puncturedNodeAtlas.charts
+  obtain ⟨i, hy⟩ := exists_off_pole y.1
+  set p := pairAmbient i (sphereProductInclusion y)
+  have hne : p.1 i ≠ 0 := pairAmbient_ne_zero i y hy
+  have hc : ContDiff ℝ ∞ (fun t : ℝ => (p.1, (Real.exp t : ℂ) • p.2)) :=
+    contDiff_const.prodMk ((Complex.ofRealCLM.contDiff.comp Real.contDiff_exp).smul contDiff_const)
+  have hg : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin 3 → ℂ) ∞
+      (columnCoords i ∘ fun t : ℝ => (p.1, (Real.exp t : ℂ) • p.2)) 0 :=
+    ((contDiffAt_columnCoords i (p := (p.1, ((Real.exp 0 : ℝ) : ℂ) • p.2)) hne).comp (0 : ℝ)
+      hc.contDiffAt).contMDiffAt
+  refine nodePuncture_contMDiffAt_of_column (columnChart i) (columnChart_hol i) hg ?_
+  refine Filter.Eventually.of_forall fun t => Subtype.ext ?_
+  show (Real.exp t : ℂ) • (linkPoint y).val.val = _
+  rw [Function.comp_apply, columnChart_outer i (p.1, ((Real.exp t : ℝ) : ℂ) • p.2) hne, linkPoint_val i y hy,
+    outer_smul_right]
+
+theorem normSq_radialCurve (x : Link) (t : ℝ) :
+    ‖(radialCurve (linkInclusion x) t).val.val‖ ^ 2 = Real.exp t ^ 2 := by
+  show ‖(Real.exp t : ℂ) • x.val.val‖ ^ 2 = _
+  rw [norm_smul, x.property, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos t)]
+
+end RegularLevel
+
+section RegularLevelMain
+
+theorem linkSphere_smooth :
+    letI := linkAtlas.charts
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) ∞ (fun x : Link => quaternionLinkHomeo (linkHomeo.symm x)) ∧
+    ContMDiff 𝓘(ℝ,RModel 2 × RModel 3) 𝓘(ℝ,RModel 5) ∞
+      (fun y => linkHomeo (quaternionLinkHomeo.symm y)) := by
+  let := spinorQuotientAtlas.charts
+  let := linkAtlas.charts
+  let := sphereProductAtlas.charts
+  exact ⟨quaternionLinkHomeo_smooth.1.comp linkHomeo_smooth.2,
+    linkHomeo_smooth.1.comp quaternionLinkHomeo_smooth.2⟩
+
+theorem linkInclusion_eq :
+    linkInclusion = linkPoint ∘ (fun x : Link => quaternionLinkHomeo (linkHomeo.symm x)) := by
+  funext x
+  simp [linkPoint]
+
+theorem finrank_threeC : Module.finrank ℝ (Fin 3 → ℂ) = 6 := by
+  rw [Module.finrank_pi_fintype, Complex.finrank_real_complex]; simp
+
+theorem link_regularLevel :
+    letI := linkAtlas.charts
+    letI := puncturedNodeAtlas.charts
+    CompactSpace Link ∧ IsEmbedding linkInclusion ∧
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) ∞ linkInclusion ∧
+    (∀ x, Injective (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x)) ∧
+    (∀ x, LinearMap.range (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x).toLinearMap =
+      LinearMap.ker (mfderiv 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,ℝ)
+        (fun A : nodePuncture => ‖A.val.val‖^2) (linkInclusion x)).toLinearMap) := by
+  let := spinorQuotientAtlas.charts
+  let := linkAtlas.charts
+  let := sphereProductAtlas.charts
+  let := puncturedNodeAtlas.charts
+  have := nodePuncture_realManifold
+  have hD := linkSphere_smooth
+  have hsm : ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) ∞ linkInclusion := by
+    rw [linkInclusion_eq]; exact linkPoint_smooth.comp hD.1
+  have hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x) := by
+    intro x
+    rw [linkInclusion_eq]
+    refine mfderiv_comp_injective ((hD.1 x).mdifferentiableAt (by simp))
+      ((linkPoint_smooth _).mdifferentiableAt (by simp)) ?_ (linkPoint_injective _)
+    refine mfderiv_injective_of_leftInverse ((hD.1 x).mdifferentiableAt (by simp))
+      ((hD.2 _).mdifferentiableAt (by simp)) (Filter.Eventually.of_forall fun x' => ?_)
+    simp
+  refine ⟨linkHomeo.compactSpace, ?_, hsm, hinj, fun x => ?_⟩
+  · exact (Topology.IsEmbedding.subtypeVal.of_comp_iff).1 Topology.IsEmbedding.subtypeVal
+  · set N := fun A : nodePuncture => ‖A.val.val‖^2
+    have hN := nodePuncture_normSq_smooth
+    have hNd : ∀ A, MDifferentiableAt 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,ℝ) N A := fun A =>
+      (hN A).mdifferentiableAt (by simp)
+    have hιd : MDifferentiableAt 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x :=
+      (hsm x).mdifferentiableAt (by simp)
+    have hzero : ∀ v, mfderiv 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,ℝ) N (linkInclusion x)
+        (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x v) = 0 := by
+      intro v
+      have e := DFunLike.congr_fun (mfderiv_comp x (hNd (linkInclusion x)) hιd) v
+      have hc : N ∘ linkInclusion = fun _ => (1 : ℝ) := by
+        funext x'; show ‖x'.val.val‖ ^ 2 = 1; rw [x'.property, one_pow]
+      rw [hc, mfderiv_const] at e
+      exact e.symm
+    -- a radial vector
+    set y := quaternionLinkHomeo (linkHomeo.symm x)
+    have hA : linkInclusion x = linkPoint y := congrFun linkInclusion_eq x
+    have hrc := radialCurve_smooth y
+    have hrcd : MDifferentiableAt 𝓘(ℝ,ℝ) 𝓘(ℝ,Fin 3 → ℂ) (radialCurve (linkPoint y)) 0 :=
+      hrc.mdifferentiableAt (by simp)
+    have hcurve : N ∘ radialCurve (linkPoint y) = fun t => Real.exp t ^ 2 := by
+      funext t; exact normSq_radialCurve (linkHomeo (quaternionLinkHomeo.symm y)) t
+    have hder : HasDerivAt (fun t => Real.exp t ^ 2) 2 0 := by
+      have h := (hasDerivAt_pow 2 (Real.exp 0)).comp (0 : ℝ) (Real.hasDerivAt_exp 0)
+      simp only [Real.exp_zero] at h
+      norm_num at h
+      exact h
+    have h2 := DFunLike.congr_fun (mfderiv_comp (0 : ℝ) (hNd _) hrcd) 1
+    rw [hcurve, mfderiv_eq_fderiv, hder.hasFDerivAt.fderiv] at h2
+    let dN : (Fin 3 → ℂ) →L[ℝ] ℝ := by exact mfderiv 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,ℝ) N (linkInclusion x)
+    let dι : RModel 5 →L[ℝ] (Fin 3 → ℂ) := by exact mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,Fin 3 → ℂ) linkInclusion x
+    let w : Fin 3 → ℂ := by exact mfderiv 𝓘(ℝ,ℝ) 𝓘(ℝ,Fin 3 → ℂ) (radialCurve (linkPoint y)) 0 1
+    have hw : dN w = 2 := by
+      have key : ∀ B : nodePuncture, B = linkInclusion x →
+          (mfderiv 𝓘(ℝ,Fin 3 → ℂ) 𝓘(ℝ,ℝ) N B : (Fin 3 → ℂ) → ℝ) w = (2 : ℝ) → dN w = 2 := by
+        rintro B rfl h; exact h
+      refine key (radialCurve (linkPoint y) 0) (by rw [radialCurve_zero, hA]) ?_
+      refine h2.symm.trans ?_
+      show (1 : ℝ) • (2 : ℝ) = 2
+      simp
+    show LinearMap.range dι.toLinearMap = LinearMap.ker dN.toLinearMap
+    have hle : LinearMap.range dι.toLinearMap ≤ LinearMap.ker dN.toLinearMap := by
+      rintro _ ⟨v, rfl⟩
+      exact hzero v
+    refine Submodule.eq_of_le_of_finrank_eq hle ?_
+    have hr : Module.finrank ℝ (LinearMap.range dι.toLinearMap) = 5 := by
+      rw [LinearMap.finrank_range_of_inj (f := dι.toLinearMap) (hinj x)]; simp
+    have hsurj : LinearMap.range dN.toLinearMap = ⊤ := by
+      refine LinearMap.range_eq_top.2 fun r => ⟨(r / 2) • w, ?_⟩
+      show dN ((r / 2) • w) = r
+      rw [map_smul, hw, smul_eq_mul]; ring
+    have hrn := LinearMap.finrank_range_add_finrank_ker dN.toLinearMap
+    rw [hsurj, finrank_top, Module.finrank_self, finrank_threeC] at hrn
+    rw [hr]; omega
+
+end RegularLevelMain
+
+section SliceCoordinates
+
+/-- A slice in `S² × S³`. -/
+def sliceToSphere (i : Fin 2) (p : PositiveSlice i) : ImaginaryUnit × QuaternionUnit :=
+  quaternionLinkHomeo (sliceInclusion i p)
+
+theorem sliceToSphere_smooth (i : Fin 2) :
+    letI := (positiveSliceAtlas i).charts
+    letI := sphereProductAtlas.charts
+    ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) ∞ (sliceToSphere i) := by
+  let := spinorQuotientAtlas.charts
+  let := (positiveSliceAtlas i).charts
+  let := sphereProductAtlas.charts
+  have h1 : ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 5) ∞
+      (fun p : PositiveSlice i => ((sliceHomeo i p : sliceOpen i) : SpinorQuotient)) :=
+    contMDiff_subtype_val.comp (sliceHomeo_smooth i).1
+  exact quaternionLinkHomeo_smooth.1.comp h1
+
+theorem sliceToSphere_offPole (i : Fin 2) (p : PositiveSlice i) : (sliceToSphere i p).1.val ≠ slicePole i :=
+  (mem_range_sliceInclusion_iff i _).1 ⟨p, rfl⟩
+
+theorem sliceToSphere_injective (i : Fin 2) (p : PositiveSlice i) :
+    letI := (positiveSliceAtlas i).charts
+    letI := sphereProductAtlas.charts
+    Injective (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) (sliceToSphere i) p) := by
+  classical
+  let := spinorQuotientAtlas.charts
+  let := (positiveSliceAtlas i).charts
+  let := sphereProductAtlas.charts
+  have hmem : ∀ y : ImaginaryUnit × QuaternionUnit, y.1.val ≠ slicePole i →
+      quaternionLinkHomeo.symm y ∈ sliceOpen i := fun y hy => by
+    show quaternionLinkHomeo.symm y ∈ range (sliceInclusion i)
+    rw [mem_range_sliceInclusion_iff, ← quaternionLinkHomeo_apply, quaternionLinkHomeo.apply_symm_apply]
+    exact hy
+  let τ : ImaginaryUnit × QuaternionUnit → sliceOpen i := fun y =>
+    if h : y.1.val ≠ slicePole i then ⟨quaternionLinkHomeo.symm y, hmem y h⟩ else sliceHomeo i p
+  have hO := isOpen_offPole i
+  have hτ : ContMDiffAt 𝓘(ℝ,RModel 2 × RModel 3) 𝓘(ℝ,RModel 5) ∞ τ (sliceToSphere i p) := by
+    rw [real_contMDiffAt_into_open]
+    refine (quaternionLinkHomeo_smooth.2 _).congr_of_eventuallyEq ?_
+    filter_upwards [hO.mem_nhds (sliceToSphere_offPole i p)] with y hy
+    simp only [τ, dif_pos hy]
+  have hσ : ContMDiffAt 𝓘(ℝ,RModel 2 × RModel 3) 𝓘(ℝ,RModel 5) ∞ ((sliceHomeo i).symm ∘ τ)
+      (sliceToSphere i p) := ((sliceHomeo_smooth i).2 _).comp _ hτ
+  refine mfderiv_injective_of_leftInverse ((sliceToSphere_smooth i p).mdifferentiableAt (by simp))
+    (hσ.mdifferentiableAt (by simp)) (Filter.Eventually.of_forall fun p' => ?_)
+  have h' := sliceToSphere_offPole i p'
+  show (sliceHomeo i).symm (τ (sliceToSphere i p')) = p'
+  have : τ (sliceToSphere i p') = sliceHomeo i p' := by
+    simp only [τ, dif_pos h']
+    apply Subtype.ext
+    show quaternionLinkHomeo.symm (quaternionLinkHomeo (sliceInclusion i p')) = sliceInclusion i p'
+    rw [quaternionLinkHomeo.symm_apply_apply]
+  rw [this, Homeomorph.symm_apply_apply]
+
+theorem slice_coords_eq (i : Fin 2) (p : PositiveSlice i) :
+    (p.val.1.val, p.val.2.val) = pairAmbient i (sphereProductInclusion (sliceToSphere i p)) := by
+  have := (sliceHomeo i).symm_apply_apply p
+  conv_lhs => rw [← this]
+  rfl
+
+/-- The map `(s, l) ↦ (u i u⁻¹, u v)` on pairs of vectors. -/
+def pairToSphere (q : (Fin 2 → ℂ) × (Fin 2 → ℂ)) : Quaternion ℝ × Quaternion ℝ :=
+  (leftQuaternion q.1 * qi * (leftQuaternion q.1)⁻¹, leftQuaternion q.1 * rightQuaternion q.2)
+
+theorem positiveSliceSmoothCoordinates (i : Fin 2) :
+    letI := (positiveSliceAtlas i).charts
+    (∀ j : Fin 2, ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,ℂ) ∞ (fun p : PositiveSlice i => p.val.1.val j)) ∧
+    (∀ j : Fin 2, ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,ℂ) ∞ (fun p : PositiveSlice i => p.val.2.val j)) ∧
+    ∀ (p : PositiveSlice i) (v : RModel 5),
+      (∀ j : Fin 2, mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,ℂ) (fun p : PositiveSlice i => p.val.1.val j) p v = 0) →
+      (∀ j : Fin 2, mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,ℂ) (fun p : PositiveSlice i => p.val.2.val j) p v = 0) →
+        v = 0 := by
+  let := (positiveSliceAtlas i).charts
+  let := sphereProductAtlas.charts
+  set C : PositiveSlice i → (Fin 2 → ℂ) × (Fin 2 → ℂ) := fun p => (p.val.1.val, p.val.2.val)
+  have hC : ContMDiff 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) ∞ C := by
+    intro p
+    have hy := sliceToSphere_offPole i p
+    have h := (contDiffAt_pairAmbient i hy (sliceToSphere i p).1.property.1
+      (sliceToSphere i p).1.property.2).comp_contMDiffAt
+      ((sphereProductInclusion_smooth.comp (sliceToSphere_smooth i)) p)
+    exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun p' => slice_coords_eq i p')
+  have π₁ : ∀ j : Fin 2, (fun p : PositiveSlice i => p.val.1.val j) =
+      ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℂ) j).comp
+        (ContinuousLinearMap.fst ℝ (Fin 2 → ℂ) (Fin 2 → ℂ))) ∘ C := fun j => rfl
+  have π₂ : ∀ j : Fin 2, (fun p : PositiveSlice i => p.val.2.val j) =
+      ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℂ) j).comp
+        (ContinuousLinearMap.snd ℝ (Fin 2 → ℂ) (Fin 2 → ℂ))) ∘ C := fun j => rfl
+  refine ⟨fun j => ?_, fun j => ?_, fun p v h1 h2 => ?_⟩
+  · rw [π₁ j]; exact ContinuousLinearMap.contDiff _ |>.comp_contMDiff hC
+  · rw [π₂ j]; exact ContinuousLinearMap.contDiff _ |>.comp_contMDiff hC
+  · have hCd : MDifferentiableAt 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) C p :=
+      (hC p).mdifferentiableAt (by simp)
+    have hlin : ∀ (L : (Fin 2 → ℂ) × (Fin 2 → ℂ) →L[ℝ] ℂ),
+        mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,ℂ) (L ∘ C) p v = L (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) C p v) := by
+      intro L
+      have e := DFunLike.congr_fun (mfderiv_comp p
+        ((L.contDiff (n := 1)).contMDiff.mdifferentiableAt one_ne_zero) hCd) v
+      refine e.trans ?_
+      have hL : mfderiv 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) 𝓘(ℝ,ℂ) (⇑L) (C p) = L := by
+        rw [mfderiv_eq_fderiv, L.fderiv]
+      exact DFunLike.congr_fun hL (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) C p v)
+    have hzero : (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) C p v :
+        (Fin 2 → ℂ) × (Fin 2 → ℂ)) = 0 := by
+      refine Prod.ext (funext fun j => ?_) (funext fun j => ?_)
+      · exact (hlin ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℂ) j).comp
+          (ContinuousLinearMap.fst ℝ (Fin 2 → ℂ) (Fin 2 → ℂ)))).symm.trans (h1 j)
+      · exact (hlin ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℂ) j).comp
+          (ContinuousLinearMap.snd ℝ (Fin 2 → ℂ) (Fin 2 → ℂ)))).symm.trans (h2 j)
+    have hG : ContDiffAt ℝ ∞ pairToSphere (C p) := by
+      have hL : ContDiff ℝ ∞ (fun q : (Fin 2 → ℂ) × (Fin 2 → ℂ) => leftQuaternion q.1) :=
+        contDiff_leftQuaternion.comp contDiff_fst
+      have hL0 : leftQuaternion (C p).1 ≠ 0 := unit_ne_zero (leftQuaternion_unit p.val.1)
+      exact ((hL.contDiffAt.mul contDiffAt_const).mul ((contDiffAt_qinv hL0).comp (C p) hL.contDiffAt)).prodMk
+        (hL.contDiffAt.mul (contDiff_rightQuaternion.comp contDiff_snd).contDiffAt)
+    have hGC : pairToSphere ∘ C = sphereProductInclusion ∘ sliceToSphere i := rfl
+    have hinj := mfderiv_comp_injective ((sliceToSphere_smooth i p).mdifferentiableAt (by simp))
+      ((sphereProductInclusion_smooth _).mdifferentiableAt (by simp)) (sliceToSphere_injective i p)
+      (sphereProductInclusion_injective _)
+    rw [← hGC] at hinj
+    apply hinj
+    have e := DFunLike.congr_fun (mfderiv_comp p (hG.contMDiffAt.mdifferentiableAt (by simp)) hCd) v
+    refine (e.trans ?_).trans (map_zero _).symm
+    show mfderiv 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) 𝓘(ℝ,Quaternion ℝ × Quaternion ℝ) pairToSphere (C p)
+      (mfderiv 𝓘(ℝ,RModel 5) 𝓘(ℝ,(Fin 2 → ℂ) × (Fin 2 → ℂ)) C p v) = 0
+    rw [hzero]
+    exact map_zero _
+
+end SliceCoordinates
+
+section LinkSphereProduct
+
+/-- The link is diffeomorphic to `S² × S³`. -/
+def linkSphereProduct :
+    letI := spinorQuotientAtlas.charts
+    letI := linkAtlas.charts
+    letI := sphereProductAtlas.charts
+    {e : Diffeomorph 𝓘(ℝ,RModel 5) 𝓘(ℝ,RModel 2 × RModel 3) Link (ImaginaryUnit × QuaternionUnit) ∞ //
+      (∀ x, e x = quaternionLink (linkFactorization.val.symm x)) ∧
+      ∀ y, e.symm y = linkFactorization.val (quaternionLinkInverse y)} :=
+  letI := spinorQuotientAtlas.charts
+  letI := linkAtlas.charts
+  letI := sphereProductAtlas.charts
+  ⟨linkFactorization.val.symm.trans
+    { toEquiv := quaternionLinkHomeo.toEquiv
+      contMDiff_toFun := quaternionLinkHomeo_smooth.1
+      contMDiff_invFun := quaternionLinkHomeo_smooth.2 }, fun _ => rfl, fun _ => rfl⟩
+
+end LinkSphereProduct
 
 end ComplexGeometry.Conifold
