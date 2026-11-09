@@ -523,9 +523,12 @@ Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-
 ## Done
 - B-R13-F0 (13/13 outputs, `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean`, registered in `Lib.lean`): 4f869821
 - B-R13-F1 (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean`, registered in `Lib.lean`): dc27c06d
-- B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`)
+- B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`): b5e52aaa
 ## In progress
-- B-R13-F2b
+- B-R13-F2b, split: part 1 (arcs, arc counits, vertex sequence of the perimeter, circle coordinate,
+  positive transfer) in `Lib/Topology/Sheaves/Cohomology/CutCellCohomology.lean` (not yet in `Lib.lean`);
+  part 2 still to do: reversed-arc sign via the interval reflection, `circleCohomology_natural`,
+  `circleCohomology_vanishing`, the disc outputs, then register and probe
 ## Next
 - N06c, N06b
 ## Blocked
