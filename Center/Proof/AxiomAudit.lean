@@ -6173,3 +6173,12 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Complex.ConifoldEdge.nativeOppositeBase
 #check @Center.Native.Complex.ConifoldEdge.nativeBase_square
 #print axioms Center.Native.Complex.ConifoldEdge.nativeBase_square
+
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_matrices
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_matrices
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_operators
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_operators
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_orientation
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_orientation

@@ -585,6 +585,17 @@ change `TensorProduct.isBaseChange`, conjugated by `toLeft`. A local instance
 `TensorProduct.instModule` avoids the `ℤ`-module diamond with `AddCommGroup.toIntModule`.
 `matrix_coordinates` is `LinearMap.toMatrix_mulVec_repr`.
 
+### B28 — N28 → new `Center/Native/Complex/ConifoldCenter.lean` (CHARGED)
+
+Outputs (3): `nativeCore_matrices`, `nativeCore_operators`, `nativeCore_orientation`, registered in
+`Center.lean`. Build: `Build completed successfully`. Signature comparison: 3/3 pass.
+`#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 3.
+
+Proof-route notes: this reuses the landed core of `ProjectorExchangeCore`: `native_matrices`,
+`native_pair_matrices`, the fields of `nativePair`, `native_peripheral_sign` and
+`orientationV_sign`. The only new identity, `n² = 0`, is checked on the matrix through
+`toMatrixAlgEquiv`.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
