@@ -3274,6 +3274,8 @@ is an evidence command rather than library content.
 
 #check CategoryTheory.HomologicalComplex.isIso_homologyMap_succ_of_cycle_lifts
 #print axioms CategoryTheory.HomologicalComplex.isIso_homologyMap_succ_of_cycle_lifts
+#check CategoryTheory.HomologicalComplex.isIso_homologyMap_of_cycle_lifts_up_to_boundary
+#print axioms CategoryTheory.HomologicalComplex.isIso_homologyMap_of_cycle_lifts_up_to_boundary
 
 /-! ## `Lib.Algebra.Homology.HomologicalComplex.ChainCycleLift` -/
 
@@ -17566,6 +17568,22 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation
 #check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_component
 #print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_component
+#check @TopologicalSpace.OpenCover.FullCech.exists_differential_eq_of_isFlasque
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_differential_eq_of_isFlasque
+#check @TopologicalSpace.OpenCover.FullCech.sectionRestriction_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionRestriction_injective
+#check @TopologicalSpace.OpenCover.FullCech.exists_sectionRestriction_eq
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_sectionRestriction_eq
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_zero
+#check @TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_succ
+#print axioms TopologicalSpace.OpenCover.FullCech.totalDifferential_apply_succ
+#check @TopologicalSpace.OpenCover.FullCech.exists_augmentation_add_totalDifferential
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_augmentation_add_totalDifferential
+#check @TopologicalSpace.OpenCover.FullCech.exists_eq_of_augmentation_eq_totalDifferential
+#print axioms TopologicalSpace.OpenCover.FullCech.exists_eq_of_augmentation_eq_totalDifferential
+#check @TopologicalSpace.OpenCover.FullCech.sectionAugmentation_isIso
+#print axioms TopologicalSpace.OpenCover.FullCech.sectionAugmentation_isIso
 /-! ## `Lib.Topology.Sheaves.Cohomology.CoveringDimension` (forward-page N09e) -/
 #check @TopCat.SheafCohomology.subsingleton_above_two_of_sphere
 #print axioms TopCat.SheafCohomology.subsingleton_above_two_of_sphere

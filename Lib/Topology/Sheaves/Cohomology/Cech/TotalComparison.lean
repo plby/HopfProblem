@@ -6,8 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
+public import Lib.Algebra.Homology.HomologicalComplex.CycleLift
 public import Lib.Topology.Sheaves.Cohomology.Cech.DirectedSystem
+public import Lib.Topology.Sheaves.Cohomology.Cech.FlasqueAcyclic
 public import Lib.Topology.Sheaves.Cohomology.Cech.FullNerve
+public import Lib.Topology.Sheaves.Cohomology.Cech.FullNormalization
+public import Lib.Topology.Sheaves.Cohomology.FlasqueAcyclic
 public import Lib.Topology.Sheaves.Sheafification
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
@@ -34,6 +38,12 @@ Tag 01FP).
 * `cohomologySystem`, `refinedTotalCohomology`, `toRefinedTotal`
 * `sheafifiedComplex`, `underlyingComplex`, `sheafificationUnit`
 * `sectionsIntegerComplex`, `sectionsIntegerMap`, `totalCoefficientMap`, `sectionAugmentation`
+
+## Main results
+
+* `sectionAugmentation_isIso`: for a complex of injective sheaves the augmentation induces
+  isomorphisms on cohomology, since the rows of the full Čech double complex of flasque sheaves
+  are exact with kernel the global sections in Čech degree zero.
 -/
 
 @[expose] public noncomputable section
@@ -293,5 +303,419 @@ theorem sectionAugmentation_component {X : TopCat.{u}} (J : CochainComplex (TopC
   change augmentationComponent U.family J n x = _
   exact congrArg (DirectSum.of _ 0) (degreeCast_eq_cast U.family (underlyingComplex J) 0
     (sub_zero n).symm (sectionRestriction U.family (J.X n).obj x))
+
+/-! ## The augmentation induces isomorphisms on cohomology -/
+
+/-- Every positive-degree full Čech cocycle of a set-valued cover with values in a flasque sheaf
+is a coboundary. -/
+theorem exists_differential_eq_of_isFlasque {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    [F.IsFlasque] (U : TopologicalSpace.OpenCover.SetOpenCover X) (m : ℕ)
+    (c : cochains U.family F.obj (m + 1)) (hc : differential U.family F.obj (m + 1) c = 0) :
+    ∃ y : cochains U.family F.obj m, differential U.family F.obj m y = c := by
+  have hord : OrderedCech.differential F.presheaf U.family (m + 1)
+      (Limits.Pi.lift (evaluate F.obj U (m + 1)) c) = 0 := by
+    have h := ConcreteCategory.congr_hom (evaluate_differential F.obj U (m + 1)) c
+    refine h.trans ?_
+    change Limits.Pi.lift (evaluate F.obj U (m + 1 + 1)) (differential U.family F.obj (m + 1) c) = 0
+    rw [hc, map_zero]
+  obtain ⟨b, hb⟩ := OrderedCech.cocycle_boundary_of_isFlasque F U.family U.isOpenCover m _ hord
+  refine ⟨alternationHomotopy U.family F.obj m c + fromOrderedDegree F.obj U m b, ?_⟩
+  have hspec := alternationHomotopy_spec U.family F.obj m c
+  rw [hc, map_zero, zero_add] at hspec
+  have halt : alternation U.family F.obj (m + 1) c =
+      fromOrderedDegree F.obj U (m + 1) (Limits.Pi.lift (evaluate F.obj U (m + 1)) c) :=
+    (ConcreteCategory.congr_hom (toOrdered_fromOrdered_f F.obj U (m + 1)) c).symm
+  have hfrom : differential U.family F.obj m (fromOrderedDegree F.obj U m b) =
+      fromOrderedDegree F.obj U (m + 1) (OrderedCech.differential F.presheaf U.family m b) :=
+    ConcreteCategory.congr_hom (fromOrderedDegree_differential F.obj U m) b
+  rw [map_add, hspec, hfrom, hb, ← halt]
+  abel
+
+/-- The value of a cochain on a tuple, restricted along any inclusion, depends only on the tuple. -/
+private theorem map_apply_congr' {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    {a : ℕ} (z : cochains U P a) {A : Opens X} {τ τ' : Fin (a + 1) → ι} (h : τ = τ')
+    (f : A ⟶ IndexTuple.intersection U τ) (g : A ⟶ IndexTuple.intersection U τ') :
+    P.map f.op (z τ) = P.map g.op (z τ') := by
+  subst h
+  rw [Subsingleton.elim f g]
+
+/-- Two successive restrictions of a presheaf agree with any restriction along the composite. -/
+private theorem map_map_apply' {X : TopCat.{u}} (P : TopCat.Presheaf AddCommGrpCat.{u} X)
+    {A B C : Opens X} (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C) (x : P.obj (op C)) :
+    P.map f.op (P.map g.op x) = P.map h.op x := by
+  rw [← ConcreteCategory.comp_apply, ← P.map_comp, ← op_comp, Subsingleton.elim (f ≫ g) h]
+
+/-- A member of a family of opens lies in the intersection of the constant tuple at it. -/
+private theorem le_intersection_const {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X) {a : ℕ}
+    (i : ι) : U i ≤ IndexTuple.intersection U (fun _ : Fin (a + 1) => i) :=
+  le_iInf fun _ => le_rfl
+
+/-- The intersection of a one-element tuple lies in its member. -/
+private theorem intersection_le_zero {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (f : Fin 1 → ι) : IndexTuple.intersection U f ≤ U (f 0) :=
+  iInf_le _ 0
+
+/-- A global section of a sheaf whose restrictions to the members of a cover vanish is zero. -/
+theorem sectionRestriction_injective {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) :
+    Function.Injective (sectionRestriction U.family F.obj) := by
+  intro s t hst
+  apply F.eq_of_locally_eq' U.family ⊤ (fun _ => homOfLE le_top)
+    (by rw [U.isOpenCover.iSup_eq_top])
+  intro i
+  have hi := congrArg (fun c : cochains U.family F.obj 0 =>
+    F.obj.map (homOfLE (le_intersection_const U.family (a := 0) i)).op (c fun _ => i)) hst
+  simp only [sectionRestriction, AddMonoidHom.coe_mk, ZeroHom.coe_mk] at hi
+  rwa [map_map_apply', map_map_apply' (h := homOfLE le_top)] at hi
+
+/-- Every full Čech `0`-cocycle with values in a sheaf is the family of restrictions of a global
+section. -/
+theorem exists_sectionRestriction_eq {X : TopCat.{u}} (F : TopCat.Sheaf AddCommGrpCat.{u} X)
+    (U : TopologicalSpace.OpenCover.SetOpenCover X) (c : cochains U.family F.obj 0)
+    (hc : differential U.family F.obj 0 c = 0) :
+    ∃ x : F.obj.obj (op ⊤), sectionRestriction U.family F.obj x = c := by
+  let s : ∀ i : U.Index, F.obj.obj (op (U.family i)) := fun i =>
+    F.obj.map (homOfLE (le_intersection_const U.family (a := 0) i)).op (c fun _ => i)
+  have hcompat : TopCat.Presheaf.IsCompatible F.obj U.family s := by
+    intro i j
+    let g : Fin 2 → U.Index := ![i, j]
+    have hle : U.family i ⊓ U.family j ≤ IndexTuple.intersection U.family g := by
+      refine le_iInf fun k => ?_
+      fin_cases k
+      · exact inf_le_left
+      · exact inf_le_right
+    have h := congrArg (F.obj.map (homOfLE hle).op) (congrFun hc g)
+    rw [differential_apply, Pi.zero_apply, map_zero, map_sum, Fin.sum_univ_two] at h
+    simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, map_neg] at h
+    rw [← sub_eq_add_neg, sub_eq_zero] at h
+    have hface0 : IndexTuple.face g 0 = fun _ => j := by
+      funext k
+      fin_cases k
+      rfl
+    have hface1 : IndexTuple.face g 1 = fun _ => i := by
+      funext k
+      fin_cases k
+      rfl
+    change F.obj.map _ (F.obj.map _ _) = F.obj.map _ (F.obj.map _ _)
+    rw [map_map_apply' (h := homOfLE ((inf_le_left).trans
+        (le_intersection_const U.family (a := 0) i))),
+      map_map_apply' (h := homOfLE ((inf_le_right).trans
+        (le_intersection_const U.family (a := 0) j))),
+      map_apply_congr' U.family F.obj c hface1.symm _
+        (homOfLE hle ≫ IndexTuple.faceHom U.family g 1),
+      map_apply_congr' U.family F.obj c hface0.symm _
+        (homOfLE hle ≫ IndexTuple.faceHom U.family g 0),
+      op_comp, op_comp, F.obj.map_comp, F.obj.map_comp, ConcreteCategory.comp_apply,
+      ConcreteCategory.comp_apply]
+    exact h.symm
+  obtain ⟨x, hx, _⟩ := F.existsUnique_gluing' U.family ⊤ (fun _ => homOfLE le_top)
+    (by rw [U.isOpenCover.iSup_eq_top]) s hcompat
+  refine ⟨x, funext fun f => ?_⟩
+  have hf : f = fun _ => f 0 := funext fun k => congrArg f (Subsingleton.elim (α := Fin 1) k 0)
+  change F.obj.map (homOfLE le_top).op x = c f
+  rw [← map_map_apply' F.obj (homOfLE (intersection_le_zero U.family f)) (homOfLE le_top), hx]
+  change F.obj.map _ (F.obj.map _ _) = _
+  rw [map_map_apply' (h := homOfLE (le_of_eq (congrArg (IndexTuple.intersection U.family) hf)))]
+  rw [map_apply_congr' U.family F.obj c hf.symm _ (𝟙 _), op_id, F.obj.map_id]
+  rfl
+
+/-- Two successive transports along equalities of degrees compose to a transport. -/
+private theorem degreeCast_degreeCast {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (a : ℕ) {i j k : ℤ}
+    (h : i = j) (h' : j = k) (h'' : i = k) (z : cochains U (K.X i) a) :
+    degreeCast U K a h' (degreeCast U K a h z) = degreeCast U K a h'' z := by
+  subst h h'
+  rfl
+
+/-- Transport along a reflexive equality of degrees is the identity. -/
+private theorem degreeCast_rfl {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (a : ℕ) {i : ℤ}
+    (h : i = i) (z : cochains U (K.X i) a) : degreeCast U K a h z = z :=
+  rfl
+
+/-- The Čech differential commutes with transport along an equality of degrees. -/
+private theorem differential_degreeCast' {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (a : ℕ) {i j : ℤ} (h : i = j)
+    (z : cochains U (K.X i) a) :
+    differential U (K.X j) a (degreeCast U K a h z) =
+      degreeCast U K (a + 1) h (differential U (K.X i) a z) := by
+  subst h
+  rfl
+
+/-- Change of coefficients along a differential of the complex commutes with transport along
+equalities of degrees. -/
+private theorem coefficientMap_d_degreeCast' {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (a : ℕ)
+    {i i' j j' : ℤ} (h : i = j) (h' : i' = j') (z : cochains U (K.X i) a) :
+    coefficientMap U (K.d j j') a (degreeCast U K a h z) =
+      degreeCast U K a h' (coefficientMap U (K.d i i') a z) := by
+  subst h h'
+  rfl
+
+/-- The total differential on a summand of Čech degree `b`, with the Čech differential transported
+along an equality of degrees. -/
+private theorem totalDifferential_of_apply {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (b : ℕ)
+    (z : cochains U (K.X (n - b)) b) :
+    totalDifferential U K n (DirectSum.of (fun i : ℕ => cochains U (K.X (n - i)) i) b z) =
+      DirectSum.of (fun i : ℕ => cochains U (K.X (n + 1 - i)) i) (b + 1)
+        (degreeCast U K (b + 1) (by omega) (differential U (K.X (n - b)) b z)) +
+      (-1 : ℤ) ^ b • DirectSum.of (fun i : ℕ => cochains U (K.X (n + 1 - i)) i) b
+        (coefficientMap U (K.d (n - b) (n + 1 - b)) b z) := by
+  rw [totalDifferential, DirectSum.toAddMonoid_of]
+  rfl
+
+/-- Integer multiples in a direct sum are computed componentwise. -/
+private theorem zsmul_apply' {β : ℕ → Type u} [∀ i, AddCommGroup (β i)] (k : ℤ)
+    (z : ⨁ i, β i) (a : ℕ) : (k • z) a = k • z a :=
+  map_zsmul (DFinsupp.evalAddMonoidHom a) k z
+
+/-- The Čech-degree-zero component of the total differential is the differential of the complex
+applied to the Čech-degree-zero component. -/
+theorem totalDifferential_apply_zero {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n) :
+    totalDifferential U K n z 0 =
+      coefficientMap U (K.d (n - (0 : ℕ)) (n + 1 - (0 : ℕ))) 0 (z 0) := by
+  induction z using DirectSum.induction_on with
+  | zero => simp
+  | of b v =>
+    rw [totalDifferential_of_apply, DirectSum.add_apply,
+      zsmul_apply',
+      DirectSum.of_eq_of_ne _ _ _ (by omega), zero_add]
+    rcases b with _ | b
+    · rw [DirectSum.of_eq_same, DirectSum.of_eq_same, pow_zero, one_smul]
+    · rw [DirectSum.of_eq_of_ne _ _ _ (by omega),
+        DirectSum.of_eq_of_ne _ _ _ (by omega), smul_zero, map_zero]
+  | add x y hx hy =>
+    rw [map_add, DirectSum.add_apply, hx, hy, DirectSum.add_apply, map_add]
+
+
+/-- The component in Čech degree `a + 1` of the total differential: the transported Čech
+differential of the component in Čech degree `a` plus `(-1)^(a + 1)` times the differential of the
+complex applied to the component in Čech degree `a + 1`. -/
+theorem totalDifferential_apply_succ {X : TopCat.{u}} {ι : Type u} (U : ι → Opens X)
+    (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ) (z : totalTerm U K n)
+    (a : ℕ) :
+    totalDifferential U K n z (a + 1) =
+      degreeCast U K (a + 1) (by omega) (differential U (K.X (n - a)) a (z a)) +
+      (-1 : ℤ) ^ (a + 1) • coefficientMap U (K.d (n - ((a + 1 : ℕ) : ℤ))
+        (n + 1 - ((a + 1 : ℕ) : ℤ))) (a + 1) (z (a + 1)) := by
+  induction z using DirectSum.induction_on with
+  | zero => simp
+  | of b v =>
+    rw [totalDifferential_of_apply, DirectSum.add_apply, zsmul_apply']
+    obtain rfl | hba := eq_or_ne b a
+    · rw [DirectSum.of_eq_same, DirectSum.of_eq_same, DirectSum.of_eq_of_ne _ _ _ (by omega),
+        DirectSum.of_eq_of_ne _ _ _ (by omega), map_zero, smul_zero, smul_zero, add_zero]
+    obtain rfl | hba' := eq_or_ne b (a + 1)
+    · rw [DirectSum.of_eq_of_ne _ _ _ (by omega), DirectSum.of_eq_same,
+        DirectSum.of_eq_of_ne _ _ _ (by omega), DirectSum.of_eq_same, map_zero, map_zero,
+        zero_add]
+    · rw [DirectSum.of_eq_of_ne _ _ _ (by omega), DirectSum.of_eq_of_ne _ _ _ (by omega),
+        DirectSum.of_eq_of_ne _ _ _ (by omega), DirectSum.of_eq_of_ne _ _ _ (by omega),
+        map_zero, map_zero, map_zero, smul_zero, smul_zero, add_zero]
+  | add x y hx hy =>
+    rw [map_add, DirectSum.add_apply, hx, hy, DirectSum.add_apply, DirectSum.add_apply, map_add,
+      map_add, map_add, smul_add]
+    abel
+
+/-- If the component in Čech degree `a + 1` of a total cochain vanishes, the component in Čech
+degree `a + 1` of its total differential is the transported Čech differential of the component in
+Čech degree `a`; in particular, if the latter vanishes, so does that Čech differential. -/
+private theorem differential_eq_zero_of_totalDifferential {X : TopCat.{u}} {ι : Type u}
+    (U : ι → Opens X) (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (z : totalTerm U K n) (a : ℕ) (h1 : z (a + 1) = 0)
+    (h2 : totalDifferential U K n z (a + 1) = 0) :
+    differential U (K.X (n - a)) a (z a) = 0 := by
+  rw [totalDifferential_apply_succ, h1, map_zero, smul_zero, add_zero] at h2
+  exact (AddEquiv.map_eq_zero_iff _).mp h2
+
+/-- Subtracting the total differential of a Čech primitive of the top component lowers the top
+Čech degree of a total cochain. -/
+private theorem sub_totalDifferential_apply {X : TopCat.{u}} {ι : Type u}
+    (U : ι → Opens X) (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (m : ℕ) (z : totalTerm U K (n + 1)) (hz : ∀ a, m + 1 < a → z a = 0)
+    (y : cochains U (K.X (n + 1 - ((m + 1 : ℕ) : ℤ))) m)
+    (hy : differential U (K.X (n + 1 - ((m + 1 : ℕ) : ℤ))) m y = z (m + 1)) (a : ℕ)
+    (ha : m < a) :
+    (z - totalDifferential U K n (DirectSum.of (fun i : ℕ => cochains U (K.X (n - i)) i) m
+      (degreeCast U K m (show n + 1 - ((m + 1 : ℕ) : ℤ) = n - (m : ℤ) by omega) y))) a = 0 := by
+  obtain ⟨b, rfl⟩ : ∃ b, a = b + 1 := ⟨a - 1, by omega⟩
+  rw [DirectSum.sub_apply, totalDifferential_apply_succ,
+    DirectSum.of_eq_of_ne m (b + 1) _ (by omega), map_zero, smul_zero, add_zero]
+  obtain rfl | hbm := eq_or_ne b m
+  · rw [DirectSum.of_eq_same, differential_degreeCast', degreeCast_degreeCast _ _ _ _ _ rfl,
+      degreeCast_rfl, hy, sub_self]
+  · rw [DirectSum.of_eq_of_ne _ _ _ hbm, map_zero, map_zero, hz _ (by omega), sub_self]
+
+/-- The component in Čech degree zero of the augmentation. -/
+private theorem augmentationComponent_apply_zero {X : TopCat.{u}} {ι : Type u}
+    (U : ι → Opens X) (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (x : (J.X n).obj.obj (op ⊤)) :
+    augmentationComponent U J n x 0 =
+      degreeCast U (underlyingComplex J) 0 (sub_zero n).symm (sectionRestriction U (J.X n).obj x) :=
+  DirectSum.of_eq_same _ _
+
+/-- The components in positive Čech degree of the augmentation vanish. -/
+private theorem augmentationComponent_apply_succ {X : TopCat.{u}} {ι : Type u}
+    (U : ι → Opens X) (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (x : (J.X n).obj.obj (op ⊤)) (a : ℕ) :
+    augmentationComponent U J n x (a + 1) = 0 :=
+  DirectSum.of_eq_of_ne _ _ _ (by omega)
+
+/-- A total cochain has a top Čech degree. -/
+private theorem exists_bound_totalTerm {X : TopCat.{u}} {ι : Type u}
+    (U : ι → Opens X) (K : CochainComplex (TopCat.Presheaf AddCommGrpCat.{u} X) ℤ) (n : ℤ)
+    (z : totalTerm U K n) : ∃ m : ℕ, ∀ a, m < a → z a = 0 := by
+  classical
+  refine ⟨z.support.sup id, fun a ha => ?_⟩
+  by_contra h
+  have := Finset.le_sup (f := id) (DFinsupp.mem_support_iff.mpr h)
+  exact absurd ha (not_lt.mpr this)
+
+/-- Every total cocycle of the full Čech double complex of a complex of injective sheaves is the
+augmentation of a cocycle of global sections plus a total coboundary. -/
+theorem exists_augmentation_add_totalDifferential {X : TopCat.{u}}
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)
+    (hinjective : ∀ n, Injective (J.X n)) (U : TopologicalSpace.OpenCover.SetOpenCover X) (n : ℤ)
+    (z : totalTerm U.family (underlyingComplex J) (n + 1))
+    (hz : totalDifferential U.family (underlyingComplex J) (n + 1) z = 0) :
+    ∃ x : (J.X (n + 1)).obj.obj (op ⊤), (J.d (n + 1) (n + 1 + 1)).hom.app (op ⊤) x = 0 ∧
+      ∃ w : totalTerm U.family (underlyingComplex J) n,
+        augmentationComponent U.family J (n + 1) x +
+          totalDifferential U.family (underlyingComplex J) n w = z := by
+  let K := underlyingComplex J
+  suffices H : ∀ m : ℕ, ∀ z : totalTerm U.family K (n + 1),
+      totalDifferential U.family K (n + 1) z = 0 → (∀ a, m < a → z a = 0) →
+      ∃ x : (J.X (n + 1)).obj.obj (op ⊤), (J.d (n + 1) (n + 1 + 1)).hom.app (op ⊤) x = 0 ∧
+        ∃ w : totalTerm U.family K n,
+          augmentationComponent U.family J (n + 1) x + totalDifferential U.family K n w = z by
+    obtain ⟨m, hm⟩ := exists_bound_totalTerm U.family K (n + 1) z
+    exact H m z hz hm
+  intro m
+  induction m with
+  | zero =>
+    intro z hz hsupp
+    have hδ := differential_eq_zero_of_totalDifferential U.family K (n + 1) z 0
+      (hsupp 1 (by omega)) (by rw [hz]; rfl)
+    have h0 : n + 1 - ((0 : ℕ) : ℤ) = n + 1 := by omega
+    let c := degreeCast U.family K 0 h0 (z 0)
+    have hc : differential U.family (K.X (n + 1)) 0 c = 0 := by
+      change differential U.family (K.X (n + 1)) 0 (degreeCast U.family K 0 h0 (z 0)) = 0
+      rw [differential_degreeCast', hδ, map_zero]
+    obtain ⟨x, hx⟩ := exists_sectionRestriction_eq (J.X (n + 1)) U c hc
+    replace hx : sectionRestriction U.family (K.X (n + 1)) x = c := hx
+    refine ⟨x, ?_, 0, ?_⟩
+    · apply sectionRestriction_injective (J.X (n + 1 + 1)) U
+      rw [map_zero]
+      have hD0 : totalDifferential U.family K (n + 1) z 0 = 0 := by rw [hz]; rfl
+      rw [totalDifferential_apply_zero] at hD0
+      have e := coefficientMap_sectionRestriction U.family (K.d (n + 1) (n + 1 + 1)) x
+      change sectionRestriction U.family (K.X (n + 1 + 1))
+        ((K.d (n + 1) (n + 1 + 1)).app (op ⊤) x) = 0
+      rw [← e]
+      rw [hx, coefficientMap_d_degreeCast' U.family K 0 h0
+        (show n + 1 + 1 - ((0 : ℕ) : ℤ) = n + 1 + 1 by omega), hD0, map_zero]
+    · rw [map_zero, add_zero]
+      refine DFinsupp.ext fun a => ?_
+      rcases a with _ | a
+      · rw [augmentationComponent_apply_zero]
+        change degreeCast U.family K 0 _ (sectionRestriction U.family (K.X (n + 1)) x) = z 0
+        rw [hx, degreeCast_degreeCast _ _ _ _ _ rfl, degreeCast_rfl]
+      · rw [augmentationComponent_apply_succ, hsupp _ (by omega)]
+  | succ m ih =>
+    intro z hz hsupp
+    have hδ := differential_eq_zero_of_totalDifferential U.family K (n + 1) z (m + 1)
+      (hsupp _ (by omega)) (by rw [hz]; rfl)
+    have := hinjective (n + 1 - ((m + 1 : ℕ) : ℤ))
+    have := TopCat.Sheaf.IsFlasque.of_injective (J.X (n + 1 - ((m + 1 : ℕ) : ℤ)))
+    obtain ⟨y, hy⟩ := exists_differential_eq_of_isFlasque (J.X (n + 1 - ((m + 1 : ℕ) : ℤ))) U m
+      (z (m + 1)) hδ
+    let v := DirectSum.of (fun i : ℕ => cochains U.family (K.X (n - i)) i) m
+      (degreeCast U.family K m (show n + 1 - ((m + 1 : ℕ) : ℤ) = n - (m : ℤ) by omega) y)
+    have hv := sub_totalDifferential_apply U.family K n m z hsupp y hy
+    obtain ⟨x, hx, w, hw⟩ := ih (z - totalDifferential U.family K n v) (by
+      rw [map_sub, hz, zero_sub, neg_eq_zero]
+      exact congrArg (fun φ => φ v) (totalDifferential_totalDifferential U.family K n)) hv
+    refine ⟨x, hx, w + v, ?_⟩
+    rw [map_add, ← add_assoc, hw, sub_add_cancel]
+
+/-- A cocycle of global sections of a complex of injective sheaves whose augmentation is a total
+coboundary is a coboundary. -/
+theorem exists_eq_of_augmentation_eq_totalDifferential {X : TopCat.{u}}
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)
+    (hinjective : ∀ n, Injective (J.X n)) (U : TopologicalSpace.OpenCover.SetOpenCover X) (p : ℤ)
+    (x : (J.X (p + 1 + 1)).obj.obj (op ⊤)) (w : totalTerm U.family (underlyingComplex J) (p + 1))
+    (hw : totalDifferential U.family (underlyingComplex J) (p + 1) w =
+      augmentationComponent U.family J (p + 1 + 1) x) :
+    ∃ y : (J.X (p + 1)).obj.obj (op ⊤), (J.d (p + 1) (p + 1 + 1)).hom.app (op ⊤) y = x := by
+  let K := underlyingComplex J
+  suffices H : ∀ m : ℕ, ∀ w : totalTerm U.family K (p + 1), (∀ a, m < a → w a = 0) →
+      totalDifferential U.family K (p + 1) w = augmentationComponent U.family J (p + 1 + 1) x →
+      ∃ y : (J.X (p + 1)).obj.obj (op ⊤), (J.d (p + 1) (p + 1 + 1)).hom.app (op ⊤) y = x by
+    obtain ⟨m, hm⟩ := exists_bound_totalTerm U.family K (p + 1) w
+    exact H m w hm hw
+  intro m
+  induction m with
+  | zero =>
+    intro w hsupp hw
+    have hδ := differential_eq_zero_of_totalDifferential U.family K (p + 1) w 0
+      (hsupp 1 (by omega)) (by rw [hw]; exact augmentationComponent_apply_succ _ _ _ _ 0)
+    have h0 : p + 1 - ((0 : ℕ) : ℤ) = p + 1 := by omega
+    let c := degreeCast U.family K 0 h0 (w 0)
+    have hc : differential U.family (K.X (p + 1)) 0 c = 0 := by
+      change differential U.family (K.X (p + 1)) 0 (degreeCast U.family K 0 h0 (w 0)) = 0
+      rw [differential_degreeCast', hδ, map_zero]
+    obtain ⟨y, hy⟩ := exists_sectionRestriction_eq (J.X (p + 1)) U c hc
+    replace hy : sectionRestriction U.family (K.X (p + 1)) y = c := hy
+    refine ⟨y, ?_⟩
+    apply sectionRestriction_injective (J.X (p + 1 + 1)) U
+    have hD0 : totalDifferential U.family K (p + 1) w 0 =
+        augmentationComponent U.family J (p + 1 + 1) x 0 := by rw [hw]
+    rw [totalDifferential_apply_zero, augmentationComponent_apply_zero] at hD0
+    have e := coefficientMap_sectionRestriction U.family (K.d (p + 1) (p + 1 + 1)) y
+    change sectionRestriction U.family (K.X (p + 1 + 1)) ((K.d (p + 1) (p + 1 + 1)).app (op ⊤) y) =
+      sectionRestriction U.family (K.X (p + 1 + 1)) x
+    rw [← e]
+    rw [hy, coefficientMap_d_degreeCast' U.family K 0 h0
+      (show p + 1 + 1 - ((0 : ℕ) : ℤ) = p + 1 + 1 by omega), hD0]
+    exact degreeCast_degreeCast U.family K 0 _ _ rfl _
+  | succ m ih =>
+    intro w hsupp hw
+    have hδ := differential_eq_zero_of_totalDifferential U.family K (p + 1) w (m + 1)
+      (hsupp _ (by omega)) (by rw [hw]; exact augmentationComponent_apply_succ _ _ _ _ _)
+    have := hinjective (p + 1 - ((m + 1 : ℕ) : ℤ))
+    have := TopCat.Sheaf.IsFlasque.of_injective (J.X (p + 1 - ((m + 1 : ℕ) : ℤ)))
+    obtain ⟨y, hy⟩ := exists_differential_eq_of_isFlasque (J.X (p + 1 - ((m + 1 : ℕ) : ℤ))) U m
+      (w (m + 1)) hδ
+    let v := DirectSum.of (fun i : ℕ => cochains U.family (K.X (p - i)) i) m
+      (degreeCast U.family K m (show p + 1 - ((m + 1 : ℕ) : ℤ) = p - (m : ℤ) by omega) y)
+    have hv := sub_totalDifferential_apply U.family K p m w hsupp y hy
+    refine ih (w - totalDifferential U.family K p v) hv ?_
+    rw [map_sub, hw, sub_eq_self]
+    exact congrArg (fun φ => φ v) (totalDifferential_totalDifferential U.family K p)
+
+set_option linter.unusedVariables false in
+/-- For a complex `J` of injective sheaves the augmentation `Γ(X, J) → Tot C(𝒰, J)` induces
+isomorphisms on cohomology: the rows of the full Čech double complex of injective, hence flasque,
+sheaves are exact, with kernel in Čech degree zero the global sections. -/
+theorem sectionAugmentation_isIso {X : TopCat.{u}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{u} X) ℤ)
+    (bound : ℤ) (hbound : ∀ n, n < bound → IsZero (J.X n))
+    (hinjective : ∀ n, Injective (J.X n)) (U : TopologicalSpace.OpenCover.SetOpenCover X) (n : ℤ) :
+    IsIso (HomologicalComplex.homologyMap (sectionAugmentation J U) n) := by
+  obtain ⟨q, rfl⟩ : ∃ q, n = q + 1 + 1 := ⟨n - 2, by omega⟩
+  refine CategoryTheory.HomologicalComplex.isIso_homologyMap_of_cycle_lifts_up_to_boundary
+    (sectionAugmentation J U) (q + 1) ?_ ?_
+  · intro z hz
+    rw [totalComplex_d] at hz
+    obtain ⟨x, hx, w, hw⟩ :=
+      exists_augmentation_add_totalDifferential J hinjective U (q + 1) z hz
+    refine ⟨x, hx, w, ?_⟩
+    rw [totalComplex_d]
+    exact hw
+  · intro x _ ⟨w, hw⟩
+    rw [totalComplex_d] at hw
+    exact exists_eq_of_augmentation_eq_totalDifferential J hinjective U q x w hw
 
 end TopologicalSpace.OpenCover.FullCech

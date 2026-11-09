@@ -139,4 +139,72 @@ theorem isIso_homologyMap_zero_of_cycle_lifts
       obtain ⟨x, hx, hfx⟩ := hlift z ((sc_closed_iff_zero L z).mp hz)
       exact ⟨x, (sc_closed_iff_zero K x).mpr hx, hfx⟩)⟩
 
+/-- The difference of two cocycle classes is the class of the difference. -/
+private theorem shortCycleClass_sub (S : ShortComplex AddCommGrpCat.{w}) (z z' : S.X₂)
+    (hz : S.g z = 0) (hz' : S.g z' = 0) (hzz' : S.g (z - z') = 0) :
+    ShortComplex.shortCycleClass S z hz - ShortComplex.shortCycleClass S z' hz' =
+      ShortComplex.shortCycleClass S (z - z') hzz' := by
+  unfold ShortComplex.shortCycleClass
+  rw [← map_sub, ← map_sub]
+  rfl
+
+/-- Lifts of closed cochains up to a boundary and detection of actual boundaries make a homology map
+of integer-indexed cochain complexes an isomorphism. -/
+theorem isIso_homologyMap_of_cycle_lifts_up_to_boundary
+    {K L : CochainComplex AddCommGrpCat.{w} ℤ} (f : K ⟶ L) (n : ℤ)
+    (hlift : ∀ (z : L.X (n + 1)), L.d (n + 1) (n + 1 + 1) z = 0 →
+      ∃ x : K.X (n + 1), K.d (n + 1) (n + 1 + 1) x = 0 ∧
+        ∃ b : L.X n, f.f (n + 1) x + L.d n (n + 1) b = z)
+    (hdetect : ∀ (x : K.X (n + 1)), K.d (n + 1) (n + 1 + 1) x = 0 →
+      (∃ b : L.X n, L.d n (n + 1) b = f.f (n + 1) x) →
+        ∃ a : K.X n, K.d n (n + 1) a = x) :
+    IsIso (HomologicalComplex.homologyMap f (n + 1)) := by
+  have closed : ∀ (M : CochainComplex AddCommGrpCat.{w} ℤ) (x : M.X (n + 1)),
+      (M.sc (n + 1)).g x = 0 ↔ M.d (n + 1) (n + 1 + 1) x = 0 := fun M x => by
+    change M.d (n + 1) ((ComplexShape.up ℤ).next (n + 1)) x = 0 ↔ _
+    rw [CochainComplex.next]
+  have boundary : ∀ (M : CochainComplex AddCommGrpCat.{w} ℤ) (x : M.X (n + 1)),
+      (∃ a : (M.sc (n + 1)).X₁, (M.sc (n + 1)).f a = x) ↔
+        ∃ a : M.X n, M.d n (n + 1) a = x := fun M x => by
+    change (∃ a : M.X ((ComplexShape.up ℤ).prev (n + 1)),
+      M.d ((ComplexShape.up ℤ).prev (n + 1)) (n + 1) a = x) ↔ _
+    rw [CochainComplex.prev, add_sub_cancel_right]
+  let φ := (HomologicalComplex.shortComplexFunctor AddCommGrpCat
+    (ComplexShape.up ℤ) (n + 1)).map f
+  refine (ConcreteCategory.isIso_iff_bijective _).mpr ⟨?_, ?_⟩
+  · apply (injective_iff_map_eq_zero (ShortComplex.homologyMap φ).hom).mpr
+    intro a ha
+    obtain ⟨x, hx, rfl⟩ := ShortComplex.shortCycleClass_surjective _ a
+    have hfx : (L.sc (n + 1)).g (φ.τ₂ x) = 0 :=
+      (ConcreteCategory.congr_hom φ.comm₂₃ x).trans (by
+        change φ.τ₃ ((K.sc (n + 1)).g x) = 0
+        rw [hx]
+        exact φ.τ₃.hom.map_zero)
+    change ShortComplex.homologyMap φ _ = 0 at ha
+    rw [ShortComplex.shortHomologyMap_cycleClass φ x hx hfx] at ha
+    exact (ShortComplex.shortCycleClass_eq_zero_iff _ x hx).mpr ((boundary K x).mpr
+      (hdetect x ((closed K x).mp hx) ((boundary L (f.f (n + 1) x)).mp
+        ((ShortComplex.shortCycleClass_eq_zero_iff _ (φ.τ₂ x) hfx).mp ha))))
+  · intro a
+    obtain ⟨z, hz, rfl⟩ := ShortComplex.shortCycleClass_surjective _ a
+    obtain ⟨x, hx, b, hb⟩ := hlift z ((closed L z).mp hz)
+    have hx' := (closed K x).mpr hx
+    have hfx : (L.sc (n + 1)).g (φ.τ₂ x) = 0 :=
+      (ConcreteCategory.congr_hom φ.comm₂₃ x).trans (by
+        change φ.τ₃ ((K.sc (n + 1)).g x) = 0
+        rw [hx']
+        exact φ.τ₃.hom.map_zero)
+    refine ⟨ShortComplex.shortCycleClass _ x hx', ?_⟩
+    change ShortComplex.homologyMap φ _ = _
+    rw [ShortComplex.shortHomologyMap_cycleClass φ x hx' hfx]
+    have hsub : (L.sc (n + 1)).g (φ.τ₂ x - z) = 0 := by
+      rw [map_sub, hfx, hz, sub_zero]
+    rw [← sub_eq_zero, shortCycleClass_sub _ _ _ hfx hz hsub,
+      ShortComplex.shortCycleClass_eq_zero_iff]
+    obtain ⟨c, hc⟩ := (boundary L (φ.τ₂ x - z)).mpr ⟨-b, by
+      rw [map_neg, ← hb]
+      change -(L.d n (n + 1) b) = f.f (n + 1) x - (f.f (n + 1) x + L.d n (n + 1) b)
+      abel⟩
+    exact ⟨c, hc⟩
+
 end CategoryTheory.HomologicalComplex
