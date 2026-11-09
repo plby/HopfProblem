@@ -18039,3 +18039,16 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.shiftedSectionEdge_injective
 #check @CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
 #print axioms CategoryTheory.CochainComplex.MappingFibre.complex_d_apply
+/-! forward-page N15a -/
+#check @CategoryTheory.CochainComplex.MappingFibre.liftDifference
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftDifference
+#check @CategoryTheory.CochainComplex.MappingFibre.liftFirstDifferential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftFirstDifferential
+#check @CategoryTheory.CochainComplex.MappingFibre.projection_isCocycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.projection_isCocycle
+#check @CategoryTheory.CochainComplex.MappingFibre.liftRepresentative
+#print axioms CategoryTheory.CochainComplex.MappingFibre.liftRepresentative
+#check @CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
+#check @CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential

@@ -188,13 +188,14 @@ that carries it.
 ## Done
 - N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended): 53ba0583
 - N14a (B-N14a, 2/2 outputs, `Ext/CochainTransgressionHomology.lean` appended): d035d214
-- N15 (B-N15, 21/21 outputs, `Lib/Algebra/Homology/MappingFibreSections.lean` new, registered in `Lib.lean`)
+- N15 (B-N15, 21/21 outputs, `Lib/Algebra/Homology/MappingFibreSections.lean` new, registered in `Lib.lean`): 6fb6b2c9
+- N15a (B-N15a, 6/6 outputs, same file appended)
 
 ## In progress
-- N15a (`Lib/Algebra/Homology/MappingFibreSections.lean`, append)
+- the final gate and the receipt
 
 ## Next
-- the final gate and the receipt
+- N15c once N15b has landed (outside this seat)
 
 ## Blocked
 - N15c: waiting on supplier Stage 6 (N15b). The record's signatures name

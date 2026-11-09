@@ -270,4 +270,140 @@ theorem shiftedSectionEdge_injective {X : TopCat.{0}} {F : TopCat.Sheaf AddCommG
   have := shiftedSections_zero Q U
   exact edge_injective _ _ _ _
 
+/-! ## Lifts in the mapping fibre -/
+
+/-- Two cocycles `(j, a)` and `(j', a)` of the mapping fibre with the same second component differ
+by the edge image of the class of `j - j'`. -/
+theorem liftDifference (J A : CochainComplex AddCommGrpCat.{0} ℕ) (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1)) (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0)
+    (a : A.X 1) (j j' : J.X 1)
+    (h : (complex J A k hk).d 1 2 (j, a) = 0)
+    (h' : (complex J A k hk).d 1 2 (j', a) = 0) :
+    ∃ hz : J.d 1 2 (j - j') = 0,
+      CochainCocycle.cocycleClass (complex J A k hk) 1
+        (CochainCocycle.mkCocycle (complex J A k hk) 1 (j, a) h) -
+      CochainCocycle.cocycleClass (complex J A k hk) 1
+        (CochainCocycle.mkCocycle (complex J A k hk) 1 (j', a) h') =
+      edge J A k hk (CochainCocycle.cocycleClass J 1 (CochainCocycle.mkCocycle J 1 (j - j') hz)) := by
+  have h₁ : J.d 1 2 j + k 1 a = 0 :=
+    congrArg _root_.Prod.fst ((complex_d_apply J A k hk 1 j a).symm.trans h)
+  have h₁' : J.d 1 2 j' + k 1 a = 0 :=
+    congrArg _root_.Prod.fst ((complex_d_apply J A k hk 1 j' a).symm.trans h')
+  have hz : J.d 1 2 (j - j') = 0 := by
+    rw [map_sub, eq_neg_of_add_eq_zero_left h₁, eq_neg_of_add_eq_zero_left h₁', sub_self]
+  refine ⟨hz, ?_⟩
+  rw [edge_cocycleClass, ← map_sub]
+  congr 1
+  apply Subtype.ext
+  change (j, a) - (j', a) = (j - j', 0)
+  rw [Prod.mk_sub_mk, sub_self]
+
+/-- A cocycle `(j, a)` of the mapping fibre has `d j = -k a`. -/
+theorem liftFirstDifferential (J A : CochainComplex AddCommGrpCat.{0} ℕ) (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1)) (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0)
+    (a : A.X 1) (j : J.X 1) (h : (complex J A k hk).d 1 2 (j, a) = 0) :
+    J.d 1 2 j = -(k 1 a) :=
+  eq_neg_of_add_eq_zero_left
+    (congrArg _root_.Prod.fst ((complex_d_apply J A k hk 1 j a).symm.trans h))
+
+/-- The second component of a cocycle of the mapping fibre is a cocycle. -/
+theorem projection_isCocycle (J A : CochainComplex AddCommGrpCat.{0} ℕ) (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1)) (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0) (z : CochainCocycle.Cocycle (complex J A k hk) 1) :
+    A.d 1 2 z.val.2 = 0 := by
+  have hz : (complex J A k hk).d 1 2 z.val = 0 := z.property
+  exact congrArg _root_.Prod.snd ((complex_d_apply J A k hk 1 z.val.1 z.val.2).symm.trans hz)
+
+/-- When `A⁰ = 0`, a cocycle `(j, b)` of the mapping fibre whose second component has the class of
+the cocycle `a` has `b = a` and `d j = -k a`. -/
+theorem liftRepresentative (J A : CochainComplex AddCommGrpCat.{0} ℕ) (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1)) (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0) [Subsingleton (A.X 0)]
+    (z : CochainCocycle.Cocycle (complex J A k hk) 1) (a : CochainCocycle.Cocycle A 1)
+    (ha : CochainCocycle.cocycleClass A 1
+      (CochainCocycle.mkCocycle A 1 z.val.2 (projection_isCocycle J A k hk z)) = CochainCocycle.cocycleClass A 1 a) :
+    z.val.2 = a.val ∧ J.d 1 2 z.val.1 = -(k 1 a.val) := by
+  obtain ⟨b, hb⟩ := (CochainCocycle.cocycleClass_eq_iff_succ A 0 _ _).1 ha
+  rw [Subsingleton.elim b 0, map_zero] at hb
+  have h₂ : z.val.2 = a.val := sub_eq_zero.1 hb.symm
+  refine ⟨h₂, ?_⟩
+  rw [← h₂]
+  exact liftFirstDifferential J A k hk z.val.2 z.val.1 z.property
+
+/-- Restriction of sections along two successive inclusions is restriction along the composite. -/
+private theorem restriction_restriction_apply {X : TopCat.{0}}
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) {U V W : Opens X} (h₁ : U ≤ V)
+    (h₂ : V ≤ W) (n : ℕ) (x : (sections J W).X n) :
+    (restriction J h₁).f n ((restriction J h₂).f n x) = (restriction J (h₁.trans h₂)).f n x := by
+  change (J.X n).obj.map (homOfLE h₁).op ((J.X n).obj.map (homOfLE h₂).op x) =
+    (J.X n).obj.map (homOfLE (h₁.trans h₂)).op x
+  exact (ConcreteCategory.congr_hom ((J.X n).obj.map_comp (homOfLE h₂).op (homOfLE h₁).op) x).symm
+
+/-- A cocycle of the mapping fibre on the sections over `U` whose second component is restricted
+from `a` over the whole space restricts, on `W ≤ U`, to the class of the pair with second
+component the restriction of `a`. -/
+private theorem homologyMap_sectionFibreRestriction {X : TopCat.{0}}
+    (J A : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ)
+    (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1))
+    (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0) {U W : Opens X}
+    (hWU : W ≤ U) (a : (sections A ⊤).X 1)
+    (α : CochainCocycle.Cocycle (sectionFibreComplex J A k hk U) 1)
+    (hα : α.val.2 = (restriction A (U := U) le_top).f 1 a) :
+    ∃ hc : (sectionFibreComplex J A k hk W).d 1 2
+        ((restriction J hWU).f 1 α.val.1, (restriction A (U := W) le_top).f 1 a) = 0,
+      HomologicalComplex.homologyMap (sectionFibreRestriction J A k hk hWU) 1
+          (CochainCocycle.cocycleClass (sectionFibreComplex J A k hk U) 1 α) =
+        CochainCocycle.cocycleClass (sectionFibreComplex J A k hk W) 1
+          (CochainCocycle.mkCocycle _ 1
+            ((restriction J hWU).f 1 α.val.1, (restriction A (U := W) le_top).f 1 a) hc) := by
+  have hval : (sectionFibreRestriction J A k hk hWU).f 1 α.val =
+      ((restriction J hWU).f 1 α.val.1, (restriction A (U := W) le_top).f 1 a) := by
+    change ((restriction J hWU).f 1 α.val.1, (restriction A hWU).f 1 α.val.2) = _
+    rw [hα, restriction_restriction_apply]
+  have hc : (sectionFibreComplex J A k hk W).d 1 2
+      ((restriction J hWU).f 1 α.val.1, (restriction A (U := W) le_top).f 1 a) = 0 := by
+    rw [← hval]
+    exact (CochainCocycle.mapCocycle 1 (sectionFibreRestriction J A k hk hWU) α).property
+  refine ⟨hc, ?_⟩
+  change CohomologyLongExact.cohomologyHom (sectionFibreRestriction J A k hk hWU) 1 _ = _
+  rw [CochainCocycle.cohomologyHom_cocycleClass]
+  congr 1
+  exact Subtype.ext hval
+
+/-- Two local lifts over `U` and `V` of the same global `a`, restricted to `U ⊓ V`, differ by the
+edge image of the class of the difference of their first components. -/
+theorem localLiftDifference {X : TopCat.{0}} (J A : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ)
+    (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1))
+    (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0) (U V : Opens X)
+    (a : (sections A ⊤).X 1)
+    (α : CochainCocycle.Cocycle (sectionFibreComplex J A k hk U) 1)
+    (β : CochainCocycle.Cocycle (sectionFibreComplex J A k hk V) 1)
+    (hα : α.val.2 = (restriction A (U := U) le_top).f 1 a)
+    (hβ : β.val.2 = (restriction A (U := V) le_top).f 1 a) :
+    ∃ hz : (sections J (U ⊓ V)).d 1 2
+      ((restriction J inf_le_left).f 1 α.val.1 - (restriction J inf_le_right).f 1 β.val.1) = 0,
+    HomologicalComplex.homologyMap (sectionFibreRestriction J A k hk inf_le_left) 1
+      (CochainCocycle.cocycleClass (sectionFibreComplex J A k hk U) 1 α) -
+    HomologicalComplex.homologyMap (sectionFibreRestriction J A k hk inf_le_right) 1
+      (CochainCocycle.cocycleClass (sectionFibreComplex J A k hk V) 1 β) =
+    edge (sections J (U ⊓ V)) (sections A (U ⊓ V))
+      (sectionCoupling J A k hk (U ⊓ V)) (sectionCoupling_square J A k hk (U ⊓ V))
+      (CochainCocycle.cocycleClass (sections J (U ⊓ V)) 1
+        (CochainCocycle.mkCocycle (sections J (U ⊓ V)) 1
+          ((restriction J inf_le_left).f 1 α.val.1 - (restriction J inf_le_right).f 1 β.val.1) hz)) := by
+  obtain ⟨hcα, eα⟩ := homologyMap_sectionFibreRestriction J A k hk inf_le_left a α hα
+  obtain ⟨hcβ, eβ⟩ := homologyMap_sectionFibreRestriction J A k hk inf_le_right a β hβ
+  obtain ⟨hz, e⟩ := liftDifference (sections J (U ⊓ V)) (sections A (U ⊓ V))
+    (sectionCoupling J A k hk (U ⊓ V)) (sectionCoupling_square J A k hk (U ⊓ V))
+    ((restriction A (U := U ⊓ V) le_top).f 1 a) _ _ hcα hcβ
+  refine ⟨hz, ?_⟩
+  rw [eα, eβ]
+  exact e
+
+/-- A local lift over `U` of a global `a` has first differential `-k a` on `U`. -/
+theorem localLiftFirstDifferential {X : TopCat.{0}} (J A : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ)
+    (k : ∀ n : ℕ, A.X n ⟶ J.X (n + 1))
+    (hk : ∀ n : ℕ, k n ≫ J.d (n + 1) (n + 2) + A.d n (n + 1) ≫ k (n + 1) = 0) (U : Opens X)
+    (a : (sections A ⊤).X 1)
+    (α : CochainCocycle.Cocycle (sectionFibreComplex J A k hk U) 1)
+    (hα : α.val.2 = (restriction A (U := U) le_top).f 1 a) :
+    (sections J U).d 1 2 α.val.1 =
+      -(sectionCoupling J A k hk U 1 ((restriction A (U := U) le_top).f 1 a)) := by
+  rw [← hα]
+  exact liftFirstDifferential _ _ _ _ α.val.2 α.val.1 α.property
+
 end CategoryTheory.CochainComplex.MappingFibre
