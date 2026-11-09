@@ -388,3 +388,116 @@ ComplexGeometry.HolomorphicUnitCocycle : ℕ → ℝ → Type
             ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ (E × ℝ)) ↑⊤ ⇑(D.untwist c k hk).symm ∧
               ∀ (z : D.Total c), (D.base 0) ((D.untwist c k hk) z) = (D.base c) z
 ```
+
+## B03 reused suppliers (9 names, all resolve at the working head)
+
+```text
+@ComplexManifold.glueDiffeomorph : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {F : Type u_2} →
+        [inst_2 : NormedAddCommGroup F] →
+          [inst_3 : NormedSpace ℂ F] →
+            {A : Type u_3} →
+              [inst_4 : TopologicalSpace A] →
+                {X : Type u_4} →
+                  [inst_5 : TopologicalSpace X] →
+                    [inst_6 : ChartedSpace E X] →
+                      {Y : Type u_5} →
+                        [inst_7 : TopologicalSpace Y] →
+                          [inst_8 : ChartedSpace E Y] →
+                            {Z : Type u_6} →
+                              [inst_9 : TopologicalSpace Z] →
+                                [inst_10 : ChartedSpace F Z] →
+                                  {e : A → X} →
+                                    {f : A → Y} →
+                                      (he : Topology.IsOpenEmbedding e) →
+                                        (hf : Topology.IsOpenEmbedding f) →
+                                          [IsManifold (modelWithCornersSelf ℂ E) 1 X] →
+                                            [IsManifold (modelWithCornersSelf ℂ E) 1 Y] →
+                                              [IsManifold (modelWithCornersSelf ℂ F) 1 Z] →
+                                                ComplexManifold.overlapHolomorphic he hf →
+                                                  (g : X → Z) →
+                                                    (h : Y → Z) →
+                                                      (hgh : ∀ (a : A), g (e a) = h (f a)) →
+                                                        IsLocalDiffeomorph (modelWithCornersSelf ℂ E)
+                                                            (modelWithCornersSelf ℂ F) 1 g →
+                                                          IsLocalDiffeomorph (modelWithCornersSelf ℂ E)
+                                                              (modelWithCornersSelf ℂ F) 1 h →
+                                                            Function.Injective g →
+                                                              Function.Injective h →
+                                                                Set.range g ∪ Set.range h = Set.univ →
+                                                                  (∀ (x : X) (y : Y),
+                                                                      g x = h y → ∃ a, x = e a ∧ y = f a) →
+                                                                    { d // ⇑d = Glue.lift g h hgh }
+@Glue.diagramHomeomorph : {A : Type u_1} →
+  {O : Type u_2} →
+    {C : Type u_3} →
+      {A' : Type u_4} →
+        {O' : Type u_5} →
+          {C' : Type u_6} →
+            [inst : TopologicalSpace O] →
+              [inst_1 : TopologicalSpace C] →
+                [inst_2 : TopologicalSpace O'] →
+                  [inst_3 : TopologicalSpace C'] →
+                    (e : A → O) →
+                      (j : A → C) →
+                        (e' : A' → O') →
+                          (j' : A' → C') →
+                            (bA : A ≃ A') →
+                              (bO : O ≃ₜ O') →
+                                (bC : C ≃ₜ C') →
+                                  (∀ (a : A), bO (e a) = e' (bA a)) →
+                                    (∀ (a : A), bC (j a) = j' (bA a)) → Glue e j ≃ₜ Glue e' j'
+@Glue.diagramHomeomorph_composition : ∀ {A : Type u_1} {O : Type u_2} {C : Type u_3} {A' : Type u_4} {O' : Type u_5}
+  {C' : Type u_6} [inst : TopologicalSpace O] [inst_1 : TopologicalSpace C] [inst_2 : TopologicalSpace O']
+  [inst_3 : TopologicalSpace C'] {A'' : Type u_7} {O'' : Type u_8} {C'' : Type u_9} [inst_4 : TopologicalSpace O'']
+  [inst_5 : TopologicalSpace C''] (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C') (e'' : A'' → O'')
+  (j'' : A'' → C'') (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C') (cA : A' ≃ A'') (cO : O' ≃ₜ O'') (cC : C' ≃ₜ C'')
+  (he : ∀ (a : A), bO (e a) = e' (bA a)) (hj : ∀ (a : A), bC (j a) = j' (bA a))
+  (he' : ∀ (a : A'), cO (e' a) = e'' (cA a)) (hj' : ∀ (a : A'), cC (j' a) = j'' (cA a))
+  (he'' : ∀ (a : A), cO (bO (e a)) = e'' (cA (bA a))) (hj'' : ∀ (a : A), cC (bC (j a)) = j'' (cA (bA a))),
+  (Glue.diagramHomeomorph e j e' j' bA bO bC he hj).trans (Glue.diagramHomeomorph e' j' e'' j'' cA cO cC he' hj') =
+    Glue.diagramHomeomorph e j e'' j'' (bA.trans cA) (bO.trans cO) (bC.trans cC) he'' hj''
+@Glue.diagramHomeomorph_identity : ∀ {A : Type u_1} {O : Type u_2} {C : Type u_3} [inst : TopologicalSpace O]
+  [inst_1 : TopologicalSpace C] (e : A → O) (j : A → C),
+  Glue.diagramHomeomorph e j e j (Equiv.refl A) (Homeomorph.refl O) (Homeomorph.refl C) ⋯ ⋯ = Homeomorph.refl (Glue e j)
+@Glue.diagramHomeomorph_inl : ∀ {A : Type u_1} {O : Type u_2} {C : Type u_3} {A' : Type u_4} {O' : Type u_5}
+  {C' : Type u_6} [inst : TopologicalSpace O] [inst_1 : TopologicalSpace C] [inst_2 : TopologicalSpace O']
+  [inst_3 : TopologicalSpace C'] (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C') (bA : A ≃ A') (bO : O ≃ₜ O')
+  (bC : C ≃ₜ C') (he : ∀ (a : A), bO (e a) = e' (bA a)) (hj : ∀ (a : A), bC (j a) = j' (bA a)) (x : O),
+  (Glue.diagramHomeomorph e j e' j' bA bO bC he hj) (Glue.inl e j x) = Glue.inl e' j' (bO x)
+@Glue.diagramHomeomorph_inr : ∀ {A : Type u_1} {O : Type u_2} {C : Type u_3} {A' : Type u_4} {O' : Type u_5}
+  {C' : Type u_6} [inst : TopologicalSpace O] [inst_1 : TopologicalSpace C] [inst_2 : TopologicalSpace O']
+  [inst_3 : TopologicalSpace C'] (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C') (bA : A ≃ A') (bO : O ≃ₜ O')
+  (bC : C ≃ₜ C') (he : ∀ (a : A), bO (e a) = e' (bA a)) (hj : ∀ (a : A), bC (j a) = j' (bA a)) (x : C),
+  (Glue.diagramHomeomorph e j e' j' bA bO bC he hj) (Glue.inr e j x) = Glue.inr e' j' (bC x)
+@Glue.diagramHomeomorph_unique : ∀ {A : Type u_1} {O : Type u_2} {C : Type u_3} {A' : Type u_4} {O' : Type u_5}
+  {C' : Type u_6} [inst : TopologicalSpace O] [inst_1 : TopologicalSpace C] [inst_2 : TopologicalSpace O']
+  [inst_3 : TopologicalSpace C'] (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C') (bA : A ≃ A') (bO : O ≃ₜ O')
+  (bC : C ≃ₜ C') (he : ∀ (a : A), bO (e a) = e' (bA a)) (hj : ∀ (a : A), bC (j a) = j' (bA a))
+  (f : Glue e j → Glue e' j'),
+  (∀ (x : O), f (Glue.inl e j x) = Glue.inl e' j' (bO x)) →
+    (∀ (x : C), f (Glue.inr e j x) = Glue.inr e' j' (bC x)) → f = ⇑(Glue.diagramHomeomorph e j e' j' bA bO bC he hj)
+@Glue.gluingCharts : {H : Type u_1} →
+  {B : Type u_2} →
+    {O : Type u_3} →
+      {C : Type u_4} →
+        [inst : TopologicalSpace H] →
+          [inst_1 : TopologicalSpace B] →
+            [inst_2 : TopologicalSpace O] →
+              [inst_3 : TopologicalSpace C] →
+                [ChartedSpace H O] →
+                  [ChartedSpace H C] →
+                    (f : B → O) →
+                      (i : B → C) → Topology.IsOpenEmbedding f → Topology.IsOpenEmbedding i → ChartedSpace H (Glue f i)
+@Glue.isManifold : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace Y] [inst_3 : Nonempty A] [inst_4 : Nonempty X]
+  [inst_5 : Nonempty Y] {e : A → X} {f : A → Y} (he : Topology.IsOpenEmbedding e) (hf : Topology.IsOpenEmbedding f)
+  {𝕜 : Type u_4} [inst_6 : NontriviallyNormedField 𝕜] {E : Type u_5} [inst_7 : NormedAddCommGroup E]
+  [inst_8 : NormedSpace 𝕜 E] [inst_9 : ChartedSpace E X] [inst_10 : ChartedSpace E Y] (n : WithTop ℕ∞)
+  [IsManifold (modelWithCornersSelf 𝕜 E) n X] [IsManifold (modelWithCornersSelf 𝕜 E) n Y],
+  ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (Glue.transitionLR he f) (Set.range e) →
+    ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (Glue.transitionRL hf e) (Set.range f) →
+      IsManifold (modelWithCornersSelf 𝕜 E) n (Glue e f)
+```

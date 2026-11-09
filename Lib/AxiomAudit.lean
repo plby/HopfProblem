@@ -17579,3 +17579,11 @@ is an evidence command rather than library content.
 #print axioms RealizationFunctor.MarkedRealization.latticeCoinvariants_values
 #check @RealizationFunctor.MarkedRealization.shear_full_class
 #print axioms RealizationFunctor.MarkedRealization.shear_full_class
+
+/-! ## `Lib.Geometry.Complex.Gluing.DiagramComparison`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding`, `Lib.Topology.Gluing.DiagramComparison` (realization functor B03) -/
+#check @RealizationFunctor.Glue.diagramHomeomorph_over
+#print axioms RealizationFunctor.Glue.diagramHomeomorph_over
+#check @RealizationFunctor.Glue.diagramHomeomorph_smooth
+#print axioms RealizationFunctor.Glue.diagramHomeomorph_smooth
+#check @RealizationFunctor.Glue.diagramHomeomorph_bihol
+#print axioms RealizationFunctor.Glue.diagramHomeomorph_bihol

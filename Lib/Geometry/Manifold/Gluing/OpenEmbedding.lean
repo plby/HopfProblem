@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Mathlib
 import Lib.Topology.Gluing.OpenEmbedding
+import Lib.Topology.Gluing.DiagramComparison
 
 /-!
 # The smooth structure of a space glued along open embeddings
@@ -13,6 +14,9 @@ import Lib.Topology.Gluing.OpenEmbedding
 `X` and `Y` do (the charts of either side, read through the open embeddings `inl`, `inr`;
 `Glue.chartedSpace`), and it is a `C^n` manifold when `X` and `Y` are and the two transition
 maps `f ∘ e⁻¹ : range e → Y` and `e ∘ f⁻¹ : range f → X` are `C^n` (`Glue.isManifold`).
+
+An isomorphism of gluing diagrams by diffeomorphisms of the pieces induces a diffeomorphism of the
+glued spaces (`RealizationFunctor.Glue.diagramHomeomorph_smooth`).
 
 (Promoted verbatim from `Center/Native/Smooth/Gluing.lean`, 2026-10-14; the namespace
 `Center.Native` was dropped: `Glue.*`, `contDiffOn_chart_trans`, `contDiffAt_chart_of_contMDiffAt`.)
@@ -866,3 +870,167 @@ end OpenSubsets
 end Glue
 
 end
+
+set_option linter.style.haveILetI false
+
+namespace RealizationFunctor
+
+namespace Glue
+
+open _root_.Glue
+
+section DiagramSmooth
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- At a point of the second piece outside the overlap, a map out of the gluing is smooth exactly
+when its restriction to the second piece is: the chart there is the chart of the piece. -/
+private theorem contMDiffAt_comp_inr_iff {A O C Z : Type*} [TopologicalSpace A]
+    [TopologicalSpace O] [TopologicalSpace C] [TopologicalSpace Z]
+    [ChartedSpace E O] [ChartedSpace E C] [ChartedSpace E Z]
+    [Nonempty A] [Nonempty O] [Nonempty C]
+    {e : A → O} {j : A → C} (he : IsOpenEmbedding e) (hj : IsOpenEmbedding j)
+    (g : _root_.Glue e j → Z) {y : C} (hy : y ∉ Set.range j) :
+    letI := _root_.Glue.chartedSpace (E := E) he hj
+    ContMDiffAt 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ g (inr e j y) ↔ ContMDiffAt 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (g ∘ inr e j) y := by
+  letI := _root_.Glue.chartedSpace (E := E) he hj
+  have hc := _root_.Glue.chartAt_inr_eq_of_not_mem (E := E) he hj hy
+  rw [contMDiffAt_iff, contMDiffAt_iff]
+  have hcont : ContinuousAt g (inr e j y) ↔ ContinuousAt (g ∘ inr e j) y :=
+    ((isOpenEmbedding_inr he hj).continuousAt_iff).symm
+  have hsymm : ((extChartAt 𝓘(ℝ,E) (inr e j y)).symm : E → _root_.Glue e j) =
+      inr e j ∘ (extChartAt 𝓘(ℝ,E) y).symm := by
+    funext w
+    simp only [extChartAt_coe_symm, hc, Function.comp_apply, chartR_symm_apply,
+      modelWithCornersSelf_coe_symm, id_eq]
+  have hpt : extChartAt 𝓘(ℝ,E) (inr e j y) (inr e j y) = extChartAt 𝓘(ℝ,E) y y := by
+    simp only [extChartAt_coe, hc, Function.comp_apply, chartR_apply, inrHomeo_symm_inr,
+      modelWithCornersSelf_coe, id_eq]
+  rw [hsymm, hpt, hcont]
+  rfl
+
+/-- An empty space carries a (vacuous) charted structure. -/
+@[instance_reducible]
+private def emptyCharts (H A : Type*) [TopologicalSpace H] [TopologicalSpace A] [IsEmpty A] :
+    ChartedSpace H A where
+  atlas := ∅
+  chartAt a := isEmptyElim a
+  mem_chart_source a := isEmptyElim a
+  chart_mem_atlas a := isEmptyElim a
+
+/-- The charts of a space pulled back along an open embedding. -/
+@[instance_reducible]
+private noncomputable def pullbackCharts {A O : Type*} [TopologicalSpace A] [TopologicalSpace O]
+    [ChartedSpace E O] {e : A → O} (he : IsOpenEmbedding e) : ChartedSpace E A :=
+  letI : ChartedSpace E (Set.range e) :=
+    inferInstanceAs (ChartedSpace E (⟨Set.range e, he.isOpen_range⟩ : TopologicalSpace.Opens O))
+  (he.toIsEmbedding.toHomeomorph.symm).chartedSpace (H := E)
+
+/-- The comparison of gluings is smooth when both piece maps are. -/
+private theorem diagram_forward
+    {A A' : Type*} [TopologicalSpace A] [TopologicalSpace A']
+    {O O' C C' : Type*} [TopologicalSpace O] [TopologicalSpace O']
+    [TopologicalSpace C] [TopologicalSpace C']
+    [ChartedSpace E O] [ChartedSpace E O'] [ChartedSpace E C] [ChartedSpace E C']
+    (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (he : IsOpenEmbedding e) (hj : IsOpenEmbedding j)
+    (he' : IsOpenEmbedding e') (hj' : IsOpenEmbedding j')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (hsqe : ∀ a, bO (e a) = e' (bA a)) (hsqj : ∀ a, bC (j a) = j' (bA a))
+    (ho : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bO) (hc : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bC) :
+    letI := _root_.Glue.gluingCharts (H := E) e j he hj
+    letI := _root_.Glue.gluingCharts (H := E) e' j' he' hj'
+    ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (_root_.Glue.diagramHomeomorph e j e' j' bA bO bC hsqe hsqj) := by
+  classical
+  letI := pullbackCharts (E := E) he
+  letI := pullbackCharts (E := E) he'
+  have hl := _root_.Glue.gluingCharts_left (H := E) (I := 𝓘(ℝ,E)) e j he hj
+  have hl' := _root_.Glue.gluingCharts_left (H := E) (I := 𝓘(ℝ,E)) e' j' he' hj'
+  set Φ := _root_.Glue.diagramHomeomorph e j e' j' bA bO bC hsqe hsqj
+  have hΦl : (Φ : _root_.Glue e j → _root_.Glue e' j') ∘ inl e j = inl e' j' ∘ bO := rfl
+  have hΦr : (Φ : _root_.Glue e j → _root_.Glue e' j') ∘ inr e j = inr e' j' ∘ bC := rfl
+  by_cases hA : Nonempty A
+  · haveI := hA
+    haveI : Nonempty A' := hA.map bA
+    haveI : Nonempty O := hA.map e
+    haveI : Nonempty C := hA.map j
+    haveI : Nonempty O' := (hA.map bA).map e'
+    haveI : Nonempty C' := (hA.map bA).map j'
+    have hcs : _root_.Glue.gluingCharts (H := E) e j he hj = _root_.Glue.chartedSpace he hj := by
+      unfold _root_.Glue.gluingCharts; rw [dif_pos hA]
+    have hcs' : _root_.Glue.gluingCharts (H := E) e' j' he' hj' =
+        _root_.Glue.chartedSpace he' hj' := by
+      unfold _root_.Glue.gluingCharts; rw [dif_pos (hA.map bA)]
+    rw [hcs] at hl ⊢
+    rw [hcs'] at hl' ⊢
+    letI := _root_.Glue.chartedSpace (E := E) he hj
+    letI := _root_.Glue.chartedSpace (E := E) he' hj'
+    intro z
+    rcases _root_.Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, hy, rfl⟩
+    · refine _root_.Glue.contMDiffAt_of_comp_localDiffeo (inl e j) hl _ ?_ x
+      rw [hΦl]
+      exact hl'.contMDiff.comp ho
+    · rw [contMDiffAt_comp_inr_iff he hj _ hy, hΦr]
+      have hy' : bC y ∉ Set.range j' := by
+        rintro ⟨a', ha'⟩
+        apply hy
+        refine ⟨bA.symm a', bC.injective ?_⟩
+        rw [hsqj, Equiv.apply_symm_apply, ha']
+      have hinr : ContMDiffAt 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (inr e' j') (bC y) :=
+        (contMDiffAt_comp_inr_iff he' hj' id hy').mp contMDiffAt_id
+      exact hinr.comp y (hc y)
+  · haveI : IsEmpty A := ⟨fun a => hA ⟨a⟩⟩
+    haveI : IsEmpty A' := ⟨fun a' => hA ⟨bA.symm a'⟩⟩
+    have hr := _root_.Glue.gluingCharts_right (H := E) (I := 𝓘(ℝ,E)) e j he hj
+      (fun a => isEmptyElim a) (fun a => isEmptyElim a)
+    have hr' := _root_.Glue.gluingCharts_right (H := E) (I := 𝓘(ℝ,E)) e' j' he' hj'
+      (fun a => isEmptyElim a) (fun a => isEmptyElim a)
+    letI := _root_.Glue.gluingCharts (H := E) e j he hj
+    letI := _root_.Glue.gluingCharts (H := E) e' j' he' hj'
+    refine _root_.Glue.smooth_of_piecewise' 𝓘(ℝ,E) e j hl hr _ ?_ ?_
+    · rw [hΦl]; exact hl'.contMDiff.comp ho
+    · rw [hΦr]; exact hr'.contMDiff.comp hc
+
+end DiagramSmooth
+
+/-- An isomorphism of gluing diagrams by diffeomorphisms of the pieces induces a diffeomorphism of
+the glued spaces. -/
+theorem diagramHomeomorph_smooth
+    {A A' : Type u} [TopologicalSpace A] [TopologicalSpace A']
+    {O O' C C' : Type v} [TopologicalSpace O] [TopologicalSpace O']
+    [TopologicalSpace C] [TopologicalSpace C']
+    {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [ChartedSpace E O] [ChartedSpace E O'] [ChartedSpace E C] [ChartedSpace E C']
+    (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (he : IsOpenEmbedding e) (hj : IsOpenEmbedding j)
+    (he' : IsOpenEmbedding e') (hj' : IsOpenEmbedding j')
+    (hsrc : letI := _root_.Glue.gluingCharts (H := E) e j he hj
+      IsManifold 𝓘(ℝ,E) ∞ (_root_.Glue e j))
+    (htgt : letI := _root_.Glue.gluingCharts (H := E) e' j' he' hj'
+      IsManifold 𝓘(ℝ,E) ∞ (_root_.Glue e' j'))
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (hsqe : ∀ a, bO (e a) = e' (bA a)) (hsqj : ∀ a, bC (j a) = j' (bA a))
+    (ho : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bO)
+    (hoi : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bO.symm)
+    (hc : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bC)
+    (hci : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ bC.symm) :
+    letI := _root_.Glue.gluingCharts (H := E) e j he hj
+    letI := _root_.Glue.gluingCharts (H := E) e' j' he' hj'
+    ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (_root_.Glue.diagramHomeomorph e j e' j' bA bO bC hsqe hsqj) ∧
+    ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E) ∞ (_root_.Glue.diagramHomeomorph e j e' j' bA bO bC hsqe hsqj).symm := by
+  have hsqe' : ∀ a, bO.symm (e' a) = e (bA.symm a) := fun a => by
+    rw [Homeomorph.symm_apply_eq, hsqe, Equiv.apply_symm_apply]
+  have hsqj' : ∀ a, bC.symm (j' a) = j (bA.symm a) := fun a => by
+    rw [Homeomorph.symm_apply_eq, hsqj, Equiv.apply_symm_apply]
+  have hsymm : (_root_.Glue.diagramHomeomorph e j e' j' bA bO bC hsqe hsqj).symm =
+      _root_.Glue.diagramHomeomorph e' j' e j bA.symm bO.symm bC.symm hsqe' hsqj' := by
+    ext z
+    induction z using Quot.ind with
+    | mk z => rcases z with x | y <;> rfl
+  refine ⟨diagram_forward e j e' j' he hj he' hj' bA bO bC hsqe hsqj ho hc, ?_⟩
+  rw [hsymm]
+  exact diagram_forward e' j' e j he' hj' he hj bA.symm bO.symm bC.symm hsqe' hsqj' hoi hci
+
+end Glue
+
+end RealizationFunctor

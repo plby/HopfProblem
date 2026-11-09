@@ -17,6 +17,9 @@ identity, and composition of diagram isomorphisms gives composition.
 
 Regluing along a homeomorphism `ψ` of the overlap supported in `S` with `e(S)` closed is the same
 gluing up to the extension of `ψ⁻¹` by the identity (`Collar.supported_regluing`).
+
+When both gluings map to a fixed base compatibly with the pieces, the comparison is over the base
+(`RealizationFunctor.Glue.diagramHomeomorph_over`).
 -/
 
 noncomputable section
@@ -137,3 +140,32 @@ theorem supported_regluing
 
 end Collar
 end
+
+namespace RealizationFunctor
+
+namespace Glue
+
+universe u v
+
+/-- The comparison of two gluings mapping compatibly to a fixed base is over the base. -/
+theorem diagramHomeomorph_over
+    {A A' : Type u} {O O' C C' B : Type v}
+    [TopologicalSpace O] [TopologicalSpace O'] [TopologicalSpace C] [TopologicalSpace C']
+    (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a))
+    (pO : O → B) (pC : C → B) (pO' : O' → B) (pC' : C' → B)
+    (h : ∀ a, pO (e a) = pC (j a)) (h' : ∀ a, pO' (e' a) = pC' (j' a))
+    (ho : ∀ x, pO' (bO x) = pO x) (hc : ∀ x, pC' (bC x) = pC x) :
+    _root_.Glue.lift pO' pC' h' ∘ _root_.Glue.diagramHomeomorph e j e' j' bA bO bC he hj =
+      _root_.Glue.lift pO pC h := by
+  funext z
+  induction z using Quot.ind with
+  | mk z =>
+    rcases z with x | y
+    · exact ho x
+    · exact hc y
+
+end Glue
+
+end RealizationFunctor

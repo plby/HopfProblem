@@ -79,6 +79,22 @@ Files: `Lib/Geometry/Complex/Cusp/LogarithmicEstimate.lean` (new), `Lib/Geometry
   explicit logarithm-branch sections — and its smoothness both ways through those sections; the
   shear classes in `Λ/(I - M)Λ ≅ ℤ²`; P019's groupoid and collar square.
 
+### B03 — N09 (comparison of gluings: topological over a base, smooth, holomorphic)
+
+Files: `Lib/Topology/Gluing/DiagramComparison.lean` and `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean`
+(existing; every earlier declaration kept, one declaration appended to each),
+`Lib/Geometry/Complex/Gluing/DiagramComparison.lean` (new, registered in `Lib.lean`). 3 public outputs probed.
+
+- Signatures: 1 + 1 + 1 verbatim (0 mismatches). Focused build green. Axioms within the three.
+- Suppliers: 9/9 resolve.
+- Import note: `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean` gains
+  `import Lib.Topology.Gluing.DiagramComparison` exactly as its ledger header lists.
+- Mathematics: P017. The smooth comparison is checked on each piece: on the first piece through
+  the inclusion (a local diffeomorphism for the gluing charts), and at points of the second piece
+  outside the overlap directly in the chart of that piece (which is the chart there); the inverse
+  is the comparison of the inverse diagram. The holomorphic comparison uses the holomorphic
+  gluing criterion on the two pieces.
+
 ## Returns
 
 None so far.

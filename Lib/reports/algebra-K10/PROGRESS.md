@@ -7,13 +7,15 @@ Per-destination interface sources were extracted to `/home/goblin/seats/stage6-a
 
 ## Done
 - B01 (N01–N05): AffineRealization, AffineSmoothNaturality (new), OrbitComparison (appended). Commit 4b1354ae.
-- B02 (N06–N08): LogarithmicEstimate, MarkedRealization (new). Commit: see `git log` (feat(Lib): ... logarithmic estimate ...).
+- B02 (N06–N08): LogarithmicEstimate, MarkedRealization (new). Commit e39f537f.
+- B03 (N09): gluing diagram comparisons (Topology, Manifold appended; Complex new). Commit: next after e39f537f.
 
 ## In progress
-- B03 (N09): gluing diagram comparisons.
+- B04 (N10–N13): integral completion, native evaluation (`Center/Native/Realization/Integral.lean`,
+  MarkedRealization additions, `Lib/Topology/Gluing/CompactCompletion.lean`).
 
 ## Next
-- B04 … B11 in ledger order.
+- B05 … B11 in ledger order.
 
 ## Blocked / returned
 - none
