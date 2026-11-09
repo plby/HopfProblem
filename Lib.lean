@@ -644,6 +644,7 @@ import Lib.Topology.Sheaves.Cohomology.ThreePunctureCut
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
 import Lib.Topology.Sheaves.Cohomology.CutFaceEdge
+import Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact

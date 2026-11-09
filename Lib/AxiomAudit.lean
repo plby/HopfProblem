@@ -20907,3 +20907,20 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.faceCohomology_natural
 #check @TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
 #print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutIncidence` (forward-page R13-F4b, boundary B-R13-F4b) -/
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequence
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequence
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequence_shortExact
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequence_shortExact
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_face
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_face
+#check @TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate
+#check @TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate_connecting
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate_connecting
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_arc
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_arc
+#check @TopCat.Sheaf.OrientedSurface.faceEdge_connecting
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdge_connecting
