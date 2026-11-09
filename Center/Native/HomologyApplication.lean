@@ -4581,4 +4581,25 @@ theorem nativeParabolicPunctureUnit_square
   rw [hu, nativeParabolicPunctureStalkEvaluation_germ n i ρ hρ _ y τ]
   rfl
 
+/-! ### Peripheral periods of crossed cocycles (textbook P018o) -/
+
+/-- The marked annular period of a cochain `c : F₂ → Hⁿ⁺¹(T⁴; ℤ)` at the `i`-th puncture: the class
+of `c(wᵢ)` modulo `(A(aᵢ) - 1) Hⁿ⁺¹(T⁴; ℤ)`. -/
+def nativeParabolicPeriod (n : ℕ) (i : Fin 3)
+    (c : FreeGroup (Fin 2) → TorusCohomology (n + 1)) :
+    TorusCohomology (n + 1) ⧸
+      (AddEquiv.Parabolic.difference
+        ((DistribMulAction.toAddAut Γ (TorusCohomology (n + 1)))
+          ((![a₀, a₁, a₂] : Fin 3 → Γ) i)).toAdd).range :=
+  QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i))
+
+set_option linter.unusedVariables false in
+/-- The period of a crossed cocycle at the `i`-th puncture is the class of its value at the
+peripheral loop `wᵢ`, equation (18o). -/
+theorem nativeParabolicPeriod_eq (b : Fin 2) (i : Fin 3)
+    (c : FreeGroup (Fin 2) → TorusCohomology (b.val + 1))
+    (hc : ∀ g h, c (g * h) = c g + g • c h) :
+    nativeParabolicPeriod b.val i c = QuotientAddGroup.mk (c (AddEquiv.Parabolic.punctureLoop i)) :=
+  rfl
+
 end Center.Native.Homology

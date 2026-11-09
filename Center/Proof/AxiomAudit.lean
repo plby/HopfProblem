@@ -6793,3 +6793,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.nativeParabolicPunctureStalkEvaluation_germ
 #check @Center.Native.Homology.nativeParabolicPunctureUnit_square
 #print axioms Center.Native.Homology.nativeParabolicPunctureUnit_square
+/-! ## `Center.Native.HomologyApplication` (homology receipts N09az) -/
+#check @Center.Native.Homology.nativeParabolicPeriod
+#print axioms Center.Native.Homology.nativeParabolicPeriod
+#check @Center.Native.Homology.nativeParabolicPeriod_eq
+#print axioms Center.Native.Homology.nativeParabolicPeriod_eq
