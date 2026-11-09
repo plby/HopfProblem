@@ -3605,4 +3605,14 @@ theorem nativeParabolicSheafIso_stalk (n : ℕ) (v : NativeParabolicCover) :
       stalkMap 0 n (PeriodConvention.regularIntermediate nativeMarkingBasepoint v) :=
   (nativeParabolicComparisonData n).stalkFunctorMap_comp_stalkEvaluation v
 
+/-- The coefficient-sheaf isomorphism commutes with restriction, equation (18m). -/
+theorem nativeParabolicSheafIso_restrict
+    (n : ℕ) (V W : Opens regularOpen) (hWV : W ≤ V) :
+    (RegularSheaf 0 n).presheaf.map (homOfLE hWV).op ≫
+      (nativeParabolicSheafIso n).hom.hom.app (op W) =
+    (nativeParabolicSheafIso n).hom.hom.app (op V) ≫
+      (PrincipalCoverLocalSystem.sheaf (M := TorusCohomology (n + 1))
+        nativeParabolicProjection nativeParabolicCovering).presheaf.map (homOfLE hWV).op :=
+  (nativeParabolicSheafIso n).hom.hom.naturality (homOfLE hWV).op
+
 end Center.Native.Homology
