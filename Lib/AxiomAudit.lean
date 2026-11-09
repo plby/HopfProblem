@@ -19468,6 +19468,19 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.Parabolic.integerExtension_restrict
 #check @TopCat.Sheaf.Parabolic.integerExtension_restrict_class
 #print axioms TopCat.Sheaf.Parabolic.integerExtension_restrict_class
+/-! ## `Lib.Topology.Sheaves.Cohomology.ParabolicFiniteAlgebra` (forward-page N12g, boundary B-N12g) -/
+#check @TopCat.Sheaf.Parabolic.twoOpenCoboundary
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCoboundary
+#check @TopCat.Sheaf.Parabolic.twoOpenCocycle
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCocycle
+#check @TopCat.Sheaf.Parabolic.twoOpenCocycle_crossed
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCocycle_crossed
+#check @TopCat.Sheaf.Parabolic.twoOpenCocycle_peripheral
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCocycle_peripheral
+#check @TopCat.Sheaf.Parabolic.twoOpenCocycle_add_coboundary
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCocycle_add_coboundary
+#check @TopCat.Sheaf.Parabolic.twoOpenCoboundary_of_parabolicQuotient
+#print axioms TopCat.Sheaf.Parabolic.twoOpenCoboundary_of_parabolicQuotient
 /-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants` (forward-page N09a, boundary B-N09a-1r) -/
 #check @TopCat.Sheaf.OrientedSurface.cellularTopRetwist
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist
