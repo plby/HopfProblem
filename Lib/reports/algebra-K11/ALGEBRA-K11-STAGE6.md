@@ -297,6 +297,26 @@ in `W` differ by an element `g` with `gW ∩ W ≠ ∅`, hence `g = 1`; B01's
 `inverseActualImage` (injective holomorphic maps in equal dimensions are biholomorphisms onto their
 open images) finishes.
 
+### B15 — N15a–N15g → new `Lib/Geometry/Complex/Toric/OrbitStrata.lean` (FREE, registered in `Lib.lean`)
+
+Outputs (15): `FanCone`, `coneOfIndex`, `coneOfIndex_injective`, `orbitLabel`, `zeroCoordinateFace`,
+`orbitLabel_descends`, `orbitLabel_chart`, `orbitStratum`, `torusScale`, `torusScale_chart`,
+`orbitStratum_singleOrbit`, `orbitStratum_closure`, `commonEdge`, `commonEdgeClosure`,
+`orbitClosures_intersect`. Focused check and `Lib.AxiomAudit` build: `Build completed successfully`.
+Signature comparison: 14 typed comparisons pass (`FanCone` is a body-only abbreviation, copied
+verbatim). `#print axioms`: `[propext, Classical.choice, Quot.sound]` for all 15.
+
+Proof-route notes: the vanishing face has the basis-free description
+`{v ∈ σ | ⟨m, v⟩ = 0 whenever p(m) ≠ 0}`, which restriction to a face preserves because the face
+character is a unit there and clears every character of the face (`faceCharacter_clear`); the
+face is the cone of a reindexed basis, hence a fan cone. A point with label `C` lies in the chart
+of `C` with all ray coordinates zero, and the torus element with coordinates `∏ᵣ uᵣ^{⟨eⱼ*, bᵣ⟩}`
+carries the base point to it. Labels can only shrink near a point (open nonvanishing conditions),
+which closes `{y | C ⊆ label y}`; conversely the points with the coordinates of the rays of `D` off
+`C` set to `ε` converge to a point of the stratum of `D`. For the two-cone data the stratum of the
+common edge `⟨e₁, e₂⟩` is the punctured zero section, and its closure is the compact zero section in
+the Hausdorff toric space.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

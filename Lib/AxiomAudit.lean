@@ -18190,3 +18190,36 @@ is an evidence command rather than library content.
 
 #check @ComplexGeometry.compactOrbitSheet_biholomorphic
 #print axioms ComplexGeometry.compactOrbitSheet_biholomorphic
+
+/-! ## `Lib.Geometry.Complex.Toric.OrbitStrata` -/
+
+#check @ComplexGeometry.Conifold.FanCone
+#print axioms ComplexGeometry.Conifold.FanCone
+#check @ComplexGeometry.Conifold.coneOfIndex
+#print axioms ComplexGeometry.Conifold.coneOfIndex
+#check @ComplexGeometry.Conifold.coneOfIndex_injective
+#print axioms ComplexGeometry.Conifold.coneOfIndex_injective
+#check @ComplexGeometry.Conifold.orbitLabel
+#print axioms ComplexGeometry.Conifold.orbitLabel
+#check @ComplexGeometry.Conifold.zeroCoordinateFace
+#print axioms ComplexGeometry.Conifold.zeroCoordinateFace
+#check @ComplexGeometry.Conifold.orbitLabel_descends
+#print axioms ComplexGeometry.Conifold.orbitLabel_descends
+#check @ComplexGeometry.Conifold.orbitLabel_chart
+#print axioms ComplexGeometry.Conifold.orbitLabel_chart
+#check @ComplexGeometry.Conifold.orbitStratum
+#print axioms ComplexGeometry.Conifold.orbitStratum
+#check @ComplexGeometry.Conifold.torusScale
+#print axioms ComplexGeometry.Conifold.torusScale
+#check @ComplexGeometry.Conifold.torusScale_chart
+#print axioms ComplexGeometry.Conifold.torusScale_chart
+#check @ComplexGeometry.Conifold.orbitStratum_singleOrbit
+#print axioms ComplexGeometry.Conifold.orbitStratum_singleOrbit
+#check @ComplexGeometry.Conifold.orbitStratum_closure
+#print axioms ComplexGeometry.Conifold.orbitStratum_closure
+#check @ComplexGeometry.Conifold.commonEdge
+#print axioms ComplexGeometry.Conifold.commonEdge
+#check @ComplexGeometry.Conifold.commonEdgeClosure
+#print axioms ComplexGeometry.Conifold.commonEdgeClosure
+#check @ComplexGeometry.Conifold.orbitClosures_intersect
+#print axioms ComplexGeometry.Conifold.orbitClosures_intersect

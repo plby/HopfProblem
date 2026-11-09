@@ -195,6 +195,7 @@ import Lib.Geometry.Complex.PeriodBasics
 import Lib.Geometry.Complex.LocalInverse
 import Lib.Geometry.Complex.CompactOrbitSheet
 import Lib.Geometry.Complex.Conifold.LocalModel
+import Lib.Geometry.Complex.Toric.OrbitStrata
 import Lib.Geometry.Complex.PeriodPlane
 import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.PeriodFrame
