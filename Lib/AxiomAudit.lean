@@ -19418,3 +19418,7 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_refine
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCupTo
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_horizontal_differential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_horizontal_differential
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cechCup_vertical_differential

@@ -460,7 +460,8 @@ boundary). A line under Done without a hash is the commit that carries it.
 ## Done
 - N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs): 32e00628
 - N19a B-N19a-1 (`Lib/CategoryTheory/Sites/Leray/SingularCechCup.lean`, new, 7/7): 404bdc97
-- N19a B-N19a-2 (`Lib/CategoryTheory/Sites/Leray/SignedCechCup.lean`, new, 1/1) — N19a complete (8/8)
+- N19a B-N19a-2 (`Lib/CategoryTheory/Sites/Leray/SignedCechCup.lean`, new, 1/1) — N19a complete (8/8): fc6fae1e
+- N19b B-N19b-1 (`SingularCechCup.lean` appended, 2/2: the Čech and singular Leibniz rules)
 ## In progress
 - N19b
 ## Next
