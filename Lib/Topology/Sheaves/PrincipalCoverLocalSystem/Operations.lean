@@ -655,3 +655,103 @@ theorem associatedLoopTransport_value {M : Type} [AddCommGroup M] [DistribMulAct
   rfl
 
 end PrincipalCoverLocalSystem
+
+namespace PrincipalCoverLocalSystem
+open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+variable {G E B : Type} [Group G] [TopologicalSpace E] [TopologicalSpace B] [MulAction G E]
+variable (p : E → B) (hp : IsQuotientCoveringMap p G)
+
+/-- The inverse of the stalk map of the sheafification unit. -/
+def unitStalkInv (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B)) (x : B) :
+    (TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).obj (TopCat.SheafificationLocal.sheaf P).presheaf ⟶
+      (TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).obj P :=
+  @CategoryTheory.inv _ _ _ _ ((TopCat.Presheaf.stalkFunctor (X := TopCat.of B) AddCommGrpCat x).map
+    (TopCat.SheafificationLocal.unit P)) (TopCat.SheafificationLocal.unit_stalk_isIso (X := TopCat.of B) P x)
+
+instance unitStalkInv_isIso (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B)) (x : B) :
+    IsIso (unitStalkInv P x) :=
+  @IsIso.inv_isIso _ _ _ _ _ (TopCat.SheafificationLocal.unit_stalk_isIso (X := TopCat.of B) P x)
+
+omit [TopologicalSpace E] [Group G] [MulAction G E] in
+theorem unitStalkInv_germ (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B)) (x : B) (V : Opens B) (hV : x ∈ V)
+    (t : P.obj (op V)) :
+    unitStalkInv P x ((TopCat.SheafificationLocal.sheaf P).presheaf.germ V x hV
+      ((TopCat.SheafificationLocal.unit P).app (op V) t)) = P.germ V x hV t := by
+  rw [← TopCat.Presheaf.stalkFunctor_map_germ_apply]
+  exact ConcreteCategory.congr_hom (@IsIso.hom_inv_id _ _ _ _ _
+    (TopCat.SheafificationLocal.unit_stalk_isIso (X := TopCat.of B) P x)) _
+
+/-- Comparison data for the sheafification of a presheaf, from germwise maps on the presheaf. -/
+def sheafifiedComparison {M : Type} [AddCommGroup M] [DistribMulAction G M]
+    (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B))
+    (φ : ∀ e : E, P.stalk (p e) ⟶ AddCommGrpCat.of M)
+    (hLC : ∀ (U : Opens B) (t : P.obj (op U)),
+      IsLocallyConstant fun e : LiftedOpen p U => φ e.1 (P.germ U (p e.1) e.2 t))
+    (hEQ : ∀ (U : Opens B) (t : P.obj (op U)) (g : G) (e : LiftedOpen p U),
+      φ (g • e.1) (P.germ U (p (g • e.1)) (by simpa only [hp.map_smul] using e.2) t) =
+        g • φ e.1 (P.germ U (p e.1) e.2 t)) :
+    StalkComparisonData (M := M) p hp (TopCat.SheafificationLocal.sheaf P) where
+  stalkMap e := unitStalkInv P (p e) ≫ φ e
+  section_isLocallyConstant U s := by
+    rw [IsLocallyConstant.iff_exists_open]
+    intro e₀
+    obtain ⟨V, hVU, t, hV, ht⟩ := TopCat.SheafificationLocal.exists_local_representative P U s (p e₀.1) e₀.2
+    have hg := hLC V t
+    let e₀' : LiftedOpen p V := ⟨e₀.1, hV⟩
+    let A : Set (LiftedOpen p V) := {e | φ e.1 (P.germ V (p e.1) e.2 t) = φ e₀'.1 (P.germ V (p e₀'.1) e₀'.2 t)}
+    have hA : IsOpen A := hg.isOpen_fiber _
+    have hA' : IsOpen (Subtype.val '' A) :=
+      (V.isOpen.preimage hp.continuous).isOpenMap_subtype_val _ hA
+    refine ⟨Subtype.val ⁻¹' (Subtype.val '' A), hA'.preimage continuous_subtype_val, ⟨e₀', rfl, rfl⟩, ?_⟩
+    rintro e ⟨e', he', hee'⟩
+    have hval : ∀ (x : LiftedOpen p U) (hx : p x.1 ∈ V),
+        (unitStalkInv P (p x.1) ≫ φ x.1)
+          ((TopCat.SheafificationLocal.sheaf P).presheaf.germ U (p x.1) x.2 s) = φ x.1 (P.germ V (p x.1) hx t) := by
+      intro x hx
+      refine (congrArg (φ x.1) ?_ : _)
+      rw [← TopCat.Presheaf.germ_res_apply _ (homOfLE hVU) _ hx, ← ht]
+      exact unitStalkInv_germ P (p x.1) V hx t
+    change (unitStalkInv P (p e.1) ≫ φ e.1)
+        ((TopCat.SheafificationLocal.sheaf P).presheaf.germ U (p e.1) e.2 s) =
+      (unitStalkInv P (p e₀.1) ≫ φ e₀.1)
+        ((TopCat.SheafificationLocal.sheaf P).presheaf.germ U (p e₀.1) e₀.2 s)
+    have hev : p e.1 ∈ V := hee' ▸ e'.2
+    rw [hval e hev, hval e₀ hV]
+    have : (⟨e.1, hev⟩ : LiftedOpen p V) = e' := Subtype.ext hee'.symm
+    have h2 := he'
+    rw [← this] at h2
+    exact h2
+  section_equivariant U s g e := by
+    obtain ⟨V, hVU, t, hV, ht⟩ := TopCat.SheafificationLocal.exists_local_representative P U s (p e.1) e.2
+    have hV' : p (g • e.1) ∈ V := by rw [hp.map_smul]; exact hV
+    have hval : ∀ (x : E) (hxU : p x ∈ U) (hx : p x ∈ V),
+        (unitStalkInv P (p x) ≫ φ x)
+          ((TopCat.SheafificationLocal.sheaf P).presheaf.germ U (p x) hxU s) = φ x (P.germ V (p x) hx t) := by
+      intro x hxU hx
+      refine (congrArg (φ x) ?_ : _)
+      rw [← TopCat.Presheaf.germ_res_apply _ (homOfLE hVU) _ hx, ← ht]
+      exact unitStalkInv_germ P (p x) V hx t
+    refine (hval (g • e.1) _ hV').trans ?_
+    refine Eq.trans ?_ (congrArg (g • ·) (hval e.1 e.2 hV)).symm
+    exact hEQ V t g ⟨e.1, hV⟩
+
+theorem sheafifiedComparison_unit {M : Type} [AddCommGroup M] [DistribMulAction G M]
+    (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B))
+    (φ : ∀ e : E, P.stalk (p e) ⟶ AddCommGrpCat.of M) (hLC) (hEQ)
+    (U : Opens B) (t : P.obj (op U)) (e : LiftedOpen p U) :
+    (((sheafifiedComparison p hp P φ hLC hEQ).hom.hom.app (op U)
+      ((TopCat.SheafificationLocal.unit P).app (op U) t)).val e) = φ e.1 (P.germ U (p e.1) e.2 t) := by
+  show (unitStalkInv P (p e.1) ≫ φ e.1)
+    ((TopCat.SheafificationLocal.sheaf P).presheaf.germ U (p e.1) e.2 ((TopCat.SheafificationLocal.unit P).app (op U) t)) = _
+  exact congrArg (φ e.1) (unitStalkInv_germ P (p e.1) U e.2 t)
+
+theorem sheafifiedComparison_isIso {M : Type} [AddCommGroup M] [DistribMulAction G M]
+    (P : TopCat.Presheaf AddCommGrpCat (TopCat.of B))
+    (φ : ∀ e : E, P.stalk (p e) ⟶ AddCommGrpCat.of M) (hLC) (hEQ)
+    (hφ : ∀ e, Function.Bijective (φ e)) : IsIso (sheafifiedComparison p hp P φ hLC hEQ).hom := by
+  have : ∀ e : E, IsIso ((sheafifiedComparison p hp P φ hLC hEQ).stalkMap e) := fun e => by
+    have : IsIso (φ e) := (ConcreteCategory.isIso_iff_bijective _).2 (hφ e)
+    exact @IsIso.comp_isIso _ _ _ _ _ _ _ (unitStalkInv_isIso P (p e)) this
+  exact (sheafifiedComparison p hp P φ hLC hEQ).hom_isIso
+
+end PrincipalCoverLocalSystem
