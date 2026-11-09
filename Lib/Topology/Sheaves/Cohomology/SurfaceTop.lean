@@ -1272,6 +1272,483 @@ theorem dualTreeLabel_connected {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore 
   have hj := hroot _ j (C.dualGraph_reachable j) rfl
   exact (hsymm' _ _ hi).trans hj
 
+/-! ## The labels generate the deck group -/
+
+section Generation
+
+variable {X : TopCat.{0}} {U : Opens X} (C : SurfaceCore U)
+  {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+  {p : E → U} (hp : IsQuotientCoveringMap p G) (e₀ : E)
+  (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i))
+
+/-- The points of the space of a surface core lying in a given triangle. -/
+private abbrev FaceSpace (a : Fin C.faceCount) :=
+  {y : C.complex.space // y.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ))}
+
+/-- The radial contraction of a triangle onto its centre, mapped into the surface. -/
+private def triangleHomotopy (a : Fin C.faceCount) : C(unitInterval × FaceSpace C a, U) where
+  toFun q := C.inclusion ⟨(1 - (q.1 : ℝ)) •
+      (simplexCentre C.complex (C.faces a).val (C.faces a).property.1).val + (q.1 : ℝ) • q.2.val.val,
+    C.complex.convexHull_subset_space (C.faces a).property.1
+      (convex_convexHull ℝ _ (C.faceCentre_mem_face a) q.2.property (by linarith [q.1.2.2])
+        q.1.2.1 (by ring))⟩
+  continuous_toFun := by
+    refine C.inclusion.continuous.comp (Continuous.subtype_mk ?_ _)
+    fun_prop
+
+/-- The end of the lifted path to the centre of a triangle. -/
+private def faceLift (a : Fin C.faceCount) : E :=
+  hp.isCoveringMap.liftPath (paths a) e₀ (path_zero_eq _ rfl) 1
+
+private theorem faceLift_proj (a : Fin C.faceCount) :
+    p (faceLift C hp e₀ paths a) = coreFaceCentre C a :=
+  liftPath_apply_one hp.isCoveringMap _ _ _
+
+private theorem triangleHomotopy_zero (a : Fin C.faceCount) (y : FaceSpace C a) :
+    triangleHomotopy C a (0, y) =
+      p ((ContinuousMap.const (FaceSpace C a) (faceLift C hp e₀ paths a)) y) := by
+  change _ = p (faceLift C hp e₀ paths a)
+  rw [faceLift_proj C hp e₀ paths a]
+  change C.inclusion _ = C.inclusion _
+  congr 1
+  ext1
+  simp
+
+/-- The lift of a triangle through the covering, through the end of the lifted path to its
+centre: the end of the lift of the radial segment from the centre. -/
+private def triLift (a : Fin C.faceCount) (y : FaceSpace C a) : E :=
+  hp.isCoveringMap.liftHomotopy (triangleHomotopy C a)
+    (ContinuousMap.const _ (faceLift C hp e₀ paths a))
+    (triangleHomotopy_zero C hp e₀ paths a) (1, y)
+
+private theorem continuous_triLift (a : Fin C.faceCount) :
+    Continuous (triLift C hp e₀ paths a) :=
+  (ContinuousMap.continuous _).comp (Continuous.prodMk_right 1)
+
+private theorem triLift_proj (a : Fin C.faceCount) (y : FaceSpace C a) :
+    p (triLift C hp e₀ paths a y) = C.inclusion y.val := by
+  have h := congrFun (hp.isCoveringMap.liftHomotopy_lifts (triangleHomotopy C a)
+    (ContinuousMap.const _ (faceLift C hp e₀ paths a)) (triangleHomotopy_zero C hp e₀ paths a)) (1, y)
+  refine h.trans ?_
+  change C.inclusion _ = C.inclusion _
+  congr 1
+  ext1
+  simp
+
+/-- A path in a triangle lifts, from the lift of the triangle at its start, to the lift of the
+triangle along it. -/
+private theorem triLift_path (a : Fin C.faceCount) {y₁ y₂ : C.complex.space} (γ : Path y₁ y₂)
+    (hγ : ∀ t, (γ t).val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ)))
+    (h₀ : ((γ.map C.inclusion.continuous : Path _ _) : C(unitInterval, U)) 0 =
+      p (triLift C hp e₀ paths a ⟨y₁, γ.source ▸ hγ 0⟩)) :
+    hp.isCoveringMap.liftPath (γ.map C.inclusion.continuous)
+      (triLift C hp e₀ paths a ⟨y₁, γ.source ▸ hγ 0⟩) h₀ 1 =
+      triLift C hp e₀ paths a ⟨y₂, γ.target ▸ hγ 1⟩ := by
+  have hΓ : (fun t => triLift C hp e₀ paths a ⟨γ t, hγ t⟩) =
+      hp.isCoveringMap.liftPath (γ.map C.inclusion.continuous)
+        (triLift C hp e₀ paths a ⟨y₁, γ.source ▸ hγ 0⟩) h₀ := by
+    refine (hp.isCoveringMap.eq_liftPath_iff _).2 ⟨?_, ?_, ?_⟩
+    · exact (continuous_triLift C hp e₀ paths a).comp
+        (Continuous.subtype_mk γ.continuous _)
+    · funext t
+      exact triLift_proj C hp e₀ paths a _
+    · simp only [Path.source]
+  rw [← hΓ]
+  simp only [Path.target]
+
+/-- The lift of a triangle at its centre is the end of the lifted path to the centre. -/
+private theorem triLift_centre (a : Fin C.faceCount) :
+    triLift C hp e₀ paths a ⟨simplexCentre C.complex (C.faces a).val (C.faces a).property.1,
+      C.faceCentre_mem_face a⟩ = faceLift C hp e₀ paths a := by
+  have hconst : hp.isCoveringMap.liftPath (ContinuousMap.const unitInterval (coreFaceCentre C a))
+      (faceLift C hp e₀ paths a) (faceLift_proj C hp e₀ paths a).symm 1 =
+      faceLift C hp e₀ paths a := by
+    rw [hp.isCoveringMap.liftPath_const (faceLift_proj C hp e₀ paths a).symm]
+    rfl
+  refine Eq.trans ?_ hconst
+  exact congrArg (fun Γ : C(unitInterval, E) => Γ 1) (liftPath_congr hp.isCoveringMap
+    (by
+      refine ContinuousMap.ext fun t => ?_
+      change C.inclusion _ = C.inclusion _
+      congr 1
+      ext1
+      change (1 - (t : ℝ)) • (simplexCentre C.complex (C.faces a).val (C.faces a).property.1).val +
+        (t : ℝ) • (simplexCentre C.complex (C.faces a).val (C.faces a).property.1).val = _
+      rw [← add_smul, sub_add_cancel, one_smul]) _ _ _)
+
+/-- The barycentre of an interior edge lies in the edge. -/
+private theorem SurfaceCore.edgeCentre_mem_edge {U : Type} [TopologicalSpace U] (C : SurfaceCore U)
+    (j : Fin C.edgeCount) :
+    (simplexCentre C.complex (C.edges j).val (C.edges j).property.1).val ∈
+      convexHull ℝ ((C.edges j).val : Set (Fin 3 → ℝ)) := by
+  have h := Finset.centerMass_mem_convexHull (R := ℝ) (C.edges j).val (w := fun _ => (1 : ℝ))
+    (fun _ _ => zero_le_one)
+    (by simpa using C.complex.nonempty_of_mem_faces (C.edges j).property.1) (fun v hv => hv)
+  simpa [Finset.centerMass, simplexCentre] using h
+
+/-- The lifts of the two triangles adjacent to an interior edge agree on the edge up to the
+inverse of its label. -/
+private theorem triLift_edge [PathConnectedSpace E] (j : Fin C.edgeCount) (y : C.complex.space)
+    (hy : y.val ∈ convexHull ℝ ((C.edges j).val : Set (Fin 3 → ℝ))) :
+    triLift C hp e₀ paths (dualSource C j)
+        ⟨y, convexHull_mono (by exact_mod_cast C.edge_subset_face j _ (Or.inl rfl)) hy⟩ =
+      (dualLabel U C p hp e₀ paths j)⁻¹ • triLift C hp e₀ paths (dualTarget C j)
+        ⟨y, convexHull_mono (by exact_mod_cast C.edge_subset_face j _ (Or.inr rfl)) hy⟩ := by
+  have cov := hp.isCoveringMap
+  set s := dualSource C j
+  set t := dualTarget C j
+  set m := simplexCentre C.complex (C.edges j).val (C.edges j).property.1
+  have hms : m.val ∈ convexHull ℝ ((C.faces s).val : Set (Fin 3 → ℝ)) :=
+    C.edgeCentre_mem_face j s (Or.inl rfl)
+  have hmt : m.val ∈ convexHull ℝ ((C.faces t).val : Set (Fin 3 → ℝ)) :=
+    C.edgeCentre_mem_face j t (Or.inr rfl)
+  set seg_s := simplexSegment C.complex _ (C.faces s).property.1 _ m (C.faceCentre_mem_face s) hms
+  set seg_t := simplexSegment C.complex _ (C.faces t).property.1 m _ hmt (C.faceCentre_mem_face t)
+  have hcross : dualCrossing C j = (seg_s.map C.inclusion.continuous).trans
+      (seg_t.map C.inclusion.continuous) := Path.map_trans _ _ _
+  -- the lift of the first half of the crossing ends at the lift of the source triangle at `m`
+  have hfirst : hp.isCoveringMap.liftPath (seg_s.map C.inclusion.continuous)
+      (faceLift C hp e₀ paths s) (path_zero_eq _ (faceLift_proj C hp e₀ paths s).symm) 1 =
+      triLift C hp e₀ paths s ⟨m, hms⟩ := by
+    rw [liftPath_point_congr hp.isCoveringMap _ (triLift_centre C hp e₀ paths s).symm _
+      (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths]))]
+    exact triLift_path C hp e₀ paths s seg_s (simplexSegment_mem _ _ _ _ _ _ _) _
+  obtain ⟨k, hk⟩ := hp.apply_eq_iff_mem_orbit.1 (show p (triLift C hp e₀ paths s ⟨m, hms⟩) =
+      p (triLift C hp e₀ paths t ⟨m, hmt⟩) by rw [triLift_proj C hp e₀ paths, triLift_proj C hp e₀ paths])
+  change k • triLift C hp e₀ paths t ⟨m, hmt⟩ = triLift C hp e₀ paths s ⟨m, hms⟩ at hk
+  have hsecond : hp.isCoveringMap.liftPath (seg_t.map C.inclusion.continuous)
+      (triLift C hp e₀ paths s ⟨m, hms⟩) (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths])) 1 =
+      k • faceLift C hp e₀ paths t := by
+    rw [liftPath_point_congr hp.isCoveringMap _ hk.symm _
+      (path_zero_eq _ (by rw [hp.map_smul, triLift_proj C hp e₀ paths])),
+      liftPath_smul_one hp _ _ _ (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths])),
+      triLift_path C hp e₀ paths t seg_t (simplexSegment_mem _ _ _ _ _ _ _) _,
+      triLift_centre]
+  have hcrossing := dualCrossing_lift U C p hp e₀ paths j (path_zero_eq _ rfl)
+    (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) (path_zero_eq _ rfl)
+  have hlift : hp.isCoveringMap.liftPath (dualCrossing C j)
+      (hp.isCoveringMap.liftPath (paths s) e₀ (path_zero_eq _ rfl) 1)
+      (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm) 1 =
+      k • faceLift C hp e₀ paths t := by
+    refine (congrArg (fun Γ : C(unitInterval, E) => Γ 1) (liftPath_congr hp.isCoveringMap
+      (congrArg (fun γ : Path _ _ => (γ : C(unitInterval, U))) hcross) _ _
+      (path_zero_eq _ (faceLift_proj C hp e₀ paths s).symm))).trans ?_
+    refine (liftPath_trans_one hp.isCoveringMap _ _ _ _
+      (path_zero_eq _ (faceLift_proj C hp e₀ paths s).symm)
+      (path_zero_eq _ (liftPath_apply_one hp.isCoveringMap _ _ _).symm)).trans ?_
+    exact (congrArg (fun Γ : C(unitInterval, E) => Γ 1)
+      (liftPath_point_congr hp.isCoveringMap _ hfirst _ _)).trans hsecond
+  have hkl : k = (dualLabel U C p hp e₀ paths j)⁻¹ := by
+    have := hp.isCancelSMul
+    exact IsCancelSMul.right_cancel _ _ (faceLift C hp e₀ paths t)
+      (hlift.symm.trans hcrossing)
+  -- along the edge both lifts follow the lifts of the segment from `m`
+  set δ := simplexSegment C.complex _ (C.edges j).property.1 m y
+    (C.edgeCentre_mem_edge j) hy
+  have hδ : ∀ τ, (δ τ).val ∈ convexHull ℝ ((C.edges j).val : Set (Fin 3 → ℝ)) :=
+    simplexSegment_mem _ _ _ _ _ _ _
+  have hδs : ∀ τ, (δ τ).val ∈ convexHull ℝ ((C.faces s).val : Set (Fin 3 → ℝ)) := fun τ =>
+    convexHull_mono (by exact_mod_cast C.edge_subset_face j _ (Or.inl rfl)) (hδ τ)
+  have hδt : ∀ τ, (δ τ).val ∈ convexHull ℝ ((C.faces t).val : Set (Fin 3 → ℝ)) := fun τ =>
+    convexHull_mono (by exact_mod_cast C.edge_subset_face j _ (Or.inr rfl)) (hδ τ)
+  have h1 := triLift_path C hp e₀ paths s δ hδs (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths]))
+  have h2 := triLift_path C hp e₀ paths t δ hδt (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths]))
+  rw [← hkl]
+  refine h1.symm.trans ?_
+  rw [liftPath_point_congr hp.isCoveringMap _ hk.symm _
+    (path_zero_eq _ (by rw [hp.map_smul, triLift_proj C hp e₀ paths])),
+    liftPath_smul_one hp _ _ _ (path_zero_eq _ (by rw [triLift_proj C hp e₀ paths])), h2]
+
+/-- At a point outside the boundary subcomplex, the lifts of any two triangles containing it
+differ by an element of the subgroup generated by the labels. -/
+private theorem triLift_consistent [PathConnectedSpace E] (x : C.complex.space)
+    (hxB : x.val ∉ C.boundary.space) (a b : Fin C.faceCount)
+    (ha : x.val ∈ convexHull ℝ ((C.faces a).val : Set (Fin 3 → ℝ)))
+    (hb : x.val ∈ convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ))) :
+    ∃ h ∈ Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths)),
+      triLift C hp e₀ paths a ⟨x, ha⟩ = h • triLift C hp e₀ paths b ⟨x, hb⟩ := by
+  classical
+  set H := Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths))
+  have hlab : ∀ j, dualLabel U C p hp e₀ paths j ∈ H := fun j =>
+    Subgroup.subset_closure ⟨j, rfl⟩
+  by_cases hab : a = b
+  · subst hab
+    exact ⟨1, H.one_mem, (one_smul G _).symm⟩
+  by_cases hvert : ∃ w, (C.faces a).val ∩ (C.faces b).val = {w} ∧ w = x.val
+  · obtain ⟨w, hw, rfl⟩ := hvert
+    have hwab : x.val ∈ (C.faces a).val ∩ (C.faces b).val := by
+      rw [hw]
+      exact Finset.mem_singleton_self _
+    have hwK : ({x.val} : Finset (Fin 3 → ℝ)) ∈ C.complex.faces :=
+      C.complex.down_closed (C.faces a).property.1
+        (Finset.singleton_subset_iff.2 (Finset.mem_inter.1 hwab).1) (Finset.singleton_nonempty _)
+    let A : Set (Fin C.faceCount) := {a' | ∃ ha' : x.val ∈ (C.faces a').val, ∃ h ∈ H,
+      triLift C hp e₀ paths a' ⟨x, subset_convexHull ℝ _ ha'⟩ = h • triLift C hp e₀ paths b ⟨x, hb⟩}
+    have hbA : b ∈ A := ⟨(Finset.mem_inter.1 hwab).2, 1, H.one_mem, (one_smul G _).symm⟩
+    have hmem := C.vertex_star_connected hwK hxB A (fun a' ha' => ha'.1) hbA (fun j hj => by
+      have hxe : x.val ∈ convexHull ℝ ((C.edges j).val : Set (Fin 3 → ℝ)) :=
+        subset_convexHull ℝ _ hj
+      have hedge := triLift_edge C hp e₀ paths j x hxe
+      have hs := C.edge_subset_face j (dualSource C j) (Or.inl rfl) hj
+      have ht := C.edge_subset_face j (dualTarget C j) (Or.inr rfl) hj
+      constructor
+      · intro hA
+        obtain ⟨_, h, hH, hh⟩ := (id hA : dualSource C j ∈ A)
+        refine ⟨ht, dualLabel U C p hp e₀ paths j * h, H.mul_mem (hlab j) hH, ?_⟩
+        rw [mul_smul, ← hh, hedge, smul_inv_smul]
+      · intro hA
+        obtain ⟨_, h, hH, hh⟩ := (id hA : dualTarget C j ∈ A)
+        refine ⟨hs, (dualLabel U C p hp e₀ paths j)⁻¹ * h, H.mul_mem (H.inv_mem (hlab j)) hH, ?_⟩
+        rw [mul_smul, ← hh]
+        exact hedge) (Finset.mem_inter.1 hwab).1
+    obtain ⟨_, h, hH, hh⟩ := (id hmem : a ∈ A)
+    exact ⟨h, hH, hh⟩
+  · push Not at hvert
+    obtain ⟨j, hj, hjab⟩ := C.exists_edge_of_inter hab hxB ha hb hvert
+    have hxe : x.val ∈ convexHull ℝ ((C.edges j).val : Set (Fin 3 → ℝ)) := by
+      rw [hj, Finset.coe_inter, ← C.complex.convexHull_inter_convexHull (C.faces a).property.1
+        (C.faces b).property.1]
+      exact ⟨ha, hb⟩
+    have hedge := triLift_edge C hp e₀ paths j x hxe
+    rcases hjab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact ⟨_, H.inv_mem (hlab j), hedge⟩
+    · refine ⟨dualLabel U C p hp e₀ paths j, hlab j, ?_⟩
+      rw [hedge, smul_inv_smul]
+
+/-- The coset, modulo the subgroup generated by the labels, of the deck element carrying a lift
+of a triangle to a point of the total space over the interior of the core. -/
+private def coreCoset [PathConnectedSpace E] (e : E) :
+    G ⧸ Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths)) :=
+  open Classical in
+  if h : ∃ q : Fin C.faceCount × G, ∃ x : FaceSpace C q.1, x.val.val ∉ C.boundary.space ∧
+      e = q.2 • triLift C hp e₀ paths q.1 x then
+    (h.choose.2 : G ⧸ _)
+  else ((1 : G) : G ⧸ _)
+
+private theorem coset_unique [PathConnectedSpace E] (a : Fin C.faceCount) (x : FaceSpace C a)
+    (g : G) (b : Fin C.faceCount) (k : G) (x' : FaceSpace C b)
+    (hx'B : x'.val.val ∉ C.boundary.space)
+    (hx' : g • triLift C hp e₀ paths a x = k • triLift C hp e₀ paths b x') :
+    ((k : G) : G ⧸ Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths))) = (g : G ⧸ _) := by
+  have hproj : C.inclusion x.val = C.inclusion x'.val := by
+    have := congrArg p hx'
+    rwa [hp.map_smul, hp.map_smul, triLift_proj C hp e₀ paths,
+      triLift_proj C hp e₀ paths] at this
+  have hxx' : x.val = x'.val := C.embedding.injective hproj
+  obtain ⟨h, hH, hh⟩ := triLift_consistent C hp e₀ paths x'.val hx'B b a x'.property
+    (hxx' ▸ x.property)
+  have hT : triLift C hp e₀ paths a ⟨x'.val, hxx' ▸ x.property⟩ = triLift C hp e₀ paths a x := by
+    congr 1
+    exact Subtype.ext hxx'.symm
+  have hx'' : triLift C hp e₀ paths b x' = h • triLift C hp e₀ paths a x := by
+    rw [← hT]
+    exact hh
+  have hcancel : g = k * h := by
+    have := hp.isCancelSMul
+    refine IsCancelSMul.right_cancel _ _ (triLift C hp e₀ paths a x) ?_
+    rw [mul_smul, ← hx'']
+    exact hx'
+  rw [QuotientGroup.eq, hcancel, inv_mul_cancel_left]
+  exact hH
+
+private theorem coreCoset_eq [PathConnectedSpace E] (a : Fin C.faceCount) (x : FaceSpace C a)
+    (hxB : x.val.val ∉ C.boundary.space) (g : G) :
+    coreCoset C hp e₀ paths (g • triLift C hp e₀ paths a x) = (g : G ⧸ _) := by
+  have hex : ∃ q : Fin C.faceCount × G, ∃ x' : FaceSpace C q.1, x'.val.val ∉ C.boundary.space ∧
+      g • triLift C hp e₀ paths a x = q.2 • triLift C hp e₀ paths q.1 x' := ⟨(a, g), x, hxB, rfl⟩
+  rw [coreCoset, dif_pos hex]
+  obtain ⟨x', hx'B, hx'⟩ := hex.choose_spec
+  exact coset_unique C hp e₀ paths a x g _ _ x' hx'B hx'
+
+private theorem coreCoset_locally [PathConnectedSpace E] (a : Fin C.faceCount) (x : FaceSpace C a)
+    (hxB : x.val.val ∉ C.boundary.space) (g : G) :
+    ∃ V ∈ 𝓝 (g • triLift C hp e₀ paths a x), ∀ e' ∈ V,
+      p e' ∈ interior (Set.range C.inclusion) →
+        coreCoset C hp e₀ paths e' = coreCoset C hp e₀ paths (g • triLift C hp e₀ paths a x) := by
+  classical
+  set H := Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths))
+  set e := g • triLift C hp e₀ paths a x with he
+  obtain ⟨D, hD, hDdisj⟩ := hp.disjoint e
+  have hu : ∀ b : Fin C.faceCount, ∃ u ∈ 𝓝 x.val, ∀ y : FaceSpace C b, y.val ∈ u →
+      ∃ k : G, (k : G ⧸ H) = (g : G ⧸ H) ∧ k • triLift C hp e₀ paths b y ∈ D := by
+    intro b
+    by_cases hb : x.val.val ∈ convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ))
+    · obtain ⟨h, hH, hh⟩ := triLift_consistent C hp e₀ paths x.val hxB a b x.property hb
+      have hcont : Continuous fun y : FaceSpace C b => (g * h) • triLift C hp e₀ paths b y :=
+        (hp.continuous_const_smul (g * h)).comp (continuous_triLift C hp e₀ paths b)
+      have hval : (g * h) • triLift C hp e₀ paths b ⟨x.val, hb⟩ = e := by
+        rw [mul_smul, ← hh]
+      have hmem : (fun y : FaceSpace C b => (g * h) • triLift C hp e₀ paths b y) ⁻¹' D ∈
+          𝓝 (⟨x.val, hb⟩ : FaceSpace C b) :=
+        hcont.continuousAt.preimage_mem_nhds (hval ▸ hD)
+      obtain ⟨u, hu, husub⟩ := (mem_nhds_subtype _ _ _).1 hmem
+      refine ⟨u, hu, fun y hy => ⟨g * h, ?_, husub hy⟩⟩
+      rw [QuotientGroup.eq, mul_inv_rev, mul_assoc, inv_mul_cancel, mul_one]
+      exact H.inv_mem hH
+    · refine ⟨(Subtype.val ⁻¹' convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ)))ᶜ,
+        ((Set.Finite.isCompact_convexHull ℝ (C.faces b).val.finite_toSet).isClosed.preimage
+          continuous_subtype_val).isOpen_compl.mem_nhds hb, fun y hy => absurd y.property hy⟩
+  choose u hu hu' using hu
+  obtain ⟨O, hO, hxO, hstar⟩ := C.exists_open_star x.val.val
+  set N := (⋂ b, u b) ∩ Subtype.val ⁻¹' O
+  have hN : N ∈ 𝓝 x.val := Filter.inter_mem (Filter.iInter_mem.2 hu)
+    ((hO.preimage continuous_subtype_val).mem_nhds hxO)
+  obtain ⟨Ω, hΩ, hΩW, hΩS⟩ := C.exists_nhds_of_open x.val hxB isOpen_interior
+    (mem_interior_iff_mem_nhds.2 hN)
+  have hpe : p e = C.inclusion x.val := by rw [he, hp.map_smul, triLift_proj C hp e₀ paths]
+  refine ⟨D ∩ p ⁻¹' Ω, Filter.inter_mem hD
+    (hp.continuous.continuousAt.preimage_mem_nhds (hpe ▸ hΩ)), ?_⟩
+  rintro e' ⟨he'D, he'Ω⟩ -
+  obtain ⟨y, hyN, hye'⟩ := hΩS _ he'Ω
+  have hyN' := interior_subset hyN
+  have hyB : y.val ∉ C.boundary.space := (C.mem_interior_iff y).1 (hye' ▸ hΩW he'Ω)
+  obtain ⟨b, hxb, hyb⟩ : ∃ b, x.val.val ∈ convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ)) ∧
+      y.val ∈ convexHull ℝ ((C.faces b).val : Set (Fin 3 → ℝ)) := by
+    by_cases hxy : x.val.val = y.val
+    · exact ⟨a, x.property, hxy ▸ x.property⟩
+    · obtain ⟨τ, hτ, hxτ, hyτ⟩ := hstar y.val hyN'.2 y.property
+      exact C.exists_face_near x.val.val hyB hxy τ hτ hxτ hyτ
+  obtain ⟨k, hkg, hkD⟩ := hu' b ⟨y, hyb⟩ (Set.mem_iInter.1 hyN'.1 b)
+  have hproj : p e' = p (k • triLift C hp e₀ paths b ⟨y, hyb⟩) := by
+    rw [hp.map_smul, triLift_proj C hp e₀ paths, ← hye']
+  obtain ⟨k', hk'⟩ := hp.apply_eq_iff_mem_orbit.1 hproj
+  change k' • (k • triLift C hp e₀ paths b ⟨y, hyb⟩) = e' at hk'
+  have hk'1 : k' = 1 := hDdisj k' ⟨e', ⟨_, hkD, hk'⟩, he'D⟩
+  rw [hk'1, one_smul] at hk'
+  rw [← hk', coreCoset_eq C hp e₀ paths b _ hyB, he, coreCoset_eq C hp e₀ paths a x hxB, hkg]
+
+/-- For any choice of paths to the triangle centres, the labels of the dual edges generate the
+deck group.  The cosets modulo the generated subgroup of the deck elements carrying the lifted
+triangles to the points over the interior of the core glue, across interior edges and around
+interior vertices, to a locally constant function; following the deformation of the surface
+into the interior of the core it extends to a locally constant equivariant function on the
+connected total space, which forces the subgroup to be everything. -/
+private theorem dualLabel_generates [PathConnectedSpace E] :
+    Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths)) = ⊤ := by
+  classical
+  set H := Subgroup.closure (Set.range (dualLabel U C p hp e₀ paths))
+  obtain ⟨F⟩ := C.interior_homotopy
+  let track : E → C(unitInterval, U) := fun e =>
+    ⟨fun t => F (unitInterval.symm t, p e),
+      F.continuous.comp ((unitInterval.continuous_symm).prodMk continuous_const)⟩
+  have htrack0 : ∀ e, track e 0 = p e := fun e => by
+    change F (unitInterval.symm 0, p e) = p e
+    rw [unitInterval.symm_zero, F.apply_one]
+    rfl
+  let endpoint : E → E := fun e => hp.isCoveringMap.liftPath (track e) e (htrack0 e) 1
+  let Hm : C(unitInterval × E, U) :=
+    ⟨fun q => F (unitInterval.symm q.1, p q.2),
+      F.continuous.comp ((unitInterval.continuous_symm.comp continuous_fst).prodMk
+        (hp.continuous.comp continuous_snd))⟩
+  have hHm0 : ∀ e, Hm (0, e) = p ((ContinuousMap.id E) e) := fun e => htrack0 e
+  have hendpoint : endpoint = fun e => hp.isCoveringMap.liftHomotopy Hm (ContinuousMap.id E) hHm0 (1, e) := by
+    funext e
+    exact congrArg (fun Γ : C(unitInterval, E) => Γ 1)
+      (liftPath_congr hp.isCoveringMap (by ext t; rfl) _ _ _)
+  have hcont : Continuous endpoint := by
+    rw [hendpoint]
+    exact (ContinuousMap.continuous _).comp (Continuous.prodMk_right 1)
+  have hproj : ∀ e, p (endpoint e) ∈ interior (Set.range C.inclusion) := fun e => by
+    change p (hp.isCoveringMap.liftPath (track e) e (htrack0 e) 1) ∈ _
+    have h1 : p (hp.isCoveringMap.liftPath (track e) e (htrack0 e) 1) = track e 1 :=
+      congrFun (hp.isCoveringMap.liftPath_lifts (track e) e (htrack0 e)) 1
+    rw [h1]
+    change F (unitInterval.symm 1, p e) ∈ _
+    rw [unitInterval.symm_one, F.apply_zero]
+    exact (C.interiorHomeomorph (p e)).property
+  have hsmul : ∀ (g : G) e, endpoint (g • e) = g • endpoint e := fun g e => by
+    have htr : track (g • e) = track e := by
+      refine ContinuousMap.ext fun t => ?_
+      change F (unitInterval.symm t, p (g • e)) = F (unitInterval.symm t, p e)
+      rw [hp.map_smul]
+    refine (congrArg (fun Γ : C(unitInterval, E) => Γ 1)
+      (liftPath_congr hp.isCoveringMap htr _ _ (by rw [htrack0, hp.map_smul]))).trans ?_
+    exact liftPath_smul_one hp _ _ _ _ _
+  -- every point over the interior of the core is a translate of a lifted triangle
+  have hrep : ∀ e', p e' ∈ interior (Set.range C.inclusion) → ∃ (a : Fin C.faceCount)
+      (x : FaceSpace C a) (g : G), x.val.val ∉ C.boundary.space ∧
+        e' = g • triLift C hp e₀ paths a x := by
+    intro e' he'
+    obtain ⟨x0, hx0, hx0B⟩ := C.exists_of_mem_interior he'
+    obtain ⟨a, ha⟩ := C.exists_face x0 hx0B
+    obtain ⟨g, hg⟩ := hp.apply_eq_iff_mem_orbit.1
+      (show p e' = p (triLift C hp e₀ paths a ⟨x0, ha⟩) by rw [triLift_proj C hp e₀ paths, hx0])
+    exact ⟨a, ⟨x0, ha⟩, g, hx0B, hg.symm⟩
+  let Ψ : E → G ⧸ H := fun e => coreCoset C hp e₀ paths (endpoint e)
+  have hΨ : IsLocallyConstant Ψ := by
+    rw [IsLocallyConstant.iff_eventually_eq]
+    intro e
+    obtain ⟨a, x, g, hxB, hx⟩ := hrep _ (hproj e)
+    obtain ⟨V, hV, hVc⟩ := coreCoset_locally C hp e₀ paths a x hxB g
+    have hV' : endpoint ⁻¹' V ∈ 𝓝 e := hcont.continuousAt.preimage_mem_nhds (hx ▸ hV)
+    filter_upwards [hV'] with e' he'
+    change coreCoset C hp e₀ paths (endpoint e') = coreCoset C hp e₀ paths (endpoint e)
+    rw [hx]
+    exact hVc _ he' (hproj e')
+  obtain ⟨a, x, g₀, hxB, hx⟩ := hrep _ (hproj e₀)
+  have hall : ∀ g : G, ((g * g₀ : G) : G ⧸ H) = (g₀ : G ⧸ H) := fun g => by
+    have h1 := hΨ.apply_eq_of_preconnectedSpace (g • e₀) e₀
+    change coreCoset C hp e₀ paths (endpoint (g • e₀)) =
+      coreCoset C hp e₀ paths (endpoint e₀) at h1
+    rw [hsmul, hx, ← mul_smul, coreCoset_eq C hp e₀ paths a x hxB,
+      coreCoset_eq C hp e₀ paths a x hxB] at h1
+    exact h1
+  rw [eq_top_iff]
+  intro g' _
+  have := QuotientGroup.eq.1 (hall (g₀ * g'⁻¹ * g₀⁻¹))
+  have heq : (g₀ * g'⁻¹ * g₀⁻¹ * g₀)⁻¹ * g₀ = g' := by group
+  rw [heq] at this
+  exact this
+
+end Generation
+
+/-- For the paths along the breadth-first dual tree, the labels generate the deck group. -/
+theorem dualTreeLabel_generates {X : TopCat.{0}} (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E) :
+    letI : PathConnectedSpace U :=
+      hp.toIsQuotientMap.surjective.pathConnectedSpace hp.toIsQuotientMap.continuous
+    Subgroup.closure (Set.range (dualLabel U C p hp e₀ (dualTreePaths C (p e₀)))) = ⊤ :=
+  dualLabel_generates C hp e₀ _
+
+set_option linter.unusedVariables false in
+/-- The top transport sum of the dual graph of a surface core is bijective, for any choice of paths
+to the triangle centres: for the tree paths the edges of trivial label connect the triangles and
+the labels generate the deck group, and a change of paths re-twists the top cellular group without
+changing the transport sum. -/
+theorem geometricTopQuotientSum_bijective {X : TopCat.{0}} [CompactSpace X] [T2Space X] (U : Opens X) (C : SurfaceCore U)
+    {G E : Type} [Group G] [TopologicalSpace E] [MulAction G E]
+    (p : E → U) (hp : IsQuotientCoveringMap p G) [PathConnectedSpace E] (e₀ : E)
+    {M : Type} [AddCommGroup M] [DistribMulAction G M]
+    (L : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of U))
+    (marking : L ≅ PrincipalCoverLocalSystem.sheaf (M := M) p hp)
+    (paths : ∀ i : Fin C.faceCount, Path (p e₀) (coreFaceCentre C i)) :
+    Function.Bijective (topQuotientSum (DistribMulAction.toAddAut G M)
+      (dualSource C) (dualTarget C) (dualLabel U C p hp e₀ paths)) := by
+  let _ : PathConnectedSpace U :=
+    hp.toIsQuotientMap.surjective.pathConnectedSpace hp.toIsQuotientMap.continuous
+  have : Nonempty (Fin C.faceCount) := ⟨⟨0, C.face_nonempty⟩⟩
+  obtain ⟨h, hh⟩ := dualLabel_path_change U C p hp e₀ (dualTreePaths C (p e₀)) paths
+  have hlabel : dualLabel U C p hp e₀ paths = fun j => h (dualTarget C j) *
+      dualLabel U C p hp e₀ (dualTreePaths C (p e₀)) j * (h (dualSource C j))⁻¹ := funext hh
+  have htree := topQuotientSum_bijective (DistribMulAction.toAddAut G M) (dualSource C)
+    (dualTarget C) (dualLabel U C p hp e₀ (dualTreePaths C (p e₀)))
+    (dualTreeLabel_connected U C p hp e₀) (dualTreeLabel_generates U C p hp e₀)
+  rw [hlabel]
+  set ret := cellularTopRetwist (DistribMulAction.toAddAut G M) (dualSource C) (dualTarget C)
+    (dualLabel U C p hp e₀ (dualTreePaths C (p e₀))) h
+  have hcomp : ⇑(topQuotientSum (DistribMulAction.toAddAut G M) (dualSource C) (dualTarget C)
+      (fun j => h (dualTarget C j) * dualLabel U C p hp e₀ (dualTreePaths C (p e₀)) j *
+        (h (dualSource C j))⁻¹)) =
+      ⇑(topQuotientSum (DistribMulAction.toAddAut G M) (dualSource C) (dualTarget C)
+        (dualLabel U C p hp e₀ (dualTreePaths C (p e₀)))) ∘ ret.symm := by
+    funext y
+    obtain ⟨x, rfl⟩ := ret.surjective y
+    simp only [Function.comp_apply, AddEquiv.symm_apply_apply]
+    exact topQuotientSum_retwist _ _ _ _ _ x
+  rw [hcomp]
+  exact htree.comp ret.symm.bijective
+
 /-! ## Coefficient maps of principal local systems -/
 
 /-- The morphism of local systems of a principal cover induced by an equivariant homomorphism of
