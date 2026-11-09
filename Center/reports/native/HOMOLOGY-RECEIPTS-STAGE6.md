@@ -562,3 +562,43 @@ bodies. Also left for the next re-freeze: N09az's record keeps the unused `hc` b
   from modules with prefix Hopf`.
 - `#print axioms` `nativeParabolicPeriod`, `nativeParabolicPeriod_eq`,
   `middleColumn_zero_positive`: `[propext, Classical.choice, Quot.sound]` each.
+
+## N19a — 2026-11-09T13:28:32+01:00
+
+Seat `stage6-homology-N19a`, Claude Opus 5.5, effort high. Branch `seat/stage6-homology-N19a`, base
+center/native `950c204b` (verified at start). Ledgers seen at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= frozen GO), FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, textbook
+`dff56e4e45ea3a45b47b940aaf70507bf57f87ab7ec21ca8a71353e89e57d68a`.
+
+| Boundary | Commit | Outputs | Route |
+|---|---|---|---|
+| H16-N19a | `f3b0ea4d` | `Center.Native.Homology.middleColumn_zero_allThree` | `Fin 3` split: `b = 0` is `middleZero_zero`, `b = k + 1` is `middleColumn_zero_positive ⟨k, _⟩`. |
+| H17 (N20a) | `53620650` | `Center.Native.Homology.literalEdgeLeibniz_zero_1_2`, `Center.Native.Homology.literalEdgeLeibniz_zero_2_3` | the landed `CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz` for `toricCuspCap.projectionHom 0` at `(q, r) = (0, 1)` and `(1, 2)`, with the C1 instances of `projectionTopology_zero` exactly as `ForwardPage.pageProduct` installs them; import `Center.Native.ForwardProducts` (a record module). |
+
+No instances added. No helper declarations. Focused checks: `lake.sh build Center.Native.HomologyReceipts`
+green after each boundary; signature probes `example : <recorded type> := @name` elaborate; the
+`#check` output (`pp.fullNames`, `pp.universes`, `pp.proofs`) of both N20a outputs equals the
+recorded `destination_type_certificate` byte for byte after whitespace normalisation; N19a's equals
+its certificate. `#print axioms` of all three outputs: `[propext, Classical.choice, Quot.sound]`
+(probes added to `Center/Proof/AxiomAudit.lean`).
+
+Readiness recomputed at `950c204b`: H17 does not consume `source_one_cup_two` (its only FP:N23 input is
+`pageProduct`), so it was ready. Waiting: H18 (N21) on FP `ForwardPage.source_one_cup_two` (not landed)
+and N18 `targetGenerator_zero` (fixed-cut seat); H24 (N24a) on N23 (H20)
+`lowSheafCohomology_zero`, itself waiting on N17a/N18a/N21; H20, H26, H27 downstream of those. Not this
+seat's: N09abb/N09ab/N09ac/N17/N18/N18a, H14/H15, N25, N26. Nothing returned to Stage 5 or Stages 1–3.
+
+### Checks (at `53620650`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: green
+  (10348 jobs), 12702 axiom lines, none outside `[propext, Classical.choice, Quot.sound]` (no
+  `sorryAx`, `ofReduceBool`, `trustCompiler`); no warning in `Center/Native/HomologyReceipts.lean`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: green (9862 jobs); `mathoverflow_1973` three axioms.
+- Isolation: `Lib/*.lean` → Shared/Hopf/Center/W4W1 0; `Shared` → Hopf/Center 0; `Center` → Hopf 0;
+  `Center` → W4W1 0; `Unused.*` imported only inside `Unused/` and `Unused.lean`; `Hopf/`, `Challenge.lean`
+  untouched.
+- `git diff --check 950c204b HEAD`: clean; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from
+  modules with prefix Hopf`.

@@ -258,5 +258,9 @@ Readiness recomputed at `950c204b`: H16-N19a ready; H17 (N20a) ready (its suppli
   `SingularComparison.literal_d2_leibniz` at `(q, r) = (0, 1), (1, 2)` for the native projection, with
   the C1 instances of `projectionTopology_zero` as in `pageProduct`; import of
   `Center.Native.ForwardProducts` added, a record module); type certificates match verbatim
-  (`pp.fullNames`, `pp.universes`, `pp.proofs`).
-- Next: the final gate. Then nothing in this seat's scope: H18 and H24 wait (above).
+  (`pp.fullNames`, `pp.universes`, `pp.proofs`) (53620650).
+- Final gate at `53620650`: all green (receipt: HOMOLOGY-RECEIPTS-STAGE6.md, section "N19a").
+- Blocked (at `53620650`): H18 (N21) on FP `source_one_cup_two` and N18 `targetGenerator_zero`;
+  H24 (N24a) on H20 (N23) `lowSheafCohomology_zero`; H20/H26/H27 downstream; the fixed-cut nodes
+  N09abb/N09ab/N09ac/N17/N18/N18a and H14/H15 belong to other seats. No boundary returned.
+- Next (a continuation seat): H18 once `source_one_cup_two` and N18 land; then H20, H24, H26, H27.
