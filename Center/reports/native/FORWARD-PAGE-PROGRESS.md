@@ -354,15 +354,15 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
 - N20: 330ca0a5 (`Lib/AlgebraicTopology/SingularCochains/TorusCup.lean`, `…/CoefficientIso.lean`, new; 5 outputs)
 - N20b: 7de291ad (`Lib/AlgebraicTopology/SingularCochains/TorusCupProduct.lean`, `Lib/AlgebraicTopology/SingularCohomology/Torus.lean`, new; 12 outputs)
 - N20c: d786088d (`Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean`, new; 11 outputs)
-- N06b, 6 of 9 outputs (`Center/Native/ForwardTorusMarking.lean`, new): torusCoefficientEquiv,
+- N06b: 138c1a53, 6 of 9 outputs (`Center/Native/ForwardTorusMarking.lean`, new): torusCoefficientEquiv,
   markedExteriorCohomology, markedTorusEvaluation, markedTorusEvaluation_cup,
   markedTorusEvaluation_subtorus, markedTorusVector
 
 ## In progress
-- receipt, final gate
+- nothing — batch 13 complete (final gate green; receipt in FORWARD-PAGE-STAGE6.md)
 
 ## Next
-- receipt section in FORWARD-PAGE-STAGE6.md; final gate
+- N19a–c (waiting on N18b), Stage-5 decisions on the returns below
 
 ## Blocked (returned, see the receipt "Returns")
 - N06b `markedTorusEvaluation_coordinates_1/_2/_3`: false as typed — the determinant
@@ -379,5 +379,5 @@ N06b (one commit per node). A node listed under Done without a hash is the commi
 - The recorded `set_option maxHeartbeats 4000000` is omitted (seat rule).
 - N20a (`Kunneth.crossProduct_bijective`, generic finite-CW Künneth, Hatcher 3.15) is not used by
   the N20b proof: N20b/N20c are obtained by transport of the landed torus ring
-  (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a is
-  attempted last; its imports are independent of N20b/N20c/N06b.
+  (`SingularIntegralCohomology.gradedMarking`, `IntegralRing`), as in census rank 2. N20a was
+  returned, not implemented (see Blocked).
