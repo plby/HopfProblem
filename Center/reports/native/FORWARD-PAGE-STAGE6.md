@@ -631,7 +631,7 @@ all within `[propext, Classical.choice, Quot.sound]`. No new registered hypothes
 | N20c | d786088d | `Lib/AlgebraicTopology/SingularCochains/TorusEvaluation.lean` (new) | `PeriodTorusHigherHomology.{determinantCoordinateMap, determinantCoordinateMap_bijective, zeroDegreePointEvaluation, subtorusEvaluation, subtorusEvaluation_succ, determinantCoordinate, determinantCoordinate_ιMulti, subtorusEvaluation_exteriorCohomology, evaluationMarking, evaluationMarking_exteriorCohomology, subtorusEvaluation_zero}` |
 | N06b (6 of 9) | 138c1a53 | `Center/Native/ForwardTorusMarking.lean` (new) | `Center.Native.ForwardPage.{torusCoefficientEquiv, markedExteriorCohomology, markedTorusEvaluation, markedTorusEvaluation_cup, markedTorusEvaluation_subtorus, markedTorusVector}`; `markedTorusEvaluation_coordinates_{1,2,3}` returned |
 
-46 of 52 recorded outputs landed (40 FREE in `Lib`, 6 CHARGED in `Center`). New modules
+44 of the 50 recorded outputs landed (38 FREE in `Lib`, 6 CHARGED in `Center`; 6 returned — count corrected at review). New modules
 registered in `Lib.lean` / `Center.lean`, probed in `Lib/AxiomAudit.lean` /
 `Center/Proof/AxiomAudit.lean`. All helpers are `private`; general enough for Lib, if wanted:
 `dualVector` (`Hom(ℤʳ, ℤ) ≃ ℤʳ`, `x ↦ (x eⱼ)ⱼ`, with `sum_dualVector` and `dualVector_dualMap`:
@@ -679,11 +679,14 @@ coordinate map of `coordinateCohomologyBasis` (bijective), and `β_b Φ = d_b` i
   `/home/goblin/seats/stage6-forward-page-13/disproveN06b.lean`):
   `theorem markedTorusEvaluation_coordinates_1_false : ¬ ∀ x : TorusCohomology 1, <recorded statement>`
   (take `x` dual to the functional `v ↦ v 0`: the left side at index 0 is the period on `e₃`, i.e.
-  `0`, the right side is `1`). `_2`, `_3` fail by the same index reversal (not formalized; for them
-  the orientation signs of the lexicographic Pontryagin classes against the Pascal subtori must be
-  fixed as well). Suggested repair (Stage 5's choice): re-index the right-hand sides by the
-  reversal (`Fin.revPerm`) with the checked signs, or let consumers use
-  `markedTorusEvaluation_subtorus` directly. Consumers N23–N23e are later seats'.
+  `0`, the right side is `1`). `_2`, `_3` fail by the same index reversal. Repair (certified at
+  review, `/home/goblin/seats/review-stage6-forward-page-13/repairN06b.lean`, standard axioms): re-index
+  the right-hand sides by `Fin.rev` — `LHS i = dualCoords <lex coords> (torusCohomologyDual (b-1) x)
+  (Fin.rev i)` for b = 1, 2, 3 — with NO orientation signs, because `productTorusTopClass_two/_three`
+  are already the ordered Pontryagin products of the coordinate period loops, so the Pascal subtorus
+  class and the lexicographic Pontryagin basis vector coincide. Three FREE bridge lemmas
+  `coordinateTorusClass 4 b i = <lex>.symm (Pi.single (Fin.rev i) 1)` belong in Lib. Stage-5 amendment
+  pending. Consumers N23–N23e are later seats'.
 - **N20a (`Kunneth.crossProduct`, `crossProduct_tmul`, `crossProduct_bijective`) — not
   implemented; returned for the dependency amendment of census rank 2 / owner decision.** Its only
   recorded consumer is N20b (`consumer.exact_later_declarations = []`), which is proved here by
@@ -697,7 +700,7 @@ coordinate map of `coordinateCohomologyBasis` (bijective), and `β_b Φ = d_b` i
 
 - `set_option maxHeartbeats 4000000` of the recorded preludes omitted (not needed).
 - Imports beyond the recorded sets (landed FREE modules, proofs only): `Cup.lean` adds
-  `Lib.AlgebraicTopology.SingularCochains.Generators` (recorded minimal set);
+  nothing beyond the recorded minimal set (`…SingularCochains.Generators` is recorded — corrected at review);
   `TorusCupProduct` adds `…SingularCochains.TorusExterior` (with `IntegralRing`);
   `TorusEvaluation` as recorded plus the proposed files; `ForwardTorusMarking` adds
   `…IntegralRing.CoefficientComparison`.
