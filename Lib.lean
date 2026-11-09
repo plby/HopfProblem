@@ -641,6 +641,7 @@ import Lib.Topology.Sheaves.Cohomology.ShortExactTopCokernel
 import Lib.Topology.Sheaves.Cohomology.CutCellModels
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCut
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
+import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact

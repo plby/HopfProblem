@@ -20739,3 +20739,21 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop
 #check @TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates
 #print axioms TopCat.Sheaf.OrientedSurface.cutBasedLoop_generates
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels` (forward-page R13-F3c, boundary B-R13-F3c) -/
+#check @TopCat.Sheaf.OrientedSurface.cutTreePaths
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreePaths
+#check @TopCat.Sheaf.OrientedSurface.cutTreePaths_one
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreePaths_one
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_zero
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_zero
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_connected
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_connected
+#check @TopCat.Sheaf.OrientedSurface.cutTreeLabel_generates
+#print axioms TopCat.Sheaf.OrientedSurface.cutTreeLabel_generates
+#check @TopCat.Sheaf.OrientedSurface.cutLabel_path_change
+#print axioms TopCat.Sheaf.OrientedSurface.cutLabel_path_change
+#check @TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
+#check @TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.cutQuotientEquiv

@@ -948,21 +948,21 @@ section Lifting
 
 variable {E Y : Type} [TopologicalSpace E] [TopologicalSpace Y] {q : E → Y}
 
-private theorem liftPath_point_congr' (cov : IsCoveringMap q) (γ : C(unitInterval, Y)) {e e' : E}
+theorem liftPath_point_congr' (cov : IsCoveringMap q) (γ : C(unitInterval, Y)) {e e' : E}
     (he : e = e') (h : γ 0 = q e) (h' : γ 0 = q e') :
     cov.liftPath γ e h = cov.liftPath γ e' h' := by
   subst he; rfl
 
 omit [TopologicalSpace E] in
-private theorem path_zero_eq' {y z : Y} (γ : Path y z) {a : E} (h : y = q a) :
+theorem path_zero_eq' {y z : Y} (γ : Path y z) {a : E} (h : y = q a) :
     (γ : C(unitInterval, Y)) 0 = q a :=
   γ.source.trans h
 
-private theorem liftPath_apply_one' (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
+theorem liftPath_apply_one' (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
     (h : (γ : C(unitInterval, Y)) 0 = q e) : q (cov.liftPath γ e h 1) = y :=
   (congrFun (cov.liftPath_lifts γ e h) 1).trans γ.target
 
-private theorem liftPath_trans_one' (cov : IsCoveringMap q) {x y z : Y} (γ : Path x y)
+theorem liftPath_trans_one' (cov : IsCoveringMap q) {x y z : Y} (γ : Path x y)
     (γ' : Path y z) (e : E) (h₀ : ((γ.trans γ' : Path x z) : C(unitInterval, Y)) 0 = q e)
     (h₁ : (γ : C(unitInterval, Y)) 0 = q e)
     (h₂ : (γ' : C(unitInterval, Y)) 0 = q (cov.liftPath γ e h₁ 1)) :
@@ -971,7 +971,7 @@ private theorem liftPath_trans_one' (cov : IsCoveringMap q) {x y z : Y} (γ : Pa
     (cov.liftPath_trans (x := x) (e := e) (by simpa using h₁) γ γ')
   simpa using h
 
-private theorem liftPath_symm_one' (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
+theorem liftPath_symm_one' (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) (e : E)
     (h₁ : (γ : C(unitInterval, Y)) 0 = q e)
     (h₂ : (γ.symm : C(unitInterval, Y)) 0 = q (cov.liftPath γ e h₁ 1)) :
     cov.liftPath γ.symm (cov.liftPath γ e h₁ 1) h₂ 1 = e := by
@@ -984,7 +984,7 @@ private theorem liftPath_symm_one' (cov : IsCoveringMap q) {x y : Y} (γ : Path 
   rw [← hΓ]
   simp
 
-private theorem liftPath_smul_one' {G : Type} [Group G] [MulAction G E]
+theorem liftPath_smul_one' {G : Type} [Group G] [MulAction G E]
     (hp : IsQuotientCoveringMap q G) (γ : C(unitInterval, Y)) (e : E) (g : G)
     (h₁ : γ 0 = q e) (h₂ : γ 0 = q (g • e)) :
     hp.isCoveringMap.liftPath γ (g • e) h₂ 1 = g • hp.isCoveringMap.liftPath γ e h₁ 1 := by
@@ -999,7 +999,7 @@ private theorem liftPath_smul_one' {G : Type} [Group G] [MulAction G E]
   rw [← hΓ]
 
 /-- Two lifts of the same path with the same end point have the same starting point. -/
-private theorem liftPath_start_eq (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) {a b : E}
+theorem liftPath_start_eq (cov : IsCoveringMap q) {x y : Y} (γ : Path x y) {a b : E}
     (ha : (γ : C(unitInterval, Y)) 0 = q a) (hb : (γ : C(unitInterval, Y)) 0 = q b)
     (h : cov.liftPath γ a ha 1 = cov.liftPath γ b hb 1) : a = b := by
   have hA := liftPath_symm_one' cov γ a ha
@@ -1010,7 +1010,7 @@ private theorem liftPath_start_eq (cov : IsCoveringMap q) {x y : Y} (γ : Path x
   exact congrArg (· 1) (liftPath_point_congr' cov _ h _ _)
 
 /-- A continuous lift of a path is its lift from its starting point. -/
-private theorem liftPath_eq_of_lift (cov : IsCoveringMap q) {x y : Y} (γ : Path x y)
+theorem liftPath_eq_of_lift (cov : IsCoveringMap q) {x y : Y} (γ : Path x y)
     (Γ : C(unitInterval, E)) (hΓ : ∀ t, q (Γ t) = γ t) {e : E} (he : Γ 0 = e)
     (h : (γ : C(unitInterval, Y)) 0 = q e) : cov.liftPath γ e h 1 = Γ 1 := by
   have := (cov.eq_liftPath_iff' h).2 ⟨funext hΓ, he⟩
