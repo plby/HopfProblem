@@ -4,13 +4,16 @@ Branch `seat/polish-2026-11-16`, base center/native `f554683dd`. Receipt: `POLIS
 
 ## Done
 - Item 1 (Unused path convention): 70 files renamed (69 to `Unused/Lib/...`, `CuspAnalyticRealization` to
-  `Unused/Center/Native/Complex/`), import lines and module names updated; `lake.sh build Unused` green.
+  `Unused/Center/Native/Complex/`), import lines and module names updated; `lake.sh build Unused` green. Commit `9144b4c72`.
+- Item 2: `Unused.Lib.Analysis.Complex.StripCompactification`,
+  `Unused.Lib.Geometry.Complex.Uniformization.ModularHalfStrip`, `Unused.Center.Native.Complex.Geometry` registered in
+  `Unused/Further.lean`; build green.
 
 ## In progress
-- Item 2 (unreachable Unused modules).
+- Item 3 (SPDX headers).
 
 ## Next
-- Items 3–8.
+- Items 4–8.
 
 ## Blocked
 - none

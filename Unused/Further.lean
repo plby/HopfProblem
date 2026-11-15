@@ -13,6 +13,9 @@ import Unused.Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 import Unused.Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
 import Unused.Lib.Geometry.Manifold.Toric.MarkedRealization
 import Unused.Lib.Geometry.Complex.Cusp.MarkedAssembly
+import Unused.Lib.Analysis.Complex.StripCompactification
+import Unused.Lib.Geometry.Complex.Uniformization.ModularHalfStrip
+import Unused.Center.Native.Complex.Geometry
 
 /-!
 # Further modules of the `Unused` tree
@@ -37,6 +40,14 @@ This file registers further modules of `Unused` (same rules as `Unused.lean`, wh
 * `Unused.Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation`: `castC_rfl`.
 * `Unused.Lib.Geometry.Manifold.Toric.MarkedRealization`: the private `realMap_eq_realEquiv`.
 * `Unused.Lib.Geometry.Complex.Cusp.MarkedAssembly`: the private `endOpen_isOpen`.
+
+* `Unused.Lib.Analysis.Complex.StripCompactification`: the compactification of a region of the
+  upper half-plane straightened onto a closed half-strip (`HalfStripStraightening`) to the closed
+  disc.
+* `Unused.Lib.Geometry.Complex.Uniformization.ModularHalfStrip`: the straightening of the closed
+  modular half-domain onto the closed half-strip of width one (`modularHalfStrip`).
+* `Unused.Center.Native.Complex.Geometry`: the straightening `nativeHalfStrip` of the closed
+  native half-tile onto the half-strip of width `π`.
 
 The private charted structure `RealizationFunctor.Glue.emptyCharts` was added to the existing
 module `Unused.Lib.Geometry.Manifold.Gluing.OpenEmbedding`.
