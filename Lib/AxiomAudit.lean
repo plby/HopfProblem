@@ -17632,8 +17632,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.normalProjection
 #check @ComplexGeometry.Conifold.sectionNormalTopology
 #print axioms ComplexGeometry.Conifold.sectionNormalTopology
+#check @ComplexGeometry.Conifold.sectionTangentAtlas
+#print axioms ComplexGeometry.Conifold.sectionTangentAtlas
 #check @ComplexGeometry.Conifold.sectionNormalAtlas
 #print axioms ComplexGeometry.Conifold.sectionNormalAtlas
+#check @ComplexGeometry.Conifold.sectionTangentAtlas_spec
+#print axioms ComplexGeometry.Conifold.sectionTangentAtlas_spec
+#check @ComplexGeometry.Conifold.normalProjection_submersion
+#print axioms ComplexGeometry.Conifold.normalProjection_submersion
 #check @ComplexGeometry.Conifold.originalNormalAtlas
 #print axioms ComplexGeometry.Conifold.originalNormalAtlas
 #check @ComplexGeometry.Conifold.originalNormalTotalMap

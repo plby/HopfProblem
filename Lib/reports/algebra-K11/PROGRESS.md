@@ -12,7 +12,9 @@ Signature transcript (exact Lean of all 242 records):
 - B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit 7bcd1098.
 - B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit b0315575.
 - B03 (N03a–N03f, 36 of 39 outputs) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` —
-  commit e119442b.
+  commit e119442b. The remaining three N03f outputs (`sectionTangentAtlas`,
+  `sectionTangentAtlas_spec`, `normalProjection_submersion`, with `[FiniteDimensional ℂ E]`) in the
+  commit "feat(Lib): holomorphic pulled-back tangent bundle of a curve" of 2026-11-15.
 - B04 (N04a–N04m) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit d8c217db.
 - B05 (N05a–N05e) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 1670d43c.
 - B06 (N06a–N06g) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit f4dacecd.
@@ -89,7 +91,8 @@ in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
 
 - B03/N03f `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion` →
   Stage 5: stated without `[FiniteDimensional ℂ E]`; request that hypothesis (details in the
-  receipt). Nothing in the packet consumes them.
+  receipt). Delivered 2026-11-15 with `[FiniteDimensional ℂ E]` as the first own binder (review fix
+  F1); the Stage-5 amendment is authored in parallel.
 - B22/N22d `exterior`, `collapseExterior` → Stage 5: the section's `[T2Space M]` is dropped from the
   elaborated transcript signatures (unused by `by sorry`); without it the openness is false.
   Delivered with `[T2Space M]` (source verbatim); details in the receipt.

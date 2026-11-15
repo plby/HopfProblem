@@ -24,10 +24,12 @@ unimodular cones `⟨e₀, e₁, e₂⟩` and `⟨e₁, e₂, e₃⟩` meet alon
 * The tautological line bundle `O(-1)` over `ℙ¹` and the sum `O(-1) ⊕ O(-1)` with their two-chart
   atlases (`tautologicalAtlas`, `tautologicalSumAtlas`), the identification of the two-chart
   threefold with `O(-1) ⊕ O(-1)`, and its compact zero section.
-* The holomorphic normal bundle `s*TM / Ts` of a holomorphic curve `s : ℙ¹ → M` with injective
-  differential in a complex threefold (`sectionNormalAtlas`), normal bundle isomorphisms with
-  `O(-1) ⊕ O(-1)` for the zero section (`originalNormalIso`) and for its image under a holomorphic
-  open embedding (`transportedNormalIso`).
+* The holomorphic pulled-back tangent bundle `s*TM` of a holomorphic curve `s : ℙ¹ → M`
+  (`sectionTangentAtlas`, `sectionTangentAtlas_spec`), the holomorphic normal bundle `s*TM / Ts` of
+  such a curve with injective differential in a complex threefold (`sectionNormalAtlas`), the
+  normal projection as a holomorphic submersion (`normalProjection_submersion`), and normal bundle
+  isomorphisms with `O(-1) ⊕ O(-1)` for the zero section (`originalNormalIso`) and for its image
+  under a holomorphic open embedding (`transportedNormalIso`).
 * Reduced complex spaces: the sheaf of locally extendible functions on a subset of a normed space
   or of a complex manifold, its local reduced stalks and evaluation of germs (`evaluatedSubset`,
   `manifoldSubset`), holomorphic maps and pullbacks, isomorphisms of evaluated spaces, smooth
@@ -2696,6 +2698,150 @@ def sectionNormalAtlasGen :
 
 end NormalTransition
 
+section TangentChart
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) 1 M]
+  {s : Line → M} (hs : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,E) 1 s)
+
+/-- The domain of the tangent chart at `l₀`: the points of the chart of `ℙ¹` at `l₀` mapped into
+the chart of `M` at `s l₀`. -/
+def tangentDomain (s : Line → M) (l₀ : Line) : Set Line :=
+  (chartAt ℂ l₀).source ∩ s ⁻¹' (chartAt E (s l₀)).source
+
+omit [NormedSpace ℂ E] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) 1 M] in
+theorem tangentDomain_isOpen (hsc : Continuous s) (l₀ : Line) :
+    IsOpen (tangentDomain (E := E) s l₀) :=
+  (chartAt ℂ l₀).open_source.inter ((chartAt E (s l₀)).open_source.preimage hsc)
+
+omit [NormedSpace ℂ E] [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,E) 1 M] in
+theorem mem_tangentDomain_self (l₀ : Line) : l₀ ∈ tangentDomain (E := E) s l₀ :=
+  ⟨mem_chart_source ℂ l₀, mem_chart_source E (s l₀)⟩
+
+/-- **The tangent chart at `l₀`** of the pulled-back tangent bundle: the coordinate of the base
+point and the fibre coordinate of the tangent vector in the chart of `M` at `s l₀`. -/
+def tangentChart (l₀ : Line) :
+    OpenPartialHomeomorph (SectionTangentTotal (ambientAtlas (E := E) (M := M)) s) (ℂ × E) where
+  toFun p := (chartAt ℂ l₀ p.val.1, (trivializationAt E (TangentSpace 𝓘(ℂ,E)) (s l₀) p.val.2).2)
+  invFun y := ⟨((chartAt ℂ l₀).symm y.1, ⟨s ((chartAt ℂ l₀).symm y.1),
+    curveTccInv (E := E) s ((chartAt ℂ l₀).symm y.1) l₀ y.2⟩), rfl⟩
+  source := {p | p.val.1 ∈ tangentDomain (E := E) s l₀}
+  target := {y | y.1 ∈ (chartAt ℂ l₀).target ∧ (chartAt ℂ l₀).symm y.1 ∈ tangentDomain (E := E) s l₀}
+  map_source' := by
+    intro p hp
+    refine ⟨(chartAt ℂ l₀).map_source hp.1, ?_⟩
+    simp only
+    rw [(chartAt ℂ l₀).left_inv hp.1]
+    exact hp
+  map_target' := fun y hy => hy.2
+  left_inv' := by
+    rintro ⟨⟨l, ⟨b, v⟩⟩, hb⟩ hp
+    simp only at hb
+    subst hb
+    have key : ∀ m, m = l → (⟨(m, ⟨s m, curveTccInv (E := E) s m l₀ (curveTcc (E := E) s l l₀ v)⟩), rfl⟩ :
+        SectionTangentTotal (ambientAtlas (E := E) (M := M)) s) = ⟨(l, ⟨s l, v⟩), rfl⟩ := by
+      rintro m rfl
+      rw [curveTcc_inv (l := m) (l₀ := l₀) hp.2 v]
+    exact key _ ((chartAt ℂ l₀).left_inv hp.1)
+  right_inv' := by
+    intro y hy
+    refine Prod.ext ((chartAt ℂ l₀).right_inv hy.1) (curveTcc_inv' hy.2.2 y.2)
+  open_source := (tangentDomain_isOpen (E := E) hs.continuous l₀).preimage (continuous_fst.comp continuous_subtype_val)
+  open_target := by
+    have h := (chartAt ℂ l₀).continuousOn_symm.isOpen_inter_preimage (chartAt ℂ l₀).open_target
+      (tangentDomain_isOpen (E := E) hs.continuous l₀)
+    exact h.preimage continuous_fst
+  continuousOn_toFun := by
+    have hfst : Continuous (fun p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s =>
+        p.val.1) := continuous_fst.comp continuous_subtype_val
+    refine ((chartAt ℂ l₀).continuousOn.comp hfst.continuousOn fun p hp => hp.1).prodMk ?_
+    refine continuous_snd.comp_continuousOn
+      ((trivializationAt E (TangentSpace 𝓘(ℂ,E)) (s l₀)).continuousOn.comp
+        (continuous_snd.comp continuous_subtype_val).continuousOn fun p hp => ?_)
+    show p.val.2.proj ∈ (trivializationAt E (TangentSpace 𝓘(ℂ,E)) (s l₀)).baseSet
+    rw [p.property]
+    exact hp.2
+  continuousOn_invFun := by
+    set ψ := chartAt ℂ l₀
+    set triv := trivializationAt E (TangentSpace 𝓘(ℂ,E)) (s l₀)
+    have hm : ContinuousOn (fun y : ℂ × E => ψ.symm y.1)
+        {y | y.1 ∈ ψ.target ∧ ψ.symm y.1 ∈ tangentDomain (E := E) s l₀} :=
+      ψ.continuousOn_symm.comp continuous_fst.continuousOn fun y hy => hy.1
+    have hpair : ContinuousOn (fun y : ℂ × E =>
+        (ψ.symm y.1, triv.toOpenPartialHomeomorph.symm (s (ψ.symm y.1), y.2)))
+        {y | y.1 ∈ ψ.target ∧ ψ.symm y.1 ∈ tangentDomain (E := E) s l₀} := by
+      refine hm.prodMk (triv.toOpenPartialHomeomorph.continuousOn_symm.comp
+        ((hs.continuous.comp_continuousOn hm).prodMk continuous_snd.continuousOn) fun y hy => ?_)
+      show (s (ψ.symm y.1), y.2) ∈ triv.target
+      rw [triv.target_eq]
+      exact ⟨hy.2.2, mem_univ _⟩
+    have hsub : ContinuousOn (fun y : ℂ × E =>
+        (⟨(ψ.symm y.1, triv.toOpenPartialHomeomorph.symm (s (ψ.symm y.1), y.2)), rfl⟩ :
+          SectionTangentTotal (ambientAtlas (E := E) (M := M)) s))
+        {y | y.1 ∈ ψ.target ∧ ψ.symm y.1 ∈ tangentDomain (E := E) s l₀} :=
+      Topology.IsInducing.subtypeVal.continuousOn_iff.2 hpair
+    exact hsub
+
+theorem mem_tangentChart_source (p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s) :
+    p ∈ (tangentChart hs p.val.1).source :=
+  mem_tangentDomain_self p.val.1
+
+/-- The transitions between tangent charts are holomorphic. -/
+theorem tangentChart_transitions (l₀ l₁ : Line) :
+    ContDiffOn ℂ 1 ((tangentChart hs l₀).symm.trans (tangentChart hs l₁))
+      ((tangentChart hs l₀).symm.trans (tangentChart hs l₁)).source := by
+  set ψ₀ := chartAt ℂ l₀
+  set ψ₁ := chartAt ℂ l₁
+  set S := ((tangentChart hs l₀).symm.trans (tangentChart hs l₁)).source
+  have hS : ∀ y ∈ S, y.1 ∈ ψ₀.target ∧ ψ₀.symm y.1 ∈ tangentDomain (E := E) s l₀ ∧
+      ψ₀.symm y.1 ∈ tangentDomain (E := E) s l₁ := fun y hy => ⟨hy.1.1, hy.1.2, hy.2⟩
+  have hL : ContDiffOn ℂ 1 (fun y : ℂ × E => ψ₁ (ψ₀.symm y.1)) S :=
+    (chart_transition_contDiffOn l₁ l₀).comp contDiff_fst.contDiffOn
+      fun y hy => ⟨(hS y hy).1, (hS y hy).2.2.1⟩
+  have hA : ContDiffOn ℂ 1 (fun y : ℂ × E =>
+      fderiv ℂ (chartAt E (s l₁) ∘ (chartAt E (s l₀)).symm) (curveRep (E := E) s l₀ y.1)) S := by
+    refine ((fderiv_chart_transition_contDiffOn (s l₁) (s l₀)).of_le
+      (by exact_mod_cast le_top)).comp
+      (((curveRep_contDiffOn hs l₀).of_le le_top).comp contDiff_fst.contDiffOn
+        fun y hy => ?_) fun y hy => ?_
+    · have := mem_curveDomain (E := E) (s := s) (hS y hy).2.1.1 (hS y hy).2.1.2
+      rwa [ψ₀.right_inv (hS y hy).1] at this
+    · have hm := hS y hy
+      refine ⟨(chartAt E (s l₀)).map_source hm.2.1.2, ?_⟩
+      show (chartAt E (s l₀)).symm (chartAt E (s l₀) (s (ψ₀.symm y.1))) ∈
+        (chartAt E (s l₁)).source
+      rw [(chartAt E (s l₀)).left_inv hm.2.1.2]
+      exact hm.2.2.2
+  refine (hL.prodMk (hA.clm_apply contDiff_snd.contDiffOn)).congr fun y hy => ?_
+  obtain ⟨-, hm₀, hm₁⟩ := hS y hy
+  set m := ψ₀.symm y.1
+  have hcomp : curveTcc (E := E) s m l₁ (curveTccInv (E := E) s m l₀ y.2) =
+      fderiv ℂ (chartAt E (s l₁) ∘ (chartAt E (s l₀)).symm) (curveRep (E := E) s l₀ y.1) y.2 := by
+    unfold curveTcc curveTccInv
+    rw [tangentCoordChange_comp (I := 𝓘(ℂ,E)), tangentCoordChange_eq_fderiv_transition]
+    · rfl
+    · exact ⟨⟨by simpa using hm₀.2, by simp⟩, by simpa using hm₁.2⟩
+  exact Prod.ext rfl hcomp
+
+/-- The complex structure of the pulled-back tangent bundle of a curve, by the tangent charts. -/
+def sectionTangentAtlasGen :
+    Atlas (ℂ × E) (SectionTangentTotal (ambientAtlas (E := E) (M := M)) s) :=
+  ⟨ComplexManifold.coverAtlas (tangentChart hs) (fun p => ⟨p.val.1, mem_tangentChart_source hs p⟩),
+    ComplexManifold.coverAtlas_isManifold _ _ (tangentChart_transitions hs)⟩
+
+end TangentChart
+
+/-- **The holomorphic pulled-back tangent bundle** of a holomorphic curve `s : ℙ¹ → M` in a complex
+manifold modelled on a finite-dimensional space: the charts `(l', v) ↦ (z(l'), dφ v)` of a chart
+`z` of `ℙ¹` and a chart `φ` of `M`. -/
+def sectionTangentAtlas {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
+    [TopologicalSpace M] [FiniteDimensional ℂ E] (a : Atlas E M) (s : Line → M)
+    (hs : Hol (inferInstance : ChartedSpace ℂ Line) a.charts s) :
+    Atlas (ℂ × E) (SectionTangentTotal a s) := by
+  let _ := a.charts
+  have _ := a.manifold
+  exact sectionTangentAtlasGen hs
+
 /-- **The holomorphic normal bundle** of a holomorphic curve with injective differential in a
 complex threefold. -/
 def sectionNormalAtlas {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
@@ -2707,6 +2853,318 @@ def sectionNormalAtlas {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M 
   have _ := a.manifold
   have : FiniteDimensional ℂ E := Module.finite_of_finrank_pos (by omega)
   exact sectionNormalAtlasGen hs hd hi
+
+section TangentSpec
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) 1 M]
+
+omit [FiniteDimensional ℂ E] in
+/-- The fibre coordinate of a tangent vector in the chart at its own base point is a
+differentiable function on the tangent bundle. -/
+theorem mdifferentiableAt_tangentFibreCoord {x : M} {v : TangentBundle 𝓘(ℂ,E) M}
+    (hv : v.proj = x) :
+    MDifferentiableAt (𝓘(ℂ,E).prod 𝓘(ℂ,E)) 𝓘(ℂ,E)
+      (fun w : TangentBundle 𝓘(ℂ,E) M => (trivializationAt E (TangentSpace 𝓘(ℂ,E)) x w).2) v := by
+  subst hv
+  set triv := trivializationAt E (TangentSpace 𝓘(ℂ,E)) v.proj
+  have hsrc : v ∈ triv.source := by
+    rw [triv.mem_source]; exact mem_chart_source E v.proj
+  rw [mdifferentiableAt_iff]
+  refine ⟨continuous_snd.continuousAt.comp (triv.continuousOn.continuousAt
+    (triv.open_source.mem_nhds hsrc)), ?_⟩
+  simp only [ModelWithCorners.range_prod, modelWithCornersSelf_coe, range_id, univ_prod_univ,
+    differentiableWithinAt_univ]
+  refine differentiableAt_snd.congr_of_eventuallyEq ?_
+  filter_upwards [extChartAt_target_mem_nhds (I := 𝓘(ℂ,E).prod 𝓘(ℂ,E)) v] with u hu
+  have h1 : u.1 ∈ (chartAt E v.proj).target := by
+    exact (TangentBundle.mem_chart_target_iff u v).1 hu.2
+  set y := (chartAt E v.proj).symm u.1
+  have hy : y ∈ (chartAt E v.proj).source := (chartAt E v.proj).map_target h1
+  show tangentCoordChange 𝓘(ℂ,E) y v.proj y (tangentCoordChange 𝓘(ℂ,E) v.proj y y u.2) = u.2
+  rw [tangentCoordChange_comp (I := 𝓘(ℂ,E))]
+  · exact tangentCoordChange_self (by simpa using hy)
+  · exact ⟨⟨by simpa using hy, by simp⟩, by simpa using hy⟩
+
+variable {s : Line → M} (hs : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,E) 1 s)
+
+theorem tangentChart_holomorphic (l₀ : Line) :
+    let _ := (sectionTangentAtlasGen hs).charts
+    ContMDiffOn 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 (tangentChart hs l₀) (tangentChart hs l₀).source ∧
+      ContMDiffOn 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 (tangentChart hs l₀).symm
+        (tangentChart hs l₀).target :=
+  coverAtlas_chart_holomorphic (tangentChart hs) _ (tangentChart_transitions hs) l₀
+
+/-- The base point of the pulled-back tangent bundle is holomorphic. -/
+theorem sectionTangentGen_base_holomorphic
+    (p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s) :
+    let _ := (sectionTangentAtlasGen hs).charts
+    ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ) 1
+      (fun q : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s => q.val.1) p := by
+  let _ := (sectionTangentAtlasGen hs).charts
+  set T := tangentChart hs p.val.1
+  have hp : p ∈ T.source := mem_tangentChart_source hs p
+  have hTp : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 T p :=
+    (tangentChart_holomorphic hs p.val.1).1.contMDiffAt (T.open_source.mem_nhds hp)
+  have hψ : ContMDiffAt 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 (chartAt ℂ p.val.1).symm (T p).1 :=
+    contMDiffOn_chart_symm.contMDiffAt ((chartAt ℂ p.val.1).open_target.mem_nhds
+      ((chartAt ℂ p.val.1).map_source (mem_chart_source ℂ _)))
+  refine (hψ.comp p (contDiff_fst.contMDiff.contMDiffAt.comp p hTp)).congr_of_eventuallyEq ?_
+  filter_upwards [T.open_source.mem_nhds hp] with q hq
+  exact ((chartAt ℂ p.val.1).left_inv hq.1).symm
+
+theorem sectionTangentAtlasGen_spec :
+    let _ := (sectionTangentAtlasGen hs).charts
+    ContMDiff 𝓘(ℂ,ℂ × E) (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) 1
+      (Subtype.val : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s →
+        Line × TangentBundle 𝓘(ℂ,E) M) ∧
+    ∀ p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s,
+      Injective (mfderiv 𝓘(ℂ,ℂ × E) (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) Subtype.val p) := by
+  let _ := (sectionTangentAtlasGen hs).charts
+  have hval : ∀ p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s,
+      ContMDiffAt 𝓘(ℂ,ℂ × E) (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) 1
+        (Subtype.val : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s →
+          Line × TangentBundle 𝓘(ℂ,E) M) p := by
+    intro p
+    have hp : p ∈ (tangentChart hs p.val.1).source := mem_tangentChart_source hs p
+    refine (sectionTangentGen_base_holomorphic hs p).prodMk ?_
+    rw [Bundle.contMDiffAt_totalSpace]
+    refine ⟨?_, ?_⟩
+    · have h : (fun q : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s => q.val.2.proj) =
+          s ∘ (fun q => q.val.1) := funext fun q => q.property
+      rw [h]
+      exact (hs p.val.1).comp p (sectionTangentGen_base_holomorphic hs p)
+    · show ContMDiffAt _ _ 1 (fun q : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s =>
+        (trivializationAt E (TangentSpace 𝓘(ℂ,E)) p.val.2.proj q.val.2).2) p
+      rw [p.property]
+      have hTp : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 (tangentChart hs p.val.1) p :=
+        (tangentChart_holomorphic hs p.val.1).1.contMDiffAt
+          ((tangentChart hs p.val.1).open_source.mem_nhds hp)
+      have hsnd : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,E) 1 (fun q => (tangentChart hs p.val.1 q).2) p :=
+        (contDiff_snd.contMDiff.contMDiffAt).comp p hTp
+      exact hsnd
+  refine ⟨fun p => hval p, fun p => ?_⟩
+  set l := p.val.1
+  set T := tangentChart hs l
+  have hp : p ∈ T.source := mem_tangentChart_source hs p
+  have hTd : MDifferentiableAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) T p :=
+    ((tangentChart_holomorphic hs l).1.contMDiffAt (T.open_source.mem_nhds hp)).mdifferentiableAt
+      one_ne_zero
+  have hTsd : MDifferentiableAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) T.symm (T p) :=
+    ((tangentChart_holomorphic hs l).2.contMDiffAt
+      (T.open_target.mem_nhds (T.map_source hp))).mdifferentiableAt one_ne_zero
+  have hid : mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) (T.symm ∘ T) p =
+      mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) id p := by
+    refine Filter.EventuallyEq.mfderiv_eq ?_
+    filter_upwards [T.open_source.mem_nhds hp] with q hq
+    exact T.left_inv hq
+  rw [mfderiv_comp p hTsd hTd, mfderiv_id] at hid
+  have hTinj : Injective (mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) T p) := by
+    intro a b hab
+    have ha := DFunLike.congr_fun hid a
+    have hb := DFunLike.congr_fun hid b
+    exact ha.symm.trans ((congrArg (mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) T.symm (T p)) hab).trans hb)
+  set Φ : Line × TangentBundle 𝓘(ℂ,E) M → ℂ × E := fun x =>
+    (chartAt ℂ l x.1, (trivializationAt E (TangentSpace 𝓘(ℂ,E)) (s l) x.2).2)
+  have hΦT : Φ ∘ Subtype.val = T := rfl
+  have hΦ : MDifferentiableAt (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) 𝓘(ℂ,ℂ × E) Φ p.val := by
+    refine MDifferentiableAt.prodMk_space ?_ ?_
+    · exact ((contMDiffOn_chart.contMDiffAt ((chartAt ℂ l).open_source.mem_nhds
+        (mem_chart_source ℂ l))).mdifferentiableAt one_ne_zero).comp p.val mdifferentiableAt_fst
+    · exact (mdifferentiableAt_tangentFibreCoord p.property).comp p.val mdifferentiableAt_snd
+  have hcomp := mfderiv_comp p hΦ ((hval p).mdifferentiableAt one_ne_zero)
+  rw [hΦT] at hcomp
+  rw [hcomp] at hTinj
+  intro a b hab
+  exact hTinj (congrArg (mfderiv (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) 𝓘(ℂ,ℂ × E) Φ p.val) hab)
+
+end TangentSpec
+
+/-- The inclusion of the pulled-back tangent bundle into `ℙ¹ × TM` is holomorphic with injective
+differential. -/
+theorem sectionTangentAtlas_spec {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
+    [TopologicalSpace M] [FiniteDimensional ℂ E] (a : Atlas E M) (s : Line → M)
+    (hs : Hol (inferInstance : ChartedSpace ℂ Line) a.charts s) :
+    letI := a.charts
+    letI := a.manifold
+    letI := (sectionTangentAtlas a s hs).charts
+    ContMDiff 𝓘(ℂ,ℂ × E) (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) 1
+      (Subtype.val : SectionTangentTotal a s → Line × TangentBundle 𝓘(ℂ,E) M) ∧
+    ∀ p : SectionTangentTotal a s, Injective (mfderiv 𝓘(ℂ,ℂ × E) (𝓘(ℂ,ℂ).prod (𝓘(ℂ,E).prod 𝓘(ℂ,E))) Subtype.val p) := by
+  let _ := a.charts
+  have _ := a.manifold
+  exact sectionTangentAtlasGen_spec hs
+
+section NormalSubmersion
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  {M : Type} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) 1 M]
+  {s : Line → M} (hs : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,E) 1 s) (hd : Module.finrank ℂ E = 3)
+  (hi : ∀ l, Injective (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,E) s l))
+
+/-- The normal projection read in the tangent chart and the normal chart at `l₀`. -/
+def normalProjectionRep (l₀ : Line) (y : ℂ × E) : Fin 3 → ℂ :=
+  Fin.cons y.1 (planeProjection (normalRho hs hd hi l₀ y.1) (normalFrame hs hd hi l₀ y.2))
+
+/-- The base coordinates at which the tangent vector of the curve has nonzero first component in
+the frame at `l₀`. -/
+def normalRepDomain (l₀ : Line) : Set ℂ :=
+  curveDomain (E := E) s l₀ ∩ (fun z => normalRho hs hd hi l₀ z 0) ⁻¹' {0}ᶜ
+
+theorem normalRepDomain_isOpen (l₀ : Line) : IsOpen (normalRepDomain hs hd hi l₀) :=
+  ((continuous_apply 0).comp_continuousOn (normalRho_contDiffOn hs hd hi l₀).continuousOn).isOpen_inter_preimage
+    (curveDomain_isOpen hs.continuous l₀) isClosed_singleton.isOpen_compl
+
+theorem chart_mem_normalRepDomain {l₀ l : Line} (hl : l ∈ normalDomain hs hd hi l₀) :
+    chartAt ℂ l₀ l ∈ normalRepDomain hs hd hi l₀ :=
+  ⟨mem_curveDomain hl.1 hl.2.1, hl.2.2⟩
+
+theorem normalProjectionRep_contDiffOn (l₀ : Line) :
+    ContDiffOn ℂ 1 (normalProjectionRep hs hd hi l₀) (Prod.fst ⁻¹' normalRepDomain hs hd hi l₀) :=
+  contDiffOn_fin_cons contDiff_fst.contDiffOn
+    (planeProjection_contDiffOn ((normalRho_contDiffOn hs hd hi l₀).comp contDiff_fst.contDiffOn
+      fun _ hy => hy.1) ((normalFrame hs hd hi l₀).contDiff.comp contDiff_snd).contDiffOn
+      fun _ hy => hy.2)
+
+/-- In the tangent and normal charts at `l₀` the normal projection is `normalProjectionRep`. -/
+theorem normalChart_normalProjection (l₀ : Line)
+    (q : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s)
+    (hq : q.val.1 ∈ normalDomain hs hd hi l₀) :
+    normalChart hs hd hi l₀ (normalProjection _ s q) =
+      normalProjectionRep hs hd hi l₀ (tangentChart hs l₀ q) := by
+  obtain ⟨⟨l, ⟨b, v⟩⟩, hb⟩ := q
+  simp only at hb
+  subst hb
+  exact congrArg (Fin.cons (α := fun _ : Fin 3 => ℂ) (chartAt ℂ l₀ l))
+    (normalFibreBar_mk hs hd hi (l := l) hq v)
+
+theorem normalProjectionGen_submersion :
+    let _ := (sectionTangentAtlasGen hs).charts
+    let _ := (sectionNormalAtlasGen hs hd hi).charts
+    ContMDiff 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ) 1 (normalProjection (ambientAtlas (E := E) (M := M)) s) ∧
+    ∀ p, Surjective
+      (mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ) (normalProjection (ambientAtlas (E := E) (M := M)) s) p) := by
+  let _ := (sectionTangentAtlasGen hs).charts
+  let _ := (sectionNormalAtlasGen hs hd hi).charts
+  have hN : ∀ l₀, ContMDiffOn 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1 (normalChart hs hd hi l₀)
+      (normalChart hs hd hi l₀).source ∧ ContMDiffOn 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1
+      (normalChart hs hd hi l₀).symm (normalChart hs hd hi l₀).target := fun l₀ =>
+    coverAtlas_chart_holomorphic (normalChart hs hd hi) _ (normalChart_transitions hs hd hi) l₀
+  have hπ : ∀ p : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s,
+      ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ) 1
+        (normalProjection (ambientAtlas (E := E) (M := M)) s) p := by
+    intro p
+    set l := p.val.1
+    set T := tangentChart hs l
+    set N := normalChart hs hd hi l
+    have hpT : p ∈ T.source := mem_tangentChart_source hs p
+    have hl : l ∈ normalDomain hs hd hi l := mem_normalDomain_self hs hd hi l
+    have hV : IsOpen {q : SectionTangentTotal (ambientAtlas (E := E) (M := M)) s |
+        q.val.1 ∈ normalDomain hs hd hi l} :=
+      (normalDomain_isOpen hs hd hi l).preimage (continuous_fst.comp continuous_subtype_val)
+    have hTp : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 T p :=
+      (tangentChart_holomorphic hs l).1.contMDiffAt (T.open_source.mem_nhds hpT)
+    have hF : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ) 1 (normalProjectionRep hs hd hi l) (T p) :=
+      ((normalProjectionRep_contDiffOn hs hd hi l).contDiffAt
+        (((normalRepDomain_isOpen hs hd hi l).preimage continuous_fst).mem_nhds
+          (chart_mem_normalRepDomain hs hd hi hl))).contMDiffAt
+    have hNs : ContMDiffAt 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) 1 N.symm
+        (normalProjectionRep hs hd hi l (T p)) := by
+      rw [← normalChart_normalProjection hs hd hi l p hl]
+      exact (hN l).2.contMDiffAt (N.open_target.mem_nhds (N.map_source hl))
+    refine (hNs.comp p (hF.comp p hTp)).congr_of_eventuallyEq ?_
+    filter_upwards [hV.mem_nhds hl] with q hq
+    show normalProjection _ s q = N.symm (normalProjectionRep hs hd hi l (T q))
+    rw [← normalChart_normalProjection hs hd hi l q hq]
+    exact (N.left_inv hq).symm
+  refine ⟨hπ, fun p => ?_⟩
+  set l := p.val.1
+  set T := tangentChart hs l
+  set N := normalChart hs hd hi l
+  set Λ := normalFrame hs hd hi l
+  set w₀ := (T p).2
+  have hpT : p ∈ T.source := mem_tangentChart_source hs p
+  have hl : l ∈ normalDomain hs hd hi l := mem_normalDomain_self hs hd hi l
+  set G : (Fin 3 → ℂ) → ℂ × E := fun y => (y 0, w₀ + Λ.symm (Fin.cons 0
+    (Fin.tail y - planeProjection (normalRho hs hd hi l (y 0)) (Λ w₀))))
+  set q₀ := normalProjection (ambientAtlas (E := E) (M := M)) s p
+  have hFG : ∀ y, normalProjectionRep hs hd hi l (G y) = y := by
+    intro y
+    simp only [normalProjectionRep, G]
+    rw [map_add, ContinuousLinearEquiv.apply_symm_apply, map_add, planeProjection_cons,
+      add_sub_cancel, Fin.cons_self_tail]
+  have hNq : N q₀ = normalProjectionRep hs hd hi l (T p) :=
+    normalChart_normalProjection hs hd hi l p hl
+  have hGp : G (N q₀) = T p := by
+    rw [hNq]
+    refine Prod.ext rfl ?_
+    simp only [G, normalProjectionRep, w₀, Λ, Fin.cons_zero, Fin.tail_cons, sub_self]
+    have h00 : (Fin.cons 0 0 : Fin 3 → ℂ) = 0 := Matrix.cons_zero_zero
+    rw [h00, map_zero, add_zero]
+  set σ := T.symm ∘ G ∘ N
+  have hσ : σ q₀ = p := by
+    show T.symm (G (N q₀)) = p
+    rw [hGp, T.left_inv hpT]
+  have hright : ∀ q ∈ N.source, normalProjection _ s (σ q) = q := by
+    intro q hq
+    have hy : N q ∈ N.target := N.map_source hq
+    have hGy : G (N q) ∈ T.target := ⟨hy.1, hy.2.1, hy.2.2.1⟩
+    have hbase : (T.symm (G (N q))).val.1 ∈ normalDomain hs hd hi l := hy.2
+    show normalProjection _ s (T.symm (G (N q))) = q
+    rw [← N.left_inv (x := normalProjection _ s (T.symm (G (N q)))) hbase,
+      normalChart_normalProjection hs hd hi l _ hbase, T.right_inv hGy, hFG, N.left_inv hq]
+  have hGd : ContDiffOn ℂ 1 G {y | y 0 ∈ normalRepDomain hs hd hi l} := by
+    have htail : ContDiff ℂ 1 (fun y : Fin 3 → ℂ => (Fin.tail y : Fin 2 → ℂ)) :=
+      contDiff_pi.2 fun j => contDiff_apply ℂ ℂ j.succ
+    have hP : ContDiffOn ℂ 1 (fun y : Fin 3 → ℂ =>
+        planeProjection (normalRho hs hd hi l (y 0)) (Λ w₀)) {y | y 0 ∈ normalRepDomain hs hd hi l} :=
+      planeProjection_contDiffOn ((normalRho_contDiffOn hs hd hi l).comp
+        (contDiff_apply ℂ ℂ (0 : Fin 3)).contDiffOn fun _ hy => hy.1) contDiffOn_const
+        fun _ hy => hy.2
+    refine (contDiff_apply ℂ ℂ (0 : Fin 3)).contDiffOn.prodMk (contDiffOn_const.add ?_)
+    exact Λ.symm.contDiff.comp_contDiffOn (contDiffOn_fin_cons contDiffOn_const
+      (htail.contDiffOn.sub hP))
+  have hN0 : N q₀ ∈ {y | y 0 ∈ normalRepDomain hs hd hi l} := by
+    show (N q₀) 0 ∈ normalRepDomain hs hd hi l
+    rw [hNq]
+    exact chart_mem_normalRepDomain hs hd hi hl
+  have hGo : IsOpen {y : Fin 3 → ℂ | y 0 ∈ normalRepDomain hs hd hi l} :=
+    (normalRepDomain_isOpen hs hd hi l).preimage (continuous_apply 0)
+  have hTs : ContMDiffAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,ℂ × E) 1 T.symm (G (N q₀)) := by
+    rw [hGp]
+    exact (tangentChart_holomorphic hs l).2.contMDiffAt (T.open_target.mem_nhds (T.map_source hpT))
+  have hσd : MDifferentiableAt 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,ℂ × E) σ q₀ :=
+    (hTs.comp q₀ ((hGd.contDiffAt (hGo.mem_nhds hN0)).contMDiffAt.comp q₀
+      ((hN l).1.contMDiffAt (N.open_source.mem_nhds hl)))).mdifferentiableAt one_ne_zero
+  have hπd : MDifferentiableAt 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ)
+      (normalProjection (ambientAtlas (E := E) (M := M)) s) (σ q₀) := by
+    rw [hσ]
+    exact (hπ p).mdifferentiableAt one_ne_zero
+  have hid : mfderiv 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ)
+      (normalProjection (ambientAtlas (E := E) (M := M)) s ∘ σ) q₀ =
+      mfderiv 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,Fin 3 → ℂ) id q₀ := by
+    refine Filter.EventuallyEq.mfderiv_eq ?_
+    filter_upwards [N.open_source.mem_nhds hl] with q hq
+    exact hright q hq
+  rw [mfderiv_comp q₀ hπd hσd, mfderiv_id, hσ] at hid
+  intro t
+  exact ⟨mfderiv 𝓘(ℂ,Fin 3 → ℂ) 𝓘(ℂ,ℂ × E) σ q₀ t, DFunLike.congr_fun hid t⟩
+
+end NormalSubmersion
+
+/-- **The normal projection is a holomorphic submersion** from the pulled-back tangent bundle onto
+the normal bundle of a holomorphic curve with injective differential in a complex threefold. -/
+theorem normalProjection_submersion {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type}
+    [TopologicalSpace M] [FiniteDimensional ℂ E] (a : Atlas E M) (hd : Module.finrank ℂ E = 3)
+    (s : Line → M) (hs : Hol (inferInstance : ChartedSpace ℂ Line) a.charts s)
+    (hi : letI := a.charts; ∀ l, Injective (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,E) s l)) :
+    letI := (sectionTangentAtlas a s hs).charts
+    letI := (sectionNormalAtlas a hd s hs hi).charts
+    Hol (sectionTangentAtlas a s hs).charts (sectionNormalAtlas a hd s hs hi).charts (normalProjection a s) ∧
+    ∀ p, Surjective (mfderiv 𝓘(ℂ,ℂ × E) 𝓘(ℂ,Fin 3 → ℂ) (normalProjection a s) p) := by
+  let _ := a.charts
+  have _ := a.manifold
+  exact normalProjectionGen_submersion hs hd hi
 
 theorem sumNorthChart_apply (p : TautologicalSum) :
     sumNorthChart p = ![Geometry.Toric.A2.southChart p.val.1, p.val.2.1 0, p.val.2.2 0] := rfl

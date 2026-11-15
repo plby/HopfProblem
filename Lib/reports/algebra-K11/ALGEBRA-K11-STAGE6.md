@@ -60,7 +60,7 @@ real cones; the common-face equality is proved through the edge cone `⟨e₁, e
 of both cones, and the gluing relation of the toric space; the two-chart carrier is identified with
 the subfan space by the holomorphic gluing theorem of `Lib.Geometry.Complex.Gluing`.
 
-### B03 — N03a–N03f → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE), partly returned
+### B03 — N03a–N03f → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
 
 Outputs delivered (36 of 39): `O(-1)` and `O(-1) ⊕ O(-1)` with their atlases and charts, the
 identification of the two-chart threefold with `O(-1) ⊕ O(-1)`, the zero section and its
@@ -69,8 +69,13 @@ bundle (`SectionNormalFiber`, `SectionNormalTotal`, `SectionTangentTotal`, the t
 `normalProjection`, `sectionNormalAtlas`), `originalNormalAtlas`, `originalNormalTotalMap`,
 `originalNormalIso`, `transportedSection`, `transportedNormalMap`, `transportedNormalAtlas`,
 `transportedNormalIso`, `transportedNormalMap_derivative`.
-Returned (3): `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion` — see
-Returns.
+The remaining three (`sectionTangentAtlas`, `sectionTangentAtlas_spec`,
+`normalProjection_submersion`) were first returned (see Returns) and are now delivered, completion
+of 2026-11-15, with the record text plus the instance binder `[FiniteDimensional ℂ E]` placed first
+among the declaration's own binders (elaborated order `{E} [NormedAddCommGroup E] [NormedSpace ℂ E]
+{M} [TopologicalSpace M] [FiniteDimensional ℂ E] (a) …`), as the zero-context review's fix F1
+states; the Stage-5 amendment adding that binder is authored in parallel. All 39 outputs of B03
+are now present.
 
 Focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` — `Build completed
 successfully`; `lake.sh build Lib.AxiomAudit` — `Build completed successfully`. Signature
@@ -89,6 +94,34 @@ differential of a holomorphic `ℂ²×ℂ²`-valued map near the curve and is bi
 inverse comes from the injectivity theorem of B01 (`bijective_mfderiv_of_injective`, which needs
 neither Hausdorffness nor second countability). The transported case uses the differential of the
 open embedding along the zero section and the local inverses of the embedding.
+
+Completion (2026-11-15), the three N03f outputs. Proof route (textbook P004d/P028a):
+- `sectionTangentAtlas`: tangent charts `tangentChart l₀ : (l', v) ↦ (z(l'), dφ v)` on
+  `s*TM`, with `z = chartAt ℂ l₀` and `dφ` the fibre coordinate of the tangent bundle chart of `M`
+  at `s l₀`, on the open set where `l'` lies in the chart of `ℙ¹` and `s l'` in the chart of `M`.
+  The transition between the charts at `l₀` and `l₁` is
+  `(z, w) ↦ (z₁(z₀⁻¹ z), D(φ₁ ∘ φ₀⁻¹)(φ₀ s z₀⁻¹ z) w)`; it is holomorphic because the derivative of
+  a holomorphic chart transition of `M` is holomorphic (`C¹ ⇒ C^∞` in finite dimension,
+  `fderiv_chart_transition_contDiffOn`). This is the only use of `[FiniteDimensional ℂ E]`.
+- `sectionTangentAtlas_spec`: the base point is `z⁻¹` of the first chart coordinate and the fibre
+  coordinate is the second one, so `Subtype.val` is holomorphic into `ℙ¹ × TM`
+  (`Bundle.contMDiffAt_totalSpace`). Its differential is injective because the tangent chart
+  factors as `Φ ∘ Subtype.val` with `Φ (l', v) = (z(l'), dφ v)` differentiable, and the chart has
+  injective differential (left inverse: the inverse chart).
+- `normalProjection_submersion`: in the tangent chart and the normal chart at the same `l₀` the
+  projection reads `(z, w) ↦ (z, P(z)(Λ w))` (`normalProjectionRep`; `Λ` the frame, `P(z)` the
+  projection along the curve direction), which is holomorphic. Surjectivity of the differential
+  comes from a holomorphic local section `σ = T⁻¹ ∘ G ∘ N` through the given point, with
+  `G y = (y₀, w₀ + Λ⁻¹(0, tail y − P(y₀)(Λ w₀)))` and `π ∘ σ = id` on the normal chart, so
+  `dπ ∘ dσ = id`.
+
+Completion focused check: `lake.sh build Lib.Geometry.Complex.Conifold.LocalModel` — `Build
+completed successfully (8827 jobs)`; `lake.sh build Lib.AxiomAudit` — `Build completed
+successfully (9724 jobs)`. Signature probes in the production namespace,
+`example : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
+[FiniteDimensional ℂ E] (a : Atlas E M) … , <record type> := @name`, for the three names with the
+record types verbatim: all pass. `#print axioms`: `sectionTangentAtlas`, `sectionTangentAtlas_spec`,
+`normalProjection_submersion` each depend on `[propext, Classical.choice, Quot.sound]`.
 
 ### B04 — N04a–N04m → `Lib/Geometry/Complex/Conifold/LocalModel.lean` (FREE)
 
@@ -784,8 +817,8 @@ Declarations stated under a transcript `variable` block are re-elaborated verbat
 
 ## Returns
 
-* **B03 / N03f → Stage 5** (type/API mismatch): `sectionTangentAtlas`, `sectionTangentAtlas_spec`,
-  `normalProjection_submersion`. They are stated for an arbitrary complex normed space `E`
+* **B03 / N03f → Stage 5** (type/API mismatch; delivered 2026-11-15 with the binder, see B03):
+  `sectionTangentAtlas`, `sectionTangentAtlas_spec`, `normalProjection_submersion`. They are stated for an arbitrary complex normed space `E`
   (no `[FiniteDimensional ℂ E]`, no completeness). An atlas on the pulled-back tangent bundle
   `s*TM` needs `C¹` (holomorphic) dependence of the chart transition derivatives on the base point;
   for a `C¹` atlas this is available from `C¹ ⇒ C^∞` only in finite dimension, and for incomplete `E`
