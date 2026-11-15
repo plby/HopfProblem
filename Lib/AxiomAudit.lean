@@ -289,6 +289,15 @@ is an evidence command rather than library content.
 #print axioms AddSubgroup.isAddCommutative_of_closure_eq_top
 #print axioms AddSubgroup.eq_of_le_of_quotient_subsingleton
 #print axioms AddSubgroup.eq_top_of_le_of_quotient_subsingleton
+/-! ## `Lib.Algebra.Group.Filtration` (forward-page N27a, boundary B-N27a) -/
+#check @AddSubgroup.single_graded_piece_extremes
+#print axioms AddSubgroup.single_graded_piece_extremes
+#check @AddSubgroup.singleGradedPieceEquiv
+#print axioms AddSubgroup.singleGradedPieceEquiv
+#check @AddSubgroup.singleGradedPieceEquiv_apply
+#print axioms AddSubgroup.singleGradedPieceEquiv_apply
+#check @AddSubgroup.singleGradedPieceEquiv_symm_mk
+#print axioms AddSubgroup.singleGradedPieceEquiv_symm_mk
 
 #check Monoid.PushoutI.equivOfCocone
 #print axioms Monoid.PushoutI.equivOfCocone

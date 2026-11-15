@@ -650,10 +650,13 @@ earlier heading `^### N27a` at line 16685 is a different, older block). Order: B
 HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-small-ready/`.
 ## Done
 - B-R13-F6 (5/5 outputs, `Lib/Topology/Sheaves/Cohomology/IntegralCommonSign.lean`, registered in `Lib.lean`, audited in
-  `Lib/AxiomAudit.lean`): this commit
+  `Lib/AxiomAudit.lean`): 5830d22a6
+- HR H14 (N17a): 95cd6a946 (see HOMOLOGY-RECEIPTS-PROGRESS.md)
+- B-N27a (4/4 outputs, appended to `Lib/Algebra/Group/Filtration.lean` in a nested
+  `@[expose] public noncomputable section`, audited in `Lib/AxiomAudit.lean`): this commit
 ## In progress
-- HR H14 (N17a)
+- receipts and the final gate
 ## Next
-- B-N27a (append to `Lib/Algebra/Group/Filtration.lean`), receipts, final gate
+- nothing after the final gate
 ## Blocked
 - nothing
