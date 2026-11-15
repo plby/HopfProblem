@@ -647,9 +647,10 @@ Branch `seat/stage6-forward-page-N15b` from center/native @ `9a37c236d` (verifie
 generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkprobe.py <names> <module>` (run with `lake.sh env lean`).
 ## Done
 - B-N15b-1 (2/2 outputs: `sheafTransgressionBoundary`, `sectionsCohomologyEquiv`; new
-  `Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean`, registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`): this commit
+  `Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean`, registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`): 55b93ef06
+- B-N15b-2 (1/1 output: `globalTransgressionBoundary`; new `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching.lean`, registered
+  and audited): this commit
 ## Next
-- B-N15b-2 (`globalTransgressionBoundary`, new `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching.lean`), then B-N15b-3
-  (six outputs appended to `Lib/Algebra/Homology/MappingFibreSections.lean`)
+- B-N15b-3 (six outputs appended to `Lib/Algebra/Homology/MappingFibreSections.lean`)
 ## Blocked
 - nothing

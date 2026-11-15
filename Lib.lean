@@ -648,6 +648,7 @@ import Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Lib.Topology.Sheaves.Cohomology.CutTop
 import Lib.Topology.Sheaves.Cohomology.CutPairing
 import Lib.Topology.Sheaves.Cohomology.ClutchingBoundary
+import Lib.Topology.Sheaves.Cohomology.TwoOpenClutching
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact

@@ -20878,3 +20878,6 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
 #check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+/-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` (forward-page N15b) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
