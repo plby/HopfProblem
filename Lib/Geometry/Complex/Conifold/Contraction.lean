@@ -1024,11 +1024,6 @@ def Neighborhood.discIso (K : Neighborhood E M) :
   (isLocalDiffeomorph_of_bijective_mfderiv K.onto hhol
     (bijective_mfderiv_of_injective hdim _ hhol hinj)).diffeomorphOfBijective ⟨hinj, hsurj⟩
 
-theorem Neighborhood.discIso_apply (K : Neighborhood E M) (x : openDisc false K.radius) :
-    letI := K.atlas.charts
-    letI := (incidenceAtlas false).charts
-    (K.discIso x).val = K.j x := rfl
-
 theorem Neighborhood.discIso_symm (K : Neighborhood E M) (x : openDisc false K.radius) :
     letI := K.atlas.charts
     letI := (incidenceAtlas false).charts
@@ -1437,10 +1432,6 @@ def restrictRestrictIso (m : FunctionModel A) (V : Opens A.Space) (U : Opens (A.
     funext y
     exact (congrFun (m.restrict (homOfLE hle) t) ⟨y.val.val.val, _⟩).symm
 
-theorem restrictRestrictIso_base (m : FunctionModel A) (V : Opens A.Space) (U : Opens (A.restrict V).Space)
-    (x : ((A.restrict V).restrict U).Space) :
-    ((restrictRestrictIso m V U).iso.hom.base x).val = x.val.val := rfl
-
 /-- Restrictions to equal open subsets are isomorphic. -/
 def restrictEqIso (m : FunctionModel A) {U U' : Opens A.Space} (h : U = U') :
     EvaluatedIso (A.restrict U) (A.restrict U') := by
@@ -1515,10 +1506,6 @@ def subsetRestrictIso (S : Set F) (V : Opens (evaluatedSubset S).Space) :
     refine ⟨⟨fun w => t'.val ⟨⟨w.val.val, (hqt w).1⟩, (hqt w).2⟩, fun w => ?_⟩, rfl⟩
     obtain ⟨W₀, hW₀, hwW₀, g, hg, he⟩ := t'.property ⟨⟨w.val.val, (hqt w).1⟩, (hqt w).2⟩
     exact ⟨W₀, hW₀, hwW₀, g, hg, fun w' hw' => he ⟨⟨w'.val.val, (hqt w').1⟩, (hqt w').2⟩ hw'⟩
-
-theorem subsetRestrictIso_base (S : Set F) (V : Opens (evaluatedSubset S).Space)
-    (x : ((evaluatedSubset S).restrict V).Space) :
-    ((subsetRestrictIso S V).iso.hom.base x).val = x.val.val := rfl
 
 end SubsetTools
 
@@ -1883,9 +1870,6 @@ def alternativeHomeo (K : Neighborhood E M) {Z : EvaluatedSpace} (P : Alternativ
       funext x
       exact (collapse_equations K _ _).1.2 ((P.fibres _ _).1 (Classical.choose_spec (P.quotient.surjective (P.c x))))
     rw [this]; exact continuous_collapse K
-
-theorem alternativeHomeo_collapse (K : Neighborhood E M) {Z : EvaluatedSpace} (P : AlternativeCollapse K Z) (x : M) :
-    alternativeHomeo K P (collapse K x) = P.c x := rfl
 
 end ComplexGeometry.Conifold
 
@@ -2306,10 +2290,6 @@ def manifoldOpensIso (a₁ : Atlas F₁ N₁) (a₂ : Atlas F₂ N₂) (U₁ : O
       congrArg (fun q : U₁ => q.val) (φ.symm_apply_apply y.val).symm
     exact congrArg t' (Subtype.ext e)
 
-theorem manifoldOpensIso_base (a₁ : Atlas F₁ N₁) (a₂ : Atlas F₂ N₂) (U₁ : Opens N₁) (U₂ : Opens N₂) (φ : U₁ ≃ₜ U₂)
-    (hφ) (hψ) (x : ((manifoldEvaluated a₁).restrict U₁).Space) :
-    (manifoldOpensIso a₁ a₂ U₁ U₂ φ hφ hψ).iso.hom.base x = φ x := rfl
-
 end ManifoldOpens
 
 end ComplexGeometry.Conifold
@@ -2447,9 +2427,6 @@ def glueHomeomorph (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
     (Glue.continuous_lift g h hgh hg.continuous hh.continuous)
     (glue_lift_isOpenMap g h hgh hg.isOpenMap hh.isOpenMap)
 
-theorem glueHomeomorph_apply (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q)) (hg hh hinj hsurj)
-    (w : Glue e f) : glueHomeomorph g h hgh hg hh hinj hsurj w = Glue.lift g h hgh w := rfl
-
 end GlueHomeo
 
 end ComplexGeometry.Conifold
@@ -2525,12 +2502,6 @@ def originalReconstruction (K : Neighborhood E M) (R : Radii K.radius) : Annular
       · obtain ⟨y, hy, rfl⟩ := hm
         exact Or.inr ⟨⟨y.val, lt_of_le_of_lt hy R.a_r |>.trans R.r_b⟩, rfl⟩
       · exact Or.inl ⟨⟨m, hm⟩, rfl⟩))
-
-theorem originalReconstruction_inl (K : Neighborhood E M) (R : Radii K.radius) (x : annularExterior K R) :
-    originalReconstruction K R (annularInl false K R x) = x.val := rfl
-
-theorem originalReconstruction_inr (K : Neighborhood E M) (R : Radii K.radius) (y : openDisc false R.b) :
-    originalReconstruction K R (annularInr false K R y) = K.j ⟨y.val, openDisc_b_le K R y.property⟩ := rfl
 
 end ComplexGeometry.Conifold
 
@@ -3731,9 +3702,6 @@ theorem rowDiscAtlas_identity (K : Neighborhood E M) :
     rw [h2] at this; exact this
 
 omit [T2Space M] in
-theorem puncturedRowDisc_le (K : Neighborhood E M) : puncturedRowDisc K ≤ openDisc true K.radius := fun _ hy => hy.2
-
-omit [T2Space M] in
 theorem puncturedRowDisc_le_puncture (K : Neighborhood E M) : puncturedRowDisc K ≤ rowPuncture :=
   fun y hy => puncturedRow_ne K ⟨y, hy⟩
 
@@ -3745,10 +3713,6 @@ theorem oppositeInclude_isOpenEmbedding (K : Neighborhood E M) : Topology.IsOpen
 /-- The column point attached to a point of the punctured row disc bundle. -/
 def oppositeColumn (K : Neighborhood E M) (y : puncturedRowDisc K) : columnPuncture :=
   puncturedFlop.symm ⟨y.val, puncturedRowDisc_le_puncture K y.property⟩
-
-omit [T2Space M] in
-theorem oppositeColumn_val (K : Neighborhood E M) (y : puncturedRowDisc K) :
-    (oppositeColumn K y).val = incidenceInverse false (rowProjection y.val) (puncturedRow_ne K y) := rfl
 
 theorem oppositeAttach_isOpenEmbedding (K : Neighborhood E M) : Topology.IsOpenEmbedding (oppositeAttach K) := by
   let incl : puncturedRowDisc K → rowPuncture := fun y => ⟨y.val, puncturedRowDisc_le_puncture K y.property⟩
@@ -4959,8 +4923,6 @@ def symm : NeighborhoodEquiv K₂ K₁ R₂ R₁ where
         exact ⟨V.nodeMap A, (V.closedBall_iff h' A).1 hA, V.nodeMap.symm_apply_apply A⟩
   neighborhood_square y := V.symm_square y
 
-theorem symm_collapseHomeo (z : Collapse K₂) : V.symm.collapseHomeo z = V.collapseHomeo.symm z := rfl
-
 theorem collapseHomeo_symm_apply (z : Collapse K₂) : V.collapseHomeo (V.collapseHomeo.symm z) = z :=
   V.collapseHomeo.apply_symm_apply z
 
@@ -5119,8 +5081,6 @@ def exteriorMap : exterior K₁ ≃ₜ exterior K₂ where
   right_inv y := Subtype.ext (V.f.apply_symm_apply y.val)
   continuous_toFun := (V.f.continuous.comp continuous_subtype_val).subtype_mk _
   continuous_invFun := (V.f.symm.continuous.comp continuous_subtype_val).subtype_mk _
-
-theorem symm_exteriorMap (y : exterior K₂) : V.symm.exteriorMap y = V.exteriorMap.symm y := rfl
 
 /-- The identification of the row disc bundles. -/
 def rowMap : openDisc true K₁.radius ≃ₜ openDisc true K₂.radius where
@@ -5499,12 +5459,6 @@ def shrinkOpposite : Opposite Ksmall ≃ₜ Opposite K :=
         · exact Or.inr ⟨⟨y.val, hy⟩, rfl⟩
         · let a : puncturedRowDisc K := ⟨y.val, lt_of_lt_of_le hε (not_lt.1 hy), y.property⟩
           exact Or.inl ⟨oppositeAttach K a, Glue.inl_eq_inr (oppositeAttach K) (oppositeInclude K) a⟩))
-
-theorem shrinkOpposite_inl (x : exterior Ksmall) :
-    shrinkOpposite K ε hε hK (oppositeInl Ksmall x) = oppositeInl K (shrinkExterior K ε hε hK x) := rfl
-
-theorem shrinkOpposite_inr (y : openDisc true ε) :
-    shrinkOpposite K ε hε hK (oppositeInr Ksmall y) = oppositeInr K ⟨y.val,lt_of_lt_of_le y.property hK⟩ := rfl
 
 theorem rowDisc_inclusion_hol :
     Hol (rowDiscAtlas Ksmall).charts (rowDiscAtlas K).charts

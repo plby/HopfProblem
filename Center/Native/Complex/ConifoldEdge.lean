@@ -182,11 +182,6 @@ end Center.Native.Complex.ConifoldEdge
 namespace Center.Native.Complex.ConifoldEdge
 open _root_.Center.Native.Complex _root_.ComplexGeometry ComplexGeometry.Conifold
 
-/-- The two rays of the diagonal cone at `μ`. -/
-def diagFirst (μ : Fin 2 → ℤ) : Fin 3 → ℝ := ![(μ 0 : ℝ)+1,(μ 1 : ℝ),1]
-/-- The second ray of the diagonal cone at `μ`. -/
-def diagSecond (μ : Fin 2 → ℤ) : Fin 3 → ℝ := ![(μ 0 : ℝ),(μ 1 : ℝ)+1,1]
-
 theorem diagonal_faceCone (μ : Fin 2 → ℤ) :
     nativeFaceCone (μ 0) (μ 1) false {1, 2} =
       {x | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ x =

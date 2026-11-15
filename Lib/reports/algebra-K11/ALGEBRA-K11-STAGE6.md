@@ -806,6 +806,27 @@ Proof-route notes:
   - The collapsed point goes to the node `0` (`nodeChart_symm_exists`), and the node `0` to the
     quadric point `0`.
 
+## Unreferenced helpers deleted (completion 2026-11-15, review fix F7)
+
+The zero-context review (§2.5) lists 45 declarations of this branch that nothing references. None
+is a recorded output (no name occurs in the ledger) and none exists on `center/native`, so they are
+deleted rather than moved to `Unused/`. Each was checked: absent from the ledger, its only
+occurrence in the repository was its own declaration, and after the deletion the name occurs
+nowhere and `lake.sh build Lib.AxiomAudit Center.Native.Complex.ConifoldEdge
+Center.Native.Complex.ConifoldCenter` is green (`Build completed successfully (9853 jobs)`).
+Deleted (44):
+- `Center/Native/Complex/ConifoldEdge.lean` (2): `diagFirst`, `diagSecond`.
+- `Lib/Geometry/Complex/Conifold/Contraction.lean` (14): `alternativeHomeo_collapse`, `glueHomeomorph_apply`, `manifoldOpensIso_base`, `Neighborhood.discIso_apply`, `oppositeColumn_val`, `originalReconstruction_inl`, `originalReconstruction_inr`, `puncturedRowDisc_le`, `restrictRestrictIso_base`, `shrinkOpposite_inl`, `shrinkOpposite_inr`, `subsetRestrictIso_base`, `symm_collapseHomeo`, `symm_exteriorMap`.
+- `Lib/Geometry/Complex/Conifold/LocalModel.lean` (23): `columnNorth_eq_homeo`, `columnSouth_eq_homeo`, `contDiffAt_complex_mk`, `EvaluatedIso.ofSections_base`, `EvaluatedIso.restrictModels_base`, `EvaluatedIso.symm_base`, `EvaluatedIso.trans_base`, `linearSubsetIso_base`, `linearSubsetIso_inv_base`, `lineTcc_inv`, `normalLift_mk`, `parametrization_isOpenEmbedding`, `quaternionPair_val`, `rowNorth_eq`, `rowSouth_eq`, `segreHomeo_apply`, `sumNorthChart_apply`, `sumSouthChart_apply`, `tangentCoordChange_eq_fderiv`, `tautologicalNorthChart_symm`, `tautologicalSouthChart_symm`, `tautSumFibre_north`, `tautSumFibre_south`.
+- `Lib/Geometry/Complex/LocalInverse.lean` (1): `finSplitCLE_symm_apply_fst`.
+- `Lib/Geometry/Complex/Toric/OrbitStrata.lean` (1): `torusScaleMap_chart`.
+- `Lib/Topology/Sheaves/PrincipalCoverLocalSystem/Operations.lean` (3): `coefficientIso_value`, `localConst_eval`, `tensorAddHom_tmul`.
+
+Kept (1): `finSnocCLE_apply` (`Lib/Geometry/Complex/LocalInverse.lean`) is a `@[simp]` lemma that a
+`simp` call in the same file uses (the build fails at `LocalInverse.lean:1157` without it), so it
+is referenced after all. Two `omit [T2Space M] in` lines that preceded `puncturedRowDisc_le` and
+`oppositeColumn_val` went with them.
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

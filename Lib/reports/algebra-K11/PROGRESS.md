@@ -79,7 +79,9 @@ Brief `/home/goblin/seats/briefs/stage6-algebra-K11-completion.md`, review
 - F8: named instances `twoChartOverlap_nonempty`, `unitVector_compactSpace` (the only anonymous
   instances in files this branch adds or changes) — commit "chore(Lib): name the overlap and
   unit-vector instances".
-Next: F7 (delete the branch-only unreferenced helpers), F3/F4/F10 (docs), final checks.
+- F7: 44 unreferenced branch-only helpers deleted (list in the receipt); `finSnocCLE_apply` kept
+  (a `simp` lemma in use) — commit "chore: remove unreferenced helpers".
+Next: F3/F4/F10 (docs), final checks.
 
 ## Next
 

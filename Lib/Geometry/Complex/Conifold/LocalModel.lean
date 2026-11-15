@@ -917,11 +917,6 @@ def parametrizationChart (f : E → X) (g : X → E) (S : Set X) (hS : IsOpen S)
   continuousOn_toFun := hg
   continuousOn_invFun := hf.continuousOn
 
-theorem parametrization_isOpenEmbedding (f : E → X) (g : X → E) (S : Set X) (hS : IsOpen S)
-    (hfS : ∀ x, f x ∈ S) (hgf : ∀ x, g (f x) = x) (hfg : ∀ p ∈ S, f (g p) = p)
-    (hf : Continuous f) (hg : ContinuousOn g S) : IsOpenEmbedding f :=
-  (parametrizationChart f g S hS hfS hgf hfg hf hg).symm.to_isOpenEmbedding rfl
-
 end ChartTools
 
 section CoverAtlas
@@ -1119,14 +1114,6 @@ theorem tautologicalSouth_eq_north (w c : ℂ) (hw : w ≠ 0) :
   have := tautologicalNorth_eq_south w⁻¹ (w * c) (inv_ne_zero hw)
   rw [this, inv_inv]
   congr 1; field_simp
-
-theorem tautologicalNorthChart_symm :
-    (tautologicalNorthChart.symm : ℂ × ℂ → Tautological) = Function.uncurry tautologicalNorth :=
-  rfl
-
-theorem tautologicalSouthChart_symm :
-    (tautologicalSouthChart.symm : ℂ × ℂ → Tautological) = Function.uncurry tautologicalSouth :=
-  rfl
 
 theorem tautologicalNorthChart_north (z a : ℂ) :
     tautologicalNorthChart (tautologicalNorth z a) = (z, a) := by
@@ -1575,9 +1562,6 @@ theorem contDiff_fibreSouth : ContDiff ℂ 1 fibreSouth := by
   refine ContDiff.prodMk ?_ ?_ <;> refine contDiff_pi.2 fun i => ?_ <;> fin_cases i <;>
     simp <;> fun_prop
 
-theorem tautSumFibre_north (x : Fin 3 → ℂ) : tautSumFibre (sumNorth x) = fibreNorth x := rfl
-theorem tautSumFibre_south (x : Fin 3 → ℂ) : tautSumFibre (sumSouth x) = fibreSouth x := rfl
-
 theorem tautSumFibre_holomorphic :
     Hol tautologicalSumAtlas.charts
       (inferInstance : ChartedSpace ((Fin 2 → ℂ) × (Fin 2 → ℂ)) ((Fin 2 → ℂ) × (Fin 2 → ℂ)))
@@ -1851,10 +1835,6 @@ def normalLift (l : Line) : NormalFiber l →ₗ[ℂ] (Fin 2 → ℂ) × (Fin 2 
   exact Submodule.liftQ _ (normalDiff l).toLinearMap
     (fun w hw => (normalDiff_eq_zero_iff l w).2 ((mem_zeroRange_iff l w).1 hw))
 
-theorem normalLift_mk (l : Line) (w : Fin 3 → ℂ) :
-    normalLift l (Submodule.Quotient.mk w) = normalDiff l w := by
-  rfl
-
 theorem normalLift_mem (l : Line) (q : NormalFiber l) :
     (normalLift l q).1 ∈ l.submodule ∧ (normalLift l q).2 ∈ l.submodule := by
   induction q using Submodule.Quotient.induction_on with
@@ -1932,12 +1912,6 @@ section ChartCalculus
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℂ,E) 1 M]
-
-/-- The tangent coordinate change is the derivative of the chart transition. -/
-theorem tangentCoordChange_eq_fderiv (x m : M) :
-    tangentCoordChange 𝓘(ℂ,E) m x m =
-      fderiv ℂ (chartAt E x ∘ (chartAt E m).symm) (chartAt E m m) := by
-  rw [tangentCoordChange_def]; simp [fderivWithin_univ]
 
 /-- The differential of a holomorphic map into a vector space, computed in an arbitrary chart of
 the source. -/
@@ -2246,13 +2220,6 @@ theorem curveTcc_inv' {l₀ l : Line} (hsl : s l ∈ (chartAt E (s l₀)).source
   rw [tangentCoordChange_comp (I := 𝓘(ℂ,E))]
   · exact tangentCoordChange_self (by simpa using hsl)
   · exact ⟨⟨by simpa using hsl, by simpa using mem_chart_source E (s l)⟩, by simpa using hsl⟩
-
-theorem lineTcc_inv {l₀ l : Line} (hl : l ∈ (chartAt ℂ l₀).source) (t : ℂ) :
-    tangentCoordChange 𝓘(ℂ,ℂ) l₀ l l (lineTcc l l₀ t) = t := by
-  unfold lineTcc
-  rw [tangentCoordChange_comp (I := 𝓘(ℂ,ℂ))]
-  · exact tangentCoordChange_self (by simpa using mem_chart_source ℂ l)
-  · exact ⟨⟨by simpa using mem_chart_source ℂ l, by simpa using hl⟩, by simpa using mem_chart_source ℂ l⟩
 
 theorem lineTcc_inv' {l₀ l : Line} (hl : l ∈ (chartAt ℂ l₀).source) (t : ℂ) :
     lineTcc l l₀ (tangentCoordChange 𝓘(ℂ,ℂ) l₀ l l t) = t := by
@@ -3165,12 +3132,6 @@ theorem normalProjection_submersion {E : Type} [NormedAddCommGroup E] [NormedSpa
   let _ := a.charts
   have _ := a.manifold
   exact normalProjectionGen_submersion hs hd hi
-
-theorem sumNorthChart_apply (p : TautologicalSum) :
-    sumNorthChart p = ![Geometry.Toric.A2.southChart p.val.1, p.val.2.1 0, p.val.2.2 0] := rfl
-
-theorem sumSouthChart_apply (p : TautologicalSum) :
-    sumSouthChart p = ![Geometry.Toric.A2.northChart p.val.1, p.val.2.1 1, p.val.2.2 1] := rfl
 
 section NormalIso
 
@@ -4415,9 +4376,6 @@ def EvaluatedIso.ofSections (A B : EvaluatedSpace) (h : A.Space ≃ₜ B.Space)
       obtain ⟨V, hV, s, rfl⟩ := B.ringed.presheaf.exists_germ_eq a
       exact (congrArg (A.evaluate x)
         (AlgebraicGeometry.PresheafedSpace.stalkMap_germ_apply _ V x hV s)).trans (hev V x hV s))
-
-theorem EvaluatedIso.ofSections_base (A B : EvaluatedSpace) (h : A.Space ≃ₜ B.Space) (φ) (hnat)
-    (hev) (x : A.Space) : (EvaluatedIso.ofSections A B h φ hnat hev).iso.hom.base x = h x := rfl
 
 /-- A complex manifold as an evaluated space: its sheaf of holomorphic functions with evaluation of
 germs. -/
@@ -7085,13 +7043,6 @@ def EvaluatedIso.trans {A B C : EvaluatedSpace} (e : EvaluatedIso A B) (f : Eval
     refine (congrArg (A.evaluate x) (show _ = _ from h2)).trans ?_
     exact (e.evaluation_hom x _).trans (f.evaluation_hom _ a)
 
-theorem EvaluatedIso.trans_base {A B C : EvaluatedSpace} (e : EvaluatedIso A B)
-    (f : EvaluatedIso B C) (x : A.Space) :
-    (e.trans f).iso.hom.base x = f.iso.hom.base (e.iso.hom.base x) := rfl
-
-theorem EvaluatedIso.symm_base {A B : EvaluatedSpace} (e : EvaluatedIso A B) (x : B.Space) :
-    e.symm.iso.hom.base x = e.iso.inv.base x := rfl
-
 theorem EvaluatedIso.inv_hom_base {A B : EvaluatedSpace} (e : EvaluatedIso A B) (y : B.Space) :
     e.iso.hom.base (e.iso.inv.base y) = y := by simp
 
@@ -7178,11 +7129,6 @@ def EvaluatedIso.restrictModels {A B : EvaluatedSpace} (e : EvaluatedIso A B)
     show mA.val _ t ⟨y.val.val, _⟩ = mA.val _ t ⟨e.iso.inv.base (e.iso.hom.base y.val.val), _⟩
     exact congrArg (mA.val _ t) (Subtype.ext (e.hom_inv_base y.val.val).symm)
 
-theorem EvaluatedIso.restrictModels_base {A B : EvaluatedSpace} (e : EvaluatedIso A B)
-    (mA : FunctionModel A) (mB : FunctionModel B) (V : Opens B.Space)
-    (x : (A.restrict ((Opens.map e.iso.hom.base).obj V)).Space) :
-    ((e.restrictModels mA mB V).iso.hom.base x).val = e.iso.hom.base x.val := rfl
-
 end IsoCalculus
 
 theorem smooth_of_iso {A B : EvaluatedSpace} (e : EvaluatedIso A B) (mA : FunctionModel A)
@@ -7224,14 +7170,6 @@ def linearSubsetIso (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F) (hZW : ∀ z, z 
     · funext y
       show t.val y = t.val ⟨h.symm (h y.val), _⟩
       exact congrArg t.val (Subtype.ext (h.symm_apply_apply y.val).symm)
-
-theorem linearSubsetIso_base (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F) (hZW : ∀ z, z ∈ Z ↔ L z ∈ W)
-    (z : (evaluatedSubset Z).Space) :
-    ((linearSubsetIso L Z W hZW).iso.hom.base z).val = L z.val := rfl
-
-theorem linearSubsetIso_inv_base (L : E ≃L[ℂ] F) (Z : Set E) (W : Set F)
-    (hZW : ∀ z, z ∈ Z ↔ L z ∈ W) (w : (evaluatedSubset W).Space) :
-    ((linearSubsetIso L Z W hZW).iso.inv.base w).val = L.symm w.val := rfl
 
 end LinearSubset
 
@@ -7822,14 +7760,6 @@ def rowSouth (x : Fin 3 → ℂ) : RowIncidence :=
   ⟨(⟨(columnMatrix₁ x).transpose,by rw [Matrix.det_transpose]; exact columnMatrix₁_det x⟩,
     Geometry.Toric.A2.projectiveNorth (x 0)),by
       simpa only [Matrix.transpose_transpose] using columnMatrix₁_range x⟩
-
-theorem rowNorth_eq (x : Fin 3 → ℂ) : rowNorth x = rowColumnHomeo.symm (columnNorth x) := rfl
-
-theorem rowSouth_eq (x : Fin 3 → ℂ) : rowSouth x = rowColumnHomeo.symm (columnSouth x) := rfl
-
-theorem columnNorth_eq_homeo (x : Fin 3 → ℂ) : columnNorth x = columnHomeo (chart₀ x) := rfl
-
-theorem columnSouth_eq_homeo (x : Fin 3 → ℂ) : columnSouth x = columnHomeo (chart₁ x) := rfl
 
 theorem rowCharts : T2Space RowIncidence ∧ SecondCountableTopology RowIncidence ∧
     IsOpenEmbedding rowNorth ∧ IsOpenEmbedding rowSouth ∧
@@ -8658,8 +8588,6 @@ theorem continuous_segre : Continuous segre := by
 /-- The Segre map as a homeomorphism onto the quadric. -/
 def segreHomeo : (Line × Line) ≃ₜ ProjectiveQuadric :=
   continuous_segre.homeoOfEquivCompactToT2 (f := Equiv.ofBijective segre ⟨segre_injective, segre_surjective⟩)
-
-theorem segreHomeo_apply (q : Line × Line) : segreHomeo q = segre q := rfl
 
 end SegreHomeo
 
@@ -11001,10 +10929,6 @@ theorem contDiff_complex_mk {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) : ContDiff ℝ ∞ fun x => (⟨f x, g x⟩ : ℂ) :=
   Complex.equivRealProdCLM.symm.contDiff.comp (hf.prodMk hg)
 
-theorem contDiffAt_complex_mk {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {f g : X → ℝ} {x : X}
-    (hf : ContDiffAt ℝ ∞ f x) (hg : ContDiffAt ℝ ∞ g x) : ContDiffAt ℝ ∞ (fun x => (⟨f x, g x⟩ : ℂ)) x :=
-  Complex.equivRealProdCLM.symm.contDiff.contDiffAt.comp x (hf.prodMk hg)
-
 /-- The first vector of a quaternion. -/
 def leftVec (u : Quaternion ℝ) : Fin 2 → ℂ := ![⟨u.re,u.imI⟩,⟨u.imJ,-u.imK⟩]
 
@@ -11030,10 +10954,6 @@ theorem contDiff_rightVec : ContDiff ℝ ∞ rightVec := by
   obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
   · exact contDiff_complex_mk contDiff_qre contDiff_qimI
   · exact contDiff_complex_mk contDiff_qimJ contDiff_qimK
-
-theorem quaternionPair_val (u v : Quaternion ℝ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
-    (quaternionPair u v hu hv).1.val = leftVec u ∧ (quaternionPair u v hu hv).2.val = rightVec v :=
-  ⟨rfl, rfl⟩
 
 theorem contDiffAt_qinv {x : Quaternion ℝ} (hx : x ≠ 0) : ContDiffAt ℝ ∞ (fun y : Quaternion ℝ => y⁻¹) x := by
   have h := contDiffAt_ringInverse ℝ (n := ∞) (Units.mk0 x hx)

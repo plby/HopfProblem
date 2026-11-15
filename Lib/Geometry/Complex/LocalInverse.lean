@@ -1858,9 +1858,6 @@ theorem finSplitCLE_apply (a N : ℕ) (h : a ≤ N) (y : (Fin a → ℂ) × (Fin
     (i : Fin N) : finSplitCLE a N h y i =
       if hi : i.val < a then y.1 ⟨i.val, hi⟩ else y.2 ⟨i.val - a, by omega⟩ := rfl
 
-theorem finSplitCLE_symm_apply_fst (a N : ℕ) (h : a ≤ N) (z : Fin N → ℂ) (k : Fin a) :
-    ((finSplitCLE a N h).symm z).1 k = z ⟨k.val, by omega⟩ := rfl
-
 /-- **The holomorphic constant-rank theorem.** A holomorphic map `ℂⁿ ⊇ U → ℂᵐ` whose differential
 has rank `r` throughout `U` is, in suitable holomorphic coordinates at `p` and `f p`, the map
 `(z₁, …, zₙ) ↦ (z₁, …, z_r, 0, …, 0)`. -/

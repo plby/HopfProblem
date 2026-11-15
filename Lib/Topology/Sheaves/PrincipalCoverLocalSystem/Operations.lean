@@ -821,10 +821,6 @@ def tensorAddHom {M N U V : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup
     [AddCommGroup U] [Module ℤ U] [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) : M ⊗[ℤ] N →+ U ⊗[ℤ] V :=
   (TensorProduct.map (intLinear a) (intLinear b)).toAddMonoidHom
 
-theorem tensorAddHom_tmul {M N U V : Type*} [AddCommGroup M] [Module ℤ M] [AddCommGroup N] [Module ℤ N]
-    [AddCommGroup U] [Module ℤ U] [AddCommGroup V] [Module ℤ V] (a : M →+ U) (b : N →+ V) (m : M) (n : N) :
-    tensorAddHom a b (m ⊗ₜ[ℤ] n) = a m ⊗ₜ[ℤ] b n := rfl
-
 include hp in
 theorem smul_mem_lifted {V : Opens B} (g : G) (e : LiftedOpen p V) : p (g • e.1) ∈ V := by
   rw [hp.map_smul]; exact e.2
@@ -904,14 +900,6 @@ theorem localConst_restrict (W W' : Opens B) (hW : W ≤ W₀) (h : W' ≤ W) (m
   rw [localConst_values]
   show (localConst p hp W₀ σ hσ W hW m).val ⟨σ ⟨x.val, _⟩, _⟩ = m
   exact localConst_values p hp W₀ σ hσ W hW m ⟨x.val, h x.property⟩
-
-theorem localConst_eval (W : Opens B) (hW : W ≤ W₀) (m : M) (e : E) (he : p e ∈ W)
-    (hσe : σ ⟨p e, hW he⟩ = e) : (localConst p hp W₀ σ hσ W hW m).val ⟨e, he⟩ = m := by
-  have h : (localConst p hp W₀ σ hσ W hW m).val ⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ = m :=
-    localConst_values p hp W₀ σ hσ W hW m ⟨p e, he⟩
-  have hq : (⟨e, he⟩ : LiftedOpen p W) = ⟨σ ⟨p e, hW he⟩, section_mem_lifted p W₀ σ hσ W hW ⟨p e, he⟩⟩ :=
-    Subtype.ext hσe.symm
-  rw [hq]; exact h
 
 theorem local_eq_localConst (W : Opens B) (hW : W ≤ W₀) (a : equivariantSections (M := M) p hp W)
     (x₀ : B) (hx₀ : x₀ ∈ W) :
@@ -1202,11 +1190,6 @@ def coefficientIso {M N : Type} [AddCommGroup M] [AddCommGroup N] [DistribMulAct
     ext U s
     apply Subtype.ext
     exact LocallyConstant.ext fun e => a.apply_symm_apply _
-
-theorem coefficientIso_value {M N : Type} [AddCommGroup M] [AddCommGroup N] [DistribMulAction G M]
-    [DistribMulAction G N] (a : M ≃+ N) (ha : ∀ g : G, ∀ m : M, a (g • m) = g • a m)
-    (U : Opens B) (s : equivariantSections (M := M) p hp U) (e : LiftedOpen p U) :
-    (((coefficientIso p hp a ha).hom.hom.app (op U) s).val e) = a (s.val e) := rfl
 
 end PrincipalCoverLocalSystem
 

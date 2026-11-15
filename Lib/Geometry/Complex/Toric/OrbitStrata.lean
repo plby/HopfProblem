@@ -380,9 +380,6 @@ theorem scaleSigma_rel (fan : SmoothFan n ι) (t : Fin n → ℂˣ) (a b : (i : 
 def torusScaleMap (fan : SmoothFan n ι) (t : Fin n → ℂˣ) : ToricFanSpace fan → ToricFanSpace fan :=
   Quotient.map (fun a => ⟨a.1, scaleChar _ t a.2⟩) (scaleSigma_rel fan t)
 
-theorem torusScaleMap_chart (fan : SmoothFan n ι) (t : Fin n → ℂˣ) (i : ι) (p : (fan.cone i).characterPoint) :
-    torusScaleMap fan t (toricChartMap fan i p) = toricChartMap fan i (scaleChar _ t p) := rfl
-
 theorem continuous_torusScaleMap (fan : SmoothFan n ι) (t : Fin n → ℂˣ) : Continuous (torusScaleMap fan t) := by
   refine continuous_quot_lift _ ?_
   refine continuous_quotient_mk'.comp (continuous_sigma fun i => ?_)
