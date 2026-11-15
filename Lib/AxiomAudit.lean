@@ -20869,6 +20869,19 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
 #check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+/-! `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15d) -/
+#check @CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#print axioms CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereBoundary_bijective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereBoundary_bijective
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate_primitive
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate_primitive
 /-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` (forward-page N15b) -/
 #check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
 #print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary

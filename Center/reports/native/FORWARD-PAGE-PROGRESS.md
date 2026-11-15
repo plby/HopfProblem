@@ -689,3 +689,25 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
   `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) gives `(mk₀ f̄).comp extClass = I.extMk (−f)`.
 - consequently blocked: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (same sign),
   `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}), B-N22a-2, N23 `source_one_cup_two`
+
+# N15c-2/N15d — 2026-11-16T00:32:31+01:00
+Branch `seat/stage6-forward-page-N15cd`, start HEAD `db7da0203` (center/native 9a37c236d + N15b + consumer-sync supplier
+merges; verified). FP ledger SHA-256 `c3f432cb…c03c2` verified. Records: `/home/goblin/seats/p7-census-2/scratch/records/FP-N15c-record.txt`
+(B-N15c-2 only), `FP-N15d-record.txt`. Brief: `/home/goblin/seats/stage6-forward-page-N15cd/SEAT.md`. Scratch:
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15cd/` (probe generator `mkprobe.py`).
+Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (B-N15c-2) needs N15d's
+`sheafTransgressionBoundary_sections` (the sheaf δ versus the section δ); then B-N15c-2, then B-N15d-2.
+## Done
+- B-N15d-1 (4/4: `sheafTransgressionBoundary_sections`, `sphereBoundary_bijective`, `sphereOrientationCoordinate`,
+  `_primitive`; public helpers `InjectiveResolution.extClass_comp_extMk`, `sectionsCohomologyEquiv_cocycleClass`):
+  commit follows this line
+## In progress
+- B-N15c-2: `canonicalClutchingCocycle(_class,_represents)`, `canonicalClutchingCohomologyClass`,
+  `localResolutionBaseClass`, `literalD2_clutching_representatives` (plan: Postnikov d₂ = transgression +
+  hcanonical + `mayerVietorisBoundary_liftDifference` + `sheafTransgressionBoundary_sections`), `literalD2_clutching`
+  (plan: Yoneda route — `extClass_naturality` for the map (MV sequence) → (0→B¹→Z¹→H¹→0) built from the local lifts,
+  then `extClass_comp_extMk` (m=0, sign −1) for 0→H⁰→X₁→B¹→0 compared with J via γ, then MV extension class (m=1))
+## Next
+- B-N15d-2: `globalSphereOrientationCoordinate(_primitive)` in Leray/TwoOpenClutching.lean
+## Blocked
+- none
