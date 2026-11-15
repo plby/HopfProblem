@@ -205,6 +205,13 @@ import Lib.Geometry.Complex.FiniteQuotient
 import Lib.Geometry.Complex.AffineLattice
 import Lib.Geometry.Complex.Real
 import Lib.Geometry.Complex.PeriodBasics
+import Lib.Geometry.Complex.LocalInverse
+import Lib.Geometry.Complex.CompactOrbitSheet
+import Lib.Geometry.Complex.Conifold.LocalModel
+import Lib.Geometry.Complex.Conifold.Contraction
+import Lib.LinearAlgebra.TensorProduct.RightComplexification
+import Lib.Geometry.Complex.Conifold.Transport
+import Lib.Geometry.Complex.Toric.OrbitStrata
 import Lib.Geometry.Complex.PeriodPlane
 import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.PeriodFrame
@@ -701,6 +708,7 @@ import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.DeckTranslate
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Comparison
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Trivialization
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Restriction
+import Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations
 import Lib.Topology.Sheaves.SheafificationLocal
 import Lib.Topology.Sheaves.SheafificationLocalGerm
 import Lib.Topology.Sheaves.SheafificationPushforward
@@ -878,6 +886,7 @@ import Lib.AlgebraicTopology.SingularCochains.IntegralRing
 import Lib.AlgebraicTopology.CellularCohomology.Basic
 import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
 import Lib.Topology.Covering.StabilizerNeighborhood
+import Lib.Topology.Covering.CompactOrbitNeighborhood
 import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
 import Lib.AlgebraicTopology.CellularCohomology.FreeAction
 import Lib.RepresentationTheory.Homological.CellularResolution

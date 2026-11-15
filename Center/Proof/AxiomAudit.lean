@@ -250,6 +250,8 @@ import Center.Native.Realization.CanonicalCap
 import Center.Native.Realization.Analytic
 import Center.Native.Realization.BoundaryComparison
 import Lib.Topology.Sheaves.Cohomology.Parabolic
+import Center.Native.Complex.ConifoldEdge
+import Center.Native.Complex.ConifoldCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -7293,3 +7295,562 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N17a, boundary H14) -/
 #check @Center.Native.Homology.restrictionUnit_H2_zero_bijective
 #print axioms Center.Native.Homology.restrictionUnit_H2_zero_bijective
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.signedAction
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction
+#check @Center.Native.Complex.ConifoldEdge.correctedAction_hypotheses
+#print axioms Center.Native.Complex.ConifoldEdge.correctedAction_hypotheses
+#check @Center.Native.Complex.ConifoldEdge.signedAction_units
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_units
+#check @Center.Native.Complex.ConifoldEdge.signedAction_label
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_label
+#check @Center.Native.Complex.ConifoldEdge.signedAction_original
+#print axioms Center.Native.Complex.ConifoldEdge.signedAction_original
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeData
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeData
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeData_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeData_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeMap
+#check @Center.Native.Complex.ConifoldEdge.nativeTwoConeMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTwoConeMap_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCone
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCone
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_zero
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_zero
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_height
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonalCurve_height
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_noCommonCone
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_noCommonCone
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_translate
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_translate
+#check @Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDiagonal_disjoint
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.NativeTube
+#print axioms Center.Native.Complex.ConifoldEdge.NativeTube
+#check @Center.Native.Complex.ConifoldEdge.nativeIncidenceMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIncidenceMap
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet
+#check @Center.Native.Complex.ConifoldEdge.fillingSheet
+#print axioms Center.Native.Complex.ConifoldEdge.fillingSheet
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.mk
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.mk
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.W
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.W
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.contains
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.contains
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.inside
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.inside
+#check @Center.Native.Complex.ConifoldEdge.FillingSheet.disjoint
+#print axioms Center.Native.Complex.ConifoldEdge.FillingSheet.disjoint
+#check @Center.Native.Complex.ConifoldEdge.sheetDomain
+#print axioms Center.Native.Complex.ConifoldEdge.sheetDomain
+#check @Center.Native.Complex.ConifoldEdge.sheetRadius
+#print axioms Center.Native.Complex.ConifoldEdge.sheetRadius
+#check @Center.Native.Complex.ConifoldEdge.fillingQuotient
+#print axioms Center.Native.Complex.ConifoldEdge.fillingQuotient
+#check @Center.Native.Complex.ConifoldEdge.sheetLift
+#print axioms Center.Native.Complex.ConifoldEdge.sheetLift
+#check @Center.Native.Complex.ConifoldEdge.fillingImage
+#print axioms Center.Native.Complex.ConifoldEdge.fillingImage
+#check @Center.Native.Complex.ConifoldEdge.fillingSheetIso
+#print axioms Center.Native.Complex.ConifoldEdge.fillingSheetIso
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhoodMap_spec
+#check @Center.Native.Complex.ConifoldEdge.sheetClosedImage
+#print axioms Center.Native.Complex.ConifoldEdge.sheetClosedImage
+#check @Center.Native.Complex.ConifoldEdge.sheetClosedImage_compact
+#print axioms Center.Native.Complex.ConifoldEdge.sheetClosedImage_compact
+#check @Center.Native.Complex.ConifoldEdge.smallerDisc_in_sheet
+#print axioms Center.Native.Complex.ConifoldEdge.smallerDisc_in_sheet
+#check @Center.Native.Complex.ConifoldEdge.fillingTwoChartDomain
+#print axioms Center.Native.Complex.ConifoldEdge.fillingTwoChartDomain
+#check @Center.Native.Complex.ConifoldEdge.fillingTwoChartMap
+#print axioms Center.Native.Complex.ConifoldEdge.fillingTwoChartMap
+#check @Center.Native.Complex.ConifoldEdge.fillingNormalIso
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNormalIso
+#check @Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
+#print axioms Center.Native.Complex.ConifoldEdge.fillingNeighborhood_height
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.selectedCapMap
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapMap
+#check @Center.Native.Complex.ConifoldEdge.capImage
+#print axioms Center.Native.Complex.ConifoldEdge.capImage
+#check @Center.Native.Complex.ConifoldEdge.selectedCapIso
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapIso
+#check @Center.Native.Complex.ConifoldEdge.selectedCapMap_equations
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapMap_equations
+#check @Center.Native.Complex.ConifoldEdge.capSheetDomain
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetDomain
+#check @Center.Native.Complex.ConifoldEdge.capSheetRadius
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetRadius
+#check @Center.Native.Complex.ConifoldEdge.capSheetMap
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetMap
+#check @Center.Native.Complex.ConifoldEdge.capSheetMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.capSheetMap_spec
+#check @Center.Native.Complex.ConifoldEdge.capNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.capNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare
+#print axioms Center.Native.Complex.ConifoldEdge.selectedRestrictionSquare
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.fixedCarrierAtlas
+#print axioms Center.Native.Complex.ConifoldEdge.fixedCarrierAtlas
+#check @Center.Native.Complex.ConifoldEdge.nativeSheetMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSheetMap
+#check @Center.Native.Complex.ConifoldEdge.nativeSheetMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSheetMap_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.nativeClosedImage_compact
+#print axioms Center.Native.Complex.ConifoldEdge.nativeClosedImage_compact
+#check @Center.Native.Complex.ConifoldEdge.nativeProjectionSquare
+#print axioms Center.Native.Complex.ConifoldEdge.nativeProjectionSquare
+#check @Center.Native.Complex.ConifoldEdge.markedCuspCoordinate
+#print axioms Center.Native.Complex.ConifoldEdge.markedCuspCoordinate
+#check @Center.Native.Complex.ConifoldEdge.nativeChartRadius
+#print axioms Center.Native.Complex.ConifoldEdge.nativeChartRadius
+/-! ## `Center.Native.Complex.ConifoldEdge` -/
+#check @Center.Native.Complex.ConifoldEdge.selectedComparison
+#print axioms Center.Native.Complex.ConifoldEdge.selectedComparison
+#check @Center.Native.Complex.ConifoldEdge.selectedSheet
+#print axioms Center.Native.Complex.ConifoldEdge.selectedSheet
+#check @Center.Native.Complex.ConifoldEdge.selectedCapRadius
+#print axioms Center.Native.Complex.ConifoldEdge.selectedCapRadius
+#check @Center.Native.Complex.ConifoldEdge.selectedRadius
+#print axioms Center.Native.Complex.ConifoldEdge.selectedRadius
+#check @Center.Native.Complex.ConifoldEdge.nativeNeighborhood
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNeighborhood
+#check @Center.Native.Complex.ConifoldEdge.nativeCurve
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCurve
+#check @Center.Native.Complex.ConifoldEdge.nativeCurve_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCurve_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeNormalDomain
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNormalDomain
+#check @Center.Native.Complex.ConifoldEdge.nativeNormalMap
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNormalMap
+#check @Center.Native.Complex.ConifoldEdge.nativeNormalSection
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNormalSection
+#check @Center.Native.Complex.ConifoldEdge.nativeNormalIso
+#print axioms Center.Native.Complex.ConifoldEdge.nativeNormalIso
+#check @Center.Native.Complex.ConifoldEdge.NativeCollapse
+#print axioms Center.Native.Complex.ConifoldEdge.NativeCollapse
+#check @Center.Native.Complex.ConifoldEdge.nativeCollapse
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCollapse
+#check @Center.Native.Complex.ConifoldEdge.nativeCollapseEvaluated
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCollapseEvaluated
+#check @Center.Native.Complex.ConifoldEdge.nativeCollapseHolomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCollapseHolomorphic
+#check @Center.Native.Complex.ConifoldEdge.nativeCollapse_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCollapse_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeRadii
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRadii
+#check @Center.Native.Complex.ConifoldEdge.nativeOriginalReconstruction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOriginalReconstruction
+#check @Center.Native.Complex.ConifoldEdge.nativeOriginalReconstruction_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOriginalReconstruction_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeTargetReconstruction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTargetReconstruction
+#check @Center.Native.Complex.ConifoldEdge.nativeTargetReconstruction_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTargetReconstruction_spec
+#check @Center.Native.Complex.ConifoldEdge.NativeOpposite
+#print axioms Center.Native.Complex.ConifoldEdge.NativeOpposite
+#check @Center.Native.Complex.ConifoldEdge.nativeOppositeCollapse
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOppositeCollapse
+#check @Center.Native.Complex.ConifoldEdge.nativeOppositeHolomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOppositeHolomorphic
+#check @Center.Native.Complex.ConifoldEdge.nativeOpposite_spec
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOpposite_spec
+#check @Center.Native.Complex.ConifoldEdge.nativeBaseData
+#print axioms Center.Native.Complex.ConifoldEdge.nativeBaseData
+#check @Center.Native.Complex.ConifoldEdge.nativeCollapsedBase
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCollapsedBase
+#check @Center.Native.Complex.ConifoldEdge.nativeOppositeBase
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOppositeBase
+#check @Center.Native.Complex.ConifoldEdge.nativeBase_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeBase_square
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_matrices
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_matrices
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_operators
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_operators
+#check @Center.Native.Complex.ConifoldEdge.nativeCore_orientation
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCore_orientation
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+#check @Center.Native.Complex.ConifoldEdge.CoreSpinor
+#print axioms Center.Native.Complex.ConifoldEdge.CoreSpinor
+#check @Center.Native.Complex.ConifoldEdge.coreComplexModule
+#print axioms Center.Native.Complex.ConifoldEdge.coreComplexModule
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinates
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinates
+#check @Center.Native.Complex.ConifoldEdge.coreBasis
+#print axioms Center.Native.Complex.ConifoldEdge.coreBasis
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinates_tmul
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinates_tmul
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinates_inverse
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinates_inverse
+#check @Center.Native.Complex.ConifoldEdge.coreBasis_tmul
+#print axioms Center.Native.Complex.ConifoldEdge.coreBasis_tmul
+#check @Center.Native.Complex.ConifoldEdge.coreScalar_tmul
+#print axioms Center.Native.Complex.ConifoldEdge.coreScalar_tmul
+#check @Center.Native.Complex.ConifoldEdge.coreEuclidean
+#print axioms Center.Native.Complex.ConifoldEdge.coreEuclidean
+#check @Center.Native.Complex.ConifoldEdge.coreNormedGroup
+#print axioms Center.Native.Complex.ConifoldEdge.coreNormedGroup
+#check @Center.Native.Complex.ConifoldEdge.coreNormedSpace
+#print axioms Center.Native.Complex.ConifoldEdge.coreNormedSpace
+#check @Center.Native.Complex.ConifoldEdge.coreFiniteDimensional
+#print axioms Center.Native.Complex.ConifoldEdge.coreFiniteDimensional
+#check @Center.Native.Complex.ConifoldEdge.coreComplexModule_transfer
+#print axioms Center.Native.Complex.ConifoldEdge.coreComplexModule_transfer
+#check @Center.Native.Complex.ConifoldEdge.coreBasis_specialization
+#print axioms Center.Native.Complex.ConifoldEdge.coreBasis_specialization
+#check @Center.Native.Complex.ConifoldEdge.CoreIntegralDual
+#print axioms Center.Native.Complex.ConifoldEdge.CoreIntegralDual
+#check @Center.Native.Complex.ConifoldEdge.CoreExtendedDual
+#print axioms Center.Native.Complex.ConifoldEdge.CoreExtendedDual
+#check @Center.Native.Complex.ConifoldEdge.coreExtendedDualModule
+#print axioms Center.Native.Complex.ConifoldEdge.coreExtendedDualModule
+#check @Center.Native.Complex.ConifoldEdge.coreDualExtension
+#print axioms Center.Native.Complex.ConifoldEdge.coreDualExtension
+#check @Center.Native.Complex.ConifoldEdge.coreDualExtension_tmul
+#print axioms Center.Native.Complex.ConifoldEdge.coreDualExtension_tmul
+#check @Center.Native.Complex.ConifoldEdge.coreDualExtension_basis
+#print axioms Center.Native.Complex.ConifoldEdge.coreDualExtension_basis
+#check @Center.Native.Complex.ConifoldEdge.coreExtendedDualModule_transfer
+#print axioms Center.Native.Complex.ConifoldEdge.coreExtendedDualModule_transfer
+#check @Center.Native.Complex.ConifoldEdge.coreTensorEvaluation
+#print axioms Center.Native.Complex.ConifoldEdge.coreTensorEvaluation
+#check @Center.Native.Complex.ConifoldEdge.coreMatrix
+#print axioms Center.Native.Complex.ConifoldEdge.coreMatrix
+#check @Center.Native.Complex.ConifoldEdge.coreTensorEvaluation_tmul
+#print axioms Center.Native.Complex.ConifoldEdge.coreTensorEvaluation_tmul
+#check @Center.Native.Complex.ConifoldEdge.coreMatrix_basis
+#print axioms Center.Native.Complex.ConifoldEdge.coreMatrix_basis
+#check @Center.Native.Complex.ConifoldEdge.coreMatrix_conjugation
+#print axioms Center.Native.Complex.ConifoldEdge.coreMatrix_conjugation
+#check @Center.Native.Complex.ConifoldEdge.coreTensor_north
+#print axioms Center.Native.Complex.ConifoldEdge.coreTensor_north
+#check @Center.Native.Complex.ConifoldEdge.coreTensor_south
+#print axioms Center.Native.Complex.ConifoldEdge.coreTensor_south
+#check @Center.Native.Complex.ConifoldEdge.coreEndNormedGroup
+#print axioms Center.Native.Complex.ConifoldEdge.coreEndNormedGroup
+#check @Center.Native.Complex.ConifoldEdge.coreEndNormedSpace
+#print axioms Center.Native.Complex.ConifoldEdge.coreEndNormedSpace
+#check @Center.Native.Complex.ConifoldEdge.CoreNode
+#print axioms Center.Native.Complex.ConifoldEdge.CoreNode
+#check @Center.Native.Complex.ConifoldEdge.CoreLine
+#print axioms Center.Native.Complex.ConifoldEdge.CoreLine
+#check @Center.Native.Complex.ConifoldEdge.coreLineTopology
+#print axioms Center.Native.Complex.ConifoldEdge.coreLineTopology
+#check @Center.Native.Complex.ConifoldEdge.CoreColumn
+#print axioms Center.Native.Complex.ConifoldEdge.CoreColumn
+#check @Center.Native.Complex.ConifoldEdge.coreLineMap
+#print axioms Center.Native.Complex.ConifoldEdge.coreLineMap
+#check @Center.Native.Complex.ConifoldEdge.coreNodeMap
+#print axioms Center.Native.Complex.ConifoldEdge.coreNodeMap
+#check @Center.Native.Complex.ConifoldEdge.coreIncidenceMap
+#print axioms Center.Native.Complex.ConifoldEdge.coreIncidenceMap
+#check @Center.Native.Complex.ConifoldEdge.coreColumnAtlas
+#print axioms Center.Native.Complex.ConifoldEdge.coreColumnAtlas
+#check @Center.Native.Complex.ConifoldEdge.coreIncidenceIso
+#print axioms Center.Native.Complex.ConifoldEdge.coreIncidenceIso
+#check @Center.Native.Complex.ConifoldEdge.coreDisc
+#print axioms Center.Native.Complex.ConifoldEdge.coreDisc
+#check @Center.Native.Complex.ConifoldEdge.decoratedNeighborhoodMap
+#print axioms Center.Native.Complex.ConifoldEdge.decoratedNeighborhoodMap
+#check @Center.Native.Complex.ConifoldEdge.decoratedNeighborhoodMap_spec
+#print axioms Center.Native.Complex.ConifoldEdge.decoratedNeighborhoodMap_spec
+#check @Center.Native.Complex.ConifoldEdge.coreHilbertSchmidt_norm
+#print axioms Center.Native.Complex.ConifoldEdge.coreHilbertSchmidt_norm
+#check @Center.Native.Complex.ConifoldEdge.coreNode_norm
+#print axioms Center.Native.Complex.ConifoldEdge.coreNode_norm
+#check @Center.Native.Complex.ConifoldEdge.coreHeight
+#print axioms Center.Native.Complex.ConifoldEdge.coreHeight
+#check @Center.Native.Complex.ConifoldEdge.decoratedHeight_square
+#print axioms Center.Native.Complex.ConifoldEdge.decoratedHeight_square
+#check @Center.Native.Complex.ConifoldEdge.coreAnnulus
+#print axioms Center.Native.Complex.ConifoldEdge.coreAnnulus
+#check @Center.Native.Complex.ConifoldEdge.decoratedAttachingMap
+#print axioms Center.Native.Complex.ConifoldEdge.decoratedAttachingMap
+#check @Center.Native.Complex.ConifoldEdge.decoratedAnnulus_square
+#print axioms Center.Native.Complex.ConifoldEdge.decoratedAnnulus_square
+#check @Center.Native.Complex.ConifoldEdge.integralCoreEmbedding
+#print axioms Center.Native.Complex.ConifoldEdge.integralCoreEmbedding
+#check @Center.Native.Complex.ConifoldEdge.coreIntegerLattice
+#print axioms Center.Native.Complex.ConifoldEdge.coreIntegerLattice
+#check @Center.Native.Complex.ConifoldEdge.coreIntegralIso
+#print axioms Center.Native.Complex.ConifoldEdge.coreIntegralIso
+#check @Center.Native.Complex.ConifoldEdge.coreIntegralIso_value
+#print axioms Center.Native.Complex.ConifoldEdge.coreIntegralIso_value
+#check @Center.Native.Complex.ConifoldEdge.coreIntegralIso_basis
+#print axioms Center.Native.Complex.ConifoldEdge.coreIntegralIso_basis
+#check @Center.Native.Complex.ConifoldEdge.coreRealModule
+#print axioms Center.Native.Complex.ConifoldEdge.coreRealModule
+#check @Center.Native.Complex.ConifoldEdge.coreRealPlane
+#print axioms Center.Native.Complex.ConifoldEdge.coreRealPlane
+#check @Center.Native.Complex.ConifoldEdge.integralRealEmbedding
+#print axioms Center.Native.Complex.ConifoldEdge.integralRealEmbedding
+#check @Center.Native.Complex.ConifoldEdge.coreIntegral_discrete
+#print axioms Center.Native.Complex.ConifoldEdge.coreIntegral_discrete
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreRepresentation
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreRepresentation
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreAction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreAction
+#check @Center.Native.Complex.ConifoldEdge.nativeV0Action
+#print axioms Center.Native.Complex.ConifoldEdge.nativeV0Action
+#check @Center.Native.Complex.ConifoldEdge.nativeGammaInvariant
+#print axioms Center.Native.Complex.ConifoldEdge.nativeGammaInvariant
+#check @Center.Native.Complex.ConifoldEdge.nativeGammaAction
+#print axioms Center.Native.Complex.ConifoldEdge.nativeGammaAction
+#check @Center.Native.Complex.ConifoldEdge.nativeFlagInclusion
+#print axioms Center.Native.Complex.ConifoldEdge.nativeFlagInclusion
+#check @Center.Native.Complex.ConifoldEdge.nativeFlagInclusion_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeFlagInclusion_value
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreFree
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreFree
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreFinite
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreFinite
+#check @Center.Native.Complex.ConifoldEdge.nativeCoreSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeCoreSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientHom
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientHom
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientIso
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientIso
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientIso_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientIso_square
+#check @Center.Native.Complex.ConifoldEdge.nativeQuotientHom_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeQuotientHom_value
+#check @Center.Native.Complex.ConifoldEdge.nativeReference
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReference
+#check @Center.Native.Complex.ConifoldEdge.nativeReference_quotientGerm
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReference_quotientGerm
+#check @Center.Native.Complex.ConifoldEdge.nativeTransport
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTransport
+#check @Center.Native.Complex.ConifoldEdge.nativeTransport_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeTransport_value
+#check @Center.Native.Complex.ConifoldEdge.core_g3_u
+#print axioms Center.Native.Complex.ConifoldEdge.core_g3_u
+#check @Center.Native.Complex.ConifoldEdge.core_g3_w
+#print axioms Center.Native.Complex.ConifoldEdge.core_g3_w
+#check @Center.Native.Complex.ConifoldEdge.core_g4_u
+#print axioms Center.Native.Complex.ConifoldEdge.core_g4_u
+#check @Center.Native.Complex.ConifoldEdge.core_g4_w
+#print axioms Center.Native.Complex.ConifoldEdge.core_g4_w
+#check @Center.Native.Complex.ConifoldEdge.nativeRowSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexRowSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexRowSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeRowExtension
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowExtension
+#check @Center.Native.Complex.ConifoldEdge.nativeRowExtension_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowExtension_value
+#check @Center.Native.Complex.ConifoldEdge.nativeRowTransport_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeRowTransport_value
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexSheaf
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexSheaf
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComplexComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComplexComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeComplexComparison_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComplexComparison_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceDualComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceDualComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison_value
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison_value
+#check @Center.Native.Complex.ConifoldEdge.nativeDualComparison_basis
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDualComparison_basis
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeReferenceComparison_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeReferenceComparison_square
+#check @Center.Native.Complex.ConifoldEdge.nativeComparison_transport
+#print axioms Center.Native.Complex.ConifoldEdge.nativeComparison_transport
+#check @Center.Native.Complex.ConifoldEdge.nativePrimitiveLines_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativePrimitiveLines_preserved
+#check @Center.Native.Complex.ConifoldEdge.nativeOrientationValue
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOrientationValue
+#check @Center.Native.Complex.ConifoldEdge.nativeOrientation_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativeOrientation_preserved
+#check @Center.Native.Complex.ConifoldEdge.nativeSelectedOperators_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativeSelectedOperators_square
+#check @Center.Native.Complex.ConifoldEdge.coreEndComplexification
+#print axioms Center.Native.Complex.ConifoldEdge.coreEndComplexification
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap_formula
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap_formula
+#check @Center.Native.Complex.ConifoldEdge.coreCoordinateMap_inverse
+#print axioms Center.Native.Complex.ConifoldEdge.coreCoordinateMap_inverse
+#check @Center.Native.Complex.ConifoldEdge.nativeDeterminantCoordinates_preserved
+#print axioms Center.Native.Complex.ConifoldEdge.nativeDeterminantCoordinates_preserved
+#check @Center.Native.Complex.ConifoldEdge.coreComparison_equivariant
+#print axioms Center.Native.Complex.ConifoldEdge.coreComparison_equivariant
+#check @Center.Native.Complex.ConifoldEdge.nativeIntegralRowComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeIntegralRowComparison
+#check @Center.Native.Complex.ConifoldEdge.nativeLambdaComparison
+#print axioms Center.Native.Complex.ConifoldEdge.nativeLambdaComparison
+#check @Center.Native.Complex.ConifoldEdge.nativePairing_square
+#print axioms Center.Native.Complex.ConifoldEdge.nativePairing_square
+/-! ## `Center.Native.Complex.ConifoldCenter` -/
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.mk
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.mk
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.selected_data
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.selected_data
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.radius_positive
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.radius_positive
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.neighborhood_embedding
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.neighborhood_embedding
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.neighborhood_holomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.neighborhood_holomorphic
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.selected_neighborhood
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.selected_neighborhood
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_embedding
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_embedding
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_holomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_holomorphic
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_value
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_value
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_compact
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.curve_compact
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_section
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_section
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_holomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_holomorphic
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_derivative
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.normal_derivative
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collapse_equivalence
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collapse_equivalence
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.node_chart
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.node_chart
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.sheaf_representation
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.sheaf_representation
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.analytic
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.analytic
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_value
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_value
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_surjective
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_surjective
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_proper
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.contraction_proper
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.singular
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.singular
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.ordinary_node
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.ordinary_node
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.radii
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.radii
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_compact
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_compact
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_manifold
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_manifold
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_boundary
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.exterior_boundary
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collar
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collar
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.attaching
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.attaching
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_reconstruction
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_reconstruction
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_exterior
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_exterior
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_incidence
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.original_incidence
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.target_exterior
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.target_exterior
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.target_node
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.target_node
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collapse_square
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.collapse_square
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_compact
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_compact
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_hausdorff
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_hausdorff
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_secondCountable
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_secondCountable
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_reconstruction
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_reconstruction
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_proper
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_proper
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_holomorphic
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_holomorphic
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_exterior
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_exterior
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_incidence
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_incidence
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.base
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.base
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_base
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.opposite_base
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.link
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.link
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.boundary_link
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.boundary_link
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.spinor_basis
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.spinor_basis
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_embedding
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_embedding
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_discrete
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_discrete
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.dual
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.dual
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.tensor
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.tensor
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.incidence
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.incidence
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.norm_square
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.norm_square
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.height_square
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.height_square
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.annulus_square
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.annulus_square
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_system
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.integral_system
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.transport
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.transport
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.generators
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.generators
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.row
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.row
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.comparison
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.comparison
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.scalar_comparison
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.scalar_comparison
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.dual_comparison
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.dual_comparison
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference_marking
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference_marking
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.primitive_lines
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.primitive_lines
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference_operators
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.reference_operators
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.pairing_square
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.pairing_square
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.operators
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.operators
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.determinant
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.determinant
+#check @Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.determinant_inverse
+#print axioms Center.Native.Complex.ConifoldEdge.NativeConifoldCertificate.determinant_inverse
+#check @Center.Native.Complex.ConifoldEdge.nativeConifoldCertificate
+#print axioms Center.Native.Complex.ConifoldEdge.nativeConifoldCertificate

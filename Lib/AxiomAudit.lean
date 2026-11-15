@@ -20886,3 +20886,1360 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_leftPairing
 #check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing
 #print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing
+/-! ## `Lib.Geometry.Complex.LocalInverse` -/
+#check @ComplexGeometry.finiteTaylorOrder
+#print axioms ComplexGeometry.finiteTaylorOrder
+#check @ComplexGeometry.localHolomorphicInverse
+#print axioms ComplexGeometry.localHolomorphicInverse
+#check @ComplexGeometry.holomorphicImplicitGraph
+#print axioms ComplexGeometry.holomorphicImplicitGraph
+#check @ComplexGeometry.rouchClosedDisc
+#print axioms ComplexGeometry.rouchClosedDisc
+#check @ComplexGeometry.regularPatchZeroSet
+#print axioms ComplexGeometry.regularPatchZeroSet
+#check @ComplexGeometry.holomorphicConstantRank
+#print axioms ComplexGeometry.holomorphicConstantRank
+#check @ComplexGeometry.oneVariableInjectiveDerivative
+#print axioms ComplexGeometry.oneVariableInjectiveDerivative
+#check @ComplexGeometry.injectiveDerivativeEqualDimensions
+#print axioms ComplexGeometry.injectiveDerivativeEqualDimensions
+#check @ComplexGeometry.localBiholomorphicInstance
+#print axioms ComplexGeometry.localBiholomorphicInstance
+#check @ComplexGeometry.inverseActualImage
+#print axioms ComplexGeometry.inverseActualImage
+#check @ComplexGeometry.restrictComplexAtlas
+#print axioms ComplexGeometry.restrictComplexAtlas
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.secondRayBasis
+#print axioms ComplexGeometry.Conifold.secondRayBasis
+#check @ComplexGeometry.Conifold.secondRayBasis_values
+#print axioms ComplexGeometry.Conifold.secondRayBasis_values
+#check @ComplexGeometry.Conifold.secondDualBasis
+#print axioms ComplexGeometry.Conifold.secondDualBasis
+#check @ComplexGeometry.Conifold.transition
+#print axioms ComplexGeometry.Conifold.transition
+#check @ComplexGeometry.Conifold.transition_inverse
+#print axioms ComplexGeometry.Conifold.transition_inverse
+#check @ComplexGeometry.Conifold.transition_holomorphic
+#print axioms ComplexGeometry.Conifold.transition_holomorphic
+#check @ComplexGeometry.Conifold.TwoChartOverlap
+#print axioms ComplexGeometry.Conifold.TwoChartOverlap
+#check @ComplexGeometry.Conifold.overlapLeft
+#print axioms ComplexGeometry.Conifold.overlapLeft
+#check @ComplexGeometry.Conifold.overlapRight
+#print axioms ComplexGeometry.Conifold.overlapRight
+#check @ComplexGeometry.Conifold.TwoChartSpace
+#print axioms ComplexGeometry.Conifold.TwoChartSpace
+#check @ComplexGeometry.Conifold.chart₀
+#print axioms ComplexGeometry.Conifold.chart₀
+#check @ComplexGeometry.Conifold.chart₁
+#print axioms ComplexGeometry.Conifold.chart₁
+#check @ComplexGeometry.Conifold.twoChartAtlas
+#print axioms ComplexGeometry.Conifold.twoChartAtlas
+#check @ComplexGeometry.Conifold.twoChartManifold
+#print axioms ComplexGeometry.Conifold.twoChartManifold
+#check @ComplexGeometry.Conifold.fullCone
+#print axioms ComplexGeometry.Conifold.fullCone
+#check @ComplexGeometry.Conifold.firstCharacterChart
+#print axioms ComplexGeometry.Conifold.firstCharacterChart
+#check @ComplexGeometry.Conifold.firstCharacterChart_spec
+#print axioms ComplexGeometry.Conifold.firstCharacterChart_spec
+#check @ComplexGeometry.Conifold.secondCharacterChart
+#print axioms ComplexGeometry.Conifold.secondCharacterChart
+#check @ComplexGeometry.Conifold.secondCharacterChart_spec
+#print axioms ComplexGeometry.Conifold.secondCharacterChart_spec
+#check @ComplexGeometry.Conifold.TwoConeData
+#print axioms ComplexGeometry.Conifold.TwoConeData
+#check @ComplexGeometry.Conifold.commonFaceEquality
+#print axioms ComplexGeometry.Conifold.commonFaceEquality
+#check @ComplexGeometry.Conifold.TwoConeData.mk
+#print axioms ComplexGeometry.Conifold.TwoConeData.mk
+#check @ComplexGeometry.Conifold.TwoConeData.basis
+#print axioms ComplexGeometry.Conifold.TwoConeData.basis
+#check @ComplexGeometry.Conifold.TwoConeData.plus
+#print axioms ComplexGeometry.Conifold.TwoConeData.plus
+#check @ComplexGeometry.Conifold.TwoConeData.minus
+#print axioms ComplexGeometry.Conifold.TwoConeData.minus
+#check @ComplexGeometry.Conifold.TwoConeData.plus_cone
+#print axioms ComplexGeometry.Conifold.TwoConeData.plus_cone
+#check @ComplexGeometry.Conifold.TwoConeData.minus_cone
+#print axioms ComplexGeometry.Conifold.TwoConeData.minus_cone
+#check @ComplexGeometry.Conifold.twoConeIndices
+#print axioms ComplexGeometry.Conifold.twoConeIndices
+#check @ComplexGeometry.Conifold.twoConeIndices_subfan
+#print axioms ComplexGeometry.Conifold.twoConeIndices_subfan
+#check @ComplexGeometry.Conifold.twoConeSubfanHomeomorph
+#print axioms ComplexGeometry.Conifold.twoConeSubfanHomeomorph
+#check @ComplexGeometry.Conifold.twoConeSubfan_biholomorphic
+#print axioms ComplexGeometry.Conifold.twoConeSubfan_biholomorphic
+#check @ComplexGeometry.Conifold.ambientTwoConeMap
+#print axioms ComplexGeometry.Conifold.ambientTwoConeMap
+#check @ComplexGeometry.Conifold.ambientTwoConeMap_spec
+#print axioms ComplexGeometry.Conifold.ambientTwoConeMap_spec
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.Line
+#print axioms ComplexGeometry.Conifold.Line
+#check @ComplexGeometry.Conifold.LineFiber
+#print axioms ComplexGeometry.Conifold.LineFiber
+#check @ComplexGeometry.Conifold.Tautological
+#print axioms ComplexGeometry.Conifold.Tautological
+#check @ComplexGeometry.Conifold.tautologicalAtlas
+#print axioms ComplexGeometry.Conifold.tautologicalAtlas
+#check @ComplexGeometry.Conifold.tautologicalNorth
+#print axioms ComplexGeometry.Conifold.tautologicalNorth
+#check @ComplexGeometry.Conifold.tautologicalSouth
+#print axioms ComplexGeometry.Conifold.tautologicalSouth
+#check @ComplexGeometry.Conifold.tautologicalCharts
+#print axioms ComplexGeometry.Conifold.tautologicalCharts
+#check @ComplexGeometry.Conifold.TautologicalSum
+#print axioms ComplexGeometry.Conifold.TautologicalSum
+#check @ComplexGeometry.Conifold.tautologicalSumAtlas
+#print axioms ComplexGeometry.Conifold.tautologicalSumAtlas
+#check @ComplexGeometry.Conifold.sumNorth
+#print axioms ComplexGeometry.Conifold.sumNorth
+#check @ComplexGeometry.Conifold.sumSouth
+#print axioms ComplexGeometry.Conifold.sumSouth
+#check @ComplexGeometry.Conifold.tautologicalSumCharts
+#print axioms ComplexGeometry.Conifold.tautologicalSumCharts
+#check @ComplexGeometry.Conifold.twoChartTotalSpace
+#print axioms ComplexGeometry.Conifold.twoChartTotalSpace
+#check @ComplexGeometry.Conifold.twoChartTotalSpace_spec
+#print axioms ComplexGeometry.Conifold.twoChartTotalSpace_spec
+#check @ComplexGeometry.Conifold.zeroSection
+#print axioms ComplexGeometry.Conifold.zeroSection
+#check @ComplexGeometry.Conifold.zeroSection_spec
+#print axioms ComplexGeometry.Conifold.zeroSection_spec
+#check @ComplexGeometry.Conifold.compactZeroSection
+#print axioms ComplexGeometry.Conifold.compactZeroSection
+#check @ComplexGeometry.Conifold.NormalFiber
+#print axioms ComplexGeometry.Conifold.NormalFiber
+#check @ComplexGeometry.Conifold.normalQuotientMap
+#print axioms ComplexGeometry.Conifold.normalQuotientMap
+#check @ComplexGeometry.Conifold.normalQuotientMap_north
+#print axioms ComplexGeometry.Conifold.normalQuotientMap_north
+#check @ComplexGeometry.Conifold.normalQuotientMap_south
+#print axioms ComplexGeometry.Conifold.normalQuotientMap_south
+#check @ComplexGeometry.Conifold.SectionNormalFiber
+#print axioms ComplexGeometry.Conifold.SectionNormalFiber
+#check @ComplexGeometry.Conifold.SectionNormalTotal
+#print axioms ComplexGeometry.Conifold.SectionNormalTotal
+#check @ComplexGeometry.Conifold.SectionTangentTotal
+#print axioms ComplexGeometry.Conifold.SectionTangentTotal
+#check @ComplexGeometry.Conifold.sectionTangentTopology
+#print axioms ComplexGeometry.Conifold.sectionTangentTopology
+#check @ComplexGeometry.Conifold.normalProjection
+#print axioms ComplexGeometry.Conifold.normalProjection
+#check @ComplexGeometry.Conifold.sectionNormalTopology
+#print axioms ComplexGeometry.Conifold.sectionNormalTopology
+#check @ComplexGeometry.Conifold.sectionTangentAtlas
+#print axioms ComplexGeometry.Conifold.sectionTangentAtlas
+#check @ComplexGeometry.Conifold.sectionNormalAtlas
+#print axioms ComplexGeometry.Conifold.sectionNormalAtlas
+#check @ComplexGeometry.Conifold.sectionTangentAtlas_spec
+#print axioms ComplexGeometry.Conifold.sectionTangentAtlas_spec
+#check @ComplexGeometry.Conifold.normalProjection_submersion
+#print axioms ComplexGeometry.Conifold.normalProjection_submersion
+#check @ComplexGeometry.Conifold.originalNormalAtlas
+#print axioms ComplexGeometry.Conifold.originalNormalAtlas
+#check @ComplexGeometry.Conifold.originalNormalTotalMap
+#print axioms ComplexGeometry.Conifold.originalNormalTotalMap
+#check @ComplexGeometry.Conifold.originalNormalIso
+#print axioms ComplexGeometry.Conifold.originalNormalIso
+#check @ComplexGeometry.Conifold.transportedSection
+#print axioms ComplexGeometry.Conifold.transportedSection
+#check @ComplexGeometry.Conifold.transportedNormalMap
+#print axioms ComplexGeometry.Conifold.transportedNormalMap
+#check @ComplexGeometry.Conifold.transportedNormalAtlas
+#print axioms ComplexGeometry.Conifold.transportedNormalAtlas
+#check @ComplexGeometry.Conifold.transportedNormalIso
+#print axioms ComplexGeometry.Conifold.transportedNormalIso
+#check @ComplexGeometry.Conifold.transportedNormalMap_derivative
+#print axioms ComplexGeometry.Conifold.transportedNormalMap_derivative
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.ReducedAnalytic.LocallyExtendible
+#print axioms ComplexGeometry.ReducedAnalytic.LocallyExtendible
+#check @ComplexGeometry.ReducedAnalytic.sectionRing
+#print axioms ComplexGeometry.ReducedAnalytic.sectionRing
+#check @ComplexGeometry.ReducedAnalytic.restrict
+#print axioms ComplexGeometry.ReducedAnalytic.restrict
+#check @ComplexGeometry.ReducedAnalytic.presheaf
+#print axioms ComplexGeometry.ReducedAnalytic.presheaf
+#check @ComplexGeometry.ReducedAnalytic.presheaf_isSheaf
+#print axioms ComplexGeometry.ReducedAnalytic.presheaf_isSheaf
+#check @ComplexGeometry.ReducedAnalytic.sheaf
+#print axioms ComplexGeometry.ReducedAnalytic.sheaf
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction
+#check @ComplexGeometry.ReducedAnalytic.vanishingIdeal
+#print axioms ComplexGeometry.ReducedAnalytic.vanishingIdeal
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction_surjective
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction_surjective
+#check @ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv
+#print axioms ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv
+#check @ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv_mk
+#print axioms ComplexGeometry.ReducedAnalytic.stalkQuotientEquiv_mk
+#check @ComplexGeometry.ReducedAnalytic.ambientTrace
+#print axioms ComplexGeometry.ReducedAnalytic.ambientTrace
+#check @ComplexGeometry.ReducedAnalytic.ambientSectionRestriction
+#print axioms ComplexGeometry.ReducedAnalytic.ambientSectionRestriction
+#check @ComplexGeometry.ReducedAnalytic.ambientGermRestriction_germ
+#print axioms ComplexGeometry.ReducedAnalytic.ambientGermRestriction_germ
+#check @ComplexGeometry.ReducedAnalytic.vanishingIdeal_iff
+#print axioms ComplexGeometry.ReducedAnalytic.vanishingIdeal_iff
+#check @ComplexGeometry.ReducedAnalytic.evaluateStalk
+#print axioms ComplexGeometry.ReducedAnalytic.evaluateStalk
+#check @ComplexGeometry.ReducedAnalytic.evaluateStalk_germ
+#print axioms ComplexGeometry.ReducedAnalytic.evaluateStalk_germ
+#check @ComplexGeometry.ReducedAnalytic.localReducedStalk
+#print axioms ComplexGeometry.ReducedAnalytic.localReducedStalk
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.support
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.support
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.Space
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.Space
+#check @ComplexGeometry.ReducedAnalytic.zeroModelTopology
+#print axioms ComplexGeometry.ReducedAnalytic.zeroModelTopology
+#check @ComplexGeometry.ReducedAnalytic.locallyRingedSpace
+#print axioms ComplexGeometry.ReducedAnalytic.locallyRingedSpace
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.Space
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.Space
+#check @ComplexGeometry.ReducedAnalytic.evaluatedSubset
+#print axioms ComplexGeometry.ReducedAnalytic.evaluatedSubset
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.restrict
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.restrict
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.mk
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.mk
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.dimension
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.dimension
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.equations
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.equations
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.domain
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.domain
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.defining
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.defining
+#check @ComplexGeometry.ReducedAnalytic.ZeroModel.holomorphic
+#print axioms ComplexGeometry.ReducedAnalytic.ZeroModel.holomorphic
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.ringed
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.ringed
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedSpace.evaluate
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedSpace.evaluate
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.map
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.map
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedMap.evaluation
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedMap.evaluation
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.mk
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.mk
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.iso
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.iso
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_hom
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_hom
+#check @ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_inv
+#print axioms ComplexGeometry.ReducedAnalytic.EvaluatedIso.evaluation_inv
+#check @ComplexGeometry.ReducedAnalytic.Hol
+#print axioms ComplexGeometry.ReducedAnalytic.Hol
+#check @ComplexGeometry.ReducedAnalytic.pullback
+#print axioms ComplexGeometry.ReducedAnalytic.pullback
+#check @ComplexGeometry.ReducedAnalytic.Bihol
+#print axioms ComplexGeometry.ReducedAnalytic.Bihol
+#check @ComplexGeometry.ReducedAnalytic.hol_comp
+#print axioms ComplexGeometry.ReducedAnalytic.hol_comp
+#check @ComplexGeometry.ReducedAnalytic.pullback_comp
+#print axioms ComplexGeometry.ReducedAnalytic.pullback_comp
+#check @ComplexGeometry.ReducedAnalytic.hol_id
+#print axioms ComplexGeometry.ReducedAnalytic.hol_id
+#check @ComplexGeometry.ReducedAnalytic.pullback_id
+#print axioms ComplexGeometry.ReducedAnalytic.pullback_id
+#check @ComplexGeometry.ReducedAnalytic.manifoldEvaluated
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldEvaluated
+#check @ComplexGeometry.ReducedAnalytic.manifoldSheafComparison
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSheafComparison
+#check @ComplexGeometry.ReducedAnalytic.manifoldSheafComparison_base
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSheafComparison_base
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluated
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluated
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluatedIso
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluatedIso
+#check @ComplexGeometry.ReducedAnalytic.transportEvaluatedIso_base
+#print axioms ComplexGeometry.ReducedAnalytic.transportEvaluatedIso_base
+#check @ComplexGeometry.ReducedAnalytic.IsReducedAnalytic
+#print axioms ComplexGeometry.ReducedAnalytic.IsReducedAnalytic
+#check @ComplexGeometry.ReducedAnalytic.Smooth
+#print axioms ComplexGeometry.ReducedAnalytic.Smooth
+#check @ComplexGeometry.ReducedAnalytic.singularLocus
+#print axioms ComplexGeometry.ReducedAnalytic.singularLocus
+#check @ComplexGeometry.ReducedAnalytic.PointedGermIso
+#print axioms ComplexGeometry.ReducedAnalytic.PointedGermIso
+#check @ComplexGeometry.ReducedAnalytic.smoothTangent
+#print axioms ComplexGeometry.ReducedAnalytic.smoothTangent
+#check @ComplexGeometry.Conifold.Mat
+#print axioms ComplexGeometry.Conifold.Mat
+#check @ComplexGeometry.Conifold.Node
+#print axioms ComplexGeometry.Conifold.Node
+#check @ComplexGeometry.Conifold.nodeEvaluated
+#print axioms ComplexGeometry.Conifold.nodeEvaluated
+#check @ComplexGeometry.Conifold.node_isReducedAnalytic
+#print axioms ComplexGeometry.Conifold.node_isReducedAnalytic
+#check @ComplexGeometry.Conifold.ColumnIncidence
+#print axioms ComplexGeometry.Conifold.ColumnIncidence
+#check @ComplexGeometry.Conifold.columnIncidence_closed
+#print axioms ComplexGeometry.Conifold.columnIncidence_closed
+#check @ComplexGeometry.ReducedAnalytic.manifoldSectionRing
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSectionRing
+#check @ComplexGeometry.ReducedAnalytic.manifoldRestrict
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldRestrict
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubsetPresheaf
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubsetPresheaf
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubset
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubset
+#check @ComplexGeometry.ReducedAnalytic.manifoldSubset_evaluateGerm
+#print axioms ComplexGeometry.ReducedAnalytic.manifoldSubset_evaluateGerm
+#check @ComplexGeometry.Conifold.AmbientColumnIncidence
+#print axioms ComplexGeometry.Conifold.AmbientColumnIncidence
+#check @ComplexGeometry.Conifold.ambientIncidenceAtlas
+#print axioms ComplexGeometry.Conifold.ambientIncidenceAtlas
+#check @ComplexGeometry.Conifold.ambientIncidenceEvaluated
+#print axioms ComplexGeometry.Conifold.ambientIncidenceEvaluated
+#check @ComplexGeometry.Conifold.incidenceCarrierEquiv
+#print axioms ComplexGeometry.Conifold.incidenceCarrierEquiv
+#check @ComplexGeometry.Conifold.columnMatrix₀
+#print axioms ComplexGeometry.Conifold.columnMatrix₀
+#check @ComplexGeometry.Conifold.columnNorth
+#print axioms ComplexGeometry.Conifold.columnNorth
+#check @ComplexGeometry.Conifold.columnNorthOpen
+#print axioms ComplexGeometry.Conifold.columnNorthOpen
+#check @ComplexGeometry.Conifold.columnNorthIso
+#print axioms ComplexGeometry.Conifold.columnNorthIso
+#check @ComplexGeometry.Conifold.columnMatrix₁
+#print axioms ComplexGeometry.Conifold.columnMatrix₁
+#check @ComplexGeometry.Conifold.columnSouth
+#print axioms ComplexGeometry.Conifold.columnSouth
+#check @ComplexGeometry.Conifold.columnSouthOpen
+#print axioms ComplexGeometry.Conifold.columnSouthOpen
+#check @ComplexGeometry.Conifold.columnSouthIso
+#print axioms ComplexGeometry.Conifold.columnSouthIso
+#check @ComplexGeometry.Conifold.columnAtlas
+#print axioms ComplexGeometry.Conifold.columnAtlas
+#check @ComplexGeometry.Conifold.incidenceComparison
+#print axioms ComplexGeometry.Conifold.incidenceComparison
+#check @ComplexGeometry.Conifold.columnSheafComparison
+#print axioms ComplexGeometry.Conifold.columnSheafComparison
+#check @ComplexGeometry.Conifold.columnProjection
+#print axioms ComplexGeometry.Conifold.columnProjection
+#check @ComplexGeometry.Conifold.columnProjectionHol
+#print axioms ComplexGeometry.Conifold.columnProjectionHol
+#check @ComplexGeometry.Conifold.columnProjection_charts
+#print axioms ComplexGeometry.Conifold.columnProjection_charts
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.columnZero
+#print axioms ComplexGeometry.Conifold.columnZero
+#check @ComplexGeometry.Conifold.zeroFibreHomeomorph
+#print axioms ComplexGeometry.Conifold.zeroFibreHomeomorph
+#check @ComplexGeometry.Conifold.columnZero_holomorphic
+#print axioms ComplexGeometry.Conifold.columnZero_holomorphic
+#check @ComplexGeometry.Conifold.columnZeroReducedIso
+#print axioms ComplexGeometry.Conifold.columnZeroReducedIso
+#check @ComplexGeometry.Conifold.columnProjection_surjective
+#print axioms ComplexGeometry.Conifold.columnProjection_surjective
+#check @ComplexGeometry.Conifold.columnProjection_proper
+#print axioms ComplexGeometry.Conifold.columnProjection_proper
+#check @ComplexGeometry.Conifold.nodePuncture
+#print axioms ComplexGeometry.Conifold.nodePuncture
+#check @ComplexGeometry.Conifold.columnPuncture
+#print axioms ComplexGeometry.Conifold.columnPuncture
+#check @ComplexGeometry.Conifold.puncturedColumnInverse
+#print axioms ComplexGeometry.Conifold.puncturedColumnInverse
+#check @ComplexGeometry.Conifold.puncturedColumnIso
+#print axioms ComplexGeometry.Conifold.puncturedColumnIso
+#check @ComplexGeometry.Conifold.columnComplexSmallness
+#print axioms ComplexGeometry.Conifold.columnComplexSmallness
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.quadraticSubstitution
+#print axioms ComplexGeometry.Conifold.quadraticSubstitution
+#check @ComplexGeometry.Conifold.quadraticSubstitutionInv
+#print axioms ComplexGeometry.Conifold.quadraticSubstitutionInv
+#check @ComplexGeometry.Conifold.quadraticLinearEquiv
+#print axioms ComplexGeometry.Conifold.quadraticLinearEquiv
+#check @ComplexGeometry.Conifold.determinantSubstitution
+#print axioms ComplexGeometry.Conifold.determinantSubstitution
+#check @ComplexGeometry.Conifold.quadraticHypersurface
+#print axioms ComplexGeometry.Conifold.quadraticHypersurface
+#check @ComplexGeometry.Conifold.quadraticReducedIso
+#print axioms ComplexGeometry.Conifold.quadraticReducedIso
+#check @ComplexGeometry.Conifold.smoothNodeAwayZero
+#print axioms ComplexGeometry.Conifold.smoothNodeAwayZero
+#check @ComplexGeometry.Conifold.puncturedNodeAtlas
+#print axioms ComplexGeometry.Conifold.puncturedNodeAtlas
+#check @ComplexGeometry.Conifold.puncturedNodeSheaf
+#print axioms ComplexGeometry.Conifold.puncturedNodeSheaf
+#check @ComplexGeometry.Conifold.nodeZeroNotSmooth
+#print axioms ComplexGeometry.Conifold.nodeZeroNotSmooth
+#check @ComplexGeometry.Conifold.nodeSingularLocus
+#print axioms ComplexGeometry.Conifold.nodeSingularLocus
+#check @ComplexGeometry.Conifold.reducedOrdinaryNodePointed
+#print axioms ComplexGeometry.Conifold.reducedOrdinaryNodePointed
+#check @ComplexGeometry.Conifold.reducedOrdinaryNodeGerm
+#print axioms ComplexGeometry.Conifold.reducedOrdinaryNodeGerm
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.nodeHeight
+#print axioms ComplexGeometry.Conifold.nodeHeight
+#check @ComplexGeometry.Conifold.nodeHeightHol
+#print axioms ComplexGeometry.Conifold.nodeHeightHol
+#check @ComplexGeometry.Conifold.nodeHeight_otherProduct
+#print axioms ComplexGeometry.Conifold.nodeHeight_otherProduct
+#check @ComplexGeometry.Conifold.northHeight
+#print axioms ComplexGeometry.Conifold.northHeight
+#check @ComplexGeometry.Conifold.southHeight
+#print axioms ComplexGeometry.Conifold.southHeight
+#check @ComplexGeometry.Conifold.toricHeightSquare
+#print axioms ComplexGeometry.Conifold.toricHeightSquare
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.RowIncidence
+#print axioms ComplexGeometry.Conifold.RowIncidence
+#check @ComplexGeometry.Conifold.rowAtlas
+#print axioms ComplexGeometry.Conifold.rowAtlas
+#check @ComplexGeometry.Conifold.rowNorth
+#print axioms ComplexGeometry.Conifold.rowNorth
+#check @ComplexGeometry.Conifold.rowSouth
+#print axioms ComplexGeometry.Conifold.rowSouth
+#check @ComplexGeometry.Conifold.rowCharts
+#print axioms ComplexGeometry.Conifold.rowCharts
+#check @ComplexGeometry.Conifold.rowProjection
+#print axioms ComplexGeometry.Conifold.rowProjection
+#check @ComplexGeometry.Conifold.rowProjectionHol
+#print axioms ComplexGeometry.Conifold.rowProjectionHol
+#check @ComplexGeometry.Conifold.rowTotalSpaceComparison
+#print axioms ComplexGeometry.Conifold.rowTotalSpaceComparison
+#check @ComplexGeometry.Conifold.rowZero
+#print axioms ComplexGeometry.Conifold.rowZero
+#check @ComplexGeometry.Conifold.rowZeroFibreHomeomorph
+#print axioms ComplexGeometry.Conifold.rowZeroFibreHomeomorph
+#check @ComplexGeometry.Conifold.rowZero_holomorphic
+#print axioms ComplexGeometry.Conifold.rowZero_holomorphic
+#check @ComplexGeometry.Conifold.rowZeroReducedIso
+#print axioms ComplexGeometry.Conifold.rowZeroReducedIso
+#check @ComplexGeometry.Conifold.rowProjection_properSurjective
+#print axioms ComplexGeometry.Conifold.rowProjection_properSurjective
+#check @ComplexGeometry.Conifold.rowPuncture
+#print axioms ComplexGeometry.Conifold.rowPuncture
+#check @ComplexGeometry.Conifold.puncturedRowInverse
+#print axioms ComplexGeometry.Conifold.puncturedRowInverse
+#check @ComplexGeometry.Conifold.puncturedRowIso
+#print axioms ComplexGeometry.Conifold.puncturedRowIso
+#check @ComplexGeometry.Conifold.rowComplexSmallness
+#print axioms ComplexGeometry.Conifold.rowComplexSmallness
+#check @ComplexGeometry.Conifold.ProjectiveThree
+#print axioms ComplexGeometry.Conifold.ProjectiveThree
+#check @ComplexGeometry.Conifold.projectiveThreeChart
+#print axioms ComplexGeometry.Conifold.projectiveThreeChart
+#check @ComplexGeometry.Conifold.projectiveThreeAtlas
+#print axioms ComplexGeometry.Conifold.projectiveThreeAtlas
+#check @ComplexGeometry.Conifold.projectiveThreeAtlas_spec
+#print axioms ComplexGeometry.Conifold.projectiveThreeAtlas_spec
+#check @ComplexGeometry.Conifold.projectiveQuadricSet
+#print axioms ComplexGeometry.Conifold.projectiveQuadricSet
+#check @ComplexGeometry.Conifold.ProjectiveQuadric
+#print axioms ComplexGeometry.Conifold.ProjectiveQuadric
+#check @ComplexGeometry.Conifold.projectiveQuadricEvaluated
+#print axioms ComplexGeometry.Conifold.projectiveQuadricEvaluated
+#check @ComplexGeometry.Conifold.lineProductAtlas
+#print axioms ComplexGeometry.Conifold.lineProductAtlas
+#check @ComplexGeometry.Conifold.projectiveMatrix
+#print axioms ComplexGeometry.Conifold.projectiveMatrix
+#check @ComplexGeometry.Conifold.segre
+#print axioms ComplexGeometry.Conifold.segre
+#check @ComplexGeometry.Conifold.segreIso
+#print axioms ComplexGeometry.Conifold.segreIso
+#check @ComplexGeometry.Conifold.segreInverse_ordered
+#print axioms ComplexGeometry.Conifold.segreInverse_ordered
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.puncturedFlop
+#print axioms ComplexGeometry.Conifold.puncturedFlop
+#check @ComplexGeometry.Conifold.puncturedFlopHol
+#print axioms ComplexGeometry.Conifold.puncturedFlopHol
+#check @ComplexGeometry.Conifold.flopOverIdentity
+#print axioms ComplexGeometry.Conifold.flopOverIdentity
+#check @ComplexGeometry.Conifold.noContinuousFlopExtension
+#print axioms ComplexGeometry.Conifold.noContinuousFlopExtension
+#check @ComplexGeometry.Conifold.basedTranspose
+#print axioms ComplexGeometry.Conifold.basedTranspose
+#check @ComplexGeometry.Conifold.basedTranspose_biholomorphic
+#print axioms ComplexGeometry.Conifold.basedTranspose_biholomorphic
+#check @ComplexGeometry.Conifold.transposeProjectionSquare
+#print axioms ComplexGeometry.Conifold.transposeProjectionSquare
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.lineProjector
+#print axioms ComplexGeometry.Conifold.lineProjector
+#check @ComplexGeometry.Conifold.RankOneProjector
+#print axioms ComplexGeometry.Conifold.RankOneProjector
+#check @ComplexGeometry.Conifold.hermitianProjector
+#print axioms ComplexGeometry.Conifold.hermitianProjector
+#check @ComplexGeometry.Conifold.hermitianProjector_formula
+#print axioms ComplexGeometry.Conifold.hermitianProjector_formula
+#check @ComplexGeometry.Conifold.projectorLine
+#print axioms ComplexGeometry.Conifold.projectorLine
+#check @ComplexGeometry.Conifold.projectorLine_coordinates
+#print axioms ComplexGeometry.Conifold.projectorLine_coordinates
+#check @ComplexGeometry.Conifold.RealAtlas
+#print axioms ComplexGeometry.Conifold.RealAtlas
+#check @ComplexGeometry.Conifold.projectorRealAtlas
+#print axioms ComplexGeometry.Conifold.projectorRealAtlas
+#check @ComplexGeometry.Conifold.projectorNorth
+#print axioms ComplexGeometry.Conifold.projectorNorth
+#check @ComplexGeometry.Conifold.projectorSouth
+#print axioms ComplexGeometry.Conifold.projectorSouth
+#check @ComplexGeometry.Conifold.projectorAtlas_coordinates
+#print axioms ComplexGeometry.Conifold.projectorAtlas_coordinates
+#check @ComplexGeometry.Conifold.RealAtlas.mk
+#print axioms ComplexGeometry.Conifold.RealAtlas.mk
+#check @ComplexGeometry.Conifold.RealAtlas.charts
+#print axioms ComplexGeometry.Conifold.RealAtlas.charts
+#check @ComplexGeometry.Conifold.RealAtlas.smooth
+#print axioms ComplexGeometry.Conifold.RealAtlas.smooth
+#check @ComplexGeometry.Conifold.projectorLine_smooth
+#print axioms ComplexGeometry.Conifold.projectorLine_smooth
+#check @ComplexGeometry.Conifold.projectorDiffeomorph
+#print axioms ComplexGeometry.Conifold.projectorDiffeomorph
+#check @ComplexGeometry.Conifold.hermitianIncidence_iff
+#print axioms ComplexGeometry.Conifold.hermitianIncidence_iff
+#check @ComplexGeometry.Conifold.HermitianIncidence
+#print axioms ComplexGeometry.Conifold.HermitianIncidence
+#check @ComplexGeometry.Conifold.hermitianIncidenceAtlas
+#print axioms ComplexGeometry.Conifold.hermitianIncidenceAtlas
+#check @ComplexGeometry.Conifold.hermitianNorth
+#print axioms ComplexGeometry.Conifold.hermitianNorth
+#check @ComplexGeometry.Conifold.hermitianSouth
+#print axioms ComplexGeometry.Conifold.hermitianSouth
+#check @ComplexGeometry.Conifold.hermitianIncidence_coordinates
+#print axioms ComplexGeometry.Conifold.hermitianIncidence_coordinates
+#check @ComplexGeometry.Conifold.hermitianIncidenceDiffeomorph
+#print axioms ComplexGeometry.Conifold.hermitianIncidenceDiffeomorph
+#check @ComplexGeometry.Conifold.hermitianProjectionSquare
+#print axioms ComplexGeometry.Conifold.hermitianProjectionSquare
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.outer
+#print axioms ComplexGeometry.Conifold.outer
+#check @ComplexGeometry.Conifold.hermitianNorm
+#print axioms ComplexGeometry.Conifold.hermitianNorm
+#check @ComplexGeometry.Conifold.outer_frobeniusNorm
+#print axioms ComplexGeometry.Conifold.outer_frobeniusNorm
+#check @ComplexGeometry.Conifold.RModel
+#print axioms ComplexGeometry.Conifold.RModel
+#check @ComplexGeometry.Conifold.Link
+#print axioms ComplexGeometry.Conifold.Link
+#check @ComplexGeometry.Conifold.linkAtlas
+#print axioms ComplexGeometry.Conifold.linkAtlas
+#check @ComplexGeometry.Conifold.linkInclusion
+#print axioms ComplexGeometry.Conifold.linkInclusion
+#check @ComplexGeometry.Conifold.link_regularLevel
+#print axioms ComplexGeometry.Conifold.link_regularLevel
+#check @ComplexGeometry.Conifold.UnitVector
+#print axioms ComplexGeometry.Conifold.UnitVector
+#check @ComplexGeometry.Conifold.oppositeWeightSetoid
+#print axioms ComplexGeometry.Conifold.oppositeWeightSetoid
+#check @ComplexGeometry.Conifold.SpinorQuotient
+#print axioms ComplexGeometry.Conifold.SpinorQuotient
+#check @ComplexGeometry.Conifold.spinorQuotientAtlas
+#print axioms ComplexGeometry.Conifold.spinorQuotientAtlas
+#check @ComplexGeometry.Conifold.PositiveSlice
+#print axioms ComplexGeometry.Conifold.PositiveSlice
+#check @ComplexGeometry.Conifold.positiveSliceAtlas
+#print axioms ComplexGeometry.Conifold.positiveSliceAtlas
+#check @ComplexGeometry.Conifold.sliceInclusion
+#print axioms ComplexGeometry.Conifold.sliceInclusion
+#check @ComplexGeometry.Conifold.sliceOpen
+#print axioms ComplexGeometry.Conifold.sliceOpen
+#check @ComplexGeometry.Conifold.sliceDiffeomorph
+#print axioms ComplexGeometry.Conifold.sliceDiffeomorph
+#check @ComplexGeometry.Conifold.sliceCover
+#print axioms ComplexGeometry.Conifold.sliceCover
+#check @ComplexGeometry.Conifold.positiveSliceSmoothCoordinates
+#print axioms ComplexGeometry.Conifold.positiveSliceSmoothCoordinates
+#check @ComplexGeometry.Conifold.normalizedFactor
+#print axioms ComplexGeometry.Conifold.normalizedFactor
+#check @ComplexGeometry.Conifold.linkFactorization
+#print axioms ComplexGeometry.Conifold.linkFactorization
+#check @ComplexGeometry.Conifold.qi
+#print axioms ComplexGeometry.Conifold.qi
+#check @ComplexGeometry.Conifold.qj
+#print axioms ComplexGeometry.Conifold.qj
+#check @ComplexGeometry.Conifold.leftQuaternion
+#print axioms ComplexGeometry.Conifold.leftQuaternion
+#check @ComplexGeometry.Conifold.rightQuaternion
+#print axioms ComplexGeometry.Conifold.rightQuaternion
+#check @ComplexGeometry.Conifold.ImaginaryUnit
+#print axioms ComplexGeometry.Conifold.ImaginaryUnit
+#check @ComplexGeometry.Conifold.QuaternionUnit
+#print axioms ComplexGeometry.Conifold.QuaternionUnit
+#check @ComplexGeometry.Conifold.imaginaryUnitAtlas
+#print axioms ComplexGeometry.Conifold.imaginaryUnitAtlas
+#check @ComplexGeometry.Conifold.quaternionUnitAtlas
+#print axioms ComplexGeometry.Conifold.quaternionUnitAtlas
+#check @ComplexGeometry.Conifold.sphereProductAtlas
+#print axioms ComplexGeometry.Conifold.sphereProductAtlas
+#check @ComplexGeometry.Conifold.sphereTwoCoordinateHomeomorph
+#print axioms ComplexGeometry.Conifold.sphereTwoCoordinateHomeomorph
+#check @ComplexGeometry.Conifold.sphereThreeCoordinateHomeomorph
+#print axioms ComplexGeometry.Conifold.sphereThreeCoordinateHomeomorph
+#check @ComplexGeometry.Conifold.quaternionSphereAtlases_spec
+#print axioms ComplexGeometry.Conifold.quaternionSphereAtlases_spec
+#check @ComplexGeometry.Conifold.quaternionLink
+#print axioms ComplexGeometry.Conifold.quaternionLink
+#check @ComplexGeometry.Conifold.quaternionLink_spec
+#print axioms ComplexGeometry.Conifold.quaternionLink_spec
+#check @ComplexGeometry.Conifold.hopfLiftPlus
+#print axioms ComplexGeometry.Conifold.hopfLiftPlus
+#check @ComplexGeometry.Conifold.hopfLiftMinus
+#print axioms ComplexGeometry.Conifold.hopfLiftMinus
+#check @ComplexGeometry.Conifold.quaternionPair
+#print axioms ComplexGeometry.Conifold.quaternionPair
+#check @ComplexGeometry.Conifold.quaternionLinkInverse
+#print axioms ComplexGeometry.Conifold.quaternionLinkInverse
+#check @ComplexGeometry.Conifold.quaternionLinkInverse_spec
+#print axioms ComplexGeometry.Conifold.quaternionLinkInverse_spec
+#check @ComplexGeometry.Conifold.linkSphereProduct
+#print axioms ComplexGeometry.Conifold.linkSphereProduct
+/-! ## `Lib.Geometry.Complex.Conifold.LocalModel` -/
+#check @ComplexGeometry.Conifold.Incidence
+#print axioms ComplexGeometry.Conifold.Incidence
+#check @ComplexGeometry.Conifold.incidenceTopology
+#print axioms ComplexGeometry.Conifold.incidenceTopology
+#check @ComplexGeometry.Conifold.incidenceAtlas
+#print axioms ComplexGeometry.Conifold.incidenceAtlas
+#check @ComplexGeometry.Conifold.incidenceProjection
+#print axioms ComplexGeometry.Conifold.incidenceProjection
+#check @ComplexGeometry.Conifold.incidenceLine
+#print axioms ComplexGeometry.Conifold.incidenceLine
+#check @ComplexGeometry.Conifold.incidenceNorm
+#print axioms ComplexGeometry.Conifold.incidenceNorm
+#check @ComplexGeometry.Conifold.scaleIncidence
+#print axioms ComplexGeometry.Conifold.scaleIncidence
+#check @ComplexGeometry.Conifold.incidenceInverse
+#print axioms ComplexGeometry.Conifold.incidenceInverse
+#check @ComplexGeometry.Conifold.nodeBall
+#print axioms ComplexGeometry.Conifold.nodeBall
+#check @ComplexGeometry.Conifold.openDisc
+#print axioms ComplexGeometry.Conifold.openDisc
+#check @ComplexGeometry.Conifold.openDiscAtlas
+#print axioms ComplexGeometry.Conifold.openDiscAtlas
+#check @ComplexGeometry.Conifold.closedDisc
+#print axioms ComplexGeometry.Conifold.closedDisc
+#check @ComplexGeometry.Conifold.discBoundary
+#print axioms ComplexGeometry.Conifold.discBoundary
+#check @ComplexGeometry.Conifold.closedDiscCharts
+#print axioms ComplexGeometry.Conifold.closedDiscCharts
+#check @ComplexGeometry.Conifold.discBoundaryAtlas
+#print axioms ComplexGeometry.Conifold.discBoundaryAtlas
+#check @ComplexGeometry.Conifold.tautologicalIncidenceHomeomorph
+#print axioms ComplexGeometry.Conifold.tautologicalIncidenceHomeomorph
+#check @ComplexGeometry.Conifold.closedDisc_structure
+#print axioms ComplexGeometry.Conifold.closedDisc_structure
+#check @ComplexGeometry.Conifold.closedDisc_compact
+#print axioms ComplexGeometry.Conifold.closedDisc_compact
+#check @ComplexGeometry.Conifold.boundaryLink
+#print axioms ComplexGeometry.Conifold.boundaryLink
+#check @ComplexGeometry.Conifold.radialAnnulus
+#print axioms ComplexGeometry.Conifold.radialAnnulus
+#check @ComplexGeometry.Conifold.radialCollar
+#print axioms ComplexGeometry.Conifold.radialCollar
+#check @ComplexGeometry.Conifold.nodeAnnulus
+#print axioms ComplexGeometry.Conifold.nodeAnnulus
+#check @ComplexGeometry.Conifold.annularProjectionIso
+#print axioms ComplexGeometry.Conifold.annularProjectionIso
+#check @ComplexGeometry.Conifold.properMetricShrinking
+#print axioms ComplexGeometry.Conifold.properMetricShrinking
+#check @ComplexGeometry.Conifold.exists_closedBall_preimage_subset
+#print axioms ComplexGeometry.Conifold.exists_closedBall_preimage_subset
+/-! ## `Lib.Topology.Covering.CompactOrbitNeighborhood` -/
+#check @exists_compactOrbitNeighborhood
+#print axioms exists_compactOrbitNeighborhood
+/-! ## `Lib.Topology.Covering.CompactOrbitNeighborhood` -/
+#check @orbitMap_saturation
+#print axioms orbitMap_saturation
+#check @orbitMap_isOpen
+#print axioms orbitMap_isOpen
+/-! ## `Lib.Geometry.Complex.CompactOrbitSheet` -/
+#check @ComplexGeometry.compactOrbitSheet_biholomorphic
+#print axioms ComplexGeometry.compactOrbitSheet_biholomorphic
+/-! ## `Lib.Geometry.Complex.Toric.OrbitStrata` -/
+#check @ComplexGeometry.Conifold.FanCone
+#print axioms ComplexGeometry.Conifold.FanCone
+#check @ComplexGeometry.Conifold.coneOfIndex
+#print axioms ComplexGeometry.Conifold.coneOfIndex
+#check @ComplexGeometry.Conifold.coneOfIndex_injective
+#print axioms ComplexGeometry.Conifold.coneOfIndex_injective
+#check @ComplexGeometry.Conifold.orbitLabel
+#print axioms ComplexGeometry.Conifold.orbitLabel
+#check @ComplexGeometry.Conifold.zeroCoordinateFace
+#print axioms ComplexGeometry.Conifold.zeroCoordinateFace
+#check @ComplexGeometry.Conifold.orbitLabel_descends
+#print axioms ComplexGeometry.Conifold.orbitLabel_descends
+#check @ComplexGeometry.Conifold.orbitLabel_chart
+#print axioms ComplexGeometry.Conifold.orbitLabel_chart
+#check @ComplexGeometry.Conifold.orbitStratum
+#print axioms ComplexGeometry.Conifold.orbitStratum
+#check @ComplexGeometry.Conifold.torusScale
+#print axioms ComplexGeometry.Conifold.torusScale
+#check @ComplexGeometry.Conifold.torusScale_chart
+#print axioms ComplexGeometry.Conifold.torusScale_chart
+#check @ComplexGeometry.Conifold.orbitStratum_singleOrbit
+#print axioms ComplexGeometry.Conifold.orbitStratum_singleOrbit
+#check @ComplexGeometry.Conifold.orbitStratum_closure
+#print axioms ComplexGeometry.Conifold.orbitStratum_closure
+#check @ComplexGeometry.Conifold.commonEdge
+#print axioms ComplexGeometry.Conifold.commonEdge
+#check @ComplexGeometry.Conifold.commonEdgeClosure
+#print axioms ComplexGeometry.Conifold.commonEdgeClosure
+#check @ComplexGeometry.Conifold.orbitClosures_intersect
+#print axioms ComplexGeometry.Conifold.orbitClosures_intersect
+/-! ## `Lib.Geometry.Complex.Toric.OrbitStrata` -/
+#check @ComplexGeometry.correctedChartAction_zero_iff
+#print axioms ComplexGeometry.correctedChartAction_zero_iff
+#check @ComplexGeometry.Conifold.correctedAction_label
+#print axioms ComplexGeometry.Conifold.correctedAction_label
+#check @ComplexGeometry.Conifold.correctedAction_orbitClosure
+#print axioms ComplexGeometry.Conifold.correctedAction_orbitClosure
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.Neighborhood
+#print axioms ComplexGeometry.Conifold.Neighborhood
+#check @ComplexGeometry.Conifold.Neighborhood.section
+#print axioms ComplexGeometry.Conifold.Neighborhood.section
+#check @ComplexGeometry.Conifold.Neighborhood.curve
+#print axioms ComplexGeometry.Conifold.Neighborhood.curve
+#check @ComplexGeometry.Conifold.Neighborhood.collapseRel
+#print axioms ComplexGeometry.Conifold.Neighborhood.collapseRel
+#check @ComplexGeometry.Conifold.Collapse
+#print axioms ComplexGeometry.Conifold.Collapse
+#check @ComplexGeometry.Conifold.collapse
+#print axioms ComplexGeometry.Conifold.collapse
+#check @ComplexGeometry.Conifold.collapsedPoint
+#print axioms ComplexGeometry.Conifold.collapsedPoint
+#check @ComplexGeometry.Conifold.collapse_equations
+#print axioms ComplexGeometry.Conifold.collapse_equations
+#check @ComplexGeometry.Conifold.Neighborhood.mk
+#print axioms ComplexGeometry.Conifold.Neighborhood.mk
+#check @ComplexGeometry.Conifold.Neighborhood.atlas
+#print axioms ComplexGeometry.Conifold.Neighborhood.atlas
+#check @ComplexGeometry.Conifold.Neighborhood.dimension
+#print axioms ComplexGeometry.Conifold.Neighborhood.dimension
+#check @ComplexGeometry.Conifold.Neighborhood.radius
+#print axioms ComplexGeometry.Conifold.Neighborhood.radius
+#check @ComplexGeometry.Conifold.Neighborhood.positive
+#print axioms ComplexGeometry.Conifold.Neighborhood.positive
+#check @ComplexGeometry.Conifold.Neighborhood.j
+#print axioms ComplexGeometry.Conifold.Neighborhood.j
+#check @ComplexGeometry.Conifold.Neighborhood.embedding
+#print axioms ComplexGeometry.Conifold.Neighborhood.embedding
+#check @ComplexGeometry.Conifold.Neighborhood.holomorphic
+#print axioms ComplexGeometry.Conifold.Neighborhood.holomorphic
+#check @ComplexGeometry.Conifold.collapse_closed
+#print axioms ComplexGeometry.Conifold.collapse_closed
+#check @ComplexGeometry.Conifold.collapse_hausdorff
+#print axioms ComplexGeometry.Conifold.collapse_hausdorff
+#check @ComplexGeometry.Conifold.exterior
+#print axioms ComplexGeometry.Conifold.exterior
+#check @ComplexGeometry.Conifold.collapseExterior
+#print axioms ComplexGeometry.Conifold.collapseExterior
+#check @ComplexGeometry.Conifold.exteriorHomeomorph
+#print axioms ComplexGeometry.Conifold.exteriorHomeomorph
+#check @ComplexGeometry.Conifold.exteriorHomeomorph_value
+#print axioms ComplexGeometry.Conifold.exteriorHomeomorph_value
+#check @ComplexGeometry.Conifold.nodeChartDomain
+#print axioms ComplexGeometry.Conifold.nodeChartDomain
+#check @ComplexGeometry.Conifold.collapseNodeChart
+#print axioms ComplexGeometry.Conifold.collapseNodeChart
+#check @ComplexGeometry.Conifold.collapseNodeChart_value
+#print axioms ComplexGeometry.Conifold.collapseNodeChart_value
+#check @ComplexGeometry.Conifold.collapseTransition
+#print axioms ComplexGeometry.Conifold.collapseTransition
+#check @ComplexGeometry.Conifold.collapse_secondCountable
+#print axioms ComplexGeometry.Conifold.collapse_secondCountable
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.collapseNodeOpen
+#print axioms ComplexGeometry.Conifold.collapseNodeOpen
+#check @ComplexGeometry.Conifold.collapseExteriorOpen
+#print axioms ComplexGeometry.Conifold.collapseExteriorOpen
+#check @ComplexGeometry.Conifold.collapseSectionRing
+#print axioms ComplexGeometry.Conifold.collapseSectionRing
+#check @ComplexGeometry.Conifold.collapseRestriction
+#print axioms ComplexGeometry.Conifold.collapseRestriction
+#check @ComplexGeometry.Conifold.collapsePresheaf
+#print axioms ComplexGeometry.Conifold.collapsePresheaf
+#check @ComplexGeometry.Conifold.collapsePresheaf_isSheaf
+#print axioms ComplexGeometry.Conifold.collapsePresheaf_isSheaf
+#check @ComplexGeometry.Conifold.collapseSectionValue
+#print axioms ComplexGeometry.Conifold.collapseSectionValue
+#check @ComplexGeometry.Conifold.collapseEvaluation
+#print axioms ComplexGeometry.Conifold.collapseEvaluation
+#check @ComplexGeometry.Conifold.collapseEvaluation_germ
+#print axioms ComplexGeometry.Conifold.collapseEvaluation_germ
+#check @ComplexGeometry.Conifold.collapseEvaluated
+#print axioms ComplexGeometry.Conifold.collapseEvaluated
+#check @ComplexGeometry.Conifold.collapseNodeIso
+#print axioms ComplexGeometry.Conifold.collapseNodeIso
+#check @ComplexGeometry.Conifold.collapseNodeIso_base
+#print axioms ComplexGeometry.Conifold.collapseNodeIso_base
+#check @ComplexGeometry.Conifold.collapseExteriorIso
+#print axioms ComplexGeometry.Conifold.collapseExteriorIso
+#check @ComplexGeometry.Conifold.collapseExteriorIso_base
+#print axioms ComplexGeometry.Conifold.collapseExteriorIso_base
+#check @ComplexGeometry.Conifold.collapse_reducedAnalytic
+#print axioms ComplexGeometry.Conifold.collapse_reducedAnalytic
+#check @ComplexGeometry.Conifold.collapseHolomorphic
+#print axioms ComplexGeometry.Conifold.collapseHolomorphic
+#check @ComplexGeometry.Conifold.collapseHolomorphic_base
+#print axioms ComplexGeometry.Conifold.collapseHolomorphic_base
+#check @ComplexGeometry.Conifold.collapse_proper
+#print axioms ComplexGeometry.Conifold.collapse_proper
+#check @ComplexGeometry.Conifold.collapse_singular
+#print axioms ComplexGeometry.Conifold.collapse_singular
+#check @ComplexGeometry.Conifold.AlternativeCollapse
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse
+#check @ComplexGeometry.Conifold.collapseUniqueIso
+#print axioms ComplexGeometry.Conifold.collapseUniqueIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.mk
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.mk
+#check @ComplexGeometry.Conifold.AlternativeCollapse.c
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.c
+#check @ComplexGeometry.Conifold.AlternativeCollapse.quotient
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.quotient
+#check @ComplexGeometry.Conifold.AlternativeCollapse.fibres
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.fibres
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeRegion
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeRegion
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorRegion
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorRegion
+#check @ComplexGeometry.Conifold.AlternativeCollapse.cover
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.cover
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeIso
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorIso
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorIso
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodePreimage
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodePreimage
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorPreimage
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorPreimage
+#check @ComplexGeometry.Conifold.AlternativeCollapse.nodeValue
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.nodeValue
+#check @ComplexGeometry.Conifold.AlternativeCollapse.exteriorValue
+#print axioms ComplexGeometry.Conifold.AlternativeCollapse.exteriorValue
+#check @ComplexGeometry.Conifold.collapse_compact
+#print axioms ComplexGeometry.Conifold.collapse_compact
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.Radii
+#print axioms ComplexGeometry.Conifold.Radii
+#check @ComplexGeometry.Conifold.Neighborhood.openImage
+#print axioms ComplexGeometry.Conifold.Neighborhood.openImage
+#check @ComplexGeometry.Conifold.Neighborhood.closedImage
+#print axioms ComplexGeometry.Conifold.Neighborhood.closedImage
+#check @ComplexGeometry.Conifold.compactExterior
+#print axioms ComplexGeometry.Conifold.compactExterior
+#check @ComplexGeometry.Conifold.annularExterior
+#print axioms ComplexGeometry.Conifold.annularExterior
+#check @ComplexGeometry.Conifold.compactExteriorCharts
+#print axioms ComplexGeometry.Conifold.compactExteriorCharts
+#check @ComplexGeometry.Conifold.compactExterior_manifold
+#print axioms ComplexGeometry.Conifold.compactExterior_manifold
+#check @ComplexGeometry.Conifold.Radii.mk
+#print axioms ComplexGeometry.Conifold.Radii.mk
+#check @ComplexGeometry.Conifold.Radii.a
+#print axioms ComplexGeometry.Conifold.Radii.a
+#check @ComplexGeometry.Conifold.Radii.r
+#print axioms ComplexGeometry.Conifold.Radii.r
+#check @ComplexGeometry.Conifold.Radii.b
+#print axioms ComplexGeometry.Conifold.Radii.b
+#check @ComplexGeometry.Conifold.Radii.positive
+#print axioms ComplexGeometry.Conifold.Radii.positive
+#check @ComplexGeometry.Conifold.Radii.a_r
+#print axioms ComplexGeometry.Conifold.Radii.a_r
+#check @ComplexGeometry.Conifold.Radii.r_b
+#print axioms ComplexGeometry.Conifold.Radii.r_b
+#check @ComplexGeometry.Conifold.Radii.b_ε
+#print axioms ComplexGeometry.Conifold.Radii.b_ε
+#check @ComplexGeometry.Conifold.compactExterior_compact
+#print axioms ComplexGeometry.Conifold.compactExterior_compact
+#check @ComplexGeometry.Conifold.exteriorCollar
+#print axioms ComplexGeometry.Conifold.exteriorCollar
+#check @ComplexGeometry.Conifold.exteriorCollarCharts
+#print axioms ComplexGeometry.Conifold.exteriorCollarCharts
+#check @ComplexGeometry.Conifold.exteriorCollar_spec
+#print axioms ComplexGeometry.Conifold.exteriorCollar_spec
+#check @ComplexGeometry.Conifold.attachingImage
+#print axioms ComplexGeometry.Conifold.attachingImage
+#check @ComplexGeometry.Conifold.attachingMap
+#print axioms ComplexGeometry.Conifold.attachingMap
+#check @ComplexGeometry.Conifold.attachingIso
+#print axioms ComplexGeometry.Conifold.attachingIso
+#check @ComplexGeometry.Conifold.attachingIso_base
+#print axioms ComplexGeometry.Conifold.attachingIso_base
+#check @ComplexGeometry.Conifold.annularLeft
+#print axioms ComplexGeometry.Conifold.annularLeft
+#check @ComplexGeometry.Conifold.annularRight
+#print axioms ComplexGeometry.Conifold.annularRight
+#check @ComplexGeometry.Conifold.AnnularFilling
+#print axioms ComplexGeometry.Conifold.AnnularFilling
+#check @ComplexGeometry.Conifold.annularInl
+#print axioms ComplexGeometry.Conifold.annularInl
+#check @ComplexGeometry.Conifold.annularInr
+#print axioms ComplexGeometry.Conifold.annularInr
+#check @ComplexGeometry.Conifold.originalReconstruction
+#print axioms ComplexGeometry.Conifold.originalReconstruction
+#check @ComplexGeometry.Conifold.originalAnnularAtlas
+#print axioms ComplexGeometry.Conifold.originalAnnularAtlas
+#check @ComplexGeometry.Conifold.originalReconstruction_spec
+#print axioms ComplexGeometry.Conifold.originalReconstruction_spec
+#check @ComplexGeometry.Conifold.annularNodeLeft
+#print axioms ComplexGeometry.Conifold.annularNodeLeft
+#check @ComplexGeometry.Conifold.annularNodeRight
+#print axioms ComplexGeometry.Conifold.annularNodeRight
+#check @ComplexGeometry.Conifold.AnnularNode
+#print axioms ComplexGeometry.Conifold.AnnularNode
+#check @ComplexGeometry.Conifold.annularNodeInl
+#print axioms ComplexGeometry.Conifold.annularNodeInl
+#check @ComplexGeometry.Conifold.annularNodeInr
+#print axioms ComplexGeometry.Conifold.annularNodeInr
+#check @ComplexGeometry.Conifold.nodeReconstruction
+#print axioms ComplexGeometry.Conifold.nodeReconstruction
+#check @ComplexGeometry.Conifold.annularNodeEvaluated
+#print axioms ComplexGeometry.Conifold.annularNodeEvaluated
+#check @ComplexGeometry.Conifold.nodeReconstructionIso
+#print axioms ComplexGeometry.Conifold.nodeReconstructionIso
+#check @ComplexGeometry.Conifold.nodeReconstruction_spec
+#print axioms ComplexGeometry.Conifold.nodeReconstruction_spec
+#check @ComplexGeometry.Conifold.annularCollapse
+#print axioms ComplexGeometry.Conifold.annularCollapse
+#check @ComplexGeometry.Conifold.annularCollapse_square
+#print axioms ComplexGeometry.Conifold.annularCollapse_square
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.puncturedRowDisc
+#print axioms ComplexGeometry.Conifold.puncturedRowDisc
+#check @ComplexGeometry.Conifold.oppositeAttach
+#print axioms ComplexGeometry.Conifold.oppositeAttach
+#check @ComplexGeometry.Conifold.oppositeInclude
+#print axioms ComplexGeometry.Conifold.oppositeInclude
+#check @ComplexGeometry.Conifold.oppositeGraph_closed
+#print axioms ComplexGeometry.Conifold.oppositeGraph_closed
+#check @ComplexGeometry.Conifold.Opposite
+#print axioms ComplexGeometry.Conifold.Opposite
+#check @ComplexGeometry.Conifold.oppositeInl
+#print axioms ComplexGeometry.Conifold.oppositeInl
+#check @ComplexGeometry.Conifold.oppositeInr
+#print axioms ComplexGeometry.Conifold.oppositeInr
+#check @ComplexGeometry.Conifold.oppositeAtlas
+#print axioms ComplexGeometry.Conifold.oppositeAtlas
+#check @ComplexGeometry.Conifold.opposite_structure
+#print axioms ComplexGeometry.Conifold.opposite_structure
+#check @ComplexGeometry.Conifold.oppositeCollapse
+#print axioms ComplexGeometry.Conifold.oppositeCollapse
+#check @ComplexGeometry.Conifold.oppositeCollapseHolomorphic
+#print axioms ComplexGeometry.Conifold.oppositeCollapseHolomorphic
+#check @ComplexGeometry.Conifold.oppositeCollapse_spec
+#print axioms ComplexGeometry.Conifold.oppositeCollapse_spec
+#check @ComplexGeometry.Conifold.oppositeCollapse_proper
+#print axioms ComplexGeometry.Conifold.oppositeCollapse_proper
+#check @ComplexGeometry.Conifold.opposite_compact
+#print axioms ComplexGeometry.Conifold.opposite_compact
+#check @ComplexGeometry.Conifold.oppositeReconstruction
+#print axioms ComplexGeometry.Conifold.oppositeReconstruction
+#check @ComplexGeometry.Conifold.oppositeAnnularAtlas
+#print axioms ComplexGeometry.Conifold.oppositeAnnularAtlas
+#check @ComplexGeometry.Conifold.annularOppositeCollapse
+#print axioms ComplexGeometry.Conifold.annularOppositeCollapse
+#check @ComplexGeometry.Conifold.oppositeReconstruction_spec
+#print axioms ComplexGeometry.Conifold.oppositeReconstruction_spec
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.BaseData
+#print axioms ComplexGeometry.Conifold.BaseData
+#check @ComplexGeometry.Conifold.collapsedBase
+#print axioms ComplexGeometry.Conifold.collapsedBase
+#check @ComplexGeometry.Conifold.collapsedBase_local
+#print axioms ComplexGeometry.Conifold.collapsedBase_local
+#check @ComplexGeometry.Conifold.BaseData.mk
+#print axioms ComplexGeometry.Conifold.BaseData.mk
+#check @ComplexGeometry.Conifold.BaseData.atlas
+#print axioms ComplexGeometry.Conifold.BaseData.atlas
+#check @ComplexGeometry.Conifold.BaseData.domain
+#print axioms ComplexGeometry.Conifold.BaseData.domain
+#check @ComplexGeometry.Conifold.BaseData.range
+#print axioms ComplexGeometry.Conifold.BaseData.range
+#check @ComplexGeometry.Conifold.BaseData.q
+#print axioms ComplexGeometry.Conifold.BaseData.q
+#check @ComplexGeometry.Conifold.BaseData.biholomorphic
+#print axioms ComplexGeometry.Conifold.BaseData.biholomorphic
+#check @ComplexGeometry.Conifold.BaseData.p
+#print axioms ComplexGeometry.Conifold.BaseData.p
+#check @ComplexGeometry.Conifold.BaseData.holomorphic
+#print axioms ComplexGeometry.Conifold.BaseData.holomorphic
+#check @ComplexGeometry.Conifold.BaseData.heightRange
+#print axioms ComplexGeometry.Conifold.BaseData.heightRange
+#check @ComplexGeometry.Conifold.BaseData.localValue
+#print axioms ComplexGeometry.Conifold.BaseData.localValue
+#check @ComplexGeometry.Conifold.collapsedBase_square
+#print axioms ComplexGeometry.Conifold.collapsedBase_square
+#check @ComplexGeometry.Conifold.oppositeBase
+#print axioms ComplexGeometry.Conifold.oppositeBase
+#check @ComplexGeometry.Conifold.annularOppositeBase
+#print axioms ComplexGeometry.Conifold.annularOppositeBase
+#check @ComplexGeometry.Conifold.oppositeBase_spec
+#print axioms ComplexGeometry.Conifold.oppositeBase_spec
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv
+#check @ComplexGeometry.Conifold.attaching_natural
+#print axioms ComplexGeometry.Conifold.attaching_natural
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.mk
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.mk
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.f
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.f
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.holomorphic
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.holomorphic
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.node
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.node
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.column
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.column
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.row
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.row
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.column_holomorphic
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.column_holomorphic
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.row_holomorphic
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.row_holomorphic
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.node_zero
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.node_zero
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.column_square
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.column_square
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.row_square
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.row_square
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.balls
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.balls
+#check @ComplexGeometry.Conifold.NeighborhoodEquiv.neighborhood_square
+#print axioms ComplexGeometry.Conifold.NeighborhoodEquiv.neighborhood_square
+#check @ComplexGeometry.Conifold.collapseNaturality
+#print axioms ComplexGeometry.Conifold.collapseNaturality
+#check @ComplexGeometry.Conifold.collapseNaturality_spec
+#print axioms ComplexGeometry.Conifold.collapseNaturality_spec
+#check @ComplexGeometry.Conifold.oppositeNaturality
+#print axioms ComplexGeometry.Conifold.oppositeNaturality
+#check @ComplexGeometry.Conifold.annularNaturality
+#print axioms ComplexGeometry.Conifold.annularNaturality
+#check @ComplexGeometry.Conifold.oppositeNaturality_spec
+#print axioms ComplexGeometry.Conifold.oppositeNaturality_spec
+#check @ComplexGeometry.Conifold.base_naturality
+#print axioms ComplexGeometry.Conifold.base_naturality
+#check @ComplexGeometry.Conifold.changeRadii
+#print axioms ComplexGeometry.Conifold.changeRadii
+#check @ComplexGeometry.Conifold.changeRadii_spec
+#print axioms ComplexGeometry.Conifold.changeRadii_spec
+#check @ComplexGeometry.Conifold.changeRadii_overBase
+#print axioms ComplexGeometry.Conifold.changeRadii_overBase
+#check @ComplexGeometry.Conifold.restrictNeighborhood
+#print axioms ComplexGeometry.Conifold.restrictNeighborhood
+#check @ComplexGeometry.Conifold.restrictNeighborhood_j
+#print axioms ComplexGeometry.Conifold.restrictNeighborhood_j
+#check @ComplexGeometry.Conifold.restrictNeighborhood_section
+#print axioms ComplexGeometry.Conifold.restrictNeighborhood_section
+#check @ComplexGeometry.Conifold.restrictNeighborhood_curve
+#print axioms ComplexGeometry.Conifold.restrictNeighborhood_curve
+#check @ComplexGeometry.Conifold.restrictNeighborhood_collapseRel
+#print axioms ComplexGeometry.Conifold.restrictNeighborhood_collapseRel
+#check @ComplexGeometry.Conifold.shrinkCollapse
+#print axioms ComplexGeometry.Conifold.shrinkCollapse
+#check @ComplexGeometry.Conifold.shrinkCollapse_value
+#print axioms ComplexGeometry.Conifold.shrinkCollapse_value
+#check @ComplexGeometry.Conifold.shrinkCollapse_inverse
+#print axioms ComplexGeometry.Conifold.shrinkCollapse_inverse
+#check @ComplexGeometry.Conifold.shrinkCollapse_point
+#print axioms ComplexGeometry.Conifold.shrinkCollapse_point
+#check @ComplexGeometry.Conifold.shrinkCollapseIso
+#print axioms ComplexGeometry.Conifold.shrinkCollapseIso
+#check @ComplexGeometry.Conifold.shrinkCollapseIso_base
+#print axioms ComplexGeometry.Conifold.shrinkCollapseIso_base
+#check @ComplexGeometry.Conifold.shrinkChart_domain
+#print axioms ComplexGeometry.Conifold.shrinkChart_domain
+#check @ComplexGeometry.Conifold.shrinkChartInclusion
+#print axioms ComplexGeometry.Conifold.shrinkChartInclusion
+#check @ComplexGeometry.Conifold.shrinkNodeBallInclusion
+#print axioms ComplexGeometry.Conifold.shrinkNodeBallInclusion
+#check @ComplexGeometry.Conifold.shrinkChart_square
+#print axioms ComplexGeometry.Conifold.shrinkChart_square
+#check @ComplexGeometry.Conifold.shrinkAttaching
+#print axioms ComplexGeometry.Conifold.shrinkAttaching
+#check @ComplexGeometry.Conifold.shrinkExterior
+#print axioms ComplexGeometry.Conifold.shrinkExterior
+#check @ComplexGeometry.Conifold.shrinkOpposite
+#print axioms ComplexGeometry.Conifold.shrinkOpposite
+#check @ComplexGeometry.Conifold.shrinkOpposite_spec
+#print axioms ComplexGeometry.Conifold.shrinkOpposite_spec
+#check @ComplexGeometry.Conifold.shrinkOppositeReconstruction
+#print axioms ComplexGeometry.Conifold.shrinkOppositeReconstruction
+#check @ComplexGeometry.Conifold.shrinkOppositeReconstruction_pieces
+#print axioms ComplexGeometry.Conifold.shrinkOppositeReconstruction_pieces
+#check @ComplexGeometry.Conifold.shrinkRadii
+#print axioms ComplexGeometry.Conifold.shrinkRadii
+#check @ComplexGeometry.Conifold.shrinkRadii_formula
+#print axioms ComplexGeometry.Conifold.shrinkRadii_formula
+#check @ComplexGeometry.Conifold.shrinkRadii_inverse
+#print axioms ComplexGeometry.Conifold.shrinkRadii_inverse
+#check @ComplexGeometry.Conifold.shrinkRadii_spec
+#print axioms ComplexGeometry.Conifold.shrinkRadii_spec
+#check @ComplexGeometry.Conifold.restrictBaseData
+#print axioms ComplexGeometry.Conifold.restrictBaseData
+#check @ComplexGeometry.Conifold.shrinkCollapsedBase
+#print axioms ComplexGeometry.Conifold.shrinkCollapsedBase
+#check @ComplexGeometry.Conifold.shrinkRadii_overBase
+#print axioms ComplexGeometry.Conifold.shrinkRadii_overBase
+#check @ComplexGeometry.Conifold.shrinkOriginal
+#print axioms ComplexGeometry.Conifold.shrinkOriginal
+#check @ComplexGeometry.Conifold.shrinkOriginal_square
+#print axioms ComplexGeometry.Conifold.shrinkOriginal_square
+#check @ComplexGeometry.Conifold.shrinkOriginal_pieces
+#print axioms ComplexGeometry.Conifold.shrinkOriginal_pieces
+#check @ComplexGeometry.Conifold.shrinkOriginal_reconstruction_pieces
+#print axioms ComplexGeometry.Conifold.shrinkOriginal_reconstruction_pieces
+#check @ComplexGeometry.Conifold.shrinkNodeReconstruction
+#print axioms ComplexGeometry.Conifold.shrinkNodeReconstruction
+#check @ComplexGeometry.Conifold.shrinkNode
+#print axioms ComplexGeometry.Conifold.shrinkNode
+#check @ComplexGeometry.Conifold.shrinkNode_square
+#print axioms ComplexGeometry.Conifold.shrinkNode_square
+#check @ComplexGeometry.Conifold.shrinkNode_reconstruction_pieces
+#print axioms ComplexGeometry.Conifold.shrinkNode_reconstruction_pieces
+#check @ComplexGeometry.Conifold.shrinkNode_pieces
+#print axioms ComplexGeometry.Conifold.shrinkNode_pieces
+/-! ## `Lib.LinearAlgebra.TensorProduct.RightComplexification` -/
+#check @RightComplexification.Carrier
+#print axioms RightComplexification.Carrier
+#check @RightComplexification.complexModule
+#print axioms RightComplexification.complexModule
+#check @RightComplexification.toLeft
+#print axioms RightComplexification.toLeft
+#check @RightComplexification.toLeft_tmul
+#print axioms RightComplexification.toLeft_tmul
+#check @RightComplexification.scalar_tmul
+#print axioms RightComplexification.scalar_tmul
+#check @RightComplexification.coordinates
+#print axioms RightComplexification.coordinates
+#check @RightComplexification.basis
+#print axioms RightComplexification.basis
+#check @RightComplexification.coordinates_tmul
+#print axioms RightComplexification.coordinates_tmul
+#check @RightComplexification.coordinates_inverse
+#print axioms RightComplexification.coordinates_inverse
+#check @RightComplexification.coordinates_inverse_finTwo
+#print axioms RightComplexification.coordinates_inverse_finTwo
+#check @RightComplexification.basis_tmul
+#print axioms RightComplexification.basis_tmul
+#check @RightComplexification.dualExtension
+#print axioms RightComplexification.dualExtension
+#check @RightComplexification.dualExtension_tmul
+#print axioms RightComplexification.dualExtension_tmul
+#check @RightComplexification.dualExtension_basis
+#print axioms RightComplexification.dualExtension_basis
+#check @RightComplexification.tensorEvaluation
+#print axioms RightComplexification.tensorEvaluation
+#check @RightComplexification.tensorEvaluation_value
+#print axioms RightComplexification.tensorEvaluation_value
+#check @RightComplexification.tensorEvaluation_matrixUnit
+#print axioms RightComplexification.tensorEvaluation_matrixUnit
+#check @RightComplexification.matrix_coordinates
+#print axioms RightComplexification.matrix_coordinates
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+#check @ComplexGeometry.Conifold.idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange
+#check @ComplexGeometry.Conifold.idDiagonalExchange_expansion
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange_expansion
+#check @ComplexGeometry.Conifold.idDiagonalExchange_coordinates
+#print axioms ComplexGeometry.Conifold.idDiagonalExchange_coordinates
+#check @ComplexGeometry.Conifold.det_idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.det_idDiagonalExchange
+#check @ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
+#print axioms ComplexGeometry.Conifold.endomorphism_idDiagonalExchange
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+#check @ComplexGeometry.Conifold.horizontalRayBasis
+#print axioms ComplexGeometry.Conifold.horizontalRayBasis
+#check @ComplexGeometry.Conifold.horizontalRayBasis_values
+#print axioms ComplexGeometry.Conifold.horizontalRayBasis_values
+#check @ComplexGeometry.Conifold.scaleCharacter
+#print axioms ComplexGeometry.Conifold.scaleCharacter
+#check @ComplexGeometry.Conifold.horizontalCharacterAction
+#print axioms ComplexGeometry.Conifold.horizontalCharacterAction
+#check @ComplexGeometry.Conifold.unitFrame_formula
+#print axioms ComplexGeometry.Conifold.unitFrame_formula
+#check @ComplexGeometry.Conifold.latticeRealExtension
+#print axioms ComplexGeometry.Conifold.latticeRealExtension
+#check @ComplexGeometry.Conifold.characterPullback
+#print axioms ComplexGeometry.Conifold.characterPullback
+#check @ComplexGeometry.Conifold.characterTranslation
+#print axioms ComplexGeometry.Conifold.characterTranslation
+#check @ComplexGeometry.Conifold.characterTranslation_value
+#print axioms ComplexGeometry.Conifold.characterTranslation_value
+#check @ComplexGeometry.Conifold.unitFrame_notIntegral
+#print axioms ComplexGeometry.Conifold.unitFrame_notIntegral
+#check @ComplexGeometry.Conifold.peripheralConjugation
+#print axioms ComplexGeometry.Conifold.peripheralConjugation
+#check @ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges
+#print axioms ComplexGeometry.Conifold.peripheralFiniteGeneratorChanges
+/-! ## `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.Operations` -/
+#check @PrincipalCoverLocalSystem.associatedSheaf
+#print axioms PrincipalCoverLocalSystem.associatedSheaf
+#check @PrincipalCoverLocalSystem.associatedSheaf_restriction
+#print axioms PrincipalCoverLocalSystem.associatedSheaf_restriction
+#check @PrincipalCoverLocalSystem.coefficientHom
+#print axioms PrincipalCoverLocalSystem.coefficientHom
+#check @PrincipalCoverLocalSystem.coefficientHom_apply
+#print axioms PrincipalCoverLocalSystem.coefficientHom_apply
+#check @PrincipalCoverLocalSystem.coefficientHom_restriction
+#print axioms PrincipalCoverLocalSystem.coefficientHom_restriction
+#check @PrincipalCoverLocalSystem.subgroupAction
+#print axioms PrincipalCoverLocalSystem.subgroupAction
+#check @PrincipalCoverLocalSystem.subgroupInclusion
+#print axioms PrincipalCoverLocalSystem.subgroupInclusion
+#check @PrincipalCoverLocalSystem.subgroupInclusion_value
+#print axioms PrincipalCoverLocalSystem.subgroupInclusion_value
+#check @PrincipalCoverLocalSystem.quotientAction
+#print axioms PrincipalCoverLocalSystem.quotientAction
+#check @PrincipalCoverLocalSystem.quotientAction_value
+#print axioms PrincipalCoverLocalSystem.quotientAction_value
+#check @PrincipalCoverLocalSystem.quotientHom
+#print axioms PrincipalCoverLocalSystem.quotientHom
+#check @PrincipalCoverLocalSystem.quotientHom_value
+#print axioms PrincipalCoverLocalSystem.quotientHom_value
+#check @PrincipalCoverLocalSystem.sectionTrivialization
+#print axioms PrincipalCoverLocalSystem.sectionTrivialization
+#check @PrincipalCoverLocalSystem.sectionTrivializationValues
+#print axioms PrincipalCoverLocalSystem.sectionTrivializationValues
+#check @PrincipalCoverLocalSystem.sectionTrivializationValues_spec
+#print axioms PrincipalCoverLocalSystem.sectionTrivializationValues_spec
+#check @PrincipalCoverLocalSystem.sectionTrivialization_value
+#print axioms PrincipalCoverLocalSystem.sectionTrivialization_value
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation_germ
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation_germ
+#check @PrincipalCoverLocalSystem.associatedQuotientIso
+#print axioms PrincipalCoverLocalSystem.associatedQuotientIso
+#check @PrincipalCoverLocalSystem.associatedQuotientIso_square
+#print axioms PrincipalCoverLocalSystem.associatedQuotientIso_square
+#check @PrincipalCoverLocalSystem.associatedStalkEvaluation_translate
+#print axioms PrincipalCoverLocalSystem.associatedStalkEvaluation_translate
+#check @PrincipalCoverLocalSystem.dualRepresentation
+#print axioms PrincipalCoverLocalSystem.dualRepresentation
+#check @PrincipalCoverLocalSystem.dualRepresentation_apply
+#print axioms PrincipalCoverLocalSystem.dualRepresentation_apply
+#check @PrincipalCoverLocalSystem.representationAction
+#print axioms PrincipalCoverLocalSystem.representationAction
+#check @PrincipalCoverLocalSystem.representationSheaf
+#print axioms PrincipalCoverLocalSystem.representationSheaf
+#check @PrincipalCoverLocalSystem.tensorPresheaf
+#print axioms PrincipalCoverLocalSystem.tensorPresheaf
+#check @PrincipalCoverLocalSystem.tensorSheaf
+#print axioms PrincipalCoverLocalSystem.tensorSheaf
+#check @PrincipalCoverLocalSystem.tensorSection
+#print axioms PrincipalCoverLocalSystem.tensorSection
+#check @PrincipalCoverLocalSystem.dualEvaluationHom
+#print axioms PrincipalCoverLocalSystem.dualEvaluationHom
+#check @PrincipalCoverLocalSystem.dualEvaluationHom_value
+#print axioms PrincipalCoverLocalSystem.dualEvaluationHom_value
+#check @PrincipalCoverLocalSystem.RightComplex
+#print axioms PrincipalCoverLocalSystem.RightComplex
+#check @PrincipalCoverLocalSystem.rightComplexModule
+#print axioms PrincipalCoverLocalSystem.rightComplexModule
+#check @PrincipalCoverLocalSystem.complexifiedRepresentation
+#print axioms PrincipalCoverLocalSystem.complexifiedRepresentation
+#check @PrincipalCoverLocalSystem.complexifiedRepresentation_value
+#print axioms PrincipalCoverLocalSystem.complexifiedRepresentation_value
+#check @PrincipalCoverLocalSystem.scalarSheafIso
+#print axioms PrincipalCoverLocalSystem.scalarSheafIso
+#check @PrincipalCoverLocalSystem.scalarSheafIso_value
+#print axioms PrincipalCoverLocalSystem.scalarSheafIso_value
+#check @PrincipalCoverLocalSystem.complexDualRepresentation
+#print axioms PrincipalCoverLocalSystem.complexDualRepresentation
+#check @PrincipalCoverLocalSystem.complexDualRepresentation_value
+#print axioms PrincipalCoverLocalSystem.complexDualRepresentation_value
+#check @PrincipalCoverLocalSystem.extendedDualEquiv
+#print axioms PrincipalCoverLocalSystem.extendedDualEquiv
+#check @PrincipalCoverLocalSystem.extendedDualEquiv_value
+#print axioms PrincipalCoverLocalSystem.extendedDualEquiv_value
+#check @PrincipalCoverLocalSystem.dualScalarSheafIso
+#print axioms PrincipalCoverLocalSystem.dualScalarSheafIso
+#check @PrincipalCoverLocalSystem.dualScalarSheafIso_value
+#print axioms PrincipalCoverLocalSystem.dualScalarSheafIso_value
+#check @PrincipalCoverLocalSystem.representationSectionModule
+#print axioms PrincipalCoverLocalSystem.representationSectionModule
+#check @PrincipalCoverLocalSystem.representationSectionModule_value
+#print axioms PrincipalCoverLocalSystem.representationSectionModule_value
+#check @PrincipalCoverLocalSystem.representationRestriction
+#print axioms PrincipalCoverLocalSystem.representationRestriction
+#check @PrincipalCoverLocalSystem.complexTensorPresheaf
+#print axioms PrincipalCoverLocalSystem.complexTensorPresheaf
+#check @PrincipalCoverLocalSystem.complexTensorSheaf
+#print axioms PrincipalCoverLocalSystem.complexTensorSheaf
+#check @PrincipalCoverLocalSystem.endRepresentation
+#print axioms PrincipalCoverLocalSystem.endRepresentation
+#check @PrincipalCoverLocalSystem.endRepresentation_value
+#print axioms PrincipalCoverLocalSystem.endRepresentation_value
+#check @PrincipalCoverLocalSystem.tensorEndSheafIso
+#print axioms PrincipalCoverLocalSystem.tensorEndSheafIso
+#check @PrincipalCoverLocalSystem.tensorEndSheafIso_value
+#print axioms PrincipalCoverLocalSystem.tensorEndSheafIso_value
+#check @PrincipalCoverLocalSystem.evaluationAtFiberLift
+#print axioms PrincipalCoverLocalSystem.evaluationAtFiberLift
+#check @PrincipalCoverLocalSystem.evaluationAtFiberLift_germ
+#print axioms PrincipalCoverLocalSystem.evaluationAtFiberLift_germ
+#check @PrincipalCoverLocalSystem.associatedLoopTransport
+#print axioms PrincipalCoverLocalSystem.associatedLoopTransport
+#check @PrincipalCoverLocalSystem.associatedLoopTransport_value
+#print axioms PrincipalCoverLocalSystem.associatedLoopTransport_value
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+#check @ComplexGeometry.Conifold.tensorEvaluation
+#print axioms ComplexGeometry.Conifold.tensorEvaluation
+#check @ComplexGeometry.Conifold.tensorEvaluation_value
+#print axioms ComplexGeometry.Conifold.tensorEvaluation_value
+#check @ComplexGeometry.Conifold.tensorTransport_conjugation
+#print axioms ComplexGeometry.Conifold.tensorTransport_conjugation
+#check @ComplexGeometry.Conifold.determinantConjugation
+#print axioms ComplexGeometry.Conifold.determinantConjugation
+#check @ComplexGeometry.Conifold.conjugateNode
+#print axioms ComplexGeometry.Conifold.conjugateNode
+#check @ComplexGeometry.Conifold.columnTransport
+#print axioms ComplexGeometry.Conifold.columnTransport
+#check @ComplexGeometry.Conifold.dualCoordinateEquiv
+#print axioms ComplexGeometry.Conifold.dualCoordinateEquiv
+#check @ComplexGeometry.Conifold.dualCoordinateEquiv_value
+#print axioms ComplexGeometry.Conifold.dualCoordinateEquiv_value
+#check @ComplexGeometry.Conifold.rowTransport
+#print axioms ComplexGeometry.Conifold.rowTransport
+#check @ComplexGeometry.Conifold.projectiveQuadricRepresentative
+#print axioms ComplexGeometry.Conifold.projectiveQuadricRepresentative
+#check @ComplexGeometry.Conifold.projectiveConjugation
+#print axioms ComplexGeometry.Conifold.projectiveConjugation
+#check @ComplexGeometry.Conifold.segreTransport
+#print axioms ComplexGeometry.Conifold.segreTransport
+/-! ## `Lib.Geometry.Complex.Conifold.Transport` -/
+#check @ComplexGeometry.Conifold.no_fixedExchange_allLines
+#print axioms ComplexGeometry.Conifold.no_fixedExchange_allLines
+#check @ComplexGeometry.Conifold.integralMatrixFamily_constant
+#print axioms ComplexGeometry.Conifold.integralMatrixFamily_constant
+#check @ComplexGeometry.Conifold.imaginaryLine_integralIntersection
+#print axioms ComplexGeometry.Conifold.imaginaryLine_integralIntersection
+#check @ComplexGeometry.Conifold.exchangeLinearEquiv
+#print axioms ComplexGeometry.Conifold.exchangeLinearEquiv
+#check @ComplexGeometry.Conifold.exchangeColumnInvolution
+#print axioms ComplexGeometry.Conifold.exchangeColumnInvolution
+#check @ComplexGeometry.Conifold.exchangeColumnInvolution_spec
+#print axioms ComplexGeometry.Conifold.exchangeColumnInvolution_spec
+#check @ComplexGeometry.Conifold.exchangeDoesNotExtendFlop
+#print axioms ComplexGeometry.Conifold.exchangeDoesNotExtendFlop
+/-! ## `Lib.Geometry.Complex.Conifold.Contraction` -/
+#check @ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
+#print axioms ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
+#check @ComplexGeometry.Conifold.collapse_ordinaryNode
+#print axioms ComplexGeometry.Conifold.collapse_ordinaryNode
