@@ -20840,3 +20840,13 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
 #check @TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsMap
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsMap
+#check @CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit
+#print axioms CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit
+#check @CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge
+#check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
+#print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
+#check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
+#print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation

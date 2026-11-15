@@ -618,10 +618,13 @@ B-N22a-2 (+ ζ_b identification, `regularStalk_sheafCup`), N23 `source_one_cup_t
 without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/`.
 ## Done
 - N14 restatement (`[CompactSpace X]` → `[ParacompactSpace X]` on `twoLiftSource_surjective`,
-  `twoLiftObstruction_eq_refinedLift`; proofs unchanged)
+  `twoLiftObstruction_eq_refinedLift`; proofs unchanged): 85e95255
+- B-N15c-1 (5/5 outputs `sectionsMap`, `constantBaseUnit`, `localResolutionEdge`, `baseResolutionComparison`,
+  `baseResolutionComparison_augmentation`; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered in
+  `Lib.lean`, audited in `Lib/AxiomAudit.lean`; B-N15c-2 stays with N15b)
 ## In progress
-- B-N15c-1
+- B-N22d
 ## Next
-- B-N22d, B-N22a-1, B-N22a-stalk, B-N22a-2, N23 `source_one_cup_two`, theta move
+- B-N22a-1, B-N22a-stalk, B-N22a-2, N23 `source_one_cup_two`, theta move
 ## Blocked
 - none
