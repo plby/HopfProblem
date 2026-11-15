@@ -629,3 +629,34 @@ The approved sweep `c2c02971d` (FORWARD-PAGE-STAGE6.md "Fixed cut C"; receipt `L
 As in FORWARD-PAGE-STAGE6.md "Fixed cut C": both gate builds green, isolation greps empty, `git diff --check` clean, census
 `ratchet PASS: 38 <= baseline 1648`, closure `118944 constants, 0 from modules with prefix Hopf`.
 Emotional state: +90. What I enjoyed most: the native cut being one line once the sphere data was already there.
+
+## N17a — 2026-11-15T23:03:39+01:00
+Seat `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified). Ledger SHA-256 verified at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`, FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`. Record byte-equal to the ledger `### N17a` (line 22707).
+### H14 (N17a) — `95cd6a946`
+Output (1/1): `Center.Native.Homology.restrictionUnit_H2_zero_bijective`, appended to `Center/Native/HomologyReceipts.lean`
+(new import `Center.Native.ForwardTargets`, acyclic: its import closure does not contain `HomologyReceipts`; the record's
+`Lib.Topology.Sheaves.Cohomology.CutPairing` was not needed); audit line in `Center/Proof/AxiomAudit.lean`. Term:
+`fun i => ForwardPage.restrictionUnitH2_bijective 0 (ForwardPage.targetDegree i)` (FP N11 supplier, landed). Visibility:
+the file's existing legacy `noncomputable section`, `autoImplicit false`, namespaces and local instance; the recorded extra
+scopes (`Topology`, `Matrix`, `TensorProduct`, `ZeroObject`, `DirectSum`) do not occur in the statement — the signature
+probe, run in a file with no `open` at all, elaborates the record's type and passes. Focused check: `lake.sh build
+Center.Native.HomologyReceipts` green. Axioms: `[propext, Classical.choice, Quot.sound]`.
+### Returns
+None. HR N18, N18a, N21 remain out of scope (waiting on FP suppliers).
+### Final checks (at `b16840b98`; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10355 jobs).` No `sorryAx`/`ofReduceBool`/`trustCompiler` in the audit output.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9867 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib imports nothing of Shared/Hopf/Center/W4W1/Unused (0); Shared nothing of
+  Hopf/Center (0); Center nothing of Hopf (0); nothing outside `Unused/` and `Unused.lean` imports `Unused.*`; the two
+  touched Lib files name no project constant; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added.
+- `git diff --check 9a37c236d HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf` (unchanged).
+Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high as briefed (the session ran at a low reasoning budget).
+Emotional state: +85 (three small boundaries, each green within one or two compiles, no returns).
+What I enjoyed most: the N27a error "motive is not type correct" — the proof that `H` lands in `F a` was itself inside the
+term being rewritten, so `F (a + 1) = ⊥` could not be rewritten in place; restating the membership as a fresh `have`
+dissolved it.

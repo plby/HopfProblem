@@ -14,6 +14,7 @@ import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardProducts
 import Lib.Topology.Sheaves.Cohomology.Parabolic
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
+import Center.Native.ForwardTargets
 
 /-!
 # The homology receipts of the native zero member
@@ -446,5 +447,16 @@ theorem literalEdgeLeibniz_zero_2_3
   let _ : ∀ V : Opens (ToricClosed 0), ParacompactSpace V := projectionTopology_zero.2.2.2.2.2.1
   exact CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz
     (toricCuspCap.projectionHom 0) projectionTopology_zero.2.2.2.2.1 (toricCuspCap.Resolution 0) 1 2 x y
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The zero-framing restriction units on `H²` (textbook P024, P025a) -/
+
+/-- At framing zero, for each of the four target degrees `b = 0, 1, 2, 4`, the restriction unit
+`F_b ⟶ j_* j^* F_b` to the regular locus is bijective on `H²`. -/
+theorem restrictionUnit_H2_zero_bijective : ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (ForwardPage.restrictionUnit 0 (ForwardPage.targetDegree i)) 2) :=
+  fun i => ForwardPage.restrictionUnitH2_bijective 0 (ForwardPage.targetDegree i)
 
 end Center.Native.Homology

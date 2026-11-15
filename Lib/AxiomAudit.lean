@@ -289,6 +289,15 @@ is an evidence command rather than library content.
 #print axioms AddSubgroup.isAddCommutative_of_closure_eq_top
 #print axioms AddSubgroup.eq_of_le_of_quotient_subsingleton
 #print axioms AddSubgroup.eq_top_of_le_of_quotient_subsingleton
+/-! ## `Lib.Algebra.Group.Filtration` (forward-page N27a, boundary B-N27a) -/
+#check @AddSubgroup.single_graded_piece_extremes
+#print axioms AddSubgroup.single_graded_piece_extremes
+#check @AddSubgroup.singleGradedPieceEquiv
+#print axioms AddSubgroup.singleGradedPieceEquiv
+#check @AddSubgroup.singleGradedPieceEquiv_apply
+#print axioms AddSubgroup.singleGradedPieceEquiv_apply
+#check @AddSubgroup.singleGradedPieceEquiv_symm_mk
+#print axioms AddSubgroup.singleGradedPieceEquiv_symm_mk
 
 #check Monoid.PushoutI.equivOfCocone
 #print axioms Monoid.PushoutI.equivOfCocone
@@ -20866,3 +20875,14 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
+/-! ## `Lib.Topology.Sheaves.Cohomology.IntegralCommonSign` (forward-page R13-F6, boundary B-R13-F6) -/
+#check @TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
+#print axioms TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_natural
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_natural
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_leftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_leftPairing
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing

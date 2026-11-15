@@ -7290,3 +7290,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N09ac, boundary H09-N09ac) -/
 #check @Center.Native.Homology.nativeCutPaths
 #print axioms Center.Native.Homology.nativeCutPaths
+/-! ## `Center.Native.HomologyReceipts` (homology-receipts N17a, boundary H14) -/
+#check @Center.Native.Homology.restrictionUnit_H2_zero_bijective
+#print axioms Center.Native.Homology.restrictionUnit_H2_zero_bijective

@@ -672,3 +672,25 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
   `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) gives `(mk₀ f̄).comp extClass = I.extMk (−f)`.
 - consequently blocked: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (same sign),
   `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}), B-N22a-2, N23 `source_one_cup_two`
+
+# Stage 6 small ready (R13-F6, N27a) — 2026-11-15T22:50:39+01:00
+Branch `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified at start). Ledger SHA-256 at start: FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (both equal the brief). Records:
+`/home/goblin/seats/p7-census-2/scratch/records/FP-R13-F6-record.txt` (= ledger `^### R13-F6`, line 167960, byte-equal),
+`FP-N27a-record.txt` (= ledger `^### N27a — Specific single-graded-piece filtration map`, line 152683, byte-equal; the
+earlier heading `^### N27a` at line 16685 is a different, older block). Order: B-R13-F6, HR H14 (N17a, see
+HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-small-ready/`.
+## Done
+- B-R13-F6 (5/5 outputs, `Lib/Topology/Sheaves/Cohomology/IntegralCommonSign.lean`, registered in `Lib.lean`, audited in
+  `Lib/AxiomAudit.lean`): 5830d22a6
+- HR H14 (N17a): 95cd6a946 (see HOMOLOGY-RECEIPTS-PROGRESS.md)
+- B-N27a (4/4 outputs, appended to `Lib/Algebra/Group/Filtration.lean` in a nested
+  `@[expose] public noncomputable section`, audited in `Lib/AxiomAudit.lean`): b16840b98
+- receipts (FORWARD-PAGE-STAGE6.md "R13-F6 / N27a") and the final gate (all green, closure 118944 / 0): this commit
+## In progress
+- nothing
+## Next
+- nothing (seat closed)
+## Blocked
+- nothing

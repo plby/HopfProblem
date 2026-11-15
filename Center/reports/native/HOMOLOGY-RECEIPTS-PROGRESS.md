@@ -279,3 +279,20 @@ FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"),
   `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`,
   `Center/Native/ForwardProducts.lean` geometric cup identities).
 - Next: nothing (seat closed).
+# Stage 6 small ready (N17a) — 2026-11-15T22:51:22+01:00
+Branch `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified at start). Ledger SHA-256 at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`, FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (both equal the brief). Record:
+`/home/goblin/seats/p7-census-2/scratch/records/HR-N17a-record.txt` (= ledger `^### N17a`, line 22707, byte-equal).
+The FP boundaries of the same seat (R13-F6, N27a) are tracked in FORWARD-PAGE-PROGRESS.md.
+## Done
+- H14 (N17a, 1/1 output `Center.Native.Homology.restrictionUnit_H2_zero_bijective`, appended to
+  `Center/Native/HomologyReceipts.lean`, new import `Center.Native.ForwardTargets`, audited in
+  `Center/Proof/AxiomAudit.lean`): 95cd6a946
+- receipts (HOMOLOGY-RECEIPTS-STAGE6.md "N17a") and the final gate (all green): this commit
+## Waiting
+- HR N18, N18a, N21: out of scope for this seat (they wait on FP suppliers)
+## Next
+- nothing (seat closed)
+## Blocked
+- nothing
