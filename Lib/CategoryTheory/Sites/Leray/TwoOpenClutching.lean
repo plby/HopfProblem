@@ -11,6 +11,7 @@ public import Lib.Algebra.Homology.MappingFibreSections
 public import Lib.CategoryTheory.Sites.Leray.ResolutionAbutment
 public import Lib.CategoryTheory.Sites.Leray.ResolutionCohomologyPresheaf
 public import Lib.CategoryTheory.Sites.Leray.ResolutionPostnikov
+public import Lib.Topology.Sheaves.Cohomology.TwoOpenClutching
 
 /-!
 # Resolution data for the two-open clutching computation
@@ -26,6 +27,8 @@ transgression `d₂ : H⁰(Y, R¹f_*ℤ) → H²(Y, f_*ℤ)` with a two-open clu
 * `baseResolutionComparison f I J : J → f_*I`: a cochain map over the unit, obtained from the
   comparison theorem for a resolution mapping into a complex of injectives
   (Weibel, *An introduction to homological algebra*, 2.3.7), since `f_*` preserves injectives.
+* `globalSphereOrientationCoordinate`: for a sphere covered by two contractible opens, the
+  coordinate `H²(X, ℤ) ≃ ℤ` normalised by a generator of `H¹(U ∩ V, ℤ)`.
 -/
 
 @[expose] public noncomputable section
@@ -134,5 +137,33 @@ theorem baseResolutionComparison_augmentation {X Y : TopCat.{0}} (f : X ⟶ Y)
     inferInstanceAs (Injective ((CategoryTheory.Sheaf.Leray.pushforward f).obj (I.cocomplex.X 0)))
   simp only [baseResolutionComparison, CochainComplex.mkHom_f_0]
   exact Injective.comp_factorThru _ _
+
+/-- The orientation coordinate `H²(X, ℤ) ≃ ℤ` of a sphere covered by two contractible opens, on
+the sheaf cohomology of `X`: `H²(X, ℤ) ≃ H²(⊤, ℤ)` followed by `sphereOrientationCoordinate`. -/
+def globalSphereOrientationCoordinate {X : TopCat.{0}} [T2Space X] [∀ W : Opens X, ParacompactSpace W]
+    (hLC : LocallyContractibleSpace X)
+    (hS : X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (U V : Opens X) (hUV : U ⊔ V = ⊤)
+    [ContractibleSpace U] [ContractibleSpace V]
+    (θ : ℤ ≃+ CategoryTheory.Sheaf.H'.{0} (TopCat.ConstantSheaf.integralSheaf X) 1 (U ⊓ V)) :
+    CategoryTheory.Sheaf.H.{0} (TopCat.ConstantSheaf.integralSheaf X) 2 ≃+ ℤ :=
+  (TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv (TopCat.ConstantSheaf.integralSheaf X) 2).symm.trans
+    (sphereOrientationCoordinate hLC hS U V hUV θ)
+
+/-- The global transgression of the chosen generator has orientation coordinate `1`. -/
+theorem globalSphereOrientationCoordinate_primitive {X : TopCat.{0}} [T2Space X] [∀ W : Opens X, ParacompactSpace W]
+    (hLC : LocallyContractibleSpace X)
+    (hS : X ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (U V : Opens X) (hUV : U ⊔ V = ⊤)
+    [ContractibleSpace U] [ContractibleSpace V]
+    (θ : ℤ ≃+ CategoryTheory.Sheaf.H'.{0} (TopCat.ConstantSheaf.integralSheaf X) 1 (U ⊓ V)) :
+    globalSphereOrientationCoordinate hLC hS U V hUV θ
+      (globalTransgressionBoundary (TopCat.ConstantSheaf.integralSheaf X) U V hUV (θ 1)) = 1 := by
+  change sphereOrientationCoordinate hLC hS U V hUV θ
+    ((TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv _ 2).symm
+      (TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv _ 2
+        (sheafTransgressionBoundary (TopCat.ConstantSheaf.integralSheaf X) U V hUV (θ 1)))) = 1
+  rw [AddEquiv.symm_apply_apply]
+  exact sphereOrientationCoordinate_primitive hLC hS U V hUV θ
 
 end CategoryTheory.CochainComplex.MappingFibre

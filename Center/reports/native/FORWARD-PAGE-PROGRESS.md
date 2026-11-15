@@ -700,7 +700,9 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
 ## Done
 - B-N15d-1 (4/4: `sheafTransgressionBoundary_sections`, `sphereBoundary_bijective`, `sphereOrientationCoordinate`,
   `_primitive`; public helpers `InjectiveResolution.extClass_comp_extMk`, `sectionsCohomologyEquiv_cocycleClass`):
-  commit follows this line
+  d9440f6e2
+- B-N15d-2 (2/2: \`globalSphereOrientationCoordinate\`, \`_primitive\`, appended to Leray/TwoOpenClutching.lean; needs only
+  B-N15d-1, so committed before B-N15c-2): commit follows this line
 ## In progress
 - B-N15c-2: `canonicalClutchingCocycle(_class,_represents)`, `canonicalClutchingCohomologyClass`,
   `localResolutionBaseClass`, `literalD2_clutching_representatives` (plan: Postnikov d₂ = transgression +
@@ -708,6 +710,6 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
   (plan: Yoneda route — `extClass_naturality` for the map (MV sequence) → (0→B¹→Z¹→H¹→0) built from the local lifts,
   then `extClass_comp_extMk` (m=0, sign −1) for 0→H⁰→X₁→B¹→0 compared with J via γ, then MV extension class (m=1))
 ## Next
-- B-N15d-2: `globalSphereOrientationCoordinate(_primitive)` in Leray/TwoOpenClutching.lean
+- final gate after B-N15c-2
 ## Blocked
 - none

@@ -20895,6 +20895,11 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
 #check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
 #print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
+/-! `Lib.CategoryTheory.Sites.Leray.TwoOpenClutching` (forward-page N15d) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate
+#check @CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
