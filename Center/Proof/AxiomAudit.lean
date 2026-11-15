@@ -244,6 +244,7 @@ import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
 import Center.Native.ForwardTargets
+import Center.Native.ForwardFundamentalGroup
 import Center.Native.Realization.Integral
 import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
@@ -7274,3 +7275,38 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N09ac, boundary H09-N09ac) -/
 #check @Center.Native.Homology.nativeCutPaths
 #print axioms Center.Native.Homology.nativeCutPaths
+/-! ## `Center.Native.ForwardFundamentalGroup` (forward-page N28a, boundary B-N28a-1) -/
+#check @Center.Native.ForwardFundamentalGroup.openRelations
+#print axioms Center.Native.ForwardFundamentalGroup.openRelations
+#check @Center.Native.ForwardFundamentalGroup.openPresentationMap
+#print axioms Center.Native.ForwardFundamentalGroup.openPresentationMap
+#check @Center.Native.ForwardFundamentalGroup.openPresentationMap_translation
+#print axioms Center.Native.ForwardFundamentalGroup.openPresentationMap_translation
+#check @Center.Native.ForwardFundamentalGroup.openPresentationMap_lifts
+#print axioms Center.Native.ForwardFundamentalGroup.openPresentationMap_lifts
+#check @Center.Native.ForwardFundamentalGroup.reducedRelations
+#print axioms Center.Native.ForwardFundamentalGroup.reducedRelations
+#check @Center.Native.ForwardFundamentalGroup.ReducedGroup
+#print axioms Center.Native.ForwardFundamentalGroup.ReducedGroup
+#check @Center.Native.ForwardFundamentalGroup.deckInclusion
+#print axioms Center.Native.ForwardFundamentalGroup.deckInclusion
+#check @Center.Native.ForwardFundamentalGroup.deckInclusion_surjective
+#print axioms Center.Native.ForwardFundamentalGroup.deckInclusion_surjective
+#check @Center.Native.ForwardFundamentalGroup.deckInclusion_kernel
+#print axioms Center.Native.ForwardFundamentalGroup.deckInclusion_kernel
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupDeckQuotientEquiv
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupDeckQuotientEquiv
+#check @Center.Native.ForwardFundamentalGroup.reducedPresentationToDeckQuotient
+#print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToDeckQuotient
+#check @Center.Native.ForwardFundamentalGroup.reducedPresentationToDeckQuotient_bijective
+#print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToDeckQuotient_bijective
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_translation
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_translation
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_firstLift
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_firstLift
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_secondLift
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_secondLift
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_deckInclusion
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_deckInclusion
