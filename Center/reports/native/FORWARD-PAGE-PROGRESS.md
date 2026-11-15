@@ -619,25 +619,24 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
 ## Done
 - N14 restatement (`[CompactSpace X]` → `[ParacompactSpace X]` on `twoLiftSource_surjective`,
   `twoLiftObstruction_eq_refinedLift`; proofs unchanged): 85e95255
-- B-N15c-1 (5/5 outputs `sectionsMap`, `constantBaseUnit`, `localResolutionEdge`, `baseResolutionComparison`,
-  `baseResolutionComparison_augmentation`; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered in
-  `Lib.lean`, audited in `Lib/AxiomAudit.lean`; B-N15c-2 stays with N15b): 11956a17
+- B-N15c-1 (5/5 outputs; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered, audited): 11956a17
 - B-N22d part S1 (3/4 outputs `singularToSheafClass`, `fibreInPreimage`, `singularToSheafClass_neighborhoodGerm`;
   `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited): e654d13b
-- B-N22a-1 (5/5 outputs `localSingularEdge`, `localSingularEdge_restriction`, `regularFibreInPiece`,
-  `markedOpenCharacter_fibrePeriod`, `markedCapCharacter_fibrePeriod`; appended to `Center/Native/ForwardClutching.lean`,
-  audited in `Center/Proof/AxiomAudit.lean`): 697ed9e4
-- B-N22a-stalk, partial (2/5: the ζ_b equalities `regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`,
-  appended to `Center/Native/ForwardClutching.lean`; the first through the landed
-  `FinitePoint.Specialization.regularSectionsEquivInvariants_val`, the recorded body times out at the default budget)
+- B-N22a-1 (5/5 outputs, appended to `Center/Native/ForwardClutching.lean`, audited): 697ed9e4
+- B-N22a-stalk, partial (2/5: the ζ_b equalities): 0c82839d
+- theta move (11 retired R13-F3b outputs + 32 exclusive helpers → `Unused/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`;
+  the brief's `Unused/Lib/…` path deviates from the established layout, which was followed): 78527c36
+- final gate green at 78527c36 (closure 118944 / 0); receipt section "Consumer sync — 2026-11-15T22:40:29+01:00" in
+  `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 ## In progress
-- theta move to Unused (R13-F3b retired outputs)
+- nothing — scope complete except the returns below
+## Next
+- Stages 1–3: decide the repair of the S2 sign (receipt "Returns"); then B-N22d S2, B-N22a-stalk (corollaries,
+  `regularStalk_sheafCup`), B-N22a-2, N23 `source_one_cup_two`
 ## Blocked
 - N22d S2 `singularToSheafClass_fibreRestriction` RETURNED to Stages 1–3: false as recorded by the sign
-  (−1)^{d(d+1)/2}, d = n+1 (−1 in degrees 1, 2). `singularToSheafClass` normalises by ρ = `positiveHomologyExtNatIso`
-  (cocycle ↦ `I.extMk`), `constantSheafCohomologyIsoSingular` by `AcyclicResolution.extIsoHomology` (dimension shifting by
-  `Ext.comp extClass`); with the landed `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) one gets
-  `(mk₀ f̄).comp extClass = I.extMk (−f)`, so the two differ by −1 in degree one. All other maps in S2 are sign-free
-  naturality squares. Full argument: receipt section "Consumer sync", "Returns".
-- consequently blocked: B-N22a-stalk `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (off by the same
-  sign), `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}: false for n = m = 0), B-N22a-2, N23 `source_one_cup_two`
+  (−1)^{d(d+1)/2}, d = n+1 (−1 in degrees 1, 2): `singularToSheafClass` normalises by `positiveHomologyExtNatIso`
+  (cocycle ↦ `I.extMk`), `constantSheafCohomologyIsoSingular` by dimension shifting (`Ext.comp extClass`), and the landed
+  `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) gives `(mk₀ f̄).comp extClass = I.extMk (−f)`.
+- consequently blocked: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (same sign),
+  `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}), B-N22a-2, N23 `source_one_cup_two`
