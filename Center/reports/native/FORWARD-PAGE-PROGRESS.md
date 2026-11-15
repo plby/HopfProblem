@@ -640,3 +640,20 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 - nothing (seat closed; N18/N18a wait as above)
 ## Blocked
 - nothing
+# Stage 6 small ready (R13-F6, N27a) — 2026-11-15T22:50:39+01:00
+Branch `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified at start). Ledger SHA-256 at start: FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (both equal the brief). Records:
+`/home/goblin/seats/p7-census-2/scratch/records/FP-R13-F6-record.txt` (= ledger `^### R13-F6`, line 167960, byte-equal),
+`FP-N27a-record.txt` (= ledger `^### N27a — Specific single-graded-piece filtration map`, line 152683, byte-equal; the
+earlier heading `^### N27a` at line 16685 is a different, older block). Order: B-R13-F6, HR H14 (N17a, see
+HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-small-ready/`.
+## Done
+- B-R13-F6 (5/5 outputs, `Lib/Topology/Sheaves/Cohomology/IntegralCommonSign.lean`, registered in `Lib.lean`, audited in
+  `Lib/AxiomAudit.lean`): this commit
+## In progress
+- HR H14 (N17a)
+## Next
+- B-N27a (append to `Lib/Algebra/Group/Filtration.lean`), receipts, final gate
+## Blocked
+- nothing

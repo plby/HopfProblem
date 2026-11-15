@@ -20872,3 +20872,14 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
 #check @TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
 #print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
+/-! ## `Lib.Topology.Sheaves.Cohomology.IntegralCommonSign` (forward-page R13-F6, boundary B-R13-F6) -/
+#check @TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
+#print axioms TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_natural
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_natural
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_leftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_leftPairing
+#check @TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.unitSignEquiv_rightPairing
