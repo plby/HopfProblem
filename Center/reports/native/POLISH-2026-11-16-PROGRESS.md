@@ -7,10 +7,11 @@ Branch `seat/polish-2026-11-16`, base center/native `f554683dd`. Receipt: `POLIS
   `Unused/Center/Native/Complex/`), import lines and module names updated; `lake.sh build Unused` green. Commit `9144b4c72`.
 - Item 2: `Unused.Lib.Analysis.Complex.StripCompactification`,
   `Unused.Lib.Geometry.Complex.Uniformization.ModularHalfStrip`, `Unused.Center.Native.Complex.Geometry` registered in
-  `Unused/Further.lean`; build green.
+  `Unused/Further.lean`; build green. Commit `9c16102f8`.
+- Item 3: SPDX line added to 77 Unused files, full header block to 2 headerless `module` files; build green.
 
 ## In progress
-- Item 3 (SPDX headers).
+- Item 4 (fixed-cut-C LOW items).
 
 ## Next
 - Items 4–8.
