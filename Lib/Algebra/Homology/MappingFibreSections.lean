@@ -29,10 +29,18 @@ resolution, with `0` in degree `0` and differential `-d`, has zero sections in d
   the same `a` differ by the edge image of `[j - j']`.
 * `CategoryTheory.CochainComplex.MappingFibre.localLiftDifference`: the same on the sections of
   two open sets, restricted to their intersection.
+* `CategoryTheory.CochainComplex.MappingFibre.mayerVietorisSequence_shortExact`: for a complex of
+  injective sheaves and two opens covering `X`, the sequence
+  `0 → Γ(X, J) → Γ(U, J) ⊞ Γ(V, J) → Γ(U ∩ V, J) → 0` (first map the pair of restrictions, second
+  the difference of restrictions) is short exact.
+* `CategoryTheory.CochainComplex.MappingFibre.mayerVietorisBoundary_liftDifference`: if
+  `d jU = -z|U` and `d jV = -z|V` for a global `2`-cocycle `z`, the connecting homomorphism of this
+  sequence sends `[jU - jV]` to `-[z]`.
 
 ## References
 
-* [C. A. Weibel, *An introduction to homological algebra*][weibel94], §1.5 (mapping cones).
+* [C. A. Weibel, *An introduction to homological algebra*][weibel94], §1.3 (the connecting
+  homomorphism) and §1.5 (mapping cones).
 -/
 
 @[expose] public noncomputable section
@@ -405,5 +413,358 @@ theorem localLiftFirstDifferential {X : TopCat.{0}} (J A : CochainComplex (TopCa
       -(sectionCoupling J A k hk U 1 ((restriction A (U := U) le_top).f 1 a)) := by
   rw [← hα]
   exact liftFirstDifferential _ _ _ _ α.val.2 α.val.1 α.property
+
+/-! ## The Mayer–Vietoris sequence of sections -/
+
+/-- Restriction of sections along two successive inclusions is restriction along the composite,
+as cochain maps. -/
+private theorem restriction_comp_restriction {X : TopCat.{0}}
+    (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) {U V W : Opens X} (h₁ : U ≤ V)
+    (h₂ : V ≤ W) :
+    restriction J h₂ ≫ restriction J h₁ = restriction J (h₁.trans h₂) := by
+  ext n x
+  exact restriction_restriction_apply J h₁ h₂ n x
+
+/-- The Mayer–Vietoris sequence of sections of a complex of abelian sheaves:
+`Γ(X, J) → Γ(U, J) ⊞ Γ(V, J) → Γ(U ∩ V, J)`, the first map the pair of restrictions and the second
+the first restriction minus the second. -/
+def mayerVietorisSequence {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) :
+    ShortComplex (CochainComplex AddCommGrpCat.{0} ℕ) :=
+  ShortComplex.mk
+    (biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top))
+    (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+      (-(restriction J (U := U ⊓ V) inf_le_right))) (by
+        rw [biprod.lift_desc, Preadditive.comp_neg, restriction_comp_restriction,
+          restriction_comp_restriction]
+        exact add_neg_cancel _)
+
+/-- The free abelian sheaf on an open. -/
+private abbrev freeSheaf {X : TopCat.{0}} (W : Opens X) :
+    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0} :=
+  (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat).obj
+    (yoneda.obj W ⋙ AddCommGrpCat.free)
+
+/-- Maps out of the free abelian sheaf on `W` are the sections over `W`. -/
+private def freeSectionsEquiv {X : TopCat.{0}} (W : Opens X)
+    (G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0}) :
+    (freeSheaf W ⟶ G) ≃+ G.obj.obj (op W) where
+  __ := ((sheafificationAdjunction (Opens.grothendieckTopology X) AddCommGrpCat).homEquiv _ G).trans
+    (((Adjunction.whiskerRight (Opens X)ᵒᵖ AddCommGrpCat.adj).homEquiv _ G.obj).trans
+      yonedaEquiv)
+  map_add' _ _ := rfl
+
+/-- The identification of maps out of free sheaves with sections commutes with restriction. -/
+private theorem freeSectionsEquiv_naturality {X : TopCat.{0}} {W W' : Opens X} (i : W ⟶ W')
+    (G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0}) (h : freeSheaf W' ⟶ G) :
+    freeSectionsEquiv W G
+        ((presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat).map
+          (Functor.whiskerRight (yoneda.map i) AddCommGrpCat.free) ≫ h) =
+      G.obj.map i.op (freeSectionsEquiv W' G h) := by
+  let e₁ := sheafificationAdjunction (Opens.grothendieckTopology X) AddCommGrpCat
+  let e₂ := Adjunction.whiskerRight (Opens X)ᵒᵖ AddCommGrpCat.adj
+  have h₁ := e₁.homEquiv_naturality_left
+    (((Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free).map (yoneda.map i)) h
+  have h₂ := e₂.homEquiv_naturality_left (yoneda.map i) (e₁.homEquiv _ G h)
+  change yonedaEquiv (e₂.homEquiv _ G.obj
+      (e₁.homEquiv _ G
+        ((presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat).map
+          (((Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free).map (yoneda.map i)) ≫ h))) =
+    (G.obj ⋙ CategoryTheory.forget AddCommGrpCat).map i.op
+      (yonedaEquiv (e₂.homEquiv _ G.obj (e₁.homEquiv _ G h)))
+  exact (congrArg (fun a => yonedaEquiv (e₂.homEquiv _ G.obj a)) h₁).trans
+    ((congrArg yonedaEquiv h₂).trans (yonedaEquiv_naturality _ i).symm)
+
+/-- In a preadditive category, `lift a (-b) ≫ h = a ≫ inl ≫ h - b ≫ inr ≫ h`. -/
+private theorem biprod_lift_neg_comp {C : Type*} [Category C] [Preadditive C] {P Q R T : C}
+    [HasBinaryBiproduct Q R] (a : P ⟶ Q) (b : P ⟶ R) (h : Q ⊞ R ⟶ T) :
+    biprod.lift a (-b) ≫ h = a ≫ biprod.inl ≫ h - b ≫ biprod.inr ≫ h := by
+  simp [biprod.lift_eq, sub_eq_add_neg]
+
+/-- For an injective abelian sheaf `I`, every section over `U ∩ V` is the difference of a
+restricted section over `U` and a restricted section over `V`: the map
+`ℤ_{U ∩ V} → ℤ_U ⊕ ℤ_V` of free sheaves is a monomorphism. -/
+private theorem injective_sections_sub_surjective {X : TopCat.{0}}
+    (I : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0}) [Injective I] (U V : Opens X)
+    (c : I.obj.obj (op (U ⊓ V))) :
+    ∃ (a : I.obj.obj (op U)) (b : I.obj.obj (op V)),
+      I.obj.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op a -
+        I.obj.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op b = c := by
+  obtain ⟨h, hφ⟩ : ∃ h : (Opens.mayerVietorisSquare U V).shortComplex.X₂ ⟶ I,
+      (Opens.mayerVietorisSquare U V).shortComplex.f ≫ h = (freeSectionsEquiv (U ⊓ V) I).symm c :=
+    ⟨_, Injective.comp_factorThru _ _⟩
+  refine ⟨freeSectionsEquiv U I (biprod.inl ≫ h), freeSectionsEquiv V I (biprod.inr ≫ h), ?_⟩
+  rw [← freeSectionsEquiv_naturality, ← freeSectionsEquiv_naturality, ← map_sub,
+    ← (freeSectionsEquiv (U ⊓ V) I).apply_symm_apply c, ← hφ]
+  congr 1
+  exact (biprod_lift_neg_comp _ _ h).symm
+
+/-- The components of a cochain map into a biproduct of cochain complexes. -/
+private theorem biprod_f_apply_eq {A B : CochainComplex AddCommGrpCat.{0} ℕ} (n : ℕ)
+    (y : (A ⊞ B).X n) :
+    y = (biprod.inl : A ⟶ A ⊞ B).f n ((biprod.fst : A ⊞ B ⟶ A).f n y) +
+      (biprod.inr : B ⟶ A ⊞ B).f n ((biprod.snd : A ⊞ B ⟶ B).f n y) := by
+  have h := congrArg (fun φ : A ⊞ B ⟶ A ⊞ B => φ.f n y) (biprod.total (X := A) (Y := B))
+  simp only [HomologicalComplex.add_f_apply, HomologicalComplex.comp_f,
+    HomologicalComplex.id_f, ConcreteCategory.id_apply] at h
+  exact h.symm
+
+section MayerVietorisSequence
+
+variable {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X)
+  (n : ℕ)
+
+/-- The first component of the pair of restrictions is restriction to `U`. -/
+private theorem mayerVietorisLift_fst_apply (x : (sections J ⊤).X n) :
+    (biprod.fst : sections J U ⊞ sections J V ⟶ sections J U).f n
+        ((biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f n x) =
+      (restriction J (U := U) le_top).f n x :=
+  congrArg (fun φ : sections J ⊤ ⟶ sections J U => φ.f n x)
+    (biprod.lift_fst (restriction J (U := U) le_top) (restriction J (U := V) le_top))
+
+/-- The second component of the pair of restrictions is restriction to `V`. -/
+private theorem mayerVietorisLift_snd_apply (x : (sections J ⊤).X n) :
+    (biprod.snd : sections J U ⊞ sections J V ⟶ sections J V).f n
+        ((biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f n x) =
+      (restriction J (U := V) le_top).f n x :=
+  congrArg (fun φ : sections J ⊤ ⟶ sections J V => φ.f n x)
+    (biprod.lift_snd (restriction J (U := U) le_top) (restriction J (U := V) le_top))
+
+/-- The difference of restrictions on the summand `Γ(U)`. -/
+private theorem mayerVietorisDesc_inl_apply (a : (sections J U).X n) :
+    (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f n
+        ((biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f n a) =
+      (restriction J (U := U ⊓ V) inf_le_left).f n a :=
+  congrArg (fun φ : sections J U ⟶ sections J (U ⊓ V) => φ.f n a)
+    (biprod.inl_desc (restriction J (U := U ⊓ V) inf_le_left)
+      (-(restriction J (U := U ⊓ V) inf_le_right)))
+
+/-- The difference of restrictions on the summand `Γ(V)`. -/
+private theorem mayerVietorisDesc_inr_apply (b : (sections J V).X n) :
+    (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f n
+        ((biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f n b) =
+      -(restriction J (U := U ⊓ V) inf_le_right).f n b :=
+  congrArg (fun φ : sections J V ⟶ sections J (U ⊓ V) => φ.f n b)
+    (biprod.inr_desc (restriction J (U := U ⊓ V) inf_le_left)
+      (-(restriction J (U := U ⊓ V) inf_le_right)))
+
+/-- The first map of the Mayer–Vietoris sequence on elements: the pair of restrictions. -/
+private theorem mayerVietorisLift_apply (x : (sections J ⊤).X n) :
+    (biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f n x =
+      (biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f n
+          ((restriction J (U := U) le_top).f n x) +
+        (biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f n
+          ((restriction J (U := V) le_top).f n x) := by
+  rw [biprod_f_apply_eq n ((biprod.lift (restriction J (U := U) le_top)
+    (restriction J (U := V) le_top)).f n x), mayerVietorisLift_fst_apply,
+    mayerVietorisLift_snd_apply]
+
+/-- The second map of the Mayer–Vietoris sequence on elements: the difference of restrictions. -/
+private theorem mayerVietorisDesc_apply (y : (sections J U ⊞ sections J V).X n) :
+    (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f n y =
+      (restriction J (U := U ⊓ V) inf_le_left).f n
+          ((biprod.fst : sections J U ⊞ sections J V ⟶ sections J U).f n y) -
+        (restriction J (U := U ⊓ V) inf_le_right).f n
+          ((biprod.snd : sections J U ⊞ sections J V ⟶ sections J V).f n y) := by
+  conv_lhs => rw [biprod_f_apply_eq n y]
+  rw [map_add, mayerVietorisDesc_inl_apply, mayerVietorisDesc_inr_apply, sub_eq_add_neg]
+
+end MayerVietorisSequence
+
+/-- For a complex of injective abelian sheaves and two opens covering `X`, the Mayer–Vietoris
+sequence of sections `0 → Γ(X, J) → Γ(U, J) ⊞ Γ(V, J) → Γ(U ∩ V, J) → 0` is short exact: the sheaf
+condition gives exactness on the left and in the middle, and injectivity of each `Jⁿ` gives
+surjectivity on the right. -/
+theorem mayerVietorisSequence_shortExact {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) (hUV : U ⊔ V = ⊤)
+    (hJ : ∀ n : ℕ, Injective (J.X n)) : (mayerVietorisSequence J U V).ShortExact := by
+  refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun n => ?_)
+  let sq : (Opens.grothendieckTopology X).MayerVietorisSquare :=
+    Opens.mayerVietorisSquare'
+      { X₁ := U ⊓ V
+        X₂ := U
+        X₃ := V
+        X₄ := ⊤
+        f₁₂ := homOfLE inf_le_left
+        f₁₃ := homOfLE inf_le_right
+        f₂₄ := homOfLE le_top
+        f₃₄ := homOfLE le_top
+        fac := Subsingleton.elim _ _ } hUV.symm rfl
+  have hP : sq.SheafCondition ((J.X n).obj ⋙ CategoryTheory.forget AddCommGrpCat.{0}) :=
+    sq.sheafCondition_of_sheaf
+      ((sheafCompose _ (CategoryTheory.forget AddCommGrpCat.{0})).obj (J.X n))
+  have hI : Injective (C := Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0}) (J.X n) :=
+    hJ n
+  refine
+    { exact := ?_
+      mono_f := (AddCommGrpCat.mono_iff_injective _).2 ?_
+      epi_g := (AddCommGrpCat.epi_iff_surjective _).2 ?_ }
+  · rw [ShortComplex.ab_exact_iff]
+    change ∀ y : (sections J U ⊞ sections J V).X n,
+      (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f n y = 0 →
+      ∃ x : (sections J ⊤).X n,
+        (biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f n x = y
+    intro y hy
+    rw [mayerVietorisDesc_apply, sub_eq_zero] at hy
+    refine ⟨hP.glue _ _ hy, (mayerVietorisLift_apply J U V n _).trans ?_⟩
+    conv_rhs => rw [biprod_f_apply_eq n y]
+    exact congrArg₂ (· + ·) (congrArg _ (hP.map_f₂₄_op_glue _ _ hy))
+      (congrArg _ (hP.map_f₃₄_op_glue _ _ hy))
+  · change Function.Injective (fun x : (sections J ⊤).X n =>
+      (biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f n x)
+    intro x x' hx
+    exact hP.ext
+      ((mayerVietorisLift_fst_apply J U V n x).symm.trans
+        ((congrArg _ hx).trans (mayerVietorisLift_fst_apply J U V n x')))
+      ((mayerVietorisLift_snd_apply J U V n x).symm.trans
+        ((congrArg _ hx).trans (mayerVietorisLift_snd_apply J U V n x')))
+  · change Function.Surjective (fun y : (sections J U ⊞ sections J V).X n =>
+      (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f n y)
+    intro c
+    obtain ⟨a, b, hab⟩ := injective_sections_sub_surjective (J.X n) U V c
+    refine ⟨(biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f n a +
+      (biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f n b, ?_⟩
+    exact (map_add _ _ _).trans ((congrArg₂ (· + ·) (mayerVietorisDesc_inl_apply J U V n a)
+      (mayerVietorisDesc_inr_apply J U V n b)).trans ((sub_eq_add_neg _ _).symm.trans hab))
+
+/-! ## The Mayer–Vietoris connecting homomorphism on representatives -/
+
+section ConnectingRepresentative
+
+/-- The identity functor as a forgetful functor `Ab ⥤ Ab`, used to read connecting homomorphisms
+on elements. -/
+@[reducible] private def abSelfForget : HasForget₂ AddCommGrpCat.{0} AddCommGrpCat.{0} where
+  forget₂ := 𝟭 _
+  forget_comp := rfl
+
+attribute [local instance] abSelfForget
+
+private theorem abSelfForget_additive : (forget₂ AddCommGrpCat.{0} AddCommGrpCat.{0}).Additive :=
+  inferInstanceAs (𝟭 AddCommGrpCat.{0}).Additive
+
+attribute [local instance] abSelfForget_additive
+
+private theorem abSelfForget_preservesHomology :
+    (forget₂ AddCommGrpCat.{0} AddCommGrpCat.{0}).PreservesHomology :=
+  inferInstanceAs (𝟭 AddCommGrpCat.{0}).PreservesHomology
+
+attribute [local instance] abSelfForget_preservesHomology
+
+/-- The class of a cocycle is the image of the corresponding cycle. -/
+private theorem cocycleClass_eq_homologyπ (L : CochainComplex AddCommGrpCat.{0} ℕ) (q : ℕ)
+    (z : CochainCocycle.Cocycle L q) :
+    CochainCocycle.cocycleClass L q z =
+      (L.homologyπ q) (L.cyclesMk (C := AddCommGrpCat.{0}) z.1 (q + 1) (by simp) z.2) := by
+  rw [CochainCocycle.cocycleClass_apply]
+  unfold ShortComplex.shortCycleClass
+  congr 1
+  apply (AddCommGrpCat.mono_iff_injective (L.sc q).iCycles).mp inferInstance
+  rw [(L.sc q).abCyclesIso_inv_apply_iCycles]
+  exact (HomologicalComplex.i_cyclesMk L (C := AddCommGrpCat.{0}) z.1 (q + 1) (by simp) z.2).symm
+
+/-- The connecting homomorphism of a short exact sequence of cochain complexes on
+representatives: lift, differentiate, and pull back. -/
+private theorem connectingHom_cocycleClass {S : ShortComplex (CochainComplex AddCommGrpCat.{0} ℕ)}
+    (hS : S.ShortExact) (n : ℕ) (z₃ : CochainCocycle.Cocycle S.X₃ n) (x₂ : S.X₂.X n)
+    (hx₂ : S.g.f n x₂ = z₃.1) (z₁ : CochainCocycle.Cocycle S.X₁ (n + 1))
+    (hx₁ : S.f.f (n + 1) z₁.1 = S.X₂.d n (n + 1) x₂) :
+    CohomologyLongExact.connectingHom hS n (CochainCocycle.cocycleClass _ n z₃) =
+      CochainCocycle.cocycleClass _ (n + 1) z₁ := by
+  rw [cocycleClass_eq_homologyπ, cocycleClass_eq_homologyπ]
+  exact hS.δ_apply n (n + 1) (by simp) z₃.1 z₃.2 x₂ hx₂ z₁.1 hx₁ (n + 1 + 1) (by simp)
+
+end ConnectingRepresentative
+
+/-- The connecting homomorphism `H¹(Γ(U ∩ V, J)) → H²(Γ(X, J))` of the Mayer–Vietoris sequence of
+sections of a complex of injective abelian sheaves, for two opens covering `X`. -/
+def mayerVietorisBoundary {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) (hUV : U ⊔ V = ⊤) (hJ : ∀ n : ℕ, Injective (J.X n)) :
+    (sections J (U ⊓ V)).homology 1 →+ (sections J ⊤).homology 2 :=
+  CohomologyLongExact.connectingHom (mayerVietorisSequence_shortExact J U V hUV hJ) 1
+
+/-- If `jU`, `jV` are cochains on `U` and `V` with `d jU = -z|U` and `d jV = -z|V` for a global
+`2`-cocycle `z`, then `jU - jV` is a cocycle on `U ∩ V` and the Mayer–Vietoris connecting
+homomorphism sends its class to `-[z]`. -/
+theorem mayerVietorisBoundary_liftDifference {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) (hUV : U ⊔ V = ⊤) (hJ : ∀ n : ℕ, Injective (J.X n))
+    (z : CochainCocycle.Cocycle (sections J ⊤) 2)
+    (jU : (sections J U).X 1) (jV : (sections J V).X 1)
+    (hU : (sections J U).d 1 2 jU = -((restriction J (U := U) le_top).f 2 z.val))
+    (hV : (sections J V).d 1 2 jV = -((restriction J (U := V) le_top).f 2 z.val)) :
+    ∃ hclosed : (sections J (U ⊓ V)).d 1 2
+      ((restriction J inf_le_left).f 1 jU - (restriction J inf_le_right).f 1 jV) = 0,
+    mayerVietorisBoundary J U V hUV hJ
+      (CochainCocycle.cocycleClass (sections J (U ⊓ V)) 1
+        (CochainCocycle.mkCocycle (sections J (U ⊓ V)) 1
+          ((restriction J inf_le_left).f 1 jU - (restriction J inf_le_right).f 1 jV) hclosed)) =
+    -(CochainCocycle.cocycleClass (sections J ⊤) 2 z) := by
+  -- the lift `(jU, jV)` of `jU - jV` and its coboundary `-(z|U, z|V)`
+  let x₂ : (sections J U ⊞ sections J V).X 1 :=
+    (biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f 1 jU +
+      (biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f 1 jV
+  have hx₂ : (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+        (-(restriction J (U := U ⊓ V) inf_le_right))).f 1 x₂ =
+      (restriction J inf_le_left).f 1 jU - (restriction J inf_le_right).f 1 jV :=
+    (map_add _ _ _).trans ((congrArg₂ (· + ·) (mayerVietorisDesc_inl_apply J U V 1 jU)
+      (mayerVietorisDesc_inr_apply J U V 1 jV)).trans (sub_eq_add_neg _ _).symm)
+  have hdx₂ : (biprod.lift (restriction J (U := U) le_top)
+      (restriction J (U := V) le_top)).f 2 (-z.val) = (sections J U ⊞ sections J V).d 1 2 x₂ := by
+    have hl := ConcreteCategory.congr_hom
+      ((biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).comm 1 2) jU
+    have hr := ConcreteCategory.congr_hom
+      ((biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).comm 1 2) jV
+    calc (biprod.lift (restriction J (U := U) le_top) (restriction J (U := V) le_top)).f 2 (-z.val)
+        = -((biprod.lift (restriction J (U := U) le_top)
+            (restriction J (U := V) le_top)).f 2 z.val) := map_neg _ _
+      _ = -((biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f 2
+              ((restriction J (U := U) le_top).f 2 z.val) +
+            (biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f 2
+              ((restriction J (U := V) le_top).f 2 z.val)) :=
+          congrArg (fun t => -t) (mayerVietorisLift_apply J U V 2 z.val)
+      _ = (biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f 2
+              ((sections J U).d 1 2 jU) +
+            (biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f 2
+              ((sections J V).d 1 2 jV) := by
+          rw [hU, hV, map_neg, map_neg, neg_add]
+      _ = (sections J U ⊞ sections J V).d 1 2
+              ((biprod.inl : sections J U ⟶ sections J U ⊞ sections J V).f 1 jU) +
+            (sections J U ⊞ sections J V).d 1 2
+              ((biprod.inr : sections J V ⟶ sections J U ⊞ sections J V).f 1 jV) :=
+          (congrArg₂ (· + ·) hl hr).symm
+      _ = (sections J U ⊞ sections J V).d 1 2 x₂ := (map_add _ _ _).symm
+  have hclosed : (sections J (U ⊓ V)).d 1 2
+      ((restriction J inf_le_left).f 1 jU - (restriction J inf_le_right).f 1 jV) = 0 := by
+    have hg := ConcreteCategory.congr_hom ((biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+      (-(restriction J (U := U ⊓ V) inf_le_right))).comm 1 2) x₂
+    have hz := ConcreteCategory.congr_hom
+      (congrArg (fun φ => φ.f 2) (mayerVietorisSequence J U V).zero) (-z.val)
+    calc (sections J (U ⊓ V)).d 1 2
+          ((restriction J inf_le_left).f 1 jU - (restriction J inf_le_right).f 1 jV)
+        = (sections J (U ⊓ V)).d 1 2 ((biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+            (-(restriction J (U := U ⊓ V) inf_le_right))).f 1 x₂) := congrArg _ hx₂.symm
+      _ = (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+            (-(restriction J (U := U ⊓ V) inf_le_right))).f 2
+            ((sections J U ⊞ sections J V).d 1 2 x₂) := hg
+      _ = (biprod.desc (restriction J (U := U ⊓ V) inf_le_left)
+            (-(restriction J (U := U ⊓ V) inf_le_right))).f 2
+            ((biprod.lift (restriction J (U := U) le_top)
+              (restriction J (U := V) le_top)).f 2 (-z.val)) := congrArg _ hdx₂.symm
+      _ = 0 := hz
+  refine ⟨hclosed, ?_⟩
+  rw [← map_neg]
+  exact connectingHom_cocycleClass (mayerVietorisSequence_shortExact J U V hUV hJ) 1
+    (CochainCocycle.mkCocycle (sections J (U ⊓ V)) 1 _ hclosed) x₂ hx₂ (-z) hdx₂
+
+/-- The transgression `H¹(Γ(U ∩ V, J)) → H²(Γ(X, J))`: the negative of the Mayer–Vietoris
+connecting homomorphism. -/
+def transgressionBoundary {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) (hUV : U ⊔ V = ⊤) (hJ : ∀ n : ℕ, Injective (J.X n)) :
+    (sections J (U ⊓ V)).homology 1 →+ (sections J ⊤).homology 2 :=
+  -(mayerVietorisBoundary J U V hUV hJ)
+
+/-- The transgression is the negative of the Mayer–Vietoris connecting homomorphism. -/
+theorem transgressionBoundary_eq_neg {X : TopCat.{0}} (J : CochainComplex (TopCat.Sheaf AddCommGrpCat.{0} X) ℕ) (U V : Opens X) (hUV : U ⊔ V = ⊤) (hJ : ∀ n : ℕ, Injective (J.X n)) :
+    transgressionBoundary J U V hUV hJ = -(mayerVietorisBoundary J U V hUV hJ) :=
+  rfl
 
 end CategoryTheory.CochainComplex.MappingFibre
