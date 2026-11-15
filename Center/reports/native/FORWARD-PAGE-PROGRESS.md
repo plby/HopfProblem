@@ -626,10 +626,11 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
   `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited): e654d13b
 - B-N22a-1 (5/5 outputs `localSingularEdge`, `localSingularEdge_restriction`, `regularFibreInPiece`,
   `markedOpenCharacter_fibrePeriod`, `markedCapCharacter_fibrePeriod`; appended to `Center/Native/ForwardClutching.lean`,
-  audited in `Center/Proof/AxiomAudit.lean`)
+  audited in `Center/Proof/AxiomAudit.lean`): 697ed9e4
+- B-N22a-stalk, partial (2/5: the ζ_b equalities `regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`,
+  appended to `Center/Native/ForwardClutching.lean`; the first through the landed
+  `FinitePoint.Specialization.regularSectionsEquivInvariants_val`, the recorded body times out at the default budget)
 ## In progress
-- B-N22a-stalk, partial: the two ζ_b equalities (`regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`)
-## Next
 - theta move to Unused (R13-F3b retired outputs)
 ## Blocked
 - N22d S2 `singularToSheafClass_fibreRestriction` RETURNED to Stages 1–3: false as recorded by the sign

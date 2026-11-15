@@ -12,6 +12,8 @@ import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
 import Lib.CategoryTheory.Sites.Leray.SingularComparison
 import Center.Native.RegularFibre
 import Center.Native.DeckGroupCharacter
+import Center.Native.TorusInvariants
+import Center.Native.FinitePointSpecialization
 
 /-!
 # The two local lifts of `12γ` and their overlap equation
@@ -410,5 +412,30 @@ theorem markedCapCharacter_fibrePeriod (ℓ : ℤ) (A : Opens CompactBase) (x : 
     (12 : ℤ) • PeriodTorusHigherHomology.periodClass 4 (LinearMap.proj 0) :=
   fibrePeriod_of_character ℓ A x (regularFibreInPiece ℓ A z hz) κ _ (fun v => by
     rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, RB v, capCharacter_quotient])
+
+/-! ## The regular coordinates as stalk values -/
+
+/-- The invariant class of a global section of the regular local system is its value under the
+stalk map at any regular point. -/
+theorem regularSectionsEquivInvariants_stalkMap (ℓ : ℤ) (n : ℕ)
+    (s : RegularSections ℓ n) (z : regularLocus) :
+    (regularSectionsEquivInvariants ℓ n s : TorusCohomology (n + 1)) =
+      stalkMap ℓ n z
+        ((RegularSheaf ℓ n).presheaf.germ ⊤ (regularMkOpen z) (by trivial) s) := by
+  exact FinitePoint.Specialization.regularSectionsEquivInvariants_val ℓ n s z
+
+/-- The integer coordinate of a global section of the regular local system in degrees `1, 2, 3`
+is the coordinate of its stalk value at any regular point. -/
+theorem regularSectionsEquivInt_stalkMap (ℓ : ℤ) (i : Fin 3)
+    (s : RegularSections ℓ i) (z : regularLocus) :
+    regularSectionsEquivInt ℓ i s =
+      torusInvariantsEquivInt i
+        ⟨stalkMap ℓ i z
+          ((RegularSheaf ℓ i).presheaf.germ ⊤ (regularMkOpen z) (by trivial) s),
+          by
+            rw [← regularSectionsEquivInvariants_stalkMap ℓ i s z]
+            exact (regularSectionsEquivInvariants ℓ i s).property⟩ := by
+  exact congrArg (torusInvariantsEquivInt i)
+    (Subtype.ext (regularSectionsEquivInvariants_stalkMap ℓ i s z))
 
 end Center.Native.ForwardPage

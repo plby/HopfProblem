@@ -6766,6 +6766,11 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedOpenCharacter_fibrePeriod
 #check @Center.Native.ForwardPage.markedCapCharacter_fibrePeriod
 #print axioms Center.Native.ForwardPage.markedCapCharacter_fibrePeriod
+/-! ## `Center.Native.ForwardClutching` (forward-page N22a, B-N22a-stalk, ζ identification) -/
+#check @Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap
+#print axioms Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap
+#check @Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
+#print axioms Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
 /-! ## `Center.Native.ForwardProducts` (forward-page N23) -/
 #check @Center.Native.ForwardPage.pageProduct
 #print axioms Center.Native.ForwardPage.pageProduct
