@@ -650,8 +650,9 @@ B-N28a-2, B-N28b. Mathematics: textbook P007, P046, P046a.
 - B-N28a-1 (17/17 outputs, `Center/Native/ForwardFundamentalGroup.lean`, registered in `Center.lean`, audited in
   `Center/Proof/AxiomAudit.lean`): 23deb3fe9
 - B-N28a-2 (2/2 outputs, `Center/Native/FundamentalGroupPresentation.lean`, registered and audited): 833d0bef2
-- B-N28b (7/7 outputs appended to `Center/Native/ForwardFundamentalGroup.lean`, audited): this commit
+- B-N28b (7/7 outputs appended to `Center/Native/ForwardFundamentalGroup.lean`, audited): 795ef602c
+- receipt (FORWARD-PAGE-STAGE6.md "N28a/N28b") and the final gate (all green, closure 118944 / 0): this commit
 ## Next
-- receipt (FORWARD-PAGE-STAGE6.md "N28a/N28b") and the final gate
+- nothing (seat closed); coordinator review
 ## Blocked
 - nothing
