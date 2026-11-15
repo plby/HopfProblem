@@ -623,12 +623,14 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
   `baseResolutionComparison_augmentation`; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered in
   `Lib.lean`, audited in `Lib/AxiomAudit.lean`; B-N15c-2 stays with N15b): 11956a17
 - B-N22d part S1 (3/4 outputs `singularToSheafClass`, `fibreInPreimage`, `singularToSheafClass_neighborhoodGerm`;
-  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited)
+  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited): e654d13b
+- B-N22a-1 (5/5 outputs `localSingularEdge`, `localSingularEdge_restriction`, `regularFibreInPiece`,
+  `markedOpenCharacter_fibrePeriod`, `markedCapCharacter_fibrePeriod`; appended to `Center/Native/ForwardClutching.lean`,
+  audited in `Center/Proof/AxiomAudit.lean`)
 ## In progress
-- B-N22a-1
+- B-N22a-stalk, partial: the two ζ_b equalities (`regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`)
 ## Next
-- B-N22a-stalk: only the two ζ_b equalities (`regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`);
-  theta move to Unused
+- theta move to Unused (R13-F3b retired outputs)
 ## Blocked
 - N22d S2 `singularToSheafClass_fibreRestriction` RETURNED to Stages 1–3: false as recorded by the sign
   (−1)^{d(d+1)/2}, d = n+1 (−1 in degrees 1, 2). `singularToSheafClass` normalises by ρ = `positiveHomologyExtNatIso`
