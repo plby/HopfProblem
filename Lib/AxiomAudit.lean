@@ -20850,3 +20850,9 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
 #check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
 #print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm

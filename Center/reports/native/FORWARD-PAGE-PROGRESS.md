@@ -621,10 +621,20 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
   `twoLiftObstruction_eq_refinedLift`; proofs unchanged): 85e95255
 - B-N15c-1 (5/5 outputs `sectionsMap`, `constantBaseUnit`, `localResolutionEdge`, `baseResolutionComparison`,
   `baseResolutionComparison_augmentation`; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered in
-  `Lib.lean`, audited in `Lib/AxiomAudit.lean`; B-N15c-2 stays with N15b)
+  `Lib.lean`, audited in `Lib/AxiomAudit.lean`; B-N15c-2 stays with N15b): 11956a17
+- B-N22d part S1 (3/4 outputs `singularToSheafClass`, `fibreInPreimage`, `singularToSheafClass_neighborhoodGerm`;
+  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited)
 ## In progress
-- B-N22d
+- B-N22a-1
 ## Next
-- B-N22a-1, B-N22a-stalk, B-N22a-2, N23 `source_one_cup_two`, theta move
+- B-N22a-stalk: only the two ζ_b equalities (`regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap`);
+  theta move to Unused
 ## Blocked
-- none
+- N22d S2 `singularToSheafClass_fibreRestriction` RETURNED to Stages 1–3: false as recorded by the sign
+  (−1)^{d(d+1)/2}, d = n+1 (−1 in degrees 1, 2). `singularToSheafClass` normalises by ρ = `positiveHomologyExtNatIso`
+  (cocycle ↦ `I.extMk`), `constantSheafCohomologyIsoSingular` by `AcyclicResolution.extIsoHomology` (dimension shifting by
+  `Ext.comp extClass`); with the landed `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) one gets
+  `(mk₀ f̄).comp extClass = I.extMk (−f)`, so the two differ by −1 in degree one. All other maps in S2 are sign-free
+  naturality squares. Full argument: receipt section "Consumer sync", "Returns".
+- consequently blocked: B-N22a-stalk `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (off by the same
+  sign), `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}: false for n = m = 0), B-N22a-2, N23 `source_one_cup_two`
