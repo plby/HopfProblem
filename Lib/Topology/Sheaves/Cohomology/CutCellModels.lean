@@ -6,7 +6,18 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
-public import Lib.Topology.Sheaves.Cohomology.SurfaceTop
+public import Lib.Topology.Sheaves.Cohomology.AddCommGroup
+public import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
+public import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
+public import Lib.Topology.Sheaves.OpenRestriction
+public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Tactic.Group
+public import Mathlib.Topology.Homotopy.Lifting
 public import Lib.Topology.Sheaves.Cohomology.SurfacePairing
 public import Lib.Topology.Sheaves.FiniteClosedPushforward.Cohomology
 public import Lib.Topology.Sheaves.Cohomology.ShortExactAcyclicQuotient
@@ -495,12 +506,6 @@ section ExtAlgebra
 open CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C] [HasExt.{0} C]
-
-/-- Exactness of the long exact sequence at the subobject term, in degree `n + 1`. -/
-theorem ext_exact_one {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}
-    (z : Ext.{0} P S.X₁ (n + 1)) (hz : z.comp (Ext.mk₀ S.f) (add_zero (n + 1)) = 0) :
-    ∃ x : Ext.{0} P S.X₃ n, x.comp hS.extClass rfl = z :=
-  Ext.covariant_sequence_exact₁ P hS z hz rfl
 
 /-- Exactness of the long exact sequence at the quotient term. -/
 theorem ext_exact_three {P : C} {S : ShortComplex C} (hS : S.ShortExact) {n : ℕ}

@@ -609,3 +609,34 @@ commit that carries it.
   identity `stalkMap (germ (cohomologyUnit α)) = pullback (fibre) α` in degrees 1, 2, 3 (the N22d S1/S2 comparison
   and a degree-1..3 form of its B-N22a-stalk corollary). N22d is not landed and is not a recorded predecessor of N23;
   no landed declaration relates `sheafCup`/`cohomologyUnit` with `regularSectionsEquivInt`.
+# Fixed cut C — 2026-11-09T12:31:56+01:00
+Branch `seat/stage6-fixed-cut-C` from center/native @ `1b92d60b8` (verified at start). Ledger SHA-256 at start: FP
+`503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007`, HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (both equal the brief's joint GO). Records:
+`grep -n '^### R13-F4'`, `'^### R13-F5'`, `'^### N11 — '` (FP); `'^### N09ab'`, `'^### N17'`, `'^### N18'` (HR).
+Mathematics: memo R13 §3.5 D2–D6 with its Stage-2 review §3.2–§3.6; textbook P012f–P012h. Order: hygiene (part-A/B Fable
+reviews §5), B-R13-F4a, B-R13-F4b, coefficient-map extraction, B-R13-F5a, B-R13-F5b, B-N11, HR N09abb, N09ab+N09ac,
+N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/rec.py`
+(`python3 rec.py <ledger> <id>` writes `<id>.json`), `show.py <id>` prints signatures.
+## Done
+- hygiene (part-A Fable review items 1–5, part-B items 6–8; statements unchanged): 420ca102
+- B-R13-F4a (19/19 outputs, `Lib/Topology/Sheaves/Cohomology/CutFaceEdge.lean`, registered in `Lib.lean`, audited in
+  `Lib/AxiomAudit.lean`): ed993c83b
+- B-R13-F4b (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/CutIncidence.lean`): 1232b3c90
+- coefficient-map extraction (`principalCoefficientMap`/`_value` verbatim to
+  `Lib/Topology/Sheaves/Cohomology/SurfaceCoefficients.lean`; `SurfaceTop` imports it): e038fa4f9
+- B-R13-F5a (7/7 outputs, `Lib/Topology/Sheaves/Cohomology/CutTop.lean`): f94f44a62
+- B-R13-F5b (4/4 outputs, `Lib/Topology/Sheaves/Cohomology/CutPairing.lean`): 95d73ec8f
+- B-N11 (23/23 outputs, `Center/Native/ForwardTargets.lean`, registered in `Center.lean`, audited in
+  `Center/Proof/AxiomAudit.lean`): 5897ffa6d
+- HR N09ab+N09ac: 54a6d4e76 (N09abb, N17: quotations, signature probes pass, no code)
+- approved Unused sweep (`SurfaceTop.lean` core → `Unused/Lib/Topology/Sheaves/Cohomology/SurfaceTop.lean`,
+  receipt `Lib/reports/unused/fixed-cut-surface-core.md`): c2c02971d
+- receipts (FORWARD-PAGE-STAGE6.md / HOMOLOGY-RECEIPTS-STAGE6.md "Fixed cut C") and final gate: this commit
+## Waiting
+- HR N18, N18a: predecessors not landed (`pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `targetPageClass`, `lowerTargetCoordinate`, `Center/Native/ForwardProducts.lean`)
+## Next
+- nothing (seat closed; N18/N18a wait as above)
+## Blocked
+- nothing

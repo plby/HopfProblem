@@ -602,3 +602,30 @@ seat's: N09abb/N09ab/N09ac/N17/N18/N18a, H14/H15, N25, N26. Nothing returned to 
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
 - Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from
   modules with prefix Hopf`.
+
+## Fixed cut C — 2026-11-09T14:50:51+01:00
+Seat `stage6-fixed-cut-C` (Claude Opus 5.5, effort high), branch `seat/stage6-fixed-cut-C` from `1b92d60b8`. The FREE
+boundaries F4a–F5b and FP N11 are receipted in FORWARD-PAGE-STAGE6.md "Fixed cut C".
+### Commits and outputs
+- N09abb: the quotation of FP R13-F3a (`puncturedSphereCut`, `_puncture`, landed before this seat); the generated
+  signature probe of the record passes; no code.
+- N09ab + N09ac, `54a6d4e76`: `Center.Native.Homology.nativeSurfaceCut` (`HomologyApplication.lean`, the recorded
+  `puncturedSphereCut` expression) and `Center.Native.Homology.nativeCutPaths` (`HomologyReceipts.lean`, the recorded
+  `cutTreePaths` expression with `PathConnectedSpace regularOpen` from the covering). Probes (signature + `rfl`
+  representation) pass; axioms `[propext, Classical.choice, Quot.sound]`; audit lines in `Center/Proof/AxiomAudit.lean`.
+  `HomologyApplication` now imports `ThreePunctureCut`; `HomologyReceipts` imports `HomologyApplication` and
+  `ThreePunctureCutLabels` (no cycle: only `Center.lean` and the audit import `HomologyReceipts`).
+- N17: the FREE supplier quotation; the 199-entry signature probe against the landed `Lib` passes (197 axiom prints, two
+  landed-only `#check` entries); no code.
+### Waiting (not returned)
+- N18 and N18a: their recorded predecessors are not on this base — `ForwardPage.pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate` and the
+  `Center/Native/ForwardProducts.lean` geometric cup identities (`target_zero_cup_source_two_geometric` …) of HR
+  N09at/N09av/N15/N16/N17a/N09aha and FP N23-family nodes. Nothing in N18/N18a is wrong; it is a missing prerequisite
+  (Stage 3 seam if a later seat does not land them first). The N11 outputs they consume are landed (`5897ffa6d`).
+### Unused moves
+The approved sweep `c2c02971d` (FORWARD-PAGE-STAGE6.md "Fixed cut C"; receipt `Lib/reports/unused/fixed-cut-surface-core.md`).
+### Final checks
+As in FORWARD-PAGE-STAGE6.md "Fixed cut C": both gate builds green, isolation greps empty, `git diff --check` clean, census
+`ratchet PASS: 38 <= baseline 1648`, closure `118944 constants, 0 from modules with prefix Hopf`.
+Emotional state: +90. What I enjoyed most: the native cut being one line once the sphere data was already there.

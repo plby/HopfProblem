@@ -13,6 +13,7 @@ import Center.Native.HomologyApplication
 import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardProducts
 import Lib.Topology.Sheaves.Cohomology.Parabolic
+import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
 
 /-!
 # The homology receipts of the native zero member
@@ -55,6 +56,18 @@ theorem independentLowTotal_zero :
   refine ⟨(totalCohomologyAddEquiv_zero 1).injective.subsingleton, ?_⟩
   exact (totalCohomologyAddEquiv_zero 2).injective.moduleIsTorsionFree
     (totalCohomologyAddEquiv_zero 2).toAddMonoidHom fun r m => map_zsmul _ r m
+
+/-- The paths from the marked base point of the regular open to the two face centres of the fixed
+cut, along a spanning tree of the cut; the regular open is path-connected as the image of the
+path-connected regular locus. -/
+def nativeCutPaths :
+    ∀ i : Fin 2, Path (regularMkOpen nativeMarkingBasepoint)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen nativeSurfaceCut i) := by
+  letI : PathConnectedSpace regularOpen :=
+    isQuotientCoveringMap_regularMkOpen.surjective.pathConnectedSpace
+      isQuotientCoveringMap_regularMkOpen.isCoveringMap.continuous
+  exact TopCat.Sheaf.OrientedSurface.cutTreePaths regularOpen nativeSurfaceCut
+    (regularMkOpen nativeMarkingBasepoint)
 
 end Center.Native.Homology
 

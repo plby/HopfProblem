@@ -19534,55 +19534,7 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cellularTopRetwist_mk
 #check @TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
 #print axioms TopCat.Sheaf.OrientedSurface.topQuotientSum_retwist
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09, boundary B-N09-2) -/
-#check @TopCat.Sheaf.OrientedSurface.triangleIncidence
-#print axioms TopCat.Sheaf.OrientedSurface.triangleIncidence
-#check @TopCat.Sheaf.OrientedSurface.simplexCentre
-#print axioms TopCat.Sheaf.OrientedSurface.simplexCentre
-#check @TopCat.Sheaf.OrientedSurface.SurfaceCore
-#print axioms TopCat.Sheaf.OrientedSurface.SurfaceCore
-#check @TopCat.Sheaf.OrientedSurface.coreFaceCentre
-#print axioms TopCat.Sheaf.OrientedSurface.coreFaceCentre
-#check @TopCat.Sheaf.OrientedSurface.coreEdgeCentre
-#print axioms TopCat.Sheaf.OrientedSurface.coreEdgeCentre
-#check @TopCat.Sheaf.OrientedSurface.dualSource
-#print axioms TopCat.Sheaf.OrientedSurface.dualSource
-#check @TopCat.Sheaf.OrientedSurface.dualTarget
-#print axioms TopCat.Sheaf.OrientedSurface.dualTarget
-#check @TopCat.Sheaf.OrientedSurface.dualIncidence
-#print axioms TopCat.Sheaf.OrientedSurface.dualIncidence
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
-#check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
-#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
-#check @TopCat.Sheaf.OrientedSurface.dualGraph
-#print axioms TopCat.Sheaf.OrientedSurface.dualGraph
-#check @TopCat.Sheaf.OrientedSurface.dualRoot
-#print axioms TopCat.Sheaf.OrientedSurface.dualRoot
-#check @TopCat.Sheaf.OrientedSurface.exists_dualParent
-#print axioms TopCat.Sheaf.OrientedSurface.exists_dualParent
-#check @TopCat.Sheaf.OrientedSurface.dualTreePathAux
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreePathAux
-#check @TopCat.Sheaf.OrientedSurface.dualTreePaths
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreePaths
-#check @TopCat.Sheaf.OrientedSurface.dualLoop
-#print axioms TopCat.Sheaf.OrientedSurface.dualLoop
-#check @TopCat.Sheaf.OrientedSurface.dualLabel
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel
-#check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09a, boundary B-N09a-2) -/
-#check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
-#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
-#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
-#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
-#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
-#check @TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
-#print axioms TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
-/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceTop` (forward-page N09c, boundary B-N09c-3) -/
+/-! ## `Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients` (forward-page N09c, boundary B-N09c-3; moved verbatim from `SurfaceTop`) -/
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #print axioms TopCat.Sheaf.OrientedSurface.principalCoefficientMap
 #check @TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value
@@ -20840,3 +20792,83 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientSum_bijective
 #check @TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
 #print axioms TopCat.Sheaf.OrientedSurface.cutQuotientEquiv
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutFaceEdge` (forward-page R13-F4a, boundary B-R13-F4a) -/
+#check @TopCat.Sheaf.OrientedSurface.cutFaceOpen
+#print axioms TopCat.Sheaf.OrientedSurface.cutFaceOpen
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence
+#check @TopCat.Sheaf.OrientedSurface.faceSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.faceSheaf
+#check @TopCat.Sheaf.OrientedSurface.edgeSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.edgeSheaf
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence_shortExact
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence_shortExact
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequence_middle
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequence_middle
+#check @TopCat.Sheaf.OrientedSurface.faceEdgeSequenceMap
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdgeSequenceMap
+#check @TopCat.Sheaf.OrientedSurface.faceCellSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellSheaf
+#check @TopCat.Sheaf.OrientedSurface.edgeCellSheaf
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCellSheaf
+#check @TopCat.Sheaf.OrientedSurface.faceSheafIso
+#print axioms TopCat.Sheaf.OrientedSurface.faceSheafIso
+#check @TopCat.Sheaf.OrientedSurface.edgeSheafIso
+#print axioms TopCat.Sheaf.OrientedSurface.edgeSheafIso
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology_two_vanishes
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology_two_vanishes
+#check @TopCat.Sheaf.OrientedSurface.faceCellToExtension
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellToExtension
+#check @TopCat.Sheaf.OrientedSurface.faceCellCohomology
+#print axioms TopCat.Sheaf.OrientedSurface.faceCellCohomology
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology_single
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology_single
+#check @TopCat.Sheaf.OrientedSurface.faceCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.faceCohomology_natural
+#check @TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
+#print axioms TopCat.Sheaf.OrientedSurface.edgeCohomology_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutIncidence` (forward-page R13-F4b, boundary B-R13-F4b) -/
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequence
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequence
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequence_shortExact
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequence_shortExact
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_face
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_face
+#check @TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate
+#check @TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate_connecting
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscBoundaryCoordinate_connecting
+#check @TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_arc
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscSequenceDiagram_arc
+#check @TopCat.Sheaf.OrientedSurface.faceEdge_connecting
+#print axioms TopCat.Sheaf.OrientedSurface.faceEdge_connecting
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutTop` (forward-page R13-F5a, boundary B-R13-F5a) -/
+#check @TopCat.Sheaf.OrientedSurface.cutDiscClass
+#print axioms TopCat.Sheaf.OrientedSurface.cutDiscClass
+#check @TopCat.Sheaf.OrientedSurface.cutCokernelEquiv
+#print axioms TopCat.Sheaf.OrientedSurface.cutCokernelEquiv
+#check @TopCat.Sheaf.OrientedSurface.cutCokernelEquiv_mk
+#print axioms TopCat.Sheaf.OrientedSurface.cutCokernelEquiv_mk
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison_disc
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison_disc
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison
+#check @TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutCellularComparison_natural
+/-! ## `Lib.Topology.Sheaves.Cohomology.CutPairing` (forward-page R13-F5b, boundary B-R13-F5b) -/
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_natural
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_restriction_natural
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_restriction_natural
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
+#check @TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
+#print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing

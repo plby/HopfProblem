@@ -243,6 +243,7 @@ import Center.Native.ForwardMiddle
 import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
+import Center.Native.ForwardTargets
 import Center.Native.Realization.Integral
 import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
@@ -7216,3 +7217,60 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.literalEdgeLeibniz_zero_1_2
 #check @Center.Native.Homology.literalEdgeLeibniz_zero_2_3
 #print axioms Center.Native.Homology.literalEdgeLeibniz_zero_2_3
+/-! ## `Center.Native.ForwardTargets` (forward-page N11, boundary B-N11) -/
+#check @Center.Native.ForwardPage.nearbyTargetCohomology
+#print axioms Center.Native.ForwardPage.nearbyTargetCohomology
+#check @Center.Native.ForwardPage.targetDegree
+#print axioms Center.Native.ForwardPage.targetDegree
+#check @Center.Native.ForwardPage.targetCoinvariant
+#print axioms Center.Native.ForwardPage.targetCoinvariant
+#check @Center.Native.ForwardPage.targetLatticeCoordinate
+#print axioms Center.Native.ForwardPage.targetLatticeCoordinate
+#check @Center.Native.ForwardPage.targetComparison
+#print axioms Center.Native.ForwardPage.targetComparison
+#check @Center.Native.ForwardPage.targetComparison_bijective
+#print axioms Center.Native.ForwardPage.targetComparison_bijective
+#check @Center.Native.ForwardPage.targetCoordinate
+#print axioms Center.Native.ForwardPage.targetCoordinate
+#check @Center.Native.ForwardPage.zeroRegularMarkedIso
+#print axioms Center.Native.ForwardPage.zeroRegularMarkedIso
+#check @Center.Native.ForwardPage.regularMarkedIso
+#print axioms Center.Native.ForwardPage.regularMarkedIso
+#check @Center.Native.ForwardPage.torusZeroCoordinate
+#print axioms Center.Native.ForwardPage.torusZeroCoordinate
+#check @Center.Native.ForwardPage.torusZeroCoordinate_constant
+#print axioms Center.Native.ForwardPage.torusZeroCoordinate_constant
+#check @Center.Native.ForwardPage.torusZero_smul
+#print axioms Center.Native.ForwardPage.torusZero_smul
+#check @Center.Native.ForwardPage.torusTop_smul
+#print axioms Center.Native.ForwardPage.torusTop_smul
+#check @Center.Native.ForwardPage.nativeCoefficientClass
+#print axioms Center.Native.ForwardPage.nativeCoefficientClass
+#check @Center.Native.ForwardPage.nativeCoefficientClass_monodromy
+#print axioms Center.Native.ForwardPage.nativeCoefficientClass_monodromy
+#check @Center.Native.ForwardPage.nativeCoinvariantMap
+#print axioms Center.Native.ForwardPage.nativeCoinvariantMap
+#check @Center.Native.ForwardPage.nativeCoinvariantMap_bijective
+#print axioms Center.Native.ForwardPage.nativeCoinvariantMap_bijective
+#check @Center.Native.ForwardPage.nativeCoinvariantMarking
+#print axioms Center.Native.ForwardPage.nativeCoinvariantMarking
+#check @Center.Native.ForwardPage.nativeCoinvariantMarking_mk
+#print axioms Center.Native.ForwardPage.nativeCoinvariantMarking_mk
+#check @Center.Native.ForwardPage.singularPointFinset
+#print axioms Center.Native.ForwardPage.singularPointFinset
+#check @Center.Native.ForwardPage.regularOpen_complement_finset
+#print axioms Center.Native.ForwardPage.regularOpen_complement_finset
+#check @Center.Native.ForwardPage.restrictionUnitH2_bijective
+#print axioms Center.Native.ForwardPage.restrictionUnitH2_bijective
+#check @Center.Native.ForwardPage.nativeTopComparison
+#print axioms Center.Native.ForwardPage.nativeTopComparison
+#check @Center.Native.ForwardPage.nativeTargetCoordinate
+#print axioms Center.Native.ForwardPage.nativeTargetCoordinate
+#check @Center.Native.ForwardPage.nativeH2Family
+#print axioms Center.Native.ForwardPage.nativeH2Family
+/-! ## `Center.Native.HomologyApplication` (homology-receipts N09ab, boundary H09-N09ab) -/
+#check @Center.Native.Homology.nativeSurfaceCut
+#print axioms Center.Native.Homology.nativeSurfaceCut
+/-! ## `Center.Native.HomologyReceipts` (homology-receipts N09ac, boundary H09-N09ac) -/
+#check @Center.Native.Homology.nativeCutPaths
+#print axioms Center.Native.Homology.nativeCutPaths

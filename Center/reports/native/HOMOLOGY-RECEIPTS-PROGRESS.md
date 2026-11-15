@@ -264,3 +264,18 @@ Readiness recomputed at `950c204b`: H16-N19a ready; H17 (N20a) ready (its suppli
   H24 (N24a) on H20 (N23) `lowSheafCohomology_zero`; H20/H26/H27 downstream; the fixed-cut nodes
   N09abb/N09ab/N09ac/N17/N18/N18a and H14/H15 belong to other seats. No boundary returned.
 - Next (a continuation seat): H18 once `source_one_cup_two` and N18 land; then H20, H24, H26, H27.
+
+## Fixed cut C — 2026-11-09T12:31:56+01:00
+
+Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `1b92d60b8`. Ledger hashes at start FP
+`503fdca5…`, HR `b0dc61ab…` (the brief's joint GO). HR records owned here: N09abb, N09ab, N09ac, N17, N18, N18a (after the
+FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"), then the approved Unused sweep.
+- Done: F4a ed993c83b, F4b 1232b3c90, coefficient-map extraction e038fa4f9, F5a f94f44a62, F5b 95d73ec8f, N11 5897ffa6d
+  (FORWARD-PAGE-PROGRESS.md); N09abb is the quotation of FP R13-F3a (`puncturedSphereCut`, landed; signature probe
+  passes, no code); N09ab `nativeSurfaceCut` (HomologyApplication) + N09ac `nativeCutPaths` (HomologyReceipts): 54a6d4e76;
+  N17 is the FREE supplier quotation (199 signatures probe against landed Lib; no code); Unused sweep: c2c02971d;
+  receipts and final gate: the receipt commit after it
+- Waiting: N18, N18a — predecessors not landed on this base (`ForwardPage.pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`,
+  `Center/Native/ForwardProducts.lean` geometric cup identities).
+- Next: nothing (seat closed).
