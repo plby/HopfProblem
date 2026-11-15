@@ -57,10 +57,6 @@ def h1EvaluationIso (X : Type) [TopologicalSpace X] [PathConnectedSpace X] :
   haveI := singularH1Evaluation_isIso X
   asIso (cohomologyEvaluationLinear (chains X) 0)
 
-@[simp]
-theorem h1EvaluationIso_hom (X : Type) [TopologicalSpace X] [PathConnectedSpace X] :
-    (h1EvaluationIso X).hom = cohomologyEvaluationLinear (chains X) 0 := rfl
-
 /-- The degree-one singular cohomology class of a homomorphism `π₁(X, x) → ℤ`: the class whose
 Kronecker evaluation is the induced character of `H₁(X)`. -/
 def h1ClassOfPi1 {X : Type} [TopologicalSpace X] [PathConnectedSpace X]

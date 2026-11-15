@@ -254,8 +254,6 @@ private theorem exp_mem_annulus' (R : Radius P) (ζ : LogStrip (cuspHeight (peri
   rw [div_lt_iff₀ (by positivity)] at hs
   nlinarith
 
-private theorem endOpen_isOpen (R : Radius P) : IsOpen (endOpen R : Set (Open P)) := (endOpen R).isOpen
-
 private theorem e_isOpenEmbedding (R : Radius P) :
     IsOpenEmbedding (Subtype.val : endOpen R → Open P) :=
   (endOpen R).isOpen.isOpenEmbedding_subtypeVal

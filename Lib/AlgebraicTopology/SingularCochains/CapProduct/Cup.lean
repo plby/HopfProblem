@@ -418,4 +418,31 @@ theorem cohomologyCup_cycles (X : Type) [TopologicalSpace X] (b d : ℕ)
   rw [SingularCapProduct.cupCocycle_val]
   exact ((cup_eq_library b d _ _).symm.trans hw.symm)
 
+open CochainCocycle in
+/-- The cup product of singular cohomology is natural under pullback. -/
+theorem cohomologyCup_pullback {Z Z' : Type} [TopologicalSpace Z] [TopologicalSpace Z']
+    (g : C(Z', Z)) (b d : ℕ) (x : AlgebraicTopology.SingularCochains.integralCohomology Z b)
+    (y : AlgebraicTopology.SingularCochains.integralCohomology Z d) :
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) g) (b + d)
+        (AlgebraicTopology.SingularCochains.cohomologyCup Z b d x y) =
+      AlgebraicTopology.SingularCochains.cohomologyCup Z' b d
+        (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) g) b x)
+        (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) g) d y) := by
+  obtain ⟨φ, rfl⟩ := cocycleClass_surjective _ b x
+  obtain ⟨ψ, rfl⟩ := cocycleClass_surjective _ d y
+  have hm : ∀ (n : ℕ) (z : Cocycle (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)) n),
+      HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) g) n
+        (cocycleClass _ n z) =
+      cocycleClass _ n (mapCocycle n (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) g) z) :=
+    fun n z => cohomologyHom_cocycleClass n _ z
+  rw [hm, hm, AlgebraicTopology.SingularCochains.cohomologyCup_eq_library,
+    AlgebraicTopology.SingularCochains.cohomologyCup_eq_library, SingularCapProduct.cupProduct_cocycleClass,
+    SingularCapProduct.cupProduct_cocycleClass, hm]
+  congr 1
+  apply Subtype.ext
+  rw [mapCocycle_val, SingularCapProduct.cupCocycle_val, SingularCapProduct.cupCocycle_val, mapCocycle_val,
+    mapCocycle_val, ← AlgebraicTopology.SingularCochains.cup_eq_library,
+    ← AlgebraicTopology.SingularCochains.cup_eq_library]
+  exact AlgebraicTopology.SingularCochains.cup_pullback g b d φ.1 ψ.1
+
 end AlgebraicTopology.SingularCochains

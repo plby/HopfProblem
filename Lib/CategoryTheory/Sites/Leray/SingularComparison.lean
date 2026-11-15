@@ -34,8 +34,8 @@ Let `f : X → Y` be continuous, `X` locally contractible, and `I^•` an inject
 the first by sheafification of singular cochains, the second by the resolution comparison
 `𝒮^•_X → I^•` extending the identity of `ℤ_X`.  When `X` is Hausdorff and all its open subspaces
 are paracompact, both are quasi-isomorphisms on every open.  Applied on the intersections of a
-base cover they give maps of full Čech double complexes, preserving Čech degree and commuting
-with refinement.
+base cover they give, in each bidegree, the components of maps of full Čech double complexes;
+these preserve the Čech degree and commute with refinement.
 
 On cohomology they give the unit `Hᵇ(f⁻¹U; ℤ) → Γ(U, Rᵇf_*ℤ_X)`, whose sheafification is an
 isomorphism.  For a compact Hausdorff base, Čech cohomology of the presheaf `U ↦ Hᵇ(f⁻¹U; ℤ)`

@@ -1102,6 +1102,9 @@ import Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
 import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 import Lib.CategoryTheory.Sites.Leray.TwoOpenClutching
 import Lib.CategoryTheory.Sites.Leray.SingularComparisonStalk
+import Lib.CategoryTheory.Abelian.Injective.ExtConnecting
+import Lib.Algebra.Group.CharacterKernel
+import Lib.Algebra.Group.InfiniteCyclicHom
 
 /-!
 # Reusable V10 Section 6 library

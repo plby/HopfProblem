@@ -210,14 +210,6 @@ theorem localPull_inclusion_restrictOrientation (μ : Orientation M n)
   rw [localPull_restrictOrientation]
   exact (localPull_comp _ _ _ _ x n _).symm.trans (localPull_restrictOrientation μ W₁ x)
 
-omit [T2Space M] in
-theorem intersectionLeft_eq (U V : TopologicalSpace.Opens M) :
-    intersectionLeft U V = ContinuousMap.inclusion (inter_subset_left : (U : Set M) ∩ V ⊆ U) := rfl
-
-omit [T2Space M] in
-theorem intersectionRight_eq (U V : TopologicalSpace.Opens M) :
-    intersectionRight U V = ContinuousMap.inclusion (inter_subset_right : (U : Set M) ∩ V ⊆ V) := rfl
-
 theorem limitDualityMap_intersectionLeft (hn : 2 ≤ n) (μ : Orientation M n)
     (U V : TopologicalSpace.Opens M) (k l : ℕ) (h : k + l = n)
     (x : CompactlySupportedCohomology ↥(U ⊓ V) k) :
@@ -531,23 +523,6 @@ theorem exists_compactSupport_stage (U : ℕ → TopologicalSpace.Opens M) (hmon
   obtain ⟨K, φ, rfl⟩ := exists_ofCompact_eq M k x
   obtain ⟨i, hi⟩ := exists_index_of_isCompact U hmono hcover K.isCompact
   exact ⟨i, ofCompactIn (U i) K hi k φ, extendCompactSupport_ofCompactIn _ _ _ k φ⟩
-
-/-- A compactly supported class of a stage vanishing in the union vanishes in a later stage. -/
-theorem exists_compactSupport_stage_eq_zero (U : ℕ → TopologicalSpace.Opens M) (hmono : Monotone U)
-    (hcover : (⋃ i, (U i : Set M)) = Set.univ) (k i : ℕ) (α : CompactlySupportedCohomology (U i) k)
-    (hα : extendCompactSupport (U i) k α = 0) :
-    ∃ j, ∃ hij : i ≤ j, compactSupportMap (ContinuousMap.inclusion (hmono hij))
-      (inclusion_isOpenEmbedding (hmono hij)) k α = 0 := by
-  obtain ⟨C, hC, φ, rfl⟩ := exists_ofCompactIn_eq (U i) k α
-  rw [extendCompactSupport_ofCompactIn, ofCompact_eq_zero_iff] at hα
-  obtain ⟨C', hCC', h0⟩ := hα
-  obtain ⟨j₀, hj₀⟩ := exists_index_of_isCompact U hmono hcover C'.isCompact
-  refine ⟨max i j₀, le_max_left i j₀, ?_⟩
-  have hC'j : (C' : Set M) ⊆ U (max i j₀) := hj₀.trans (hmono (le_max_right i j₀))
-  rw [compactSupportMap_ofCompactIn _ _ (fun _ => rfl) C hC (Set.Subset.trans hCC' hC'j),
-    ← ofCompactIn_restriction (U (max i j₀)) hCC' _ hC'j]
-  rw [compactRestriction_eq] at h0
-  rw [h0, map_zero]
 
 variable {n : ℕ} [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 

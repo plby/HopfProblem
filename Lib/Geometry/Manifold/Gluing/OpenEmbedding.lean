@@ -909,15 +909,6 @@ private theorem contMDiffAt_comp_inr_iff {A O C Z : Type*} [TopologicalSpace A]
   rw [hsymm, hpt, hcont]
   rfl
 
-/-- An empty space carries a (vacuous) charted structure. -/
-@[instance_reducible]
-private def emptyCharts (H A : Type*) [TopologicalSpace H] [TopologicalSpace A] [IsEmpty A] :
-    ChartedSpace H A where
-  atlas := ∅
-  chartAt a := isEmptyElim a
-  mem_chart_source a := isEmptyElim a
-  chart_mem_atlas a := isEmptyElim a
-
 /-- The charts of a space pulled back along an open embedding. -/
 @[instance_reducible]
 private noncomputable def pullbackCharts {A O : Type*} [TopologicalSpace A] [TopologicalSpace O]

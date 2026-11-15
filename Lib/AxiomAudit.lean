@@ -17434,6 +17434,10 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.cofinalEvaluation_isIso
 #check @ConstantCohomologyNaturality.positiveCofinal_isIso
 #print axioms ConstantCohomologyNaturality.positiveCofinal_isIso
+#check @ConstantCohomologyNaturality.pushforwardHom_id_isIso
+#print axioms ConstantCohomologyNaturality.pushforwardHom_id_isIso
+#check @ConstantCohomologyNaturality.neighborhoodCohomologyEquiv_zero_eq
+#print axioms ConstantCohomologyNaturality.neighborhoodCohomologyEquiv_zero_eq
 /-! ## `Lib.Topology.Sheaves.EquivariantSliceComparison` (cone-points N46h) -/
 #check @EquivariantSliceComparison.centralSheafIso
 #print axioms EquivariantSliceComparison.centralSheafIso
@@ -17446,8 +17450,6 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.homologyZero_projective
 #check @AlgebraicTopology.SingularCochains.h1EvaluationIso
 #print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso
-#check @AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
-#print axioms AlgebraicTopology.SingularCochains.h1EvaluationIso_hom
 #check @AlgebraicTopology.SingularCochains.h1ClassOfPi1
 #print axioms AlgebraicTopology.SingularCochains.h1ClassOfPi1
 #check @AlgebraicTopology.SingularCochains.h1ClassOfPi1_eval
@@ -17616,8 +17618,6 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.relHomologyMap_bijective_of_isOpenEmbedding
 #check PoincareDuality.compactPull
 #print axioms PoincareDuality.compactPull
-#check PoincareDuality.compactPull_apply
-#print axioms PoincareDuality.compactPull_apply
 #check PoincareDuality.compactSupportComponent
 #print axioms PoincareDuality.compactSupportComponent
 #check PoincareDuality.compactSupportComponent_compat
@@ -17646,10 +17646,6 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.isLocallyConsistent_pullback
 #check PoincareDuality.pullbackOrientation
 #print axioms PoincareDuality.pullbackOrientation
-#check PoincareDuality.pullbackOrientation_cls
-#print axioms PoincareDuality.pullbackOrientation_cls
-#check PoincareDuality.eq_pullbackOrientation
-#print axioms PoincareDuality.eq_pullbackOrientation
 #check PoincareDuality.restrictOrientation
 #print axioms PoincareDuality.restrictOrientation
 #check PoincareDuality.restrictOrientation_cls
@@ -17948,10 +17944,6 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.inclusion_isOpenEmbedding
 #check PoincareDuality.localPull_inclusion_restrictOrientation
 #print axioms PoincareDuality.localPull_inclusion_restrictOrientation
-#check PoincareDuality.intersectionLeft_eq
-#print axioms PoincareDuality.intersectionLeft_eq
-#check PoincareDuality.intersectionRight_eq
-#print axioms PoincareDuality.intersectionRight_eq
 #check PoincareDuality.limitDualityMap_intersectionLeft
 #print axioms PoincareDuality.limitDualityMap_intersectionLeft
 #check PoincareDuality.limitDualityMap_intersectionRight
@@ -17984,8 +17976,6 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.extendCompactSupport_inclusion
 #check PoincareDuality.exists_compactSupport_stage
 #print axioms PoincareDuality.exists_compactSupport_stage
-#check PoincareDuality.exists_compactSupport_stage_eq_zero
-#print axioms PoincareDuality.exists_compactSupport_stage_eq_zero
 #check PoincareDuality.duality_of_increasingUnion
 #print axioms PoincareDuality.duality_of_increasingUnion
 #check PoincareDuality.subOpens
@@ -18675,6 +18665,10 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.toOrdered_quasiIso
 #check @TopologicalSpace.OpenCover.FullCech.refinementMap_eq_fromOrdered
 #print axioms TopologicalSpace.OpenCover.FullCech.refinementMap_eq_fromOrdered
+#check @TopologicalSpace.OpenCover.FullCech.fromOrderedDegree_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.fromOrderedDegree_apply
+#check @TopologicalSpace.OpenCover.FullCech.fromOrderedDegree_differential
+#print axioms TopologicalSpace.OpenCover.FullCech.fromOrderedDegree_differential
 #check @TopologicalSpace.OpenCover.FullCech.toOrderedRefinementHomotopy
 #print axioms TopologicalSpace.OpenCover.FullCech.toOrderedRefinementHomotopy
 #check @TopologicalSpace.OpenCover.FullCech.toOrdered_refinement_homology
@@ -18700,8 +18694,6 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy
 #check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec
 #print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec
-#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec_zero
-#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_spec_zero
 #check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_congr
 #print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_congr
 #check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_map
@@ -18720,6 +18712,36 @@ is an evidence command rather than library content.
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy
 #check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
 #print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy_spec
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_apply
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.cone_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.cone_apply
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_of_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_of_injective
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_of_not_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_of_not_injective
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_zero
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_succ_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.homotopy_succ_apply
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_congr
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_congr
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_map
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.alternate_map
+#check @TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_map
+#print axioms TopologicalSpace.OpenCover.FullCech.TupleFunction.coboundary_map
+#check @TopologicalSpace.OpenCover.FullCech.intersection_le_of_mem_range
+#print axioms TopologicalSpace.OpenCover.FullCech.intersection_le_of_mem_range
+#check @TopologicalSpace.OpenCover.FullCech.localize_apply
+#print axioms TopologicalSpace.OpenCover.FullCech.localize_apply
+#check @TopologicalSpace.OpenCover.FullCech.localize_self
+#print axioms TopologicalSpace.OpenCover.FullCech.localize_self
+#check @TopologicalSpace.OpenCover.FullCech.localize_restrict
+#print axioms TopologicalSpace.OpenCover.FullCech.localize_restrict
+#check @TopologicalSpace.OpenCover.FullCech.alternation_apply_of_not_injective
+#print axioms TopologicalSpace.OpenCover.FullCech.alternation_apply_of_not_injective
+#check @TopologicalSpace.OpenCover.FullCech.alternationHomotopy_zero
+#print axioms TopologicalSpace.OpenCover.FullCech.alternationHomotopy_zero
 /-! ## `Lib.Topology.Sheaves.Cohomology.Cech.FullLocalRefinement` (forward-page N08c) -/
 #check @TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_forall_tuple
 #print axioms TopologicalSpace.OpenCover.SetOpenCover.exists_refinement_forall_tuple
@@ -19569,6 +19591,8 @@ is an evidence command rather than library content.
 #print axioms AlgebraicTopology.SingularCochains.cup_eq_library
 #check @AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
 #print axioms AlgebraicTopology.SingularCochains.cohomologyCup_eq_library
+#check @AlgebraicTopology.SingularCochains.cohomologyCup_pullback
+#print axioms AlgebraicTopology.SingularCochains.cohomologyCup_pullback
 /-! ## `Lib.AlgebraicTopology.SingularCochains.TorusCup`, `…CoefficientIso` (forward-page N20) -/
 #check @PeriodTorusHigherHomology.periodClass
 #print axioms PeriodTorusHigherHomology.periodClass
@@ -19644,6 +19668,11 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff
 #check @CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
 #print axioms CategoryTheory.Abelian.SpectralObject.lowerHalf_vanishing_iff_nonzero
+/-! ## `Lib.Algebra.Group.InfiniteCyclicHom`, `Lib.Algebra.Group.CharacterKernel` -/
+#check @AddMonoidHom.injective_iff_ne_zero_of_addEquiv_int
+#print axioms AddMonoidHom.injective_iff_ne_zero_of_addEquiv_int
+#check @MonoidHom.sub_eq_mul_of_eqOn_ker
+#print axioms MonoidHom.sub_eq_mul_of_eqOn_ker
 /-! ## `Lib.CategoryTheory.Sites.Leray.SingularComparison` (forward-page N18b) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.integerCoefficientIso

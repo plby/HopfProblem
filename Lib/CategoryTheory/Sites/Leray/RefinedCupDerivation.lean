@@ -55,12 +55,6 @@ theorem cast_eq_castC {a a' n n' : ℕ} (ha : a = a') (hn : n = n')
   subst hn
   rfl
 
-/-- Transport along reflexivity is the identity. -/
-theorem castC_rfl {a n : ℕ}
-    (x : TopologicalSpace.OpenCover.FullCech.cochains U ((singularPresheafComplex f).X n) a) :
-    castC f U (rfl : a = a) (rfl : n = n) x = x :=
-  rfl
-
 /-- Two successive transports are one transport. -/
 theorem castC_castC {a a' a'' n n' n'' : ℕ} (ha : a = a') (hn : n = n') (ha' : a' = a'')
     (hn' : n' = n'')

@@ -2428,36 +2428,17 @@ end Cofinal
 
 section IdentityPushforward
 
-/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is bijective on the sections over every open set: it
-preserves the values of sections, which determine them. -/
-private theorem pushforwardHom_id_app_bijective (X : TopCat.{0}) (A : AddCommGrpCat.{0})
-    (U : (Opens X)ᵒᵖ) :
-    Function.Bijective ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := by
-  constructor
-  · intro s t hst
-    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) U.unop s t
-    intro x hx
-    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
-    have h₁ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop s ⟨x, hx⟩
-    have h₂ := ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
-    change TopCat.ConstantSheaf.sectionValue U.unop s ⟨x, hx⟩ =
-      TopCat.ConstantSheaf.sectionValue U.unop t ⟨x, hx⟩
-    exact h₁.symm.trans ((congrArg (fun r => TopCat.ConstantSheaf.sectionValue _ r ⟨x, hx⟩) hst).trans h₂)
-  · intro t
-    refine ⟨t, ?_⟩
-    apply TopCat.Presheaf.section_ext (TopCat.ConstantSheaf.sheaf X A) _ _ t
-    intro x hx
-    apply (TopCat.ConstantSheaf.stalkEquiv X A x).injective
-    exact ConstantCohomologyNaturality.sectionValue_pushforwardHom (𝟙 X) A U.unop t ⟨x, hx⟩
-
-/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is an isomorphism of sheaves. -/
+/-- The canonical map `A_X ⟶ (𝟙 X)_* A_X` is an isomorphism of sheaves: by the universal property
+of sheafification it is the identity. -/
 theorem pushforwardHom_id_isIso (X : TopCat.{0}) (A : AddCommGrpCat.{0}) :
     IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)) := by
-  have : ∀ U, IsIso ((TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom.app U) := fun U =>
-    (ConcreteCategory.isIso_iff_bijective _).mpr (pushforwardHom_id_app_bijective X A U)
-  have : IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom := NatIso.isIso_of_isIso_app _
-  have : IsIso ((sheafToPresheaf _ _).map (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X))) :=
-    inferInstanceAs (IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom)
+  -- both `pushforwardHom A (𝟙 X)` and the identity extend the sheafification unit
+  have h : (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom = 𝟙 _ :=
+    sheafify_hom_ext _ _ _ (TopCat.ConstantSheaf.sheaf X A).property
+      ((TopCat.ConstantSheaf.unit_pushforwardHom A (𝟙 X)).trans (Category.comp_id _).symm)
+  have : IsIso ((sheafToPresheaf _ _).map (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X))) := by
+    change IsIso (TopCat.ConstantSheaf.pushforwardHom A (𝟙 X)).hom
+    rw [h]; exact ⟨𝟙 _, Category.id_comp _, Category.id_comp _⟩
   exact isIso_of_fully_faithful (sheafToPresheaf _ _) _
 
 end IdentityPushforward

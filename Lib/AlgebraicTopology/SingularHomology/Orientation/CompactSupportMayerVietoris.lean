@@ -232,11 +232,6 @@ def compactPull [T2Space Y] (f : C(X, Y)) (hf : IsOpenEmbedding f) (k : ℕ) (J 
     (relCohomologyMap_bijective_of_isOpenEmbedding f hf rfl
       (J.map f f.continuous).isCompact.isClosed _ k)
 
-theorem compactPull_apply [T2Space Y] (f : C(X, Y)) (hf : IsOpenEmbedding f) (k : ℕ)
-    (J : Compacts X) (hmap : MapsTo f (J : Set X)ᶜ ((J.map f f.continuous : Compacts Y) : Set Y)ᶜ)
-    (φ : RelativeCohomology Y ((J.map f f.continuous : Compacts Y) : Set Y)ᶜ k) :
-    compactPull f hf k J φ = relativeCohomologyMap f hmap k φ := rfl
-
 /-- The component `H^k(X, X ∖ J) → H^k_c(Y)` of the extension map. -/
 def compactSupportComponent [T2Space Y] (f : C(X, Y)) (hf : IsOpenEmbedding f) (k : ℕ)
     (J : Compacts X) : RelativeCohomology X (J : Set X)ᶜ k →+ CompactlySupportedCohomology Y k :=
@@ -421,29 +416,6 @@ def pullbackOrientation [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y] [T2Space Y
     rw [← span_singleton_eq_top_iff_of_linearEquiv (localPull f hf x n), LinearEquiv.apply_symm_apply]
     exact μ.isGenerator (f x)
   isLocallyConsistent := isLocallyConsistent_pullback f hf μ
-
-theorem pullbackOrientation_cls [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y] [T2Space Y]
-    (f : C(X, Y)) (hf : IsOpenEmbedding f) (μ : Orientation Y n) (x : X)
-    (hmap : MapsTo f {x}ᶜ {f x}ᶜ) :
-    relativeHomologyMap f hmap n ((pullbackOrientation f hf μ).cls x) = μ.cls (f x) :=
-  (localPull f hf x n).apply_symm_apply (μ.cls (f x))
-
-/-- An orientation of `X` is the pullback of an orientation of `Y` along `f` as soon as the local
-orientations correspond. -/
-theorem eq_pullbackOrientation [ChartedSpace (EuclideanSpace ℝ (Fin n)) Y] [T2Space Y]
-    (f : C(X, Y)) (hf : IsOpenEmbedding f) (μ : Orientation Y n) (ν : Orientation X n)
-    (h : ∀ x, localPull f hf x n (ν.cls x) = μ.cls (f x)) : ν = pullbackOrientation f hf μ := by
-  have hcls : ν.cls = (pullbackOrientation f hf μ).cls := by
-    funext x
-    apply (localPull f hf x n).injective
-    rw [h x]
-    exact ((localPull f hf x n).apply_symm_apply (μ.cls (f x))).symm
-  cases ν
-  cases hp : pullbackOrientation f hf μ
-  rw [hp] at hcls
-  simp only at hcls
-  subst hcls
-  rfl
 
 end Orientation
 
