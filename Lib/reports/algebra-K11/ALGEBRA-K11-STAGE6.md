@@ -846,6 +846,39 @@ Review `/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` of the 
 | F10 — "B32 argument-order deviation" | There is none: `tensorEndSheafIso` takes `[Module.Free ℂ S] [Module.Finite ℂ S]` before `ρ` exactly as the record N32n. This receipt and PROGRESS never claimed a deviation (the B32 note says "as in the transcript"); the phrase came from a summary outside the branch and is not repeated here. |
 | F11 — vacuous `(F) (hF : F * F = 1)` in `exchangeDoesNotExtendFlop` | Stage 5 amendment in progress (record N35e). |
 
+## Final checks
+
+First run 2026-11-09 at `69fbd16d7` (recorded then in PROGRESS): gate and chain green, `git diff
+--check` clean, census `ratchet PASS`, isolation greps clean, native circuit 118944 constants / 0
+Hopf, certificate 96296 / 0 Hopf / 0 Shared.Proof.LCP / 0 Unused.
+
+Run after the completion, 2026-11-15T23:44:58+01:00, on the code of `66a75a702` (the receipt commit changes no Lean
+file); all commands through `/home/goblin/seats/stage6-algebra-K11/lake.sh`:
+- Gate `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10240 jobs)`. Axiom probes: no `sorryAx`, every
+  `#print axioms` line within `[propext, Classical.choice, Quot.sound]`.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9780
+  jobs)`.
+- Isolation (`--include='*.lean'`): `Lib/` imports nothing of `Shared`/`Hopf`/`Center`/`W4W1`/`Unused`,
+  `Shared/` nothing of `Hopf`/`Center`, `Center/` nothing of `Hopf` or `W4W1` — all three greps empty.
+  No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in the lines the branch adds.
+- `git diff --check 83efa811 HEAD`: clean.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Signature probes of the three new outputs (`example : ∀ binders, type := @name`, record types
+  with `[FiniteDimensional ℂ E]`): pass; `#print axioms` of each: `[propext, Classical.choice,
+  Quot.sound]`.
+- Closure lines (`lake.sh env lean --run scripts/closure_count.lean …`):
+  - `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`: 118944
+    constants, 0 from modules with prefix Hopf (unchanged).
+  - `Center.Native.Complex.ConifoldCenter Center.Native.Complex.ConifoldEdge.nativeConifoldCertificate Hopf`:
+    96296 constants, 0 from Hopf.
+  - same with prefix `Shared.Proof.LCP`: 96296 constants, 0 from Shared.Proof.LCP.
+  - same with prefix `Unused`: 96296 constants, 0 from Unused.
+  The certificate closure is unchanged: the deleted helpers and the three new N03f outputs are not
+  in it.
+
+Completion seat: Claude Opus 5.5, effort low (fresh agent, 2026-11-15).
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,

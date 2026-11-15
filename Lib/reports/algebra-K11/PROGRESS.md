@@ -80,9 +80,11 @@ Brief `/home/goblin/seats/briefs/stage6-algebra-K11-completion.md`, review
   instances in files this branch adds or changes) — commit 151304402.
 - F7: 44 unreferenced branch-only helpers deleted (list in the receipt); `finSnocCLE_apply` kept
   (a `simp` lemma in use) — commit fcbd55b3b.
-- F3/F10 and the review section of the receipt — commit "docs(Lib): K11 zero-context review
-  dispositions".
-Next: final checks (F4: the "Final checks" section of the receipt).
+- F3/F10 and the review section of the receipt — commit 66a75a702.
+- F4 / final checks (2026-11-15T23:44:58+01:00): gate green (10240 jobs), chain green (9780 jobs), isolation greps
+  empty, `git diff --check` clean, census `ratchet PASS`, closures 118944 / 0 Hopf and certificate
+  96296 / 0 / 0 / 0 — "Final checks" section of the receipt.
+Open: the Stage-5 amendment (F1 binder in the record, F2, F5, F6, F11); F9 for the consolidation.
 
 ## Next
 
