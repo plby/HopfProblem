@@ -609,3 +609,19 @@ commit that carries it.
   identity `stalkMap (germ (cohomologyUnit α)) = pullback (fibre) α` in degrees 1, 2, 3 (the N22d S1/S2 comparison
   and a degree-1..3 form of its B-N22a-stalk corollary). N22d is not landed and is not a recorded predecessor of N23;
   no landed declaration relates `sheafCup`/`cohomologyUnit` with `regularSectionsEquivInt`.
+# Consumer sync — 2026-11-15T22:04:13+01:00
+Branch `seat/stage6-consumer-sync` from center/native @ `950c204b` (verified at start). FP ledger SHA-256 at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (the frozen GO; verified). Records: `grep -n '^### N14'`,
+`'^### N15c'`, `'^### N22d'`, `'^### N22a'`, `'^### N23'`, `'^### R13-F3b'` (the live, post-amendment records). Brief:
+`/home/goblin/seats/stage6-consumer-sync/SEAT.md`. Order: N14 restatement, B-N15c-1, B-N22d (S1, S2), B-N22a-1, B-N22a-stalk,
+B-N22a-2 (+ ζ_b identification, `regularStalk_sheafCup`), N23 `source_one_cup_two`, theta move to Unused. A line under Done
+without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/`.
+## Done
+- N14 restatement (`[CompactSpace X]` → `[ParacompactSpace X]` on `twoLiftSource_surjective`,
+  `twoLiftObstruction_eq_refinedLift`; proofs unchanged)
+## In progress
+- B-N15c-1
+## Next
+- B-N22d, B-N22a-1, B-N22a-stalk, B-N22a-2, N23 `source_one_cup_two`, theta move
+## Blocked
+- none
