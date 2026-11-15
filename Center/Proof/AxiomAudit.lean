@@ -245,6 +245,7 @@ import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
 import Center.Native.ForwardTargets
 import Center.Native.ForwardFundamentalGroup
+import Center.Native.FundamentalGroupPresentation
 import Center.Native.Realization.Integral
 import Center.Native.Realization.PeriodConvention
 import Center.Native.Realization.CanonicalCap
@@ -7310,3 +7311,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_secondLift
 #check @Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_deckInclusion
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupPresentation_deckInclusion
+/-! ## `Center.Native.FundamentalGroupPresentation` (forward-page N28a, boundary B-N28a-2) -/
+#check @Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup
+#print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup
+#check @Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup_bijective
+#print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup_bijective

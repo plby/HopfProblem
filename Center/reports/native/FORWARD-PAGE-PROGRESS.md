@@ -648,9 +648,9 @@ Branch `seat/stage6-forward-page-N28` from center/native @ `9a37c236d` (verified
 B-N28a-2, B-N28b. Mathematics: textbook P007, P046, P046a.
 ## Done
 - B-N28a-1 (17/17 outputs, `Center/Native/ForwardFundamentalGroup.lean`, registered in `Center.lean`, audited in
-  `Center/Proof/AxiomAudit.lean`): this commit
+  `Center/Proof/AxiomAudit.lean`): 23deb3fe9
+- B-N28a-2 (2/2 outputs, `Center/Native/FundamentalGroupPresentation.lean`, registered and audited): this commit
 ## Next
-- B-N28a-2 (`Center/Native/FundamentalGroupPresentation.lean`: `reducedPresentationToFundamentalGroup(_bijective)`)
 - B-N28b (`cyclicCharacter(_generators,_bijective)`, `cyclicCoordinate(_symm_one)`,
   `fundamentalGroupCyclicCoordinate(_symm_one)` appended to `ForwardFundamentalGroup.lean`)
 ## Blocked
