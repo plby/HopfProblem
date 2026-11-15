@@ -71,6 +71,16 @@ Signature transcript (exact Lean of all 242 records):
   - Commit be10b38dc adds the missing `import Center.Native.Complex.ConifoldCenter` to
     `Center/Proof/AxiomAudit.lean`. The B28–B36 probes now build.
 
+## Completion after the zero-context review (2026-11-15)
+
+Brief `/home/goblin/seats/briefs/stage6-algebra-K11-completion.md`, review
+`/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` (fixes F1–F11). Done:
+- F1: the three N03f outputs with `[FiniteDimensional ℂ E]` — commit 8d83bbb8e.
+- F8: named instances `twoChartOverlap_nonempty`, `unitVector_compactSpace` (the only anonymous
+  instances in files this branch adds or changes) — commit "chore(Lib): name the overlap and
+  unit-vector instances".
+Next: F7 (delete the branch-only unreferenced helpers), F3/F4/F10 (docs), final checks.
+
 ## Next
 
 - Stage 5 decisions on the returns.

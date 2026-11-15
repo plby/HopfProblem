@@ -233,7 +233,7 @@ theorem overlapRight_isOpenEmbedding : IsOpenEmbedding overlapRight := by
   exact transition_holomorphic.continuousOn.isOpen_inter_preimage isOpen_overlap
     (isOpen_overlap.inter hT)
 
-instance : Nonempty TwoChartOverlap := ⟨⟨fun _ => 1, one_ne_zero⟩⟩
+instance twoChartOverlap_nonempty : Nonempty TwoChartOverlap := ⟨⟨fun _ => 1, one_ne_zero⟩⟩
 
 theorem overlapHolomorphic_two :
     ComplexManifold.overlapHolomorphic (E := Fin 3 → ℂ) overlapLeft_isOpenEmbedding
@@ -10732,7 +10732,8 @@ theorem unitVector_isCompact : IsCompact {s : Fin 2 → ℂ | hermitianNorm s = 
   · linarith
   · linarith
 
-instance : CompactSpace UnitVector := isCompact_iff_compactSpace.1 unitVector_isCompact
+instance unitVector_compactSpace : CompactSpace UnitVector :=
+  isCompact_iff_compactSpace.1 unitVector_isCompact
 
 theorem continuous_linkMap : Continuous linkMap := by
   have hL : Continuous fun p : UnitVector × UnitVector => leftQuaternion p.1.val :=
