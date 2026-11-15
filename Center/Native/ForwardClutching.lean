@@ -7,6 +7,13 @@ import Center.Native.ToricClosed
 import Center.Native.ForwardPageGeometry
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.H1Character
+import Lib.AlgebraicTopology.SingularCochains.TorusCup
+import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
+import Lib.CategoryTheory.Sites.Leray.SingularComparison
+import Center.Native.RegularFibre
+import Center.Native.DeckGroupCharacter
+import Center.Native.TorusInvariants
+import Center.Native.FinitePointSpecialization
 
 /-!
 # The two local lifts of `12γ` and their overlap equation
@@ -262,5 +269,173 @@ theorem markedOverlapCohomology_equation (ℓ : ℤ) (A D : Opens CompactBase) (
     RB_meridian_left RB_meridian_right
   exact overlapCohomology_equation ℓ A D x φO (capCharacter.comp φN.toMonoidHom) φC.toMonoidHom
     (φM.symm μ) hμ hker hperiod
+
+/-! ## The singular edge on a piece and the fibre periods of the two characters -/
+
+/-- The edge `Hᵇ(f⁻¹U; ℤ) → Γ(U, Rᵇf_*ℤ)`: a singular class of the piece over `U`, read in the
+presheaf `U ↦ Hᵇ(f⁻¹U; ℤ)`, followed by the cohomology unit of the comparison of singular cochains
+with the injective resolution. -/
+def localSingularEdge (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (U : Opens CompactBase) (b : ℕ) :
+    AlgebraicTopology.SingularCochains.integralCohomology (piece ℓ U) b →+
+      (directImage ℓ b).obj.obj (op U) :=
+  by
+  letI := CategoryTheory.Sheaf.Leray.presheafEvaluation_additive (X := CompactBaseCat) U
+  letI := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteLimits (X := CompactBaseCat) U
+  letI := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteColimits (X := CompactBaseCat) U
+  exact ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
+    (CategoryTheory.Sheaf.Leray.SingularComparison.singularPresheafComplex (toricCuspCap.projectionHom ℓ))
+    (CategoryTheory.Sheaf.Leray.presheafEvaluation (X := CompactBaseCat) U) b).hom ≫
+      (CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) b).app (op U)).hom
+
+/-- The singular edge is natural in the open set: pulling back along the inclusion of pieces
+`f⁻¹U ⊆ f⁻¹V` corresponds to restricting sections of `Rᵇf_*ℤ`. -/
+theorem localSingularEdge_restriction (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (U V : Opens CompactBase) (hUV : U ≤ V) (b : ℕ)
+    (a : AlgebraicTopology.SingularCochains.integralCohomology (piece ℓ V) b) :
+    localSingularEdge ℓ C1 U b
+      (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+        (pieceInclusion ℓ hUV)) b a) =
+    (directImage ℓ b).obj.map (homOfLE hUV).op (localSingularEdge ℓ C1 V b a) := by
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_additive (X := CompactBaseCat) U
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteLimits (X := CompactBaseCat) U
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteColimits (X := CompactBaseCat) U
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_additive (X := CompactBaseCat) V
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteLimits (X := CompactBaseCat) V
+  have := CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteColimits (X := CompactBaseCat) V
+  let L := CategoryTheory.Sheaf.Leray.SingularComparison.singularPresheafComplex
+    (toricCuspCap.projectionHom ℓ)
+  let cu := CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit
+    (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) b
+  have hev := CategoryTheory.Sheaf.Leray.evaluationHomologyIso_hom_naturality_open L
+    (homOfLE hUV) b
+  have hpb : (NatTrans.mapHomologicalComplex
+      ((evaluation (Opens CompactBase)ᵒᵖ AddCommGrpCat).map (homOfLE hUV).op) _).app L =
+      AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) (pieceInclusion ℓ hUV) := by
+    rfl
+  rw [hpb] at hev
+  have hnat := cu.naturality (homOfLE hUV).op
+  change cu.app (op U) ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+      (CategoryTheory.Sheaf.Leray.presheafEvaluation U) b).hom
+        (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback
+          (AddCommGrpCat.of ℤ) (pieceInclusion ℓ hUV)) b a)) =
+    (directImage ℓ b).obj.map (homOfLE hUV).op (cu.app (op V)
+      ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+        (CategoryTheory.Sheaf.Leray.presheafEvaluation V) b).hom a))
+  have h1 : (CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+        (CategoryTheory.Sheaf.Leray.presheafEvaluation U) b).hom
+        (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback
+          (AddCommGrpCat.of ℤ) (pieceInclusion ℓ hUV)) b a) =
+      (HomologicalComplex.homology L b).map (homOfLE hUV).op
+        ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+          (CategoryTheory.Sheaf.Leray.presheafEvaluation V) b).hom a) :=
+    ConcreteCategory.congr_hom hev a
+  have h2 : cu.app (op U) ((HomologicalComplex.homology L b).map (homOfLE hUV).op
+        ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+          (CategoryTheory.Sheaf.Leray.presheafEvaluation V) b).hom a)) =
+      (directImage ℓ b).obj.map (homOfLE hUV).op (cu.app (op V)
+        ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso L
+          (CategoryTheory.Sheaf.Leray.presheafEvaluation V) b).hom a)) :=
+    ConcreteCategory.congr_hom hnat _
+  rw [h1]
+  exact h2
+
+/-- The literal regular fibre `x ↦ [(z, x)]` over a point `[z]` of `U`, as a map into the piece
+over `U`. -/
+def regularFibreInPiece (ℓ : ℤ) (U : Opens CompactBase) (z : UpperHalfPlane)
+    (hz : ((baseMk z : BaseOrbifold) : CompactBase) ∈ U) : C(Torus 4, piece ℓ U) :=
+  ⟨fun t => ⟨fibreAt ℓ z t, by change toricProjection ℓ (fibreAt ℓ z t) ∈ U; rw [toricProjection_fibreAt]; exact hz⟩,
+    (continuous_fibreAt ℓ z).subtype_mk _⟩
+
+/-- A character of `π₁(f⁻¹U)` which takes the value `12 v₀` on the image of every period loop of
+the regular fibre (read at the basepoint `x` along a path `κ`) pulls back to `12 γ` on the fibre:
+the class of a character pulls back to the class of the composite character, and classes on the
+torus are determined by their periods. -/
+private theorem fibrePeriod_of_character (ℓ : ℤ) (A : Opens CompactBase) (x : piece ℓ A)
+    [PathConnectedSpace (piece ℓ A)] (g : C(Torus 4, piece ℓ A))
+    (κ : Path (g (0 : Torus 4)) x) (χ : FundamentalGroup (piece ℓ A) x →* Multiplicative ℤ)
+    (hχ : ∀ v : Λ, χ ((FundamentalGroup.fundamentalGroupMulEquivOfPath κ)
+      (FundamentalGroup.map g (0 : Torus 4)
+        ⟦_root_.PeriodTorusHigherHomology.coordinatePeriodLoop 4 v⟧)) =
+        Multiplicative.ofAdd (12 * v 0)) :
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+      g) 1 (AlgebraicTopology.SingularCochains.h1ClassOfPi1 x χ) =
+    (12 : ℤ) • PeriodTorusHigherHomology.periodClass 4 (LinearMap.proj 0) := by
+  rw [← AlgebraicTopology.SingularCochains.h1ClassOfPi1_rebase κ χ,
+    AlgebraicTopology.SingularCochains.h1ClassOfPi1_naturality]
+  have hL := PeriodTorusHigherHomology.periodClass_unique 4 ((12 : ℤ) • LinearMap.proj 0)
+    (AlgebraicTopology.SingularCochains.h1ClassOfPi1 (0 : Torus 4)
+      ((AlgebraicTopology.Hurewicz.rebaseCharacter κ χ).comp (FundamentalGroup.map g 0)))
+    (fun v => by
+      rw [AlgebraicTopology.SingularCochains.h1ClassOfPi1_loop]
+      change (χ ((FundamentalGroup.fundamentalGroupMulEquivOfPath κ)
+        (FundamentalGroup.map g (0 : Torus 4)
+          ⟦_root_.PeriodTorusHigherHomology.coordinatePeriodLoop 4 v⟧))).toAdd = _
+      rw [hχ v]
+      simp [mul_comm])
+  have hR := PeriodTorusHigherHomology.periodClass_unique 4 ((12 : ℤ) • LinearMap.proj 0)
+    ((12 : ℤ) • PeriodTorusHigherHomology.periodClass 4 (LinearMap.proj 0))
+    (fun v => by
+      rw [map_zsmul]
+      erw [LinearMap.smul_apply, PeriodTorusHigherHomology.periodClass_evaluation]
+      simp)
+  exact hL.trans hR.symm
+
+/-- The deck character read through a marking of `π₁(f⁻¹A)` by the deck group, which sends the
+period loops of a regular fibre to the translations, pulls back to `12 γ` on that fibre. -/
+theorem markedOpenCharacter_fibrePeriod (ℓ : ℤ) (A : Opens CompactBase) (x : piece ℓ A) [PathConnectedSpace (piece ℓ A)]
+    (z : UpperHalfPlane) (hz : ((baseMk z : BaseOrbifold) : CompactBase) ∈ A)
+    (κ : Path (regularFibreInPiece ℓ A z hz (0 : Torus 4)) x)
+    (φ : FundamentalGroup (piece ℓ A) x ≃* DeckGroup)
+    (RB : ∀ v : Λ, φ ((FundamentalGroup.fundamentalGroupMulEquivOfPath κ)
+      (FundamentalGroup.map (regularFibreInPiece ℓ A z hz) (0 : Torus 4)
+        ⟦_root_.PeriodTorusHigherHomology.coordinatePeriodLoop 4 v⟧)) = dTrans v) :
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+      (regularFibreInPiece ℓ A z hz)) 1
+      (AlgebraicTopology.SingularCochains.h1ClassOfPi1 x (deckCharacter.comp φ.toMonoidHom)) =
+    (12 : ℤ) • PeriodTorusHigherHomology.periodClass 4 (LinearMap.proj 0) :=
+  fibrePeriod_of_character ℓ A x (regularFibreInPiece ℓ A z hz) κ _ (fun v => by
+    rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, RB v, deckCharacter_dTrans])
+
+/-- The cap character read through a marking of `π₁(f⁻¹A)` by the cap lattice, which sends the
+period loops of a regular fibre to their cap classes, pulls back to `12 γ` on that fibre. -/
+theorem markedCapCharacter_fibrePeriod (ℓ : ℤ) (A : Opens CompactBase) (x : piece ℓ A) [PathConnectedSpace (piece ℓ A)]
+    (z : UpperHalfPlane) (hz : ((baseMk z : BaseOrbifold) : CompactBase) ∈ A)
+    (κ : Path (regularFibreInPiece ℓ A z hz (0 : Torus 4)) x)
+    (φ : FundamentalGroup (piece ℓ A) x ≃* Multiplicative capLattice)
+    (RB : ∀ v : Λ, φ ((FundamentalGroup.fundamentalGroupMulEquivOfPath κ)
+      (FundamentalGroup.map (regularFibreInPiece ℓ A z hz) (0 : Torus 4)
+        ⟦_root_.PeriodTorusHigherHomology.coordinatePeriodLoop 4 v⟧)) = capLatticeQuotient (Multiplicative.ofAdd v)) :
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+      (regularFibreInPiece ℓ A z hz)) 1
+      (AlgebraicTopology.SingularCochains.h1ClassOfPi1 x (capCharacter.comp φ.toMonoidHom)) =
+    (12 : ℤ) • PeriodTorusHigherHomology.periodClass 4 (LinearMap.proj 0) :=
+  fibrePeriod_of_character ℓ A x (regularFibreInPiece ℓ A z hz) κ _ (fun v => by
+    rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, RB v, capCharacter_quotient])
+
+/-! ## The regular coordinates as stalk values -/
+
+/-- The invariant class of a global section of the regular local system is its value under the
+stalk map at any regular point. -/
+theorem regularSectionsEquivInvariants_stalkMap (ℓ : ℤ) (n : ℕ)
+    (s : RegularSections ℓ n) (z : regularLocus) :
+    (regularSectionsEquivInvariants ℓ n s : TorusCohomology (n + 1)) =
+      stalkMap ℓ n z
+        ((RegularSheaf ℓ n).presheaf.germ ⊤ (regularMkOpen z) (by trivial) s) := by
+  exact FinitePoint.Specialization.regularSectionsEquivInvariants_val ℓ n s z
+
+/-- The integer coordinate of a global section of the regular local system in degrees `1, 2, 3`
+is the coordinate of its stalk value at any regular point. -/
+theorem regularSectionsEquivInt_stalkMap (ℓ : ℤ) (i : Fin 3)
+    (s : RegularSections ℓ i) (z : regularLocus) :
+    regularSectionsEquivInt ℓ i s =
+      torusInvariantsEquivInt i
+        ⟨stalkMap ℓ i z
+          ((RegularSheaf ℓ i).presheaf.germ ⊤ (regularMkOpen z) (by trivial) s),
+          by
+            rw [← regularSectionsEquivInvariants_stalkMap ℓ i s z]
+            exact (regularSectionsEquivInvariants ℓ i s).property⟩ := by
+  exact congrArg (torusInvariantsEquivInt i)
+    (Subtype.ext (regularSectionsEquivInvariants_stalkMap ℓ i s z))
 
 end Center.Native.ForwardPage

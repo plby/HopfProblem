@@ -6756,6 +6756,22 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.markedOverlapCharacter_equation
 #check @Center.Native.ForwardPage.markedOverlapCohomology_equation
 #print axioms Center.Native.ForwardPage.markedOverlapCohomology_equation
+/-! ## `Center.Native.ForwardClutching` (forward-page N22a, B-N22a-1) -/
+#check @Center.Native.ForwardPage.localSingularEdge
+#print axioms Center.Native.ForwardPage.localSingularEdge
+#check @Center.Native.ForwardPage.localSingularEdge_restriction
+#print axioms Center.Native.ForwardPage.localSingularEdge_restriction
+#check @Center.Native.ForwardPage.regularFibreInPiece
+#print axioms Center.Native.ForwardPage.regularFibreInPiece
+#check @Center.Native.ForwardPage.markedOpenCharacter_fibrePeriod
+#print axioms Center.Native.ForwardPage.markedOpenCharacter_fibrePeriod
+#check @Center.Native.ForwardPage.markedCapCharacter_fibrePeriod
+#print axioms Center.Native.ForwardPage.markedCapCharacter_fibrePeriod
+/-! ## `Center.Native.ForwardClutching` (forward-page N22a, B-N22a-stalk, ζ identification) -/
+#check @Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap
+#print axioms Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap
+#check @Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
+#print axioms Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
 /-! ## `Center.Native.ForwardProducts` (forward-page N23) -/
 #check @Center.Native.ForwardPage.pageProduct
 #print axioms Center.Native.ForwardPage.pageProduct

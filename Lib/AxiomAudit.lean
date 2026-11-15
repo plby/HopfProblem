@@ -20740,28 +20740,6 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction
 #check @TopCat.Sheaf.OrientedSurface.cutCapContraction_value
 #print axioms TopCat.Sheaf.OrientedSurface.cutCapContraction_value
-#check @TopCat.Sheaf.OrientedSurface.cutTheta
-#print axioms TopCat.Sheaf.OrientedSurface.cutTheta
-#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction
-#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_fixed
-#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy
-#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
-#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction
-#check @TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
-#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodRetraction_coordinate
-#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
-#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy
-#check @TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
-#print axioms TopCat.Sheaf.OrientedSurface.cutCapTripodHomotopy_coordinate
-#check @TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaRetraction_cap
-#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_cap
-#check @TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
-#print axioms TopCat.Sheaf.OrientedSurface.cutThetaHomotopy_fixed
 #check @TopCat.Sheaf.OrientedSurface.cutCapSection
 #print axioms TopCat.Sheaf.OrientedSurface.cutCapSection
 #check @TopCat.Sheaf.OrientedSurface.cutCapSection_lifts
@@ -20894,3 +20872,19 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` (forward-page N15b) -/
 #check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
 #print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsMap
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsMap
+#check @CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit
+#print axioms CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit
+#check @CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge
+#check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
+#print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison
+#check @CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
+#print axioms CategoryTheory.CochainComplex.MappingFibre.baseResolutionComparison_augmentation
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm

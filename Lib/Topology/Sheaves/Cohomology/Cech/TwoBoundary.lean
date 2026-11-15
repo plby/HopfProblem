@@ -710,10 +710,10 @@ private theorem exists_twoLiftRepresentative [ParacompactSpace X] [T2Space X]
     ((classToRefined_refine R.complex.X₃.presheaf ρ' 0 _ hc₁ hc₂).trans
       (classToRefined_refine R.complex.X₃.presheaf ρ 0 c hc hc₁))
 
-/-- On a compact Hausdorff space every class of `Ȟ⁰(H)` is the source of a refined two-lift
+/-- On a paracompact Hausdorff space every class of `Ȟ⁰(H)` is the source of a refined two-lift
 representative. -/
 theorem twoLiftSource_surjective {X : TopCat.{0}} (R : CategoryTheory.Abelian.ExtTransgression.TwoStepResolution
-      (C := TopCat.Sheaf AddCommGrpCat.{0} X)) [CompactSpace X] [T2Space X] :
+      (C := TopCat.Sheaf AddCommGrpCat.{0} X)) [ParacompactSpace X] [T2Space X] :
     Function.Surjective (twoLiftSource R) := by
   intro x
   obtain ⟨U, c, rfl⟩ := cechCohomology_exists_cocycle_rep R.complex.X₃.presheaf 0 x
@@ -734,7 +734,7 @@ theorem twoLiftSource_surjective {X : TopCat.{0}} (R : CategoryTheory.Abelian.Ex
 obstruction of the class of its first lift: the two lifts are lift--differentiate--descend
 presentations of the two Čech connecting maps. -/
 theorem twoLiftObstruction_eq_refinedLift {X : TopCat.{0}} (R : CategoryTheory.Abelian.ExtTransgression.TwoStepResolution
-      (C := TopCat.Sheaf AddCommGrpCat.{0} X)) [CompactSpace X] [T2Space X]
+      (C := TopCat.Sheaf AddCommGrpCat.{0} X)) [ParacompactSpace X] [T2Space X]
     (r : TwoLiftRepresentative R) : twoLiftObstruction R r = refinedLift R (twoLiftSource R r) := by
   obtain ⟨U, ⟨⟨z, h, w⟩, hfh, hιw, hgz, hdw⟩⟩ := r
   change classToRefined R.F.presheaf U 2 w hdw =
