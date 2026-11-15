@@ -7107,6 +7107,10 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.torusZeroCoordinate
 #check @Center.Native.ForwardPage.torusZeroCoordinate_constant
 #print axioms Center.Native.ForwardPage.torusZeroCoordinate_constant
+#check @Center.Native.ForwardPage.torusZero_smul
+#print axioms Center.Native.ForwardPage.torusZero_smul
+#check @Center.Native.ForwardPage.torusTop_smul
+#print axioms Center.Native.ForwardPage.torusTop_smul
 #check @Center.Native.ForwardPage.nativeCoefficientClass
 #print axioms Center.Native.ForwardPage.nativeCoefficientClass
 #check @Center.Native.ForwardPage.nativeCoefficientClass_monodromy

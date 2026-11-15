@@ -1503,3 +1503,16 @@ Emotional state: +90 (every boundary landed without a return; N11 turned out to 
 landed exterior-cohomology machinery made pleasant).
 What I enjoyed most: seeing `Γ` act trivially on `H⁴(T⁴)` drop out of `exteriorCohomology_natural` and one determinant —
 four lines once the coefficient change was shown to commute with pullback by `ext; rfl`.
+
+### Zero-context review of fixed cut C (2026-11-15, coordinator note)
+
+Review: `~/s6-notes/review/stage6-fixed-cut-C-FABLE-REVIEW.md` — MERGEABLE WITH FIXES, five LOW items. Applied before the merge: audit lines
+for the two public extras `torusZero_smul`, `torusTop_smul` (`Center/Proof/AxiomAudit.lean`). Left for the next hygiene pass (statements unchanged):
+`volumeRelations_eq_bot'` (`ForwardTargets.lean`) duplicates `LatticeTableHigher.lean`'s lemma; dead `sectionValue_pushTransport`
+(`CutIncidence.lean`), unused instance `cutCap_contractibleSpace` (`CutFaceEdge.lean`), private `nativeCoefficientClass_one/_two/_three`
+(`ForwardTargets.lean`); `comp_assoc₄` → `simp only [Category.assoc]`; `CutTop`/`CutPairing` omit the recorded `universe`/local-instance/scope
+lines. Facts recorded by the reviewer: the scratch extract `FP-N11-record.txt` was stale (pre-amendment signatures) — the implementation follows
+the frozen record c3f432cb…, verified directly; HR N18/N18a stay WAITING after the merge (`restrictionUnit_H2_zero_bijective` = HR N17a,
+`targetPageClass`/`lowerTargetCoordinate` = FP N11a gated on N15d, the four `*_geometric` cup identities are absent from center/native 950c204b).
+Simpler-mathematics proposal (rank 1): make `ThreePunctureCut.seam` a derived definition `face 1 ∘ cutBoundaryInclusion`, removing the
+`pushTransport`/`eqToHom` transport layer (≈150–200 lines) — a Stage-5 item.
