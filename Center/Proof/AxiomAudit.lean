@@ -7316,3 +7316,18 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup
 #check @Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup_bijective
 #print axioms Center.Native.ForwardFundamentalGroup.reducedPresentationToFundamentalGroup_bijective
+/-! ## `Center.Native.ForwardFundamentalGroup` (forward-page N28b, boundary B-N28b) -/
+#check @Center.Native.ForwardFundamentalGroup.cyclicCharacter
+#print axioms Center.Native.ForwardFundamentalGroup.cyclicCharacter
+#check @Center.Native.ForwardFundamentalGroup.cyclicCharacter_generators
+#print axioms Center.Native.ForwardFundamentalGroup.cyclicCharacter_generators
+#check @Center.Native.ForwardFundamentalGroup.cyclicCharacter_bijective
+#print axioms Center.Native.ForwardFundamentalGroup.cyclicCharacter_bijective
+#check @Center.Native.ForwardFundamentalGroup.cyclicCoordinate
+#print axioms Center.Native.ForwardFundamentalGroup.cyclicCoordinate
+#check @Center.Native.ForwardFundamentalGroup.cyclicCoordinate_symm_one
+#print axioms Center.Native.ForwardFundamentalGroup.cyclicCoordinate_symm_one
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate
+#check @Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
+#print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
