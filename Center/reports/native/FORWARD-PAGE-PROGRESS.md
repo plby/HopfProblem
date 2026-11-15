@@ -651,8 +651,9 @@ generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkpr
 - B-N15b-2 (1/1 output: `globalTransgressionBoundary`; new `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching.lean`, registered
   and audited): 444886fde
 - B-N15b-3 (6/6 outputs: `mayerVietorisSequence`, `_shortExact`, `mayerVietorisBoundary`, `_liftDifference`,
-  `transgressionBoundary`, `_eq_neg`; appended to `Lib/Algebra/Homology/MappingFibreSections.lean`, audited): this commit
+  `transgressionBoundary`, `_eq_neg`; appended to `Lib/Algebra/Homology/MappingFibreSections.lean`, audited): 81d890293
+- comprehensive gate green at 81d890293 (closure 118944 / 0 Hopf); receipt "N15b" in `Center/reports/native/FORWARD-PAGE-STAGE6.md`
 ## Next
-- deferred comprehensive gate; receipt `Center/reports/native/FORWARD-PAGE-STAGE6.md` "N15b"
+- nothing — all three boundaries done (seat closed)
 ## Blocked
 - nothing
