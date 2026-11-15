@@ -640,3 +640,16 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 - nothing (seat closed; N18/N18a wait as above)
 ## Blocked
 - nothing
+# N15b — 2026-11-15T22:52:09+01:00
+Branch `seat/stage6-forward-page-N15b` from center/native @ `9a37c236d` (verified at start). FP ledger SHA-256 at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (= the brief's frozen GO). Record `grep -n '^### N15b — '`
+(ledger line 92575; byte-identical to the extract `FP-N15b-record.txt`). Order: B-N15b-1, B-N15b-2, B-N15b-3. Signature probe
+generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkprobe.py <names> <module>` (run with `lake.sh env lean`).
+## Done
+- B-N15b-1 (2/2 outputs: `sheafTransgressionBoundary`, `sectionsCohomologyEquiv`; new
+  `Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean`, registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`): this commit
+## Next
+- B-N15b-2 (`globalTransgressionBoundary`, new `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching.lean`), then B-N15b-3
+  (six outputs appended to `Lib/Algebra/Homology/MappingFibreSections.lean`)
+## Blocked
+- nothing

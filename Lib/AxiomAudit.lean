@@ -20872,3 +20872,9 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_leftPairing
 #check @TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
 #print axioms TopCat.Sheaf.OrientedSurface.cutTopComparison_rightPairing
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15b) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
