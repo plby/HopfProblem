@@ -1658,3 +1658,10 @@ Emotional state: +85 (steady and clean; the one wobble was a base-point spelling
 `rw` refused, solved by stating helpers through `deckInclusion`).
 What I enjoyed most: that the kernel half of van Kampen fell out of the landed character machinery verbatim — replace the
 abelian target `ℤ/|p|` by the non-abelian `Γ̃ᵐᵒᵖ/N` and the same cocone proof goes through line for line.
+
+### Zero-context review of N28a/N28b (2026-11-16, coordinator note)
+
+Review `~/s6-notes/review/stage6-N15b-N28-FABLE-REVIEW.md` (second part): MERGEABLE WITH FIXES — two minor: the dead private helpers `quotLift` and
+`deckMk_eq_one` of `Center/Native/ForwardFundamentalGroup.lean` deleted before the merge (branch-only, never landed, no reference). Ledger items: drop the
+vacuous `hp : p ℓ ≠ 0` (p = 12ℓ − 1) from five signatures; expose `reducedPresentationToDeckQuotient_surjective` (no `hOpen`); a generic two-open van Kampen
+kernel lemma next to `TwoOpenCover.characterLift` (+ `dLift₂_conj`); dedupe `fundamentalGroupDeckQuotientEquiv_deckInclusion`/`_symm_mk`.

@@ -181,11 +181,6 @@ private theorem quot_compatible (C : CuspData) (ℓ : ℤ) :
     Function.comp_apply]
   rw [collarGroupEquiv_map_shear, MulOpposite.unop_op, CuspData.shearConj_shearConj_neg]
 
-/-- The lift of the quotient maps to `π₁(X_ℓ)`. -/
-private def quotLift (C : CuspData) (ℓ : ℤ) :
-    FundamentalGroup (C.cap.Glued ℓ) (C.basePoint ℓ) →* DeckQuotient ℓ :=
-  (C.cover ℓ).characterLift (quotU C ℓ) (quotV C ℓ) (quot_compatible C ℓ)
-
 theorem deckInclusion_kernel (C : CuspData) (ℓ : ℤ) :
     (deckInclusion C ℓ).ker = (relationSubgroup ℓ).op := by
   ext g
@@ -240,9 +235,6 @@ private theorem deckMk_eq (ℓ : ℤ) {a b : DeckGroup} (h : b * a⁻¹ ∈ rela
     deckMk ℓ a = deckMk ℓ b := by
   refine QuotientGroup.eq.mpr (Subgroup.mem_op.mpr ?_)
   simpa only [MulOpposite.unop_mul, MulOpposite.unop_inv, MulOpposite.unop_op] using h
-
-private theorem deckMk_eq_one (ℓ : ℤ) {a : DeckGroup} (h : a ∈ relationSubgroup ℓ) : deckMk ℓ a = 1 :=
-  (QuotientGroup.eq_one_iff _).mpr (Subgroup.mem_op.mpr h)
 
 private theorem A₁_mulVec_zero (l : Λ) : (A₁.mulVec l) 0 = l 0 := by
   simp [A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
