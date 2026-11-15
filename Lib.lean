@@ -633,9 +633,9 @@ import Lib.Topology.Sheaves.LocalExactness
 import Lib.Topology.Sheaves.Cohomology.Cech.Hypercohomology
 import Lib.Topology.Sheaves.Cohomology.Cech.TwoBoundary
 import Lib.Topology.Sheaves.Cohomology.Cech.TotalBoundary
+import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
 import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 import Lib.Topology.Sheaves.Cohomology.SurfacePairing
-import Lib.Topology.Sheaves.Cohomology.SurfaceTop
 import Lib.Topology.Sheaves.Cohomology.OpenClosedSequence
 import Lib.Topology.Sheaves.Cohomology.ShortExactTopCokernel
 import Lib.Topology.Sheaves.Cohomology.CutCellModels
@@ -643,6 +643,10 @@ import Lib.Topology.Sheaves.Cohomology.CutCellCohomology
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCut
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
+import Lib.Topology.Sheaves.Cohomology.CutFaceEdge
+import Lib.Topology.Sheaves.Cohomology.CutIncidence
+import Lib.Topology.Sheaves.Cohomology.CutTop
+import Lib.Topology.Sheaves.Cohomology.CutPairing
 import Lib.Topology.Sheaves.Cohomology.Cech.ConnectingHom
 import Lib.Topology.Sheaves.Cohomology.Cech.DegreeZero
 import Lib.Topology.Sheaves.Cohomology.Cech.LongExact

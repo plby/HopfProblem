@@ -116,10 +116,6 @@ theorem exists_min_index (x : Fin 3 → ℝ) : ∃ m, ∀ j, x m ≤ x j := by
   obtain ⟨m, hm⟩ := exists_cutMin_eq x
   exact ⟨m, fun j => hm ▸ cutMin_le x j⟩
 
-theorem exists_max_index (x : Fin 3 → ℝ) : ∃ k, ∀ j, x j ≤ x k := by
-  obtain ⟨m, hm⟩ := exists_min_index (fun j => -x j)
-  exact ⟨m, fun j => neg_le_neg_iff.mp (hm j)⟩
-
 theorem cut_sum_rot (x : Fin 3 → ℝ) (m : Fin 3) :
     x 0 + x 1 + x 2 = x m + x (m + 1) + x (m + 2) := by
   fin_cases m <;> simp <;> ring
@@ -1456,10 +1452,6 @@ def cutPushCap {i : Fin 2} (t : unitInterval) (z : CutCap U D i) (h : cutKite z.
   cutCapMk D i ⟨cutPushVector t z.val.val, (cutPush_mem t z.val h).1,
     (cutPush_mem t z.val h).2.1⟩
     (cutPush_mem t z.val h).2.2.1
-
-theorem cutPushCap_val {i : Fin 2} (t : unitInterval) (z : CutCap U D i) (h : cutKite z.val.val) :
-    (cutPushCap D t z h).val.val = cutPushVector t z.val.val :=
-  rfl
 
 /-- The point of cap `k` with the reflected coordinates of a point of cap `j`. -/
 def cutCapReflect {j : Fin 2} (k : Fin 2) (y : CutCap U D j) : CutCap U D k :=

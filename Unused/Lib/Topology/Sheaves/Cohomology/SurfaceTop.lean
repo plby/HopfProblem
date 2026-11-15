@@ -7,6 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Lib.Topology.Sheaves.Cohomology.AddCommGroup
+public import Lib.Topology.Sheaves.Cohomology.SurfaceCoefficients
 public import Lib.Topology.Sheaves.Cohomology.SurfaceCoinvariants
 public import Lib.Topology.Sheaves.OpenRestriction
 public import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
@@ -37,6 +38,9 @@ every dual edge closes up to a loop, and its monodromy in a quotient covering `E
 `G` is the label of the edge (Hatcher, *Algebraic Topology*, 1.3; the dual cell decomposition of
 a triangulated surface).  Following a breadth-first spanning tree of the dual graph gives a
 choice of paths in which the edges of the tree have trivial labels.
+
+Moved verbatim from `Lib.Topology.Sheaves.Cohomology.SurfaceTop`: the top comparison of a surface
+is computed through a three-puncture cut instead (`Lib.Topology.Sheaves.Cohomology.CutTop`).
 -/
 
 @[expose] public noncomputable section
@@ -1749,40 +1753,51 @@ theorem geometricTopQuotientSum_bijective {X : TopCat.{0}} [CompactSpace X] [T2S
   rw [hcomp]
   exact htree.comp ret.symm.bijective
 
-/-! ## Coefficient maps of principal local systems -/
-
-/-- The morphism of local systems of a principal cover induced by an equivariant homomorphism of
-coefficients: compose each equivariant locally constant section with the homomorphism. -/
-def principalCoefficientMap {U G E M N : Type} [TopologicalSpace U] [Group G] [TopologicalSpace E] [MulAction G E]
-    [AddCommGroup M] [AddCommGroup N] [DistribMulAction G M] [DistribMulAction G N]
-    (p : E → U) (hp : IsQuotientCoveringMap p G)
-    (φ : M →+ N) (hφ : ∀ (g : G) (a : M), φ (g • a) = g • φ a) :
-    PrincipalCoverLocalSystem.sheaf (M := M) p hp ⟶ PrincipalCoverLocalSystem.sheaf (M := N) p hp :=
-  ⟨{ app := fun V => AddCommGrpCat.ofHom
-        { toFun := fun z => ⟨z.val.map φ, fun g e => by
-            change φ (z.val _) = g • φ (z.val e)
-            rw [z.property g e, hφ]⟩
-          map_zero' := by
-            apply Subtype.ext
-            ext e
-            exact map_zero φ
-          map_add' := fun x y => by
-            apply Subtype.ext
-            ext e
-            exact map_add φ _ _ }
-     naturality := fun V W i => by
-        ext z
-        rfl }⟩
-
-/-- The induced morphism of principal local systems applies the coefficient homomorphism to the
-values of a section. -/
-theorem principalCoefficientMap_value {U G E M N : Type} [TopologicalSpace U] [Group G] [TopologicalSpace E] [MulAction G E]
-    [AddCommGroup M] [AddCommGroup N] [DistribMulAction G M] [DistribMulAction G N]
-    (p : E → U) (hp : IsQuotientCoveringMap p G)
-    (φ : M →+ N) (hφ : ∀ (g : G) (a : M), φ (g • a) = g • φ a)
-    (V : Opens U) (z : (PrincipalCoverLocalSystem.sheaf (M := M) p hp).obj.obj (op V))
-    (e : PrincipalCoverLocalSystem.LiftedOpen p V) :
-    (((principalCoefficientMap p hp φ hφ).hom.app (op V) z).val e) = φ (z.val e) :=
-  rfl
-
 end TopCat.Sheaf.OrientedSurface
+
+#check @TopCat.Sheaf.OrientedSurface.triangleIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.triangleIncidence
+#check @TopCat.Sheaf.OrientedSurface.simplexCentre
+#print axioms TopCat.Sheaf.OrientedSurface.simplexCentre
+#check @TopCat.Sheaf.OrientedSurface.SurfaceCore
+#print axioms TopCat.Sheaf.OrientedSurface.SurfaceCore
+#check @TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreFaceCentre
+#check @TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#print axioms TopCat.Sheaf.OrientedSurface.coreEdgeCentre
+#check @TopCat.Sheaf.OrientedSurface.dualSource
+#print axioms TopCat.Sheaf.OrientedSurface.dualSource
+#check @TopCat.Sheaf.OrientedSurface.dualTarget
+#print axioms TopCat.Sheaf.OrientedSurface.dualTarget
+#check @TopCat.Sheaf.OrientedSurface.dualIncidence
+#print axioms TopCat.Sheaf.OrientedSurface.dualIncidence
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_midpoint
+#check @TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#print axioms TopCat.Sheaf.OrientedSurface.dualCrossing_halves
+#check @TopCat.Sheaf.OrientedSurface.dualGraph
+#print axioms TopCat.Sheaf.OrientedSurface.dualGraph
+#check @TopCat.Sheaf.OrientedSurface.dualRoot
+#print axioms TopCat.Sheaf.OrientedSurface.dualRoot
+#check @TopCat.Sheaf.OrientedSurface.exists_dualParent
+#print axioms TopCat.Sheaf.OrientedSurface.exists_dualParent
+#check @TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePathAux
+#check @TopCat.Sheaf.OrientedSurface.dualTreePaths
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreePaths
+#check @TopCat.Sheaf.OrientedSurface.dualLoop
+#print axioms TopCat.Sheaf.OrientedSurface.dualLoop
+#check @TopCat.Sheaf.OrientedSurface.dualLabel
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_lift_endpoint
+#check @TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#print axioms TopCat.Sheaf.OrientedSurface.dualLabel_path_change
+#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_connected
+#check @TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
+#print axioms TopCat.Sheaf.OrientedSurface.dualTreeLabel_generates
+#check @TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective
+#print axioms TopCat.Sheaf.OrientedSurface.geometricTopQuotientSum_bijective

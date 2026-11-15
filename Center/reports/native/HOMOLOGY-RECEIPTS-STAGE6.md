@@ -274,3 +274,358 @@ Model and effort: Claude Opus 5.5, high. Emotional state: +88 (clean, satisfying
 moment when the Lean lift computation confirmed the inverse orientation). Enjoyed most: watching
 the piecewise meridian lift and the clopen generation argument close, and finding the integral
 reflection `J` that makes the recorded statement true.
+
+## Parabolic rework — 2026-11-09T12:09:56+01:00
+
+Seat `stage6-parabolic-rework`, branch `seat/stage6-parabolic-rework`, base `center/native`
+`5bed51636` (verified). Amendment "parabolic data fields; piece swap; P018r", receipt
+`~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`. Ledgers: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= the joint GO). FP: the live
+file was `a1b9be38…` (a transient mid-edit state of the consumer-sync amendment, later frozen as 503fdca5…; 11:42, touching N14/N15c/N19b/N19c/N22a/N22d
+only); the reviewed GO bytes `d4019b4ce81d36407199061f5e2a5d25d7bb7f6cdfa76a113475c4369ad08945`
+are its `.before.sync` copy, and N12c is byte-identical in both. Records read: FP N12c, HR N09aab,
+N09aac, N09aaa; textbook P018q/P018r (HR) as ratified.
+
+### Commits
+
+| Boundary | Commit | Content |
+|---|---|---|
+| (1) FP N12c | `dac6fe95` | 15 fields deleted from `TwoOpenParabolicGeometry` (`TwoOpenParabolicCoefficients` unchanged: its five fields are the record's); module/structure docstrings; the 15 `#check`/`#print axioms` pairs in `Lib/AxiomAudit.lean`; the 15 corresponding assignments of the native constructor (needed for this commit to be green). No proof body of the eight FREE files changed. |
+| (2)+(3) HR N09aab + N09aac | `a32c32ec` | private `upperTwoOpenParabolicGeometry` (old body); public geometry with piece `s` = upper piece `1 - s`, sectors relabelled, overlaps/points/small discs/sector overlaps kept; `_piece` states `slitPiece (1 - s)` (`rfl`); private lift/meridian lemmas retargeted to the upper geometry; coefficients = `coverCoefficients` with `directLift` and `directTransition = ![1, a₁, a₁ * a₂]`. One commit: the public coefficient type names the public geometry, so neither half is green alone. |
+| Unused moves | `70e30546` | 35 private declarations (276 lines) → `Unused/Center/Native/HomologyApplication.lean`, registered (four returned at integration, 2026-11-09: 31 remain; see the note under "Unused moves"). |
+| (5) registration + polish | `dac6fe95`, `2b4ec6bb` | Lib audit probes in (1); `Center/Proof/AxiomAudit.lean` names no removed projection (its N18b probes are `TwoOpenParabolicData`, `.mk`, `.geometry`, `.coefficients`, the criterion and `ThreePunctureMarking`, whose fields are unchanged) — no edit needed. `respectTransparency` scoped with `… in` to its six declarations; `sections_injective` → `Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`. |
+| (4) HR N09aaa | — | `nativeParabolicFiniteCoverData` byte-unchanged (`⟨nativeTwoOpenParabolicGeometry, nativeTwoOpenParabolicCoefficients b⟩`), re-elaborated against the new geometry/coefficients in every build after `a32c32ec`; the probe checks the pair by `rfl`. No source change, so no commit. |
+
+New private declarations (all in `Center/Native/HomologyApplication.lean`):
+`upperTwoOpenParabolicGeometry`, `swappedRawTransition`, `swappedRawTransition_spec`,
+`swappedCommonConjugator`, `swappedRawTransition_conj`, `directGauge`, `directLift`,
+`directLift_spec`, `directTransition`, `directTransition_spec`, `directAction_transition`.
+No public declaration added; no instance added.
+
+### Mathematics (textbook P018r, reversed-piece route)
+
+`swappedRawTransition k = (rawTransition k)⁻¹` (swapped lifts `σ'_s = σ_{1-s}`); with the landed
+`c₀ = nativeGauge` (`t₁ = c₀ a₁⁻¹ c₀⁻¹`, `t₂ = c₀ (a₁a₂)⁻¹ c₀⁻¹`), `c = c₀ a₁` gives
+`t'₁ = c a₁ c⁻¹`, `t'₂ = c a₂a₁ c⁻¹` (`swappedRawTransition_conj`); `d = c a₁⁻¹` (`directGauge`,
+equal to `c₀`) gives `d⁻¹ t'₁ d = a₁`, `d⁻¹ t'₂ d = a₁ a₂` (`directTransition_spec`). The literal
+action realizes `1, a₁, a₁a₂` on the strips (`directAction_transition`). The supplier closure of
+`nativeParabolicFiniteCoverData` (10722 constants) contains no `nativeTwist`, `nativeIntertwiner`,
+`nativeReflection*`, `matrixInvolution`, `twist_intertwine`, `nativeTwistedCoefficients` or
+`coefficientEquiv` (meta-probe; an auto-generated `nativeTwistedAction._proof_1` shared by proof
+abstraction appeared before the move and is gone after it).
+
+### Focused checks
+
+- (1): `lake.sh build Lib.Topology.Sheaves.Cohomology.Parabolic Center.Native.HomologyApplication
+  Lib.AxiomAudit` green (9905 jobs). The three recorded structure declarations of FP N12c are
+  byte-present in the source; the amendment's interface probe (140 names, 59 written type
+  certificates, `example : … := @name`) compiled against this build: exit 0, 140 axiom lines all
+  within `[propext, Classical.choice, Quot.sound]`.
+- (2)+(3): `lake.sh build Center.Native.HomologyApplication` green, no warning in the file. All 12
+  recorded production declarations of N09aab/N09aac/N09aaa byte-present in the source; probe
+  (`#print axioms` of the 12, piece equation by the recorded statement, the N09aaa pair by `rfl`):
+  exit 0, 12 three-axiom lines.
+- Unused: `lake.sh build Center.Native.HomologyApplication Unused.Center.Native.HomologyApplication`
+  and `lake.sh build Unused` green (9793 jobs); 35 in-file axiom lines standard; every moved block
+  checked byte-identical to its text at `a32c32ec` and absent from the Center file.
+- Polish: `lake.sh build Lib.Topology.Sheaves.Cohomology.Parabolic Center.Native.HomologyApplication
+  Unused Lib.AxiomAudit` green (10051 jobs).
+
+### Unused moves
+
+`Unused/Center/Native/HomologyApplication.lean` (35, verbatim, private helpers reached with
+Batteries' `open private … from Center.Native.HomologyApplication`, no copies, no visibility
+change): `ballHomeo_apply`, `ballHomeo_norm`, `coneModelChart_apply`, `isOpen_cuspExterior`,
+`cuspModelChart_infty`, `cuspModelChart_coe`, `mem_regularPlaneOpen`, `mem_nativeOpen`,
+`cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint`, `nativeSmallDisc_mem`,
+`nativeSmallDisc_antitone`, `cuspOverlap_mono`, `cuspOverlap_disjoint`, `cuspOverlap_le_sector`,
+`planarSectorOverlap_antitone`, `planarSectorOverlap_disjoint`, `nativeLift`, `nativeLift_spec`,
+`nativeTransition`, `nativeTransition_spec`, `nativeTwist`, `nativeTwistedAction`,
+`nativeTwistedAction_transition`, `nativeTwistedCoefficients`, `matrixInvolution`,
+`matrixAction_inv`, `twist_intertwine`, `nativeReflectionOne`, `nativeReflectionTwo`,
+`nativeReflectionOne_sq`, `nativeReflectionTwo_sq`, `nativeIntertwiner`,
+`nativeIntertwiner_spec` — this includes all eight dead helpers named by the Fable review
+(l.431, 526, 533, 736, 738, 781, 832, 1350 at `e7c3f20a`).
+*Note 2026-11-09 (integration with the HR continuation):* four of the 35 — `ballHomeo_apply`,
+`cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint` — returned verbatim to
+`Center/Native/HomologyApplication.lean` at their original places, because the HR continuation
+(`seat/stage6-homology-continuation`) consumes them; the Unused module now holds 31 and opens
+`ballHomeo_apply` with `open private` for `ballHomeo_norm` (section "Integration").
+`Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`: `sections_injective`.
+The dead set is the complement of the reference closure of all public declarations of the file
+(script `~/seats/stage6-parabolic-rework/scratch/deadcode.py`).
+
+**Not moved — the square charts.** The brief expected the ~600 lines of square charts, the cusp
+chart at `∞` and the discs to lose their consumer. They do not: the retained fields `smallDisc`,
+`smallDisc_cofinal` and `sector_cover` are supplied by `nativeSmallDisc` (a chart ball),
+`nativeSmallDisc_cofinal` (continuity of the chart inverse, `nativeChart_point`) and
+`mem_nativeSmallDisc_regular` (`nativeChart_regular`, `mem_nativeDisc_regular`). Textbook P018q
+as ratified says so explicitly ("Existing chart-based small opens may still supply the cofinal
+family; replacing their private construction by plane squares is a later optimization"), and the
+amendment receipt does not commission that rewrite. Only the disjointness, membership and
+monotonicity lemmas lost their consumer and moved. Returned to the coordinator as an open
+optimization, not as a record defect.
+
+### Final checks (at `2b4ec6bb`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: Build
+  completed successfully (10339 jobs). Axiom lines: 12138 `[propext, Classical.choice, Quot.sound]`,
+  306 `[propext, Quot.sound]`, 62 `[propext]`, 10 `[Quot.sound]`, 48 none; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: Build completed successfully (9854 jobs) (the
+  unchanged `Challenge.lean:42:8: declaration uses sorry` of the frozen scaffold).
+- Isolation: Lib→Shared/Hopf/Center/W4W1/Unused 0, Shared→Hopf/Center/Unused 0,
+  Center→Hopf/Unused 0, non-Unused→Unused 0. No `sorry/axiom/opaque/native_decide/maxHeartbeats`
+  added (diff grep 0).
+- `git diff --check 5bed51636 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: ratchet
+  PASS: 38 <= baseline 1648.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0
+  from modules with prefix Hopf`.
+
+### Simpler mathematics
+
+The one open simplification in this scope is the chart rewrite of review §6.1: define
+`smallDisc i n` directly as the preimage under `compactCoordinate` of a plane square (cone
+points) or of `{∞} ∪ {‖w − ½‖_∞ > n + 2}` (cusp), cofinal by openness in `ℂ ∪ {∞}`, and read the
+cone sectors through the linear `planeCoords (w − c)`; then `ballHomeo`, `exteriorHomeo`,
+`cuspModelChart`, `coneDiscChart`, `nativeChart` and the chart-regular lemmas lose their
+consumer (≈ 450–600 lines, at the cost of a new cofinality proof at `∞`). Textbook P018q defers it;
+it is not in this seat's records.
+
+Model and effort: Claude Opus 5.5, high. Emotional state: +86.
+## Continuation — 2026-11-09T12:24:48+01:00
+Seat `stage6-homology-continuation` (Claude Opus 5.5, effort high), branch
+`seat/stage6-homology-continuation`, base `9ae5d0c6` (seat/stage6-homology-parabolic), verified at
+start. HR ledger read at start: `f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156`
+(the fixed-cut re-freeze candidate; the brief's frozen GO is `c1499f23…`; the records N09ai–N09az,
+N13a, N14a, N15, N16a, N16b, N19 were read in the live file). Textbook
+`62da18d9321ec3b4bcedea257beb23d37ef4a021ea287bc29ec06f02001ab6ea`. Readiness was recomputed from
+each record's `dependencies` against HEAD before each boundary; every expected boundary was ready
+(the N12 consumers use only the retained N12 outputs `punctureLoop`, `difference`,
+`ThreePunctureMarking`, `coverLoopMonodromy`, `puncturedDiscOpen`, `puncturedDiscInclusion`; none
+uses a removed one).
+| Boundary | Commit | Outputs |
+| H09-N09ai | `7757c923` | `nativeParabolicEndpoint_puncture` |
+| H09-N09ao | `4f203f01` | `nativeThreePunctureMarking` |
+| H09-N09ap | `f659bb13` | `nativeParabolicMonodromy_eq` (+ Lib wrapper `RiemannSurface.pathCover_monodromy_base`) |
+| H09-N09ar | `cedfac2e` | `nativeParabolicCoefficientAction_eq` |
+| H09-N09at | `8a8f1bde` | `nativeParabolicComparisonData`, `nativeParabolicSheafIso` |
+| H09-N09au | `3c5e2935` | `nativeParabolicSheafIso_stalk` |
+| H09-N09av | `6d977e07` | `nativeParabolicSheafIso_restrict` |
+| H09-N09aw | `9c8e6ac4` | `nativeParabolicPuncturePoints` |
+| H09-N09ax | `ebbfea5f` | `nativePunctureOpen`, `nativePunctureFixed`, `nativePunctureLift`, `nativeParabolicPunctureEvaluation` |
+| H09-N09ay | `f6dcca5a` (+ lint `74ecfe71`) | `nativeRadialDisc`, `nativeRadialDisc_le`, `nativeRadialDisc_point_mem`, `nativePunctureTransportLift`, `nativeParabolicPunctureStalkEvaluation`, `nativeParabolicPunctureStalkEvaluation_germ`, `nativeParabolicPunctureUnit_square` |
+| H09-N09az | `326a26b4` | `nativeParabolicPeriod`, `nativeParabolicPeriod_eq` |
+| H10 (N13a) | `f43fc9b1` | `finiteEvaluation_zero`, `finiteNearbyStalkEquiv_zero`, `finiteNearbyStalkEquiv_zero_unit`, `finiteNearby_zero`, `finiteUnitSquare_zero`, `finiteUnit_zero_injective`, `finiteUnit_zero_cokernel`, `finiteIntegerGerm_zero`, `finiteCokernelCoordinate_zero`, `finiteCokernelCoordinate_zero_germ`, `finiteLineImage_zero`, `finiteStalk_zero_above_four` |
+| H11 (N14a) | `517e0010` | `cuspEvaluation_zero`, `cuspNearbyStalkEquiv_zero`, `cuspNearbyStalkEquiv_zero_unit`, `cuspNearby_zero`, `cuspUnitSquare_zero`, `cuspUnit_zero_bijective`, `cuspStalk_zero_above_four`, `cuspIntegerGerm_zero`, `cuspIntegerGerm_zero_injective` |
+| H12 (N15) | `bcfeac65` | `degreeZeroUnit_zero_isIso`, `directImage_zero_isZero_above_four`, `middleZero_zero` |
+| H13 (N16a, N16b) | `5106110b` | `regularRestriction_zero_injective`, `regularRestriction_zero_range`, `sourceCoordinates_zero`, `sourceGenerator_zero` |
+| H16 (N19) | `86fbf062` | `middleColumn_zero_positive` |
+Destinations: H09-* and H10, H11 in `Center/Native/HomologyApplication.lean`; H12, H13, H16 in
+`Center/Native/HomologyReceipts.lean` (all appended). Focused check per boundary: `lake.sh build
+<destination module>` green, a signature probe `example : <recorded declaration> := <name>` in a
+separate importing file, `#print axioms` of every output = `[propext, Classical.choice, Quot.sound]`.
+In addition all 51 new public outputs were `#check`ed (pp.universes, pp.fullNames, pp.proofs) and
+compared with their recorded `destination_type_certificate`: 51/51 identical up to whitespace and
+auxiliary `_proof_N` names. Every new output is probed in `Center/Proof/AxiomAudit.lean`; the Lib
+wrapper in `Lib/AxiomAudit.lean`. No new module; no registered hypothesis; no `sorry/axiom/opaque/
+native_decide/maxHeartbeats`. Instances added: one, `finiteCokernelOrder_neZero` (private, named).
+Imports added. `HomologyApplication.lean`: `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections`
+(landed, ruling (f)), `Center.Native.FinitePointSpecialization`, `Center.Native.ForwardSections`,
+`Center.Native.CuspFibre.NearbyUnit` (record modules). `HomologyReceipts.lean`:
+`Center.Native.HomologyApplication`, `Center.Native.ForwardMiddleColumn`,
+`Lib.Topology.Sheaves.Cohomology.Parabolic` (record modules / amendment suppliers).
+Lib edit outside the new declarations: `Lib/Geometry/Complex/Surface/Covering.lean` — the private
+`monodromy_base` (path-cover monodromy from the base point ends at the path class) is exposed by the
+public wrapper `RiemannSurface.pathCover_monodromy_base`; no proof term changes (same pattern as the
+first pass's `isQuotientCoveringMap_pathCoverProjection`).
+**N09ao.** Discs/charts/points are those of N09aab (squares at `0, 1`, the exterior of the square
+around `[0,1]` at the cusp). The annulus points and paths come from the K7 positive meridian
+witnesses (circles of radius `r < 1/2` at `0, 1`, clockwise radius `R > 2` at `∞`), transported by
+the coarse coordinate; they lie in the chart discs (sup-norm estimates). The coordinate `cᵢ` is
+minus the winding number of `w ↦ (1/w, w, w - 1)`: bijective because `Dᵢ ∩ B°` is homeomorphic to the
+punctured plane through the chart (generic `puncturedChartHomeo`), so `π₁` is cyclic (landed
+`zpowers_meridian_eq_top`), and the witness circle winds once (landed `windingHom_mk`). The marking
+equation `κ(λᵢ cᵢ⁻¹(1) λᵢ⁻¹) = wᵢ` reduces under the coarse coordinate to the witness equation.
+**N09ap.** `deckMonodromyHom_homeomorph_comp` reduces to the path cover with the marked `F₂` action;
+the path-cover monodromy from the base ends at `[γ]` (`pathCover_monodromy_base`), so the deck
+element is `m⁻¹(op γ)` by freeness, which is `κ(h_* γ)⁻¹`.
+**N09at–N09av.** `ε := asIso` of the landed `StalkComparisonData.pullback` of
+`regularComparisonData 0 n` along `q` (stalk isomorphisms at `q(v)`); stalk and restriction
+compatibility are the landed `stalkFunctorMap_comp_stalkEvaluation` and naturality.
+**N09ax.** `ν = ε` followed by the landed `CyclicComponentData.sectionsEquiv`; the component of
+`vᵢ = monodromy(λᵢ)(e₀)` has stabilizer `⟨wᵢ⟩` by the landed local-monodromy criterion: the local deck
+monodromy at `vᵢ` of the generator `γᵢ` is the deck monodromy at `e₀` of `λᵢ γᵢ λᵢ⁻¹`
+(`deck_conj`), i.e. `κ(λᵢ γᵢ λᵢ⁻¹) = wᵢ⁻¹`.
+**N09ay.** Radial discs `‖χᵢ‖ < ρ` of the N09aab charts (cofinal). Each `D_ρ ∩ B°` is homeomorphic
+to the punctured plane (chart + radial `ballHomeo`), contains a circle winding once (cone: radius
+`ρ/(4(1+ρ))`; cusp: radius `4 + 2/ρ`, clockwise), and the component of `v' = monodromy(λᵢ τ)(e₀)` has
+stabilizer `⟨wᵢ⟩`: `⊆` because it sits in the component of `vᵢ` over `Aᵢ` (overlap clause of
+N09ax's data), `⊇` because the circle moved to `y` and conjugated by `τ` winds once, hence equals
+`γᵢ` in `π₁(Aᵢ)`, and its local deck monodromy is `wᵢ⁻¹`. Restriction `Aᵢ → D_ρ ∩ B°` is
+compatible with the evaluations (landed `sectionEvaluation_restrict`). The stalk evaluation is the
+inverse of `m ↦ germ_{Dᵢ}(ν⁻¹ m)`, bijective by cofinality; the germ formula and the unit square
+follow (`germ_nearbyStalkUnit`).
+**N09az.** P018o defines the period as `[c(wᵢ)]`; the equation is `rfl` (the recorded cocycle
+hypothesis is unused; `set_option linter.unusedVariables false in` as for N09aba).
+*Corrected at integration (2026-11-09):* the record's body is the period in the peripheral gauge,
+`[c(κ(βᵢ))]`, and (18o) is then the field `peripheral_marking` of the marking; the body is now the
+recorded one and `_eq` is that rewrite (section "Integration"). The cocycle hypothesis stays unused.
+**H10 (N13a).** A presheaf comparison `Γ(V ∖ {bᵢ}) → Γ(V ∩ B°) = (j_*j^*F)(V)` (restriction; an
+isomorphism on the CW cone discs, where `V ∖ {bᵢ} = V ∩ B°`) gives `finiteNearbyStalkEquiv_zero` by a
+generic cofinal-stalk lemma and its unit square (the unit is the restriction to `V ∩ B°`). The rest
+is the landed CW package: `nearbyCoordinates`, `specialization_square/_injective/_range`,
+`regularRestriction_square` (with the nearby global coordinate identified with the regular one),
+`index_N35_*`, `line_intersection_N18e/f/g`, `cohomology_vanishing_N11`. The cokernel coordinate is
+`ZMod.lift` of the integer-germ classes: kernel `kℤ` by the line image and torsion-freeness of the
+generator, bijective since the cokernel has order `k`.
+**H11 (N14a).** The same comparison between the nearby extensions of `B°` and `B ∖ {∞}` (equal
+traces on neighbourhoods avoiding the cone points) and the landed CF package
+(`nativeStalkEquivAll`, `nativeNearbyCoordinates`, `nativeNearbyUnit_eq_specialization`,
+`nativeSpecialization`). Vanishing above four: `fibreCohomologyCoordinates` has rank `0` there. The
+germ of coordinate `1` is nonzero: a regular section vanishing on a punctured radial disc (N09ay)
+vanishes on the connected regular locus.
+**H12–H13, H16.** Landed FP assemblies at framing zero with the local inputs of H10/H11: upper
+vanishing stalkwise (regular stalks `H^{n+1}(T⁴) = 0` by duality with the torus homology), `H¹(B;F₀)=0`,
+the regular restriction (injective; image `12ℤ, 2ℤ, 2ℤ` by the cokernel coordinates), and the middle
+column by the previous seat's checked assembly with `hmono`, `N04c`, `N04d`, `N05a` now supplied
+(`stalkCokernelIso`, `cokernelIsoQuotient`, the H10 coordinate).
+### Waits and returns
+No boundary was returned to Stage 5 or to Stages 1–3. Not in this seat's scope and not attempted:
+N09abb/N09ab/N09ac/N17/N18/N18a (fixed-cut re-freeze), H14/H15/H17/H18 (FP N11/N11a/N21b/N23),
+N19a (`middleColumn_zero_allThree`, now assemblable from `middleZero_zero` and
+`middleColumn_zero_positive`), N24a, N25, N26.
+1. `TwoOpenParabolicGeometry`/`ThreePunctureMarking` carry chart discs and charts that only feed
+   cofinality and the punctured-disc topology. Replacing `chart : disc ≃ₜ ℝ²` by "the punctured
+   disc is homeomorphic to the punctured plane, and small discs are cofinal" would remove the
+   radial chart machinery reused here (`puncturedChartHomeo`, `nativeRadialChart`, ≈80 lines) and
+   the previous seat's square charts (≈450 lines).
+2. The two nearby-stalk comparisons of H10 and H11 and the cofinal-stalk lemma are FREE: one Lib
+   lemma "for opens `U ≤ P`, if `V ∩ U = V ∩ P` for cofinal `V ∋ x`, the nearby stalks of `U` and `P`
+   at `x` agree compatibly with the units" would serve both (and the CW `nearbyPresheaf` could be
+   replaced by `nearbyExtension (B ∖ {bᵢ})`, making N13a's comparison the same lemma).
+3. N09az's `nativeParabolicPeriod` is a definition equal to its own equation; the node (and its
+   unused cocycle hypothesis) could be dropped in favour of `QuotientAddGroup.mk (c wᵢ)` at the
+   consumer.
+4. N19's `N04c`/`N04d` interface recomputes the cokernel stalks; taking the cokernel coordinate
+   (`finiteCokernelCoordinate_zero`) directly as the FP input would remove ≈70 lines.
+At `86fbf062` (plus this report commit, which changes only Markdown):
+  Build completed successfully (10306 jobs). `#print axioms` lines in the rebuilt part: 8923
+  `[propext, Classical.choice, Quot.sound]`, 291 `[propext, Quot.sound]`, 62 `[propext]`, 10
+  `[Quot.sound]`, 47 without axioms; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: Build completed successfully (9828 jobs);
+  `Mathoverflow1973.mathoverflow_1973` depends on `[propext, Classical.choice, Quot.sound]`.
+- Isolation greps (`import` and `public import`): Lib→Shared/Hopf/Center/W4W1/Unused 0,
+  Shared→Hopf/Center 0, Center→Hopf 0, Center→W4W1 0. No `sorry/axiom/opaque/native_decide/
+  maxHeartbeats` in the added lines.
+- `git diff --check 9ae5d0c6 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: ratchet
+  from modules with prefix Hopf` (unchanged).
+Model and effort: Claude Opus 5.5, high. Emotional state: +90 (steady flow; the puncture stalks
+were the long climb and closed cleanly). Enjoyed most: seeing the small radial circle and the
+marked peripheral loop meet in one winding number — the stabilizer of every punctured disc falling
+out of `κ(λ γ λ⁻¹) = w⁻¹` and a single conjugation lemma.
+
+## Integration — 2026-11-09T13:17:21+01:00
+
+Seat `integrate-homology-continuation`, branch `seat/integrate-homology-continuation`, base the
+textual merge `1e75dfe7b` of `seat/stage6-homology-continuation` (`cd40e678`) into `center/native`
+(`20f7f24a`). HR ledger `b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`
+(verified); review `~/s6-notes/review/stage6-homology-continuation-FABLE-REVIEW.md` §5.
+
+### Commits
+
+| Concern | Commit | Content |
+|---|---|---|
+| Unused returns | `85207c3d` | `ballHomeo_apply`, `cuspExterior_iff`, `nativeDiscModel_disjoint`, `nativeDisc_disjoint` back from `Unused/Center/Native/HomologyApplication.lean` to `Center/Native/HomologyApplication.lean`, verbatim (each block byte-identical to its text at `a32c32ec`), at their original places: `ballHomeo_apply` before `ballHomeo_scale_pos` (l.430), the three disc lemmas after `coneSquare_iff` (l.925–983), before their first uses (`nativeDisc_disjoint` in the three-puncture marking, `cuspExterior_iff` through `nativeDiscModel_disjoint`, `ballHomeo_apply` in the puncture stalks, P018n). Unused module: 31 declarations, `ballHomeo_apply` added to its `open private … from` list (for `ballHomeo_norm`), the four axiom lines and the emptied chart-disc section header removed; `Unused.lean` registry and the "Parabolic rework" receipt say 31 (dated note there). No statement or proof term changed. |
+| Review fix 1 (N09az) | `071ca9dd` | `nativeParabolicPeriod` takes the recorded body (the period in the peripheral gauge, `QuotientAddGroup.mk (c (nativeThreePunctureMarking.val.fundamentalMarking ((FundamentalGroup.fundamentalGroupMulEquivOfPath (nativeThreePunctureMarking.val.paths i)).symm (FundamentalGroup.map (TopCat.Sheaf.Parabolic.puncturedDiscInclusion regularOpen (nativeThreePunctureMarking.val.disc i)) (nativeThreePunctureMarking.val.annulusPoint i) ((nativeThreePunctureMarking.val.peripheralCoordinate i).symm (Multiplicative.ofAdd 1))))))`, the record's `representation.expressions` byte-present); `nativeParabolicPeriod_eq` by `unfold nativeParabolicPeriod; rw [nativeThreePunctureMarking.val.peripheral_marking i]`; both recorded declarations byte-present, statements unchanged; docstring and the continuation's N09az receipt sentence corrected. |
+
+Not changed (Stage-5 notes, review fixes 2–3): N09ax `nativePunctureFixed` (body `(difference …).ker`
+vs the recorded carrier `{v | aᵢ • v = v}`; equal by `sub_eq_zero`) and N09ay
+`nativePunctureTransportLift` (lift of `λᵢ τ` from `e₀` vs the recorded lift of `τ` from `vᵢ`;
+equal by `mk_trans` + `monodromy_trans_apply`) are propositionally, not definitionally, the recorded
+bodies. Also left for the next re-freeze: N09az's record keeps the unused `hc` binder (review fix 6);
+`HOMOLOGY-RECEIPTS-PROGRESS.md` still carries the continuation seat's N09az sentence (`rfl`).
+
+### Checks (at `071ca9dd`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: green
+  (10347 jobs), 12697 axiom lines, all within `[propext, Classical.choice, Quot.sound]`; no warning
+  in `Center/Native/HomologyApplication.lean`, its Unused module or `HomologyReceipts.lean`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: green (9862 jobs); `mathoverflow_1973` three
+  axioms; `Challenge.lean` unchanged (its stated `sorry` only).
+- Isolation: `Lib/*.lean` → Shared/Hopf/Center/W4W1 0; `Shared` → Hopf/Center 0; `Center` → Hopf 0;
+  `Center` → W4W1 0; nothing outside `Unused/` and `Unused.lean` imports `Unused.*`; `Hopf/`
+  untouched since `20f7f24a`.
+- `git diff --check 20f7f24a HEAD`: clean. No `sorry/axiom/opaque/native_decide/maxHeartbeats` in
+  added Lean lines.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0
+  from modules with prefix Hopf`.
+- `#print axioms` `nativeParabolicPeriod`, `nativeParabolicPeriod_eq`,
+  `middleColumn_zero_positive`: `[propext, Classical.choice, Quot.sound]` each.
+
+## N19a — 2026-11-09T13:28:32+01:00
+
+Seat `stage6-homology-N19a`, Claude Opus 5.5, effort high. Branch `seat/stage6-homology-N19a`, base
+center/native `950c204b` (verified at start). Ledgers seen at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= frozen GO), FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, textbook
+`dff56e4e45ea3a45b47b940aaf70507bf57f87ab7ec21ca8a71353e89e57d68a`.
+
+| Boundary | Commit | Outputs | Route |
+|---|---|---|---|
+| H16-N19a | `f3b0ea4d` | `Center.Native.Homology.middleColumn_zero_allThree` | `Fin 3` split: `b = 0` is `middleZero_zero`, `b = k + 1` is `middleColumn_zero_positive ⟨k, _⟩`. |
+| H17 (N20a) | `53620650` | `Center.Native.Homology.literalEdgeLeibniz_zero_1_2`, `Center.Native.Homology.literalEdgeLeibniz_zero_2_3` | the landed `CategoryTheory.Sheaf.Leray.SingularComparison.literal_d2_leibniz` for `toricCuspCap.projectionHom 0` at `(q, r) = (0, 1)` and `(1, 2)`, with the C1 instances of `projectionTopology_zero` exactly as `ForwardPage.pageProduct` installs them; import `Center.Native.ForwardProducts` (a record module). |
+
+No instances added. No helper declarations. Focused checks: `lake.sh build Center.Native.HomologyReceipts`
+green after each boundary; signature probes `example : <recorded type> := @name` elaborate; the
+`#check` output (`pp.fullNames`, `pp.universes`, `pp.proofs`) of both N20a outputs equals the
+recorded `destination_type_certificate` byte for byte after whitespace normalisation; N19a's equals
+its certificate. `#print axioms` of all three outputs: `[propext, Classical.choice, Quot.sound]`
+(probes added to `Center/Proof/AxiomAudit.lean`).
+
+Readiness recomputed at `950c204b`: H17 does not consume `source_one_cup_two` (its only FP:N23 input is
+`pageProduct`), so it was ready. Waiting: H18 (N21) on FP `ForwardPage.source_one_cup_two` (not landed)
+and N18 `targetGenerator_zero` (fixed-cut seat); H24 (N24a) on N23 (H20)
+`lowSheafCohomology_zero`, itself waiting on N17a/N18a/N21; H20, H26, H27 downstream of those. Not this
+seat's: N09abb/N09ab/N09ac/N17/N18/N18a, H14/H15, N25, N26. Nothing returned to Stage 5 or Stages 1–3.
+
+### Checks (at `53620650`)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: green
+  (10348 jobs), 12702 axiom lines, none outside `[propext, Classical.choice, Quot.sound]` (no
+  `sorryAx`, `ofReduceBool`, `trustCompiler`); no warning in `Center/Native/HomologyReceipts.lean`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: green (9862 jobs); `mathoverflow_1973` three axioms.
+- Isolation: `Lib/*.lean` → Shared/Hopf/Center/W4W1 0; `Shared` → Hopf/Center 0; `Center` → Hopf 0;
+  `Center` → W4W1 0; `Unused.*` imported only inside `Unused/` and `Unused.lean`; `Hopf/`, `Challenge.lean`
+  untouched.
+- `git diff --check 950c204b HEAD`: clean; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from
+  modules with prefix Hopf`.
+
+## Fixed cut C — 2026-11-09T14:50:51+01:00
+Seat `stage6-fixed-cut-C` (Claude Opus 5.5, effort high), branch `seat/stage6-fixed-cut-C` from `1b92d60b8`. The FREE
+boundaries F4a–F5b and FP N11 are receipted in FORWARD-PAGE-STAGE6.md "Fixed cut C".
+### Commits and outputs
+- N09abb: the quotation of FP R13-F3a (`puncturedSphereCut`, `_puncture`, landed before this seat); the generated
+  signature probe of the record passes; no code.
+- N09ab + N09ac, `54a6d4e76`: `Center.Native.Homology.nativeSurfaceCut` (`HomologyApplication.lean`, the recorded
+  `puncturedSphereCut` expression) and `Center.Native.Homology.nativeCutPaths` (`HomologyReceipts.lean`, the recorded
+  `cutTreePaths` expression with `PathConnectedSpace regularOpen` from the covering). Probes (signature + `rfl`
+  representation) pass; axioms `[propext, Classical.choice, Quot.sound]`; audit lines in `Center/Proof/AxiomAudit.lean`.
+  `HomologyApplication` now imports `ThreePunctureCut`; `HomologyReceipts` imports `HomologyApplication` and
+  `ThreePunctureCutLabels` (no cycle: only `Center.lean` and the audit import `HomologyReceipts`).
+- N17: the FREE supplier quotation; the 199-entry signature probe against the landed `Lib` passes (197 axiom prints, two
+  landed-only `#check` entries); no code.
+### Waiting (not returned)
+- N18 and N18a: their recorded predecessors are not on this base — `ForwardPage.pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate` and the
+  `Center/Native/ForwardProducts.lean` geometric cup identities (`target_zero_cup_source_two_geometric` …) of HR
+  N09at/N09av/N15/N16/N17a/N09aha and FP N23-family nodes. Nothing in N18/N18a is wrong; it is a missing prerequisite
+  (Stage 3 seam if a later seat does not land them first). The N11 outputs they consume are landed (`5897ffa6d`).
+### Unused moves
+The approved sweep `c2c02971d` (FORWARD-PAGE-STAGE6.md "Fixed cut C"; receipt `Lib/reports/unused/fixed-cut-surface-core.md`).
+### Final checks
+As in FORWARD-PAGE-STAGE6.md "Fixed cut C": both gate builds green, isolation greps empty, `git diff --check` clean, census
+`ratchet PASS: 38 <= baseline 1648`, closure `118944 constants, 0 from modules with prefix Hopf`.
+Emotional state: +90. What I enjoyed most: the native cut being one line once the sphere data was already there.

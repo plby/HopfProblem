@@ -47,15 +47,6 @@ def adjointRetraction {X : TopCat.{0}} (U : Opens X)
     A ⟶ directImage U L :=
   (nearbyRestrictionUnit U).app A ≫ (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (inclusion U)).map r
 
-/-- The first map of a short exact sequence of sheaves is injective on sections. -/
-private theorem sections_injective {X : TopCat.{0}}
-    {T : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X)} (hT : T.ShortExact) (W : Opens X) :
-    Function.Injective (T.f.hom.app (op W)) := by
-  have : Mono T.f.hom :=
-    (CategoryTheory.Sheaf.Hom.mono_iff_presheaf_mono
-      (Opens.grothendieckTopology X) AddCommGrpCat T.f).mp hT.mono_f
-  exact (AddCommGrpCat.mono_iff_injective _).1 inferInstance
-
 /-- The constant section `1` restricts to `1`. -/
 private theorem integerOne_restrict' {X : TopCat.{0}} {V W : Opens X} (h : W ≤ V) :
     sectionRestrict (TopCat.ConstantSheaf.integralSheaf X) h (integerOne V) = integerOne W :=

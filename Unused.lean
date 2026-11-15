@@ -70,6 +70,9 @@ import Unused.Center.Native.CuspFibre.NearbyChart
 import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
 import Unused.Further
+import Unused.Center.Native.HomologyApplication
+import Unused.Topology.Sheaves.Cohomology.ParabolicGluing
+import Unused.Lib.Topology.Sheaves.Cohomology.SurfaceTop
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -236,6 +239,18 @@ builds it explicitly with `lake build Unused`.
   `cuspChart_base`), of the native sector values (`nativeSectorValue_restrict`) and of the model
   tube homeomorphism (`modelTubeHomeo_val`), moved verbatim from the three files of the same names
   (same receipt).
+* `Unused.Center.Native.HomologyApplication`: 31 private declarations of
+  `Center.Native.HomologyApplication` left without a consumer by the reduced two-open data, the
+  lower slit piece first and the direct deck gauge — the dead plane-model and chart-disc lemmas
+  (membership and monotonicity of the small discs, monotonicity and disjointness of the sector
+  overlaps), the upper-first gauge `1, a₁⁻¹, (a₁ a₂)⁻¹`, and the
+  reflected marking with the integral involution `J` and `∧² J`; moved verbatim, the private
+  helpers they read opened with `open private` (receipt
+  `Center/reports/native/HOMOLOGY-RECEIPTS-STAGE6.md`, "Parabolic rework").
+* `Unused.Topology.Sheaves.Cohomology.ParabolicGluing`: the injectivity on sections of the first
+  map of a short exact sequence of sheaves (`sections_injective`), a private lemma of
+  `Lib.Topology.Sheaves.Cohomology.ParabolicGluing` that nothing uses, moved verbatim (same
+  receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

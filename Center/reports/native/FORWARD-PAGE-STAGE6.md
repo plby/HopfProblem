@@ -1296,12 +1296,12 @@ two recorded ones, `cohomologyOnTypeAdd` (F0) and `cutDisc_contractible` (F2a). 
 - `TopCat.Sheaf` vs `CategoryTheory.Sheaf` spelling defeats `rw` inside sheaf-cohomology goals;
   proofs use term-level `congrArg`/`Eq.trans` chains, generic Ext lemmas applied with the explicit
   `IsGrothendieckAbelian.hasExt` instance, and clean-typed wrapper definitions (`arcInclusion`,
-  `edgeEndpointRestriction`, `circleArcι`, `circleArcπ`, …). No heartbeat options. Two F0
-  declarations (`constructedPullbackUnit_hom`, `pullbackUnit_stalk_isIso`) carry
+  `edgeEndpointRestriction`, `circleArcι`, `circleArcπ`, …). No heartbeat options. One F0
+  declaration (`pullbackUnit_stalk_isIso`) carries
   `set_option backward.isDefEq.respectTransparency false in`, as the landed
   `OpenRestriction/NearbyRestrictionGerm.lean` does for the same adjunction-unit computation (removing
-  it from the second breaks a `Functor.map_comp` rewrite; the review found the FIRST one unnecessary —
-  the file compiles without it — removal is a part-C hygiene item); no other file sets it.
+  it breaks a `Functor.map_comp` rewrite; the option formerly also on `constructedPullbackUnit_hom` was
+  unnecessary and was removed in part C); no other file sets it.
 ### Public helpers (named; FREE, general enough for Lib)
 Kept public because exposed definition bodies need them or a later file uses them, and they are
 the obvious inputs of part B (F4a/F4b repeat the edge-restriction pattern in dimension two).
@@ -1429,3 +1429,151 @@ Returns: none. Nothing returned to Stage 5 or Stages 1–3; the P012e wording no
 Emotional state: +88 (three boundaries, no return; the generation theorem closed on its first full compile).
 What I enjoyed most: the kites — deleting the tripod from the vertices makes each sheet a disc one can push flat in a single
 line of barycentric arithmetic, and the whole van Kampen argument then fell out of the landed cover.
+## Parabolic rework (N12c field drop) — 2026-11-09T12:09:56+01:00
+FP N12c's 15 retired fields of `TwoOpenParabolicGeometry` were deleted at `dac6fe95` on
+`seat/stage6-parabolic-rework` (the eight FREE parabolic files keep every proof body; docstrings
+updated; 15 Lib audit probe pairs removed); receipt, checks and the native rework in
+`HOMOLOGY-RECEIPTS-STAGE6.md`, section "Parabolic rework — 2026-11-09T12:09:56+01:00".
+# N23 — 2026-11-09T12:24:38+01:00
+Branch `seat/stage6-forward-page-N23` from center/native @ `099685c50` (verified at start). Ledger FP SHA-256
+`503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007` (the consumer-sync GO), verified at start; the
+records `### N23 — First source product` and `### N23a — Global degree-five zero product` are byte-identical to the
+extracts `/home/goblin/seats/p7-census/scratch/FP-N23-record.txt`, `FP-N23a-record.txt`. Textbook P032a, P039, P039a,
+P041. Destination `Center/Native/ForwardProducts.lean` (new; registered in `Center.lean`, probed in
+`Center/Proof/AxiomAudit.lean`). Model: Claude Opus 5.5, effort high.
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| B-N23 | 0ed8ca4d | `pageProduct` (1/2; `source_one_cup_two` returned) | `lake.sh build Center.Native.ForwardProducts` green; signature probe `example : ∀ … := @pageProduct` green | [propext, Classical.choice, Quot.sound] |
+| B-N23a | 0320d5b3 | `degree_five_product_zero` (1/1) | same build green; signature probe and the record's supplier check `F5_from_all_degree_stalks` (`directImage_isZero_above_four ℓ 5 (by decide) …`) green | [propext, Classical.choice, Quot.sound] |
+Probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N23/ProbeN23.lean`, `ProbeN23a.lean` (compiled with
+`lake.sh env lean`, exit 0).
+### Proofs
+- `pageProduct`: the recorded body (`literalPageProduct` of N21b with the C1 instances), unchanged.
+- `degree_five_product_zero`: `resolutionPostnikovE₂AddEquiv … 0 5` and `H.equiv₀ … isTerminalTop` are injective,
+  and the global sections of `F₅` form a subsingleton since `F₅` is a zero object (the evaluation functor
+  `sheafToPresheaf ⋙ evaluation (op ⊤)` preserves zero objects).
+- The recorded prelude's `set_option maxHeartbeats 4000000` is omitted (seat rule; not needed). Imports are the B-N23
+  set (`ForwardPageGeometry`, `ForwardSections`, `MultiplicativeD2`); B-N23a needs nothing more. The destination's
+  further proposed imports (`ForwardStalks`, `ForwardTargets`, `LatticeTableHigher`, `SurfaceTop`) serve N23b–N23e
+  and are not added; `Center/Native/ForwardTargets.lean` does not exist at HEAD.
+- **Stage 5, node N23, `source_one_cup_two` — missing supplier.** The record states "No additional product premise is
+  required"; this is not so at HEAD. By `literalPageProduct_left_section` (n = 0) the product is the sheaf cup
+  `μ = sheafCup … 1 2` of the global sections `a₁, a₂`, so the equation `m(a₁, a₂) = 12 a₃` is equivalent (by the
+  injectivity of `R₃`) to `R₃(μ(a₁, a₂)) = 24`, i.e. to the multiplicativity of the regular marking
+  `ζ₃ r₃ μ(x, y) = ζ₁ r₁ x · ζ₂ r₂ y` (with `γ ⌣ q = γuw` in the torus, available from `exteriorCohomology_cup` and
+  N06b). That multiplicativity needs the regular-fibre evaluation of the singular cohomology unit,
+  `stalkMap ℓ n z (germ (cohomologyUnit α)) = pullback (fibre at z) α`, in degrees 1, 2, 3: it relates
+  `cohomologyUnit`/`sheafCup` (the `presheafComparison` route) with `stalkMapAt` (the `canonicalStalkToFibrePositive`
+  + `constantSheafCohomologyIsoSingular` route) on which `regularSectionsEquivInt`, `regularRestriction` and
+  `sourcePageClass` are built. This is the obstacle on which N22a was returned; the consumer-sync amendment added it as
+  FREE N22d (S1 `singularToSheafClass_neighborhoodGerm`, S2 `singularToSheafClass_fibreRestriction`,
+  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean`) with the degree-one Center corollary B-N22a-stalk
+  (`localSingularEdge_stalkMap`). N22d is not landed (`git log --all -S singularToSheafClass`: empty) and is not a
+  recorded predecessor of N23, and N23 needs the corollary in degrees 1–3 together with the evaluation of
+  `regularSectionsEquivInvariants` at one stalk. Proposed repair: add N22d (and a degree-general stalk corollary plus
+  "`ζ_b` is `stalkMap` at a base point composed with the invariant coordinate") to N23's dependencies, then N23 needs no
+  further idea. Nothing of `source_one_cup_two` is committed.
+- No statement returned to Stages 1–3.
+### Final checks (at 0320d5b3; the receipt commit follows)
+  (10343 jobs).` No `error`, no `sorryAx`; 12568 axiom lines, all within `[propext, Classical.choice, Quot.sound]`
+  (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9859 jobs).`
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared` nothing of
+  Hopf/Center, `Center` nothing of Hopf: all empty.
+- `git diff --check 099685c50 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+None (no helpers were added).
+The six product equations of P039a all pass through one fact: restriction of global sections of `F_*` to a regular
+fibre is a ring map for the sheaf cup. Stating that once (degree-general N22d corollary) instead of per equation would
+make N23 and N23b–N23e each a few lines (`literalPageProduct_left/right_section`, injectivity of `R_b` / `λΘ`, and
+one exterior-algebra identity).
+Emotional state: +62 (the vanishing fell out at once; the return is the same seam N22a hit, which is a clear signal
+rather than friction).
+What I enjoyed most: watching `degree_five_product_zero` compile on the first try — a zero sheaf really is zero all the
+way up the page.
+
+## Fixed cut C — 2026-11-09T14:50:51+01:00
+Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `1b92d60b8`. Model: Claude Opus 5.5
+(`claude-opus-5-5`), effort high. Ledger hashes at start equal the brief's joint GO (FP `503fdca5…`, HR `b0dc61ab…`).
+### Commits (one green boundary each)
+| commit | boundary | outputs |
+|---|---|---|
+| `420ca102e` | part-A/B Fable review hygiene | statements unchanged (items 1–8) |
+| `ed993c83b` | B-R13-F4a `Lib/Topology/Sheaves/Cohomology/CutFaceEdge.lean` | 19/19 |
+| `1232b3c90` | B-R13-F4b `Lib/Topology/Sheaves/Cohomology/CutIncidence.lean` | 8/8 |
+| `e038fa4f9` | coefficient-map extraction → `Lib/Topology/Sheaves/Cohomology/SurfaceCoefficients.lean` | `principalCoefficientMap`, `_value` verbatim |
+| `f94f44a62` | B-R13-F5a `Lib/Topology/Sheaves/Cohomology/CutTop.lean` | 7/7 |
+| `95d73ec8f` | B-R13-F5b `Lib/Topology/Sheaves/Cohomology/CutPairing.lean` | 4/4 |
+| `5897ffa6d` | B-N11 `Center/Native/ForwardTargets.lean` | 23/23 |
+| `54a6d4e76` | HR N09ab + N09ac (see HOMOLOGY-RECEIPTS-STAGE6.md) | 2/2 |
+| `c2c02971d` | approved Unused sweep | 110 source declarations moved |
+### Focused checks
+Every boundary: a generated probe (`/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/gen_probe.py`) states each
+recorded signature as `example : <recorded type> := @name` and each recorded representation as `rfl`, compiled with
+`lake.sh env lean`; all pass. Axioms of every new output: `[propext, Classical.choice, Quot.sound]` (`targetDegree`:
+`[propext]`). Audit lines added to `Lib/AxiomAudit.lean` (F4a, F4b, F5a, F5b) and `Center/Proof/AxiomAudit.lean` (N11).
+### Mathematics, per boundary
+- F5a. `cutCokernelEquiv` = (the face coordinates carry the range of the face/edge connecting map onto the range of the
+  cellular coboundary, `cutBoundary_range_map`, from F4b's `faceEdge_connecting`) composed with `topCokernelEquiv` and
+  F4a's `edgeCohomology_two_vanishes`. `_disc` from `faceCohomology_single`; `_natural` from `faceCohomology_natural` and
+  the first square of `faceEdgeSequenceMap`. `cutTopComparison` is the recorded literal composite.
+- F5b. `cutTopComparison_natural`: `extensionToPushforward_natural`, F5a naturality and `topQuotientSum_natural`.
+  `_restriction_natural`: naturality of `nearbyRestrictionUnit`, then the previous square. Left/right pairings are its
+  instances with the coefficient maps `ν x₀` / `rightCoefficient ν x₀` (the induced pairings are `coinvariantMap`).
+- N11. `restrictionUnitH2_bijective`: the recorded `cohomologyTwo_map_bijective` over `singularPointFinset` with
+  `regularOpen_complement_finset` (from `nativePuncturedBaseData`). `torusZeroCoordinate`: evaluation of the
+  zero-dimensional coordinate subtorus after the coefficient isomorphism (bijective by `subtorusEvaluation_exteriorCohomology`);
+  `_constant` by `subtorusEvaluation_zero`. `Γ` acts trivially on `H⁰` (pullback of the constant cocycle) and on `H⁴`
+  (`exteriorCohomology_natural`, `map_top_eq_det_smul`, `det_dualMap`, `det A₁² = det A₂³ = 1`).
+  `zeroRegularMarkedIso`: C1's `degreeZeroUnit_isIso`, then `StalkComparisonData` for the restricted constant sheaf
+  (`stalkIso_inv_germ`, `sectionValue_isLocallyConstant`, trivial action). Coinvariants: in dual coordinates `aᵢ` acts by
+  `T₁`, `T₂` (`wedge2 Tᵢ` in degree two), so the classes are invariant (`gamma_induction`) and a class of coordinate zero
+  is `(a₁ m₁ − m₁) + (a₂ m₂ − m₂)` from the explicit relation witnesses; volume relations are `⊥`.
+### Private/public helpers general enough for Lib
+F4a/F4b: all non-ledger declarations are public (lists: `grep -E '^(theorem|def|abbrev|instance)'` in `CutFaceEdge.lean`,
+`CutIncidence.lean`). General enough for Lib (no cut content): `openRestrictionAdjunction`, `openExtensionAdjunction`,
+`extension_hom_ext`, `germ_eqToHom`, `pushforward_stalk_isIso_of_isInducing`, `stalk_isIso_of_pushforward_isInducing`,
+`pushforward_counit_isIso`, `pushforwardFullyFaithful` (pushforward along an embedding is fully faithful),
+`pushforward_map_eqToHom`, `restrictionHom_value`, `pushforwardHom_value`, `constantSheafHomOfSection_value`,
+`constantSheafRestrictionIsoOfSection_value`, `constantSection_exists_unit`, `constantSection_ext`,
+`sectionCoordinate_section`, `biproductCohomologyEquiv`, `comp_assoc₄`, `pushTransport` with
+`cohomologyEquiv_pushTransport(_inv)`.
+F5a: `cutBoundary_range_map` (public). N11 (all `private`, in Center): `dualCoords_comp`, `dualCoords_smul`,
+`invariant_of_generators`, `torusCoefficientEquiv_pullback`, `torusTop_pullback`, `markedTorusEvaluation_eq`; public
+`torusZero_smul`, `torusTop_smul`. General enough for Lib: `torusCoefficientEquiv_pullback` (coefficient change commutes
+with pullback) and `torusTop_pullback` (a torus map of determinant one is the identity on top cohomology) — both are torus
+facts with no native content. No instance added in these boundaries besides `zeroComparisonData_stalkMap_isIso` (private,
+N11); F4a added the named instance `cutCap_contractibleSpace`.
+### Unused moves
+The census's 110 source declarations of `SurfaceTop.lean` (after the verbatim extraction of the two coefficient maps) moved
+verbatim to `Unused/Lib/Topology/Sheaves/Cohomology/SurfaceTop.lean` with their 46 audit lines; `Lib.lean`/`Unused.lean`
+updated; its eight importers import its imports. Re-verified before the move: regex search of all 110 names outside the
+moved file and the audit, `names 110 hits 0`. Receipt: `Lib/reports/unused/fixed-cut-surface-core.md`. The 11 theta outputs
+of F3b stay in place.
+### Returns
+None to Stage 5 for FP. N11 needed no change of record. (HR N18/N18a wait on unlanded predecessors; see the HR receipt.)
+### Final checks (at `c2c02971d`; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10351 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9866 jobs).`
+- Isolation greps: Lib imports nothing of Shared/Hopf/Center/W4W1/Unused; nothing outside `Unused/` imports `Unused.*`;
+  no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added.
+- `git diff --check 1b92d60b8 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf`.
+Emotional state: +90 (every boundary landed without a return; N11 turned out to need two small torus theorems that the
+landed exterior-cohomology machinery made pleasant).
+What I enjoyed most: seeing `Γ` act trivially on `H⁴(T⁴)` drop out of `exteriorCohomology_natural` and one determinant —
+four lines once the coefficient change was shown to commute with pullback by `ext; rfl`.
+
+### Zero-context review of fixed cut C (2026-11-15, coordinator note)
+
+Review: `~/s6-notes/review/stage6-fixed-cut-C-FABLE-REVIEW.md` — MERGEABLE WITH FIXES, five LOW items. Applied before the merge: audit lines
+for the two public extras `torusZero_smul`, `torusTop_smul` (`Center/Proof/AxiomAudit.lean`). Left for the next hygiene pass (statements unchanged):
+`volumeRelations_eq_bot'` (`ForwardTargets.lean`) duplicates `LatticeTableHigher.lean`'s lemma; dead `sectionValue_pushTransport`
+(`CutIncidence.lean`), unused instance `cutCap_contractibleSpace` (`CutFaceEdge.lean`), private `nativeCoefficientClass_one/_two/_three`
+(`ForwardTargets.lean`); `comp_assoc₄` → `simp only [Category.assoc]`; `CutTop`/`CutPairing` omit the recorded `universe`/local-instance/scope
+lines. Facts recorded by the reviewer: the scratch extract `FP-N11-record.txt` was stale (pre-amendment signatures) — the implementation follows
+the frozen record c3f432cb…, verified directly; HR N18/N18a stay WAITING after the merge (`restrictionUnit_H2_zero_bijective` = HR N17a,
+`targetPageClass`/`lowerTargetCoordinate` = FP N11a gated on N15d, the four `*_geometric` cup identities are absent from center/native 950c204b).
+Simpler-mathematics proposal (rank 1): make `ThreePunctureCut.seam` a derived definition `face 1 ∘ cutBoundaryInclusion`, removing the
+`pushTransport`/`eqToHom` transport layer (≈150–200 lines) — a Stage-5 item.

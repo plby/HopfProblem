@@ -132,3 +132,150 @@ Of the first pass's N12-group waits this seat owns H09-N09aaa (now N09aab/N09aac
 - Final gate at `c97cf035`: all green (see HOMOLOGY-RECEIPTS-STAGE6.md, section "Parabolic
   finite-cover data"). Returned for ratification: textbook P018r step (reflection `J`), see receipt.
 - Next (continuation seat): H16 once N13a/N14a/N15 land — the checked assembly is in the receipt.
+
+## Parabolic rework — 2026-11-09T11:53:00+01:00
+
+Seat `stage6-parabolic-rework` (Claude Opus 5.5, high), branch `seat/stage6-parabolic-rework`,
+base `center/native` `5bed51636`. Amendment "parabolic data fields; piece swap; P018r"
+(receipt `~/s6-notes/S6-W1-W4/PARABOLIC_FIELDS_AMENDMENT_RECEIPT.md`). Ledgers verified at start:
+HR `b0dc61ab…` (= GO); FP live file `a1b9be38…` (a transient mid-edit state of the consumer-sync amendment, later frozen as 503fdca5…) is a later consumer-sync candidate that does
+not touch N12c — the reviewed GO bytes `d4019b4c…` are its `.before.sync` copy, N12c identical.
+
+- Done: (1) FP N12c field drop — `dac6fe95` (15 fields, docstrings, 15 Lib audit probe pairs,
+  the 15 native assignments).
+- Done: (2)+(3) HR N09aab + N09aac — `a32c32ec` (one commit: the public coefficient type names the
+  public geometry). Private `upperTwoOpenParabolicGeometry`; public geometry piece `s` = upper
+  piece `1 - s`; coefficients by `coverCoefficients` with `directLift`, `![1, a₁, a₁ * a₂]`.
+- Done: Unused moves — `70e30546` (35 private declarations incl. the J route and the eight dead
+  helpers → `Unused/Center/Native/HomologyApplication.lean`, `open private` for live helpers).
+- Done: (5) registration + polish — Lib audit in `dac6fe95` (Center audit needs no change);
+  `2b4ec6bb` (`respectTransparency` scoped to six declarations; `sections_injective` → Unused).
+- Done: (4) HR N09aaa — body unchanged, re-elaborated; no commit needed.
+- Done: final gate at `2b4ec6bb` (10339 / 9854 jobs, census PASS 38 <= 1648, closure 118944 / 0);
+  receipt "Parabolic rework" in HOMOLOGY-RECEIPTS-STAGE6.md.
+- Open (coordinator): the square charts keep their consumer (`smallDisc`, `smallDisc_cofinal`,
+  `sector_cover`); P018q defers their plane-square rewrite (≈450–600 lines), not commissioned here.
+## Continuation — 2026-11-09T10:12:21+01:00
+Seat `stage6-homology-continuation`, branch `seat/stage6-homology-continuation`, base `9ae5d0c6`
+(verified at start). HR ledger SHA-256 seen at start:
+`f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (fixed-cut re-freeze candidate;
+the records N09ai–N09az, N10–N13, N19 were read in it). Textbook SHA-256 seen:
+`62da18d9321ec3b4bcedea257beb23d37ef4a021ea287bc29ec06f02001ab6ea`.
+Worklist (§3 order, restricted to boundaries with suppliers at HEAD): H09-N09ai, ao, ap, ar, at, au,
+av, aw, ax, ay, az, H10, H11, H12, H13, H16.
+- Done: H09-N09ai — `nativeParabolicEndpoint_puncture` (7757c923).
+- Done: H09-N09ao — `nativeThreePunctureMarking` (4f203f01): the geometry discs/charts of
+  N09aab, the K7 positive meridian witnesses transported by the coarse coordinate (private
+  `PeripheralWitness`), annulus points on the witness circles, `cᵢ` = minus the winding number
+  (bijective: `Dᵢ ∩ B°` is homeomorphic to the punctured plane by the chart, so its `π₁` is cyclic,
+  and the witness circle winds once).
+- Done: H09-N09ap — `nativeParabolicMonodromy_eq` (f659bb13): reduced along the base
+  homeomorphism (`deckMonodromyHom_homeomorph_comp`) to the path cover, whose monodromy from the
+  base point ends at the path class; for this the private `monodromy_base` of
+  Lib/Geometry/Complex/Surface/Covering.lean is exposed by the public wrapper
+  `RiemannSurface.pathCover_monodromy_base` (no proof term there changes) (f659bb13).
+- Done: H09-N09ar — `nativeParabolicCoefficientAction_eq` (cedfac2e; `rfl`).
+- Done: H09-N09at — `nativeParabolicComparisonData`, `nativeParabolicSheafIso` (8a8f1bde): the landed
+  regular comparison data pulled back along `q` (landed `StalkComparisonData.pullback`), then
+  `hom_isIso` with the landed stalk isomorphisms at `q(v)`.
+- Done: H09-N09au — `nativeParabolicSheafIso_stalk` (3c5e2935): the landed
+  `stalkFunctorMap_comp_stalkEvaluation` for the pulled-back data.
+- Done: H09-N09av — `nativeParabolicSheafIso_restrict` (6d977e07): naturality.
+- Done: H09-N09aw — `nativeParabolicPuncturePoints` (9c8e6ac4).
+- Done: H09-N09ax — `nativePunctureOpen`, `nativePunctureFixed`, `nativePunctureLift`,
+  `nativeParabolicPunctureEvaluation` (ebbfea5f): `ν` = `ε` followed by the landed
+  `CyclicComponentData.sectionsEquiv` (import of `Lib.Topology.Sheaves.PrincipalCoverLocalSystem.CyclicComponentSections`
+  added); the stabilizer of the component of `vᵢ` is `⟨wᵢ⟩` by the landed local-monodromy criterion,
+  conjugation of deck elements (`deck_conj`), N09ap and the marking equation.
+- Done: H09-N09ay — `nativeRadialDisc`, `nativeRadialDisc_le`, `nativeRadialDisc_point_mem`,
+  `nativePunctureTransportLift`, `nativeParabolicPunctureStalkEvaluation` (+ `_germ`),
+  `nativeParabolicPunctureUnit_square` (f6dcca5a). Radial discs `‖χᵢ‖ < ρ` of the N09aab charts
+  (cofinal); each `D_ρ ∩ B°` is homeomorphic to the punctured plane (path connected) and carries a
+  circle winding once (cone: radius `ρ/(4(1+ρ))`, cusp: radius `4 + 2/ρ`, clockwise), so its
+  component at the lift `v'` of `λᵢ τ` has stabilizer `⟨wᵢ⟩` (local monodromy: `deck_conj`,
+  winding conjugation, N09ap, the marking). The stalk evaluation is the inverse of the germ map
+  `ker(A(aᵢ)-1) → (j_*j^*F)_{pᵢ}`, `m ↦ germ (ν⁻¹ m)`, bijective by cofinality and restriction
+  compatibility.
+- Done: H09-N09az — `nativeParabolicPeriod`, `nativeParabolicPeriod_eq` (326a26b4): the period
+  is the class of `c(wᵢ)` (P018o defines it so; `_eq` is `rfl`, the cocycle hypothesis unused —
+  `set_option linter.unusedVariables false in` as for N09aba).
+- Done: H10 (N13a) — the twelve finite-point outputs at framing zero (f43fc9b1). Imports
+  `Center.Native.FinitePointSpecialization` and `Center.Native.ForwardSections` added (both record
+  modules). Route: the presheaf comparison `Γ(V ∖ {bᵢ}) → Γ(V ∩ B°)` (bijective on the CW cone discs)
+  gives `finiteNearbyStalkEquiv_zero` and its unit square with the CW `nearbyUnit`; the CW
+  `nearbyCoordinates`, `specialization_square/_injective/_range`, `regularRestriction_square`,
+  `index_N35_*`, `line_intersection_N18e/f/g` and `cohomology_vanishing_N11` supply the rest; the
+  cokernel coordinate is `ZMod.lift` of the integer-germ classes (kernel by the line image,
+  bijective by the cokernel order).
+- Done: H11 (N14a) — the nine cusp outputs at framing zero (517e0010). Import
+  `Center.Native.CuspFibre.NearbyUnit` added (record module). Route: the comparison of the nearby
+  extensions of `B°` and `B ∖ {∞}` (bijective on neighbourhoods avoiding the cone points), the CF
+  `nativeStalkEquivAll`, `nativeNearbyCoordinates`, `nativeNearbyUnit_eq_specialization`,
+  `nativeSpecialization`; vanishing above four from `fibreCohomologyCoordinates` (rank 0); the
+  germ of coordinate 1 is nonzero because a regular section vanishing near the cusp (a radial
+  punctured disc of N09ay) vanishes on the connected regular locus.
+- Done: H12 (N15) — `degreeZeroUnit_zero_isIso`, `directImage_zero_isZero_above_four`,
+  `middleZero_zero` (bcfeac65), in Center/Native/HomologyReceipts.lean (import of
+  `Center.Native.HomologyApplication` added, a record module). Upper vanishing stalkwise through the
+  landed FP `directImage_isZero_above_four`: regular stalks are `H^{n+1}(T⁴) = 0` (dual of the torus
+  homology, zero above rank four), finite and cusp stalks by H10/H11; `H¹(B; F₀) = 0` by the unit
+  isomorphism and `H¹(S²; ℤ) = 0` (the two small private helpers of ForwardMiddleColumn.lean are
+  re-proved locally, being private there).
+- Done: H13 (N16a, N16b) — `regularRestriction_zero_injective`, `regularRestriction_zero_range`,
+  `sourceCoordinates_zero`, `sourceGenerator_zero` (5106110b): the landed FP
+  `regularRestriction_injective/_range` with the stalk units (regular points: landed
+  `nearbyStalkUnit_isIso_of_mem`; cone points and cusp: H10/H11, the cokernel coordinate giving the
+  divisibility), and the FP `sourceLerayCoordinate`/`sourcePageClass`.
+- Done: H16 (N19) — `middleColumn_zero_positive` (86fbf062): the landed FP
+  `middleColumn_subsingleton` at framing zero with the previous seat's checked assembly (P6) and
+  the four quotient inputs now supplied: `hmono` from the injective stalk units, `N04c`/`N04d` from
+  the stalk of the cokernel sheaf (landed `stalkCokernelIso`, `cokernelIsoQuotient`) and the H10
+  cokernel coordinate, `N05a` from the surjective stalk units off the cone points. Imports
+  `Center.Native.ForwardMiddleColumn`, `Lib.Topology.Sheaves.Cohomology.Parabolic` (record
+  amendment suppliers).
+- Final gate at `86fbf062`: all green (receipt: HOMOLOGY-RECEIPTS-STAGE6.md, section "Continuation").
+- Blocked (recomputed at `86fbf062`; every boundary of this seat's list is done): remaining HR
+  boundaries are outside this seat — N09abb/N09ab/N09ac/N17/N18/N18a (fixed-cut re-freeze pending),
+  H14/H15/H17/H18 (FP N11, N11a, N21b, N23 not landed), N19a `middleColumn_zero_allThree` (its
+  inputs `middleZero_zero`, `middleColumn_zero_positive` are now on this branch), N24a, N25, N26.
+  No boundary returned to Stage 5 or Stages 1–3.
+- Next (a continuation seat): N19a from `middleZero_zero` and `middleColumn_zero_positive`; then the
+  re-frozen fixed-cut nodes and the FP-dependent boundaries as they land.
+
+## N19a — 2026-11-09T13:23:57+01:00
+Seat `stage6-homology-N19a` (Claude Opus 5.5, high), branch `seat/stage6-homology-N19a`, base center/native
+`950c204b` (verified at start). Ledger SHA-256 seen at start: HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (= frozen GO), FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (re-freeze candidate), textbook
+`dff56e4e45ea3a45b47b940aaf70507bf57f87ab7ec21ca8a71353e89e57d68a`.
+Readiness recomputed at `950c204b`: H16-N19a ready; H17 (N20a) ready (its suppliers `pageProduct`,
+`literal_d2_leibniz` are landed; it does not consume `source_one_cup_two`); H18 (N21) waits on FP
+`source_one_cup_two` and N18 `targetGenerator_zero`; H24 (N24a) waits on N23 (H20)
+`lowSheafCohomology_zero`.
+- Done: H16-N19a — `middleColumn_zero_allThree` (this commit; a `Fin 3` split over `middleZero_zero`
+  and `middleColumn_zero_positive`) (f3b0ea4d).
+- Done: H17 (N20a) — `literalEdgeLeibniz_zero_1_2`, `literalEdgeLeibniz_zero_2_3` (the landed
+  `SingularComparison.literal_d2_leibniz` at `(q, r) = (0, 1), (1, 2)` for the native projection, with
+  the C1 instances of `projectionTopology_zero` as in `pageProduct`; import of
+  `Center.Native.ForwardProducts` added, a record module); type certificates match verbatim
+  (`pp.fullNames`, `pp.universes`, `pp.proofs`) (53620650).
+- Final gate at `53620650`: all green (receipt: HOMOLOGY-RECEIPTS-STAGE6.md, section "N19a").
+- Blocked (at `53620650`): H18 (N21) on FP `source_one_cup_two` and N18 `targetGenerator_zero`;
+  H24 (N24a) on H20 (N23) `lowSheafCohomology_zero`; H20/H26/H27 downstream; the fixed-cut nodes
+  N09abb/N09ab/N09ac/N17/N18/N18a and H14/H15 belong to other seats. No boundary returned.
+- Next (a continuation seat): H18 once `source_one_cup_two` and N18 land; then H20, H24, H26, H27.
+
+## Fixed cut C — 2026-11-09T12:31:56+01:00
+
+Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `1b92d60b8`. Ledger hashes at start FP
+`503fdca5…`, HR `b0dc61ab…` (the brief's joint GO). HR records owned here: N09abb, N09ab, N09ac, N17, N18, N18a (after the
+FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"), then the approved Unused sweep.
+- Done: F4a ed993c83b, F4b 1232b3c90, coefficient-map extraction e038fa4f9, F5a f94f44a62, F5b 95d73ec8f, N11 5897ffa6d
+  (FORWARD-PAGE-PROGRESS.md); N09abb is the quotation of FP R13-F3a (`puncturedSphereCut`, landed; signature probe
+  passes, no code); N09ab `nativeSurfaceCut` (HomologyApplication) + N09ac `nativeCutPaths` (HomologyReceipts): 54a6d4e76;
+  N17 is the FREE supplier quotation (199 signatures probe against landed Lib; no code); Unused sweep: c2c02971d;
+  receipts and final gate: the receipt commit after it
+- Waiting: N18, N18a — predecessors not landed on this base (`ForwardPage.pageProduct`, `sourceGenerator_zero`,
+  `restrictionUnit_H2_zero_bijective`, `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`,
+  `Center/Native/ForwardProducts.lean` geometric cup identities).
+- Next: nothing (seat closed).
