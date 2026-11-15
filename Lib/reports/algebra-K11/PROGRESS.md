@@ -12,9 +12,9 @@ Signature transcript (exact Lean of all 242 records):
 - B01 (N01a–N01j) → `Lib/Geometry/Complex/LocalInverse.lean` — commit 7bcd1098.
 - B02 (N02a–N02h) → `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit b0315575.
 - B03 (N03a–N03f, 36 of 39 outputs) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` —
-  commit e119442b. The remaining three N03f outputs (`sectionTangentAtlas`,
+  commit 2cda6a998. The remaining three N03f outputs (`sectionTangentAtlas`,
   `sectionTangentAtlas_spec`, `normalProjection_submersion`, with `[FiniteDimensional ℂ E]`) in the
-  commit "feat(Lib): holomorphic pulled-back tangent bundle of a curve" of 2026-11-15.
+  commit 8d83bbb8e of 2026-11-15.
 - B04 (N04a–N04m) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit d8c217db.
 - B05 (N05a–N05e) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit 1670d43c.
 - B06 (N06a–N06g) → appended to `Lib/Geometry/Complex/Conifold/LocalModel.lean` — commit f4dacecd.
@@ -77,11 +77,12 @@ Brief `/home/goblin/seats/briefs/stage6-algebra-K11-completion.md`, review
 `/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` (fixes F1–F11). Done:
 - F1: the three N03f outputs with `[FiniteDimensional ℂ E]` — commit 8d83bbb8e.
 - F8: named instances `twoChartOverlap_nonempty`, `unitVector_compactSpace` (the only anonymous
-  instances in files this branch adds or changes) — commit "chore(Lib): name the overlap and
-  unit-vector instances".
+  instances in files this branch adds or changes) — commit 151304402.
 - F7: 44 unreferenced branch-only helpers deleted (list in the receipt); `finSnocCLE_apply` kept
-  (a `simp` lemma in use) — commit "chore: remove unreferenced helpers".
-Next: F3/F4/F10 (docs), final checks.
+  (a `simp` lemma in use) — commit fcbd55b3b.
+- F3/F10 and the review section of the receipt — commit "docs(Lib): K11 zero-context review
+  dispositions".
+Next: final checks (F4: the "Final checks" section of the receipt).
 
 ## Next
 

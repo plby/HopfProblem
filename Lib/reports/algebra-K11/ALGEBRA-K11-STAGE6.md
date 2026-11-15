@@ -827,6 +827,25 @@ Kept (1): `finSnocCLE_apply` (`Lib/Geometry/Complex/LocalInverse.lean`) is a `@[
 is referenced after all. Two `omit [T2Space M] in` lines that preceded `puncturedRowDisc_le` and
 `oppositeColumn_val` went with them.
 
+## Zero-context review 2026-11-15
+
+Review `/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` of the branch at
+`69fbd16d7` (verdict: mergeable with fixes). Dispositions (dated 2026-11-15T23:40:43+01:00):
+
+| Fix | Disposition |
+|---|---|
+| F1 — the three N03f outputs absent | Delivered with `[FiniteDimensional ℂ E]` first among the own binders, commit 8d83bbb8e (B03 section). The Stage-5 amendment adding the binder to the record is in progress. |
+| F2 — `[T2Space M]` cascade over N22a–N26j | Stage 5 amendment in progress (re-elaboration of the region with the instance inclusion explicit). Production is unchanged; it is the reference text. |
+| F3 — PROGRESS cites `e119442b` for B03 | Fixed: the on-branch B03 commit is `2cda6a998`. |
+| F4 — final checks only in PROGRESS | The "Final checks" section below. |
+| F5 — `Contraction.lean` imports `Lib.Geometry.Complex.Transport`, not in the record's `imports:` | Stage 5 amendment in progress. |
+| F6 — `collapse_ordinaryNode`, `collapseNodeChart_collapsedPoint` unrecorded | Stage 5 amendment in progress (register them as FREE outputs). |
+| F7 — 45 unreferenced helpers | 44 deleted, `finSnocCLE_apply` kept because a `simp` call uses it; commit fcbd55b3b (list in the previous section). |
+| F8 — two anonymous instances | Named `twoChartOverlap_nonempty`, `unitVector_compactSpace`; no other anonymous `instance` in the files this branch adds or changes; commit 151304402. |
+| F9 — `LocalModel.lean` size | Later consolidation (split along B02–B04 / B05–B09 / B10–B12, general tools to `Lib/Topology` and `Lib/Geometry/Manifold`). |
+| F10 — "B32 argument-order deviation" | There is none: `tensorEndSheafIso` takes `[Module.Free ℂ S] [Module.Finite ℂ S]` before `ρ` exactly as the record N32n. This receipt and PROGRESS never claimed a deviation (the B32 note says "as in the transcript"); the phrase came from a summary outside the branch and is not repeated here. |
+| F11 — vacuous `(F) (hF : F * F = 1)` in `exchangeDoesNotExtendFlop` | Stage 5 amendment in progress (record N35e). |
+
 ## Signature comparison method
 
 From B02 on (and re-run for B01) the comparison file states, inside the production namespaces,
