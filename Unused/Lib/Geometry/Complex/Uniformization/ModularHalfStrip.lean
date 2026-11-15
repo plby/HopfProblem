@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Uniformization.ModularTriangle
-import Unused.Analysis.Complex.StripCompactification
+import Unused.Lib.Analysis.Complex.StripCompactification
 
 noncomputable section
 open Set Function Filter Topology Manifold

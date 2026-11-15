@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 module
-public import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
+public import Unused.Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
 
 /-!
 # Faithful realization of a positive-order deck group

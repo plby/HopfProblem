@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 module
-public import Unused.RepresentationTheory.CyclicFreeProductPositive
+public import Unused.Lib.RepresentationTheory.CyclicFreeProductPositive
 public import Lib.GroupTheory.AffineLatticeExtension.Basic
 
 /-!

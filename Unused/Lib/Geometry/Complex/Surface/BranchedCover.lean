@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Surface.BranchedCover
-import Unused.Topology.GermSpace
+import Unused.Lib.Topology.GermSpace
 
 /-!
 # Unused declarations of `Lib.Geometry.Complex.Surface.BranchedCover`

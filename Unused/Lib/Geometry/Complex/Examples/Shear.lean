@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Examples.Shear
-import Unused.Geometry.Complex.PeriodFamily
+import Unused.Lib.Geometry.Complex.PeriodFamily
 
 /-!
 # Unused declarations of `Lib.Geometry.Complex.Examples.Shear`

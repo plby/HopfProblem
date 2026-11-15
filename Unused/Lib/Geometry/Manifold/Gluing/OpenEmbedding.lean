@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Manifold.Gluing.OpenEmbedding
-import Unused.Topology.Gluing.OpenEmbedding
+import Unused.Lib.Topology.Gluing.OpenEmbedding
 
 /-!
 # Unused smoothness of the gluing along an open subcap
