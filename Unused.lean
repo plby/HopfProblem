@@ -71,6 +71,7 @@ import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
 import Unused.Center.Native.HomologyApplication
 import Unused.Topology.Sheaves.Cohomology.ParabolicGluing
+import Unused.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 
 /-!
 # `Unused`: proved declarations that nothing uses
