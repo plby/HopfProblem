@@ -1577,3 +1577,54 @@ the frozen record c3f432cb…, verified directly; HR N18/N18a stay WAITING after
 `targetPageClass`/`lowerTargetCoordinate` = FP N11a gated on N15d, the four `*_geometric` cup identities are absent from center/native 950c204b).
 Simpler-mathematics proposal (rank 1): make `ThreePunctureCut.seam` a derived definition `face 1 ∘ cutBoundaryInclusion`, removing the
 `pushTransport`/`eqToHom` transport layer (≈150–200 lines) — a Stage-5 item.
+
+## R13-F6 / N27a — 2026-11-15T23:03:39+01:00
+Seat `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified). Ledger SHA-256 verified at start: FP
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, HR
+`b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`. Records byte-equal to the ledger: R13-F6 (line 167960),
+N27a (`### N27a — Specific single-graded-piece filtration map`, line 152683; the older `### N27a` block at line 16685 was
+not used). HR N17a is receipted in HOMOLOGY-RECEIPTS-STAGE6.md.
+### B-R13-F6 — `5830d22a6`
+Outputs (5/5, namespace `TopCat.Sheaf.OrientedSurface`, new `Lib/Topology/Sheaves/Cohomology/IntegralCommonSign.lean`,
+registered in `Lib.lean`, audit lines in `Lib/AxiomAudit.lean`): `existsUnique_positiveSign`, `unitSignEquiv` (the
+recorded representation: `toFun := (ε : ℤ) • ·`, `invFun := ((ε⁻¹ : ℤˣ) : ℤ) • ·`), `unitSignEquiv_natural`,
+`unitSignEquiv_leftPairing`, `unitSignEquiv_rightPairing`. Recorded visibility context (`module`, `@[expose] public
+noncomputable section`, `universe u v w`, the four namespaces, six scopes, local instance) reproduced. Imports: the record's
+checked HEAD modules with `SurfaceTop` (moved to `Unused/` at the base) replaced by the record's
+`future_coefficient_home` `SurfaceCoefficients`. Focused check: `lake.sh build Lib.Topology.Sheaves.Cohomology.IntegralCommonSign`
+green; signature probe `example : ∀ binders, type := @name` for all five passes. Axioms: `existsUnique_positiveSign`,
+`unitSignEquiv_natural/_leftPairing/_rightPairing` `[propext, Quot.sound]`; `unitSignEquiv` `[propext]`.
+Proof of existence: `(e.trans α) n = 1` for some `n`, and `(e.trans α) n = n · α (e 1)`; uniqueness by cancelling the
+nonzero `α (e 1)`.
+### B-N27a — `b16840b98`
+Outputs (4/4, namespace `AddSubgroup`, appended to `Lib/Algebra/Group/Filtration.lean` in a nested `@[expose] public
+noncomputable section` with `autoImplicit false` and `universe u v w`; the recorded `maxHeartbeats` line omitted):
+`single_graded_piece_extremes`, `singleGradedPieceEquiv` (`AddEquiv.ofBijective` of the quotient map composed with the
+corestriction `H → F a`), `singleGradedPieceEquiv_apply` (`rfl`), `singleGradedPieceEquiv_symm_mk`. Focused check:
+`lake.sh build Lib.Algebra.Group.Filtration` green, no warnings; signature probes pass (inside `noncomputable section`).
+Axioms: all four `[propext, Classical.choice, Quot.sound]`. Proof: the landed N26 lemma
+`eq_of_le_of_quotient_subsingleton` gives `F (i + 1) = F i` for `i ≤ N`, `i ≠ a`; upward induction from `F 0 = ⊤` to `a`,
+downward induction from `F (N + 1) = ⊥` to `a + 1`.
+### Helpers, instances
+No private helpers, no instances added.
+### Returns
+None.
+### Simpler mathematics
+None that changes a statement. Remark: `IntegralCommonSign.lean` needs only Mathlib algebra; its import list follows the
+record and could be reduced to `Mathlib.Algebra.Module.Basic`-level imports at a hygiene pass if the recorded visibility
+context (scopes, derived-category instance) is dropped — a Stage-5 choice, not taken here.
+### Final checks (at `b16840b98`; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10355 jobs).` No `sorryAx`/`ofReduceBool`/`trustCompiler` in the audit output.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9867 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib imports nothing of Shared/Hopf/Center/W4W1/Unused (0); Shared nothing of
+  Hopf/Center (0); Center nothing of Hopf (0); nothing outside `Unused/` and `Unused.lean` imports `Unused.*`; the two
+  touched Lib files name no project constant; no `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` added.
+- `git diff --check 9a37c236d HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf` (unchanged).
+Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high as briefed (the session ran at a low reasoning budget).
+Emotional state: +85 (three small boundaries, each green within one or two compiles, no returns).
+What I enjoyed most: the N27a error "motive is not type correct" — the proof that `H` lands in `F a` was itself inside the
+term being rewritten, so `F (a + 1) = ⊥` could not be rewritten in place; restating the membership as a fresh `have`
+dissolved it.

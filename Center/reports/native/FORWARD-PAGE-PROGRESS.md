@@ -653,10 +653,11 @@ HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/0699
   `Lib/AxiomAudit.lean`): 5830d22a6
 - HR H14 (N17a): 95cd6a946 (see HOMOLOGY-RECEIPTS-PROGRESS.md)
 - B-N27a (4/4 outputs, appended to `Lib/Algebra/Group/Filtration.lean` in a nested
-  `@[expose] public noncomputable section`, audited in `Lib/AxiomAudit.lean`): this commit
+  `@[expose] public noncomputable section`, audited in `Lib/AxiomAudit.lean`): b16840b98
+- receipts (FORWARD-PAGE-STAGE6.md "R13-F6 / N27a") and the final gate (all green, closure 118944 / 0): this commit
 ## In progress
-- receipts and the final gate
+- nothing
 ## Next
-- nothing after the final gate
+- nothing (seat closed)
 ## Blocked
 - nothing

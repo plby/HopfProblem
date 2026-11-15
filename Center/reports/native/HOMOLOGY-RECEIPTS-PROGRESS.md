@@ -288,10 +288,11 @@ The FP boundaries of the same seat (R13-F6, N27a) are tracked in FORWARD-PAGE-PR
 ## Done
 - H14 (N17a, 1/1 output `Center.Native.Homology.restrictionUnit_H2_zero_bijective`, appended to
   `Center/Native/HomologyReceipts.lean`, new import `Center.Native.ForwardTargets`, audited in
-  `Center/Proof/AxiomAudit.lean`): this commit
+  `Center/Proof/AxiomAudit.lean`): 95cd6a946
+- receipts (HOMOLOGY-RECEIPTS-STAGE6.md "N17a") and the final gate (all green): this commit
 ## Waiting
 - HR N18, N18a, N21: out of scope for this seat (they wait on FP suppliers)
 ## Next
-- receipts and final gate (after B-N27a)
+- nothing (seat closed)
 ## Blocked
 - nothing
