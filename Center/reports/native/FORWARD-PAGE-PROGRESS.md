@@ -640,3 +640,35 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 - nothing (seat closed; N18/N18a wait as above)
 ## Blocked
 - nothing
+
+# Consumer sync — 2026-11-15T22:04:13+01:00
+Branch `seat/stage6-consumer-sync` from center/native @ `950c204b` (verified at start). FP ledger SHA-256 at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (the frozen GO; verified). Records: `grep -n '^### N14'`,
+`'^### N15c'`, `'^### N22d'`, `'^### N22a'`, `'^### N23'`, `'^### R13-F3b'` (the live, post-amendment records). Brief:
+`/home/goblin/seats/stage6-consumer-sync/SEAT.md`. Order: N14 restatement, B-N15c-1, B-N22d (S1, S2), B-N22a-1, B-N22a-stalk,
+B-N22a-2 (+ ζ_b identification, `regularStalk_sheafCup`), N23 `source_one_cup_two`, theta move to Unused. A line under Done
+without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/`.
+## Done
+- N14 restatement (`[CompactSpace X]` → `[ParacompactSpace X]` on `twoLiftSource_surjective`,
+  `twoLiftObstruction_eq_refinedLift`; proofs unchanged): 85e95255
+- B-N15c-1 (5/5 outputs; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, registered, audited): 11956a17
+- B-N22d part S1 (3/4 outputs `singularToSheafClass`, `fibreInPreimage`, `singularToSheafClass_neighborhoodGerm`;
+  `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, registered, audited): e654d13b
+- B-N22a-1 (5/5 outputs, appended to `Center/Native/ForwardClutching.lean`, audited): 697ed9e4
+- B-N22a-stalk, partial (2/5: the ζ_b equalities): 0c82839d
+- theta move (11 retired R13-F3b outputs + 32 exclusive helpers → `Unused/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`;
+  the brief's `Unused/Lib/…` path deviates from the established layout, which was followed): 78527c36
+- final gate green at 78527c36 (closure 118944 / 0); receipt section "Consumer sync — 2026-11-15T22:40:29+01:00" in
+  `Center/reports/native/FORWARD-PAGE-STAGE6.md`
+## In progress
+- nothing — scope complete except the returns below
+## Next
+- Stages 1–3: decide the repair of the S2 sign (receipt "Returns"); then B-N22d S2, B-N22a-stalk (corollaries,
+  `regularStalk_sheafCup`), B-N22a-2, N23 `source_one_cup_two`
+## Blocked
+- N22d S2 `singularToSheafClass_fibreRestriction` RETURNED to Stages 1–3: false as recorded by the sign
+  (−1)^{d(d+1)/2}, d = n+1 (−1 in degrees 1, 2): `singularToSheafClass` normalises by `positiveHomologyExtNatIso`
+  (cocycle ↦ `I.extMk`), `constantSheafCohomologyIsoSingular` by dimension shifting (`Ext.comp extClass`), and the landed
+  `extMk_comp_extClass` on the triple (I, cone of I⁰, I^{≥1}) gives `(mk₀ f̄).comp extClass = I.extMk (−f)`.
+- consequently blocked: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap` (same sign),
+  `regularStalk_sheafCup` (off by (−1)^{(n+1)(m+1)}), B-N22a-2, N23 `source_one_cup_two`

@@ -1577,3 +1577,127 @@ the frozen record c3f432cb…, verified directly; HR N18/N18a stay WAITING after
 `targetPageClass`/`lowerTargetCoordinate` = FP N11a gated on N15d, the four `*_geometric` cup identities are absent from center/native 950c204b).
 Simpler-mathematics proposal (rank 1): make `ThreePunctureCut.seam` a derived definition `face 1 ∘ cutBoundaryInclusion`, removing the
 `pushTransport`/`eqToHom` transport layer (≈150–200 lines) — a Stage-5 item.
+
+# Consumer sync — 2026-11-15T22:40:29+01:00
+Branch `seat/stage6-consumer-sync` from center/native @ `950c204b` (verified at start). FP ledger SHA-256 seen at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (the frozen GO after the consumer-sync and the
+regular-stalk-seam amendments; matches the brief). Records read live: `### N14 — …`, `### N15c — …`, `### N22d — …`,
+`### N22a — …`, `### R13-F3b` (Stage-5 records; the pre-amendment extracts were not used). Receipts read:
+`FORWARD_PAGE_CONSUMER_SYNC_AMENDMENT_RECEIPT.md`, `FORWARD_PAGE_N23_SEAM_AMENDMENT_RECEIPT.md`, the Fable 15-prep review §2/§5,
+the re-freeze sections of `CENTER_NATIVE_FORWARD_PAGE_LEDGER_REVIEW.md`. Model: Claude Opus 5.5 (`claude-opus-5-5`),
+effort high. Signature probe generator `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/probe.py`
+(`example : ∀ binders, type := @name` from the record's production declaration, plus `#print axioms`), run with
+`lake.sh env lean`.
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| N14 restatement | 85e95255 | `twoLiftSource_surjective`, `twoLiftObstruction_eq_refinedLift` with `[ParacompactSpace X]` (2/2; proofs unchanged, docstring "paracompact") | `lake.sh build …Cech.TwoBoundary …Leray.RefinedRepresentatives` green; probe `ProbeN14.lean` green | [propext, Classical.choice, Quot.sound] |
+| B-N15c-1 | 11956a17 | `sectionsMap`, `constantBaseUnit`, `localResolutionEdge`, `baseResolutionComparison`, `baseResolutionComparison_augmentation` (5/5; `Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean` new, in `Lib.lean`, audited) | module build green; `ProbeN15c.lean` green; `lake.sh build Lib Lib.AxiomAudit` green | [propext, Classical.choice, Quot.sound] |
+| B-N22d S1 | e654d13b | `singularToSheafClass`, `fibreInPreimage`, `singularToSheafClass_neighborhoodGerm` (3/4; S2 returned; `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` new, in `Lib.lean`, audited) | module build green; `ProbeN22d.lean` green; `lake.sh build Lib Lib.AxiomAudit` green | [propext, Classical.choice, Quot.sound] |
+| B-N22a-1 | 697ed9e4 | `localSingularEdge`, `localSingularEdge_restriction`, `regularFibreInPiece`, `markedOpenCharacter_fibrePeriod`, `markedCapCharacter_fibrePeriod` (5/5; appended to `Center/Native/ForwardClutching.lean`, audited) | `lake.sh build Center Center.Proof.AxiomAudit` green; `ProbeN22a1.lean` green | [propext, Classical.choice, Quot.sound] |
+| B-N22a-stalk (part) | 0c82839d | `regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap` (2/5; the other three returned) | same build green; `ProbeN22aZ.lean` green | [propext, Classical.choice, Quot.sound] |
+| theta move | 78527c36 | the 11 retired R13-F3b outputs + 32 exclusive helpers → `Unused/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean` | `lake.sh build …ThreePunctureCutLabels Unused.…ThreePunctureCutCover`, then `Lib Lib.AxiomAudit Unused` green; 43 `#print axioms` in the file | [propext, Classical.choice, Quot.sound] (all 43) |
+Not reached because returned (below): N22d S2; B-N22a-stalk `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`,
+`regularStalk_sheafCup`; B-N22a-2 (`markedCharacterClasses_edge`, `_from_fibreMarkings`); N23 `source_one_cup_two`.
+### Proofs and choices
+- N14: the two binders only; the landed proofs replay unchanged (the record's replay claim confirmed); the one consumer
+  (`RefinedRepresentatives`, compact Hausdorff base) still builds.
+- B-N15c-1: `sectionsMap`, `constantBaseUnit`, `localResolutionEdge` are the recorded bodies. `baseResolutionComparison`
+  (body absent at Stage 5) is the comparison theorem for a resolution mapping into a complex of injectives (Weibel
+  2.3.7), written out with `CochainComplex.mkHom`, `Injective.factorThru` and `ShortComplex.Exact.descToInjective`,
+  inline because the exposed definition may name only public constants; `f_*` preserves injectives
+  (`pushforwardPreservesInjectiveObjects`, hence the added import `Lib.CategoryTheory.Sites.Leray.ResolutionAbutment`).
+  The augmentation equation is `mkHom_f_0` and `Injective.comp_factorThru`. The record's proposed imports
+  `…/ClutchingBoundary`, `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching` (N15b) do not exist and are not needed.
+- B-N22d S1: the recorded definitions; S1 is the landed `derivedNeighborhoodGerm_eq_germ_of_localRepresentative`
+  with `U = V`, the section the cohomology unit of α and the representative the comparison class; its premise is
+  `iso.inv_hom_id` on `higherDirectImageResolutionSheafificationIso` (import
+  `Lib.CategoryTheory.Sites.Leray.SheafificationNeighborhoodGerm` added, private).
+- B-N22a-1: `localSingularEdge`, `regularFibreInPiece` are the recorded bodies (the latter keeps its recorded redundant
+  `change`, a linter warning). `localSingularEdge_restriction`: naturality of the cohomology unit and
+  `evaluationHomologyIso_hom_naturality_open`; the evaluated restriction of the singular presheaf complex is the
+  pullback along `pieceInclusion` by `rfl`. The two fibre periods: rebase the character class along `κ`
+  (`h1ClassOfPi1_rebase`), pull back (`h1ClassOfPi1_naturality`), and compare periods on the coordinate loops with
+  `periodClass_unique` (`deckCharacter_dTrans`, `capCharacter_quotient`); one private helper
+  `fibrePeriod_of_character`. Imports added: `TorusCup`, `TorusCoordinates`, `SingularComparison`, `RegularFibre`,
+  `DeckGroupCharacter`.
+- B-N22a-stalk ζ equalities: `regularSectionsEquivInvariants_stalkMap` is the landed
+  `FinitePoint.Specialization.regularSectionsEquivInvariants_val` (`stalkMap` is `stalkMapAt … fibreAtMap` by
+  definition); the recorded body (`globalSectionsEquivInvariantCoefficients_apply`) times out at the default heartbeat
+  budget and the recorded `maxHeartbeats 4000000` is omitted by rule. `regularSectionsEquivInt_stalkMap`:
+  `congrArg (torusInvariantsEquivInt i) (Subtype.ext …)` (the recorded `congr 1` also times out). Imports added:
+  `TorusInvariants`, `FinitePointSpecialization`.
+- The recorded preludes' `set_option maxHeartbeats 4000000` is omitted everywhere. No instance added.
+### Returns
+**N22d S2 `singularToSheafClass_fibreRestriction` — RETURNED to Stages 1–3: false as recorded, by a sign.**
+The two sides of S2 use two different identifications of `Ext` with the cohomology of a Hom complex:
+(B) `singularToSheafClass` normalises by `canonicalResolutionCohomologyNormalizationPositive` = … `positiveHomologyExtNatIso I`:
+the class of a cocycle `z : P → Iⁿ⁺¹` goes to Mathlib's `I.extMk z` (`positiveHomologyExtIso_hom_cycleClass`);
+(A) `constantSheafCohomologyIsoSingular` is `AcyclicResolution.extIsoGlobalHomology` of the singular-cochain resolution:
+dimension shifting by `connecting = (·).comp hS.extClass`, degree one by `AcyclicResolutionH1.extOneHomologyData`
+(π = the connecting map of `0 → F → X⁰ → cycles → 0`). Every other map in S2 is a sign-free naturality square: the
+resolution comparison σ : 𝒮^•_X → I^• (`Hom.extIsoHomology_naturality`, σ over the identity), the inverse image to the
+fibre (`crossExtIsoHomology_naturality` with `resolutionInverseImageHom`; `cohomologyEvaluation` equals the cross
+comparison by the proof of `neighborhoodEvaluation_openComparison`), and the global unit on the fibre. So the left side
+of S2 is `s_d` times its right side, d = n+1, where `A = s_d · B` on `Extᵈ(P, F)` for an injective resolution.
+*Degree one, s₁ = −1.* Let I be an injective resolution of F, K = ker(I¹ → I²), S₀ = (0 → F → I⁰ → K → 0), f : P → I¹
+a cocycle and f̄ : P → K its factorisation, so A⁻¹[f] = (mk₀ f̄).comp S₀.extClass. Apply the landed
+`InjectiveResolution.extMk_comp_extClass` (`Lib/Topology/Sheaves/Cohomology/Cech/TwoBoundary.lean:192`) to IA = I,
+IC = I^{≥1} (augmentation K ↪ I¹; its degree-zero `extMk f` is `mk₀ f̄` by `extFunctorObjZeroIsoCoyoneda_hom_app_extMk`)
+and IB the resolution of I⁰ with IBᵐ = Iᵐ ⊞ Iᵐ⁺¹, d(x, y) = (dx + hₘ y, dy), j = inl, q = snd. q lies over S₀.g = d and
+IC.ι, which forces IB.ι x = (x, dx); d ∘ IB.ι = 0 then forces h₀ = −1 on K = im d (and hₘ = (−1)^{m+1}). With s = inr,
+f ≫ s ≫ d_IB = (h₀ f, df) = (−f, 0) = j(−f), so `(mk₀ f̄).comp S₀.extClass = I.extMk (−f)`: A(I.extMk f) = −[f] while
+B(I.extMk f) = [f]. (Equivalently the snake δ of `extConnecting_eq` on this triple sends [f] to [−f]; only the values
+of h₀ on K = im d enter, so every admissible IB gives the same class.) Iterating, the step from Extᵐ(P, Zᵏ⁺¹) to
+Extᵐ⁺¹(P, Zᵏ) carries (−1)^{m+1}, so s_d = (−1)^{d(d+1)/2}: −1 in degrees 1, 2, +1 in degrees 3, 4.
+*Consequence.* For n = 0, S2 says cSCIS(eval a) = (coefficient change of) pullback α, while the true value is its
+negative; on a regular torus fibre with α a generator this is non-zero and not 2-torsion. Nothing of S2 is committed.
+*Downstream, blocked with it:* `localSingularEdge_stalkMap_degree` (off by s_{n+1}: false in degrees 1, 2) and
+`localSingularEdge_stalkMap`; `regularStalk_sheafCup` compares s_{d₁+d₂} with s_{d₁}s_{d₂} = (−1)^{d₁d₂}s_{d₁+d₂}, so as
+recorded it fails for d₁, d₂ both odd (n = m = 0) and holds for (n, m) = (0, 1); B-N22a-2 and N23
+`source_one_cup_two` lose their recorded proof route (`source_one_cup_two` itself uses (1, 2), where the signs cancel).
+*Repair options (Stages 1–3 choose):* (i) carry the factor (−1)^{(n+1)(n+2)/2} in S2 and the Center corollary, and
+(−1)^{(n+1)(m+1)} in `regularStalk_sheafCup` (then N23's (1, 2) product and its coefficient 24 are unaffected, the
+character-edge value of N22a changes sign in degree one); (ii) normalise `singularToSheafClass` — and with it the stalk
+map / regular local system — by the dimension-shifting identification A instead of ρ (touches `stalkMapAt` and the
+regular-locus packets); either way (iii) the FREE bridge `A = s_d · B` for an injective resolution (the cone resolution
+of Iᵏ, the tails I^{≥k} as injective resolutions, `extMk_comp_extClass`; est. 250–400 lines) is the missing lemma of
+any repaired S2 proof. S1 is true as recorded and landed.
+### Theta move
+The 11 retired outputs of R13-F3b (`cutTheta`, `cutThetaRetraction`, `cutThetaRetraction_fixed`, `cutThetaHomotopy`,
+`cutCapTripodRetraction`, `cutCapTripodRetraction_coordinate`, `cutCapTripodHomotopy`, `cutCapTripodHomotopy_coordinate`,
+`cutThetaRetraction_cap`, `cutThetaHomotopy_cap`, `cutThetaHomotopy_fixed`) and the 32 declarations only they use
+(used-constant graph of the module, abstracted `_proof_n` constants as separate nodes; minus the closure of every other
+declaration and of every name used in another file) moved byte-identically to
+`Unused/Topology/Sheaves/Cohomology/ThreePunctureCutCover.lean`, with the section scaffolding of `Glue` and `Theta`
+repeated; one import line appended to `Unused.lean`'s import block; the 22 audit lines leave `Lib/AxiomAudit.lean`;
+receipt `Lib/reports/unused/three-puncture-theta.md`. Path: the brief names `Unused/Lib/Topology/…`; every existing
+module of `Unused/` mirrors the `Lib/` path without the `Lib` component (`Unused/Topology/Sheaves/Cohomology/ParabolicGluing.lean`),
+so the move follows that layout — a one-line rename if the coordinator wants the brief's path. The non-internal
+constants of the old module are exactly those of the new `Lib` module plus the `Unused` module. `cutBasedLoop_generates`,
+`cutGlue`, the sheets and all other F3b/F3c outputs are untouched and build; the closure line is unchanged.
+### Final checks (at 78527c36; the receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10351 jobs).` No `error`, no `sorryAx`; 12746 axiom lines, all within
+  `[propext, Classical.choice, Quot.sound]` (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9864 jobs).`
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared` nothing of
+  Hopf/Center, `Center` nothing of Hopf: all empty. No `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `git diff --check 950c204b HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+### Private helpers general enough for Lib
+- `CategoryTheory.CochainComplex.MappingFibre.pushedAugmentation_comp_d` (TwoOpenClutching; the pushed augmentation is killed by
+  the differential) — small. The comparison into a complex of injectives (inlined in `baseResolutionComparison`) would be
+  a reusable `InjectiveResolution`-free variant of Mathlib's `InjectiveResolution.desc` if the record allowed a public helper.
+- `Center.Native.ForwardPage.fibrePeriod_of_character` is Center-specific (not for Lib).
+### Simpler mathematics
+The sign of S2 suggests the cleanest repair: one FREE bridge lemma, `AcyclicResolution.extIsoHomology` of an injective
+resolution equals `(−1)^{d(d+1)/2}` times `positiveHomologyExtIso`, proved once from `extMk_comp_extClass` on the cone
+resolution; then S2 holds with that factor, the Center corollary inherits it, and `regularStalk_sheafCup` holds with
+`(−1)^{d₁d₂}`, which is the usual graded-commutativity sign of a cup product read through a degree-shifting
+identification. Alternatively, define the normalization of `singularToSheafClass` and of the stalk maps by the
+dimension-shifting identification alone, so that no sign appears anywhere; that is more uniform but reopens the
+regular-locus packets.
+Emotional state: +72 (steady through the landings; the sign in S2 was a sharp jolt, then a clean finding).
+What I enjoyed most: watching `extMk_comp_extClass` decide the sign — the forced `h₀ = −1` in the cone over `I⁰` is one
+of those places where a single line of bookkeeping carries a whole seam.
