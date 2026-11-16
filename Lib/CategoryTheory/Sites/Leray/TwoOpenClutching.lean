@@ -17,6 +17,7 @@ public import Lib.CategoryTheory.Abelian.Injective.ExtZeroHom
 public import Lib.CategoryTheory.Sites.Leray.RefinedRepresentatives
 public import Lib.CategoryTheory.Sites.Leray.ResolutionPostnikovD2Transgression
 public import Lib.CategoryTheory.Sites.Leray.SheafificationStalkCompatibility
+public import Lib.CategoryTheory.Abelian.Injective.ExtConnecting
 
 /-!
 # Resolution data for the two-open clutching computation
@@ -162,51 +163,6 @@ namespace CategoryTheory.InjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- The augmentation `A ⟶ J⁰ ⟶ Z¹J` of an injective resolution, as a short complex. -/
-abbrev augmentationComplex {A : C} (J : InjectiveResolution A) : ShortComplex C :=
-  ShortComplex.mk ((HomologicalComplex.singleObjXSelf (.up ℕ) 0 A).inv ≫ J.ι.f 0)
-    (J.cocomplex.toCycles 0 1)
-    (by rw [← cancel_mono (J.cocomplex.iCycles 1), Category.assoc, Category.assoc,
-      HomologicalComplex.toCycles_i, J.ι_f_zero_comp_complex_d, Limits.comp_zero, Limits.zero_comp])
-
-omit [HasExt C] in
-theorem augmentationComplex_shortExact {A : C} (J : InjectiveResolution A) :
-    J.augmentationComplex.ShortExact where
-  exact := by
-    let T := ShortComplex.mk (J.ι.f 0) (J.cocomplex.d 0 1) (J.ι_f_zero_comp_complex_d)
-    let φ : J.augmentationComplex ⟶ T :=
-      { τ₁ := (HomologicalComplex.singleObjXSelf (.up ℕ) 0 A).inv
-        τ₂ := 𝟙 _
-        τ₃ := J.cocomplex.iCycles 1
-        comm₁₂ := by simp [T]
-        comm₂₃ := by simp [T] }
-    have : Epi φ.τ₁ := inferInstanceAs (Epi (HomologicalComplex.singleObjXSelf (.up ℕ) 0 A).inv)
-    have : IsIso φ.τ₂ := inferInstanceAs (IsIso (𝟙 _))
-    have : Mono φ.τ₃ := inferInstanceAs (Mono (J.cocomplex.iCycles 1))
-    exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).mpr J.exact₀
-  mono_f := inferInstance
-  epi_g := by
-    have h : (J.cocomplex.sc' 0 1 2).Exact := J.exact_succ 0
-    have e := J.cocomplex.toCycles_cyclesIsoSc'_hom 0 1 2 (by simp) (by simp)
-    have h' : Epi (J.cocomplex.toCycles 0 1 ≫ (J.cocomplex.cyclesIsoSc' 0 1 2 (by simp) (by simp)).hom) := by
-      rw [e]; exact h.epi_toCycles
-    exact (epi_comp_iff_of_isIso _ _).mp h'
-
-/-- The Yoneda product of `y : P ⟶ Z¹J` with the extension class of `0 → A → J⁰ → Z¹J → 0` is
-minus the class of the cocycle `P ⟶ Z¹J ⟶ J¹`. -/
-theorem mk₀_comp_augmentation_extClass {A P : C} (J : InjectiveResolution A)
-    (y : P ⟶ J.cocomplex.cycles 1) :
-    (Abelian.Ext.mk₀ y).comp J.augmentationComplex_shortExact.extClass (zero_add 1) =
-      -J.extMk (y ≫ J.cocomplex.iCycles 1) 2 rfl (by simp) := by
-  have hA := extClass_comp_extMk J.augmentationComplex_shortExact J 0
-    ((HomologicalComplex.singleObjXSelf (.up ℕ) 0 A).inv ≫ J.ι.f 0)
-    (by rw [Category.assoc, J.ι_f_zero_comp_complex_d, Limits.comp_zero]) (𝟙 _) (Category.comp_id _)
-    (J.cocomplex.iCycles 1) (by simp) (by simp) (-1) rfl
-  rw [extMk_augmentation_eq_mk₀_id, Abelian.Ext.comp_mk₀_id] at hA
-  rw [hA, mk₀_comp_extMk, neg_extMk]
-  congr 1
-  simp
-
 /-- **Two-step transgression of a clutched class.** Let `R` be a two-step resolution
 `0 → F → X₁ → X₂ → H → 0`, `S` a short exact sequence, `φ : S ⟶ (0 → B → X₂ → H → 0)` and
 `ψ : (0 → F → X₁ → B → 0) ⟶ (0 → A → J⁰ → Z¹J → 0)` morphisms of short exact sequences. If a map
@@ -295,16 +251,6 @@ theorem exists_first_comparison {A : C} (J : InjectiveResolution A)
     k ≫ τ₂ ≫ J.cocomplex.toCycles 0 1 ≫ J.cocomplex.iCycles 1 = _
   simp only [HomologicalComplex.toCycles_i]
   abel
-
-/-- Cocycles differing by a coboundary have the same class. -/
-theorem extMk_eq_of_eq_add_d {P A : C} (R : InjectiveResolution A) {n : ℕ}
-    (f f' : P ⟶ R.cocomplex.X (n + 1)) (g : P ⟶ R.cocomplex.X n)
-    (hfg : f' = f + g ≫ R.cocomplex.d n (n + 1)) (m : ℕ) (hm : n + 1 + 1 = m)
-    (hf : f ≫ R.cocomplex.d (n + 1) m = 0) (hf' : f' ≫ R.cocomplex.d (n + 1) m = 0) :
-    R.extMk f' m hm hf' = R.extMk f m hm hf := by
-  subst hfg
-  rw [← sub_eq_zero, sub_extMk, extMk_eq_zero_iff _ _ _ _ _ n rfl]
-  exact ⟨g, by rw [add_sub_cancel_left]⟩
 
 end CategoryTheory.InjectiveResolution
 
@@ -463,8 +409,7 @@ def canonicalClutchingCohomologyClass {X Y : TopCat.{0}} (f : X ⟶ Y)
       CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 0)
     [hη : IsIso η] (J : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf Y))
     (s : CategoryTheory.Sheaf.H.{0}
-      (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 1) 0) :
-    (sections J.cocomplex ⊤).homology 2 :=
+      (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 1) 0) : (sections J.cocomplex ⊤).homology 2 :=
   (sectionsCohomologyEquiv J ⊤ 1).symm
     ((TopCat.Sheaf.OpenRestriction.terminalCohomologyEquiv _ 2).symm
       (CategoryTheory.Sheaf.H.map (@CategoryTheory.inv (TopCat.Sheaf AddCommGrpCat.{0} Y) inferInstance _ _ η hη) 2
@@ -477,8 +422,7 @@ def canonicalClutchingCocycle {X Y : TopCat.{0}} (f : X ⟶ Y)
       CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 0)
     [IsIso η] (J : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf Y))
     (s : CategoryTheory.Sheaf.H.{0}
-      (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 1) 0) :
-    CochainCocycle.Cocycle (sections J.cocomplex ⊤) 2 :=
+      (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 1) 0) : CochainCocycle.Cocycle (sections J.cocomplex ⊤) 2 :=
   Classical.choose (CochainCocycle.cocycleClass_surjective (sections J.cocomplex ⊤) 2
     (canonicalClutchingCohomologyClass f I η J s))
 

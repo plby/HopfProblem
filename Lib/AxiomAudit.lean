@@ -22289,14 +22289,23 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
 #check @ComplexGeometry.Conifold.collapse_ordinaryNode
 #print axioms ComplexGeometry.Conifold.collapse_ordinaryNode
+/-! ## `Lib.CategoryTheory.Abelian.Injective.ExtConnecting` (forward-page N15d) -/
+#check @CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#print axioms CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#check @CategoryTheory.InjectiveResolution.augmentationComplex
+#print axioms CategoryTheory.InjectiveResolution.augmentationComplex
+#check @CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
+#print axioms CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
+#check @CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
+#print axioms CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
+#check @CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
+#print axioms CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
 /-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15b) -/
 #check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
 #check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
 /-! `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15d) -/
-#check @CategoryTheory.InjectiveResolution.extClass_comp_extMk
-#print axioms CategoryTheory.InjectiveResolution.extClass_comp_extMk
 #check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
 #check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections
@@ -22315,18 +22324,10 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate
 #check @CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
 #print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
-#check @CategoryTheory.InjectiveResolution.augmentationComplex
-#print axioms CategoryTheory.InjectiveResolution.augmentationComplex
-#check @CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
-#print axioms CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
-#check @CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
-#print axioms CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
 #check @CategoryTheory.InjectiveResolution.connectingTwo_comp_eq_neg
 #print axioms CategoryTheory.InjectiveResolution.connectingTwo_comp_eq_neg
 #check @CategoryTheory.InjectiveResolution.exists_first_comparison
 #print axioms CategoryTheory.InjectiveResolution.exists_first_comparison
-#check @CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
-#print axioms CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
 #check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_apply
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_apply
 #check @CategoryTheory.CochainComplex.MappingFibre.homologyπ_toSheafify_sheafHomologyIso_inv
