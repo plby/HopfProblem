@@ -8,13 +8,16 @@ Branch `seat/polish-2026-11-16`, base center/native `f554683dd`. Receipt: `POLIS
 - Item 2: `Unused.Lib.Analysis.Complex.StripCompactification`,
   `Unused.Lib.Geometry.Complex.Uniformization.ModularHalfStrip`, `Unused.Center.Native.Complex.Geometry` registered in
   `Unused/Further.lean`; build green. Commit `9c16102f8`.
-- Item 3: SPDX line added to 77 Unused files, full header block to 2 headerless `module` files; build green.
+- Item 3: SPDX line added to 77 Unused files, full header block to 2 headerless `module` files; build green. Commit `9dc659ca0`.
+- Items 4, 5, 6: listed (excluded files / plan only / note only), see receipt.
+- Item 7: `ComplexBasic` is a `module` with narrowed imports; the two Osgood lemmas moved verbatim (public) to
+  `Lib/Analysis/Complex/Osgood.lean`; audit probes added; gate green.
 
 ## In progress
-- Item 4 (fixed-cut-C LOW items).
+- Item 8 (receipt and final checks).
 
 ## Next
-- Items 4–8.
+- Item 8.
 
 ## Blocked
 - none

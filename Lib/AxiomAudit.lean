@@ -16863,6 +16863,10 @@ is an evidence command rather than library content.
 /-! ## Osgood's lemma, `Lib.Analysis.Complex.Osgood` (K8 supplier of N01/N05/N07/N11) -/
 #check @ComplexGeometry.analyticOnNhd_of_separately_holomorphic
 #print axioms ComplexGeometry.analyticOnNhd_of_separately_holomorphic
+#check @RealizationFunctor.ComplexManifold.contDiffOn_of_separately_prod
+#print axioms RealizationFunctor.ComplexManifold.contDiffOn_of_separately_prod
+#check @RealizationFunctor.ComplexManifold.contDiffOn_of_separately_pi
+#print axioms RealizationFunctor.ComplexManifold.contDiffOn_of_separately_pi
 /-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` (K8 N01) -/
 #check @JacobiTheta.oddTerm
 #print axioms JacobiTheta.oddTerm

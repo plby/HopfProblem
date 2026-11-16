@@ -3,7 +3,14 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Mathlib
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 /-!
 # Two smoothness lemmas for complex-valued maps
@@ -15,6 +22,8 @@ import Mathlib
 (Promoted verbatim from `Center/Native/Smooth/ToricCap.lean` and `Center/Native/Smooth/Overlap.lean`,
 2026-10-14; the namespace `Center.Native.ToricCap` was dropped.)
 -/
+
+public section
 
 open scoped ContDiff
 
