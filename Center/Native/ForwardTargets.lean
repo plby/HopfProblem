@@ -492,16 +492,6 @@ def nativeCoefficientClass (i : Fin 4) : TorusCohomology (targetDegree i) →+ t
         map_zero' := by rw [map_zero]; rfl
         map_add' := by intros; rw [map_add]; rfl }
 
-private theorem nativeCoefficientClass_one (z : TorusCohomology 1) :
-    nativeCoefficientClass 1 z =
-      (QuotientAddGroup.mk (oneCoords z) : (Fin 4 → ℤ) ⧸ ForwardLattice.oneCoinvariantRelations) :=
-  rfl
-
-private theorem nativeCoefficientClass_two (z : TorusCohomology 2) :
-    nativeCoefficientClass 2 z =
-      (QuotientAddGroup.mk (twoCoords z) : (Fin 6 → ℤ) ⧸ ForwardLattice.twoCoinvariantRelations) :=
-  rfl
-
 /-- The coefficient classes are invariant under the monodromy. -/
 theorem nativeCoefficientClass_monodromy (i : Fin 4) (g : Γ) (z : TorusCohomology (targetDegree i)) :
     nativeCoefficientClass i (g • z) = nativeCoefficientClass i z := by
@@ -558,18 +548,6 @@ private theorem topValue_bijective : Function.Bijective topValue := by
   exact hev.comp ((PeriodTorusHigherHomology.determinantCoordinate 4 4).bijective.comp
     (markedExteriorCohomology 4).symm.bijective)
 
-private theorem volumeRelations_eq_bot' : ForwardLattice.volumeRelations = ⊥ := by
-  have h₁ : T₁.det = 1 := by decide
-  have h₂ : T₂.det = 1 := by decide
-  rw [ForwardLattice.volumeRelations, AddSubgroup.closure_eq_bot_iff]
-  rintro z ⟨a, b, rfl⟩
-  simp [h₁, h₂]
-
-private theorem nativeCoefficientClass_three (z : TorusCohomology 4) :
-    nativeCoefficientClass 3 z =
-      (QuotientAddGroup.mk (topValue z) : ℤ ⧸ ForwardLattice.volumeRelations) :=
-  rfl
-
 private theorem nativeCoefficientClass_surjective (i : Fin 4) :
     Function.Surjective (nativeCoefficientClass i) := by
   fin_cases i
@@ -624,7 +602,7 @@ private theorem mem_monodromyRelations_of_class (i : Fin 4) (w : TorusCohomology
     exact add_mem (AddSubgroup.subset_closure ⟨a₁, _, rfl⟩)
       (AddSubgroup.subset_closure ⟨a₂, _, rfl⟩)
   · change (QuotientAddGroup.mk (topValue w) : _ ⧸ _) = 0 at hw
-    rw [QuotientAddGroup.eq_zero_iff, volumeRelations_eq_bot', AddSubgroup.mem_bot] at hw
+    rw [QuotientAddGroup.eq_zero_iff, ForwardLattice.volumeRelations_eq_bot, AddSubgroup.mem_bot] at hw
     have : w = 0 := topValue_bijective.1 (hw.trans (map_zero _).symm)
     rw [this]
     exact zero_mem _

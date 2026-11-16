@@ -387,7 +387,8 @@ line `∧⁴ V = ℤ`, on which `T_i` acts by its determinant. -/
 def volumeRelations : AddSubgroup ℤ :=
   AddSubgroup.closure {z | ∃ a b : ℤ, z = (T₁.det - 1) * a + (T₂.det - 1) * b}
 
-private theorem volumeRelations_eq_bot : volumeRelations = ⊥ := by
+/-- The volume relations vanish: both monodromies have determinant one. -/
+theorem volumeRelations_eq_bot : volumeRelations = ⊥ := by
   have h₁ : T₁.det = 1 := by decide
   have h₂ : T₂.det = 1 := by decide
   rw [volumeRelations, AddSubgroup.closure_eq_bot_iff]

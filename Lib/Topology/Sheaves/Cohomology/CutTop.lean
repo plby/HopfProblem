@@ -51,7 +51,11 @@ quotient description of the cellular cohomology of the cut gives `H²(U, L) ≅ 
 set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped ContinuousMap Topology
+open scoped ContinuousMap Topology Matrix TensorProduct ZeroObject DirectSum
+
+attribute [local instance] HasDerivedCategory.standard
+
+universe u v w
 
 namespace TopCat.Sheaf.OrientedSurface
 

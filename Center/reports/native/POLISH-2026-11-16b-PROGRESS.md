@@ -7,8 +7,14 @@ Branch `seat/polish-2026-11-16b`, base center/native `b76e29e4c`. Receipt: `POLI
   `augmentationComplex_shortExact`, `mk₀_comp_augmentation_extClass`, `extMk_eq_of_eq_add_d` moved verbatim to
   `Lib/CategoryTheory/Abelian/Injective/ExtConnecting.lean` (+ import `ExtZeroHom`); gate green, audit messages identical.
 
+- Item 2 (fixed-cut-C LOW 2–5): `volumeRelations_eq_bot` public and used, duplicate + `nativeCoefficientClass_one/_two/_three`
+  to `Unused/Center/Native/ForwardTargets.lean`, `sectionValue_pushTransport` to `Unused/Lib/.../CutIncidence.lean`,
+  recorded scope lines restored in `CutTop`/`CutPairing` (type and value hashes identical); `cutCap_contractibleSpace` is
+  used by instance resolution (CutFaceEdge `cutSheetSection_cap`) and `simp only [Category.assoc]` makes no progress at the
+  `comp_assoc₄` site: both listed, not applied. Gate green.
+
 ## In progress
-- Item 2 (fixed-cut-C LOW items 2–5).
+- Item 3 (ComplexBasic imports).
 
 ## Next
 - Items 3 (ComplexBasic imports), 4 (copyright headers), receipt.
