@@ -22294,6 +22294,86 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
 #check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
 #print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+/-! `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15d) -/
+#check @CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#print axioms CategoryTheory.InjectiveResolution.extClass_comp_extMk
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereBoundary_bijective
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereBoundary_bijective
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate
+#check @CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate_primitive
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sphereOrientationCoordinate_primitive
 /-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` (forward-page N15b) -/
 #check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
 #print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
+/-! `Lib.CategoryTheory.Sites.Leray.TwoOpenClutching` (forward-page N15d) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate
+#check @CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalSphereOrientationCoordinate_primitive
+#check @CategoryTheory.InjectiveResolution.augmentationComplex
+#print axioms CategoryTheory.InjectiveResolution.augmentationComplex
+#check @CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
+#print axioms CategoryTheory.InjectiveResolution.augmentationComplex_shortExact
+#check @CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
+#print axioms CategoryTheory.InjectiveResolution.mk₀_comp_augmentation_extClass
+#check @CategoryTheory.InjectiveResolution.connectingTwo_comp_eq_neg
+#print axioms CategoryTheory.InjectiveResolution.connectingTwo_comp_eq_neg
+#check @CategoryTheory.InjectiveResolution.exists_first_comparison
+#print axioms CategoryTheory.InjectiveResolution.exists_first_comparison
+#check @CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
+#print axioms CategoryTheory.InjectiveResolution.extMk_eq_of_eq_add_d
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_apply
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_apply
+#check @CategoryTheory.CochainComplex.MappingFibre.homologyπ_toSheafify_sheafHomologyIso_inv
+#print axioms CategoryTheory.CochainComplex.MappingFibre.homologyπ_toSheafify_sheafHomologyIso_inv
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafifiedCycles_iCycles
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafifiedCycles_iCycles
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafHomologyIso_inv_toSheafify_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafHomologyIso_inv_toSheafify_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.localResolutionBaseClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localResolutionBaseClass
+#check @CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCohomologyClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCohomologyClass
+#check @CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle
+#check @CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle_class
+#print axioms CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle_class
+#check @CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle_represents
+#print axioms CategoryTheory.CochainComplex.MappingFibre.canonicalClutchingCocycle_represents
+#check @CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching_representatives
+#print axioms CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching_representatives
+#check @CategoryTheory.CochainComplex.MappingFibre.toRightDerivedZero_homologyι
+#print axioms CategoryTheory.CochainComplex.MappingFibre.toRightDerivedZero_homologyι
+#check @CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit_homologyι
+#print axioms CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit_homologyι
+#check @CategoryTheory.CochainComplex.MappingFibre.freeHom_symm_cocycle_comp_d
+#print axioms CategoryTheory.CochainComplex.MappingFibre.freeHom_symm_cocycle_comp_d
+#check @CategoryTheory.CochainComplex.MappingFibre.freeCycle
+#print axioms CategoryTheory.CochainComplex.MappingFibre.freeCycle
+#check @CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge_cocycleClass
+#print axioms CategoryTheory.CochainComplex.MappingFibre.localResolutionEdge_cocycleClass
+#check @CategoryTheory.CochainComplex.MappingFibre.integralHomGlobalEquiv_addEquiv₀
+#print axioms CategoryTheory.CochainComplex.MappingFibre.integralHomGlobalEquiv_addEquiv₀
+#check @CategoryTheory.CochainComplex.MappingFibre.terminalCohomologyEquiv_apply
+#print axioms CategoryTheory.CochainComplex.MappingFibre.terminalCohomologyEquiv_apply
+#check @CategoryTheory.CochainComplex.MappingFibre.freeCycle_homologyπ
+#print axioms CategoryTheory.CochainComplex.MappingFibre.freeCycle_homologyπ
+#check @CategoryTheory.CochainComplex.MappingFibre.exists_mayerVietoris_second
+#print axioms CategoryTheory.CochainComplex.MappingFibre.exists_mayerVietoris_second
+#check @CategoryTheory.CochainComplex.MappingFibre.exists_baseFirstComparison
+#print axioms CategoryTheory.CochainComplex.MappingFibre.exists_baseFirstComparison
+#check @CategoryTheory.CochainComplex.MappingFibre.exists_overlap_primitive
+#print axioms CategoryTheory.CochainComplex.MappingFibre.exists_overlap_primitive
+#check @CategoryTheory.CochainComplex.MappingFibre.freeCycle_overlap
+#print axioms CategoryTheory.CochainComplex.MappingFibre.freeCycle_overlap
+#check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary_eq_neg
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary_eq_neg
+#check @CategoryTheory.CochainComplex.MappingFibre.resolutionTransgression_eq_of_comparisons
+#print axioms CategoryTheory.CochainComplex.MappingFibre.resolutionTransgression_eq_of_comparisons
+#check @CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching
+#print axioms CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching

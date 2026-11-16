@@ -729,3 +729,28 @@ B-N28a-2, B-N28b. Mathematics: textbook P007, P046, P046a.
 - nothing (seat closed); coordinator review
 ## Blocked
 - nothing
+
+# N15c-2/N15d — 2026-11-16T00:32:31+01:00
+Branch `seat/stage6-forward-page-N15cd`, start HEAD `db7da0203` (center/native 9a37c236d + N15b + consumer-sync supplier
+merges; verified). FP ledger SHA-256 `c3f432cb…c03c2` verified. Records: `/home/goblin/seats/p7-census-2/scratch/records/FP-N15c-record.txt`
+(B-N15c-2 only), `FP-N15d-record.txt`. Brief: `/home/goblin/seats/stage6-forward-page-N15cd/SEAT.md`. Scratch:
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15cd/` (probe generator `mkprobe.py`).
+Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (B-N15c-2) needs N15d's
+`sheafTransgressionBoundary_sections` (the sheaf δ versus the section δ); then B-N15c-2, then B-N15d-2.
+## Done
+- B-N15d-1 (4/4: `sheafTransgressionBoundary_sections`, `sphereBoundary_bijective`, `sphereOrientationCoordinate`,
+  `_primitive`; public helpers `InjectiveResolution.extClass_comp_extMk`, `sectionsCohomologyEquiv_cocycleClass`):
+  d9440f6e2
+- B-N15d-2 (2/2: `globalSphereOrientationCoordinate`, `_primitive`, appended to Leray/TwoOpenClutching.lean; needs only
+  B-N15d-1, so committed before B-N15c-2): 0cc57b0ae
+- B-N15c-2 (7/7: `canonicalClutchingCocycle(_class,_represents)`, `canonicalClutchingCohomologyClass`,
+  `localResolutionBaseClass`, `literalD2_clutching_representatives`, `literalD2_clutching`), all in
+  Leray/TwoOpenClutching.lean; Yoneda route (MV sequence → 0→B¹→Z¹→H¹→0 from the local lifts;
+  0→H⁰→(f_*I)⁰/B⁰→B¹→0 → augmentation of J via γ; `mk₀_comp_augmentation_extClass`, sign −1); public helpers
+  listed in the receipt; `sheafTransgressionBoundary_apply` made public: c4147af10
+## In progress
+- none
+## Next
+- none: final gate green, receipt in FORWARD-PAGE-STAGE6.md
+## Blocked
+- none
