@@ -1815,3 +1815,92 @@ Emotional state: +80 (steady; the only friction was TopCat.Sheaf vs Sheaf instan
 explicit types).
 What I enjoyed most: surjectivity on the right falling out of Mathlib's own monomorphism `ℤ_{U∩V} → ℤ_U ⊞ ℤ_V` — the
 injective sheaf does all the work.
+
+
+# N28a/N28b — 2026-11-15T23:20:47+01:00
+Seat `seat/stage6-forward-page-N28` from center/native @ `9a37c236d` (verified: `git rev-parse HEAD` =
+`9a37c236d2b0336e7e9a1ad7db04a893d8ad2017` at start). FP ledger SHA-256 at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (= frozen GO). Records: the later blocks
+`### N28a — Actual fundamental group presentation map` (ledger line 156043) and `### N28b — Marked cyclic fundamental group
+coordinate` (line 157647); the scratch extracts `~/seats/p7-census-2/scratch/records/FP-N28{a,b}-record.txt` are
+byte-identical to these blocks (diffed). Textbook: P007, P046, P046a. Model: Claude Opus 5.5 (reasoning effort low).
+## Boundaries
+- B-N28a-1 — `23deb3fe9` — `Center/Native/ForwardFundamentalGroup.lean` (new; registered in `Center.lean`, audited in
+  `Center/Proof/AxiomAudit.lean`), 17/17 outputs: `openRelations`, `openPresentationMap`, `openPresentationMap_translation`,
+  `openPresentationMap_lifts`, `reducedRelations`, `ReducedGroup`, `deckInclusion`, `deckInclusion_surjective`,
+  `deckInclusion_kernel`, `fundamentalGroupDeckQuotientEquiv`, `reducedPresentationToDeckQuotient`,
+  `reducedPresentationToDeckQuotient_bijective`, `fundamentalGroupPresentation`, `fundamentalGroupPresentation_translation`,
+  `_firstLift`, `_secondLift`, `_deckInclusion`.
+- B-N28a-2 — `833d0bef2` — `Center/Native/FundamentalGroupPresentation.lean` (new; registered, audited), 2/2 outputs:
+  `reducedPresentationToFundamentalGroup`, `reducedPresentationToFundamentalGroup_bijective`.
+- B-N28b — `795ef602c` — appended to `Center/Native/ForwardFundamentalGroup.lean` (audited), 7/7 outputs: `cyclicCharacter`,
+  `cyclicCharacter_generators`, `cyclicCharacter_bijective`, `cyclicCoordinate`, `cyclicCoordinate_symm_one`,
+  `fundamentalGroupCyclicCoordinate`, `fundamentalGroupCyclicCoordinate_symm_one`.
+Representation: every recorded literal body is used verbatim (the relator sets, `ReducedGroup`, `deckInclusion`,
+`fundamentalGroupDeckQuotientEquiv`, `fundamentalGroupPresentation`, `cyclicCoordinate`, `fundamentalGroupCyclicCoordinate`, and
+the `PresentedGroup.toGroup (f := …)` bodies, whose `sorry` relation obligations are discharged). The recorded prelude is used
+without its `set_option maxHeartbeats 4000000` line (not needed). Visibility: legacy, `noncomputable section`, the recorded
+opens and universes, namespace `Center.Native.ForwardFundamentalGroup` in both files.
+## Focused checks
+Per boundary: `lake.sh build Center.Native.ForwardFundamentalGroup` / `Center.Native.FundamentalGroupPresentation` green, no
+warnings; `lake.sh build Center Center.Proof.AxiomAudit` green. Signature probes (`example : ∀ binders, type := @name`,
+generated from the record's `declaration` fields, in the recorded context) pass for all 26 outputs; all 26 `#print axioms` lines
+are within [propext, Classical.choice, Quot.sound] (`reducedRelations`: [propext, Quot.sound]).
+## Proofs
+- `openPresentationMap`: the six relator families are `dTrans_zero`, `dTrans_add`, `dLift₁_conj` and its `A₂` analogue
+  (from `liftHomeo₂_mul_translation`), `dLift₁_pow_three`, `dLift₂_pow_four`.
+- `deckInclusion_surjective`: `inclusionHomU_surjective_of_overlapHomV_surjective` with `overlapHomV_surjective` (landed).
+- `deckInclusion_kernel` (P046a, van Kampen with an onto cap map): `⊇` is the landed `relationSubgroup_le_inclusionKernel`; for
+  `⊆` the quotient maps `π₁(U) → Γ̃ᵐᵒᵖ/N`, `π₁(N₀) → Γ̃ᵐᵒᵖ/N` (lifted through the onto collar using `collar_ker`, whose image
+  `cuspInclusion ∘ shearConj ℓ` of `torusMeridianClosure` lies in `N = relationSubgroup ℓ`) are compatible on the overlap
+  exactly as the landed character cocone (`compatible`), so `characterLift` gives `π₁(X_ℓ) → Γ̃ᵐᵒᵖ/N` restricting to the quotient
+  map on `π₁(U)`; a deck element dying in `π₁(X_ℓ)` therefore dies in `Γ̃ᵐᵒᵖ/N`.
+- `reducedPresentationToDeckQuotient` (P046): modulo `N` every charge-zero translation dies (`dTrans_mem_of_charge_zero`), so
+  `t_l ≡ c^{γ(l)}`; `A_i` fix the charge coordinate, so `c` commutes with `x, y`; `x³ = c`, `y⁴ = c⁻¹` from `v₁`, `v₂`; the
+  meridian gives `yx = c^ℓ` (opposite group), hence `xy = c^ℓ` by centrality. Surjective by closure induction over the deck
+  generators (no `hOpen` needed). Injective: with `hOpen`, `t_l ↦ c^{γ(l)}`, `g₁ ↦ x`, `g₂ ↦ y` respects `openRelations`
+  (into `G_pᵐᵒᵖ`), kills `N`, and descends to a left inverse `Γ̃ᵐᵒᵖ/N → G_p`.
+- `reducedPresentationToFundamentalGroup`: equals `(fundamentalGroupDeckQuotientEquiv C ℓ).symm ∘ reducedPresentationToDeckQuotient ℓ`
+  on generators, which gives both the relations and bijectivity.
+- `cyclicCharacter` (P046a): relators map to `0` in `ℤ/|p|` (`4(3ℓ − 1) + 3 = p`); `G_p = ⟨x⟩` (`closure_range_of`, `c = x³`,
+  `y = x^{3ℓ−1}`), `x^p = 1` from `y⁴ = c⁻¹`; injective since `ψ(x^n) = n` and `|p| ∣ n ⇒ x^n = 1`, surjective via `x^k ↦ k`.
+## Helpers (all private)
+ForwardFundamentalGroup: `dLift₂_conj`, `DeckQuotient`, `torusMeridianClosure_le_comap`, `quotU`, `quotO`,
+`collarHom_ker_le_quotO_ker`, `quotCap`, `quotCap_collarHom`, `quotV`, `quot_compatible`, `quotLift`,
+`fundamentalGroupDeckQuotientEquiv_deckInclusion`, `deckMk` with `deckMk_mul/_zpow/_pow/_inv/_eq/_eq_one/_dTrans/_commute₁/
+_commute₂/_pow_three/_pow_four/_lift₂_mul_lift₁/_lift₁_mul_lift₂`, `A₁_mulVec_zero`, `A₂_mulVec_zero`, `v₁_zero`, `v₂_zero`,
+`eγ_zero`, `deckQuotientGenerators(_relations)`, `reducedPresentationToDeckQuotient_of`, `_surjective`, `reduced_rel`,
+`reduced_commute₁/₂`, `reduced_pow_three/four`, `reduced_mul`, `reduced_mul_comm`, `openToReducedGenerators(_relations)`,
+`openToReduced`, `fundamentalGroupPresentation_generator`, `p_cast_eq_zero`, `cyclicGenerators_relations`, `reduced_y_eq`,
+`reduced_x_pow_p`, `reduced_mem_zpowers`, `cyclicCharacter_x_zpow`. FundamentalGroupPresentation:
+`fundamentalGroupDeckQuotientEquiv_symm_mk` (restates the private `…_deckInclusion` of the other file), `generatorLoops`,
+`lift_generatorLoops`, `generatorLoops_relations`, `reducedPresentationToFundamentalGroup_eq`. General enough for Lib: the
+kernel argument of `deckInclusion_kernel` is an instance of a two-open van Kampen fact (if `π₁(U∩V) → π₁(V)` is onto, the kernel of
+`π₁(U) → π₁(X)` is the normal closure of the image of `ker(π₁(U∩V) → π₁(V))`), which could live next to `characterLift`. No
+instance added. One `set_option linter.unusedVariables false in` on `cyclicCharacter_bijective` (its recorded `hp` is not used).
+## Returns
+None. Every predecessor named by the records was landed at `9a37c236d`; no mismatch, no false statement.
+## Simpler mathematics (notes for Stage 5, no action taken)
+1. `hp : p ℓ ≠ 0` in `cyclicCharacter_bijective`, `cyclicCoordinate`, `fundamentalGroupCyclicCoordinate` is never needed: the
+   proof works for every `ℓ` (and `p ℓ = 12ℓ − 1` is never zero anyway). Dropping it simplifies three signatures.
+2. `reducedPresentationToDeckQuotient` is onto without `hOpen`; only injectivity uses the open presentation.
+## Final checks (at `795ef602c`; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10356 jobs).`
+  No `sorryAx`; every axiom line within [propext, Classical.choice, Quot.sound].
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9866 jobs).`
+- Isolation greps (`--include='*.lean'`): Lib imports nothing of Shared/Hopf/Center/W4W1/Unused (0); Shared nothing of
+  Hopf/Center (0); Center nothing of Hopf (0); only `Unused.lean`/`Unused/` import `Unused.*`; no `sorry`/`axiom`/`opaque`/
+  `native_decide`/`maxHeartbeats` added.
+- `git diff --check 9a37c236d HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+Emotional state: +85 (steady and clean; the one wobble was a base-point spelling `(C.cover ℓ).base` vs `C.basePoint ℓ` that
+`rw` refused, solved by stating helpers through `deckInclusion`).
+What I enjoyed most: that the kernel half of van Kampen fell out of the landed character machinery verbatim — replace the
+abelian target `ℤ/|p|` by the non-abelian `Γ̃ᵐᵒᵖ/N` and the same cocone proof goes through line for line.
+
+### Zero-context review of N28a/N28b (2026-11-16, coordinator note)
+
+Review `~/s6-notes/review/stage6-N15b-N28-FABLE-REVIEW.md` (second part): MERGEABLE WITH FIXES — two minor: the dead private helpers `quotLift` and
+`deckMk_eq_one` of `Center/Native/ForwardFundamentalGroup.lean` deleted before the merge (branch-only, never landed, no reference). Ledger items: drop the
+vacuous `hp : p ℓ ≠ 0` (p = 12ℓ − 1) from five signatures; expose `reducedPresentationToDeckQuotient_surjective` (no `hOpen`); a generic two-open van Kampen
+kernel lemma next to `TwoOpenCover.characterLift` (+ `dLift₂_conj`); dedupe `fundamentalGroupDeckQuotientEquiv_deckInclusion`/`_symm_mk`.

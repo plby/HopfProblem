@@ -712,3 +712,20 @@ generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkpr
 - nothing — all three boundaries done (seat closed)
 ## Blocked
 - nothing
+
+# N28a/N28b — 2026-11-15T23:14:08+01:00
+Branch `seat/stage6-forward-page-N28` from center/native @ `9a37c236d` (verified at start). FP ledger SHA-256 at start
+`c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (= frozen GO). Records: the later blocks
+`grep -n '^### N28a — '` (line 156043) and `'^### N28b — '` (line 157647); the scratch extracts
+`~/seats/p7-census-2/scratch/records/FP-N28{a,b}-record.txt` are byte-identical to them (diff checked). Order: B-N28a-1,
+B-N28a-2, B-N28b. Mathematics: textbook P007, P046, P046a.
+## Done
+- B-N28a-1 (17/17 outputs, `Center/Native/ForwardFundamentalGroup.lean`, registered in `Center.lean`, audited in
+  `Center/Proof/AxiomAudit.lean`): 23deb3fe9
+- B-N28a-2 (2/2 outputs, `Center/Native/FundamentalGroupPresentation.lean`, registered and audited): 833d0bef2
+- B-N28b (7/7 outputs appended to `Center/Native/ForwardFundamentalGroup.lean`, audited): 795ef602c
+- receipt (FORWARD-PAGE-STAGE6.md "N28a/N28b") and the final gate (all green, closure 118944 / 0): this commit
+## Next
+- nothing (seat closed); coordinator review
+## Blocked
+- nothing
