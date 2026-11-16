@@ -16,11 +16,16 @@ Branch `seat/polish-2026-11-16b`, base center/native `b76e29e4c`. Receipt: `POLI
 - Item 3: `ComplexBasic` drops `ContMDiff.Atlas` and `MFDeriv.FDeriv`; type hashes of its 9 declarations identical;
   `Finset.antidiagonal` in Osgood's import context still the `HasAntidiagonal` alias; Osgood and the three other importers build.
 
+- Item 4: headers in 113 files (Lib `e746bc1f9`, Center `4cb17349f`, Shared `83f018919`, W4W1 `c1eb70f22`); the two
+  append/remove-only AxiomAudit files listed. Gate and chain green.
+- Commits: item 1 `c373b494c`, item 2 `2ef300d7b`, item 3 `45bfb0d5a`.
+- Receipt `POLISH-2026-11-16b.md` with the final checks (closure 118944 / 0).
+
 ## In progress
-- Item 4 (copyright headers).
+- none (seat finished)
 
 ## Next
-- Items 3 (ComplexBasic imports), 4 (copyright headers), receipt.
+- Coordinator: merge; ledger items in the receipt.
 
 ## Blocked
 - none
