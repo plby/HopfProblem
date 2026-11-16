@@ -19844,6 +19844,19 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftDifference
 #check @CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
 #print axioms CategoryTheory.CochainComplex.MappingFibre.localLiftFirstDifferential
+/-! forward-page N15b -/
+#check @CategoryTheory.CochainComplex.MappingFibre.mayerVietorisSequence
+#print axioms CategoryTheory.CochainComplex.MappingFibre.mayerVietorisSequence
+#check @CategoryTheory.CochainComplex.MappingFibre.mayerVietorisSequence_shortExact
+#print axioms CategoryTheory.CochainComplex.MappingFibre.mayerVietorisSequence_shortExact
+#check @CategoryTheory.CochainComplex.MappingFibre.mayerVietorisBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.mayerVietorisBoundary
+#check @CategoryTheory.CochainComplex.MappingFibre.mayerVietorisBoundary_liftDifference
+#print axioms CategoryTheory.CochainComplex.MappingFibre.mayerVietorisBoundary_liftDifference
+#check @CategoryTheory.CochainComplex.MappingFibre.transgressionBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.transgressionBoundary
+#check @CategoryTheory.CochainComplex.MappingFibre.transgressionBoundary_eq_neg
+#print axioms CategoryTheory.CochainComplex.MappingFibre.transgressionBoundary_eq_neg
 /-! ## `Lib.Topology.Covering.AffineRealization`, `AffineSmoothNaturality`, `OrbitComparison` (realization functor B01) -/
 #check @RealizationFunctor.AffineQuotient.finiteAffine_factor_free
 #print axioms RealizationFunctor.AffineQuotient.finiteAffine_factor_free
@@ -22272,3 +22285,11 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Conifold.collapseNodeChart_collapsedPoint
 #check @ComplexGeometry.Conifold.collapse_ordinaryNode
 #print axioms ComplexGeometry.Conifold.collapse_ordinaryNode
+/-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page N15b) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+/-! ## `Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` (forward-page N15b) -/
+#check @CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
+#print axioms CategoryTheory.CochainComplex.MappingFibre.globalTransgressionBoundary
