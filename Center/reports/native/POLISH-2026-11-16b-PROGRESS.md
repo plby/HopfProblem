@@ -13,8 +13,11 @@ Branch `seat/polish-2026-11-16b`, base center/native `b76e29e4c`. Receipt: `POLI
   used by instance resolution (CutFaceEdge `cutSheetSection_cap`) and `simp only [Category.assoc]` makes no progress at the
   `comp_assoc₄` site: both listed, not applied. Gate green.
 
+- Item 3: `ComplexBasic` drops `ContMDiff.Atlas` and `MFDeriv.FDeriv`; type hashes of its 9 declarations identical;
+  `Finset.antidiagonal` in Osgood's import context still the `HasAntidiagonal` alias; Osgood and the three other importers build.
+
 ## In progress
-- Item 3 (ComplexBasic imports).
+- Item 4 (copyright headers).
 
 ## Next
 - Items 3 (ComplexBasic imports), 4 (copyright headers), receipt.
