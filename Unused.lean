@@ -1,28 +1,28 @@
-import Unused.Analysis.SpecialFunctions.JacobiTheta.Modular
-import Unused.Geometry.Complex.AffineTorsor
-import Unused.Geometry.Complex.BaseChange
-import Unused.Geometry.Complex.TorusFamily
-import Unused.Geometry.Complex.MatrixInput
-import Unused.Geometry.Complex.PeriodPlane
-import Unused.Geometry.Complex.GraphNormalization
-import Unused.Geometry.Complex.PeriodBasics
-import Unused.Geometry.Complex.PeriodFrame
-import Unused.Geometry.Complex.PeriodChart
-import Unused.Geometry.Complex.PeriodFamily
-import Unused.Geometry.Complex.Examples.Shear
-import Unused.Geometry.Complex.Surface.RotationChart
-import Unused.Geometry.Complex.Surface.Quotient
-import Unused.AlgebraicTopology.SingularCochains.LatticeTorus
-import Unused.AlgebraicTopology.SingularCochains.RelativeCup
-import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
-import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
-import Unused.RepresentationTheory.CyclicIntegralAlgebra
-import Unused.Algebra.MarkedLatticeExtensions.Basic
-import Unused.Algebra.MarkedLatticeExtensions.Quotients
-import Unused.GroupTheory.AffineLatticeExtension.Basic
-import Unused.GroupTheory.AffineLatticeExtension.Classification
-import Unused.LinearAlgebra.SquareZero.Quotient
-import Unused.LinearAlgebra.ExteriorPower.VolumeDuality
+import Unused.Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
+import Unused.Lib.Geometry.Complex.AffineTorsor
+import Unused.Lib.Geometry.Complex.BaseChange
+import Unused.Lib.Geometry.Complex.TorusFamily
+import Unused.Lib.Geometry.Complex.MatrixInput
+import Unused.Lib.Geometry.Complex.PeriodPlane
+import Unused.Lib.Geometry.Complex.GraphNormalization
+import Unused.Lib.Geometry.Complex.PeriodBasics
+import Unused.Lib.Geometry.Complex.PeriodFrame
+import Unused.Lib.Geometry.Complex.PeriodChart
+import Unused.Lib.Geometry.Complex.PeriodFamily
+import Unused.Lib.Geometry.Complex.Examples.Shear
+import Unused.Lib.Geometry.Complex.Surface.RotationChart
+import Unused.Lib.Geometry.Complex.Surface.Quotient
+import Unused.Lib.AlgebraicTopology.SingularCochains.LatticeTorus
+import Unused.Lib.AlgebraicTopology.SingularCochains.RelativeCup
+import Unused.Lib.AlgebraicTopology.SingularHomology.OrientedPolygon
+import Unused.Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
+import Unused.Lib.RepresentationTheory.CyclicIntegralAlgebra
+import Unused.Lib.Algebra.MarkedLatticeExtensions.Basic
+import Unused.Lib.Algebra.MarkedLatticeExtensions.Quotients
+import Unused.Lib.GroupTheory.AffineLatticeExtension.Basic
+import Unused.Lib.GroupTheory.AffineLatticeExtension.Classification
+import Unused.Lib.LinearAlgebra.SquareZero.Quotient
+import Unused.Lib.LinearAlgebra.ExteriorPower.VolumeDuality
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
@@ -31,49 +31,49 @@ import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Center.Native.Algebra.AffineDeckComparison
 import Unused.Center.Native.Complex.CoefficientLine
-import Unused.Topology.Dimension.CubeBoundaryThreeCells
-import Unused.Geometry.Complex.FibreQuotient
-import Unused.Geometry.Complex.Surface.BranchedCover
-import Unused.Geometry.Complex.Surface.RealValued
-import Unused.Geometry.Complex.Surface.DifferentialRatio
-import Unused.Geometry.Complex.Surface.PeripheralPresentation
-import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
-import Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
-import Unused.Topology.Collar.Extension
-import Unused.Topology.MappingTorus.LatticeModelManifold
-import Unused.Topology.MappingTorus.TranslationDefect
-import Unused.Topology.MappingTorus.TranslationCollar
-import Unused.Topology.Gluing.OpenEmbedding
-import Unused.Geometry.Manifold.Gluing.OpenEmbedding
-import Unused.Topology.Equivariant.AffineSections
-import Unused.RepresentationTheory.CyclicFreeProductPositive
-import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
-import Unused.GroupTheory.AffineLatticeExtension.PositiveRealization
-import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
-import Unused.Topology.MappingTorus.Compact
-import Unused.Topology.MappingTorus.RadialTranslation
-import Unused.Topology.MappingTorus.RadialCap
-import Unused.Geometry.Complex.Cusp.RadialField
-import Unused.Geometry.Manifold.VectorBundle.PositiveMetric
-import Unused.Topology.MetricSpace.TruncatedMetric
-import Unused.Geometry.Manifold.Flow.RadialTransport
-import Unused.Geometry.Complex.Surface.CuspAnalyticRealization
-import Unused.Geometry.Complex.Cusp.FrameResidual
+import Unused.Lib.Topology.Dimension.CubeBoundaryThreeCells
+import Unused.Lib.Geometry.Complex.FibreQuotient
+import Unused.Lib.Geometry.Complex.Surface.BranchedCover
+import Unused.Lib.Geometry.Complex.Surface.RealValued
+import Unused.Lib.Geometry.Complex.Surface.DifferentialRatio
+import Unused.Lib.Geometry.Complex.Surface.PeripheralPresentation
+import Unused.Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Unused.Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
+import Unused.Lib.Topology.Collar.Extension
+import Unused.Lib.Topology.MappingTorus.LatticeModelManifold
+import Unused.Lib.Topology.MappingTorus.TranslationDefect
+import Unused.Lib.Topology.MappingTorus.TranslationCollar
+import Unused.Lib.Topology.Gluing.OpenEmbedding
+import Unused.Lib.Geometry.Manifold.Gluing.OpenEmbedding
+import Unused.Lib.Topology.Equivariant.AffineSections
+import Unused.Lib.RepresentationTheory.CyclicFreeProductPositive
+import Unused.Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
+import Unused.Lib.GroupTheory.AffineLatticeExtension.PositiveRealization
+import Unused.Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness
+import Unused.Lib.Topology.MappingTorus.Compact
+import Unused.Lib.Topology.MappingTorus.RadialTranslation
+import Unused.Lib.Topology.MappingTorus.RadialCap
+import Unused.Lib.Geometry.Complex.Cusp.RadialField
+import Unused.Lib.Geometry.Manifold.VectorBundle.PositiveMetric
+import Unused.Lib.Topology.MetricSpace.TruncatedMetric
+import Unused.Lib.Geometry.Manifold.Flow.RadialTransport
+import Unused.Center.Native.Complex.CuspAnalyticRealization
+import Unused.Lib.Geometry.Complex.Cusp.FrameResidual
 import Unused.Center.Native.Complex.SphereApplication
-import Unused.Topology.MappingTorus.PositiveGenerator
-import Unused.Topology.MappingTorus.CovariantTranslation
+import Unused.Lib.Topology.MappingTorus.PositiveGenerator
+import Unused.Lib.Topology.MappingTorus.CovariantTranslation
 import Unused.Center.Native.Complex.SignedAnnulus
 import Unused.Center.Native.Complex.InitialDiscrepancy
-import Unused.RepresentationTheory.ParabolicCocycles
+import Unused.Lib.RepresentationTheory.ParabolicCocycles
 import Unused.Center.Native.ForwardMiddle
 import Unused.Center.Native.CuspFibre.NearbyChart
 import Unused.Center.Native.CuspFibre.NearbySections
 import Unused.Center.Native.CuspFibre.NearbyUnit
 import Unused.Further
 import Unused.Center.Native.HomologyApplication
-import Unused.Topology.Sheaves.Cohomology.ParabolicGluing
+import Unused.Lib.Topology.Sheaves.Cohomology.ParabolicGluing
 import Unused.Lib.Topology.Sheaves.Cohomology.SurfaceTop
-import Unused.Topology.Sheaves.Cohomology.ThreePunctureCutCover
+import Unused.Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -92,19 +92,19 @@ builds it explicitly with `lake build Unused`.
 
 ## Modules
 
-* `Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`: the dead lemmas of
+* `Unused.Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`: the dead lemmas of
   `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`, and its declarations deleted
   after the CF2 packet, restored (receipt
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
-* `Unused.AlgebraicTopology.SingularCochains.LatticeTorus`: the primitive kernel tori of
+* `Unused.Lib.AlgebraicTopology.SingularCochains.LatticeTorus`: the primitive kernel tori of
   `Lib.AlgebraicTopology.SingularCochains.LatticeTorus`, retired from the cone-point packet
   (receipt `Center/reports/native/SIMPLIFY-S1-STAGE6.md`, "B1 move (2026-10-23)").
-* `Unused.AlgebraicTopology.SingularCochains.RelativeCup`: a deleted duplicate instance of
+* `Unused.Lib.AlgebraicTopology.SingularCochains.RelativeCup`: a deleted duplicate instance of
   `Lib.AlgebraicTopology.SingularCochains.RelativeCup`, restored (receipt
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
-* `Unused.AlgebraicTopology.SingularHomology.OrientedPolygon`: a deleted duplicate instance of
+* `Unused.Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`: a deleted duplicate instance of
   `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, restored (same receipt).
-* `Unused.RepresentationTheory.CyclicIntegralAlgebra`: the norm-multiple inclusion, the two
+* `Unused.Lib.RepresentationTheory.CyclicIntegralAlgebra`: the norm-multiple inclusion, the two
   components of the free-extension splitting and the image-quotient isomorphism of
   `Lib.RepresentationTheory.CyclicIntegralAlgebra`, retired from the cone-point packet (receipt
   `Center/reports/native/SIMPLIFY-S1-STAGE6.md`, "B1 move (2026-10-23)").
@@ -121,79 +121,79 @@ builds it explicitly with `lake build Unused`.
   `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
-* `Unused.Algebra.MarkedLatticeExtensions.Basic`: the finite freeness of the total group `K × ℤ`
+* `Unused.Lib.Algebra.MarkedLatticeExtensions.Basic`: the finite freeness of the total group `K × ℤ`
   of a reconstructed marked extension, given by the two product instances (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
-* `Unused.Algebra.MarkedLatticeExtensions.Quotients`,
+* `Unused.Lib.Algebra.MarkedLatticeExtensions.Quotients`,
   `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
   lattice tori and of the native deck realization that nothing uses (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
-* `Unused.GroupTheory.AffineLatticeExtension.Basic`: the values of the real extensions on pure
+* `Unused.Lib.GroupTheory.AffineLatticeExtension.Basic`: the values of the real extensions on pure
   tensors, which are Mathlib's `map_tmul`/`congr_tmul` (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`, "Amendment packet 2026-10-26").
-* `Unused.GroupTheory.AffineLatticeExtension.Classification`: the transport `cyclicCongr` of the
+* `Unused.Lib.GroupTheory.AffineLatticeExtension.Classification`: the transport `cyclicCongr` of the
   free products for equal orders with its four lemmas (Mathlib's `MulEquiv.cast`), and the integer
   cancellation helper of the torsion theorem (same receipt).
-* `Unused.LinearAlgebra.SquareZero.Quotient`: the saturation predicate `Saturated` of integral
+* `Unused.Lib.LinearAlgebra.SquareZero.Quotient`: the saturation predicate `Saturated` of integral
   submodules, which is Mathlib's `AddSubmonoid.NSMulSaturated` (same receipt).
-* `Unused.LinearAlgebra.ExteriorPower.VolumeDuality`: the vanishing diagonal of the matrix of an
+* `Unused.Lib.LinearAlgebra.ExteriorPower.VolumeDuality`: the vanishing diagonal of the matrix of an
   alternating form, no longer used by the scaled inverse (same receipt).
-* `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
+* `Unused.Lib.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
-* `Unused.Topology.Collar.Extension`: the inverse of an extension by the identity, from
+* `Unused.Lib.Topology.Collar.Extension`: the inverse of an extension by the identity, from
   `Lib.Topology.Collar.Extension` (same receipt as the next item).
-* `Unused.Topology.MappingTorus.LatticeModelManifold`,
-  `Unused.Topology.MappingTorus.TranslationDefect`,
-  `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
+* `Unused.Lib.Topology.MappingTorus.LatticeModelManifold`,
+  `Unused.Lib.Topology.MappingTorus.TranslationDefect`,
+  `Unused.Lib.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
   `Lib.Topology.MappingTorus` files, moved out of the mapping-torus translation packet (receipt
   `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Review fixes 2026-10-26").
-* `Unused.Topology.Gluing.OpenEmbedding`, `Unused.Geometry.Manifold.Gluing.OpenEmbedding`: the
+* `Unused.Lib.Topology.Gluing.OpenEmbedding`, `Unused.Lib.Geometry.Manifold.Gluing.OpenEmbedding`: the
   gluing along an open subcap, its identification with the full gluing and the comparison of two
   gluings obtained through it, continuous and smooth (with verbatim copies of two private lemmas
   of the smooth source file), superseded by `Glue.compareAlong` (receipt
   `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Amendment packet 2026-10-27").
-* `Unused.Topology.Equivariant.AffineSections`: the affine interpolation of two equivariant
+* `Unused.Lib.Topology.Equivariant.AffineSections`: the affine interpolation of two equivariant
   sections and of two smooth maps, from `Lib.Topology.Equivariant.AffineSections` (same receipt).
-* `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
+* `Unused.Lib.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).
-* `Unused.Geometry.Complex.FibreQuotient`, `Unused.Geometry.Complex.Surface.BranchedCover`,
-  `Unused.Analysis.Complex.RiemannMapping.TriangleQuotient`: the dead helpers of the native
+* `Unused.Lib.Geometry.Complex.FibreQuotient`, `Unused.Lib.Geometry.Complex.Surface.BranchedCover`,
+  `Unused.Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`: the dead helpers of the native
   period-plane packet, one module per source file (receipt
   `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`, "Review fixes 2026-10-26").
-* `Unused.RepresentationTheory.CyclicFreeProductPositive`,
-  `Unused.GroupTheory.AffineLatticeExtension.{PositiveOrder,PositiveRealization,PositiveFreeness}`,
-  `Unused.Topology.MappingTorus.Compact`: the positive-order copy of the affine lattice extension
+* `Unused.Lib.RepresentationTheory.CyclicFreeProductPositive`,
+  `Unused.Lib.GroupTheory.AffineLatticeExtension.{PositiveOrder,PositiveRealization,PositiveFreeness}`,
+  `Unused.Lib.Topology.MappingTorus.Compact`: the positive-order copy of the affine lattice extension
   of a cyclic free product and the compactness of mapping tori, whole files moved from `Lib`
   (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
-* `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
+* `Unused.Lib.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
   radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
-* `Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson`: twisted Poisson summation and the
+* `Unused.Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson`: twisted Poisson summation and the
   Fourier transform of a complex Gaussian, whole file moved from `Lib`; the theta inversion law
   uses Mathlib's functional equation of `jacobiTheta₂` instead (receipt
   `Lib/reports/algebra-K8/ALGEBRA-K8-STAGE6.md`, "Amendment packet 2026-10-29").
-* `Unused.Geometry.Complex.Surface.DifferentialRatio`: the chain rule for ratios of differentials,
+* `Unused.Lib.Geometry.Complex.Surface.DifferentialRatio`: the chain rule for ratios of differentials,
   the final section of `Lib.Geometry.Complex.Surface.DifferentialRatio` moved verbatim; the native
   differential ratio is identified by uniqueness instead (same receipt).
-* `Unused.Geometry.Complex.Surface.PeripheralPresentation`: the normal closure of the finite
+* `Unused.Lib.Geometry.Complex.Surface.PeripheralPresentation`: the normal closure of the finite
   peripheral powers and the free-product presentation of the group of a plane with two cone
   points, a section of `Lib.Geometry.Complex.Surface.Covering` moved verbatim with its private
   helpers (and verbatim copies of four private lemmas of that file); the native group is
   the free product by definition (receipt `Lib/reports/algebra-K6/ALGEBRA-K6-STAGE6.md`,
   "Amendment packet 2026-10-29 (N46 retired)").
-* `Unused.Geometry.Complex.Cusp.RadialField`, `Unused.Geometry.Manifold.VectorBundle.PositiveMetric`,
-  `Unused.Topology.MetricSpace.TruncatedMetric`, `Unused.Geometry.Manifold.Flow.RadialTransport`:
+* `Unused.Lib.Geometry.Complex.Cusp.RadialField`, `Unused.Lib.Geometry.Manifold.VectorBundle.PositiveMetric`,
+  `Unused.Lib.Topology.MetricSpace.TruncatedMetric`, `Unused.Lib.Geometry.Manifold.Flow.RadialTransport`:
   the checked radial fields near a reduced normal-crossing fibre, a smooth positive tangent
   metric, a bounded metric dominated by an extended metric and the uniform-step transport along
   integral curves, proved towards the retired radial lift `normal_crossing_radial_lift` (receipt
   `Lib/reports/complex-C5/COMPLEX-C5-STAGE6.md`, "Resumed 2026-10-29 (fifth seat: the
   common-height tail)").
-* `Unused.Geometry.Complex.Surface.CuspAnalyticRealization`: the analytic realization of the native
+* `Unused.Center.Native.Complex.CuspAnalyticRealization`: the analytic realization of the native
   closed center pulled back from the completion of a common-height comparison, the whole file
   `Center.Native.Complex.CuspAnalyticRealization` moved verbatim; the endpoint uses the two-cover
   realization `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` instead (receipt
   `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Simplification packet 2 — 2026-11-01 (C, F)").
-* `Unused.Geometry.Complex.Cusp.FrameResidual`: the negative gauge polynomial of a square-zero
+* `Unused.Lib.Geometry.Complex.Cusp.FrameResidual`: the negative gauge polynomial of a square-zero
   operator and the covariant residual of two real frames, the whole file
   `Lib.Geometry.Complex.Cusp.FrameResidual` moved verbatim; nothing uses them (same receipt).
 * `Unused.Center.Native.Complex.SphereApplication`: the complex atlas on the six-sphere from the
@@ -214,11 +214,11 @@ builds it explicitly with `lake build Unused`.
   collar point `capPoint` directly, which are these objects by definition (same receipt). Its
   supplier is the archived `Unused.Center.Native.Complex.SignedAnnulus` below (receipt
   `Lib/reports/complex-C6/COMPLEX-C6-STAGE6.md`, "Dead-annulus archive packet — 2026-11-02").
-* `Unused.Topology.MappingTorus.PositiveGenerator`: the homeomorphism of a quotient of `T × ℝ`
+* `Unused.Lib.Topology.MappingTorus.PositiveGenerator`: the homeomorphism of a quotient of `T × ℝ`
   by the positive generator `(x, s) ↦ (g x, s + 1)` with the mapping torus of `g⁻¹`
   (`MappingTorus.homeomorphOfPositiveGenerator` and its specification), the final section of
   `Lib.Topology.MappingTorus.Basic` moved verbatim with its private helpers (same receipt).
-* `Unused.Topology.MappingTorus.CovariantTranslation`: the affine homeomorphism `x ↦ L x + π c` of
+* `Unused.Lib.Topology.MappingTorus.CovariantTranslation`: the affine homeomorphism `x ↦ L x + π c` of
   a torus and the covariant translations of its mapping torus with their specification, the whole
   file `Lib.Topology.MappingTorus.CovariantTranslation` moved verbatim (same receipt).
 * `Unused.Center.Native.Complex.SignedAnnulus`: the native affine cusp homeomorphism, the
@@ -228,7 +228,7 @@ builds it explicitly with `lake build Unused`.
   import of `CovariantTranslation` redirected to the archive and the archived `PositiveGenerator`
   imported); the restricted comparison obtains its isotopy from the discrepancy family
   `Center.Native.Complex.CuspFilling.psi` of the completed comparison instead (same receipt).
-* `Unused.RepresentationTheory.ParabolicCocycles`: the product relation `S₀ S₁ S₂ = 1` of the
+* `Unused.Lib.RepresentationTheory.ParabolicCocycles`: the product relation `S₀ S₁ S₂ = 1` of the
   peripheral monodromies (`AddEquiv.Parabolic.peripheral_product`), moved verbatim from
   `Lib.RepresentationTheory.ParabolicCocycles`; the normalization proofs use the relation
   `a₀ a₁ a₂ = 1` of the loops directly (receipt `Center/reports/native/POLISH-2026-11-09.md`).
@@ -248,7 +248,7 @@ builds it explicitly with `lake build Unused`.
   reflected marking with the integral involution `J` and `∧² J`; moved verbatim, the private
   helpers they read opened with `open private` (receipt
   `Center/reports/native/HOMOLOGY-RECEIPTS-STAGE6.md`, "Parabolic rework").
-* `Unused.Topology.Sheaves.Cohomology.ParabolicGluing`: the injectivity on sections of the first
+* `Unused.Lib.Topology.Sheaves.Cohomology.ParabolicGluing`: the injectivity on sections of the first
   map of a short exact sequence of sheaves (`sections_injective`), a private lemma of
   `Lib.Topology.Sheaves.Cohomology.ParabolicGluing` that nothing uses, moved verbatim (same
   receipt).

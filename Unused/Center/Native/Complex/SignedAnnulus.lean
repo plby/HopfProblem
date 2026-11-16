@@ -2,10 +2,11 @@
 Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
+SPDX-License-Identifier: Apache-2.0
 -/
 import Center.Native.Complex.MarkedAttachment
-import Unused.Topology.MappingTorus.CovariantTranslation
-import Unused.Topology.MappingTorus.PositiveGenerator
+import Unused.Lib.Topology.MappingTorus.CovariantTranslation
+import Unused.Lib.Topology.MappingTorus.PositiveGenerator
 import Lib.Topology.Gluing.EndIsotopy
 import Center.Native.Complex.CompletedCuspComparison
 
