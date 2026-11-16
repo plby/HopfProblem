@@ -317,7 +317,7 @@ theorem sectionsCohomologyEquiv_cocycleClass {X : TopCat.{0}} {F : TopCat.Sheaf 
 
 /-- The transgression of a two-open cover as a Yoneda product: minus the extension class of the
 Mayer–Vietoris sequence `0 → ℤ_{U∩V} → ℤ_U ⊕ ℤ_V → ℤ_{U∪V} → 0`, followed by `ℤ_⊤ → ℤ_{U∪V}`. -/
-private theorem sheafTransgressionBoundary_apply {X : TopCat.{0}} (F : TopCat.Sheaf AddCommGrpCat.{0} X)
+theorem sheafTransgressionBoundary_apply {X : TopCat.{0}} (F : TopCat.Sheaf AddCommGrpCat.{0} X)
     (U V : Opens X) (hUV : U ⊔ V = ⊤) (x : CategoryTheory.Sheaf.H'.{0} F 1 (U ⊓ V)) :
     let S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X) :=
       (Opens.mayerVietorisSquare U V).shortComplex
