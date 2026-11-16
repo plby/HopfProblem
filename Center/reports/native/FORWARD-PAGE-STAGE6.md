@@ -1762,3 +1762,60 @@ regular-locus packets.
 Emotional state: +72 (steady through the landings; the sign in S2 was a sharp jolt, then a clean finding).
 What I enjoyed most: watching `extMk_comp_extClass` decide the sign — the forced `h₀ = −1` in the cone over `I⁰` is one
 of those places where a single line of bookkeeping carries a whole seam.
+
+## N15c-2/N15d — 2026-11-16T01:48:10+01:00
+Seat `stage6-forward-page-N15cd`, branch `seat/stage6-forward-page-N15cd`, start HEAD `db7da0203` (center/native
+9a37c236d + N15b + consumer-sync supplier merges). FP ledger SHA-256 `c3f432cb…c03c2` verified. Records:
+`FP-N15c-record.txt` (boundary B-N15c-2 only), `FP-N15d-record.txt`. Order: B-N15d-1, B-N15d-2, B-N15c-2
+(`literalD2_clutching_representatives` needs N15d's `sheafTransgressionBoundary_sections`).
+### B-N15d-1 — d9440f6e2
+Outputs (Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean): `sheafTransgressionBoundary_sections`,
+`sphereBoundary_bijective`, `sphereOrientationCoordinate` (recorded body), `sphereOrientationCoordinate_primitive`.
+Public helpers: `CategoryTheory.InjectiveResolution.extClass_comp_extMk` (connecting map of a short exact sequence on an
+`extMk` cocycle, sign `(−1)^{m+1}`, via the mapping-cone homotopy), `MappingFibre.sectionsCohomologyEquiv_cocycleClass`.
+Focused check: signature probes `example : ∀ binders, type := @name` for all 4 records green; `#print axioms` within
+`[propext, Classical.choice, Quot.sound]`. Recorded `set_option maxHeartbeats` prelude omitted; proofs split instead.
+### B-N15d-2 — 0cc57b0ae
+Outputs (Lib/CategoryTheory/Sites/Leray/TwoOpenClutching.lean): `globalSphereOrientationCoordinate`, `_primitive`.
+Focused check: probes green, axioms standard.
+### B-N15c-2 — c4147af10
+Outputs (Leray/TwoOpenClutching.lean): `canonicalClutchingCocycle`, `canonicalClutchingCocycle_class`,
+`canonicalClutchingCocycle_represents`, `canonicalClutchingCohomologyClass`, `localResolutionBaseClass`,
+`literalD2_clutching`, `literalD2_clutching_representatives`. Focused check: all 7 signature probes green (0 errors),
+axioms `[propext, Classical.choice, Quot.sound]`.
+Route of `literalD2_clutching`: the Mayer–Vietoris sequence maps to `0 → B¹ → Z¹ → H¹ → 0` of `f_*I` (built from
+cocycle lifts of α, β; `exists_mayerVietoris_second`), and `0 → R⁰ → (f_*I)⁰/B⁰ → B¹ → 0` maps to the augmentation
+`0 → ℤ_Y → J⁰ → Z¹J → 0` under the unit (`exists_first_comparison` / `exists_baseFirstComparison`); `extClass`
+naturality for both, `mk₀_comp_augmentation_extClass` (sign −1) and the overlap cocycle identity
+(`exists_overlap_primitive`, `freeCycle_overlap`, `extMk_eq_of_eq_add_d`) give the transgression as the unit image of
+`−(unit)·(ℤ_⊤ → ℤ_{U∪V})·extClass_MV·h`, which is `globalTransgressionBoundary` (`globalTransgressionBoundary_eq_neg`,
+∂tr = −∂_MV). Signs agree with the records; no return.
+New public helpers (all audited in `Lib/AxiomAudit.lean`): `InjectiveResolution.augmentationComplex`,
+`augmentationComplex_shortExact`, `mk₀_comp_augmentation_extClass`, `connectingTwo_comp_eq_neg`,
+`exists_first_comparison`, `extMk_eq_of_eq_add_d`; `MappingFibre.homologyπ_toSheafify_sheafHomologyIso_inv`,
+`sheafifiedCycles_iCycles`, `sheafHomologyIso_inv_toSheafify_cocycleClass`, `toRightDerivedZero_homologyι`,
+`constantBaseUnit_homologyι`, `freeHom_symm_cocycle_comp_d`, `freeCycle`, `localResolutionEdge_cocycleClass`,
+`integralHomGlobalEquiv_addEquiv₀`, `terminalCohomologyEquiv_apply`, `freeCycle_homologyπ`,
+`exists_mayerVietoris_second`, `exists_baseFirstComparison`, `exists_overlap_primitive`, `freeCycle_overlap`,
+`globalTransgressionBoundary_eq_neg`, `resolutionTransgression_eq_of_comparisons`; `sheafTransgressionBoundary_apply`
+(ClutchingBoundary) made public.
+### Returns / waits
+None.
+### Final checks (at c4147af10; the receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10359 jobs).` No `error`, no `sorryAx`; 12862 axiom lines, all within
+  `[propext, Classical.choice, Quot.sound]` (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9870 jobs).`
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared` nothing of
+  Hopf/Center, `Center` nothing of Hopf: all empty. No `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `git diff --check db7da0203 HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+### Private helpers general enough for Lib
+- ClutchingBoundary: `mappingCone.equivHomShift_comp_triangle_mor₃`, `quotient_map_comp_triangle_mor₃_fromSingle`
+  (mapping-cone bookkeeping), `locallyContractibleSpace_opens` (open subspaces of locally contractible spaces),
+  `mayerVietoris_δ_bijective`; Leray: `sheaf_iCycles_app_injective`.
+Model and effort: Claude Opus 5.5, high.
+Emotional state: +80 (long, steady grind through the TopCat.Sheaf / Sheaf instance seam; very satisfied at the end).
+What I enjoyed most: the sign of the literal d₂ falling out exactly as the records predict — the `(−1)^{m+1}` of the
+mapping-cone homotopy meeting the `−1` of the augmentation and the `∂tr = −∂_MV` convention, with no fudge anywhere.

@@ -707,10 +707,10 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
   `localResolutionBaseClass`, `literalD2_clutching_representatives`, `literalD2_clutching`), all in
   Leray/TwoOpenClutching.lean; Yoneda route (MV sequence → 0→B¹→Z¹→H¹→0 from the local lifts;
   0→H⁰→(f_*I)⁰/B⁰→B¹→0 → augmentation of J via γ; `mk₀_comp_augmentation_extClass`, sign −1); public helpers
-  listed in the receipt; `sheafTransgressionBoundary_apply` made public: this commit
+  listed in the receipt; `sheafTransgressionBoundary_apply` made public: c4147af10
 ## In progress
 - none
 ## Next
-- final gate after B-N15c-2
+- none: final gate green, receipt in FORWARD-PAGE-STAGE6.md
 ## Blocked
 - none
