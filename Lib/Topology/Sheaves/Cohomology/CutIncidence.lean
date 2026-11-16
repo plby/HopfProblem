@@ -165,17 +165,6 @@ theorem cohomologyEquiv_pushTransport {A B : TopCat.{0}} [T2Space A] {k k' : A �
   subst h
   exact congrArg _ (cohomologyMap_id n z)
 
-/-- Values of constant-sheaf sections do not see the transport along equal maps. -/
-theorem sectionValue_pushTransport {A B : TopCat.{0}} {k k' : A ⟶ B} (h : k = k')
-    (N : AddCommGrpCat.{0}) (W : Opens B)
-    (s : ((TopCat.Sheaf.pushforward AddCommGrpCat.{0} k).obj (cellConstant A N)).obj.obj (op W))
-    (t : A) (ht : k t ∈ W) (ht' : k' t ∈ W) :
-    TopCat.ConstantSheaf.sectionValue ((Opens.map k').obj W)
-      (((pushTransport h).hom.app (cellConstant A N)).hom.app (op W) s) ⟨t, ht'⟩ =
-      TopCat.ConstantSheaf.sectionValue ((Opens.map k).obj W) s ⟨t, ht⟩ := by
-  subst h
-  rfl
-
 /-- A morphism whose pushforward along an embedding is an isomorphism on the stalk at the image
 of a point is an isomorphism on the stalk at that point. -/
 theorem stalk_isIso_of_pushforward_isInducing {Y Z : TopCat.{0}} (k : Y ⟶ Z)

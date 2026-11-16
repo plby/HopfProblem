@@ -5910,6 +5910,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.LatticeTableHigher` (forward-page N06a) -/
 #check @Center.Native.ForwardLattice.volumeRelations
 #print axioms Center.Native.ForwardLattice.volumeRelations
+#check @Center.Native.ForwardLattice.volumeRelations_eq_bot
+#print axioms Center.Native.ForwardLattice.volumeRelations_eq_bot
 #check @Center.Native.ForwardLattice.volumeCoinvariantEquiv
 #print axioms Center.Native.ForwardLattice.volumeCoinvariantEquiv
 #check @Center.Native.ForwardLattice.volumeCoinvariantEquiv_mk

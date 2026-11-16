@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+SPDX-License-Identifier: Apache-2.0
+-/
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing
 

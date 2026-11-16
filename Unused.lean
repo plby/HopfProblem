@@ -74,6 +74,8 @@ import Unused.Center.Native.HomologyApplication
 import Unused.Lib.Topology.Sheaves.Cohomology.ParabolicGluing
 import Unused.Lib.Topology.Sheaves.Cohomology.SurfaceTop
 import Unused.Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
+import Unused.Center.Native.ForwardTargets
+import Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -252,6 +254,14 @@ builds it explicitly with `lake build Unused`.
   map of a short exact sequence of sheaves (`sections_injective`), a private lemma of
   `Lib.Topology.Sheaves.Cohomology.ParabolicGluing` that nothing uses, moved verbatim (same
   receipt).
+* `Unused.Center.Native.ForwardTargets`: the definitional values of the coefficient classes
+  (`nativeCoefficientClass_one`, `_two`, `_three`) and the duplicate `volumeRelations_eq_bot'` of
+  `Center.Native.ForwardLattice.volumeRelations_eq_bot`, private lemmas of
+  `Center.Native.ForwardTargets` that nothing uses; moved verbatim, the private helpers they read
+  opened with `open private` (receipt `Center/reports/native/POLISH-2026-11-16b.md`).
+* `Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence`: the values of constant-sheaf sections
+  under the transport along equal maps (`sectionValue_pushTransport`), moved verbatim from
+  `Lib.Topology.Sheaves.Cohomology.CutIncidence` (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

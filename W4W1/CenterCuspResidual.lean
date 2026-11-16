@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+SPDX-License-Identifier: Apache-2.0
+-/
 import W4W1.CenterCuspBase
 import W4W1.CenterCuspGamma
 import W4W1.CenterResidualCharacter

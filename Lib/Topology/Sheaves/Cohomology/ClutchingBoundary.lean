@@ -17,6 +17,7 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Lib.CategoryTheory.Abelian.Injective.ExtConnecting
 
 /-!
 # The Mayer–Vietoris transgression of a two-open cover
@@ -41,9 +42,6 @@ For an injective resolution `I` of `F`, the positive-degree cohomology of the co
 
 ## Main results
 
-* `CategoryTheory.InjectiveResolution.extClass_comp_extMk`: the Yoneda product of an extension
-  class with the class of a cocycle in an injective resolution is computed by lifting the cocycle
-  and differentiating, with the sign `(-1)^{m+1}`.
 * `CategoryTheory.CochainComplex.MappingFibre.sheafTransgressionBoundary_sections`: the
   sheaf-cohomology transgression agrees with the transgression on sections.
 * `CategoryTheory.CochainComplex.MappingFibre.sphereBoundary_bijective`: on a sphere covered by
@@ -83,172 +81,6 @@ def sectionsCohomologyEquiv {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0}
       (op U)).addCommGroupIsoToAddEquiv
 
 end CategoryTheory.CochainComplex.MappingFibre
-
-/-! ## The connecting map of `Ext` computed in an injective resolution -/
-
-section ConnectingRepresentative
-
-open CategoryTheory.Category Pretriangulated CochainComplex HomComplex
-
-variable {C : Type u} [Category.{v} C] [Abelian C]
-
-namespace CochainComplex.mappingCone
-
-/-- For `φ : F ⟶ G` and `x : F ⟶ M⟦m⟧`, the cocycle of the composite of the third morphism
-`cone(φ) ⟶ F⟦1⟧` of the mapping-cone triangle with `x` is `-fst(φ)` followed by the cocycle of
-`x`. -/
-private theorem equivHomShift_comp_triangle_mor₃ {F G M : CochainComplex C ℤ} (φ : F ⟶ G) {m c : ℤ}
-    (x : ShiftedHom F M m) (h : m + 1 = c) :
-    (Cocycle.equivHomShift (ShiftedHom.comp (a := 1) (b := m)
-      (Cocycle.homOf ((-fst φ).rightShift 1 0 (zero_add 1))) x h)).1 =
-      (-(fst φ)).1.comp (Cocycle.equivHomShift x).1 (by omega) := by
-  ext p q hpq
-  rw [Cocycle.equivHomShift_apply, Cocycle.equivHomShift_apply]
-  simp only [Cocycle.rightUnshift_coe, Cocycle.ofHom_coe]
-  rw [Cochain.rightUnshift_v _ c (zero_add c) p q hpq p (add_zero p)]
-  simp only [Cochain.comp_v _ _ (show 1 + m = c by omega) p (p + 1) q rfl (by omega),
-    Cochain.rightUnshift_v _ m (zero_add m) (p + 1) q (by omega) (p + 1) (add_zero _)]
-  simp only [Cochain.ofHom_v, ShiftedHom.comp, HomologicalComplex.comp_f,
-    Cocycle.homOf_f, Cocycle.rightShift_coe,
-    Cochain.rightShift_v _ 1 0 (zero_add 1) p p (add_zero p) (p + 1) rfl,
-    shiftFunctorAdd'_inv_app_f', shiftFunctor_map_f']
-  simp only [Category.assoc]
-  congr 1
-  simp only [CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_inv]
-  erw [Category.id_comp]
-  erw [Category.assoc, HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom]
-  rfl
-
-
-/-- Let `S` be a short complex, `c : S.X₁ ⟶ Lᵐ` a cocycle, `c₂ : S.X₂ ⟶ Lᵐ` an extension of it
-along `S.f`, and `c₃ : S.X₃ ⟶ Lᵐ⁺¹` the map with `S.g ≫ c₃ = c₂ ≫ d`. In the homotopy category the
-composite of the third morphism of the mapping-cone triangle of `S.f` (as complexes in degree `0`)
-with the class of `c` is `cone(S.f) ⟶ S.X₃` followed by `(-1)^{m+1}` times the class of `c₃`: the
-difference is the coboundary of the cochain built from `c₂` on the cone. -/
-private theorem quotient_map_comp_triangle_mor₃_fromSingle (S : ShortComplex C) {L : CochainComplex C ℤ}
-    (m m₁ m₂ : ℤ) (h₁ : m + 1 = m₁) (h₂ : m₁ + 1 = m₂)
-    (c : S.X₁ ⟶ L.X m) (hc : c ≫ L.d m m₁ = 0)
-    (c₂ : S.X₂ ⟶ L.X m) (hc₂ : S.f ≫ c₂ = c)
-    (c₃ : S.X₃ ⟶ L.X m₁) (hc₃ : S.g ≫ c₃ = c₂ ≫ L.d m m₁)
-    (hc₃' : c₃ ≫ L.d m₁ m₂ = 0) (ε : ℤˣ) (hε : m₁.negOnePow = ε) :
-    (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
-        (ShiftedHom.comp (a := 1) (b := m)
-          (Cocycle.homOf ((-fst ((CochainComplex.singleFunctor C 0).map S.f)).rightShift
-            1 0 (zero_add 1)))
-          (Cocycle.equivHomShift.symm (Cocycle.fromSingleMk c (zero_add m) m₁ h₁ hc)) h₁) =
-      (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
-        (desc ((CochainComplex.singleFunctor C 0).map S.f) 0 ((CochainComplex.singleFunctor C 0).map S.g)
-            (by rw [δ_zero, ← Functor.map_comp, S.zero, Functor.map_zero, Cochain.ofHom_zero]) ≫
-          Cocycle.equivHomShift.symm (Cocycle.fromSingleMk ((ε : ℤ) • c₃)
-            (zero_add m₁) m₂ h₂ (by rw [Preadditive.zsmul_comp, hc₃', smul_zero]))) := by
-  subst h₁ h₂
-  rw [← Cocycle.equivHomShift_symm_precomp]
-  nth_rw 1 [← Cocycle.equivHomShift.symm_apply_apply (ShiftedHom.comp _ _ _)]
-  rw [← CohomologyClass.toHom_mk, ← CohomologyClass.toHom_mk]
-  congr 1
-  rw [← sub_eq_zero, ← CohomologyClass.mk_sub, CohomologyClass.mk_eq_zero_iff,
-    mem_coboundaries_iff _ m (by omega)]
-  refine ⟨-((ε : ℤ) • descCochain ((CochainComplex.singleFunctor C 0).map S.f)
-    (0 : Cochain _ L (m - 1)) (Cochain.fromSingleMk c₂ (zero_add m)) (by omega)), ?_⟩
-  rw [Cocycle.coe_sub, equivHomShift_comp_triangle_mor₃]
-  simp only [AddEquiv.apply_symm_apply, Cocycle.precomp_coe, Cocycle.fromSingleMk_coe, ofHom_desc]
-  rw [δ_neg, δ_smul, δ_descCochain _ _ _ _ (m + 1) rfl, hε, δ_zero, zero_add,
-    ← Cochain.fromSingleMk_precomp, hc₂, Cochain.δ_fromSingleMk _ _ _ (m + 1) (zero_add _), ← hc₃,
-    Cochain.fromSingleMk_precomp, ← Cochain.comp_assoc_of_second_is_zero_cochain]
-  simp only [descCochain, Cochain.comp_zero, zero_add, Cochain.comp_units_smul, Cocycle.coe_neg,
-    Cochain.neg_comp]
-  rcases Int.units_eq_one_or ε with rfl | rfl
-  · simp only [Units.val_one, one_smul]
-    abel
-  · simp only [Units.val_neg, Units.val_one, neg_smul, one_smul, Units.neg_smul,
-      Cochain.fromSingleMk_neg, Cochain.comp_neg, smul_add]
-    abel
-
-end CochainComplex.mappingCone
-
-namespace CategoryTheory.InjectiveResolution
-
-open Abelian
-
-variable [HasExt.{w} C]
-
-/-- **The contravariant connecting map in an injective resolution.** Let `S` be a short exact
-sequence and `R` an injective resolution of `F`. For a cocycle `c : S.X₁ ⟶ Rᵐ`, an extension
-`c₂ : S.X₂ ⟶ Rᵐ` of `c` along `S.f`, and `c₃ : S.X₃ ⟶ Rᵐ⁺¹` with `S.g ≫ c₃ = c₂ ≫ d`, the Yoneda
-product of the extension class of `S` with the class of `c` is `(-1)^{m+1}` times the class of
-`c₃` (Weibel, *An introduction to homological algebra*, 2.7 and 3.4: the connecting map of
-`Ext(-, F)` computed on `Hom(-, R•)` versus the Yoneda product; the sign is that of the mapping cone
-of `S.f`). -/
-theorem extClass_comp_extMk {S : ShortComplex C} (hS : S.ShortExact) {F : C}
-    (R : InjectiveResolution F)
-    (m : ℕ) (c : S.X₁ ⟶ R.cocomplex.X m) (hc : c ≫ R.cocomplex.d m (m + 1) = 0)
-    (c₂ : S.X₂ ⟶ R.cocomplex.X m) (hc₂ : S.f ≫ c₂ = c)
-    (c₃ : S.X₃ ⟶ R.cocomplex.X (m + 1)) (hc₃ : S.g ≫ c₃ = c₂ ≫ R.cocomplex.d m (m + 1))
-    (hc₃' : c₃ ≫ R.cocomplex.d (m + 1) (m + 2) = 0) (ε : ℤˣ) (hε : ((m : ℤ) + 1).negOnePow = ε) :
-    hS.extClass.comp (R.extMk c (m + 1) rfl hc) (add_comm 1 m) =
-      R.extMk ((ε : ℤ) • c₃) (m + 2) rfl (by rw [Preadditive.zsmul_comp, hc₃', smul_zero]) := by
-  have := HasDerivedCategory.standard C
-  let φ := (CochainComplex.singleFunctor C 0).map S.f
-  let D := mappingCone.desc φ 0 ((CochainComplex.singleFunctor C 0).map S.g)
-    (by rw [δ_zero, ← Functor.map_comp, S.zero, Functor.map_zero, Cochain.ofHom_zero])
-  let μ : ShiftedHom (mappingCone φ) ((CochainComplex.singleFunctor C 0).obj S.X₁) (1 : ℤ) :=
-    Cocycle.homOf ((-mappingCone.fst φ).rightShift 1 0 (zero_add 1))
-  have hD : IsIso (DerivedCategory.Q.map D) := by
-    have := mappingCone.quasiIso_descShortComplex
-      (hS.map_of_exact (HomologicalComplex.single C (ComplexShape.up ℤ) 0))
-    exact (inferInstance : IsIso (DerivedCategory.Q.map (mappingCone.descShortComplex
-      (S.map (HomologicalComplex.single C (ComplexShape.up ℤ) 0)))))
-  have hsingle : hS.singleδ = (ShiftedHom.mk₀ (0 : ℤ) rfl (inv (DerivedCategory.Q.map D))).comp
-      (μ.map DerivedCategory.Q) (add_zero 1) := by
-    simp only [ShortComplex.ShortExact.singleδ, Functor.mapIso_hom, Functor.mapIso_inv,
-      SingleFunctors.evaluation_map, DerivedCategory.singleFunctorsPostcompQIso_hom_hom,
-      DerivedCategory.singleFunctorsPostcompQIso_inv_hom]
-    erw [Category.id_comp, Functor.map_id, Category.comp_id]
-    rw [DerivedCategory.triangleOfSESδ]
-    erw [ShiftedHom.mk₀_comp]
-    rfl
-  ext
-  rw [Ext.comp_hom, extMk_hom, extMk_hom, ShortComplex.ShortExact.extClass_hom, hsingle]
-  simp only [DerivedCategory.singleFunctorIsoCompQ, Iso.refl_hom, Iso.refl_inv, NatTrans.id_app,
-    Preadditive.zsmul_comp]
-  erw [ShiftedHom.mk₀_id_comp, ShiftedHom.mk₀_id_comp]
-  have hq := mappingCone.quotient_map_comp_triangle_mor₃_fromSingle S (m : ℤ) ((m + 1 : ℕ) : ℤ)
-    ((m + 2 : ℕ) : ℤ) (by push_cast; ring) (by push_cast; ring)
-    (c ≫ (R.cochainComplexXIso m m rfl).inv)
-    (by rw [Category.assoc, R.cochainComplex_d _ _ _ _ rfl rfl]; simp [reassoc_of% hc])
-    (c₂ ≫ (R.cochainComplexXIso m m rfl).inv) (by rw [reassoc_of% hc₂])
-    (c₃ ≫ (R.cochainComplexXIso (m + 1 : ℕ) (m + 1) rfl).inv)
-    (by rw [reassoc_of% hc₃, R.cochainComplex_d _ _ _ _ rfl rfl]; simp)
-    (by rw [Category.assoc, R.cochainComplex_d _ _ _ _ rfl rfl]; simp [reassoc_of% hc₃'])
-    ε (by rw [← hε]; push_cast; rfl)
-  have hQ := DerivedCategory.Q_map_eq_of_homotopy _ (HomotopyCategory.homotopyOfEq _ _ hq)
-  set x₁ := Cocycle.equivHomShift.symm
-    (Cocycle.fromSingleMk (c ≫ (R.cochainComplexXIso (↑m) m rfl).inv) (zero_add _) ((m + 1 : ℕ) : ℤ)
-      (by push_cast; ring) (by rw [Category.assoc, R.cochainComplex_d _ _ _ _ rfl rfl]; simp [reassoc_of% hc]))
-  set x₃ := Cocycle.equivHomShift.symm
-    (Cocycle.fromSingleMk ((ε : ℤ) • c₃ ≫ (R.cochainComplexXIso ((m + 1 : ℕ) : ℤ) (m + 1) rfl).inv)
-      (zero_add _) ((m + 2 : ℕ) : ℤ) (by push_cast; ring) (by
-        rw [Preadditive.zsmul_comp, Category.assoc, R.cochainComplex_d _ _ _ _ rfl rfl]; simp [reassoc_of% hc₃']))
-  have key : ((ShiftedHom.mk₀ (0 : ℤ) rfl (inv (DerivedCategory.Q.map D))).comp
-      (μ.map DerivedCategory.Q) (add_zero 1)).comp (ShiftedHom.map x₁ DerivedCategory.Q)
-        (show (m : ℤ) + 1 = ((m + 1 : ℕ) : ℤ) by push_cast; ring) = ShiftedHom.map x₃ DerivedCategory.Q := by
-    rw [ShiftedHom.comp_assoc _ _ _ (add_zero 1) (show (m : ℤ) + 1 = ((m + 1 : ℕ) : ℤ) by push_cast; ring)
-      (show (m : ℤ) + 1 + 0 = ((m + 1 : ℕ) : ℤ) by push_cast; ring), ← ShiftedHom.map_comp]
-    have h' : ShiftedHom.map (ShiftedHom.comp μ x₁
-        (show (m : ℤ) + 1 = ((m + 1 : ℕ) : ℤ) by push_cast; ring)) DerivedCategory.Q =
-        ShiftedHom.map ((ShiftedHom.mk₀ (0 : ℤ) rfl D).comp x₃ (add_zero _)) DerivedCategory.Q := by
-      rw [ShiftedHom.mk₀_comp]
-      unfold ShiftedHom.map
-      rw [hQ]
-    rw [h', ShiftedHom.map_comp, ShiftedHom.map_mk₀,
-      ← ShiftedHom.comp_assoc _ _ _ (add_zero 0) (add_zero _) (by push_cast; ring),
-      ShiftedHom.mk₀_comp_mk₀, IsIso.inv_hom_id, ShiftedHom.mk₀_id_comp]
-  rw [← key, ShiftedHom.comp_assoc _ _ _ _ (zero_add _) (by push_cast; ring)]
-  rfl
-
-end CategoryTheory.InjectiveResolution
-
-end ConnectingRepresentative
 
 /-! ## The transgression on sections and the sphere -/
 
