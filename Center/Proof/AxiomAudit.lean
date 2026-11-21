@@ -244,6 +244,7 @@ import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
 import Center.Native.ForwardTargets
+import Center.Native.ForwardDifferentials
 import Center.Native.ForwardFundamentalGroup
 import Center.Native.FundamentalGroupPresentation
 import Center.Native.Realization.Integral
@@ -7924,3 +7925,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.targetPageClass
 #check @Center.Native.ForwardPage.lowerTargetCoordinate
 #print axioms Center.Native.ForwardPage.lowerTargetCoordinate
+/-! ## `Center.Native.ForwardDifferentials` (forward-page N25b, boundary B-N25b-coordinate) -/
+#check @Center.Native.ForwardPage.literalLowerTargetCoordinate
+#print axioms Center.Native.ForwardPage.literalLowerTargetCoordinate

@@ -761,10 +761,12 @@ under joint re-freeze). Records: `/home/goblin/seats/p7-census-2/scratch/records
 `FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`; all three byte-exact substrings of the ledger.
 Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N25b-coordinate, B-R14B-F1.
 ## Done
-- B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): this commit
+- B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): 66d76de39
+- B-N25b-coordinate (1/1 output, new `Center/Native/ForwardDifferentials.lean`, registered in `Center.lean`, audited):
+  this commit
 ## In progress
-- B-N25b-coordinate
+- B-R14B-F1
 ## Next
-- B-R14B-F1, audits, receipt
+- audits, receipt
 ## Blocked
 - none
