@@ -151,34 +151,19 @@ theorem singularResolutionHom_sections {X : TopCat.{0}} (hLC : LocallyContractib
         (TopCat.SingularCochainSheaf.toInjectiveResolution X (AddCommGrpCat.of ℤ) hLC
           (integerResolution X I)) U ≫
       (homSectionsComplexIso I.cocomplex U).inv := by
-  apply HomologicalComplex.hom_ext
-  intro k
-  apply AddCommGrpCat.hom_ext
-  apply AddMonoidHom.ext
-  intro s
-  let σ := TopCat.SingularCochainSheaf.toInjectiveResolution X (AddCommGrpCat.of ℤ) hLC
-    (integerResolution X I)
-  let E := TopCat.SingularCochainSheaf.exactAugmentedComplex X (AddCommGrpCat.of ℤ) hLC
-  obtain ⟨φ, rfl⟩ := (freeHomEquiv U (E.complex.X k)).surjective s
-  have h₁ : (TopCat.SingularCochainSheaf.evaluatedSectionsIso E U).inv.f k
-      (freeHomEquiv U (E.complex.X k) φ) = Ext.mk₀ φ := by
-    change Ext.addEquiv₀.symm ((freeHomAddEquiv U (E.complex.X k)).symm
-      (freeHomEquiv U (E.complex.X k) φ)) = _
-    rw [show (freeHomAddEquiv U (E.complex.X k)).symm (freeHomEquiv U (E.complex.X k) φ) = φ from
-      (freeHomEquiv U (E.complex.X k)).symm_apply_apply φ]
-    rfl
-  change (InjectiveResolution.extZeroHomComplexIso I (freeOpen U)).hom.f k
-      ((singularResolutionHom hLC I).evaluatedComplexMap (freeOpen U) |>.f k
-        ((TopCat.SingularCochainSheaf.evaluatedSectionsIso E U).inv.f k
-          (freeHomEquiv U (E.complex.X k) φ))) =
-    (homSectionsComplexIso I.cocomplex U).inv.f k
-      ((σ.f k).hom.app (op U) (freeHomEquiv U (E.complex.X k) φ))
-  rw [h₁]
-  let φ' : freeOpen U ⟶ (TopCat.SingularCochainSheaf.complexSheaf X (AddCommGrpCat.of ℤ)).X k := φ
-  change Ext.addEquiv₀ ((Ext.mk₀ φ').comp (Ext.mk₀ (σ.f k)) (add_zero 0)) =
-    (freeHomAddEquiv U (I.cocomplex.X k)).symm (freeHomEquiv U (I.cocomplex.X k) (φ' ≫ σ.f k))
-  rw [Ext.mk₀_comp_mk₀]
-  exact (Ext.addEquiv₀.apply_symm_apply _).trans ((freeHomEquiv U _).symm_apply_apply _).symm
+  have h1 := TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+    (E := TopCat.SingularCochainSheaf.exactAugmentedComplex X (AddCommGrpCat.of ℤ) hLC)
+    (E' := ExactAugmentedCochainComplex.ofInjectiveResolution I) (singularResolutionHom hLC I)
+    (TopCat.SingularCochainSheaf.toInjectiveResolution X (AddCommGrpCat.of ℤ) hLC
+      (integerResolution X I))
+    (fun _ => rfl) U
+  have h2' := (Iso.eq_comp_inv _).mpr
+    (InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso I U)
+  refine (Iso.inv_comp_eq _).mpr ?_
+  exact (congrArg (fun k => (singularResolutionHom hLC I).evaluatedComplexMap (freeOpen U) ≫ k)
+    h2').trans ((Category.assoc _ _ _).symm.trans
+      ((congrArg (fun k => k ≫ (homSectionsComplexIso I.cocomplex U).inv) h1).trans
+        (Category.assoc _ _ _)))
 
 /-- The sheafification unit on the singular cochains of an open `U`, as a map into the complex of
 sections `Γ(U, 𝒮^•)` of the sheafified singular cochains. -/

@@ -17551,6 +17551,8 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso
 #check @TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
 #print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#check @CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso
+#print axioms CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso
 #check @TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
 #print axioms TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
 #check @TopCat.SingularCochainSheaf.isFlasque_restriction
