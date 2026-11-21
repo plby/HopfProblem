@@ -22404,3 +22404,36 @@ example {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveRe
         (CategoryTheory.CochainComplex.MappingFibre.sections I.cocomplex U).homology (n + 1) ≃+
           CategoryTheory.Sheaf.H'.{0} F (n + 1) U) := by
   rfl
+
+/-! ## `Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionDimensionShift` (forward-page R14B-F0) -/
+
+#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
+#check @CategoryTheory.InjectiveResolution.dimensionShiftTower
+#print axioms CategoryTheory.InjectiveResolution.dimensionShiftTower
+#check @CategoryTheory.InjectiveResolution.extZeroHomComplexIso
+#print axioms CategoryTheory.InjectiveResolution.extZeroHomComplexIso
+#check @CategoryTheory.InjectiveResolution.dimensionShiftAcyclic
+#print axioms CategoryTheory.InjectiveResolution.dimensionShiftAcyclic
+#check @CategoryTheory.InjectiveResolution.dimensionShiftIso
+#print axioms CategoryTheory.InjectiveResolution.dimensionShiftIso
+#check @CategoryTheory.InjectiveResolution.dimensionShiftIso_naturality_left
+#print axioms CategoryTheory.InjectiveResolution.dimensionShiftIso_naturality_left
+#check @CategoryTheory.InjectiveResolution.dimensionShiftNatIso
+#print axioms CategoryTheory.InjectiveResolution.dimensionShiftNatIso
+
+/-! `Lib.CategoryTheory.Sites.Leray.ResolutionCohomologyPresheaf` (forward-page R14B-F0) -/
+
+#check @CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive
+#print axioms CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive
+#check @CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive_app
+#print axioms CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive_app
+
+/-! `Lib.Geometry.Toric.A2.LocalSystem` and `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page R14B-F0) -/
+
+#check @Geometry.Toric.A2.allDegreeNormalization
+#print axioms Geometry.Toric.A2.allDegreeNormalization
+#check @Geometry.Toric.A2.allDegreeNormalization_succ
+#print axioms Geometry.Toric.A2.allDegreeNormalization_succ
+#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
+#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv

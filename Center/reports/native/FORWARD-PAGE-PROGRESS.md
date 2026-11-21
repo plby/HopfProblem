@@ -766,16 +766,21 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
   signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): dfd6b5fff
 - step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹; `resolutionCohomologyPresheafIsoPositive_app` by `rfl`
   at default heartbeats; both signatures syntactically equal to the record): ac4de4dd9
-- step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`): this
+- step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`):
   026af83dd
 - step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
   `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): 9c053f411
 - step 5 (full consumer replay = the build, no source change): gate `Build completed successfully (10392 jobs).`,
   chain `Build completed successfully (9884 jobs).`; 181 distinct modules recompiled over steps 1–5, zero consumer
-  statement or proof changes, no return: this commit
+  statement or proof changes, no return: 06d754dfb
+- step 1 amendment: `universe u v` keeps the level-parameter order of the relocated `ofInjectiveResolution`
+  (before/after `#check` of all five interventions identical): 399976778; gate (10392 jobs) and chain (9884 jobs)
+  re-run green after it
+- step 6 (audit section in `Lib/AxiomAudit.lean`; all axiom prints within `[propext, Classical.choice, Quot.sound]`;
+  isolation 0; census `ratchet PASS: 38 <= baseline 1648`; closure 118944 / 0, unchanged): this commit
 ## In progress
-- step 6 (audit section in `Lib/AxiomAudit.lean`, greps, census, closure)
-## Next
 - step 7 (receipt)
+## Next
+- none
 ## Blocked
 - none
