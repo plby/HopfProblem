@@ -769,10 +769,13 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`): this
   026af83dd
 - step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
-  `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): this commit
+  `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): 9c053f411
+- step 5 (full consumer replay = the build, no source change): gate `Build completed successfully (10392 jobs).`,
+  chain `Build completed successfully (9884 jobs).`; 181 distinct modules recompiled over steps 1–5, zero consumer
+  statement or proof changes, no return: this commit
 ## In progress
-- step 5 (full consumer replay = the build)
+- step 6 (audit section in `Lib/AxiomAudit.lean`, greps, census, closure)
 ## Next
-- steps 6–7
+- step 7 (receipt)
 ## Blocked
 - none
