@@ -50,7 +50,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 
-universe v u
+universe u v
 
 namespace CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex
 
