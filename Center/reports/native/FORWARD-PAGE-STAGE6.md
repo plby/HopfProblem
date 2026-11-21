@@ -2071,5 +2071,6 @@ example : ∀ {X Y : TopCat.{0}} (f : X ⟶ Y)
 - `Center/Native/ForwardDifferentials.lean` is a new file (record: `existing_file: false`) and is registered in `Center.lean`
   so that `lake build Center` covers it; `Center.lean` is not in the brief's file list.
 - The record's recipe names `SingularIntegralCohomology.unitClass_cup`; its module `IntegralRing` is a non-`module` file
-  and cannot be imported into the recorded `module` header, so the same left-unit fact is proved privately
-  (`singularUnit_cup`, through the landed `cohomologyCup_cycles` and `cup_simplex`).
+  and cannot be imported into the recorded `module` header, so the left-unit fact is proved privately for the
+  `constantCochain 1` representative (`singularUnit_cup`, through the landed `cohomologyCup_cycles` and `cup_simplex`);
+  `singularUnit` is NOT definitionally `unitClass` — different representatives, equal by `cochain_ext` (Fable review).

@@ -19,7 +19,7 @@ noncomputable section
 set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped ContinuousMap Topology Matrix
+open scoped ContinuousMap Topology Matrix TensorProduct ZeroObject DirectSum
 
 attribute [local instance] HasDerivedCategory.standard
 

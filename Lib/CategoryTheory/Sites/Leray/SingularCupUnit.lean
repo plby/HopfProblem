@@ -24,7 +24,8 @@ The proof has two steps.
 
 * In degree zero the unit on the constant section `1` over an open `W` is the cohomology unit
   of the singular unit class `1 ∈ H⁰(f⁻¹W; ℤ)`.  Both sections are compared after the
-  injective map `R⁰f_*ℤ ≅ H⁰(f_*I) → (f_*I)⁰`: the unit side is the pushed-forward augmentation
+  injective map `R⁰f_*ℤ ≅ H⁰(f_*I) → (f_*I)⁰ / B⁰` (the opcycles, which equal `(f_*I)⁰` in
+  degree zero): the unit side is the pushed-forward augmentation
   of `I` on the constant section (`constantBaseUnit_homologyι`), and the singular side is the
   image of the constant cochain `1` under `C⁰(f⁻¹W; ℤ) → Γ(f⁻¹W, 𝒮⁰) → Γ(f⁻¹W, I⁰)`, which
   is again the augmentation of `I`, since the comparison `𝒮^• → I^•` extends the identity of
@@ -94,6 +95,7 @@ private def constantCycle (Z : Type) [TopologicalSpace Z] :
       CochainCocycle.sc_g_apply_eq_zero _ 0 (CochainCocycle.mkCocycle _ 0 _
         (TopCat.SingularCochainSheaf.constantCochain_d_zero Z (AddCommGrpCat.of ℤ) 1))⟩
 
+/-- The constant zero-cycle `1` is sent by the cycle inclusion to the constant cochain `1`. -/
 private theorem constantCycle_iCycles (Z : Type) [TopologicalSpace Z] :
     (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).iCycles 0
       (constantCycle Z) = TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1 :=
