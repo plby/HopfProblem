@@ -763,10 +763,13 @@ Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N2
 ## Done
 - B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): 66d76de39
 - B-N25b-coordinate (1/1 output, new `Center/Native/ForwardDifferentials.lean`, registered in `Center.lean`, audited):
+  23e599ee5
+- B-R14B-F1 (1/1 output `sheafCup_constantBaseUnit_two`, new FREE `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`,
+  registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`; real proof along the review's route, private helpers only):
   this commit
 ## In progress
-- B-R14B-F1
+- final gate
 ## Next
-- audits, receipt
+- receipt
 ## Blocked
 - none
