@@ -11170,8 +11170,6 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.allDegreeComparison_succ
 #print axioms Geometry.Toric.A2.allDegreeNormalization_succ
 #print axioms Geometry.Toric.A2.sectorStalkEvaluation
-#print axioms Geometry.Toric.A2.extHomologyIso_symm_eq_positive
-#print axioms Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ
 #print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.extIsoHomologyZero
 #print axioms TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero
 #print axioms CochainComplex.homotopy_on_cocycle_zero
