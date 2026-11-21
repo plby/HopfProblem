@@ -262,6 +262,9 @@ builds it explicitly with `lake build Unused`.
 * `Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence`: the values of constant-sheaf sections
   under the transport along equal maps (`sectionValue_pushTransport`), moved verbatim from
   `Lib.Topology.Sheaves.Cohomology.CutIncidence` (same receipt).
+* `Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence` (continued): the reassociation of four
+  composites (`comp_assoc₄`), moved verbatim from `Lib.Topology.Sheaves.Cohomology.CutIncidence`
+  once its two uses were dropped (receipt `Center/reports/native/POLISH-2026-11-21.md`).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
