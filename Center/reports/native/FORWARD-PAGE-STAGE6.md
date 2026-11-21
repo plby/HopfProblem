@@ -2179,3 +2179,92 @@ Emotional state: +85 (clean, every recorded body elaborated as written; the univ
 friction and it felt good to close it rather than wave it through).
 What I enjoyed most: watching `allDegreeNormalization_succ` collapse from an unfold-and-rewrite into a bare `rfl` — the
 coherent boundary made the definitional story literally true.
+
+## N22d S2 — 2026-11-21T23:18:04+01:00
+Seat `stage6-direct-A-S2`, branch `seat/stage6-direct-A-S2`, start HEAD `ceb2849e8` (verified; = head of
+`seat/stage6-direct-A-F0`: center/native `938a7e6ef` plus the direct-A supplier boundary B-R14B-F0, i.e. the
+dimension-shift module, `resolutionCohomologyPresheafIsoPositive` through A⁻¹ and the coherent CF N32 family). FP ledger
+SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified. Record
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (byte-exact ledger substring modulo one trailing
+newline). Mathematics: R14B_DIRECT_A_NORMALIZATION.md §1, §3.1–3.2; review §(4). Model: Claude Opus 5.5
+(`claude-opus-5-5`), effort high.
+### Result
+**S2 `CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_fibreRestriction` is PROVED exactly as
+recorded — unsigned, no extra hypothesis, coefficient change exactly `coefficientMap AddEquiv.ulift.symm`.** The record's
+`declaration` string followed by ` := by` is a byte-exact substring of the destination file. Certificate (record
+`open` prelude, scratch file `S2cert.lean`), elaborated green:
+```lean
+example : ∀ {X Y : TopCat.{0}} (f : X ⟶ Y) (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ W : Opens X, ParacompactSpace W] [T1Space Y] (y : Y) (V : Opens Y) (hy : y ∈ V) (n : ℕ)
+    (hF : LocallyContractibleSpace (Fibre f y)) [MetrizableSpace (Fibre f y)]
+    (α : (preCohomology f (n + 1)).obj (op V)), <recorded statement> :=
+  @singularToSheafClass_fibreRestriction
+```
+### Commits
+- 10cf22208 — proof and helpers in `Lib/CategoryTheory/Sites/Leray/SingularComparisonStalk.lean` (618 lines added,
+  0 removed; module docstring extended; new private `import Lib.Algebra.Homology.FunctorCoherence`).
+- 5dff5bd1e — progress. 774d6aad8 — audit lines in `Lib/AxiomAudit.lean` (after the S1 lines). This commit — receipt.
+### Proof structure
+1. **Augmented-resolution square (X side, over `W = f⁻¹V`).** `singularResolutionHom hLC I :
+   AcyclicResolution.Hom (resolution X ℤ hLC) (dimensionShiftTower I)` is `homToExactAugmented` with term maps the
+   components of `toInjectiveResolution X ℤ hLC (integerResolution X I)` and augmentation **`integerCoefficientIso X`
+   (not the identity)**; its augmentation equation is `toInjectiveResolution_augmentation` plus the definition of
+   `integerResolution`. `AcyclicResolution.Hom.extIsoHomology_naturality` for it, combined with the sections square
+   `singularResolutionHom_sections` (the `evaluatedSectionsIso`/`extZeroHomComplexIso`/`homSectionsComplexIso`
+   alignment, proved termwise), gives `dimensionShiftIso_singularResolution`. The presheaf bookkeeping
+   (`mapComplexHomologyIso_hom_naturality`, `ShortComplex.mapHomologyIso_comp` for pushforward ⋙ evaluation,
+   `homSectionsHomologyIso`) is `homSectionsHomologyIso_inv_presheafComparison`; with
+   `resolutionCohomologyPresheafIsoPositive_app` (`rfl`) this yields `singularToSheafClass_eq`: the sheaf class is
+   `(Extⁿ⁺¹(ℤ_W, -)).map (integerCoefficientIso X).hom` of the singular-resolution class (`extIsoHomology⁻¹`) of the
+   sheafified representative (`sectionsUnit`). This is where the coefficient map enters.
+2. **Fibre inverse-image square.** `cohomologyEvaluation_eq_comparison` (from `neighborhoodEvaluation_openComparison`,
+   `pullback_comparison`, `inverseImageUnit_comp`) writes fibre evaluation as the endpoint comparison along
+   `inverseImage (fibreInclusion f y)` with `inverseImageUnit`. `comparison_integerCoefficientIso`
+   (`ExactFunctorComparison.map_naturality`, naturality of `constantInverseImageIso.inv`) moves the coefficient
+   identification to the fibre. `crossExtIsoHomology_naturality` with `resolutionInverseImageHom` and the cochain
+   identity `crossEvaluatedMap_sectionsUnit(_complex)` (`h0GlobalIso_mk₀`, `integralHomGlobalEquiv_inverseImageUnit_comp`,
+   adjunction transpose of `cochainPullback`, `unit_cochainPullback`, `SingularCochains.pullback_comp`) give
+   `constantSheafGlobalIso_comparison`; `constantSheafCohomologyIsoSingular_global` cancels the fibre's global cochain
+   unit (`constantSheafCohomologyIsoSingular_comparison`). `constantSheafCohomologyIsoSingular_coefficient` gives
+   `constantSheafCohomologyIsoSingular_ulift`, the recorded `coefficientMap AddEquiv.ulift.symm`.
+No metrizability of X or of `f⁻¹V` is used: acyclicity over `f⁻¹V` is `resolution_isAcyclicFor_freeOpen`
+(T2 + hereditarily paracompact); metrizability only on the fibre.
+### Helpers added (all FREE, docstringed, audited; in the destination file, namespace `…SingularComparison`)
+`singularResolutionHom`, `singularResolutionHom_sections`, `sectionsUnit`, `dimensionShiftIso_singularResolution`,
+`homSectionsHomologyIso_inv_presheafComparison`, `singularToSheafClass_eq`, `cohomologyEvaluation_eq_comparison`,
+`evaluatedSectionsIso_inv_f`, `crossEvaluatedMap_sectionsUnit`, `crossEvaluatedMap_sectionsUnit_complex`,
+`constantSheafGlobalIso_comparison`, `constantSheafCohomologyIsoSingular_comparison`,
+`constantSheafCohomologyIsoSingular_ulift`, `comparison_integerCoefficientIso`; private `homologyMap_comp₅`.
+### Checks
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10392 jobs).` 13909 axiom prints, all within `[propext, Classical.choice, Quot.sound]`
+  (48 constants depend on no axiom); no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9884 jobs).`
+- Isolation greps 0/0/0; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added; `git diff --check` clean;
+  `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Mechanical statement check: `git diff --numstat ceb2849e8` shows additions only (618/0, 30/0, reports); no landed
+  declaration's text changed.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with
+  prefix Hopf` (unchanged; no consumer in the closure uses S2 yet).
+### Ledger items
+- Size: 618 lines against the record's 130–260 estimate; most of it is fully spelled statements of the helpers, needed
+  because several defeq checks (let-bound vs explicit terms, `ULift` universe metavariables, implicit-transparency
+  type-correctness of `rw` goals) timed out at default heartbeats unless terms matched syntactically.
+- The two "exact coordinate outputs" `Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap` and
+  `regularSectionsEquivInt_stalkMap` are already landed at HEAD (ForwardClutching.lean:407/416, audited) with
+  normalization-independent proofs; nothing to do. `localSingularEdge_stalkMap_degree` / `regularStalk_sheafCup`
+  (N22a) are absent at HEAD and are the next consumers of S2.
+### Deviations of form
+- Helpers live in the destination file (section `FibreRestriction`, extra `open CategoryTheory.Abelian
+  CategoryTheory.Abelian.Ext TopCat.Sheaf.OpenRestriction`) instead of their supplier modules, to avoid recompiling the
+  supplier cone; generic ones (`evaluatedSectionsIso_inv_f`, `crossEvaluatedMap_sectionsUnit*`,
+  `constantSheafCohomologyIsoSingular_ulift`) could move to `InjectiveComparison`/`ConstantCohomologyNaturality` later.
+- Import deviation: private `import Lib.Algebra.Homology.FunctorCoherence` (for `ShortComplex.mapHomologyIso_comp`).
+- S2 carries a docstring (the record has none); the `open ConstantCohomologyNaturality in` precedes it.
+### Simpler mathematics
+None beyond route A itself: the proof is exactly the two recorded squares; the bulk is bookkeeping of canonical
+identifications (presheaf homology ↔ sections ↔ Hom ↔ Ext⁰), which a future `Lib` lemma "dimension shift of a
+section class" could absorb.
+### Returns
+None.

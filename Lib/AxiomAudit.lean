@@ -20919,6 +20919,36 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularResolutionHom
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularResolutionHom
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularResolutionHom_sections
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularResolutionHom_sections
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sectionsUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sectionsUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.dimensionShiftIso_singularResolution
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.dimensionShiftIso_singularResolution
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.homSectionsHomologyIso_inv_presheafComparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.homSectionsHomologyIso_inv_presheafComparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_eq
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_eq
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyEvaluation_eq_comparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyEvaluation_eq_comparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.evaluatedSectionsIso_inv_f
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.evaluatedSectionsIso_inv_f
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.crossEvaluatedMap_sectionsUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.crossEvaluatedMap_sectionsUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.crossEvaluatedMap_sectionsUnit_complex
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.crossEvaluatedMap_sectionsUnit_complex
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafGlobalIso_comparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafGlobalIso_comparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafCohomologyIsoSingular_comparison
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafCohomologyIsoSingular_comparison
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafCohomologyIsoSingular_ulift
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantSheafCohomologyIsoSingular_ulift
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.comparison_integerCoefficientIso
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.comparison_integerCoefficientIso
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_fibreRestriction
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_fibreRestriction
 /-! ## `Lib.Topology.Sheaves.Cohomology.IntegralCommonSign` (forward-page R13-F6, boundary B-R13-F6) -/
 #check @TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
 #print axioms TopCat.Sheaf.OrientedSurface.existsUnique_positiveSign
