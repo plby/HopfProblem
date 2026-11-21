@@ -361,6 +361,16 @@ theorem evaluatedSectionsIso_naturality
   rw [h₂, h₂]
   rfl
 
+/-- Degree-zero `Ext` out of the free sheaf on `U`, read through `Ext⁰ = Hom` and then as
+sections, is the sections identification of the injective resolution. -/
+theorem _root_.CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso
+    {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveResolution F) (U : Opens X) :
+    (InjectiveResolution.extZeroHomComplexIso I (freeOpen U)).hom ≫
+        (CategoryTheory.Sheaf.Leray.homSectionsComplexIso I.cocomplex U).hom =
+      (evaluatedSectionsIso (ExactAugmentedCochainComplex.ofInjectiveResolution I) U).hom := by
+  ext i x
+  rfl
+
 /-- A sheaf whose restriction to the open subspace `U` has no positive cohomology is acyclic
 for `Ext` out of the free sheaf on `U`. -/
 theorem ext_freeOpen_subsingleton (U : Opens X) (F : TopCat.Sheaf AddCommGrpCat.{0} X) (q : ℕ)
