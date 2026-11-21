@@ -7913,3 +7913,14 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate
 #check @Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
+/-! ## `Center.Native.ForwardTargets` (forward-page N11a, boundary B-N11a-raw) -/
+#check @Center.Native.ForwardPage.targetClass
+#print axioms Center.Native.ForwardPage.targetClass
+#check @Center.Native.ForwardPage.targetClass_coordinate
+#print axioms Center.Native.ForwardPage.targetClass_coordinate
+#check @Center.Native.ForwardPage.targetCoordinate_symm
+#print axioms Center.Native.ForwardPage.targetCoordinate_symm
+#check @Center.Native.ForwardPage.targetPageClass
+#print axioms Center.Native.ForwardPage.targetPageClass
+#check @Center.Native.ForwardPage.lowerTargetCoordinate
+#print axioms Center.Native.ForwardPage.lowerTargetCoordinate

@@ -670,4 +670,46 @@ def nativeH2Family (ℓ : ℤ) :
     ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2) :=
   fun i => restrictionUnitH2_bijective ℓ (targetDegree i)
 
+/-! ## The target classes -/
+
+/-- The target class of `H²(B, F_b)`: the element of target coordinate `1`. -/
+def targetClass (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) :
+    CategoryTheory.Sheaf.H.{0} (directImage ℓ (targetDegree i)) 2 :=
+  (targetCoordinate ℓ i T hρ).symm 1
+
+/-- The target class has target coordinate `1`. -/
+theorem targetClass_coordinate (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) :
+    targetCoordinate ℓ i T hρ (targetClass ℓ i T hρ) = 1 :=
+  (targetCoordinate ℓ i T hρ).apply_symm_apply 1
+
+/-- The inverse of the target coordinate is `n ↦ n • targetClass`. -/
+theorem targetCoordinate_symm (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) (n : ℤ) :
+    (targetCoordinate ℓ i T hρ).symm n = n • targetClass ℓ i T hρ := by
+  rw [targetClass, ← LinearEquiv.map_smul, smul_eq_mul, mul_one]
+
+/-- The target class as an element of the page-two group `E₂^{2,b}` of the Leray spectral
+sequence of `X_ℓ → ℍ/Γ ∪ {cusp}`. -/
+def targetPageClass (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) :
+    ((toricCuspCap.spectralSequence ℓ).page 2).X (2, targetDegree i) :=
+  (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv
+    (toricCuspCap.projectionHom ℓ) (toricCuspCap.Resolution ℓ) 2 (targetDegree i)).symm (targetClass ℓ i T hρ)
+
+/-- The target coordinates of the three lower targets `E₂^{2,b}`, `b = 0, 1, 2`, on the literal
+Leray terms. -/
+def lowerTargetCoordinate (ℓ : ℤ)
+    (T : ∀ i : Fin 4, nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i)
+    (hρ : ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) (i : Fin 3) : toricCuspCap.E₂ ℓ 2 i.castSucc ≃ₗ[ℤ] ℤ :=
+  Fin.cases (targetCoordinate ℓ 0 (T 0) (hρ 0))
+    (Fin.cases (targetCoordinate ℓ 1 (T 1) (hρ 1))
+      (Fin.cases (targetCoordinate ℓ 2 (T 2) (hρ 2)) (fun j => Fin.elim0 j))) i
+
 end Center.Native.ForwardPage
