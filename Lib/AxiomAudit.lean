@@ -11170,8 +11170,6 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.allDegreeComparison_succ
 #print axioms Geometry.Toric.A2.allDegreeNormalization_succ
 #print axioms Geometry.Toric.A2.sectorStalkEvaluation
-#print axioms Geometry.Toric.A2.extHomologyIso_symm_eq_positive
-#print axioms Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ
 #print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.extIsoHomologyZero
 #print axioms TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero
 #print axioms CochainComplex.homotopy_on_cocycle_zero
@@ -17400,6 +17398,8 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation
 #check @ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation_openComparison_eq_comparison
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_openComparison_eq_comparison
 #check @ConstantCohomologyNaturality.evaluationData
 #print axioms ConstantCohomologyNaturality.evaluationData
 #check @ConstantCohomologyNaturality.canonicalEvaluation
@@ -17553,6 +17553,8 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso
 #check @TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
 #print axioms TopCat.SingularCochainSheaf.evaluatedSectionsIso_naturality
+#check @CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso
+#print axioms CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso
 #check @TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
 #print axioms TopCat.SingularCochainSheaf.ext_freeOpen_subsingleton
 #check @TopCat.SingularCochainSheaf.isFlasque_restriction
@@ -22408,14 +22410,21 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.resolutionTransgression_eq_of_comparisons
 #check @CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching
 #print axioms CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching
-
-
+/-! `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (forward-page R14B-F1) -/
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
 /-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary`: `sectionsCohomologyEquiv` keeps its value
-
 `sectionsCohomologyEquiv` is, definitionally, its previous definition with the previous value of
 `resolutionCohomologyPresheafIsoPositive` (the represented-Hom comparison followed by the whiskered
 `positiveHomologyExtNatIso`, the `extMk` convention) written out. -/
-
 open CategoryTheory Opposite TopologicalSpace in
 example {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveResolution F)
     (U : Opens X) (n : ℕ) :
@@ -22434,11 +22443,7 @@ example {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveRe
         (CategoryTheory.CochainComplex.MappingFibre.sections I.cocomplex U).homology (n + 1) ≃+
           CategoryTheory.Sheaf.H'.{0} F (n + 1) U) := by
   rfl
-
 /-! ## `Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionDimensionShift` (forward-page R14B-F0) -/
-
-#check @CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
-#print axioms CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex.ofInjectiveResolution
 #check @CategoryTheory.InjectiveResolution.dimensionShiftTower
 #print axioms CategoryTheory.InjectiveResolution.dimensionShiftTower
 #check @CategoryTheory.InjectiveResolution.extZeroHomComplexIso
@@ -22451,19 +22456,11 @@ example {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveRe
 #print axioms CategoryTheory.InjectiveResolution.dimensionShiftIso_naturality_left
 #check @CategoryTheory.InjectiveResolution.dimensionShiftNatIso
 #print axioms CategoryTheory.InjectiveResolution.dimensionShiftNatIso
-
 /-! `Lib.CategoryTheory.Sites.Leray.ResolutionCohomologyPresheaf` (forward-page R14B-F0) -/
-
 #check @CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive
-#print axioms CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive
 #check @CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive_app
 #print axioms CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive_app
-
 /-! `Lib.Geometry.Toric.A2.LocalSystem` and `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` (forward-page R14B-F0) -/
-
 #check @Geometry.Toric.A2.allDegreeNormalization
 #print axioms Geometry.Toric.A2.allDegreeNormalization
 #check @Geometry.Toric.A2.allDegreeNormalization_succ
-#print axioms Geometry.Toric.A2.allDegreeNormalization_succ
-#check @CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv
-#print axioms CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv

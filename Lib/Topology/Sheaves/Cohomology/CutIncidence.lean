@@ -141,11 +141,6 @@ theorem cutDiscBoundaryCoordinate_connecting {X : TopCat.{0}} (U : Opens X) (D :
   exact (congrArg (discInteriorCohomology M) (h1.trans h2)).trans
     (discInteriorCohomology_class M _)
 
-/-- Reassociation of four composites. -/
-theorem comp_assoc₄ {C : Type*} [Category C] {a b c d e f : C} (A : a ⟶ b) (B : b ⟶ c) (C' : c ⟶ d)
-    (D' : d ⟶ e) (E' : e ⟶ f) : (A ≫ B ≫ C' ≫ D') ≫ E' = A ≫ B ≫ C' ≫ D' ≫ E' := by
-  simp only [Category.assoc]
-
 /-! ## Pushforwards along equal maps and along embeddings -/
 
 /-- Pushforward along equal maps. -/
@@ -783,8 +778,6 @@ theorem edgeCell_comp_edgeDiscMap_zero (e : Fin 3) :
       (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id_app tr _)).trans
         ((Category.comp_id _).trans (Functor.map_comp _ _ _)))
     rw [← edgeCell_comp_edgeArcRestriction_zero U D p hp e₀ L marking paths e]
-    refine (comp_assoc₄ _ _ _ _ _).trans ?_
-    refine Eq.trans ?_ (comp_assoc₄ _ _ _ _ _).symm
     exact congrArg (fun k => _ ≫ _ ≫ _ ≫ k) k1.symm
   have hnat : (TopCat.Sheaf.pushforward AddCommGrpCat.{0} (TopCat.ofHom (D.arc U e))).map
         (intervalSequence (AddCommGrpCat.of M)).f ≫

@@ -755,6 +755,27 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
 ## Blocked
 - none
 
+# R14B-F1 / N11a-raw / N25b-coordinate — 2026-11-21T21:12:38+01:00
+Branch `seat/stage6-direct-A-raw`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256 `41b474b5…2b8e21` verified (candidate
+under joint re-freeze). Records: `/home/goblin/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
+`FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`; all three byte-exact substrings of the ledger.
+Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N25b-coordinate, B-R14B-F1.
+## Done
+- B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): 66d76de39
+- B-N25b-coordinate (1/1 output, new `Center/Native/ForwardDifferentials.lean`, registered in `Center.lean`, audited):
+  23e599ee5
+- B-R14B-F1 (1/1 output `sheafCup_constantBaseUnit_two`, new FREE `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`,
+  registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`; real proof along the review's route, private helpers only):
+  767be8cc4
+- final gate green (10393 / 9884 jobs, closure 118944 / 0) and receipt (FORWARD-PAGE-STAGE6.md
+  "R14B-F1 / N11a-raw / N25b-coordinate"): this commit
+## In progress
+- none
+## Next
+- none (seat closed); coordinator review
+## Blocked
+- none
+
 # R14B-F0 (direct-A normalisation, boundary B-R14B-F0) — 2026-11-21T21:14:11+01:00
 Branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256
 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= candidate hash). Record:
@@ -771,7 +792,7 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
   `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): 9c053f411
 - step 5 (full consumer replay = the build, no source change): gate `Build completed successfully (10392 jobs).`,
-  chain `Build completed successfully (9884 jobs).`; 181 distinct modules recompiled over steps 1–5, zero consumer
+  chain `Build completed successfully (9884 jobs).`; 182 distinct modules recompiled over steps 1–5 (Lib 31, Center 62, W4W1 74, Unused 14, S6 1; the progress note first said 181 — Fable review fix 1), zero consumer
   statement or proof changes, no return: 06d754dfb
 - step 1 amendment: `universe u v` keeps the level-parameter order of the relocated `ofInjectiveResolution`
   (before/after `#check` of all five interventions identical): 399976778; gate (10392 jobs) and chain (9884 jobs)
