@@ -1597,7 +1597,7 @@ open TopCat.Sheaf.OpenRestriction TopCat.FiniteClosedPushforward
 the inverse image under the fibre inclusion, from the free sheaf on `f⁻¹U` to the constant sheaf
 on the fibre, followed by the identification of the inverse image of the constant sheaf. -/
 theorem neighborhoodEvaluation_openComparison_eq_comparison {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
-    [T2Space X] [T1Space Y] (A : AddCommGrpCat.{u}) (n : ℕ) (U : Opens Y) (hy : y ∈ U)
+    (A : AddCommGrpCat.{u}) (n : ℕ) (U : Opens Y) (hy : y ∈ U)
     (α : Ext.{u} (C := TopCat.Sheaf AddCommGrpCat.{u} X)
       ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).obj ((Opens.map f).obj U))
       (TopCat.ConstantSheaf.sheaf X A) n) :
