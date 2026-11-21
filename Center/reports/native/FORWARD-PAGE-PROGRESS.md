@@ -796,8 +796,8 @@ Brief: `/home/goblin/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `/home/goblin/.
 - S2 `singularToSheafClass_fibreRestriction` proved exactly as recorded (unsigned, record signature byte-exact), with 14
   public helpers and one private lemma, all in the destination file; module green: 10cf22208
 ## In progress
-- audit lines (Lib/AxiomAudit.lean, uncommitted until the gate is green); gate build running
+- none
 ## Next
-- gate, chain, census, isolation, closure; receipt "N22d S2" in FORWARD-PAGE-STAGE6.md
+- none: gate (10392 jobs) and chain (9884 jobs) green; audit 774d6aad8; receipt "N22d S2" in FORWARD-PAGE-STAGE6.md
 ## Blocked
 - none
