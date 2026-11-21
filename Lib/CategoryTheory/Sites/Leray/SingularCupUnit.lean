@@ -8,6 +8,7 @@ module
 
 public import Lib.CategoryTheory.Sites.Leray.SingularCechCup
 public import Lib.CategoryTheory.Sites.Leray.TwoOpenClutching
+public import Lib.Topology.Sheaves.SingularCochainSheaf.ZeroComparison
 
 /-!
 # The degree-zero unit of the cup product of higher direct images
@@ -52,25 +53,6 @@ universe v u
 
 namespace CategoryTheory.Sheaf.Leray.SingularComparison
 
-/-- A constant `0`-cochain takes its value on every singular `0`-simplex. -/
-private theorem constantCochain_simplexChain' (Z : Type) [TopologicalSpace Z] (a : ℤ)
-    (σ : TopCat.SingularSmallChains.SingularSimplex Z 0) :
-    (show AlgebraicTopology.SingularCochains.Cochains Z (AddCommGrpCat.of ℤ) 0 from
-      TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) a)
-      (TopCat.SingularSmallChains.simplexChain Z 0 σ) = a := by
-  change TopCat.SingularCochainSheaf.integerMultiple (AddCommGrpCat.of ℤ) a
-      ((TopCat.SingularCochainSheaf.chainAugmentation Z).hom
-        (((TopCat.SingularCochainSheaf.singularSet Z).ιChainComplex (R := ModuleCat.of ℤ ℤ)
-          (TopCat.SingularSmallChains.simplexIndex Z 0 σ)).hom 1)) = a
-  have h := ConcreteCategory.congr_hom
-    (TopCat.SingularCochainSheaf.simplex_chainAugmentation Z
-      (TopCat.SingularSmallChains.simplexIndex Z 0 σ)) 1
-  change (TopCat.SingularCochainSheaf.chainAugmentation Z).hom
-    (((TopCat.SingularCochainSheaf.singularSet Z).ιChainComplex (R := ModuleCat.of ℤ ℤ)
-      (TopCat.SingularSmallChains.simplexIndex Z 0 σ)).hom 1) = 1 at h
-  rw [h]
-  exact one_zsmul _
-
 /-- The constant `0`-cochain `1` is a left unit for the cup product with `2`-cochains. -/
 private theorem constantCochain_one_cup (Z : Type) [TopologicalSpace Z]
     (v : AlgebraicTopology.SingularCochains.Cochains Z (AddCommGrpCat.of ℤ) 2) :
@@ -78,7 +60,7 @@ private theorem constantCochain_one_cup (Z : Type) [TopologicalSpace Z]
       (TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1) v = v := by
   refine AlgebraicTopology.SingularCochains.cochain_ext (AddCommGrpCat.of ℤ) 2 fun σ => ?_
   refine (AlgebraicTopology.SingularCochains.cup_simplex 0 2 _ v σ).trans ?_
-  rw [constantCochain_simplexChain', one_mul]
+  rw [TopCat.SingularCochainSheaf.constantCochain_simplexChain, one_mul]
   congr 2
   have h : (fun i : Fin (2 + 1) => (⟨0 + i.val, by omega⟩ : Fin (0 + 2 + 1))) = id :=
     funext fun i => Fin.ext (Nat.zero_add _)
@@ -88,7 +70,7 @@ private theorem constantCochain_one_cup (Z : Type) [TopologicalSpace Z]
   rfl
 
 /-- The degree-zero cycle of the constant cochain `1`. -/
-private def constantCycle (Z : Type) [TopologicalSpace Z] :
+def constantCycle (Z : Type) [TopologicalSpace Z] :
     (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).cycles 0 :=
   ((AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).sc 0).abCyclesIso.inv
     ⟨TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1,
@@ -102,7 +84,7 @@ private theorem constantCycle_iCycles (Z : Type) [TopologicalSpace Z] :
   ShortComplex.abCyclesIso_inv_apply_iCycles _ _
 
 /-- The unit class `1 ∈ H⁰(Z; ℤ)`, the class of the constant cochain `1`. -/
-private def singularUnit (Z : Type) [TopologicalSpace Z] :
+def singularUnit (Z : Type) [TopologicalSpace Z] :
     AlgebraicTopology.SingularCochains.integralCohomology Z 0 :=
   (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 0 (constantCycle Z)
 
@@ -118,7 +100,7 @@ private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
   exact (constantCochain_one_cup Z _).symm
 
 /-- The unit class of `H⁰(f⁻¹W; ℤ)` as a section of the singular cohomology presheaf. -/
-private def preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
+def preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
     (preCohomology f 0).obj (op W) :=
   (singularEvaluation f W 0).symm (singularUnit _)
 
@@ -248,8 +230,9 @@ private theorem cohomologyUnit_preUnit_homologyι {X Y : TopCat.{0}} (f : X ⟶ 
     (h6.trans (h7.trans (congrArg (fun z => (pC.f 0).app (op W) z) h2)))
 
 /-- **Degree-zero unit.** The unit `ℤ_Y → R⁰f_*ℤ_X` on the constant section `1` is the
-cohomology unit of the singular unit class. -/
-private theorem constantBaseUnit_one {X Y : TopCat.{0}} (f : X ⟶ Y)
+cohomology unit of the singular unit class: the augmentation identity of `constantBaseUnit` in
+degree zero. -/
+theorem constantBaseUnit_one {X Y : TopCat.{0}} (f : X ⟶ Y)
     (hLC : LocallyContractibleSpace X)
     (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X)) (W : Opens Y) :
     (CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit f).hom.app (op W)

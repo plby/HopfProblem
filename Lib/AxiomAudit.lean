@@ -11170,8 +11170,6 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.allDegreeComparison_succ
 #print axioms Geometry.Toric.A2.allDegreeNormalization_succ
 #print axioms Geometry.Toric.A2.sectorStalkEvaluation
-#print axioms Geometry.Toric.A2.extHomologyIso_symm_eq_positive
-#print axioms Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ
 #print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.extIsoHomologyZero
 #print axioms TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero
 #print axioms CochainComplex.homotopy_on_cocycle_zero
@@ -22381,6 +22379,14 @@ is an evidence command rather than library content.
 /-! `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (forward-page R14B-F1) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
+#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
+#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
 /-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary`: `sectionsCohomologyEquiv` keeps its value
 `sectionsCohomologyEquiv` is, definitionally, its previous definition with the previous value of
 `resolutionCohomologyPresheafIsoPositive` (the represented-Hom comparison followed by the whiskered
