@@ -368,10 +368,7 @@ theorem cohomologyEvaluation_eq_comparison {X Y : TopCat.{0}} (f : X ⟶ Y) (y :
         (TopCat.ConstantSheaf.sheaf X A) n α).comp
         (Ext.mk₀ ((constantInverseImageIso (fibreInclusion f y)).inv.app A)) (add_zero n) := by
   rw [← neighborhoodEvaluation_openComparison f y A n V hy α]
-  refine (congrArg (fun e => pullback (fibreIntoPreimage f y V hy) A n e)
-    (openComparison_apply A n ((Opens.map f).obj V) α)).trans ?_
-  rw [pullback_comparison, ← inverseImageUnit_comp]
-  rfl
+  exact neighborhoodEvaluation_openComparison_eq_comparison f y A n V hy α
 
 /-- The inverse of the identification of degree-zero `Ext` out of the free sheaf on `U` with
 sections over `U` sends a section to the class of its representing morphism. -/

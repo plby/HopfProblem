@@ -17398,6 +17398,8 @@ is an evidence command rather than library content.
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation
 #check @ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
 #print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_restrict
+#check @ConstantCohomologyNaturality.neighborhoodEvaluation_openComparison_eq_comparison
+#print axioms ConstantCohomologyNaturality.neighborhoodEvaluation_openComparison_eq_comparison
 #check @ConstantCohomologyNaturality.evaluationData
 #print axioms ConstantCohomologyNaturality.evaluationData
 #check @ConstantCohomologyNaturality.canonicalEvaluation

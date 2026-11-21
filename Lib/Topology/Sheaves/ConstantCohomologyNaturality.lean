@@ -1593,6 +1593,25 @@ section PositiveEvaluation
 
 open TopCat.Sheaf.OpenRestriction TopCat.FiniteClosedPushforward
 
+/-- On a neighbourhood class, the fibre evaluation of its open comparison is the comparison along
+the inverse image under the fibre inclusion, from the free sheaf on `f⁻¹U` to the constant sheaf
+on the fibre, followed by the identification of the inverse image of the constant sheaf. -/
+theorem neighborhoodEvaluation_openComparison_eq_comparison {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
+    [T2Space X] [T1Space Y] (A : AddCommGrpCat.{u}) (n : ℕ) (U : Opens Y) (hy : y ∈ U)
+    (α : Ext.{u} (C := TopCat.Sheaf AddCommGrpCat.{u} X)
+      ((CategoryTheory.Sheaf.Leray.freeOpenFunctor X).obj ((Opens.map f).obj U))
+      (TopCat.ConstantSheaf.sheaf X A) n) :
+    neighborhoodEvaluation f y A n U hy (openComparison A n ((Opens.map f).obj U) α) =
+      (Ext.ExactFunctorComparison.map (inverseImage (fibreInclusion f y))
+        (inverseImageUnit (fibreInclusion f y) ((Opens.map f).obj U)
+          (fibre_mem_preimage (fibreInclusion f y) f y (map_fibreInclusion f y) U hy))
+        (TopCat.ConstantSheaf.sheaf X A) n α).comp
+        (Ext.mk₀ ((constantInverseImageIso (fibreInclusion f y)).inv.app A)) (add_zero n) := by
+  refine (congrArg (fun e => pullback (fibreIntoPreimage f y U hy) A n e)
+    (openComparison_apply A n ((Opens.map f).obj U) α)).trans ?_
+  rw [pullback_comparison, ← inverseImageUnit_comp]
+  rfl
+
 /-- On a neighbourhood class, the fibre evaluation of its open comparison is the literal
 finite-closed restriction of the class to the fibre. -/
 theorem neighborhoodEvaluation_openComparison {X Y : TopCat.{u}} (f : X ⟶ Y) (y : Y)
@@ -1614,15 +1633,7 @@ theorem neighborhoodEvaluation_openComparison {X Y : TopCat.{u}} (f : X ⟶ Y) (
   let _ := (pushforward_preservesFiniteLimitsAndColimits i hi hfin).1
   let _ := pushforward_preservesFiniteColimits i hi hfin
   -- the left side is the comparison along the fibre inclusion
-  have hL : neighborhoodEvaluation f y A n U hy (openComparison A n V α) =
-      (Ext.ExactFunctorComparison.map (inverseImage i) (inverseImageUnit i V hV)
-        (TopCat.ConstantSheaf.sheaf X A) n α).comp
-        (Ext.mk₀ ((constantInverseImageIso i).inv.app A)) (add_zero n) := by
-    refine (congrArg (fun e => pullback (fibreIntoPreimage f y U hy) A n e)
-      (openComparison_apply A n V α)).trans ?_
-    rw [pullback_comparison, ← inverseImageUnit_comp]
-    rfl
-  rw [hL]
+  rw [neighborhoodEvaluation_openComparison_eq_comparison f y A n U hy α]
   have hν : neighborhoodUnit i V hV ≫
       (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i).map (inverseImageUnit i V hV) =
       𝟙 _ ≫ (inverseImageAdjunction i).unit.app (freeOpen V) := by
