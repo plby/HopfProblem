@@ -1961,3 +1961,116 @@ Model and effort: Claude Opus 5.5, high.
 Emotional state: +80 (long, steady grind through the TopCat.Sheaf / Sheaf instance seam; very satisfied at the end).
 What I enjoyed most: the sign of the literal d₂ falling out exactly as the records predict — the `(−1)^{m+1}` of the
 mapping-cone homotopy meeting the `−1` of the augmentation and the `∂tr = −∂_MV` convention, with no fudge anywhere.
+
+# R14B-F1 / N11a-raw / N25b-coordinate — 2026-11-21T21:38:13+01:00
+Seat `stage6-direct-A-raw` (Claude Opus 5.5, high). Branch `seat/stage6-direct-A-raw`, start HEAD `938a7e6ef` (verified).
+FP ledger SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (candidate under joint
+re-freeze). Records `/home/goblin/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
+`FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`: each a byte-exact substring of the ledger.
+Not touched: the B-R14B-F0 files of the parallel seat.
+## Boundaries
+- **B-N11a-raw** (66d76de39), `Center/Native/ForwardTargets.lean` (appended): `targetClass` =
+  `(targetCoordinate ℓ i T hρ).symm 1`, `targetClass_coordinate` (`apply_symm_apply`), `targetCoordinate_symm`
+  (`map_smul`), `targetPageClass` = `(resolutionPostnikovE₂AddEquiv …).symm (targetClass …)`, `lowerTargetCoordinate` =
+  the recorded `Fin.cases` expression. 5/5.
+- **B-N25b-coordinate** (23e599ee5), new `Center/Native/ForwardDifferentials.lean` (registered in `Center.lean`):
+  `literalLowerTargetCoordinate` = `(toricCuspCap.pageTwoTermEquivLeray ℓ 2 i.castSucc).trans (lowerTargetCoordinate ℓ T hρ i)`. 1/1.
+- **B-R14B-F1** (767be8cc4), new FREE module `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean` (registered in
+  `Lib.lean`, imports exactly `SingularCechCup` and `TwoOpenClutching`): `sheafCup_constantBaseUnit_two`, a real proof
+  along the review's route. 1/1.
+## Proof of sheafCup_constantBaseUnit_two
+1. Degree-zero augmentation identity (private `constantBaseUnit_one`): on every open `W`, the unit on the constant
+   section `1` equals `(cohomologyUnit f hLC I 0).app W` of the singular unit class. Both are compared after the
+   injective map `R⁰f_*ℤ ≅ H⁰(f_*I) → (f_*I)⁰/B⁰` (`e₀.hom` bijective, `homologyι` mono). Unit side: the landed
+   `constantBaseUnit_homologyι` and `ConstantSheaf.pushforwardHom_app_unit` give `pOpcycles(I.ι⁰(1))`. Singular side:
+   `homologyπ_mapHomologyIso_hom`, `homologyπ_naturality`, the landed `homologyπ_toSheafify_sheafHomologyIso_inv`,
+   `homology_π_ι`, `sheafifiedCycles_iCycles`, `cyclesMap_i` reduce it to `pOpcycles` of the comparison image of the
+   constant cochain `1`; that image is `I.ι⁰(1)` by `toSheafify_naturality` (augmentation of the singular-cochain sheaf),
+   `toInjectiveResolution_augmentation` and `single₀_map_f_zero` (the `ℤ ≅ ULift ℤ` coefficient iso).
+2. Local singular representatives: `cohomologyUnit f hLC I 2` is locally surjective (`cohomologyUnit_sheafification_isIso`);
+   near every point `x|_W = α₂(y)`. Then `μ(1, x)|_W = μ(α₀(1_W), α₂ y) = α₂(1 ⌣ y) = α₂ y` by `sheafCup_cohomologyUnit`,
+   `preCohomologyCup_evaluation` and the left-unit property of the singular cup product; `eq_of_locally_eq'` gives the
+   section identity, bilinearity gives `k`. No global lift is used.
+## Helpers added (all private to SingularCupUnit.lean; no new public declaration besides the recorded output)
+`constantCochain_simplexChain'` (a copy of the public `TopCat.SingularCochainSheaf.constantCochain_simplexChain` of
+`ZeroComparison`, which is outside the recorded import set), `constantCochain_one_cup`, `constantCycle`,
+`constantCycle_iCycles`, `singularUnit`, `singularUnit_cup`, `preUnit`, `preCohomologyCup_preUnit`,
+`presheafComparison_constantCochain`, `constantBaseUnit_one_homologyι`, `cohomologyUnit_preUnit_homologyι`,
+`constantBaseUnit_one`.
+## Returns
+None.
+## Certificates (recorded open contexts; compiled with `lake.sh env lean`, exit 0)
+Center outputs, in `namespace Center.Native.ForwardPage` with `open CategoryTheory CategoryTheory.Limits Opposite
+TopologicalSpace`, `open scoped ContinuousMap Topology Matrix TensorProduct ZeroObject DirectSum`, local instance
+`HasDerivedCategory.standard`; the Lib output with the record's nine open namespaces and the same local instance:
+```lean
+example : ∀ (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)),
+    CategoryTheory.Sheaf.H.{0} (directImage ℓ (targetDegree i)) 2 := @Center.Native.ForwardPage.targetClass
+
+example : ∀ (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)),
+    targetCoordinate ℓ i T hρ (targetClass ℓ i T hρ) = 1 := @Center.Native.ForwardPage.targetClass_coordinate
+
+example : ∀ (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) (n : ℤ),
+    (targetCoordinate ℓ i T hρ).symm n = n • targetClass ℓ i T hρ := @Center.Native.ForwardPage.targetCoordinate_symm
+
+example : ∀ (ℓ : ℤ) (i : Fin 4)
+    (T : nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i) (hρ : Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)),
+    ((toricCuspCap.spectralSequence ℓ).page 2).X (2, targetDegree i) := @Center.Native.ForwardPage.targetPageClass
+
+example : ∀ (ℓ : ℤ)
+    (T : ∀ i : Fin 4, nearbyTargetCohomology ℓ (targetDegree i) ≃+
+      targetCoinvariant i)
+    (hρ : ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) (i : Fin 3),
+    toricCuspCap.E₂ ℓ 2 i.castSucc ≃ₗ[ℤ] ℤ := @Center.Native.ForwardPage.lowerTargetCoordinate
+
+example : ∀ (ℓ : ℤ)
+    (T : ∀ i : Fin 4, nearbyTargetCohomology ℓ (targetDegree i) ≃+ targetCoinvariant i)
+    (hρ : ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (restrictionUnit ℓ (targetDegree i)) 2)) (i : Fin 3),
+    toricCuspCap.PageTwoTerm ℓ 2 i.castSucc ≃ₗ[ℤ] ℤ := @Center.Native.ForwardPage.literalLowerTargetCoordinate
+
+example : ∀ {X Y : TopCat.{0}} (f : X ⟶ Y)
+    (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ W : Opens X, ParacompactSpace W]
+    (V : Opens Y) (k : ℤ)
+    (x : (higherDirectImageSheaf f
+      (TopCat.ConstantSheaf.integralSheaf X) 2).obj.obj (op V)),
+    (sheafCup f hLC I 0 2).val V
+      ((CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit f).hom.app (op V)
+        ((CategoryTheory.toSheafify (Opens.grothendieckTopology Y)
+          ((Functor.const (Opens Y)ᵒᵖ).obj
+            (AddCommGrpCat.of (ULift.{0} ℤ)))).app (op V) (ULift.up k))) x = k • x := @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
+```
+## Audit lines
+`Center/Proof/AxiomAudit.lean`: the six Center names, each `[propext, Classical.choice, Quot.sound]`;
+`Lib/AxiomAudit.lean`: `sheafCup_constantBaseUnit_two` `[propext, Classical.choice, Quot.sound]`.
+## Final checks (at 767be8cc4; this receipt commit follows)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10393 jobs).` No `error`, no `sorry`; every axiom line within
+  `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9884 jobs).`
+- Isolation greps (`.lean`): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared → Hopf/Center 0, Center → Hopf 0.
+  No `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`. `git diff --check 938a7e6ef HEAD`: clean.
+- Statement check: `git diff 938a7e6ef` over the changed files has 0 removed lines (pure additions); signatures of the seven
+  outputs byte-exact against the records (substring check of `declaration` in the destination files).
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`
+  (unchanged; the new outputs are not yet consumed).
+## Ledger items
+- None required. Optional: the private degree-zero identity `constantBaseUnit_one` (unit on `1` = cohomology unit of the
+  singular unit class) is the natural public supplier for N23b-style consumers if a later record wants it.
+## Deviations of form
+- `Center/Native/ForwardDifferentials.lean` is a new file (record: `existing_file: false`) and is registered in `Center.lean`
+  so that `lake build Center` covers it; `Center.lean` is not in the brief's file list.
+- The record's recipe names `SingularIntegralCohomology.unitClass_cup`; its module `IntegralRing` is a non-`module` file
+  and cannot be imported into the recorded `module` header, so the left-unit fact is proved privately for the
+  `constantCochain 1` representative (`singularUnit_cup`, through the landed `cohomologyCup_cycles` and `cup_simplex`);
+  `singularUnit` is NOT definitionally `unitClass` — different representatives, equal by `cochain_ext` (Fable review).

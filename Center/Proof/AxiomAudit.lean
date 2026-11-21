@@ -244,6 +244,7 @@ import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
 import Center.Native.ForwardTargets
+import Center.Native.ForwardDifferentials
 import Center.Native.ForwardFundamentalGroup
 import Center.Native.FundamentalGroupPresentation
 import Center.Native.Realization.Integral
@@ -7913,3 +7914,17 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate
 #check @Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
 #print axioms Center.Native.ForwardFundamentalGroup.fundamentalGroupCyclicCoordinate_symm_one
+/-! ## `Center.Native.ForwardTargets` (forward-page N11a, boundary B-N11a-raw) -/
+#check @Center.Native.ForwardPage.targetClass
+#print axioms Center.Native.ForwardPage.targetClass
+#check @Center.Native.ForwardPage.targetClass_coordinate
+#print axioms Center.Native.ForwardPage.targetClass_coordinate
+#check @Center.Native.ForwardPage.targetCoordinate_symm
+#print axioms Center.Native.ForwardPage.targetCoordinate_symm
+#check @Center.Native.ForwardPage.targetPageClass
+#print axioms Center.Native.ForwardPage.targetPageClass
+#check @Center.Native.ForwardPage.lowerTargetCoordinate
+#print axioms Center.Native.ForwardPage.lowerTargetCoordinate
+/-! ## `Center.Native.ForwardDifferentials` (forward-page N25b, boundary B-N25b-coordinate) -/
+#check @Center.Native.ForwardPage.literalLowerTargetCoordinate
+#print axioms Center.Native.ForwardPage.literalLowerTargetCoordinate

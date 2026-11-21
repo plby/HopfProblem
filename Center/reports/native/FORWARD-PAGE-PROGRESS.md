@@ -754,3 +754,24 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
 - none: final gate green, receipt in FORWARD-PAGE-STAGE6.md
 ## Blocked
 - none
+
+# R14B-F1 / N11a-raw / N25b-coordinate — 2026-11-21T21:12:38+01:00
+Branch `seat/stage6-direct-A-raw`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256 `41b474b5…2b8e21` verified (candidate
+under joint re-freeze). Records: `/home/goblin/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
+`FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`; all three byte-exact substrings of the ledger.
+Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N25b-coordinate, B-R14B-F1.
+## Done
+- B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): 66d76de39
+- B-N25b-coordinate (1/1 output, new `Center/Native/ForwardDifferentials.lean`, registered in `Center.lean`, audited):
+  23e599ee5
+- B-R14B-F1 (1/1 output `sheafCup_constantBaseUnit_two`, new FREE `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`,
+  registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`; real proof along the review's route, private helpers only):
+  767be8cc4
+- final gate green (10393 / 9884 jobs, closure 118944 / 0) and receipt (FORWARD-PAGE-STAGE6.md
+  "R14B-F1 / N11a-raw / N25b-coordinate"): this commit
+## In progress
+- none
+## Next
+- none (seat closed); coordinator review
+## Blocked
+- none

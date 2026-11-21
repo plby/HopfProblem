@@ -1103,6 +1103,7 @@ import Lib.CategoryTheory.Sites.Leray.SingularDerivation
 import Lib.CategoryTheory.Sites.Leray.RefinedCupDerivation
 import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 import Lib.CategoryTheory.Sites.Leray.TwoOpenClutching
+import Lib.CategoryTheory.Sites.Leray.SingularCupUnit
 import Lib.CategoryTheory.Sites.Leray.SingularComparisonStalk
 import Lib.CategoryTheory.Abelian.Injective.ExtConnecting
 import Lib.Algebra.Group.CharacterKernel

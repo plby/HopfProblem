@@ -250,6 +250,7 @@ import Center.Native.ForwardMiddleColumn
 import Center.Native.ForwardClutching
 import Center.Native.ForwardProducts
 import Center.Native.ForwardTargets
+import Center.Native.ForwardDifferentials
 import Center.Native.ForwardFundamentalGroup
 import Center.Native.FundamentalGroupPresentation
 import Center.Native.Realization.Integral
