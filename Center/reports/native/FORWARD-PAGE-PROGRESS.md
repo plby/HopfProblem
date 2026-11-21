@@ -812,10 +812,12 @@ SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verif
 - B-N22a-stalk: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`, `regularStalk_sheafCup` proved as
   recorded (signatures byte-exact); the two landed `regularSectionsEquiv*_stalkMap` unchanged: 7775aff84
 - B-N23: `source_one_cup_two` proved as recorded, coefficient 12 (`12γ ⌣ 2q = 24γuw`, `R₃(a₃) = 2`); `pageProduct`
-  unchanged: commit follows this file
+  unchanged: 7f1b751eb
+- gate (10392 jobs), chain (9884 jobs), closure 118944 / 0, census, isolation: green; receipt "N22a-stalk / N23" in
+  FORWARD-PAGE-STAGE6.md: receipt commit
 ## In progress
-- full gate / chain / closure checks; receipt
+- none
 ## Next
-- receipt "N22a-stalk / N23" in FORWARD-PAGE-STAGE6.md
+- none (B-N22a-2 is not this seat's)
 ## Blocked
 - none

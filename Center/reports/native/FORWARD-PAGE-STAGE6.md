@@ -2155,3 +2155,82 @@ identifications (presheaf homology ↔ sections ↔ Hom ↔ Ext⁰), which a fut
 section class" could absorb.
 ### Returns
 None.
+
+## N22a-stalk / N23 — 2026-11-22T00:50:17+01:00
+Seat `stage6-direct-A-N22a-N23`, branch `seat/stage6-direct-A-N22a-N23`, start HEAD `3cae56633` (verified; = head of
+`seat/stage6-direct-A-S2`: center/native `938a7e6ef` + direct-A supplier F0 + proved unsigned S2). FP ledger SHA-256
+`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (unchanged; extracts used as given).
+Records `/home/goblin/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (B-N22a-stalk only), `FPA-N23-record.txt`,
+`FPA-N22d-record.txt`. Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. F1 (`sheafCup_constantBaseUnit_two`) was
+not needed.
+### Commits
+| boundary | commit | outputs |
+|---|---|---|
+| B-N22a-stalk | 7775aff84 | `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`, `regularStalk_sheafCup` (3 new); `regularSectionsEquivInvariants_stalkMap`, `regularSectionsEquivInt_stalkMap` certified unchanged (5/5) |
+| B-N23 | 7f1b751eb | `source_one_cup_two` (new, coefficient 12 as recorded); `pageProduct` certified unchanged (2/2) |
+Progress file updated in 7f1b751eb; this commit is the receipt.
+### Certificates
+Every recorded `production_declaration` of the seven outputs is a byte-exact substring of its destination, followed by
+` :=`. Probe `/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/Cert.lean` (recorded destination preludes, `open`
+contexts exactly as recorded): each recorded statement as `example <recorded binders> : <recorded type> := by apply
+<name>` (for `regularStalk_sheafCup`: `exact regularStalk_sheafCup ℓ C1 n m V z hz x y`), compiled with `lake.sh env
+lean`, exit 0. `localSingularEdge_stalkMap` has the recorded body `localSingularEdge_stalkMap_degree ℓ C1 0 V z hz α`.
+### Proofs
+- `localSingularEdge_stalkMap_degree` (recipe followed): the edge is the cohomology unit of `singularEvaluation⁻¹ α`
+  (definitional); S1 turns its germ into the neighbourhood germ of the sheaf class; the stalk map of a neighbourhood germ
+  is the comparison of the fibre evaluation (`canonicalStalkToFibre_neighborhoodGermPositive`); S2 makes that the
+  coefficient change of the restriction along `fibreInPreimage`; then coefficient change commutes with pullback and
+  `regularFibreInPiece = fibreInPreimage ∘ fibreAtMap` (`rfl`). Unsigned, no extra hypothesis.
+- `regularStalk_sheafCup` (recipe followed): simultaneous local lifts through the cohomology unit (locally surjective
+  since its sheafification is an isomorphism, `cohomologyUnit_sheafification_isIso`) on `W₁ ⊓ W₂`; germs of the sections
+  and of `μ(x, y)` are germs of `cu a`, `cu b`, `cu(a ⌣ b)` (`sheafCup_cohomologyUnit`, the restriction property of
+  `SheafBilinear`); the degree-general edge, `preCohomologyCup_evaluation`, `cohomologyCup_pullback`, and
+  `torusCoefficientEquiv ∘ coefficientMap ulift.symm = id`.
+- `source_one_cup_two` (recipe followed): `literalPageProduct_left_section` (n = 0, sign `(-1)^0`) and
+  `H.equiv₀_naturality` reduce to `μ_⊤(s₁, s₂) = 12 s₃` for the source sections `s_b = s_b⁻¹(1)`; by `hinj 2` this is
+  `R₃(μ(s₁, s₂)) = 24 = 12 · R₃(s₃)`. At a regular point (the regular locus is nonempty: otherwise the regular sections,
+  `≃ ℤ`, would be sections over the empty space) `R_b` is the coordinate of the invariant stalk value
+  (`regularSectionsEquivInvariants_stalkMap`). Through the cup marking `τ` (N06b) the invariant classes of coordinate
+  `c` are `c γ`, `c q` (`q = x₁∧x₂ + 6 x₀∧x₃`), and the degree-three coordinate is the determinant coordinate at the
+  subtorus `(0,1,2)`; the stalk values of `s₁, s₂` are `12γ`, `2q` (R₁ = 12, R₂ = 2), `regularStalk_sheafCup` with
+  `exteriorCohomology_cup` gives `12γ ⌣ 2q = 24 γ∧x₁∧x₂ + 144 γ∧γ∧x₃ = 24 γuw`, coordinate 24. The coefficient is the
+  recorded 12 (R14b §(4)'s source factor reproduced), not a different value.
+### Helpers added (all `private`, docstringed, in the destination files)
+`ForwardClutching.lean`: `homologyMap_pullback_coefficientMap`, `stalkMapAt_hom_neighborhoodGerm`,
+`stalkMapAt_hom_singularToSheafClass`, `exists_cohomologyUnit_lift`, `torusCoefficientEquiv_coefficientMap`.
+`ForwardProducts.lean`: `cf`, `cw`, `exG`, `exQ`, `exH`, `emb_one/two/three`, `detCoord_cw`, `detCoord_exG/exQ/exH`,
+`cup_exG_exQ`, `invariantOne_vector`, `invariantTwo_vector`, `invariantThree_coordinate`, `regularLocus_nonempty`,
+`germ_restrictionGlobalEquiv`, `invariantOne/Two/Three_marked`, `torusCoefficientEquiv_eq_exterior`,
+`markedTorusEvaluation_eq`, `regularRestriction_stalk`, `pageTwoTermEquivLeray_sourcePageClass`,
+`equiv₀_sourceLerayCoordinate_symm`, `regularRestriction_sourceSection`, `sheafCup_sourceSections`.
+### Returns
+None.
+### Checks
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10392 jobs).` 13913 axiom prints, all within `[propext, Classical.choice, Quot.sound]` (48 constants depend on no
+  axiom); no `sorryAx`. New public lines: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`,
+  `regularStalk_sheafCup`, `source_one_cup_two` — each `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9884 jobs).`
+- Isolation greps 0/0/0; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added; `git diff --check 3cae56633`
+  clean; `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Mechanical statement check: `git diff --numstat 3cae56633` — additions only (ForwardClutching 366/0, ForwardProducts
+  362/0, AxiomAudit 8/0, reports).
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf` (unchanged; no consumer in the closure uses these outputs yet).
+### Ledger items
+- `homologyMap_pullback_coefficientMap`, `torusCoefficientEquiv_coefficientMap`, `exists_cohomologyUnit_lift` are generic
+  (Lib-grade: `SingularCochains/CoefficientIso`, `Leray/SingularComparison`); kept private in Center for now.
+- The torus marking helpers (`exG/exQ/exH`, `invariant*_marked`) are what N23b–N23e will need too; a public home
+  (`ForwardTorusMarking.lean`) would let those boundaries reuse them.
+### Deviations of form
+- Imports added: `ForwardClutching.lean` the record's B-N22a-stalk green imports plus `SingularComparisonStalk`;
+  `ForwardProducts.lean` `TorusCupProduct`, `ForwardTorusMarking`, `ForwardClutching`.
+- The recorded preludes' `set_option maxHeartbeats 4000000` is omitted (seat rule; all proofs fit the default; several
+  steps are phrased with explicit `refine`/`congrArg`/subst-on-degree to avoid expensive unification of stalk terms
+  whose degree indices differ syntactically).
+- Docstrings added to the four new public theorems (records have none); module docstrings extended.
+- Scratch lived under `/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/` (seat protocol), not the jobs path.
+### Simpler mathematics
+The same one fact — restriction to a regular stalk is a ring map in the marked coordinates — drives N23 and N23b–N23e; a
+public lemma "`τ` of the stalk value of a product of global sections is the wedge of the `τ`s" would make each of them a
+few lines. No change to the mathematics of the paper is suggested.
