@@ -22378,3 +22378,29 @@ is an evidence command rather than library content.
 #print axioms CategoryTheory.CochainComplex.MappingFibre.resolutionTransgression_eq_of_comparisons
 #check @CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching
 #print axioms CategoryTheory.CochainComplex.MappingFibre.literalD2_clutching
+
+
+/-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary`: `sectionsCohomologyEquiv` keeps its value
+
+`sectionsCohomologyEquiv` is, definitionally, its previous definition with the previous value of
+`resolutionCohomologyPresheafIsoPositive` (the represented-Hom comparison followed by the whiskered
+`positiveHomologyExtNatIso`, the `extMk` convention) written out. -/
+
+open CategoryTheory Opposite TopologicalSpace in
+example {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X} (I : InjectiveResolution F)
+    (U : Opens X) (n : ℕ) :
+    CategoryTheory.CochainComplex.MappingFibre.sectionsCohomologyEquiv I U n =
+      (by
+        letI := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_additive U
+        letI := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteLimits U
+        letI := _root_.CategoryTheory.Sheaf.Leray.presheafEvaluation_preservesFiniteColimits U
+        exact ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
+            (_root_.CategoryTheory.Sheaf.Leray.underlyingPresheafComplex I.cocomplex)
+            (_root_.CategoryTheory.Sheaf.Leray.presheafEvaluation U) (n + 1)) ≪≫
+          ((CategoryTheory.Sheaf.Leray.representedHomologyPresheafIso I.cocomplex (n + 1)).symm ≪≫
+            Functor.isoWhiskerLeft (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).op
+              (CategoryTheory.InjectiveResolution.positiveHomologyExtNatIso I n)).app
+            (op U)).addCommGroupIsoToAddEquiv :
+        (CategoryTheory.CochainComplex.MappingFibre.sections I.cocomplex U).homology (n + 1) ≃+
+          CategoryTheory.Sheaf.H'.{0} F (n + 1) U) := by
+  rfl

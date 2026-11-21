@@ -767,10 +767,12 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹; `resolutionCohomologyPresheafIsoPositive_app` by `rfl`
   at default heartbeats; both signatures syntactically equal to the record): ac4de4dd9
 - step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`): this
-  commit
+  026af83dd
+- step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
+  `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): this commit
 ## In progress
-- step 4 (explicit-B `MappingFibre.sectionsCohomologyEquiv`)
+- step 5 (full consumer replay = the build)
 ## Next
-- steps 5–7
+- steps 6–7
 ## Blocked
 - none
