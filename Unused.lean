@@ -77,6 +77,7 @@ import Unused.Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 import Unused.Center.Native.ForwardTargets
 import Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Unused.Lib.Geometry.Toric.A2.LocalSystem
+import Unused.Lib.CategoryTheory.Sites.Leray.SingularCupUnit
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -271,6 +272,10 @@ builds it explicitly with `lake build Unused`.
   (`cyclesIsoSc'_inv_abCyclesIso_inv`, `extHomologyIso_symm_eq_positive`,
   `resolutionHomologyExtIsoAll_succ`), moved verbatim from `Lib.Geometry.Toric.A2.LocalSystem`
   (same receipt).
+* `Unused.Lib.CategoryTheory.Sites.Leray.SingularCupUnit`: the value of a constant integral
+  `0`-cochain on a singular `0`-simplex (`constantCochain_simplexChain'`), the specialisation
+  `A := ℤ` of `TopCat.SingularCochainSheaf.constantCochain_simplexChain`, moved verbatim from
+  `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
