@@ -3,18 +3,17 @@
 Base `c34e9c795`. Model: Claude Opus 5.5.
 
 ## Done
-- Item 1: `CategoryTheory.InjectiveResolution.extZeroHomComplexIso_hom_comp_homSectionsComplexIso` landed in
-  `Lib/Topology/Sheaves/SingularCochainSheaf/InjectiveComparison.lean` (probe in `Lib/AxiomAudit.lean`);
-  `singularResolutionHom_sections` shortened (statement unchanged). Commit `66229bc63`.
-- Item 2: `ConstantCohomologyNaturality.neighborhoodEvaluation_openComparison_eq_comparison` (the former inner `hL`)
-  landed beside `neighborhoodEvaluation_openComparison` (which now rewrites with it); `cohomologyEvaluation_eq_comparison`
-  derived from it. Commit: this one.
+- Item 1: sections-alignment lemma named, `singularResolutionHom_sections` shortened — `66229bc63`.
+- Item 2: `neighborhoodEvaluation_openComparison_eq_comparison` exported, `cohomologyEvaluation_eq_comparison` derived — `50dbc37a6`.
+- Item 3: `Unused.Lib.Topology.GermSpace` registered in `Unused.lean` (the other 12 are indexed by `Unused/Further.lean`) — `41cf9b55a`.
+- Item 4: nothing to do (neither local instance exists in code).
+- Receipt `POLISH-2026-11-21b.md`; all final checks green at `41cf9b55a`, closure 118944 / 0.
 
 ## In progress
 - none
 
 ## Next
-- Item 3 (`Unused.lean` index), item 4 (local instances), receipt, final checks.
+- coordinator merge.
 
 ## Blocked
 - none
