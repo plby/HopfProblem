@@ -771,7 +771,7 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
   `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): 9c053f411
 - step 5 (full consumer replay = the build, no source change): gate `Build completed successfully (10392 jobs).`,
-  chain `Build completed successfully (9884 jobs).`; 181 distinct modules recompiled over steps 1–5, zero consumer
+  chain `Build completed successfully (9884 jobs).`; 182 distinct modules recompiled over steps 1–5 (Lib 31, Center 62, W4W1 74, Unused 14, S6 1; the progress note first said 181 — Fable review fix 1), zero consumer
   statement or proof changes, no return: 06d754dfb
 - step 1 amendment: `universe u v` keeps the level-parameter order of the relocated `ofInjectiveResolution`
   (before/after `#check` of all five interventions identical): 399976778; gate (10392 jobs) and chain (9884 jobs)
