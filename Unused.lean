@@ -78,6 +78,7 @@ import Unused.Center.Native.ForwardTargets
 import Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Unused.Lib.Geometry.Toric.A2.LocalSystem
 import Unused.Lib.CategoryTheory.Sites.Leray.SingularCupUnit
+import Unused.Lib.Topology.GermSpace
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -276,6 +277,11 @@ builds it explicitly with `lake build Unused`.
   `0`-cochain on a singular `0`-simplex (`constantCochain_simplexChain'`), the specialisation
   `A := ℤ` of `TopCat.SingularCochainSheaf.constantCochain_simplexChain`, moved verbatim from
   `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (same receipt).
+* `Unused.Lib.Topology.GermSpace`: the étalé space `ComplexGeometry.GermSpace` of the local germs
+  satisfying two predicates, archived verbatim from `Lib.Geometry.Complex.Surface.BranchedCover` once
+  its consumers used the one-predicate `GermSpace` of `Lib.Topology.GermSpace`; the archived
+  `Unused.Lib.Geometry.Complex.Surface.BranchedCover` imports it (receipt
+  `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
