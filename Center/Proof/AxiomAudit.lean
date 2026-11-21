@@ -6787,6 +6787,8 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.ForwardProducts` (forward-page N23) -/
 #check @Center.Native.ForwardPage.pageProduct
 #print axioms Center.Native.ForwardPage.pageProduct
+#check @Center.Native.ForwardPage.source_one_cup_two
+#print axioms Center.Native.ForwardPage.source_one_cup_two
 /-! ## `Center.Native.ForwardProducts` (forward-page N23a) -/
 #check @Center.Native.ForwardPage.degree_five_product_zero
 #print axioms Center.Native.ForwardPage.degree_five_product_zero
