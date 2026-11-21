@@ -765,10 +765,12 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - step 1 (new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`, 7/7
   signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): dfd6b5fff
 - step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹; `resolutionCohomologyPresheafIsoPositive_app` by `rfl`
-  at default heartbeats; both signatures syntactically equal to the record): this commit
+  at default heartbeats; both signatures syntactically equal to the record): ac4de4dd9
+- step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`): this
+  commit
 ## In progress
-- step 3 (CF N32 `allDegreeNormalization` match body, `_succ` by `rfl`)
+- step 4 (explicit-B `MappingFibre.sectionsCohomologyEquiv`)
 ## Next
-- steps 4–7
+- steps 5–7
 ## Blocked
 - none
