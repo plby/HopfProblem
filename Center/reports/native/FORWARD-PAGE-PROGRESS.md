@@ -766,10 +766,12 @@ Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N2
   23e599ee5
 - B-R14B-F1 (1/1 output `sheafCup_constantBaseUnit_two`, new FREE `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`,
   registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`; real proof along the review's route, private helpers only):
-  this commit
+  767be8cc4
+- final gate green (10393 / 9884 jobs, closure 118944 / 0) and receipt (FORWARD-PAGE-STAGE6.md
+  "R14B-F1 / N11a-raw / N25b-coordinate"): this commit
 ## In progress
-- final gate
+- none
 ## Next
-- receipt
+- none (seat closed); coordinator review
 ## Blocked
 - none
