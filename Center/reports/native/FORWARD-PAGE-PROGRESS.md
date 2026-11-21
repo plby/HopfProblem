@@ -763,10 +763,12 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 `/home/goblin/seats/stage6-direct-A-F0/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-F0/`.
 ## Done
 - step 1 (new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`, 7/7
-  signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): this commit
+  signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): dfd6b5fff
+- step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹; `resolutionCohomologyPresheafIsoPositive_app` by `rfl`
+  at default heartbeats; both signatures syntactically equal to the record): this commit
 ## In progress
-- step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹, `_app`)
+- step 3 (CF N32 `allDegreeNormalization` match body, `_succ` by `rfl`)
 ## Next
-- steps 3–7
+- steps 4–7
 ## Blocked
 - none

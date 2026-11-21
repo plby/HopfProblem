@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
-public import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionHomology
+public import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionDimensionShift
 public import Lib.CategoryTheory.Sites.Leray.HigherDirectImageSheafification
 public import Lib.Topology.Sheaves.OpenRestriction.Cohomology
 
@@ -215,16 +215,26 @@ def representedHomologyPresheafIso
 
 /-- In every positive degree, an explicit injective resolution computes the sheaf-cohomology
 presheaf: `U ↦ Hⁿ⁺¹(Γ(U, I))` is `U ↦ Hⁿ⁺¹(U, G)`.  This is the presheaf identification used in
-the proof of Hartshorne III.8.1. -/
+the proof of Hartshorne III.8.1.  At each open `U` it is the inverse of the dimension-shift
+isomorphism `InjectiveResolution.dimensionShiftIso` for the free sheaf `ℤ_U`, after the
+represented-Hom/sections comparison (`resolutionCohomologyPresheafIsoPositive_app`). -/
 def resolutionCohomologyPresheafIsoPositive
     {G : TopCat.Sheaf AddCommGrpCat.{u} X} (I : InjectiveResolution G) (n : ℕ) :
     homologyPresheaf I.cocomplex (n + 1) ≅
       CategoryTheory.Sheaf.cohomologyPresheaf G (n + 1) :=
   (representedHomologyPresheafIso I.cocomplex (n + 1)).symm ≪≫
     Functor.isoWhiskerLeft (freeOpenFunctor X).op
-      (positiveHomologyExtNatIso I n)
+      (InjectiveResolution.dimensionShiftNatIso I n)
 
 end SheafSections
+
+/-- The component of `resolutionCohomologyPresheafIsoPositive` at an open `U`: the inverse
+represented-Hom/sections comparison followed by the inverse dimension-shift isomorphism
+`Hⁿ⁺¹(Hom(ℤ_U, I•)) ≅ Extⁿ⁺¹(ℤ_U, G)`. -/
+theorem resolutionCohomologyPresheafIsoPositive_app {X : TopCat.{u}} {G : TopCat.Sheaf AddCommGrpCat.{u} X} (I : InjectiveResolution G) (n : ℕ) (U : Opens X) :
+    (resolutionCohomologyPresheafIsoPositive I n).app (op U) =
+      (homSectionsHomologyIso I.cocomplex U (n+1)).symm ≪≫
+        (CategoryTheory.InjectiveResolution.dimensionShiftIso I (TopCat.Sheaf.OpenRestriction.freeOpen U) n).symm := by rfl
 
 section Pushforward
 
