@@ -785,3 +785,19 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 - none
 ## Blocked
 - none
+
+# N22d S2 (unsigned fibre restriction, boundary B-N22d) — 2026-11-21T23:06:48+01:00
+Branch `seat/stage6-direct-A-S2`, start HEAD `ceb2849e8` (verified; = `seat/stage6-direct-A-F0` head: center/native
+`938a7e6ef` plus the direct-A supplier boundary B-R14B-F0). FP ledger SHA-256
+`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified. Record:
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (ledger substring modulo one trailing newline).
+Brief: `/home/goblin/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-S2/`.
+## Done
+- S2 `singularToSheafClass_fibreRestriction` proved exactly as recorded (unsigned, record signature byte-exact), with 14
+  public helpers and one private lemma, all in the destination file; module green: 10cf22208
+## In progress
+- audit lines (Lib/AxiomAudit.lean, uncommitted until the gate is green); gate build running
+## Next
+- gate, chain, census, isolation, closure; receipt "N22d S2" in FORWARD-PAGE-STAGE6.md
+## Blocked
+- none
