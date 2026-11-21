@@ -754,3 +754,19 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
 - none: final gate green, receipt in FORWARD-PAGE-STAGE6.md
 ## Blocked
 - none
+
+# R14B-F0 (direct-A normalisation, boundary B-R14B-F0) — 2026-11-21T21:14:11+01:00
+Branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256
+`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= candidate hash). Record:
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (byte-exact substring of the FP ledger; the
+N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plus one trailing newline). Brief:
+`/home/goblin/seats/stage6-direct-A-F0/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-F0/`.
+## Done
+- step 1 (new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`, 7/7
+  signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): this commit
+## In progress
+- step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹, `_app`)
+## Next
+- steps 3–7
+## Blocked
+- none

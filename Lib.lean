@@ -530,6 +530,7 @@ import Lib.Algebra.Homology.DerivedCategory.Ext.ExactFunctorComparison
 import Lib.Algebra.Homology.DerivedCategory.Ext.AcyclicResolutionH1ExactFunctor
 import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionHomology
 import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionCoyoneda
+import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionDimensionShift
 import Lib.CategoryTheory.Abelian.Projective.DimensionEquivalence
 import Lib.CategoryTheory.Abelian.RightDerived
 import Lib.CategoryTheory.Abelian.RightDerived.Connecting
