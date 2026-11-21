@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 module
 
+public import Lib.Algebra.Homology.DerivedCategory.Ext.InjectiveResolutionDimensionShift
 public import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
 public import Lib.Topology.Sheaves.SingularCochainSheaf.AllOpenComparison
 public import Lib.Topology.Sheaves.ConstantCohomologyNaturality
@@ -167,18 +168,6 @@ def injectiveDescHomotopy {R : ExactAugmentedCochainComplex (C := C)} {I : Injec
     _root_.Homotopy g h :=
   Homotopy.equivSubZero.invFun (injectiveDescHomotopyZero (g - h) (by
     rw [HomologicalComplex.sub_f_apply, Preadditive.comp_sub, hgh, sub_self]))
-
-/-- An injective resolution as an exact augmented complex. -/
-def ofInjectiveResolution (I : InjectiveResolution Y) : ExactAugmentedCochainComplex (C := C) where
-  F := Y
-  complex := I.cocomplex
-  ι := I.ι.f 0
-  zero := I.ι_f_zero_comp_complex_d
-  initialExact := I.exact₀
-  mono_ι := by
-    have : Mono (I.ι.f 0) := inferInstance
-    exact this
-  positiveExact n := I.exact_succ n
 
 end CategoryTheory.Abelian.Ext.ExactAugmentedCochainComplex
 

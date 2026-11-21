@@ -67,7 +67,12 @@ def sheafTransgressionBoundary {X : TopCat.{0}} (F : TopCat.Sheaf AddCommGrpCat.
     (-((Opens.mayerVietorisSquare U V).δ F 1 2 rfl).hom)
 
 /-- For an injective resolution `I` of `F`, the cohomology of the sections `Γ(U, I)` in positive
-degree is the sheaf cohomology `Hⁿ⁺¹(U, F)`. -/
+degree is the sheaf cohomology `Hⁿ⁺¹(U, F)`.
+
+This comparison uses the `extMk` convention: a section cocycle goes to its class
+`InjectiveResolution.extMk`, through `InjectiveResolution.positiveHomologyExtNatIso`.  It is not
+the dimension-shift normalization `CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive`,
+and its value is independent of that normalization. -/
 def sectionsCohomologyEquiv {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0} X}
     (I : InjectiveResolution F) (U : Opens X) (n : ℕ) :
     (sections I.cocomplex U).homology (n + 1) ≃+ CategoryTheory.Sheaf.H'.{0} F (n + 1) U := by
@@ -77,7 +82,9 @@ def sectionsCohomologyEquiv {X : TopCat.{0}} {F : TopCat.Sheaf AddCommGrpCat.{0}
   exact ((CategoryTheory.Sheaf.Leray.mapComplexHomologyIso
       (_root_.CategoryTheory.Sheaf.Leray.underlyingPresheafComplex I.cocomplex)
       (_root_.CategoryTheory.Sheaf.Leray.presheafEvaluation U) (n + 1)) ≪≫
-    (_root_.CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive I n).app
+    ((CategoryTheory.Sheaf.Leray.representedHomologyPresheafIso I.cocomplex (n + 1)).symm ≪≫
+      Functor.isoWhiskerLeft (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).op
+        (CategoryTheory.InjectiveResolution.positiveHomologyExtNatIso I n)).app
       (op U)).addCommGroupIsoToAddEquiv
 
 end CategoryTheory.CochainComplex.MappingFibre

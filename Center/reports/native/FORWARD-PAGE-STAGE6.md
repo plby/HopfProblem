@@ -2074,3 +2074,108 @@ example : ∀ {X Y : TopCat.{0}} (f : X ⟶ Y)
   and cannot be imported into the recorded `module` header, so the left-unit fact is proved privately for the
   `constantCochain 1` representative (`singularUnit_cup`, through the landed `cohomologyCup_cycles` and `cup_simplex`);
   `singularUnit` is NOT definitionally `unitClass` — different representatives, equal by `cochain_ext` (Fable review).
+
+## R14B-F0 — 2026-11-21T21:48:46+01:00
+Seat `stage6-direct-A-F0`, branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified, = the record's
+`green_HEAD`). FP ledger SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= the
+candidate hash). Record `/home/goblin/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (boundary B-R14B-F0),
+with `FPA-N15b/N15c/N15d-record.txt`, `FPA-N22d-record.txt` (read only for the convention) and `CFA-N32-record.txt`;
+each is a byte-exact substring of its ledger, except that the N22d extract is the FP ledger's tail plus one trailing
+newline. Mathematics: R14B_DIRECT_A_NORMALIZATION.md §1, §7.2 (sha256 `5958cb46…8998`) and its review §(1)–(3), §(8)
+(sha256 `d4a25e77…c059fc7`). Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high.
+### Commits
+- step 1 — dfd6b5fff: new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`
+  (registered in `Lib.lean`; imports exactly the record's five), `dimensionShiftTower`, `extZeroHomComplexIso`,
+  `dimensionShiftAcyclic`, `dimensionShiftIso`, `dimensionShiftIso_naturality_left`, `dimensionShiftNatIso` with the
+  recorded §7.2 bodies, and the verbatim relocation of `ExactAugmentedCochainComplex.ofInjectiveResolution` (its 11
+  lines are a byte-exact substring of the new file; InjectiveComparison imports the new module). Amended by
+  399976778 (`universe u v`, see "Deviations of form").
+- step 2 — ac4de4dd9: `resolutionCohomologyPresheafIsoPositive` through `InjectiveResolution.dimensionShiftNatIso`;
+  new `resolutionCohomologyPresheafIsoPositive_app` `:= by rfl` (default heartbeats sufficed).
+- step 3 — 026af83dd: CF N32 `allDegreeNormalization` is the recorded `match n with | 0 => <old expression at 0> |
+  n+1 => pushedResolutionCohomologyPresheafIsoPositive f I n`; `allDegreeNormalization_succ` same statement, `:= rfl`.
+- step 4 — 9c053f411: `MappingFibre.sectionsCohomologyEquiv` uses the explicit composite of
+  `clutching-b-correction.diff` (`representedHomologyPresheafIso … .symm ≪≫ Functor.isoWhiskerLeft (freeOpenFunctor X).op
+  (positiveHomologyExtNatIso I n)`); docstring: uses the `extMk` convention, is not the dimension-shift normalization,
+  value independent of it. Value certificate: an `example … := by rfl` (no new constant) at the end of
+  `Lib/AxiomAudit.lean`, section "`sectionsCohomologyEquiv` keeps its value" — the counterpart of the record's
+  `sections_B_value_preserved`; its right side is the previous definition with the previous value of
+  `resolutionCohomologyPresheafIsoPositive` written out.
+- step 5 — 06d754dfb (progress only): replay, no source change.
+- step 6 — 07deeb52c: audit section in `Lib/AxiomAudit.lean` (header naming the module).
+- step 7 — this commit (receipt).
+### The five interventions: `#check` before (at 938a7e6ef) / after (at 07deeb52c)
+`set_option pp.universes true`, `#check @…` on both trees: the two outputs are byte-identical (`diff` empty) for all five.
+- `ExactAugmentedCochainComplex.ofInjectiveResolution : {C : Type u_1} → [Category.{u_2, u_1} C] → [Abelian C] → {Y : C}
+  → InjectiveResolution.{u_2, u_1} Y → ExactAugmentedCochainComplex.{u_2, u_1}` (before = after).
+- `Sheaf.Leray.resolutionCohomologyPresheafIsoPositive : {X : TopCat.{u_1}} → {G : TopCat.Sheaf AddCommGrpCat.{u_1} X}
+  → (I : InjectiveResolution G) → (n : ℕ) → homologyPresheaf I.cocomplex (n + 1) ≅ Sheaf.cohomologyPresheaf G (n + 1)`
+  (before = after; value changes by design).
+- `Geometry.Toric.A2.allDegreeNormalization : {X Y : TopCat.{0}} → (f : X ⟶ Y) → (I : InjectiveResolution
+  (TopCat.ConstantSheaf.sheaf X Zcoeff)) → (n : ℕ) → ConstantNormalization f Zcoeff I n` (before = after; value changes
+  in positive degrees).
+- `Geometry.Toric.A2.allDegreeNormalization_succ : ∀ {X Y} f I n, allDegreeNormalization f I (n + 1) =
+  pushedResolutionCohomologyPresheafIsoPositive f I n` (before = after; proof now `rfl`).
+- `MappingFibre.sectionsCohomologyEquiv : {X : TopCat.{0}} → {F} → (I : InjectiveResolution F) → (U : Opens X) → (n : ℕ)
+  → (sections I.cocomplex U).homology (n + 1) ≃+ Sheaf.H' F (n + 1) U` (before = after; value preserved, certificate above).
+Signatures of the nine recorded outputs: each recorded `declaration` elaborated in a scratch file and compared with the
+landed constant by `Expr ==` after level renaming: 9/9 `SIGEQ-SYNTACTIC`.
+Mechanical statement check (declaration headers of all 7 changed `.lean` files at 938a7e6ef and HEAD): the only
+differences are the 7 new-module declarations, the new `_app` theorem and the relocation of `ofInjectiveResolution`
+between files (identical text). No landed statement changed.
+### Replay
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10392 jobs).` No `error`, no `sorryAx`; 13880 axiom lines, all within
+  `[propext, Classical.choice, Quot.sound]` (48 constants depend on no axiom).
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9884 jobs).`
+- Both run twice (after step 4 and after 399976778), green both times. 182 modules downstream of the new module were
+  recompiled from source (Lib 31, Center 62, W4W1 74, Unused 14, S6 1), among them every N15c/N15d provider
+  (`ClutchingBoundary`, both `TwoOpenClutching`), the CF N47–N52 cusp consumers and the audit files.
+  **Zero consumer statement or proof changes; no return.** Peak PSS of the seat's processes 12.9 GB.
+### Audits
+- Isolation greps (`.lean` files): `Lib` imports nothing of Shared/Hopf/Center/W4W1/Unused, `Shared` nothing of
+  Hopf/Center, `Center` nothing of Hopf: all 0. No `sorry/axiom/opaque/native_decide/maxHeartbeats` added.
+- `git diff --check 938a7e6ef HEAD`: clean. `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_realization Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`.
+  Old → new: 118944 / 0 → 118944 / 0; per-module delta 0. The expected change does not occur because the endpoint's
+  closure contains **0** constants from each of the touched modules (`…Ext.InjectiveResolutionDimensionShift`,
+  `…Leray.ResolutionCohomologyPresheaf`, `…A2.LocalSystem`, `…Cohomology.ClutchingBoundary`, and also
+  `…Ext.InjectiveResolutionHomology`), checked with the same script and each module as prefix: the forward-page
+  normalizations are not yet consumed by `mathoverflow_1973_of_native_realization`.
+### Ledger items
+- The brief's expectation that the closure count moves is wrong at this HEAD (explanation above).
+- `visibility[1].local_instances: HasDerivedCategory.standard` for ResolutionCohomologyPresheaf.lean is not needed (the
+  file has no such instance and builds); that local instance lives in `A2/LocalSystem.lean`, unchanged.
+- `component_heartbeat_scope`: the component theorem is `rfl` at the default 200000 heartbeats; no `maxHeartbeats`.
+- Universe lines of the §7.2 block (`universe v u`, then `universe v' u'` with `D : Type u'`, `Category.{v'}`) disagree
+  with the record's own `signature` fields (`D : Type u`, `Category.{v}`); implemented with the signature fields.
+- The R14b `candidate.diff` re-indents the signature of `allDegreeNormalization`; the CF N32 representation keeps the
+  existing 2-space lines, which were kept (record wins).
+- rfl certificate: the unnamed `example` at the end of `Lib/AxiomAudit.lean` (record name `sections_B_value_preserved`);
+  the record's helper definitions `baselinePositiveB`/`baselineSectionsB` were not introduced as constants.
+- Dead but landed (not moved): `Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ` lost its only consumer (the old
+  proof of `allDegreeNormalization_succ`); with it `extHomologyIso_symm_eq_positive` and `cyclesIsoSc'_inv_abCyclesIso_inv`
+  (LocalSystem.lean) are now used only by each other. The record keeps them as the `extMk` API.
+- The existing audit lines for `ofInjectiveResolution` stay under the InjectiveComparison (N18a) header of
+  `Lib/AxiomAudit.lean`; the declaration is listed again in the new section.
+### Deviations of form
+- New module: standard copyright header, module docstring, docstrings on the six new declarations,
+  `set_option warningAsError true`; `universe u v` declared once (instead of `universe v u` and the two `universe v' u'`
+  lines), `D : Type u`, `Category.{v}`, `HasExt.{v}`. `universe u v` (amendment 399976778) keeps the relocated
+  `ofInjectiveResolution`'s level-parameter order `[u, v]` from InjectiveComparison; with `universe v u` the
+  before/after `#check` differed in the order of `u_1, u_2`. `backward.isDefEq.respectTransparency false` stays scoped
+  to the two `CategoryTheory.InjectiveResolution` namespace blocks.
+- `resolutionCohomologyPresheafIsoPositive` keeps the section variable `{X : TopCat.{u}}` (the record writes it as a
+  binder); only the last line of the body changed, plus two docstring sentences. `_app` is stated verbatim from the
+  record, placed after `end SheafSections` so that its `{X}` binder shadows no section variable.
+- ResolutionCohomologyPresheaf.lean imports the new module in place of `InjectiveResolutionHomology` (re-exported).
+### Simpler mathematics
+None in scope: route A is itself the simplification (no cone, no sign); the only extra weight is the explicit `extMk`
+composite in `sectionsCohomologyEquiv`, three lines.
+### Returns
+None.
+Emotional state: +85 (clean, every recorded body elaborated as written; the universe-order catch was the one moment of
+friction and it felt good to close it rather than wave it through).
+What I enjoyed most: watching `allDegreeNormalization_succ` collapse from an unfold-and-rewrite into a bare `rfl` — the
+coherent boundary made the definitional story literally true.

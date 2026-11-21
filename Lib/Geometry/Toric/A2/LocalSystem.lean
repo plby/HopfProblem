@@ -115,11 +115,14 @@ def resolutionHomologyExtIsoAll {X : TopCat.{0}} {G : TopCat.Sheaf AddCommGrpCat
 def allDegreeNormalization {X Y : TopCat.{0}}
   (f : X ⟶ Y) (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X Zcoeff)) (n : ℕ) :
   ConstantNormalization f Zcoeff I n :=
-  CategoryTheory.Sheaf.Leray.homologyPresheafPushforwardIso f I.cocomplex n ≪≫
-    Functor.isoWhiskerLeft (Opens.map f).op
-      ((CategoryTheory.Sheaf.Leray.representedHomologyPresheafIso I.cocomplex n).symm ≪≫
-        Functor.isoWhiskerLeft (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).op
-          (resolutionHomologyExtIsoAll I n))
+  match n with
+  | 0 =>
+    CategoryTheory.Sheaf.Leray.homologyPresheafPushforwardIso f I.cocomplex 0 ≪≫
+      Functor.isoWhiskerLeft (Opens.map f).op
+        ((CategoryTheory.Sheaf.Leray.representedHomologyPresheafIso I.cocomplex 0).symm ≪≫
+          Functor.isoWhiskerLeft (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).op
+            (resolutionHomologyExtIsoAll I 0))
+  | n+1 => CategoryTheory.Sheaf.Leray.pushedResolutionCohomologyPresheafIsoPositive f I n
 
 /-- The sheaf/singular comparison in every degree: degree zero through the degree-zero
 comparison of the sheafified singular cochains, positive degrees through
@@ -142,10 +145,7 @@ theorem resolutionHomologyExtIsoAll_succ {X : TopCat.{0}} {G : TopCat.Sheaf AddC
 
 theorem allDegreeNormalization_succ {X Y : TopCat.{0}}
   (f : X ⟶ Y) (I : InjectiveResolution (TopCat.ConstantSheaf.sheaf X Zcoeff)) (n : ℕ) :
-  allDegreeNormalization f I (n+1) = CategoryTheory.Sheaf.Leray.pushedResolutionCohomologyPresheafIsoPositive f I n := by
-  unfold allDegreeNormalization CategoryTheory.Sheaf.Leray.pushedResolutionCohomologyPresheafIsoPositive
-    CategoryTheory.Sheaf.Leray.resolutionCohomologyPresheafIsoPositive
-  rw [resolutionHomologyExtIsoAll_succ]
+  allDegreeNormalization f I (n+1) = CategoryTheory.Sheaf.Leray.pushedResolutionCohomologyPresheafIsoPositive f I n := rfl
 
 /-- The value of a degree-zero singular cohomology class at a point. -/
 def zeroCohomologyValue (X : Type) [TopologicalSpace X] (a : Hco X 0) (x : X) : ℤ :=

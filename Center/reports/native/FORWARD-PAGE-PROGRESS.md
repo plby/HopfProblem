@@ -775,3 +775,34 @@ Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N2
 - none (seat closed); coordinator review
 ## Blocked
 - none
+
+# R14B-F0 (direct-A normalisation, boundary B-R14B-F0) — 2026-11-21T21:14:11+01:00
+Branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256
+`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= candidate hash). Record:
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (byte-exact substring of the FP ledger; the
+N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plus one trailing newline). Brief:
+`/home/goblin/seats/stage6-direct-A-F0/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-F0/`.
+## Done
+- step 1 (new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`, 7/7
+  signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): dfd6b5fff
+- step 2 (`resolutionCohomologyPresheafIsoPositive` through A⁻¹; `resolutionCohomologyPresheafIsoPositive_app` by `rfl`
+  at default heartbeats; both signatures syntactically equal to the record): ac4de4dd9
+- step 3 (CF N32 `allDegreeNormalization`: literal old zero branch / positive pushed branch; `_succ` by `rfl`):
+  026af83dd
+- step 4 (explicit `extMk` composite in `MappingFibre.sectionsCohomologyEquiv`, docstring; value certificate: an
+  `example ... := by rfl` at the end of `Lib/AxiomAudit.lean`): 9c053f411
+- step 5 (full consumer replay = the build, no source change): gate `Build completed successfully (10392 jobs).`,
+  chain `Build completed successfully (9884 jobs).`; 182 distinct modules recompiled over steps 1–5 (Lib 31, Center 62, W4W1 74, Unused 14, S6 1; the progress note first said 181 — Fable review fix 1), zero consumer
+  statement or proof changes, no return: 06d754dfb
+- step 1 amendment: `universe u v` keeps the level-parameter order of the relocated `ofInjectiveResolution`
+  (before/after `#check` of all five interventions identical): 399976778; gate (10392 jobs) and chain (9884 jobs)
+  re-run green after it
+- step 6 (audit section in `Lib/AxiomAudit.lean`; all axiom prints within `[propext, Classical.choice, Quot.sound]`;
+  isolation 0; census `ratchet PASS: 38 <= baseline 1648`; closure 118944 / 0, unchanged): 07deeb52c
+- step 7 (receipt, FORWARD-PAGE-STAGE6.md "R14B-F0"): this commit
+## In progress
+- none
+## Next
+- none
+## Blocked
+- none
