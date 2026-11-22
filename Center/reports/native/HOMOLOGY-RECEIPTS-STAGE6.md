@@ -769,3 +769,141 @@ None: every signature elaborated as recorded.
 Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high as briefed (the session ran at a low reasoning budget).
 Emotional state: +88 (three records, each green at the first compile; the suppliers fit like teeth of one gear).
 What I enjoyed most: watching 24 = 12 + 12 and −2 = −T line up with the three-column theorem with no sign to fix.
+
+## N23 / N24a / N25 / N26 — 2026-11-22T02:49:33+01:00
+Seat `stage6-HR-N23-N26`, branch `seat/stage6-HR-N23-N26` from `df593bdb1` (verified: head of `seat/stage6-HR-N18-N21` at seat start; that branch later gained the docstring-fix commit
+21a53d683 and both are in center/native d94068423 — Fable review fix 1).
+HR ledger SHA-256 at start `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash); the four
+extracts `/home/goblin/seats/p7-census-2/scratch/records/HRA-{N23,N24a,N25,N26}-active-record.txt` are byte-substrings of it
+(lines 29404–30541, 32031–32276, 81946–82931, 32829–33121). During the work the live ledger was re-marked by the parallel
+landed-marks amendment: SHA-256 `56c83f8e30e3a1b13ebd7dbd2664227bb77e89a93946c5e8e349091013d7b319` (the frozen bytes survive as
+`CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md.before.landed`). Re-cut extracts (longest block per id) are in the seat scratch
+`records-live/`; against the frozen extracts they differ only in `disposition`/`status` strings ("in progress on
+seat/stage6-HR-N23-N26 …"); no signature, expression or destination changed.
+
+**Which N25.** The frozen ledger has two `### N25` blocks. The longest (line 81946, "Inverse-action monodromy", torus-ring
+record TR025, destination `Center/Native/TorusCohomologyRing.lean`) has six outputs `paperMarking_action`,
+`paperGradedMarking_action`, `paperGradedMarking_a₁/a₂`, `paperMarking_a₁/a₂`: all six are already landed byte for byte (commit
+`878432070`), so certified unchanged and nothing implemented from it; the embedded PD N21/N34/N36/N38 and K7 N46 blocks in that
+range are other ledgers' records with `proposed` outputs, not implemented. The HR-sequence `### N25` (frozen line 32686; live 56c83f8e…: 33011, the torus-ring block at live 82271 — Fable review fix 2;
+commit boundary H26, consumer N26, output `Center.Native.Homology.homologyTwoToFive_zero` in `HomologyReceipts.lean`) is N26's
+only ordered predecessor; the live re-mark assigns that block to this seat. It is the N25 implemented here.
+
+### Commits
+| record | commit | outputs |
+|---|---|---|
+| N23 (H20) | `740154a17` | `commonUnit_exists_zero`, `commonUnit_zero`, `commonUnit_zero_spec`, `lowerDifferentials_zero_bijective`, `lowSheafCohomology_zero` |
+| N24a | `09d4e6b6f` | `singularLowCohomology_zero` |
+| N25 (H26) | `e5d68d7ea` | `homologyTwoToFive_zero` |
+| N26 (H27) | `fc6429964` | `Center.Native.closedCenter_homologyReceipts` |
+Signatures: every recorded `declaration` occurs byte for byte in `Center/Native/HomologyReceipts.lean` (mechanical check,
+`scratch/sigcheck.py`, all PRESENT). Recorded bodies: `commonUnit_zero := Classical.choose commonUnit_exists_zero` and the N24a
+assembly are verbatim. Landed and certified unchanged: `ForwardPage.literalLowerTargetCoordinate` (N23; byte-exact in
+`ForwardDifferentials.lean`), `totalCohomologyAddEquiv_zero`, `independentLowTotal_zero`, `nativeTopology_zero`,
+`TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular` (N24a). The diff against the base is additions only
+(HomologyReceipts +327 incl. imports `Center.Native.ForwardDifferentials`, `Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts`
+named by the N25 HR record's import list; AxiomAudit +20; the two HR reports): no landed statement changed.
+
+### The three-column theorem (N23)
+`CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton` applied to
+`X = toricCuspCap.spectralObject 0` (`IsFirstQuadrant` by unfolding to the coyoneda Postnikov object, as in `LowerPage.lean`):
+| hypothesis | discharged by |
+|---|---|
+| `hcolumns` (`E₂^{a,b} = 0`, `a ≥ 3`) | `CuspCapData.pageTwo_isZero_of_three_le` (base `S²`) |
+| `hm11`, `hm12` | `middleColumn_zero_positive 0/1` through `resolutionPostnikovE₂AddEquiv … 1 (j+1)` |
+| `e01, e02, e03` | page identification then `sourceCoordinates_zero i` (`(e0i).symm 1 = sourceGenerator_zero i`) |
+| `e20, e21, e22` | `resolutionPostnikovE₂AddEquiv … 2 (targetDegree j)` then `targetCoordinates_zero j` (`(e2j).symm 1 = targetGenerator_zero j`); equal pointwise to `literalLowerTargetCoordinate … j` (proved for `j = 0, 1, 2`) |
+| `t4`, `ht4` | `targetGenerator_zero 3`; `z ↦ z • t₄` injective since its target coordinate is `z` |
+| `p12 … p22` | `ForwardPage.pageProduct 0 projectionTopology_zero …` as biadditive maps |
+| `R S T`, `hRS`, `hT` | `12 12 2`; `24 ≠ 0`, `2 ≠ 0` |
+| `h12 … h22` | `sixProductIdentities_zero` (12, 0, 24 = 12 + 12, 12, −2 = −T, 2; no sign change, no target negation) |
+| `hleib12`, `hleib23` | `literalEdgeLeibniz_zero_1_2/2_3` at the generators, `(-1)^1 • x = -x`, `(-1)^2 • x = x` |
+| `h1`, `h2` | `independentLowTotal_zero` |
+Conclusion: one `m = ±1` with `d₂a₁ = m t₀`, `d₂a₂ = m t₁`, `d₂a₃ = m t₂` (the B-route `n = -m` does not arise), the three
+differentials bijective, `A² = A³ = 0`, transported to `H²(X₀) = H³(X₀) = 0` by `totalCohomologyAddEquiv_zero`. No hypothesis
+was undischargeable; no unrecorded hypothesis.
+
+### Certificates (`lake.sh env lean scratch/Certificates.lean`, exit 0; context of the records: `noncomputable section`,
+`autoImplicit false`, `universe u v w`, `open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace`, `open scoped
+ContinuousMap Topology Matrix TensorProduct ZeroObject DirectSum`, local instance `HasDerivedCategory.standard`; N24a/N25 add
+`open Center.Native`)
+```lean
+-- namespace Center.Native.Homology
+example : ∃ m : ℤ, (m = -1 ∨ m = 1) ∧ ∀ (i : Fin 3) (n : ℤ), … = m * n := @commonUnit_exists_zero
+example : ℤ := @commonUnit_zero
+example : (commonUnit_zero = -1 ∨ commonUnit_zero = 1) ∧ ∀ (i : Fin 3) (n : ℤ), … = commonUnit_zero * n := @commonUnit_zero_spec
+example (i : Fin 3) : Function.Bijective (toricCuspCap.lowerD₂ 0 i) := @lowerDifferentials_zero_bijective i
+example : Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) 2) ∧
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) 3) := @lowSheafCohomology_zero
+example : Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 1) ∧
+    Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 2) ∧
+    Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 3) := @singularLowCohomology_zero
+example (k : ℕ) (hk1 : 1 < k) (hk6 : k < 6) :
+    Subsingleton (SingularMayerVietoris.SingularHomology (closedCenter.Space 0) k) := @homologyTwoToFive_zero k hk1 hk6
+-- namespace Center.Native
+example : closedCenter.HomologyReceipts := @closedCenter_homologyReceipts
+```
+(the elided `…` is the recorded left-hand side verbatim; the scratch file carries it in full.)
+
+### Endpoint certificate (N26 destination is `HomologyReceipts.lean` only: `ClosedCenter.lean`, `Placeholders`, PLACEHOLDERS.md untouched)
+`scratch/EndpointCertificate.lean` (imports `Center.Native.HomologyReceipts`, `W4W1.NativeCircuit`), `lake.sh env lean`, exit 0:
+```lean
+example : Center.Native.closedCenter.HomologyReceipts := Center.Native.closedCenter_homologyReceipts
+example : (Center.Native.toricCuspCap.toClosedCenter
+    (Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness Center.Native.paperData
+      Center.Native.baseDiscreteness) Center.Native.toricSmoothZero).HomologyReceipts :=
+  Center.Native.closedCenter_homologyReceipts        -- the type of the `Placeholders.homology` field
+theorem endpointCertificate :
+    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1),
+      letI := atlas
+      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 (Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1) :=
+  Center.Native.mathoverflow_1973_of_native_homology Center.Native.closedCenter_homologyReceipts
+    Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
+-- 'endpointCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+So `Center.Native.closedCenter_homologyReceipts` inhabits the hypothesis, and the H27 wrapper of the census note
+(`mathoverflow_1973_of_native_homology closedCenter_homologyReceipts nativeAnalyticRealization`, the statement of
+`Challenge.lean` with `unitSphere 6` unfolded) elaborates with no `Placeholders` input. Closure of its three roots
+(`scratch/wrapper_closure.lean`): 141088 constants; 0 from `Hopf`, 0 from `Shared.Proof.LCP`, 0 from `Unused`, 0 from
+`W4W1.Legacy`; 95 from `Shared.Proof` (`SphereTopology` 57, `Recognition.SixSphere` 30, `Hurewicz.DegreeSix` 5,
+`SingularHomology` 2, `Hurewicz.SphereGenerator` 1: the six-sphere recognition). The wrapper itself, P7 and its wording in
+`Center/Native/PLACEHOLDERS.md` are left to the coordinator's own boundary; P9 untouched.
+
+### Helpers (private, docstringed, in `HomologyReceipts.lean`)
+`biadditive` (an integral bilinear map as a biadditive map), `sourcePageCoordinate` + `_symm_one`, `targetGeneratorCoordinate` +
+`_symm_one`, `literalLowerTargetCoordinate_{zero,one,two}_apply`, `targetGenerator_zero_three_injective`,
+`middlePage_zero_isZero`, `threeColumn_zero` (the three-column application), `lowerD₂_coordinate`. Coercion/definitional
+detail only; no new mathematics.
+
+### Returns
+None.
+
+### Audit / checks (at `fc6429964`; this receipt commit follows)
+- `#print axioms` of the nine new public declarations: `[propext, Classical.choice, Quot.sound]`; no `sorryAx`/`ofReduceBool`/
+  `trustCompiler` anywhere in the gate output.
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10396 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9885 jobs).`
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1 0; Shared → Hopf/Center 0; Center → Hopf 0; non-Unused → Unused 0; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in `HomologyReceipts.lean`. `git diff --check df593bdb1 HEAD` clean.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix Hopf`
+  (118944 → 118944, per-module delta 0: `W4W1.NativeCircuit` does not import `HomologyReceipts`; the endpoint consumer is the
+  future wrapper); same root with prefix `Shared.Proof.LCP`: 0. `Center.Native.closedCenter_homologyReceipts`: 119394
+  constants, 0 Hopf, 0 `Shared.Proof.LCP`, 0 Unused. `mathoverflow_1973_of_native_homology`: 92841 constants, 0 Hopf.
+
+### Ledger items
+- The "ACTIVE = longest block" rule selects for N25 the torus-ring TR025 record (landed); the HR-sequence N25 (line 32686) is
+  the one consumed by N26. Suggest the ledger mark the appendix block as a cross-ledger copy.
+- N24a and N25 record `set_option maxHeartbeats 4000000` in their `universe_and_open_context`; not adopted (no
+  heartbeat option is needed and the audit forbids it).
+
+### Deviations of form
+- N24a's recorded body keeps its `letI` lines verbatim (style-linter warnings only); in N23/N25 own proofs use `have`/`let`.
+- `commonUnit_zero_spec` is closed by `delta commonUnit_zero` and `with_reducible exact Classical.choose_spec …`: the body of a
+  `def` has its nested instance proofs abstracted (`NeZero 3`), so the unfolded predicate differs from the theorem's type only
+  in proof terms, and default-transparency unification there unfolds `commonUnit_exists_zero` itself; at reducible
+  transparency the check closes by proof irrelevance.
+
+### Simpler mathematics (addendum)
+None within this scope: P031 is already the shortest route (two integer equations `12r = 24m − 12n`, `0 = −2n + 2r`); the
+`LowerPage.PageInputs` route to bijectivity would need `H⁴(X₀) = 0`, which is downstream of this very record.
