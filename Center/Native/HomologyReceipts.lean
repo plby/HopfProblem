@@ -464,7 +464,7 @@ end Center.Native.Homology
 
 namespace Center.Native.Homology
 
-/-! ### The target generators in a common base orientation at framing zero (textbook P025, P039a) -/
+/-! ### The target generators in a common base orientation at framing zero (textbook P025) -/
 
 /-- The four comparisons `H²(B, j_* j^* F_b) ≅ (H^b(T⁴; ℤ))_Γ`, `b = 0, 1, 2, 4`, at framing zero in
 one common orientation of the base: the top comparison of the fixed cut `nativeSurfaceCut`, with
@@ -484,7 +484,7 @@ def targetGenerator_zero (i : Fin 4) :
     ((toricCuspCap.spectralSequence 0).page 2).X (2, ForwardPage.targetDegree i) :=
   ForwardPage.targetPageClass 0 i (commonOrientationTargets_zero i) (restrictionUnit_H2_zero_bijective i)
 
-/-- The four mixed products of source and target generators at framing zero (textbook P039a):
+/-- The four mixed products of source and target generators at framing zero (textbook P025 (13)):
 `t₀ a₂ = 24 t₂`, `a₁ t₁ = 12 t₂`, `t₁ a₃ = -2 t₄` and `a₂ t₂ = 2 t₄`. -/
 theorem mixedProductIdentities_zero :
     (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (targetGenerator_zero 0) (sourceGenerator_zero 1) = (24 : ℤ) • targetGenerator_zero 2) ∧
@@ -517,7 +517,7 @@ end Center.Native.Homology
 
 namespace Center.Native.Homology
 
-/-! ### The six page products at framing zero (textbook P039, P039a) -/
+/-! ### The six page products at framing zero (textbook P025, P029) -/
 
 /-- The six page products of the generators at framing zero: `a₁ a₂ = 12 a₃`, `a₂ a₃ = 0` (there
 is no fibre degree five), and the four mixed products `t₀ a₂ = 24 t₂`, `a₁ t₁ = 12 t₂`,

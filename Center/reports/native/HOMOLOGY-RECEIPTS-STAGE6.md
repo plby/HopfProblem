@@ -664,7 +664,8 @@ dissolved it.
 ## N18 / N18a / N21 — 2026-11-22T02:06:12+01:00
 Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (verified; head of
 `seat/stage6-direct-A-N23bcde`, whose parents are center/native `56ac8a142`'s content plus the four geometric mixed products
-N23b–e `ab938f507`…`cc5f7b043`). HR ledger SHA-256 at start
+N23b–e `ab938f507`…`cc5f7b043`; that branch later gained a reports-only review-fix commit 4dc3546aa and was merged into center/native as
+b79e67781, so `bc21e62b6` and this seat's base are both in center/native — Fable review fix 2). HR ledger SHA-256 at start
 `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash). Records
 `/home/goblin/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (the first `### N18`, ledger line 24790),
 `HRA-N18a-record.txt`, `HRA-N21-record.txt`: each a byte-substring of the frozen ledger.
