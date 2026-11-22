@@ -305,10 +305,11 @@ Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (veri
 - N18 (H15): `commonOrientationTargets_zero`, `targetCoordinates_zero`, `targetGenerator_zero`,
   `mixedProductIdentities_zero` in `Center/Native/HomologyReceipts.lean`: 8831e9402
 - N18a: `nearbyTargets_zero`: e0ee96c90
-- N21: `sixProductIdentities_zero`: this record's commit
+- N21: `sixProductIdentities_zero`: 02f542d38
+- receipts (HOMOLOGY-RECEIPTS-STAGE6.md "N18 / N18a / N21") and the final gate (all green): the receipt commit
 ## In progress
-- receipts, final gate
-## Next
 - nothing
+## Next
+- nothing (seat closed); consumer HR N23
 ## Blocked
 - nothing
