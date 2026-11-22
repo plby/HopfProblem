@@ -2159,7 +2159,9 @@ None.
 ## N22a-stalk / N23 — 2026-11-22T00:50:17+01:00
 Seat `stage6-direct-A-N22a-N23`, branch `seat/stage6-direct-A-N22a-N23`, start HEAD `3cae56633` (verified; = head of
 `seat/stage6-direct-A-S2`: center/native `938a7e6ef` + direct-A supplier F0 + proved unsigned S2). FP ledger SHA-256
-`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (unchanged; extracts used as given).
+`41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified at seat start; live at receipt time
+`e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (the author's round-2 edit of the two N22d `proof_recipe` strings only;
+the N22a/N23 extracts are byte-identical to the live blocks — Fable review fix 1).
 Records `/home/goblin/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (B-N22a-stalk only), `FPA-N23-record.txt`,
 `FPA-N22d-record.txt`. Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. F1 (`sheafCup_constantBaseUnit_two`) was
 not needed.
@@ -2207,7 +2209,7 @@ lean`, exit 0. `localSingularEdge_stalkMap` has the recorded body `localSingular
 None.
 ### Checks
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
-  (10392 jobs).` 13913 axiom prints, all within `[propext, Classical.choice, Quot.sound]` (48 constants depend on no
+  (10392 jobs).` every `#print axioms` line of the gate build within `[propext, Classical.choice, Quot.sound]` (48 constants depend on no
   axiom); no `sorryAx`. New public lines: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`,
   `regularStalk_sheafCup`, `source_one_cup_two` — each `[propext, Classical.choice, Quot.sound]`.
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9884 jobs).`

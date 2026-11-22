@@ -804,7 +804,7 @@ Brief: `/home/goblin/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `/home/goblin/.
 
 # N22a-stalk / N23 (regular stalk consequences of S2; first source product) — 2026-11-22T00:47:01+01:00
 Branch `seat/stage6-direct-A-N22a-N23`, start HEAD `3cae56633` (verified; = `seat/stage6-direct-A-S2` head). FP ledger
-SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (unchanged). Records:
+SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified at seat start (live at receipt time `e5cf218b…`, N22d recipe strings only). Records:
 `/home/goblin/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (boundary B-N22a-stalk only), `FPA-N23-record.txt`,
 `FPA-N22d-record.txt`. Brief: `/home/goblin/seats/stage6-direct-A-N22a-N23/SEAT.md`. Scratch:
 `/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/`.
@@ -814,7 +814,7 @@ SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verif
 - B-N23: `source_one_cup_two` proved as recorded, coefficient 12 (`12γ ⌣ 2q = 24γuw`, `R₃(a₃) = 2`); `pageProduct`
   unchanged: 7f1b751eb
 - gate (10392 jobs), chain (9884 jobs), closure 118944 / 0, census, isolation: green; receipt "N22a-stalk / N23" in
-  FORWARD-PAGE-STAGE6.md: receipt commit
+  FORWARD-PAGE-STAGE6.md: 8350e2f35
 ## In progress
 - none
 ## Next
