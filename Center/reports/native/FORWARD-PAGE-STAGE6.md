@@ -2349,3 +2349,106 @@ None.
 The same one fact — restriction to a regular stalk is a ring map in the marked coordinates — drives N23 and N23b–N23e; a
 public lemma "`τ` of the stalk value of a product of global sections is the wedge of the `τ`s" would make each of them a
 few lines. No change to the mathematics of the paper is suggested.
+
+## N23b–N23e — 2026-11-22T01:53:54+01:00
+Seat `stage6-direct-A-N23bcde`, branch `seat/stage6-direct-A-N23bcde`, start HEAD `71c8799c9` (verified): the
+coordinator's merge of center/native `fa4b2e712` (raw N11a slice, F1 `sheafCup_constantBaseUnit_two` with the public
+`constantBaseUnit_one`, hygiene passes 5–6) into `8350e2f35` (head of `seat/stage6-direct-A-N22a-N23`: unsigned S2,
+the regular stalk consequences, `source_one_cup_two`). FP ledger SHA-256
+`e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (not the candidate hash of the brief); the N23 and
+N23b–N23e blocks re-cut from the live ledger (the later `### Nxx` blocks, lines 149039–155907) are byte-identical to
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-N23{,b,c,d,e}-record.txt` byte-identical (trailing newline included; Fable review). Model: Claude
+Opus 5.5 (`claude-opus-5-5`), effort high.
+### Commits
+| boundary | commit | output | coefficient |
+|---|---|---|---|
+| B-N23b | ab938f507 | `target_zero_cup_source_two_geometric` | 24 (as recorded) |
+| B-N23c | d611664e0 | `source_one_cup_target_one_geometric` | 12 (as recorded) |
+| B-N23e | f9d5f4dfb | `source_two_cup_target_two_geometric` | 2 (as recorded) |
+| B-N23d | cc5f7b043 | `target_one_cup_source_three_geometric` | −2 (as recorded) |
+Each commit built `Center.Native.ForwardProducts Center.Proof.AxiomAudit` green (9971 jobs) before committing; this
+commit is the receipt.
+### Certificates
+Every recorded `production_declaration` of the four `_geometric` outputs is a byte-exact substring of
+`Center/Native/ForwardProducts.lean` followed by ` :=` (checked by script, one occurrence each). Probe
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/Cert.lean` (recorded `open` context: `noncomputable
+section`, `open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace`, `open scoped ContinuousMap Topology Matrix
+TensorProduct ZeroObject DirectSum`, local instance `HasDerivedCategory.standard`, `universe u v w`, namespace
+`Center.Native.ForwardPage`): each recorded statement as `example <recorded binders> : <recorded type> := <name> ℓ C1 C e₀
+paths hinj hrange`, compiled with `lake.sh env lean`, exit 0.
+### Proofs and coefficients
+Common route (the records' recipe): the section formula of the page product (`literalPageProduct_right_section` for
+N23b/N23d, `literalPageProduct_left_section` for N23c/N23e with sign `(-1)^{b·2} = +1`) turns the product into
+`H².map f` of the target class, `f` the pairing with the source section `s_b = s_b⁻¹(1)`; over `B°` that pairing covers an
+equivariant coefficient map `φ` of the regular markings (`*Section_marking`, from `regularStalk_sheafCup`, and for N23b
+from F1); `cutTopComparison_restriction_natural` (fixed-cut coefficient naturality) and `nativeCoinvariantMarking` turn
+the target comparison of `f(t_i)` into the coefficient class of `φ`; the lattice factor of `φ` is an exterior
+computation (`decide` on the determinant coordinates in the basis `γ, u, w, δ` = `x₀, x₁, x₂, x₃`). The source sections
+restrict to `12γ`, `2q` (`q = uw + 6γδ`), `2γuw` (`sourceSection_invariant`, the landed invariant markings); target
+coordinates are `δ`, `z_(γδ) + 6 z_(uw)` and the volume coordinate.
+- N23b `t₀a₂ = 24 t₂`: near each regular point a section of `F₀ = ℤ` is a constant `k` and
+  `sheafCup_constantBaseUnit_two` gives `μ(k, s₂) = k • s₂`, so `φ(m) = ⟨m⟩ • 2q`; `[2q] = 2(6 + 6·1)[γδ] = 24[γδ]`.
+  The degree-zero normalisation is read through `zeroRegularMarkedIso` (`⟨1⟩ = 1`); `constantBaseUnit_one` enters only
+  through F1.
+- N23c `a₁t₁ = 12 t₂`: `φ(w) = 12γ ∧ w`; `12γ ∧ δ = 12γδ` (coordinate 12), `γ ∧ γ = 0`, `γu`, `γw` have coordinate 0.
+- N23e `a₂t₂ = 2 t₄`: `φ(w) = 2q ∧ w`; `uw ∧ γδ = +γuwδ`, `6γδ ∧ uw = +6γuwδ` (two transpositions each), so the volume
+  coordinate is `2(z_(γδ) + 6 z_(uw))`.
+- N23d `t₁a₃ = −2 t₄`: `φ(w) = w ∧ 2γuw`; `δ ∧ γuw = −γuwδ` (three transpositions), the other basis vectors give 0;
+  the exterior-pairing minus is retained. The Čech factor `(−1)^{bc}` is `+1` throughout.
+None of the old-B values (24, −12, +2, 2) appears: the A-normalised values 24, 12, −2, 2 come out of `decide` directly.
+### Helpers added (all `private`, docstringed, in the destination file)
+Shared: `sheafHom_comp_apply`, `restriction_map_apply`, `regularMarkedIso_succ`, `stalkComparisonData_hom_value`,
+`regularComparisonData_stalkMap`, `germ_restriction_eq`, `regular_germ_eq`, `regular_germ_eq'`,
+`targetComparison_map_coordinate`, `pageProduct_coefficient`, `sourceSection_invariant`, `tlc_zero`, `tlc_two`.
+N23b: `rightSectionMorphism_apply`, `zeroCup`, `zeroCup_apply`, `zeroCup_equivariant`, `zeroSection_marking`,
+`zeroTwo_lattice`. N23c: `torusCoefficientEquiv_smul`, `torusCup_smul`, `leftCup`, `leftCup_apply`,
+`leftCup_equivariant`, `leftSectionMorphism_apply`, `leftSection_marking`, `tlc_one`, `wedgeE`, `wedgeE_apply`,
+`wedgeE_cw`, `markedTorusEvaluation_leftCup`, `expand_one`, `functional_expand_one`, `twoFunctional`,
+`twoFunctional_apply`, `coefficient_leftOneOne`, `leftOneOne_lattice`. N23e: `expand_two`, `functional_expand_two`,
+`tlc_four`, `fourFunctional`, `fourFunctional_apply`, `coefficient_leftTwoTwo`, `leftTwoTwo_lattice`. N23d:
+`rightCup`, `rightCup_apply`, `rightCup_equivariant`, `rightSection_marking`, `markedTorusEvaluation_rightCup`,
+`invariantThree_vector`, `invariantThree_marked'`, `coefficient_rightOneThree`, `rightOneThree_lattice`. None is
+needed by a public statement; nothing was published. The previous seat's private helpers (`exG/exQ/exH`, `cw`,
+`detCoord_*`, `invariant*_marked`, `markedTorusEvaluation_eq`, `torusCoefficientEquiv_eq_exterior`,
+`germ_restrictionGlobalEquiv`, `pageTwoTermEquivLeray_sourcePageClass`, `equiv₀_sourceLerayCoordinate_symm`,
+`regularRestriction_sourceSection`) are reused.
+### Returns
+None.
+### Checks
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
+  (10396 jobs).` every `#print axioms` line of the gate build within `[propext, Classical.choice, Quot.sound]` (subsets included), 0 `sorryAx` (48 constants depend on no
+  axiom); no `sorryAx`. New lines: the four `_geometric` outputs, each `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9885 jobs).`
+- Isolation greps 0/0/0; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added; `python3 scripts/lib_stock_census.py
+  --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Mechanical statement check: `git diff --numstat 71c8799c9` — additions only (ForwardProducts 949/0, AxiomAudit 12/0,
+  reports); no landed statement changed.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf` (unchanged; no consumer in the closure uses these outputs yet).
+### Ledger items
+- Each record also lists three further outputs (`rightZeroTwoCoefficient`/`leftOneOneCoefficient`/
+  `rightOneThreeCoefficient`/`leftTwoTwoCoefficient`, the conditional `*_cup_*` theorems with an `N09c`/`N09d`
+  hypothesis, and the `*Coefficient_coordinate` theorems); per the brief only the geometric product was landed. The
+  recorded representations of three of the coefficient maps contain a `(by sorry)` hole for `QuotientAddGroup.map`'s
+  well-definedness, which a landing seat must fill. The consumer `firstScalarRelation_geometric` (N25) needs only the
+  geometric outputs.
+- `sheafHom_comp_apply`, `restriction_map_apply`, `stalkComparisonData_hom_value`, `germ_restriction_eq`,
+  `leftSectionMorphism_apply`, `rightSectionMorphism_apply` are generic (Lib-grade: `OpenRestriction`,
+  `PrincipalCoverLocalSystem/Comparison`, `Cohomology/SurfacePairing`); `targetComparison_map_coordinate` and
+  `pageProduct_coefficient` are the reusable fixed-cut transport for any further mixed product; all kept private.
+- A public value lemma for `zeroRegularMarkedIso` (`⟨m₀(s)_e⟩` = section value) would let other files avoid unfolding
+  the private degree-zero comparison data (done here by `show`, definitional).
+### Deviations of form
+- Imports added to `ForwardProducts.lean`: `Center.Native.ForwardTargets` (the recorded signature types
+  `nativeTopComparison`, `nativeH2Family`, `targetPageClass`), `Lib.Topology.Sheaves.Cohomology.CutPairing` (recorded
+  proposed predecessor), `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (recorded direct-A unit supplier).
+- The recorded signatures contain trailing spaces and whitespace-only lines; they are kept byte-exact, so
+  `git diff --check` reports trailing whitespace on those 12 lines only.
+- Docstrings added to the four public theorems (records have none); module docstring extended in the last record commit.
+- Scratch under `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/` (coordinator's instruction).
+### Simpler mathematics
+All four products are one theorem: "pairing with a global section whose regular stalk value is an invariant `a` acts
+on the fixed-cut target coordinates by the lattice factor of `w ↦ a ∧ w`" (`pageProduct_coefficient` + the two
+`*Section_marking` lemmas), plus a finite exterior computation. Recording the mixed products as that single statement
+with the four numeric factors as `decide` facts would replace four records (and their conditional/coefficient-map
+companions) by one; no change to the mathematics of the paper is suggested.
