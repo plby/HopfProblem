@@ -1,0 +1,40 @@
+/-
+Compare the statement of `Mathoverflow1973.mathoverflow_1973` in `Challenge` and in
+`NativeSolution` as elaborated expressions, together with the definition of
+`Mathoverflow1973.unitSphere`, and compare the `Challenge` statement, with `unitSphere`
+unfolded, to the type of `Center.Native.mathoverflow_1973_native`.
+
+Usage (from the repository root, after `lake build Challenge NativeSolution`):
+  lake env lean --run scripts/native_statement_check.lean
+Each line ends in `true` exactly when the two expressions are equal (`Expr` equality, no
+reduction); the exit code is 1 otherwise.
+-/
+import Lean
+open Lean
+
+def theoremName : Name := `Mathoverflow1973.mathoverflow_1973
+def sphereName : Name := `Mathoverflow1973.unitSphere
+
+unsafe def statement (m : Name) : IO (Expr × ConstantInfo × Environment) := do
+  let env ← importModules #[{module := m}] {} (loadExts := false)
+  let some t := env.find? theoremName | throw <| IO.userError s!"{theoremName} not in {m}"
+  let some u := env.find? sphereName | throw <| IO.userError s!"{sphereName} not in {m}"
+  return (t.type, u, env)
+
+unsafe def main : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let (t₁, u₁, _) ← statement `Challenge
+  let (t₂, u₂, env) ← statement `NativeSolution
+  let some v := u₂.value? | throw <| IO.userError s!"{sphereName} has no value"
+  let unfolded := t₁.replace fun e =>
+    if e.isAppOfArity sphereName 1 then some (v.beta #[e.appArg!]) else none
+  let some n := env.find? `Center.Native.mathoverflow_1973_native
+    | throw <| IO.userError "Center.Native.mathoverflow_1973_native not in NativeSolution"
+  let checks := [
+    ("statement of mathoverflow_1973, Challenge = NativeSolution", t₁ == t₂),
+    ("type of unitSphere, Challenge = NativeSolution", u₁.type == u₂.type),
+    ("value of unitSphere, Challenge = NativeSolution", u₁.value? == u₂.value?),
+    ("Challenge statement with unitSphere unfolded = type of Center.Native.mathoverflow_1973_native",
+      unfolded == n.type)]
+  for (s, b) in checks do IO.println s!"{s}: {b}"
+  return if checks.all (·.2) then 0 else 1

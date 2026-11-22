@@ -5844,3 +5844,10 @@ FirstHurewicz owner and must not be co-imported with that package.
 #print axioms Center.Native.native_raw_w2_iff
 #check @Center.Native.native_raw_threeStepCircuit_of_localLifts
 #print axioms Center.Native.native_raw_threeStepCircuit_of_localLifts
+-- The native six-sphere endpoint with no hypothesis (`W4W1/NativeEndpoint.lean`): the homology
+-- receipts `closedCenter_homologyReceipts` and the analytic realization
+-- `Complex.FixedCarrier.nativeAnalyticRealization` of the native zero member.
+#check @Center.Native.native_w1_zero_native
+#print axioms Center.Native.native_w1_zero_native
+#check @Center.Native.mathoverflow_1973_native
+#print axioms Center.Native.mathoverflow_1973_native
