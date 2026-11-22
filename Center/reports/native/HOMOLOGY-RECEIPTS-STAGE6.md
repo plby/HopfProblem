@@ -770,7 +770,8 @@ Emotional state: +88 (three records, each green at the first compile; the suppli
 What I enjoyed most: watching 24 = 12 + 12 and −2 = −T line up with the three-column theorem with no sign to fix.
 
 ## N23 / N24a / N25 / N26 — 2026-11-22T02:49:33+01:00
-Seat `stage6-HR-N23-N26`, branch `seat/stage6-HR-N23-N26` from `df593bdb1` (verified: head of `seat/stage6-HR-N18-N21`).
+Seat `stage6-HR-N23-N26`, branch `seat/stage6-HR-N23-N26` from `df593bdb1` (verified: head of `seat/stage6-HR-N18-N21` at seat start; that branch later gained the docstring-fix commit
+21a53d683 and both are in center/native d94068423 — Fable review fix 1).
 HR ledger SHA-256 at start `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash); the four
 extracts `/home/goblin/seats/p7-census-2/scratch/records/HRA-{N23,N24a,N25,N26}-active-record.txt` are byte-substrings of it
 (lines 29404–30541, 32031–32276, 81946–82931, 32829–33121). During the work the live ledger was re-marked by the parallel
@@ -783,7 +784,7 @@ seat/stage6-HR-N23-N26 …"); no signature, expression or destination changed.
 record TR025, destination `Center/Native/TorusCohomologyRing.lean`) has six outputs `paperMarking_action`,
 `paperGradedMarking_action`, `paperGradedMarking_a₁/a₂`, `paperMarking_a₁/a₂`: all six are already landed byte for byte (commit
 `878432070`), so certified unchanged and nothing implemented from it; the embedded PD N21/N34/N36/N38 and K7 N46 blocks in that
-range are other ledgers' records with `proposed` outputs, not implemented. The HR-sequence `### N25` (frozen line 32686,
+range are other ledgers' records with `proposed` outputs, not implemented. The HR-sequence `### N25` (frozen line 32686; live 56c83f8e…: 33011, the torus-ring block at live 82271 — Fable review fix 2;
 commit boundary H26, consumer N26, output `Center.Native.Homology.homologyTwoToFive_zero` in `HomologyReceipts.lean`) is N26's
 only ordered predecessor; the live re-mark assigns that block to this seat. It is the N25 implemented here.
 
