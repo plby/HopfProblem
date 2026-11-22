@@ -6,12 +6,19 @@ SPDX-License-Identifier: Apache-2.0
 This file is a formalization of the claim that the six-sphere admits a complex
 manifold structure compatible with its standard topology.
 
-The mathematical content is drawn from "A compact complex threefold fibred by
-tori over the projective line, and the six-sphere" (https://alpo.ge/s6.pdf),
-originally shared by Levent Alpöge on X:
+The proof is the native center construction of "S^6 - Three steps and it
+closes", building on "A compact complex threefold fibred by tori over the
+projective line, and the six-sphere" (https://alpo.ge/s6.pdf), originally
+shared by Levent Alpöge on X:
 https://x.com/__alpoge__/status/2091639597193368014
+The six-dimensional recognition theorem and parts of the library it uses come
+from the earlier formalization https://github.com/plby/HopfProblem, of which
+this repository is a reorganization; that formalization's own proof is kept,
+with its proof terms unchanged, as Hopf/Proof/Final.lean and the modules it
+imports (Hopf/Proof, Shared/Proof, Lib).
 
-The majority of the Lean code in this formalization is written by Codex.
+The Lean code in this formalization is written by AI models (Codex and Claude)
+under the direction of Fabian Franz.
 
 The statement of the final result is adapted from the Formal Conjectures
 formalization of MathOverflow question 1973:
