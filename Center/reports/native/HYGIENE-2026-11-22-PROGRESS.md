@@ -21,6 +21,11 @@ Branch `seat/hygiene-2026-11-22`, base `cf77cde5d65f6f68733950b85c0386499ea1fdaf
   "ClosedCenterData edge". `Center.Native.Placeholders` is absent from the import closures of `W4W1.NativeEndpoint`,
   `NativeSolution`, `W4W1.NativeHomologyEndpoint` (exit 0); 141089 constants unchanged.
 
+- Review fixes F1–F5: `import_closure_check` exits 2 on wrong usage or an unknown module (`8cf70ce1c`); receipt
+  state-at-head pointer (`8f82cb555`); register second line marked as superseding (`e52d5e3b4`); receipt ledger
+  corrections, i.e. the failing C1 probe and the `NativeCircuit` line shifts (`5e239b2de`); `NativeEndpoint` docstring
+  rewrap (F5).
+
 ## Next
 - Nothing in this seat's scope.
 
