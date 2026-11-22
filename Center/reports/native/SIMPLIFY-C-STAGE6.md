@@ -166,6 +166,11 @@ retained degree-two statement with a 1-line proof; the transport bookkeeping (`t
   `Center/Native/HomologyReceipts.lean` `d26f651ea0d90e108dab9c88c04886ec5559503d0e6a7ce9cf145098fb6a5419`,
   `Unused/Center/Native/HomologyReceipts.lean` `3bbf3891dd62d7c6e94c1fcbc51b13daab135898cf3ccc785740d0f9309d432e`.
 
+- Review notes (2026-11-22): `SingularCupUnit.lean:112` is 173 columns: the recorded `exposed_public_body` byte for
+  byte, so a ledger item, not a fix. `transport_cochain_simplex` duplicates `SingularIntegralCohomology.cast_cochain_simplex`
+  (`Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean:663`), which sits behind a module boundary. The all-degree
+  unit laws `unitCochain_cup` (`IntegralRing.lean:733`) and `unitClass_cup` (`:828`) already exist there.
+
 ## Deviations of form
 
 - Two private transport lemmas (`transport_natural`, `transport_cochain_simplex`) and one private `rfl` lemma
@@ -177,3 +182,20 @@ retained degree-two statement with a 1-line proof; the transport bookkeeping (`t
 ## Returned
 
 Nothing. Every recorded signature elaborated and was proved as stated.
+
+## Correction 2026-11-22 (after review `s6-notes/review/stage6-simplify-c-FABLE-REVIEW.md`, F1)
+
+The explanation of the closure change under "Checks" (the `+9` sentence) is wrong: it counts five new
+`singularUnit._proof_*` and puts all nine constants in `SingularCupUnit`. Verified by a full closure dump of
+`Center.Native.mathoverflow_1973_native` at base `86b5ee091` and at HEAD (`scratch/closure_all.lean`; dumps
+`scratch/closure_base.txt` sha256 `cefcdbd2…0182b`, 141089 lines, `scratch/closure_head.txt` sha256 `4aa7bc44…3117`, 141098
+lines; HEAD rebuilt afterwards). The diff gives exactly the reviewer's breakdown:
+
+- `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` **+8**: in `sheafCup_constantBaseUnit`, private `transport_natural`,
+  `transport_cochain_simplex`, `preUnit_eq` (4 named) and `singularUnit._proof_2…5` (4; `singularUnit._proof_1` was already
+  in the closure), which duplicate `constantCycle._proof_1…4`. The eight constants `constantCycle`, `constantCycle._proof_1…4`,
+  `preUnit`, `preUnit._proof_1`, `preUnit.eq_1` only change name to their `_private…` forms (count-neutral).
+- `Center.Native.HomologyReceipts` **+1**: in `targetCoordinates_zero._proof_1…5` (5); out the alias theorem
+  `restrictionUnit_H2_zero_bijective` and three private `targetGeneratorCoordinate._proof_1…3` (4).
+
+Total +9, 141089 → 141098; nothing different from the reviewer's count.

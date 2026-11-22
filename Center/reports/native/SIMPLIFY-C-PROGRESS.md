@@ -11,6 +11,8 @@ FP `944071db…0373c6`, HR `45f734eb…50ac4`. Receipt: `Center/reports/native/S
 - Step 3 (FP R14B-F1 all-degree): `sheafCup_constantBaseUnit` proved; three helpers generalised; degree-two theorem
   is its specialisation. `2933056d5`, trim `aed45c55c`.
 - Step 4: audits, full gates green, receipt `647777b2f`.
+- Review F1 (LOW): dated correction of the closure +9 breakdown, verified by closure dump diff; three review notes
+  under Ledger items (receipt-only commit, no Lean change).
 
 ## In progress
 - nothing.
