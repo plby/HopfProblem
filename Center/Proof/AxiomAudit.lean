@@ -7317,9 +7317,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N09ac, boundary H09-N09ac) -/
 #check @Center.Native.Homology.nativeCutPaths
 #print axioms Center.Native.Homology.nativeCutPaths
-/-! ## `Center.Native.HomologyReceipts` (homology-receipts N17a, boundary H14) -/
-#check @Center.Native.Homology.restrictionUnit_H2_zero_bijective
-#print axioms Center.Native.Homology.restrictionUnit_H2_zero_bijective
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N18, boundary H15) -/
 #check @Center.Native.Homology.commonOrientationTargets_zero
 #print axioms Center.Native.Homology.commonOrientationTargets_zero
@@ -7329,9 +7326,6 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.targetGenerator_zero
 #check @Center.Native.Homology.mixedProductIdentities_zero
 #print axioms Center.Native.Homology.mixedProductIdentities_zero
-/-! ## `Center.Native.HomologyReceipts` (homology-receipts N18a) -/
-#check @Center.Native.Homology.nearbyTargets_zero
-#print axioms Center.Native.Homology.nearbyTargets_zero
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N21) -/
 #check @Center.Native.Homology.sixProductIdentities_zero
 #print axioms Center.Native.Homology.sixProductIdentities_zero
