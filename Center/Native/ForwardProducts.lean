@@ -787,4 +787,270 @@ theorem target_zero_cup_source_two_geometric (ℓ : ℤ) (C1 : ProjectionTopolog
     ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
       (toricCuspCap.Resolution ℓ) 2 (targetDegree 0)).apply_symm_apply _)
 
+/-! ### `a₁ t₁ = 12 t₂` -/
+
+/-- The coefficient isomorphism commutes with the action of `Γ`. -/
+private theorem torusCoefficientEquiv_smul (b : ℕ) (g : Γ) (a : TorusCohomology b) :
+    torusCoefficientEquiv b (g • a) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) (torusActionMap g⁻¹)) b
+          (torusCoefficientEquiv b a) := by
+  have h : AlgebraicTopology.SingularCochains.pullback IntCoeff (torusActionMap g⁻¹) ≫
+      (AlgebraicTopology.SingularCochains.coefficientIso (Torus 4)
+        (A := IntCoeff) (B := AddCommGrpCat.of ℤ) AddEquiv.ulift).hom =
+      (AlgebraicTopology.SingularCochains.coefficientIso (Torus 4)
+        (A := IntCoeff) (B := AddCommGrpCat.of ℤ) AddEquiv.ulift).hom ≫
+      AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) (torusActionMap g⁻¹) := by
+    ext n c
+    rfl
+  have h2 := congrArg (fun f => HomologicalComplex.homologyMap f b) h
+  simp only [HomologicalComplex.homologyMap_comp] at h2
+  exact ConcreteCategory.congr_hom h2 a
+
+/-- The cup product on the fibre torus is `Γ`-equivariant. -/
+private theorem torusCup_smul (b c : ℕ) (g : Γ) (a : TorusCohomology b) (w : TorusCohomology c) :
+    (torusCoefficientEquiv (b + c)).symm
+      (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b (g • a))
+        (torusCoefficientEquiv c (g • w))) =
+    g • (torusCoefficientEquiv (b + c)).symm
+      (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b a)
+        (torusCoefficientEquiv c w)) := by
+  apply (torusCoefficientEquiv (b + c)).injective
+  rw [LinearEquiv.apply_symm_apply, torusCoefficientEquiv_smul (b + c), LinearEquiv.apply_symm_apply,
+    torusCoefficientEquiv_smul b, torusCoefficientEquiv_smul c,
+    AlgebraicTopology.SingularCochains.cohomologyCup_pullback]
+
+/-- Cup product with a fixed class on the left, `w ↦ a ⌣ w`, on the integral cohomology of the
+fibre torus. -/
+private def leftCup (b c : ℕ) (a : TorusCohomology b) : TorusCohomology c →+ TorusCohomology (b + c) where
+  toFun w := (torusCoefficientEquiv (b + c)).symm
+    (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b a)
+      (torusCoefficientEquiv c w))
+  map_zero' := by simp
+  map_add' x y := by simp
+
+/-- The value of `leftCup`. -/
+private theorem leftCup_apply (b c : ℕ) (a : TorusCohomology b) (w : TorusCohomology c) :
+    leftCup b c a w = (torusCoefficientEquiv (b + c)).symm
+      (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b a)
+        (torusCoefficientEquiv c w)) := rfl
+
+/-- Cup product on the left with an invariant class is `Γ`-equivariant. -/
+private theorem leftCup_equivariant (b c : ℕ) (a : TorusCohomology b) (ha : ∀ g : Γ, g • a = a)
+    (g : Γ) (w : TorusCohomology c) : leftCup b c a (g • w) = g • leftCup b c a w := by
+  change _ = g • (torusCoefficientEquiv (b + c)).symm _
+  rw [← torusCup_smul, ha]
+  rfl
+
+/-- Sections of the left pairing with a global section. -/
+private theorem leftSectionMorphism_apply {Y : TopCat.{0}} (F G H : TopCat.Sheaf AddCommGrpCat.{0} Y)
+    (μ : CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear F G H) (x : F.obj.obj (op ⊤))
+    (V : Opens Y) (y : G.obj.obj (op V)) :
+    (CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism F G H μ x).hom.app (op V) y =
+      μ.val V (F.obj.map (homOfLE (show V ≤ ⊤ from le_top)).op x) y := rfl
+
+/-- Over `B°`, left pairing with a global section of `F_{n+1}` whose regular stalk value is the
+invariant class `a` covers the coefficient map `w ↦ a ⌣ w` (regular stalk cup formula). -/
+private theorem leftSection_marking (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (n m : ℕ)
+    (x : (directImage ℓ (n + 1)).obj.obj (op ⊤)) (a : TorusCohomology (n + 1))
+    (hx : ∀ z : regularLocus, stalkMap ℓ n z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) (regularMkOpen z)).hom
+        ((directImage ℓ (n + 1)).presheaf.germ ⊤ ((baseMk z.1 : BaseOrbifold) : CompactBase) trivial x)) = a)
+    (ha : ∀ g : Γ, g • a = a) :
+    letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+    letI : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+    (TopCat.Sheaf.OpenRestriction.restriction regularOpen).map
+      (CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism (directImage ℓ (n + 1))
+        (directImage ℓ (m + 1)) (directImage ℓ ((n + 1) + (m + 1)))
+        (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+          C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)) x) ≫
+        (regularMarkedIso ℓ C1 ((n + 1) + (m + 1))).hom =
+      (regularMarkedIso ℓ C1 (m + 1)).hom ≫
+        TopCat.Sheaf.OrientedSurface.principalCoefficientMap regularMkOpen
+          isQuotientCoveringMap_regularMkOpen (leftCup (n + 1) (m + 1) a)
+          (leftCup_equivariant (n + 1) (m + 1) a ha) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  erw [regularMarkedIso_succ ℓ C1 (n + 1 + m), regularMarkedIso_succ ℓ C1 m]
+  apply CategoryTheory.Sheaf.hom_ext
+  apply NatTrans.ext
+  funext V
+  obtain ⟨V⟩ := V
+  apply ConcreteCategory.hom_ext
+  intro s
+  apply Subtype.ext
+  apply LocallyConstant.ext
+  intro e
+  rw [sheafHom_comp_apply, sheafHom_comp_apply, TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value,
+    stalkComparisonData_hom_value, stalkComparisonData_hom_value, regularComparisonData_stalkMap,
+    regularComparisonData_stalkMap, restriction_map_apply]
+  rw [leftCup_apply, LinearEquiv.eq_symm_apply, germ_restriction_eq, regular_germ_eq]
+  erw [leftSectionMorphism_apply]
+  refine (regularStalk_sheafCup ℓ C1 n m ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+    e.1 (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen e.1) e.2)
+    _ s).trans ?_
+  have hres : (directImage ℓ (n + 1)).presheaf.germ ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+      ((baseMk e.1.1 : BaseOrbifold) : CompactBase)
+      (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen e.1) e.2)
+      ((directImage ℓ (n + 1)).obj.map (homOfLE (show (TopCat.Sheaf.OpenRestriction.openImage
+        regularOpen).obj V ≤ ⊤ from le_top)).op x) =
+      (directImage ℓ (n + 1)).presheaf.germ ⊤ ((baseMk e.1.1 : BaseOrbifold) : CompactBase) trivial x :=
+    TopCat.Presheaf.germ_res_apply (directImage ℓ (n + 1)).presheaf _ _ _ x
+  rw [hres, hx]
+
+/-- The lattice coordinate of a degree-one coefficient class is the `δ` coordinate of its marked
+evaluation. -/
+private theorem tlc_one (w : TorusCohomology 1) :
+    targetLatticeCoordinate 1 (nativeCoefficientClass 1 w) =
+      PeriodTorusHigherHomology.determinantCoordinate 4 1 (markedTorusEvaluation 1 w) ⟨0, by decide⟩ := by
+  rw [markedTorusEvaluation_coordinates_1]
+  rfl
+
+/-- The exterior product transported from the cup product: `Φ⁻¹(Φ A ⌣ Φ X)`. -/
+private def wedgeE (b c : ℕ) : ⋀[ℤ]^b (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ]
+    ⋀[ℤ]^c (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ] ⋀[ℤ]^(b + c) (Module.Dual ℤ (Fin 4 → ℤ)) :=
+  LinearMap.compl₁₂ (LinearMap.compr₂ (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c)
+    (PeriodTorusHigherHomology.exteriorCohomology 4 (b + c)).symm.toLinearMap)
+    (PeriodTorusHigherHomology.exteriorCohomology 4 b).toLinearMap
+    (PeriodTorusHigherHomology.exteriorCohomology 4 c).toLinearMap
+
+/-- The value of `wedgeE`. -/
+private theorem wedgeE_apply (b c : ℕ) (A : ⋀[ℤ]^b (Module.Dual ℤ (Fin 4 → ℤ)))
+    (X : ⋀[ℤ]^c (Module.Dual ℤ (Fin 4 → ℤ))) :
+    wedgeE b c A X = (PeriodTorusHigherHomology.exteriorCohomology 4 (b + c)).symm
+      (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c
+        (PeriodTorusHigherHomology.exteriorCohomology 4 b A)
+        (PeriodTorusHigherHomology.exteriorCohomology 4 c X)) := rfl
+
+/-- On coordinate wedges, `wedgeE` is concatenation of the coordinate lists. -/
+private theorem wedgeE_cw (b c : ℕ) (k : Fin b → Fin 4) (k' : Fin c → Fin 4) :
+    wedgeE b c (cw b k) (cw c k') = cw (b + c) (Fin.append k k') := by
+  rw [wedgeE_apply, cw, cw, PeriodTorusHigherHomology.exteriorCohomology_cup,
+    LinearEquiv.symm_apply_apply, cw]
+  congr 1
+  funext a
+  refine Fin.addCases (fun i => ?_) (fun i => ?_) a
+  · rw [Fin.append_left, Fin.append_left]
+  · rw [Fin.append_right, Fin.append_right]
+
+/-- The marked evaluation of `a ⌣ w` is the exterior product of the marked evaluations. -/
+private theorem markedTorusEvaluation_leftCup (b c : ℕ) (a : TorusCohomology b) (w : TorusCohomology c) :
+    markedTorusEvaluation (b + c) (leftCup b c a w) =
+      wedgeE b c (markedTorusEvaluation b a) (markedTorusEvaluation c w) := by
+  apply markedTorusEvaluation_eq
+  rw [leftCup_apply, LinearEquiv.apply_symm_apply, wedgeE_apply, LinearEquiv.apply_symm_apply,
+    ← torusCoefficientEquiv_eq_exterior, ← torusCoefficientEquiv_eq_exterior]
+
+/-- Every element of `⋀ᵇ`, `b = 1, 2`, is the combination of the coordinate wedges with its
+determinant coordinates. -/
+private theorem expand_one (x : ⋀[ℤ]^1 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    x = ∑ i : Fin ((4 : ℕ).choose 1), PeriodTorusHigherHomology.determinantCoordinate 4 1 x i •
+      cw 1 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 1 i a) := by
+  have hδ : ∀ i j : Fin ((4 : ℕ).choose 1), PeriodTorusHigherHomology.determinantCoordinate 4 1
+      (cw 1 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 1 i a)) j = if j = i then 1 else 0 := by
+    intro i j
+    rw [detCoord_cw, Matrix.det_unique]
+    fin_cases i <;> fin_cases j <;> decide
+  apply (PeriodTorusHigherHomology.determinantCoordinate 4 1).injective
+  funext j
+  simp only [map_sum, map_zsmul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hδ, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+
+/-- A linear functional on `⋀¹` in the coordinate basis. -/
+private theorem functional_expand_one (L : ⋀[ℤ]^1 (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ] ℤ)
+    (X : ⋀[ℤ]^1 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    L X = ∑ i : Fin ((4 : ℕ).choose 1), PeriodTorusHigherHomology.determinantCoordinate 4 1 X i *
+      L (cw 1 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 1 i a)) := by
+  conv_lhs => rw [expand_one X]
+  simp only [map_sum, map_zsmul, smul_eq_mul]
+
+/-- The `(γδ, uw)` coordinate functional `z_(γδ) + 6 z_(uw)` on `⋀²`. -/
+private def twoFunctional : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ] ℤ :=
+  (LinearMap.proj (⟨3, by decide⟩ : Fin ((4 : ℕ).choose 2)) +
+    (6 : ℤ) • LinearMap.proj (⟨2, by decide⟩ : Fin ((4 : ℕ).choose 2))) ∘ₗ
+    (PeriodTorusHigherHomology.determinantCoordinate 4 2).toLinearMap
+
+/-- The value of `twoFunctional`. -/
+private theorem twoFunctional_apply (Y : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    twoFunctional Y = PeriodTorusHigherHomology.determinantCoordinate 4 2 Y ⟨3, by decide⟩ +
+      6 * PeriodTorusHigherHomology.determinantCoordinate 4 2 Y ⟨2, by decide⟩ := rfl
+
+/-- `12γ ∧ X` has `(γδ, uw)` coordinate `12` times the `δ` coordinate of `X`. -/
+private theorem coefficient_leftOneOne (X : ⋀[ℤ]^1 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    twoFunctional (wedgeE 1 1 ((12 : ℤ) • exG) X) =
+      12 * PeriodTorusHigherHomology.determinantCoordinate 4 1 X ⟨0, by decide⟩ := by
+  have hL : ∀ i : Fin ((4 : ℕ).choose 1),
+      (twoFunctional ∘ₗ wedgeE 1 1 ((12 : ℤ) • exG))
+        (cw 1 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 1 i a)) =
+      if i = ⟨0, by decide⟩ then 12 else 0 := by
+    intro i
+    rw [LinearMap.comp_apply, map_zsmul, LinearMap.smul_apply, exG, wedgeE_cw, map_zsmul,
+      twoFunctional_apply, detCoord_cw, detCoord_cw, Matrix.det_fin_two, Matrix.det_fin_two]
+    fin_cases i <;> decide
+  change (twoFunctional ∘ₗ wedgeE 1 1 ((12 : ℤ) • exG)) X = _
+  rw [functional_expand_one, Finset.sum_eq_single (⟨0, by decide⟩ : Fin ((4 : ℕ).choose 1))]
+  · rw [hL, if_pos rfl, mul_comm]
+  · intro i _ hi
+    rw [hL, if_neg hi, mul_zero]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-- The lattice factor of `w ↦ a ⌣ w` for `τ(a) = 12γ`, from `V_G` to `(∧² V)_G`. -/
+private theorem leftOneOne_lattice (a : TorusCohomology 1) (hτ : markedTorusEvaluation 1 a = (12 : ℤ) • exG)
+    (w : TorusCohomology 1) :
+    targetLatticeCoordinate 2 (nativeCoefficientClass 2 (leftCup 1 1 a w)) =
+      12 * targetLatticeCoordinate 1 (nativeCoefficientClass 1 w) := by
+  rw [tlc_two, tlc_one, ← twoFunctional_apply]
+  refine (congrArg twoFunctional (markedTorusEvaluation_leftCup 1 1 a w)).trans ?_
+  rw [hτ, coefficient_leftOneOne]
+
+/-- `m_{0,1;2,1}(a₁, t₁) = 12 t₂` over a fixed cut (textbook P039a): by the left-section formula
+the product is pairing with the source section `s₁`, whose regular stalk value is `12γ`; under
+the top comparison of the cut this pairing is `w ↦ 12γ ∧ w` on the coinvariants, which sends
+the class `[δ]` of `t₁` to `12[γδ]`, the class of `12 t₂`. -/
+theorem source_one_cup_target_one_geometric (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i)) 
+    
+    
+    (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction ℓ i))
+    (hrange : ∀ i : Fin 3, (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+     :
+    pageProduct ℓ C1 0 1 2 1 2 2 rfl rfl (sourcePageClass ℓ hinj hrange 0) (targetPageClass ℓ 1 ((nativeTopComparison ℓ C1 C e₀ paths) 1) ((nativeH2Family ℓ) 1)) = (12 : ℤ) • (targetPageClass ℓ 2 ((nativeTopComparison ℓ C1 C e₀ paths) 2) ((nativeH2Family ℓ) 2)) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed ℓ), ParacompactSpace V := C1.2.2.2.2.2.1
+  obtain ⟨m, hm, hz⟩ := sourceSection_invariant ℓ 0 (hinj 0) (hrange 0)
+  have ha : ∀ g : Γ, g • m.1 = m.1 := m.2
+  have hτ : markedTorusEvaluation 1 m.1 = (12 : ℤ) • exG := by
+    rw [invariantOne_marked, hm]
+    rfl
+  refine pageProduct_coefficient ℓ C1 C e₀ paths 1 2
+    (CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism (directImage ℓ (0 + 1))
+      (directImage ℓ (0 + 1)) (directImage ℓ ((0 + 1) + (0 + 1)))
+      (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (0 + 1) (0 + 1))
+      ((sourceCoordinate ℓ 0 (hinj 0) (hrange 0)).symm 1))
+    (leftCup 1 1 m.1) (leftCup_equivariant 1 1 m.1 ha)
+    (leftSection_marking ℓ C1 0 0 _ m.1 hz ha) 12 (fun w => ?_) _ ?_
+  · exact leftOneOne_lattice m.1 hτ w
+  · have e0 : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+        (toricCuspCap.Resolution ℓ) 0 1 (sourcePageClass ℓ hinj hrange 0) =
+        (sourceLerayCoordinate ℓ 0 (hinj 0) (hrange 0)).symm 1 :=
+      pageTwoTermEquivLeray_sourcePageClass ℓ hinj hrange 0
+    have hL := CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+      (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 2 1 1
+      (sourcePageClass ℓ hinj hrange 0)
+      (targetPageClass ℓ 1 ((nativeTopComparison ℓ C1 C e₀ paths) 1) ((nativeH2Family ℓ) 1))
+    have q0 : CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ 1) isTerminalTop
+        ((sourceLerayCoordinate ℓ 0 (hinj 0) (hrange 0)).symm 1) =
+        (sourceCoordinate ℓ 0 (hinj 0) (hrange 0)).symm 1 :=
+      equiv₀_sourceLerayCoordinate_symm ℓ 0 (hinj 0) (hrange 0)
+    refine hL.trans ?_
+    rw [show ((-1 : ℤ) ^ (1 * 2)) = 1 by norm_num, one_smul, e0, q0, targetPageClass]
+    exact congrArg (CategoryTheory.Sheaf.H.map _ 2)
+      ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+        (toricCuspCap.Resolution ℓ) 2 (targetDegree 1)).apply_symm_apply _)
+
 end Center.Native.ForwardPage

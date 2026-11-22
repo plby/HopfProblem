@@ -6796,6 +6796,9 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.ForwardProducts` (forward-page N23b) -/
 #check @Center.Native.ForwardPage.target_zero_cup_source_two_geometric
 #print axioms Center.Native.ForwardPage.target_zero_cup_source_two_geometric
+/-! ## `Center.Native.ForwardProducts` (forward-page N23c) -/
+#check @Center.Native.ForwardPage.source_one_cup_target_one_geometric
+#print axioms Center.Native.ForwardPage.source_one_cup_target_one_geometric
 /-! ## `Center.Native.Realization.Integral` (realization functor B04) -/
 #check @RealizationFunctor.Native.AssemblyDatum
 #print axioms RealizationFunctor.Native.AssemblyDatum
