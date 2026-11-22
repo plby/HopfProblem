@@ -75,6 +75,7 @@ import Unused.Lib.Topology.Sheaves.Cohomology.ParabolicGluing
 import Unused.Lib.Topology.Sheaves.Cohomology.SurfaceTop
 import Unused.Lib.Topology.Sheaves.Cohomology.ThreePunctureCutCover
 import Unused.Center.Native.ForwardTargets
+import Unused.Center.Native.HomologyReceipts
 import Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Unused.Lib.Geometry.Toric.A2.LocalSystem
 import Unused.Lib.CategoryTheory.Sites.Leray.SingularCupUnit
@@ -262,6 +263,11 @@ builds it explicitly with `lake build Unused`.
   `Center.Native.ForwardLattice.volumeRelations_eq_bot`, private lemmas of
   `Center.Native.ForwardTargets` that nothing uses; moved verbatim, the private helpers they read
   opened with `open private` (receipt `Center/reports/native/POLISH-2026-11-16b.md`).
+* `Unused.Center.Native.HomologyReceipts`: the bijectivity of the zero-framing restriction units on
+  `H²` (`restrictionUnit_H2_zero_bijective`, definitionally `ForwardPage.nativeH2Family 0`) and the
+  nearby target comparisons (`nearbyTargets_zero`, definitionally `commonOrientationTargets_zero`),
+  aliases of `Center.Native.HomologyReceipts` whose uses now name the surviving terms; moved
+  verbatim (receipt `Center/reports/native/SIMPLIFY-C-STAGE6.md`).
 * `Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence`: the values of constant-sheaf sections
   under the transport along equal maps (`sectionValue_pushTransport`), moved verbatim from
   `Lib.Topology.Sheaves.Cohomology.CutIncidence` (same receipt).
