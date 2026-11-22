@@ -11,8 +11,8 @@ import Center.Native.Complex.NativeRealization
 /-!
 # The six-sphere endpoint of the native center, with no hypothesis
 
-`mathoverflow_1973_of_native_homology` (`W4W1/NativeHomologyEndpoint.lean`) gives a complex atlas with
-`C¹` transitions on the standard six-sphere from two inputs about the native zero member `X₀`:
+`mathoverflow_1973_of_native_homology` (`W4W1/NativeHomologyEndpoint.lean`) gives a complex atlas
+with `C¹` transitions on the standard six-sphere from two inputs about the native zero member `X₀`:
 its homology receipts `closedCenter.HomologyReceipts` and an analytic realization
 `AnalyticRealization closedCenter`. Both are now landed with no hypothesis (a theorem and a definition):
 
