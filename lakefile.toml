@@ -1,6 +1,6 @@
 name = "HopfProblem"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "S6Shortcuts", "Lib", "S6", "W4W1"]
+defaultTargets = ["Challenge", "Solution", "S6Shortcuts", "Lib", "S6", "W4W1", "NativeSolution"]
 
 [[require]]
 name = "Comparator"

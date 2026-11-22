@@ -262,7 +262,7 @@ import Center.Native.Complex.ConifoldCenter
 Compile this file directly; nothing imports it, because `#print axioms` is an evidence
 command rather than library content.
 
-`Solution.lean` probes the old proof's final theorem and `Lib/AxiomAudit.lean` the reusable
+`Solution.lean` probes the native proof's final theorem and `Lib/AxiomAudit.lean` the reusable
 library; neither covers `Center/Proof`.  The probes below moved here verbatim from
 `Hopf/Proof/AxiomAudit.lean` together with their declarations:
 

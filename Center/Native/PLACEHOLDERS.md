@@ -100,3 +100,15 @@ Coordinator (2026-11-01): **C6 N19 landed at `fe0993a1` (check-center47 PASS).**
 Coordinator (2026-11-01, simplification amendment): N19 is the canonical endpoint inhabitant. `mathoverflow_1973_of_native_realization` applies it directly, and C5 N31 is retired under ruling (g), with its proof moved verbatim to Unused at Stage 6. Historical closure counts above describe their original heads; no new closure count is asserted by this amendment.
 
 Stage 6 native endpoint (2026-11-22): **P7 inhabited** by `Center.Native.closedCenter_homologyReceipts` (`Center/Native/HomologyReceipts.lean`, N26, `fc6429964` on `seat/stage6-HR-N23-N26`). With the native P11 inhabitant `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` the bare endpoint has no hypothesis: `Center.Native.mathoverflow_1973_native` and `Center.Native.native_w1_zero_native` in `W4W1/NativeEndpoint.lean`, and the root module `NativeSolution.lean` proving `Mathoverflow1973.mathoverflow_1973` with the statement of `Challenge.lean` (elaborated statement and `unitSphere` equal as expressions, `scripts/native_statement_check.lean`). Closure of `Center.Native.mathoverflow_1973_native`: 141,089 constants, 0 from `Hopf`, 0 from `Shared.Proof.LCP`, 0 from `Unused`, 0 from `W4W1.Legacy`; axioms `[propext, Classical.choice, Quot.sound]` (`Center/reports/native/HOMOLOGY-RECEIPTS-STAGE6.md`, "Native endpoint"). P9 remains for the `Placeholders`-typed corollaries only and is not retired.
+
+Stage 6 Solution native (2026-11-22): **`Solution.lean` now proves the statement natively.** Its
+import `Hopf.Proof.Final` is replaced by `import NativeSolution` (header comment unchanged), so the
+`Mathoverflow1973.mathoverflow_1973` of module `Solution` — the theorem the Comparator
+configuration names — is the `NativeSolution` declaration, proved by
+`Center.Native.mathoverflow_1973_native`; `NativeSolution` is a default target.
+`scripts/native_statement_check.lean` certifies `Solution`'s statement and `unitSphere` against
+`Challenge.lean`'s; its closure has 0 constants from `Hopf`, `Hopf.Proof`, `Shared.Proof.LCP`,
+`Unused`, `W4W1.Legacy`, `W4W1.CenterNativeComplexAtlas`; axioms
+`[propext, Classical.choice, Quot.sound]`. The old proof stays in `Hopf/Proof`, built by
+`lake build Hopf.Proof.Final`. The register is otherwise unchanged (P9 remains, as above).
+Receipt: `Center/reports/native/SOLUTION-NATIVE-STAGE6.md`.
