@@ -505,3 +505,12 @@ theorem mixedProductIdentities_zero :
       regularRestriction_zero_range⟩
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-- The nearby target comparisons `H²(B, j_* j^* F_b) ≅ (H^b(T⁴; ℤ))_Γ`, `b = 0, 1, 2, 4`, at
+framing zero: the comparisons in the common base orientation. -/
+def nearbyTargets_zero : ∀ i : Fin 4, ForwardPage.nearbyTargetCohomology 0 (ForwardPage.targetDegree i) ≃+ ForwardPage.targetCoinvariant i :=
+  commonOrientationTargets_zero
+
+end Center.Native.Homology

@@ -303,10 +303,11 @@ Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (veri
 `HRA-N18a-record.txt`, `HRA-N21-record.txt`; all three byte-substrings of the frozen ledger.
 ## Done
 - N18 (H15): `commonOrientationTargets_zero`, `targetCoordinates_zero`, `targetGenerator_zero`,
-  `mixedProductIdentities_zero` in `Center/Native/HomologyReceipts.lean`: this record's commit
+  `mixedProductIdentities_zero` in `Center/Native/HomologyReceipts.lean`: 8831e9402
+- N18a: `nearbyTargets_zero`: this record's commit
 ## In progress
-- N18a
+- N21
 ## Next
-- N21, receipts, final gate
+- receipts, final gate
 ## Blocked
 - nothing
