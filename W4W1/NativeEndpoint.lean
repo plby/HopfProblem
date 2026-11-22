@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 
-import W4W1.NativeCircuit
+import W4W1.NativeHomologyEndpoint
 import Center.Native.HomologyReceipts
 import Center.Native.Complex.NativeRealization
 
 /-!
 # The six-sphere endpoint of the native center, with no hypothesis
 
-`mathoverflow_1973_of_native_homology` (`W4W1/NativeCircuit.lean`) gives a complex atlas with
+`mathoverflow_1973_of_native_homology` (`W4W1/NativeHomologyEndpoint.lean`) gives a complex atlas with
 `C¹` transitions on the standard six-sphere from two inputs about the native zero member `X₀`:
 its homology receipts `closedCenter.HomologyReceipts` and an analytic realization
 `AnalyticRealization closedCenter`. Both are now landed with no hypothesis (a theorem and a definition):
