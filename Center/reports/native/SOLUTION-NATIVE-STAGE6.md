@@ -86,6 +86,13 @@ them separately (as the existing script did for `NativeSolution`).
   names targets, not modules, and `[[lean_lib]] Hopf` has no root module `Hopf.lean`):
   `roots = ["Hopf.Proof.Final"]` under `[[lean_lib]] name = "Hopf"` and `"Hopf"` in `defaultTargets`.
   Recommended: the gate line.
+- **Correction (2026-11-22, after the Fable review):** the lakefile alternative above is wrong. Setting
+  `roots = ["Hopf.Proof.Final"]` on the `Hopf` library would make Lake stop resolving every other
+  `Hopf.*` module. The reviewer's proposal, an **owner decision, not applied**: a root of its own,
+  `OldSolution.lean` (three lines: `import Hopf.Proof.Final`, `#print axioms
+  Mathoverflow1973.mathoverflow_1973`, the expected-output comment), a `[[lean_lib]] name = "OldSolution"`
+  entry, and `"OldSolution"` in `defaultTargets`; it would also restore an axiom probe for the old
+  final theorem, which no file in the tree has after the switch. Recommended now: the gate line.
 
 ## Step 4 — attribution evidence (native closure of `Solution`'s `Mathoverflow1973.mathoverflow_1973`)
 
@@ -168,6 +175,12 @@ The statement of the final result is adapted from the Formal Conjectures
 -/
 ```
 
+**Remark (2026-11-22, after the Fable review; still not applied):** "that formalization's own proof is
+kept, unchanged, in Hopf/Proof" is imprecise — the old final theorem's closure spans `Hopf` 9752,
+`Shared.Proof` 5255 and `Lib` 12378 constants. The reviewer's wording: "that formalization's own proof is
+kept, with its proof terms unchanged, as `Hopf/Proof/Final.lean` and the modules it imports
+(`Hopf/Proof`, `Shared/Proof`, `Lib`)."
+
 ## Step 5 — certificates
 
 `scripts/native_statement_check.lean` extended (sibling not needed): it imports `Challenge`,
@@ -204,6 +217,24 @@ closure of Mathoverflow1973.mathoverflow_1973: 141091 constants, 0 from modules 
 info: Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: NativeSolution.lean:43:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+**Correction (2026-11-22, after the Fable review):** the ninth line above compared `none == none`
+(`ConstantInfo.value?` of a theorem is `none` unless `allowOpaque := true`). Fixed in `cb430e7f7`; the
+script now prints ten lines, all `true`, exit 0:
+```
+statement of mathoverflow_1973, Challenge = NativeSolution: true
+type of unitSphere, Challenge = NativeSolution: true
+value of unitSphere, Challenge = NativeSolution: true
+Challenge statement with unitSphere unfolded = type of Center.Native.mathoverflow_1973_native: true
+statement of mathoverflow_1973, Challenge = Solution: true
+type of unitSphere, Challenge = Solution: true
+value of unitSphere, Challenge = Solution: true
+mathoverflow_1973 of Solution is declared in NativeSolution: true
+mathoverflow_1973 of Solution is a theorem without universe parameters: true
+proof of mathoverflow_1973, Solution = NativeSolution: true
+```
+Ledger: "10 checks" in place of "9 checks". The stale prose of owner note 3 is fixed in `2a9322905`
+(`Center/Proof/AxiomAudit.lean:265`) and `214b18aff` (`Shared/Proof/AxiomAudit.lean:37`).
 
 Gate lines to add (after `lake build Challenge NativeSolution Solution`):
 ```
