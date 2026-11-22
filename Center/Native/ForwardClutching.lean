@@ -15,6 +15,12 @@ import Center.Native.DeckGroupCharacter
 import Center.Native.TorusInvariants
 import Center.Native.FinitePointSpecialization
 import Lib.Algebra.Group.CharacterKernel
+import Center.Native.RegularLocalConstancy
+import Lib.AlgebraicTopology.SingularCochains.CoefficientIso
+import Center.Native.ForwardSections
+import Center.Native.ForwardTorusMarking
+import Lib.CategoryTheory.Sites.Leray.SingularCechCup
+import Lib.CategoryTheory.Sites.Leray.SingularComparisonStalk
 
 /-!
 # The two local lifts of `12γ` and their overlap equation
@@ -30,6 +36,11 @@ On the overlap `M = f⁻¹(A ⊓ D)` with winding character `θ` through the col
 characters agree on the kernel of `θ` (the translation loops, where both are `l ↦ 12 l₀`) and
 differ by `p` on the meridian.  Hence `ι_A^* α - ι_D^* β = f_C^*(p θ)` in `H¹(M; ℤ)`, both sides
 being detected by their values on loops.
+
+At a regular point `[z]` the stalk map `(Rⁿ⁺¹f_*ℤ)_{[z]} → Hⁿ⁺¹(T⁴)` sends the germ of the singular
+edge of `α ∈ Hⁿ⁺¹(f⁻¹V; ℤ)` to the restriction of `α` along the regular fibre
+(`localSingularEdge_stalkMap_degree`), and carries the cup product of higher direct images to the
+cup product of the fibre torus (`regularStalk_sheafCup`).
 -/
 
 noncomputable section
@@ -424,5 +435,360 @@ theorem regularSectionsEquivInt_stalkMap (ℓ : ℤ) (i : Fin 3)
             exact (regularSectionsEquivInvariants ℓ i s).property⟩ := by
   exact congrArg (torusInvariantsEquivInt i)
     (Subtype.ext (regularSectionsEquivInvariants_stalkMap ℓ i s z))
+
+/-! ## The singular edge and the cup product on regular stalks -/
+
+/-- Pullback along a map commutes with change of coefficients, on singular cohomology. -/
+private theorem homologyMap_pullback_coefficientMap {T F : Type} [TopologicalSpace T]
+    [TopologicalSpace F] {A B : AddCommGrpCat.{0}} (e : A →+ B) (φ : C(T, F)) (k : ℕ)
+    (x : ↑((AlgebraicTopology.SingularCochains.complex F A).homology k)) :
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback B φ) k
+      (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.coefficientMap F e) k x) =
+    HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.coefficientMap T e) k
+      (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback A φ) k x) := by
+  have h : AlgebraicTopology.SingularCochains.coefficientMap F e ≫
+      AlgebraicTopology.SingularCochains.pullback B φ =
+      AlgebraicTopology.SingularCochains.pullback A φ ≫
+        AlgebraicTopology.SingularCochains.coefficientMap T e := by
+    ext n c
+    rfl
+  have h2 := congrArg (fun g => HomologicalComplex.homologyMap g k) h
+  simp only [HomologicalComplex.homologyMap_comp] at h2
+  exact ConcreteCategory.congr_hom h2 x
+
+/-- At a regular point, the stalk map through `φ` on the neighbourhood germ of a class
+`a ∈ Hⁿ⁺¹(f⁻¹V; ℤ)` is the pullback along `φ` of the comparison of the fibre evaluation of `a`. -/
+private theorem stalkMapAt_hom_neighborhoodGerm (ℓ : ℤ) (n : ℕ) (y : regularOpen)
+    (φ : C(Torus 4, FibreOver ℓ y.1)) (V : Opens CompactBaseCat) (hyV : y.1 ∈ V)
+    (a : ClassOver ℓ n V) :
+    stalkMapAt ℓ n y φ ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) y).hom
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalNeighborhoodGermPositive
+        (projHom ℓ) y.1 IntCoeff (toricCuspCap.Resolution ℓ) n V hyV a)) =
+      (HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback IntCoeff φ) (n + 1))
+        ((TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular (TopCat.of (FibreOver ℓ y.1))
+          IntCoeff (fibreOver_locallyContractible ℓ y) n).hom
+          (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.cohomologyEvaluation
+            (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion
+              (projHom ℓ) y.1)
+            (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_isClosedMap _ _)
+            (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion_finite_fibres _ _)
+            (TopCat.ConstantSheaf.pushforwardHom IntCoeff
+              (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion _ _))
+            ((Opens.map (projHom ℓ)).obj V)
+            (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.fibre_mem_preimage
+              (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.fibreInclusion _ _) _ _
+              (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.map_fibreInclusion _ _)
+              V hyV) (n + 1) a)) := by
+  let g := CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalNeighborhoodGermPositive
+    (projHom ℓ) y.1 IntCoeff (toricCuspCap.Resolution ℓ) n V hyV a
+  have hinv : (TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) y).inv
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) y).hom g) = g :=
+    ConcreteCategory.congr_hom
+      (TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) y).hom_inv_id g
+  have hev := ConcreteCategory.congr_hom
+    (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalStalkToFibre_neighborhoodGermPositive
+      (projHom ℓ) y.1 IntCoeff (toricCuspCap.Resolution ℓ) n V hyV) a
+  have hev' := (AddCommGrpCat_comp_apply _ _ a).symm.trans hev
+  refine (stalkMapAt_apply ℓ n y φ _).trans ?_
+  refine (congrArg (fun x => (HomologicalComplex.homologyMap
+      (AlgebraicTopology.SingularCochains.pullback IntCoeff φ) (n + 1))
+      ((TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular (TopCat.of (FibreOver ℓ y.1))
+        IntCoeff (fibreOver_locallyContractible ℓ y) n).hom
+        (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalStalkToFibrePositive
+          (projHom ℓ) y.1 IntCoeff (toricCuspCap.Resolution ℓ) n x))) hinv).trans ?_
+  exact congrArg (fun x => (HomologicalComplex.homologyMap
+      (AlgebraicTopology.SingularCochains.pullback IntCoeff φ) (n + 1))
+      ((TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular (TopCat.of (FibreOver ℓ y.1))
+        IntCoeff (fibreOver_locallyContractible ℓ y) n).hom x)) hev'
+
+/-- At a regular point, the stalk map through `φ` on the neighbourhood germ of the sheaf class of
+a singular class `α ∈ Hⁿ⁺¹(f⁻¹V; ℤ)` is the pullback along `φ` of the restriction of `α` to the
+fibre, with coefficients carried along `ℤ ≅ ULift ℤ`. -/
+private theorem stalkMapAt_hom_singularToSheafClass (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (n : ℕ)
+    (y : regularOpen) (φ : C(Torus 4, FibreOver ℓ y.1)) (V : Opens CompactBaseCat) (hyV : y.1 ∈ V)
+    (α : (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology (projHom ℓ) (n + 1)).obj
+      (op V)) :
+    stalkMapAt ℓ n y φ ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) y).hom
+      (CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalNeighborhoodGermPositive
+        (projHom ℓ) y.1 IntCoeff (toricCuspCap.Resolution ℓ) n V hyV
+        (CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass (projHom ℓ) C1.2.2.2.2.1
+          (toricCuspCap.Resolution ℓ) V n α))) =
+      HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback IntCoeff φ) (n + 1)
+        (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.coefficientMap (FibreOver ℓ y.1)
+            AddEquiv.ulift.symm.toAddMonoidHom) (n + 1)
+          (HomologicalComplex.homologyMap
+            (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+              (CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage (projHom ℓ) y.1 V hyV))
+            (n + 1)
+            (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation (projHom ℓ) V (n + 1)
+              α))) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  refine (stalkMapAt_hom_neighborhoodGerm ℓ n y φ V hyV _).trans ?_
+  rw [CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_fibreRestriction
+      (projHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) y.1 V hyV n
+      (fibreOver_locallyContractible ℓ y) α]
+
+/-- At a regular point `[z] ∈ V`, the stalk map of the germ of the singular edge of
+`α ∈ Hⁿ⁺¹(f⁻¹V; ℤ)` is the restriction of `α` to the regular fibre `T⁴ → f⁻¹V`, with coefficients
+carried along `ℤ ≅ ULift ℤ`: the germ of the edge is the germ of the sheaf class of `α`
+(`singularToSheafClass_neighborhoodGerm`), whose fibre restriction is the singular restriction
+(`singularToSheafClass_fibreRestriction`). -/
+theorem localSingularEdge_stalkMap_degree (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (n : ℕ) (V : Opens CompactBase) (z : regularLocus)
+    (hz : ((baseMk z.1 : BaseOrbifold) : CompactBase) ∈ V)
+    (α : AlgebraicTopology.SingularCochains.integralCohomology (piece ℓ V) (n + 1)) :
+    stalkMap ℓ n z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) (regularMkOpen z)).hom
+        ((directImage ℓ (n + 1)).presheaf.germ V ((baseMk z.1 : BaseOrbifold) : CompactBase) hz
+          (localSingularEdge ℓ C1 V (n + 1) α))) =
+    HomologicalComplex.homologyMap
+      (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+        AddEquiv.ulift.symm.toAddMonoidHom) (n + 1)
+      (HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+          (regularFibreInPiece ℓ V z.1 hz)) (n + 1) α) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  let α' := (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation (projHom ℓ) V
+    (n + 1)).symm α
+  have hgerm : (directImage ℓ (n + 1)).presheaf.germ V ((baseMk z.1 : BaseOrbifold) : CompactBase) hz
+        (localSingularEdge ℓ C1 V (n + 1) α) =
+      CategoryTheory.Sheaf.Leray.FibreStalkEvaluation.ConstantPointFibre.canonicalNeighborhoodGermPositive
+        (projHom ℓ) (regularMkOpen z).1 IntCoeff (toricCuspCap.Resolution ℓ) n V hz
+        (CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass (projHom ℓ) C1.2.2.2.2.1
+          (toricCuspCap.Resolution ℓ) V n α') :=
+    (CategoryTheory.Sheaf.Leray.SingularComparison.singularToSheafClass_neighborhoodGerm
+      (projHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (regularMkOpen z).1 V hz n α').symm
+  rw [hgerm]
+  refine (stalkMapAt_hom_singularToSheafClass ℓ C1 n (regularMkOpen z) (fibreAtMap ℓ z.1) V hz
+    α').trans ?_
+  refine (homologyMap_pullback_coefficientMap (T := Torus 4)
+    (F := FibreOver ℓ (regularMkOpen z).1)
+    (A := AddCommGrpCat.of ℤ) (B := IntCoeff) AddEquiv.ulift.symm.toAddMonoidHom
+    (fibreAtMap ℓ z.1) (n + 1) _).trans ?_
+  have hα : CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation (projHom ℓ) V (n + 1)
+      α' = α :=
+    (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation (projHom ℓ) V
+      (n + 1)).apply_symm_apply α
+  have h := congrArg (fun g => HomologicalComplex.homologyMap g (n + 1))
+    (AlgebraicTopology.SingularCochains.pullback_comp (AddCommGrpCat.of ℤ) (fibreAtMap ℓ z.1)
+      (CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage (projHom ℓ)
+        (regularMkOpen z).1 V hz))
+  simp only [HomologicalComplex.homologyMap_comp] at h
+  have h' : HomologicalComplex.homologyMap
+      (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ) (fibreAtMap ℓ z.1)) (n + 1)
+      (HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+          (CategoryTheory.Sheaf.Leray.SingularComparison.fibreInPreimage (projHom ℓ)
+            (regularMkOpen z).1 V hz)) (n + 1) α) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+          (regularFibreInPiece ℓ V z.1 hz)) (n + 1) α :=
+    (ConcreteCategory.congr_hom h α).symm
+  rw [hα]
+  exact congrArg _ h'
+
+/-- The degree-one case of `localSingularEdge_stalkMap_degree`. -/
+theorem localSingularEdge_stalkMap (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (V : Opens CompactBase) (z : regularLocus)
+    (hz : ((baseMk z.1 : BaseOrbifold) : CompactBase) ∈ V)
+    (α : AlgebraicTopology.SingularCochains.integralCohomology (piece ℓ V) 1) :
+    stalkMap ℓ 0 z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ 0) (regularMkOpen z)).hom
+        ((directImage ℓ 1).presheaf.germ V ((baseMk z.1 : BaseOrbifold) : CompactBase) hz
+          (localSingularEdge ℓ C1 V 1 α))) =
+    HomologicalComplex.homologyMap
+      (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+        AddEquiv.ulift.symm.toAddMonoidHom) 1
+      (HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+          (regularFibreInPiece ℓ V z.1 hz)) 1 α) :=
+  localSingularEdge_stalkMap_degree ℓ C1 0 V z hz α
+
+open CategoryTheory.Sheaf.Leray.SingularComparison in
+/-- A section of `Rᵇf_*ℤ` is, near any point, the cohomology unit of a singular class: the
+cohomology unit becomes an isomorphism after sheafification, so it is locally surjective. -/
+private theorem exists_cohomologyUnit_lift {X Y : TopCat.{0}} (f : X ⟶ Y)
+    (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ V : Opens X, ParacompactSpace V] (b : ℕ) {U : Opens Y}
+    (s : (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f
+      (TopCat.ConstantSheaf.integralSheaf X) b).obj.obj (op U)) {p : Y} (hp : p ∈ U) :
+    ∃ (W : Opens Y) (hWU : W ≤ U) (a : (preCohomology f b).obj (op W)), p ∈ W ∧
+      (cohomologyUnit f hLC I b).app (op W) a =
+        (CategoryTheory.Sheaf.Leray.higherDirectImageSheaf f
+          (TopCat.ConstantSheaf.integralSheaf X) b).obj.map (homOfLE hWU).op s := by
+  have hW : (Opens.grothendieckTopology Y).W (cohomologyUnit f hLC I b) :=
+    ((Opens.grothendieckTopology Y).W_iff _).2 (cohomologyUnit_sheafification_isIso f hLC I b)
+  have := hW.isLocallySurjective
+  obtain ⟨W, hWU, ⟨a, ha⟩, hpW⟩ := (TopCat.Presheaf.isLocallySurjective_iff _).1 this U s p hp
+  exact ⟨W, hWU, a, hpW, ha⟩
+
+/-- Changing coefficients `ℤ → ULift ℤ` and back is the identity on the cohomology of `T⁴`. -/
+private theorem torusCoefficientEquiv_coefficientMap (k : ℕ)
+    (c : AlgebraicTopology.SingularCochains.integralCohomology (Torus 4) k) :
+    torusCoefficientEquiv k
+      (HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+          AddEquiv.ulift.symm.toAddMonoidHom) k c) = c := by
+  change HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.coefficientIso (Torus 4)
+      (A := IntCoeff) (B := AddCommGrpCat.of ℤ) AddEquiv.ulift).hom k
+    (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.coefficientIso (Torus 4)
+      (A := IntCoeff) (B := AddCommGrpCat.of ℤ) AddEquiv.ulift).inv k c) = c
+  rw [← ConcreteCategory.comp_apply, ← HomologicalComplex.homologyMap_comp, Iso.inv_hom_id,
+    HomologicalComplex.homologyMap_id]
+  rfl
+
+/-- At a regular point the stalk map, read with integer coefficients, carries the cup product of
+higher direct images to the cup product on `H^*(T⁴; ℤ)`: near `[z]` both sections are cohomology
+units of singular classes on a common open, the cup product of cohomology units is the cohomology
+unit of the singular cup product (`sheafCup_cohomologyUnit`), and restriction to the regular fibre
+is multiplicative. -/
+theorem regularStalk_sheafCup (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (n m : ℕ) (V : Opens CompactBase) (z : regularLocus)
+    (hz : ((baseMk z.1 : BaseOrbifold) : CompactBase) ∈ V)
+    (x : (directImage ℓ (n + 1)).obj.obj (op V))
+    (y : (directImage ℓ (m + 1)).obj.obj (op V)) :
+    letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+    letI : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+    torusCoefficientEquiv ((n + 1) + (m + 1))
+      (stalkMap ℓ (n + 1 + m) z
+        ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen
+          (DirectImage ℓ (n + 1 + m)) (regularMkOpen z)).hom
+          ((directImage ℓ ((n + 1) + (m + 1))).presheaf.germ V
+            ((baseMk z.1 : BaseOrbifold) : CompactBase) hz
+            ((CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup
+              (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1
+              (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)).val V x y)))) =
+    AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) (n + 1) (m + 1)
+      (torusCoefficientEquiv (n + 1)
+        (stalkMap ℓ n z
+          ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n)
+            (regularMkOpen z)).hom
+            ((directImage ℓ (n + 1)).presheaf.germ V
+              ((baseMk z.1 : BaseOrbifold) : CompactBase) hz x))))
+      (torusCoefficientEquiv (m + 1)
+        (stalkMap ℓ m z
+          ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ m)
+            (regularMkOpen z)).hom
+            ((directImage ℓ (m + 1)).presheaf.germ V
+              ((baseMk z.1 : BaseOrbifold) : CompactBase) hz y)))) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  let f := toricCuspCap.projectionHom ℓ
+  let cu := fun k => CategoryTheory.Sheaf.Leray.SingularComparison.cohomologyUnit f
+    C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) k
+  let p : CompactBase := ((baseMk z.1 : BaseOrbifold) : CompactBase)
+  obtain ⟨W₁, h₁, a₁, hp₁, ha₁⟩ := exists_cohomologyUnit_lift f C1.2.2.2.2.1
+    (toricCuspCap.Resolution ℓ) (n + 1) x hz
+  obtain ⟨W₂, h₂, a₂, hp₂, ha₂⟩ := exists_cohomologyUnit_lift f C1.2.2.2.2.1
+    (toricCuspCap.Resolution ℓ) (m + 1) y hz
+  let W : Opens CompactBase := W₁ ⊓ W₂
+  have hpW : p ∈ W := ⟨hp₁, hp₂⟩
+  have hWV : W ≤ V := inf_le_left.trans h₁
+  let a := (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology f (n + 1)).map
+    (homOfLE (inf_le_left : W ≤ W₁)).op a₁
+  let b := (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology f (m + 1)).map
+    (homOfLE (inf_le_right : W ≤ W₂)).op a₂
+  have ha : (cu (n + 1)).app (op W) a = (directImage ℓ (n + 1)).obj.map (homOfLE hWV).op x := by
+    refine (NatTrans.naturality_apply (cu (n + 1)) (homOfLE (inf_le_left : W ≤ W₁)).op a₁).trans ?_
+    erw [ha₁]
+    rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
+    rfl
+  have hb : (cu (m + 1)).app (op W) b = (directImage ℓ (m + 1)).obj.map (homOfLE hWV).op y := by
+    refine (NatTrans.naturality_apply (cu (m + 1)) (homOfLE (inf_le_right : W ≤ W₂)).op a₂).trans ?_
+    erw [ha₂]
+    rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
+    rfl
+  have key : ∀ (k : ℕ) (c : (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomology f
+      (k + 1)).obj (op W)),
+      stalkMap ℓ k z
+        ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ k) (regularMkOpen z)).hom
+          ((directImage ℓ (k + 1)).presheaf.germ W p hpW ((cu (k + 1)).app (op W) c))) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+          AddEquiv.ulift.symm.toAddMonoidHom) (k + 1)
+        (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+            (regularFibreInPiece ℓ W z.1 hpW)) (k + 1)
+          (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (k + 1) c)) := by
+    intro k c
+    have hc : (cu (k + 1)).app (op W) c = localSingularEdge ℓ C1 W (k + 1)
+        (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (k + 1) c) := by
+      change _ = (cu (k + 1)).app (op W)
+        ((CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (k + 1)).symm
+          (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (k + 1) c))
+      rw [AddEquiv.symm_apply_apply]
+    rw [hc]
+    exact localSingularEdge_stalkMap_degree ℓ C1 k W z hpW _
+  have hx : stalkMap ℓ n z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ n) (regularMkOpen z)).hom
+        ((directImage ℓ (n + 1)).presheaf.germ V p hz x)) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+          AddEquiv.ulift.symm.toAddMonoidHom) (n + 1)
+        (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+            (regularFibreInPiece ℓ W z.1 hpW)) (n + 1)
+          (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (n + 1) a)) := by
+    rw [← TopCat.Presheaf.germ_res_apply (directImage ℓ (n + 1)).presheaf (homOfLE hWV) p hpW x,
+      ← ha]
+    exact key n a
+  have hy : stalkMap ℓ m z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ m) (regularMkOpen z)).hom
+        ((directImage ℓ (m + 1)).presheaf.germ V p hz y)) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+          AddEquiv.ulift.symm.toAddMonoidHom) (m + 1)
+        (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+            (regularFibreInPiece ℓ W z.1 hpW)) (m + 1)
+          (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (m + 1) b)) := by
+    rw [← TopCat.Presheaf.germ_res_apply (directImage ℓ (m + 1)).presheaf (homOfLE hWV) p hpW y,
+      ← hb]
+    exact key m b
+  have hxy : (directImage ℓ ((n + 1) + (m + 1))).presheaf.germ V p hz
+      ((CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup f C1.2.2.2.2.1
+        (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)).val V x y) =
+      (directImage ℓ ((n + 1) + (m + 1))).presheaf.germ W p hpW
+        ((cu ((n + 1) + (m + 1))).app (op W)
+          (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup f (n + 1) (m + 1) W a b)) := by
+    rw [← TopCat.Presheaf.germ_res_apply (directImage ℓ ((n + 1) + (m + 1))).presheaf (homOfLE hWV)
+      p hpW]
+    congr 1
+    refine ((CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup f C1.2.2.2.2.1
+      (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)).property W V (homOfLE hWV) x y).trans ?_
+    rw [← ha, ← hb]
+    exact CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_cohomologyUnit f C1.2.2.2.2.1
+      (toricCuspCap.Resolution ℓ) (n + 1) (m + 1) W a b
+  have hk : stalkMap ℓ (n + 1 + m) z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ (n + 1 + m))
+        (regularMkOpen z)).hom
+        ((directImage ℓ ((n + 1) + (m + 1))).presheaf.germ W p hpW
+          ((cu ((n + 1) + (m + 1))).app (op W)
+            (CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup f (n + 1) (m + 1) W
+              a b)))) =
+      HomologicalComplex.homologyMap
+        (AlgebraicTopology.SingularCochains.coefficientMap (Torus 4)
+          AddEquiv.ulift.symm.toAddMonoidHom) ((n + 1) + (m + 1))
+        (HomologicalComplex.homologyMap
+          (AlgebraicTopology.SingularCochains.pullback (AddCommGrpCat.of ℤ)
+            (regularFibreInPiece ℓ W z.1 hpW)) ((n + 1) + (m + 1))
+          (AlgebraicTopology.SingularCochains.cohomologyCup ((Opens.map f).obj W) (n + 1) (m + 1)
+            (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (n + 1) a)
+            (CategoryTheory.Sheaf.Leray.SingularComparison.singularEvaluation f W (m + 1) b))) := by
+    rw [← CategoryTheory.Sheaf.Leray.SingularComparison.preCohomologyCup_evaluation]
+    exact key (n + 1 + m) _
+  change torusCoefficientEquiv ((n + 1) + (m + 1)) (stalkMap ℓ (n + 1 + m) z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ (n + 1 + m))
+        (regularMkOpen z)).hom ((directImage ℓ ((n + 1) + (m + 1))).presheaf.germ V p hz
+          ((CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup f C1.2.2.2.2.1
+            (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)).val V x y)))) = _
+  rw [hxy, hk, hx, hy, torusCoefficientEquiv_coefficientMap, torusCoefficientEquiv_coefficientMap,
+    torusCoefficientEquiv_coefficientMap]
+  exact AlgebraicTopology.SingularCochains.cohomologyCup_pullback _ (n + 1) (m + 1) _ _
 
 end Center.Native.ForwardPage

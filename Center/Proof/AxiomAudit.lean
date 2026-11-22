@@ -6779,9 +6779,17 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.ForwardPage.regularSectionsEquivInvariants_stalkMap
 #check @Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
 #print axioms Center.Native.ForwardPage.regularSectionsEquivInt_stalkMap
+#check @Center.Native.ForwardPage.localSingularEdge_stalkMap_degree
+#print axioms Center.Native.ForwardPage.localSingularEdge_stalkMap_degree
+#check @Center.Native.ForwardPage.localSingularEdge_stalkMap
+#print axioms Center.Native.ForwardPage.localSingularEdge_stalkMap
+#check @Center.Native.ForwardPage.regularStalk_sheafCup
+#print axioms Center.Native.ForwardPage.regularStalk_sheafCup
 /-! ## `Center.Native.ForwardProducts` (forward-page N23) -/
 #check @Center.Native.ForwardPage.pageProduct
 #print axioms Center.Native.ForwardPage.pageProduct
+#check @Center.Native.ForwardPage.source_one_cup_two
+#print axioms Center.Native.ForwardPage.source_one_cup_two
 /-! ## `Center.Native.ForwardProducts` (forward-page N23a) -/
 #check @Center.Native.ForwardPage.degree_five_product_zero
 #print axioms Center.Native.ForwardPage.degree_five_product_zero
