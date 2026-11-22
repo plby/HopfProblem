@@ -837,3 +837,19 @@ theorem singularLowCohomology_zero :
   exact ⟨h1, transport 1 lowSheafCohomology_zero.1, transport 2 lowSheafCohomology_zero.2⟩
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The vanishing homology of the zero member (textbook P032–P034) -/
+
+/-- **Theorem G.** `H_k(X₀; ℤ) = 0` for `2 ≤ k ≤ 5`: Theorem C applied to the four surjective cap
+maps of the oriented closed six-manifold `X₀` and to `H¹ = H² = H³ = 0`. -/
+theorem homologyTwoToFive_zero (k : ℕ) (hk1 : 1 < k) (hk6 : k < 6) :
+    Subsingleton (SingularMayerVietoris.SingularHomology (closedCenter.Space 0) k) := by
+  let _ := nativeEuclideanChart
+  obtain ⟨h1, h2, h3⟩ := singularLowCohomology_zero
+  obtain ⟨c15, c24, c33, c42⟩ := nativeFourCapSurjections
+  exact PoincareDuality.homology_two_to_five_of_cap_surjective nativeOrientation_zero c15 c24 c33 c42
+    h1 h2 h3 k hk1 hk6
+
+end Center.Native.Homology

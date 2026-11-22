@@ -323,10 +323,11 @@ consumer N26).
 ## Done
 - N23 (H20): `commonUnit_exists_zero`, `commonUnit_zero`, `commonUnit_zero_spec`, `lowerDifferentials_zero_bijective`,
   `lowSheafCohomology_zero` in `Center/Native/HomologyReceipts.lean` (three-column theorem, R = S = 12, T = 2): 740154a17
-- N24a: `singularLowCohomology_zero` (recorded body verbatim): this record's commit
+- N24a: `singularLowCohomology_zero` (recorded body verbatim): 09d4e6b6f
+- N25 (H26, HR-sequence block): `homologyTwoToFive_zero`: this record's commit
 ## In progress
-- N25
+- N26
 ## Next
-- N26, receipts, final gate
+- receipts, endpoint certificate, final gate
 ## Blocked
 - nothing
