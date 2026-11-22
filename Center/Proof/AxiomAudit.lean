@@ -7346,6 +7346,9 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 #print axioms Center.Native.Homology.lowerDifferentials_zero_bijective
 #check @Center.Native.Homology.lowSheafCohomology_zero
 #print axioms Center.Native.Homology.lowSheafCohomology_zero
+/-! ## `Center.Native.HomologyReceipts` (homology-receipts N24a) -/
+#check @Center.Native.Homology.singularLowCohomology_zero
+#print axioms Center.Native.Homology.singularLowCohomology_zero
 /-! ## `Center.Native.Complex.ConifoldEdge` -/
 #check @Center.Native.Complex.ConifoldEdge.signedAction
 #print axioms Center.Native.Complex.ConifoldEdge.signedAction

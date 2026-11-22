@@ -322,10 +322,11 @@ only, no signature change; re-cut extracts under the seat scratch). Records: `HR
 consumer N26).
 ## Done
 - N23 (H20): `commonUnit_exists_zero`, `commonUnit_zero`, `commonUnit_zero_spec`, `lowerDifferentials_zero_bijective`,
-  `lowSheafCohomology_zero` in `Center/Native/HomologyReceipts.lean` (three-column theorem, R = S = 12, T = 2): this record's commit
+  `lowSheafCohomology_zero` in `Center/Native/HomologyReceipts.lean` (three-column theorem, R = S = 12, T = 2): 740154a17
+- N24a: `singularLowCohomology_zero` (recorded body verbatim): this record's commit
 ## In progress
-- N24a
+- N25
 ## Next
-- N25, N26, receipts, final gate
+- N26, receipts, final gate
 ## Blocked
 - nothing
