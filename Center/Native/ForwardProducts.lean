@@ -1053,4 +1053,125 @@ theorem source_one_cup_target_one_geometric (ℓ : ℤ) (C1 : ProjectionTopology
       ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
         (toricCuspCap.Resolution ℓ) 2 (targetDegree 1)).apply_symm_apply _)
 
+/-! ### `a₂ t₂ = 2 t₄` -/
+
+/-- Every element of `⋀²` is the combination of the coordinate wedges with its determinant
+coordinates. -/
+private theorem expand_two (x : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    x = ∑ i : Fin ((4 : ℕ).choose 2), PeriodTorusHigherHomology.determinantCoordinate 4 2 x i •
+      cw 2 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 2 i a) := by
+  have hδ : ∀ i j : Fin ((4 : ℕ).choose 2), PeriodTorusHigherHomology.determinantCoordinate 4 2
+      (cw 2 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 2 i a)) j = if j = i then 1 else 0 := by
+    intro i j
+    rw [detCoord_cw, Matrix.det_fin_two]
+    fin_cases i <;> fin_cases j <;> decide
+  apply (PeriodTorusHigherHomology.determinantCoordinate 4 2).injective
+  funext j
+  simp only [map_sum, map_zsmul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hδ, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+
+/-- A linear functional on `⋀²` in the coordinate basis. -/
+private theorem functional_expand_two (L : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ] ℤ)
+    (X : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    L X = ∑ i : Fin ((4 : ℕ).choose 2), PeriodTorusHigherHomology.determinantCoordinate 4 2 X i *
+      L (cw 2 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 2 i a)) := by
+  conv_lhs => rw [expand_two X]
+  simp only [map_sum, map_zsmul, smul_eq_mul]
+
+/-- The lattice coordinate of a degree-four coefficient class is the volume coordinate of its
+marked evaluation. -/
+private theorem tlc_four (u : TorusCohomology 4) :
+    targetLatticeCoordinate 3 (nativeCoefficientClass 3 u) =
+      PeriodTorusHigherHomology.determinantCoordinate 4 4 (markedTorusEvaluation 4 u) ⟨0, by decide⟩ := by
+  rw [markedTorusEvaluation_subtorus 3 u ⟨0, by decide⟩]
+  rfl
+
+/-- The volume coordinate functional on `⋀⁴`. -/
+private def fourFunctional : ⋀[ℤ]^4 (Module.Dual ℤ (Fin 4 → ℤ)) →ₗ[ℤ] ℤ :=
+  LinearMap.proj (⟨0, by decide⟩ : Fin ((4 : ℕ).choose 4)) ∘ₗ
+    (PeriodTorusHigherHomology.determinantCoordinate 4 4).toLinearMap
+
+/-- The value of `fourFunctional`. -/
+private theorem fourFunctional_apply (Y : ⋀[ℤ]^4 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    fourFunctional Y = PeriodTorusHigherHomology.determinantCoordinate 4 4 Y ⟨0, by decide⟩ := rfl
+
+/-- `2q ∧ X` has volume coordinate `2` times the `(γδ, uw)` coordinate of `X`: `uw ∧ γδ` and
+`γδ ∧ uw` are both `+γuwδ` (two transpositions). -/
+private theorem coefficient_leftTwoTwo (X : ⋀[ℤ]^2 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    fourFunctional (wedgeE 2 2 ((2 : ℤ) • exQ) X) = 2 * twoFunctional X := by
+  have hL : ∀ i : Fin ((4 : ℕ).choose 2),
+      (fourFunctional ∘ₗ wedgeE 2 2 ((2 : ℤ) • exQ))
+        (cw 2 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 2 i a)) =
+      2 * twoFunctional (cw 2 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 2 i a)) := by
+    intro i
+    simp only [LinearMap.comp_apply, map_zsmul, map_add, LinearMap.smul_apply, LinearMap.add_apply,
+      exQ, wedgeE_cw, fourFunctional_apply, twoFunctional_apply, smul_eq_mul, detCoord_cw]
+    fin_cases i <;> decide
+  change (fourFunctional ∘ₗ wedgeE 2 2 ((2 : ℤ) • exQ)) X = _
+  rw [functional_expand_two, functional_expand_two twoFunctional X, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [hL]
+  ring
+
+/-- The lattice factor of `w ↦ a ⌣ w` for `τ(a) = 2q`, from `(∧² V)_G` to the volume line. -/
+private theorem leftTwoTwo_lattice (a : TorusCohomology 2) (hτ : markedTorusEvaluation 2 a = (2 : ℤ) • exQ)
+    (w : TorusCohomology 2) :
+    targetLatticeCoordinate 3 (nativeCoefficientClass 3 (leftCup 2 2 a w)) =
+      2 * targetLatticeCoordinate 2 (nativeCoefficientClass 2 w) := by
+  refine (tlc_four (leftCup 2 2 a w)).trans ?_
+  rw [tlc_two, ← fourFunctional_apply, ← twoFunctional_apply]
+  have h : markedTorusEvaluation (2 + 2) (leftCup 2 2 a w) =
+      wedgeE 2 2 (markedTorusEvaluation 2 a) (markedTorusEvaluation 2 w) :=
+    markedTorusEvaluation_leftCup 2 2 a w
+  erw [h]
+  rw [hτ, coefficient_leftTwoTwo]
+
+/-- `m_{0,2;2,2}(a₂, t₂) = 2 t₄` over a fixed cut (textbook P039a): by the left-section formula
+the product is pairing with the source section `s₂`, whose regular stalk value is `2q`; under
+the top comparison of the cut this pairing is `w ↦ 2q ∧ w`, which sends the class `[γδ]` of
+`t₂` to `2[γuwδ]`, the class of `2 t₄`. -/
+theorem source_two_cup_target_two_geometric (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i)) 
+    
+    
+    (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction ℓ i))
+    (hrange : ∀ i : Fin 3, (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+     :
+    pageProduct ℓ C1 0 2 2 2 2 4 rfl rfl (sourcePageClass ℓ hinj hrange 1) (targetPageClass ℓ 2 ((nativeTopComparison ℓ C1 C e₀ paths) 2) ((nativeH2Family ℓ) 2)) = (2 : ℤ) • (targetPageClass ℓ 3 ((nativeTopComparison ℓ C1 C e₀ paths) 3) ((nativeH2Family ℓ) 3)) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed ℓ), ParacompactSpace V := C1.2.2.2.2.2.1
+  obtain ⟨m, hm, hz⟩ := sourceSection_invariant ℓ 1 (hinj 1) (hrange 1)
+  have ha : ∀ g : Γ, g • m.1 = m.1 := m.2
+  have hτ : markedTorusEvaluation 2 m.1 = (2 : ℤ) • exQ := by
+    rw [invariantTwo_marked, hm]
+    rfl
+  refine pageProduct_coefficient ℓ C1 C e₀ paths 2 3
+    (CategoryTheory.Sheaf.Leray.SingularComparison.leftSectionMorphism (directImage ℓ (1 + 1))
+      (directImage ℓ (1 + 1)) (directImage ℓ ((1 + 1) + (1 + 1)))
+      (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (1 + 1) (1 + 1))
+      ((sourceCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1))
+    (leftCup 2 2 m.1) (leftCup_equivariant 2 2 m.1 ha)
+    (leftSection_marking ℓ C1 1 1 _ m.1 hz ha) 2 (fun w => leftTwoTwo_lattice m.1 hτ w) _ ?_
+  have e1 : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 0 2 (sourcePageClass ℓ hinj hrange 1) =
+      (sourceLerayCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1 :=
+    pageTwoTermEquivLeray_sourcePageClass ℓ hinj hrange 1
+  have q1 : CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ 2) isTerminalTop
+      ((sourceLerayCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1) =
+      (sourceCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1 :=
+    equiv₀_sourceLerayCoordinate_symm ℓ 1 (hinj 1) (hrange 1)
+  have hL := CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_left_section
+    (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 2 2 2
+    (sourcePageClass ℓ hinj hrange 1)
+    (targetPageClass ℓ 2 ((nativeTopComparison ℓ C1 C e₀ paths) 2) ((nativeH2Family ℓ) 2))
+  refine hL.trans ?_
+  rw [show ((-1 : ℤ) ^ (2 * 2)) = 1 by norm_num, one_smul, e1, q1, targetPageClass]
+  exact congrArg (CategoryTheory.Sheaf.H.map _ 2)
+    ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 2 (targetDegree 2)).apply_symm_apply _)
+
 end Center.Native.ForwardPage
