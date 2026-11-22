@@ -7320,6 +7320,15 @@ example (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
 /-! ## `Center.Native.HomologyReceipts` (homology-receipts N17a, boundary H14) -/
 #check @Center.Native.Homology.restrictionUnit_H2_zero_bijective
 #print axioms Center.Native.Homology.restrictionUnit_H2_zero_bijective
+/-! ## `Center.Native.HomologyReceipts` (homology-receipts N18, boundary H15) -/
+#check @Center.Native.Homology.commonOrientationTargets_zero
+#print axioms Center.Native.Homology.commonOrientationTargets_zero
+#check @Center.Native.Homology.targetCoordinates_zero
+#print axioms Center.Native.Homology.targetCoordinates_zero
+#check @Center.Native.Homology.targetGenerator_zero
+#print axioms Center.Native.Homology.targetGenerator_zero
+#check @Center.Native.Homology.mixedProductIdentities_zero
+#print axioms Center.Native.Homology.mixedProductIdentities_zero
 /-! ## `Center.Native.Complex.ConifoldEdge` -/
 #check @Center.Native.Complex.ConifoldEdge.signedAction
 #print axioms Center.Native.Complex.ConifoldEdge.signedAction

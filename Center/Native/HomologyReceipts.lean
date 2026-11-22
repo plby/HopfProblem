@@ -15,6 +15,7 @@ import Center.Native.ForwardProducts
 import Lib.Topology.Sheaves.Cohomology.Parabolic
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
 import Center.Native.ForwardTargets
+import Lib.Topology.Sheaves.Cohomology.CutPairing
 
 /-!
 # The homology receipts of the native zero member
@@ -458,5 +459,49 @@ namespace Center.Native.Homology
 `F_b ⟶ j_* j^* F_b` to the regular locus is bijective on `H²`. -/
 theorem restrictionUnit_H2_zero_bijective : ∀ i : Fin 4, Function.Bijective (CategoryTheory.Sheaf.H.map (ForwardPage.restrictionUnit 0 (ForwardPage.targetDegree i)) 2) :=
   fun i => ForwardPage.restrictionUnitH2_bijective 0 (ForwardPage.targetDegree i)
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The target generators in a common base orientation at framing zero (textbook P025, P039a) -/
+
+/-- The four comparisons `H²(B, j_* j^* F_b) ≅ (H^b(T⁴; ℤ))_Γ`, `b = 0, 1, 2, 4`, at framing zero in
+one common orientation of the base: the top comparison of the fixed cut `nativeSurfaceCut`, with
+the paths `nativeCutPaths` from the marked regular base point to its two face centres. -/
+def commonOrientationTargets_zero : ∀ i : Fin 4, ForwardPage.nearbyTargetCohomology 0 (ForwardPage.targetDegree i) ≃+ ForwardPage.targetCoinvariant i :=
+  ForwardPage.nativeTopComparison 0 projectionTopology_zero nativeSurfaceCut nativeMarkingBasepoint nativeCutPaths
+
+/-- The additive target coordinates `E₂^{2,b} = H²(B, F_b) ≃ ℤ`, `b = 0, 1, 2, 4`, at framing
+zero in the common base orientation. -/
+def targetCoordinates_zero (i : Fin 4) :
+    CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 (ForwardPage.targetDegree i)) 2 ≃ₗ[ℤ] ℤ :=
+  ForwardPage.targetCoordinate 0 i (commonOrientationTargets_zero i) (restrictionUnit_H2_zero_bijective i)
+
+/-- The page-two target generators `E₂^{2,b}`, `b = 0, 1, 2, 4`, of coordinate `1` at framing zero
+in the common base orientation. -/
+def targetGenerator_zero (i : Fin 4) :
+    ((toricCuspCap.spectralSequence 0).page 2).X (2, ForwardPage.targetDegree i) :=
+  ForwardPage.targetPageClass 0 i (commonOrientationTargets_zero i) (restrictionUnit_H2_zero_bijective i)
+
+/-- The four mixed products of source and target generators at framing zero (textbook P039a):
+`t₀ a₂ = 24 t₂`, `a₁ t₁ = 12 t₂`, `t₁ a₃ = -2 t₄` and `a₂ t₂ = 2 t₄`. -/
+theorem mixedProductIdentities_zero :
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (targetGenerator_zero 0) (sourceGenerator_zero 1) = (24 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl (sourceGenerator_zero 0) (targetGenerator_zero 1) = (12 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl (targetGenerator_zero 1) (sourceGenerator_zero 2) = (-2 : ℤ) • targetGenerator_zero 3) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl (sourceGenerator_zero 1) (targetGenerator_zero 2) = (2 : ℤ) • targetGenerator_zero 3) :=
+  ⟨ForwardPage.target_zero_cup_source_two_geometric 0 projectionTopology_zero nativeSurfaceCut
+      nativeMarkingBasepoint nativeCutPaths regularRestriction_zero_injective
+      regularRestriction_zero_range,
+    ForwardPage.source_one_cup_target_one_geometric 0 projectionTopology_zero nativeSurfaceCut
+      nativeMarkingBasepoint nativeCutPaths regularRestriction_zero_injective
+      regularRestriction_zero_range,
+    ForwardPage.target_one_cup_source_three_geometric 0 projectionTopology_zero nativeSurfaceCut
+      nativeMarkingBasepoint nativeCutPaths regularRestriction_zero_injective
+      regularRestriction_zero_range,
+    ForwardPage.source_two_cup_target_two_geometric 0 projectionTopology_zero nativeSurfaceCut
+      nativeMarkingBasepoint nativeCutPaths regularRestriction_zero_injective
+      regularRestriction_zero_range⟩
 
 end Center.Native.Homology
