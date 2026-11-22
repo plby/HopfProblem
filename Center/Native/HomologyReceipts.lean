@@ -853,3 +853,13 @@ theorem homologyTwoToFive_zero (k : ℕ) (hk1 : 1 < k) (hk6 : k < 6) :
     h1 h2 h3 k hk1 hk6
 
 end Center.Native.Homology
+
+namespace Center.Native
+
+/-! ### The homology receipts of the native closed center (textbook P034) -/
+
+/-- The native closed center has the homology receipts: `H_k(X₀; ℤ) = 0` for `2 ≤ k ≤ 5`. -/
+theorem closedCenter_homologyReceipts : closedCenter.HomologyReceipts :=
+  ⟨Homology.homologyTwoToFive_zero⟩
+
+end Center.Native
