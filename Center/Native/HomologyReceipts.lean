@@ -514,3 +514,25 @@ def nearbyTargets_zero : ∀ i : Fin 4, ForwardPage.nearbyTargetCohomology 0 (Fo
   commonOrientationTargets_zero
 
 end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The six page products at framing zero (textbook P039, P039a) -/
+
+/-- The six page products of the generators at framing zero: `a₁ a₂ = 12 a₃`, `a₂ a₃ = 0` (there
+is no fibre degree five), and the four mixed products `t₀ a₂ = 24 t₂`, `a₁ t₁ = 12 t₂`,
+`t₁ a₃ = -2 t₄`, `a₂ t₂ = 2 t₄`. -/
+theorem sixProductIdentities_zero :
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 0 2 0 3 rfl rfl (sourceGenerator_zero 0) (sourceGenerator_zero 1) = (12 : ℤ) • sourceGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 0 3 0 5 rfl rfl (sourceGenerator_zero 1) (sourceGenerator_zero 2) = 0) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (targetGenerator_zero 0) (sourceGenerator_zero 1) = (24 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl (sourceGenerator_zero 0) (targetGenerator_zero 1) = (12 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl (targetGenerator_zero 1) (sourceGenerator_zero 2) = (-2 : ℤ) • targetGenerator_zero 3) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl (sourceGenerator_zero 1) (targetGenerator_zero 2) = (2 : ℤ) • targetGenerator_zero 3) :=
+  ⟨ForwardPage.source_one_cup_two 0 projectionTopology_zero regularRestriction_zero_injective
+      regularRestriction_zero_range,
+    ForwardPage.degree_five_product_zero 0 (directImage_zero_isZero_above_four 5 (by norm_num))
+      projectionTopology_zero _ _,
+    mixedProductIdentities_zero⟩
+
+end Center.Native.Homology
