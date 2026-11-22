@@ -14,7 +14,7 @@ import Center.Native.Complex.NativeRealization
 `mathoverflow_1973_of_native_homology` (`W4W1/NativeCircuit.lean`) gives a complex atlas with
 `C¹` transitions on the standard six-sphere from two inputs about the native zero member `X₀`:
 its homology receipts `closedCenter.HomologyReceipts` and an analytic realization
-`AnalyticRealization closedCenter`. Both are now theorems:
+`AnalyticRealization closedCenter`. Both are now landed with no hypothesis (a theorem and a definition):
 
 * `Center.Native.closedCenter_homologyReceipts` (`Center/Native/HomologyReceipts.lean`):
   `H_k(X₀; ℤ) = 0` for `2 ≤ k < 6`;
@@ -43,7 +43,9 @@ theorem native_w1_zero_native : W1 (closedCenter.Space 0) :=
 /-- The standard six-sphere carries a complex atlas modelled on `EuclideanSpace ℂ (Fin 3)` with
 `C¹` transitions. The homology receipts of the native zero member are
 `closedCenter_homologyReceipts` and its analytic realization is
-`Complex.FixedCarrier.nativeAnalyticRealization`; no placeholder remains. -/
+`Complex.FixedCarrier.nativeAnalyticRealization`; no placeholder remains. Distinct from the old-carrier
+`W4W1.CenterNativeComplexAtlas.mathoverflow_1973_native`, which transports the atlas of
+`CenterFamily.CenterSpace 0` and is neither imported nor in this theorem's closure. -/
 theorem mathoverflow_1973_native :
     ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1),
