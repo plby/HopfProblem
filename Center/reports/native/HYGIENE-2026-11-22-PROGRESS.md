@@ -11,9 +11,7 @@ Branch `seat/hygiene-2026-11-22`, base `cf77cde5d65f6f68733950b85c0386499ea1fdaf
   `W4W1.NativeCircuit` gate 103200 / 118944, 0 / 0); `scripts/native_statement_check.lean` exit 0; new
   `scripts/import_closure_check.lean` (exit 1: `Placeholders` present through `ClosedCenterData`; exit 0 for
   `W4W1.NativeCircuit`, which left the endpoint's import closure).
-
-## In progress
-- Step 3 register entry.
+- Step 3: dated entry "Import hygiene (2026-11-22)" appended to `Center/Native/PLACEHOLDERS.md`; P9 not retired.
 
 ## Next
 - Step 4 audit header, step 5 receipt `Center/reports/native/HYGIENE-2026-11-22.md`, final checks.
