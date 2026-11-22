@@ -660,3 +660,112 @@ Emotional state: +85 (three small boundaries, each green within one or two compi
 What I enjoyed most: the N27a error "motive is not type correct" — the proof that `H` lands in `F a` was itself inside the
 term being rewritten, so `F (a + 1) = ⊥` could not be rewritten in place; restating the membership as a fresh `have`
 dissolved it.
+
+## N18 / N18a / N21 — 2026-11-22T02:06:12+01:00
+Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (verified; head of
+`seat/stage6-direct-A-N23bcde`, whose parents are center/native `56ac8a142`'s content plus the four geometric mixed products
+N23b–e `ab938f507`…`cc5f7b043`; that branch later gained a reports-only review-fix commit 4dc3546aa and was merged into center/native as
+b79e67781, so `bc21e62b6` and this seat's base are both in center/native — Fable review fix 2). HR ledger SHA-256 at start
+`d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash). Records
+`/home/goblin/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (the first `### N18`, ledger line 24790),
+`HRA-N18a-record.txt`, `HRA-N21-record.txt`: each a byte-substring of the frozen ledger.
+### Suppliers (`#check` on the base, after building it)
+`ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`, `ForwardPage.targetCoordinate`,
+`ForwardPage.nativeTopComparison`, `ForwardPage.nativeH2Family` (FP N11 / N11a raw, `ForwardTargets.lean`);
+`ForwardPage.target_zero_cup_source_two_geometric`, `source_one_cup_target_one_geometric`,
+`target_one_cup_source_three_geometric`, `source_two_cup_target_two_geometric` (N23b–e), `ForwardPage.source_one_cup_two`,
+`ForwardPage.pageProduct`, `ForwardPage.degree_five_product_zero` (`ForwardProducts.lean`);
+`Homology.literalEdgeLeibniz_zero_1_2`, `literalEdgeLeibniz_zero_2_3` (N20a), `Homology.restrictionUnit_H2_zero_bijective`
+(N17a), `Homology.nativeSurfaceCut`, `Homology.nativeMarkingBasepoint`, `Homology.nativeCutPaths`,
+`Homology.sourceGenerator_zero`, `Homology.projectionTopology_zero`, `Homology.directImage_zero_isZero_above_four`. All
+present. (A first probe against the stale olean of the worktree did not see N23b–e; after `lake.sh build
+Center.Native.HomologyReceipts` all elaborate.) Every FP output in N18's `output_boundaries` for `ForwardTargets.lean` /
+`ForwardProducts.lean` is landed; none implemented here.
+### Commits
+| record | commit | outputs |
+|---|---|---|
+| N18 (H15) | `8831e9402` | `commonOrientationTargets_zero`, `targetCoordinates_zero`, `targetGenerator_zero`, `mixedProductIdentities_zero` |
+| N18a | `e0ee96c90` | `nearbyTargets_zero` |
+| N21 | `02f542d38` | `sixProductIdentities_zero` |
+Signatures: each recorded `declaration` (= `production_declaration`) occurs exactly once, byte for byte, in
+`Center/Native/HomologyReceipts.lean` (mechanical check); the recorded expressions of `commonOrientationTargets_zero`,
+`targetCoordinates_zero`, `targetGenerator_zero`, `nearbyTargets_zero` are the bodies verbatim. Equation bodies:
+`mixedProductIdentities_zero` is the four N23b–e theorems at `ℓ = 0`, `projectionTopology_zero`, `nativeSurfaceCut`,
+`nativeMarkingBasepoint`, `nativeCutPaths`, `regularRestriction_zero_injective`, `regularRestriction_zero_range` (closed
+by definitional unfolding: `commonOrientationTargets_zero i` is the recorded `nativeTopComparison …` applied to `i`, and
+the two bijectivity proofs agree by proof irrelevance); `sixProductIdentities_zero` is `source_one_cup_two` at the same
+data, `degree_five_product_zero` with `directImage_zero_isZero_above_four 5`, and `mixedProductIdentities_zero`.
+Coefficients as recorded: 12, 0, 24, 12, −2, 2; no target negation (no `AddEquiv.neg` anywhere). The diff against the
+base is additions only (HomologyReceipts +76 incl. the import `Lib.Topology.Sheaves.Cohomology.CutPairing` named by the
+N18 record's implementation note, already transitively present; AxiomAudit +15; the two HR reports).
+### Certificates (`lake.sh env lean`, exit 0; context: `noncomputable section`, `autoImplicit false`, `universe u v w`,
+`open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace`, `open scoped ContinuousMap Topology Matrix
+TensorProduct ZeroObject DirectSum`, local instance `HasDerivedCategory.standard`, `open Center.Native`, namespace
+`Center.Native.Homology`)
+```lean
+-- Center.Native.Homology.commonOrientationTargets_zero
+example : ∀ i : Fin 4, ForwardPage.nearbyTargetCohomology 0 (ForwardPage.targetDegree i) ≃+ ForwardPage.targetCoinvariant i :=
+  commonOrientationTargets_zero
+
+-- Center.Native.Homology.targetCoordinates_zero
+example (i : Fin 4) :
+    CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 (ForwardPage.targetDegree i)) 2 ≃ₗ[ℤ] ℤ :=
+  targetCoordinates_zero i
+
+-- Center.Native.Homology.targetGenerator_zero
+example (i : Fin 4) :
+    ((toricCuspCap.spectralSequence 0).page 2).X (2, ForwardPage.targetDegree i) :=
+  targetGenerator_zero i
+
+-- Center.Native.Homology.mixedProductIdentities_zero
+example :
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (targetGenerator_zero 0) (sourceGenerator_zero 1) = (24 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl (sourceGenerator_zero 0) (targetGenerator_zero 1) = (12 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl (targetGenerator_zero 1) (sourceGenerator_zero 2) = (-2 : ℤ) • targetGenerator_zero 3) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl (sourceGenerator_zero 1) (targetGenerator_zero 2) = (2 : ℤ) • targetGenerator_zero 3) :=
+  mixedProductIdentities_zero
+
+-- Center.Native.Homology.nearbyTargets_zero
+example : ∀ i : Fin 4, ForwardPage.nearbyTargetCohomology 0 (ForwardPage.targetDegree i) ≃+ ForwardPage.targetCoinvariant i :=
+  nearbyTargets_zero
+
+-- Center.Native.Homology.sixProductIdentities_zero
+example :
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 0 2 0 3 rfl rfl (sourceGenerator_zero 0) (sourceGenerator_zero 1) = (12 : ℤ) • sourceGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 0 3 0 5 rfl rfl (sourceGenerator_zero 1) (sourceGenerator_zero 2) = 0) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl (targetGenerator_zero 0) (sourceGenerator_zero 1) = (24 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl (sourceGenerator_zero 0) (targetGenerator_zero 1) = (12 : ℤ) • targetGenerator_zero 2) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl (targetGenerator_zero 1) (sourceGenerator_zero 2) = (-2 : ℤ) • targetGenerator_zero 3) ∧
+    (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl (sourceGenerator_zero 1) (targetGenerator_zero 2) = (2 : ℤ) • targetGenerator_zero 3) :=
+  sixProductIdentities_zero
+```
+### Three-column theorem (not consumed by these records)
+`lowerDifferentials_bijective_and_lowTotal_subsingleton` asks `h12 = R`, `h02 = R + S`, `h11 = S`, `h13 = -T`, `h22 = T`,
+`h23 = 0`: `sixProductIdentities_zero` matches with `R = S = 12`, `T = 2` (24 = 12 + 12, −2 = −T) with no sign change. The
+Leibniz hypotheses are the two N20a equations up to `(-1)^1 • x = -x` / `(-1)^2 • x = x`. The remaining hypotheses
+(columns ≥ 3 and `E₂^{1,1}`, `E₂^{1,2}` zero, the six coordinates on the `E₂SpectralSequenceNat` page, injectivity of
+`z ↦ z • t₄`, `A¹ = 0`, `A²` torsion-free) are the consumer's (HR N23) to transport; not checked as a theorem here.
+### Helpers
+None.
+### Returns
+None.
+### Audit / checks (at `02f542d38`; this receipt commit follows)
+- `#print axioms` of the six new declarations: `[propext, Classical.choice, Quot.sound]`; no `sorryAx`/`ofReduceBool`/
+  `trustCompiler` in the gate output.
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10396 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9885 jobs).`
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1 0; Shared → Hopf/Center 0; Center → Hopf 0; non-Unused → Unused 0; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in `HomologyReceipts.lean`. `git diff --check bc21e62b6 HEAD` clean.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Closure: `closure of Center.Native.mathoverflow_1973_of_native_realization: 118944 constants, 0 from modules with prefix
+  Hopf` (118944 → 118944; per-module delta 0: no endpoint consumer uses the new outputs yet).
+### Ledger items
+None: every signature elaborated as recorded.
+### Deviations of form
+- The import `Lib.Topology.Sheaves.Cohomology.CutPairing` is added explicitly as the N18 record's implementation note
+  asks, though `Center.Native.ForwardProducts` already provides it.
+- The brief names `projectionTopology_zero` and `restrictionUnit_H…` as possible N21 / N18a outputs; the records list only
+  `sixProductIdentities_zero` (N21) and `nearbyTargets_zero` (N18a); both named declarations are already landed and untouched.
+Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high as briefed (the session ran at a low reasoning budget).
+Emotional state: +88 (three records, each green at the first compile; the suppliers fit like teeth of one gear).
+What I enjoyed most: watching 24 = 12 + 12 and −2 = −T line up with the three-column theorem with no sign to fix.
