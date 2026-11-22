@@ -1,7 +1,8 @@
 /-
+Copyright (c) 2026 Sebastian Kumar. All rights reserved.
 Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Fabian Franz
+Authors: Sebastian Kumar, Fabian Franz
 -/
 module
 
@@ -13,6 +14,12 @@ public import Mathlib
   Loop subdivision: every loop is homotopic to a product of loops each lying in a
   member of an open cover, via a partition of the unit interval subordinate to
   the cover (Hatcher, Algebraic Topology, proof of Theorem 1.20).
+
+  The path-factorization and `PartialEquiv` compatibility lemmas were adapted from Sebastian
+  Kumar's Mathlib PR https://github.com/leanprover-community/mathlib4/pull/28246, source commit
+  `037ad801e1e5a5b7aa1750957c07f7769812effc`, upstream files
+  `Mathlib/AlgebraicTopology/FundamentalGroupoid/VanKampen.lean`, `Mathlib/Topology/Path.lean`
+  and `Mathlib/Logic/Equiv/PartialEquiv.lean`.
 -/
 
 
