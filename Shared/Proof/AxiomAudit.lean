@@ -34,7 +34,7 @@ command rather than library content.
 
 `Shared/Proof` holds the declarations that both the old proof (`Hopf/Proof`) and the center
 construction (`Center/Proof`, `W4W1` on `center-solution`) use.  `Solution.lean` covers those in
-the dependency closure of the old proof's final theorem; this file probes every declaration of
+the dependency closure of the native proof's final theorem; this file probes every declaration of
 the tree regardless.
 -/
 
