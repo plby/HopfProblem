@@ -114,13 +114,6 @@ def singularUnit (Z : Type) [TopologicalSpace Z] :
       CochainCocycle.sc_g_apply_eq_zero _ 0 (CochainCocycle.mkCocycle _ 0 _
         (TopCat.SingularCochainSheaf.constantCochain_d_zero Z (AddCommGrpCat.of ℤ) 1))⟩)
 
-/-- The unit class is the class of the constant zero-cycle `1`. -/
-private theorem singularUnit_eq (Z : Type) [TopologicalSpace Z] :
-    singularUnit Z =
-      (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 0
-        (constantCycle Z) :=
-  rfl
-
 /-- The unit class is a left unit for the cup product with degree-`n` classes. -/
 private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
     (n : ℕ) (y : AlgebraicTopology.SingularCochains.integralCohomology Z n) :
@@ -128,8 +121,7 @@ private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
   obtain ⟨v, rfl⟩ := (AddCommGrpCat.epi_iff_surjective
     ((AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ n)).1
       inferInstance y
-  rw [singularUnit_eq]
-  refine (AlgebraicTopology.SingularCochains.cohomologyCup_cycles Z 0 n _ v
+  refine (AlgebraicTopology.SingularCochains.cohomologyCup_cycles Z 0 n (constantCycle Z) v
     ((Nat.zero_add n).symm ▸ v) ?_).trans ?_
   · rw [constantCycle_iCycles]
     exact (transport_natural (fun m (c : (AlgebraicTopology.SingularCochains.complex Z
