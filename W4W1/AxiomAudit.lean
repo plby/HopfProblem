@@ -5813,6 +5813,8 @@ FirstHurewicz owner and must not be co-imported with that package.
 #check W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
 #print axioms W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
 
+#check Center.Native.Placeholders.closed_eq
+#print axioms Center.Native.Placeholders.closed_eq
 #check Center.Native.nativeCarrierDataOfHomology
 #print axioms Center.Native.nativeCarrierDataOfHomology
 #check Center.Native.native_w1_zero_of_homology
