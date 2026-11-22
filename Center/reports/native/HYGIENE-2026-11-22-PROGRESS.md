@@ -13,9 +13,13 @@ Branch `seat/hygiene-2026-11-22`, base `cf77cde5d65f6f68733950b85c0386499ea1fdaf
   `W4W1.NativeCircuit`, which left the endpoint's import closure).
 - Step 3: dated entry "Import hygiene (2026-11-22)" appended to `Center/Native/PLACEHOLDERS.md`; P9 not retired.
 
+- Step 4: `W4W1/AxiomAudit.lean` header already conforms; no probe needed (no new name); nothing changed.
+- Step 5: receipt `Center/reports/native/HYGIENE-2026-11-22.md`; all checks green.
+
 ## Next
-- Step 4 audit header, step 5 receipt `Center/reports/native/HYGIENE-2026-11-22.md`, final checks.
+- Nothing in this seat's scope.
 
 ## Blocked
-- `Center.Native.Placeholders` stays in the import closure of `W4W1.NativeEndpoint` through
-  `Center.Native.ClosedCenterData` (which imports it directly); that file is outside this seat's scope.
+- `Center.Native.Placeholders` stays in the import closure of `W4W1.NativeEndpoint` / `NativeSolution` through
+  `Center.Native.ClosedCenterData` (which imports it directly). Removing the edge needs `ClosedCenterData.lean`
+  in scope (recipe in the receipt, "Open item"): a coordinator/owner decision.
