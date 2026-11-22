@@ -48,6 +48,10 @@ unsafe def main : IO UInt32 := do
     ("value of unitSphere, Challenge = Solution", u₁.value? == u₃.value?),
     ("mathoverflow_1973 of Solution is declared in NativeSolution",
       declaringModule env₃ == some `NativeSolution),
-    ("proof of mathoverflow_1973, Solution = NativeSolution", p₂.value? == p₃.value?)]
+    ("mathoverflow_1973 of Solution is a theorem without universe parameters",
+      (match p₃ with | .thmInfo _ => true | _ => false) && p₃.levelParams.isEmpty),
+    ("proof of mathoverflow_1973, Solution = NativeSolution",
+      (p₂.value? (allowOpaque := true)).isSome &&
+        p₂.value? (allowOpaque := true) == p₃.value? (allowOpaque := true))]
   for (s, b) in checks do IO.println s!"{s}: {b}"
   return if checks.all (·.2) then 0 else 1
