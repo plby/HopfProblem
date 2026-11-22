@@ -28,6 +28,14 @@ The product `E₂^{0,2} × E₂^{0,3} → E₂^{0,5} = H⁰(B, F₅)` is zero as
 The first source product is `m(a₁, a₂) = 12 a₃` (`source_one_cup_two`, textbook P039a): through the
 regular stalk cup formula and the cup marking of the fibre torus it is `12γ ⌣ 2q = 24γuw` against
 `R₃(a₃) = 2`.
+
+The four mixed products of source and target classes over a fixed three-puncture cut (textbook
+P039a) are `t₀a₂ = 24t₂`, `a₁t₁ = 12t₂`, `t₁a₃ = -2t₄` and `a₂t₂ = 2t₄`
+(`target_zero_cup_source_two_geometric`, `source_one_cup_target_one_geometric`,
+`target_one_cup_source_three_geometric`, `source_two_cup_target_two_geometric`).  In the ordered
+basis `γ, u, w, δ` of `H¹(T⁴; ℤ)` the source sections restrict to `12γ`, `2q`, `2γuw`
+(`q = uw + 6γδ`), the targets are `1, [δ], [γδ], [γuwδ]`, and `[uw] = 6[γδ]` in `(∧² V)_G`:
+`t₀a₂ = 2[q] = 24[γδ]`, `a₁t₁ = 12γδ`, `t₁a₃ = δ ∧ 2γuw = -2γuwδ`, `a₂t₂ = 2q ∧ γδ = 2γuwδ`.
 -/
 
 noncomputable section
@@ -1173,5 +1181,186 @@ theorem source_two_cup_target_two_geometric (ℓ : ℤ) (C1 : ProjectionTopology
   exact congrArg (CategoryTheory.Sheaf.H.map _ 2)
     ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
       (toricCuspCap.Resolution ℓ) 2 (targetDegree 2)).apply_symm_apply _)
+
+/-! ### `t₁ a₃ = -2 t₄` -/
+
+/-- Cup product with a fixed class on the right, `w ↦ w ⌣ a`. -/
+private def rightCup (b c : ℕ) (a : TorusCohomology c) : TorusCohomology b →+ TorusCohomology (b + c) where
+  toFun w := (torusCoefficientEquiv (b + c)).symm
+    (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b w)
+      (torusCoefficientEquiv c a))
+  map_zero' := by simp
+  map_add' x y := by simp
+
+/-- The value of `rightCup`. -/
+private theorem rightCup_apply (b c : ℕ) (a : TorusCohomology c) (w : TorusCohomology b) :
+    rightCup b c a w = (torusCoefficientEquiv (b + c)).symm
+      (AlgebraicTopology.SingularCochains.cohomologyCup (Torus 4) b c (torusCoefficientEquiv b w)
+        (torusCoefficientEquiv c a)) := rfl
+
+/-- Cup product on the right with an invariant class is `Γ`-equivariant. -/
+private theorem rightCup_equivariant (b c : ℕ) (a : TorusCohomology c) (ha : ∀ g : Γ, g • a = a)
+    (g : Γ) (w : TorusCohomology b) : rightCup b c a (g • w) = g • rightCup b c a w := by
+  change _ = g • (torusCoefficientEquiv (b + c)).symm _
+  rw [← torusCup_smul, ha]
+  rfl
+
+/-- Over `B°`, right pairing with a global section of `F_{m+1}` whose regular stalk value is the
+invariant class `a` covers the coefficient map `w ↦ w ⌣ a` (regular stalk cup formula). -/
+private theorem rightSection_marking (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (n m : ℕ)
+    (y : (directImage ℓ (m + 1)).obj.obj (op ⊤)) (a : TorusCohomology (m + 1))
+    (hy : ∀ z : regularLocus, stalkMap ℓ m z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ m) (regularMkOpen z)).hom
+        ((directImage ℓ (m + 1)).presheaf.germ ⊤ ((baseMk z.1 : BaseOrbifold) : CompactBase) trivial y)) = a)
+    (ha : ∀ g : Γ, g • a = a) :
+    letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+    letI : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+    (TopCat.Sheaf.OpenRestriction.restriction regularOpen).map
+      (CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism (directImage ℓ (n + 1))
+        (directImage ℓ (m + 1)) (directImage ℓ ((n + 1) + (m + 1)))
+        (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+          C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (n + 1) (m + 1)) y) ≫
+        (regularMarkedIso ℓ C1 ((n + 1) + (m + 1))).hom =
+      (regularMarkedIso ℓ C1 (n + 1)).hom ≫
+        TopCat.Sheaf.OrientedSurface.principalCoefficientMap regularMkOpen
+          isQuotientCoveringMap_regularMkOpen (rightCup (n + 1) (m + 1) a)
+          (rightCup_equivariant (n + 1) (m + 1) a ha) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  erw [regularMarkedIso_succ ℓ C1 (n + 1 + m), regularMarkedIso_succ ℓ C1 n]
+  apply CategoryTheory.Sheaf.hom_ext
+  apply NatTrans.ext
+  funext V
+  obtain ⟨V⟩ := V
+  apply ConcreteCategory.hom_ext
+  intro s
+  apply Subtype.ext
+  apply LocallyConstant.ext
+  intro e
+  rw [sheafHom_comp_apply, sheafHom_comp_apply, TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value,
+    stalkComparisonData_hom_value, stalkComparisonData_hom_value, regularComparisonData_stalkMap,
+    regularComparisonData_stalkMap, restriction_map_apply]
+  rw [rightCup_apply, LinearEquiv.eq_symm_apply, germ_restriction_eq, regular_germ_eq]
+  erw [rightSectionMorphism_apply]
+  refine (regularStalk_sheafCup ℓ C1 n m ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+    e.1 (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen e.1) e.2)
+    s _).trans ?_
+  have hres : (directImage ℓ (m + 1)).presheaf.germ ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+      ((baseMk e.1.1 : BaseOrbifold) : CompactBase)
+      (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen e.1) e.2)
+      ((directImage ℓ (m + 1)).obj.map (homOfLE (show (TopCat.Sheaf.OpenRestriction.openImage
+        regularOpen).obj V ≤ ⊤ from le_top)).op y) =
+      (directImage ℓ (m + 1)).presheaf.germ ⊤ ((baseMk e.1.1 : BaseOrbifold) : CompactBase) trivial y :=
+    TopCat.Presheaf.germ_res_apply (directImage ℓ (m + 1)).presheaf _ _ _ y
+  rw [hres, hy]
+
+/-- The marked evaluation of `w ⌣ a` is the exterior product of the marked evaluations. -/
+private theorem markedTorusEvaluation_rightCup (b c : ℕ) (a : TorusCohomology c) (w : TorusCohomology b) :
+    markedTorusEvaluation (b + c) (rightCup b c a w) =
+      wedgeE b c (markedTorusEvaluation b w) (markedTorusEvaluation c a) := by
+  apply markedTorusEvaluation_eq
+  rw [rightCup_apply, LinearEquiv.apply_symm_apply, wedgeE_apply, LinearEquiv.apply_symm_apply,
+    ← torusCoefficientEquiv_eq_exterior, ← torusCoefficientEquiv_eq_exterior]
+
+/-- The dual coordinate vector of an invariant degree-three class is its coordinate times `γuw`. -/
+private theorem invariantThree_vector (m : TorusInvariants 2) :
+    dualCoords PeriodTorusHigherHomology.coordinateTorusH3Coordinates (torusCohomologyDual 2 m.1) =
+      torusInvariantsEquivInt 2 m • γuw := by
+  have h := congrArg Subtype.val ((torusInvariantsEquivInt 2).symm_apply_apply m)
+  rw [← h]
+  generalize torusInvariantsEquivInt 2 m = c
+  exact ((torusCohomologyDual 2).trans
+    (dualCoords PeriodTorusHigherHomology.coordinateTorusH3Coordinates).toAddEquiv).apply_symm_apply
+      (c • γuw)
+
+/-- The marked evaluation of an invariant degree-three class is its coordinate times `γuw`. -/
+private theorem invariantThree_marked' (m : TorusInvariants 2) :
+    markedTorusEvaluation 3 m.1 = torusInvariantsEquivInt 2 m • exH := by
+  apply (PeriodTorusHigherHomology.determinantCoordinate 4 3).injective
+  funext i
+  rw [markedTorusEvaluation_coordinates_3, map_zsmul, Pi.smul_apply, detCoord_exH]
+  exact congrFun (invariantThree_vector m) (Fin.rev i)
+
+/-- `X ∧ 2γuw` has volume coordinate `-2` times the `δ` coordinate of `X`: `δ ∧ γuw = -γuwδ`
+(three transpositions). -/
+private theorem coefficient_rightOneThree (X : ⋀[ℤ]^1 (Module.Dual ℤ (Fin 4 → ℤ))) :
+    fourFunctional (wedgeE 1 3 X ((2 : ℤ) • exH)) =
+      -2 * PeriodTorusHigherHomology.determinantCoordinate 4 1 X ⟨0, by decide⟩ := by
+  have hL : ∀ i : Fin ((4 : ℕ).choose 1),
+      (fourFunctional ∘ₗ (wedgeE 1 3).flip ((2 : ℤ) • exH))
+        (cw 1 (fun a => SingularIntegralCohomology.coordinateEmbedding 4 1 i a)) =
+      if i = ⟨0, by decide⟩ then -2 else 0 := by
+    intro i
+    simp only [LinearMap.comp_apply, map_zsmul, LinearMap.smul_apply, LinearMap.flip_apply, exH,
+      wedgeE_cw, fourFunctional_apply, smul_eq_mul, detCoord_cw]
+    fin_cases i <;> decide
+  change (fourFunctional ∘ₗ (wedgeE 1 3).flip ((2 : ℤ) • exH)) X = _
+  rw [functional_expand_one, Finset.sum_eq_single (⟨0, by decide⟩ : Fin ((4 : ℕ).choose 1))]
+  · rw [hL, if_pos rfl, mul_comm]
+  · intro i _ hi
+    rw [hL, if_neg hi, mul_zero]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-- The lattice factor of `w ↦ w ⌣ a` for `τ(a) = 2γuw`, from `V_G` to the volume line. -/
+private theorem rightOneThree_lattice (a : TorusCohomology 3) (hτ : markedTorusEvaluation 3 a = (2 : ℤ) • exH)
+    (w : TorusCohomology 1) :
+    targetLatticeCoordinate 3 (nativeCoefficientClass 3 (rightCup 1 3 a w)) =
+      -2 * targetLatticeCoordinate 1 (nativeCoefficientClass 1 w) := by
+  refine (tlc_four (rightCup 1 3 a w)).trans ?_
+  rw [tlc_one, ← fourFunctional_apply]
+  have h : markedTorusEvaluation (1 + 3) (rightCup 1 3 a w) =
+      wedgeE 1 3 (markedTorusEvaluation 1 w) (markedTorusEvaluation 3 a) :=
+    markedTorusEvaluation_rightCup 1 3 a w
+  erw [h]
+  rw [hτ, coefficient_rightOneThree]
+
+/-- `m_{2,1;0,3}(t₁, a₃) = -2 t₄` over a fixed cut (textbook P039a): by the right-section formula
+the product is pairing with the source section `s₃`, whose regular stalk value is `2γuw`; under
+the top comparison of the cut this pairing is `w ↦ w ∧ 2γuw`, which sends the class `[δ]` of
+`t₁` to `2 δ ∧ γuw = -2[γuwδ]`, the class of `-2 t₄`. -/
+theorem target_one_cup_source_three_geometric (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i)) 
+    
+    
+    (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction ℓ i))
+    (hrange : ∀ i : Fin 3, (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+     :
+    pageProduct ℓ C1 2 1 0 3 2 4 rfl rfl (targetPageClass ℓ 1 ((nativeTopComparison ℓ C1 C e₀ paths) 1) ((nativeH2Family ℓ) 1)) (sourcePageClass ℓ hinj hrange 2) = (-2 : ℤ) • (targetPageClass ℓ 3 ((nativeTopComparison ℓ C1 C e₀ paths) 3) ((nativeH2Family ℓ) 3)) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed ℓ), ParacompactSpace V := C1.2.2.2.2.2.1
+  obtain ⟨m, hm, hz⟩ := sourceSection_invariant ℓ 2 (hinj 2) (hrange 2)
+  have ha : ∀ g : Γ, g • m.1 = m.1 := m.2
+  have hτ : markedTorusEvaluation 3 m.1 = (2 : ℤ) • exH := by
+    rw [invariantThree_marked', hm]
+    rfl
+  refine pageProduct_coefficient ℓ C1 C e₀ paths 1 3
+    (CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism (directImage ℓ (0 + 1))
+      (directImage ℓ (2 + 1)) (directImage ℓ ((0 + 1) + (2 + 1)))
+      (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) (0 + 1) (2 + 1))
+      ((sourceCoordinate ℓ 2 (hinj 2) (hrange 2)).symm 1))
+    (rightCup 1 3 m.1) (rightCup_equivariant 1 3 m.1 ha)
+    (rightSection_marking ℓ C1 0 2 _ m.1 hz ha) (-2) (fun w => rightOneThree_lattice m.1 hτ w) _ ?_
+  have e2 : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 0 3 (sourcePageClass ℓ hinj hrange 2) =
+      (sourceLerayCoordinate ℓ 2 (hinj 2) (hrange 2)).symm 1 :=
+    pageTwoTermEquivLeray_sourcePageClass ℓ hinj hrange 2
+  have q2 : CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ 3) isTerminalTop
+      ((sourceLerayCoordinate ℓ 2 (hinj 2) (hrange 2)).symm 1) =
+      (sourceCoordinate ℓ 2 (hinj 2) (hrange 2)).symm 1 :=
+    equiv₀_sourceLerayCoordinate_symm ℓ 2 (hinj 2) (hrange 2)
+  have hR := CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section
+    (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 2 1 3
+    (targetPageClass ℓ 1 ((nativeTopComparison ℓ C1 C e₀ paths) 1) ((nativeH2Family ℓ) 1))
+    (sourcePageClass ℓ hinj hrange 2)
+  refine hR.trans ?_
+  rw [e2, q2, targetPageClass]
+  exact congrArg (CategoryTheory.Sheaf.H.map _ 2)
+    ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 2 (targetDegree 1)).apply_symm_apply _)
 
 end Center.Native.ForwardPage

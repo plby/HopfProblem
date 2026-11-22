@@ -853,9 +853,10 @@ N23, N23b–N23e blocks re-cut from the live ledger (later `### Nxx` blocks) are
 ## Done
 - B-N23b: `target_zero_cup_source_two_geometric` (coefficient 24) with the shared fixed-cut infrastructure: ab938f507
 - B-N23c: `source_one_cup_target_one_geometric` (coefficient 12): d611664e0
-- B-N23e: `source_two_cup_target_two_geometric` (coefficient 2): this commit
+- B-N23e: `source_two_cup_target_two_geometric` (coefficient 2): f9d5f4dfb
+- B-N23d: `target_one_cup_source_three_geometric` (coefficient -2): this commit
 ## In progress
-- B-N23d (proved in the working tree)
+- none
 ## Next
 - gate, chain, closure, census, isolation; receipt "N23b–N23e" in FORWARD-PAGE-STAGE6.md
 ## Blocked
