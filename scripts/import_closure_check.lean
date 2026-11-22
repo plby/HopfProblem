@@ -6,15 +6,25 @@ root down to it.
 Usage (from the repository root, after `lake build` of the root module):
   lake env lean --run scripts/import_closure_check.lean <root module> <excluded module>
 Prints the number of modules in the closure and either `absent` (exit code 0) or each direct
-importer with one import chain from the root (exit code 1).
+importer with one import chain from the root (exit code 1). Exit code 2: wrong usage or unknown
+excluded module (no compiled `.olean` of that name).
 -/
 import Lean
 open Lean
 
 unsafe def main (args : List String) : IO UInt32 := do
+  unless args.length = 2 do
+    IO.eprintln "usage: import_closure_check <root module> <excluded module>"
+    return 2
   let root := args[0]!.toName
   let excluded := args[1]!.toName
   initSearchPath (← findSysroot)
+  let known ← match ← (← searchPathRef.get).findWithExt "olean" excluded with
+    | some p => p.pathExists
+    | none => pure false
+  unless known do
+    IO.eprintln s!"{excluded}: no compiled module of this name (misspelt, or not built)"
+    return 2
   let env ← importModules #[{module := root}] {} (loadExts := false)
   let names := env.header.moduleNames
   let imports : Std.HashMap Name (Array Name) := Id.run do
