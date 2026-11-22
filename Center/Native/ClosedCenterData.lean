@@ -4,16 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 
-import Center.Native.Placeholders
+import Center.Native.ToricClosed
 
 /-!
 # The native closed center as data
 
 The closed toric family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with the smooth structure of its zero member,
-`closedCenter : ClosedCenter`, and the two definitional equations consumers rewrite with. This
-module depends only on the native construction (`Center.Native.Placeholders` and below): any
-packet that builds structure on `closedCenter.Space 0` natively imports it from here, without the
-old analytic atlas that `Center.Native.AnalyticRealization` additionally imports.
+`closedCenter : ClosedCenter`, and the definitional equation `closedCenter_Space` consumers rewrite
+with (its companion `Placeholders.closed_eq` is in `W4W1/NativeCircuit.lean`). This
+module depends only on the native construction (`Center.Native.ToricClosed` and below, without the
+hypotheses of `Center.Native.Placeholders`): any packet that builds structure on
+`closedCenter.Space 0` natively imports it from here, without the old analytic atlas that
+`Center.Native.AnalyticRealization` additionally imports.
 -/
 
 noncomputable section
@@ -26,8 +28,6 @@ def closedCenter : ClosedCenter :=
   toricCuspCap.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     toricSmoothZero
-
-theorem Placeholders.closed_eq (P : Placeholders) : P.closed = closedCenter := rfl
 
 @[simp] theorem closedCenter_Space (ℓ : ℤ) : closedCenter.Space ℓ = toricCuspCap.Glued ℓ := rfl
 

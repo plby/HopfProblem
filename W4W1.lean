@@ -132,6 +132,7 @@ import W4W1.CenterNativeComplexAtlas
 import W4W1.CenterNativeBridge
 import W4W1.CarrierCircuit
 import W4W1.LegacyCarrier
+import W4W1.NativeHomologyEndpoint
 import W4W1.NativeCircuit
 import W4W1.NativeEndpoint
 import W4W1.LegacyIdentificationEndpoint
