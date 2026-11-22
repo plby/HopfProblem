@@ -1,7 +1,8 @@
 /-
+Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Fabian Franz
+Authors: Yury Kudryashov, Fabian Franz
 -/
 import Mathlib
 import Lib.Analysis.Complex.RiemannMapping.Steps
@@ -24,6 +25,11 @@ square-root step (`Complex.exist_map_unitDisc_injOn_deriv_ne_zero_norm_deriv_gt`
 The file also packages the theorem as a chosen map `RiemannMapping.riemannMap` with its
 specification, and proves that a holomorphic map with nonvanishing derivative is a local
 analytic diffeomorphism (`RiemannMapping.isLocalDiffeomorphAt_of_deriv_ne_zero`).
+
+The Riemann mapping theorem and its normal-family arguments were adapted from Yury Kudryashov's
+Mathlib PR https://github.com/leanprover-community/mathlib4/pull/33505, source commit
+`d43061d911b1aeae0788591da437a3b115098962`, upstream file
+`Mathlib/Analysis/Complex/RiemannMapping.lean`.
 -/
 
 open Set Function Filter Topology

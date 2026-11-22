@@ -8,6 +8,7 @@ import W4W1.CarrierCircuit
 import W4W1.NativeHomologyEndpoint
 import Center.Native.Placeholders
 import Center.Native.ClosedCenterData
+import Center.Native.PlaceholdersClosed
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
 import Center.Native.Complex.NativeRealization
@@ -18,7 +19,8 @@ import Center.Native.Complex.NativeRealization
 The native center of `Center/Native/` has a family circuit under its homology and Leray-page
 hypotheses, and a six-sphere recognition theorem from its homology alone:
 
-* `Placeholders.closed_eq`: the closed family of the placeholders is `closedCenter`;
+* `Placeholders.closed_eq` (in `Center/Native/PlaceholdersClosed.lean`): the closed family of
+  the placeholders is `closedCenter`;
 * `native_threeStepCircuit`: the six directed arrows `W4 → W3 → W2 → W1 → W2 → W3 → W4`, with
   world 2 read on the page of `X_ℓ` (`W2 → W3` goes through the transfer conjunct, the paper's
   backward Corollary 4.10); `native_w2_iff`: world 2 holds exactly at `ℓ = 0`;
@@ -45,8 +47,6 @@ The six-dimensional recognition used by `W2 → W1` is
 open scoped Manifold ContDiff
 
 namespace Center.Native
-
-theorem Placeholders.closed_eq (P : Placeholders) : P.closed = closedCenter := rfl
 
 /-- The six arrows of the circuit for the native center, under the placeholders; world 2 is read
 on the page of `X_ℓ` (`P.page ℓ`). -/

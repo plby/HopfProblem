@@ -1,6 +1,6 @@
 name = "HopfProblem"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "S6Shortcuts", "Lib", "S6", "W4W1", "NativeSolution"]
+defaultTargets = ["Challenge", "Solution", "S6Shortcuts", "Lib", "S6", "W4W1", "NativeSolution", "OldSolution"]
 
 [[require]]
 name = "Comparator"
@@ -41,6 +41,9 @@ name = "Solution"
 
 [[lean_lib]]
 name = "NativeSolution"
+
+[[lean_lib]]
+name = "OldSolution"
 
 [[lean_lib]]
 name = "Unused"

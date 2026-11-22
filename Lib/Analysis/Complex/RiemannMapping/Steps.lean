@@ -1,7 +1,9 @@
 /-
+Copyright (c) 2025 Yury Kudryashov. All rights reserved.
+Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Fabian Franz
+Authors: Yury Kudryashov, Fabian Franz
 -/
 
 
@@ -23,6 +25,15 @@ identity for analytic functions
 Decision Q6: two of these steps duplicate private lemmas of Mathlib's
 `Mathlib/Analysis/Complex/RiemannMapping.lean`; they are kept here and flagged as the
 upstream follow-up (a Mathlib PR against that file).
+
+The Hurwitz, analytic-factorization, unit-disc automorphism (`Complex.UnitDisc.shift`) and
+square-root steps of this file were adapted from Yury Kudryashov's Mathlib PR
+https://github.com/leanprover-community/mathlib4/pull/33505, source commit
+`d43061d911b1aeae0788591da437a3b115098962`, upstream files
+`Mathlib/Analysis/Complex/RiemannMapping.lean` and `Mathlib/Analysis/Complex/UnitDisc/Shift.lean`.
+Additional preliminary Riemann-mapping lemmas were adapted from
+`Mathlib/Analysis/Complex/RiemannMapping.lean` in Mathlib v4.33.0:
+https://github.com/leanprover-community/mathlib4/blob/v4.33.0/Mathlib/Analysis/Complex/RiemannMapping.lean
 
 ## References
 
