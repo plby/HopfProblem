@@ -26,8 +26,8 @@ Decision Q6: two of these steps duplicate private lemmas of Mathlib's
 `Mathlib/Analysis/Complex/RiemannMapping.lean`; they are kept here and flagged as the
 upstream follow-up (a Mathlib PR against that file).
 
-The Hurwitz, analytic-factorization and unit-disc automorphism (`Complex.UnitDisc.shift`) steps
-were adapted from Yury Kudryashov's Mathlib PR
+The Hurwitz, analytic-factorization, unit-disc automorphism (`Complex.UnitDisc.shift`) and
+square-root steps of this file were adapted from Yury Kudryashov's Mathlib PR
 https://github.com/leanprover-community/mathlib4/pull/33505, source commit
 `d43061d911b1aeae0788591da437a3b115098962`, upstream files
 `Mathlib/Analysis/Complex/RiemannMapping.lean` and `Mathlib/Analysis/Complex/UnitDisc/Shift.lean`.

@@ -16,11 +16,13 @@ Branch `seat/hygiene-e`, base `83f95722114c643c3c5bb9eec82c2ba271311f22`.
 - Step 4: receipt `Center/reports/native/HYGIENE-2026-11-22e.md`; all checks green (commits `4f973d683`, `73c54e986`,
   `57c80ff02`, receipt commit).
 
+- Review fixes 1–3 (Fable review, comment-only) and the receipt section "After the Fable review".
+
 ## In progress
 - Nothing.
 
 ## Next
-- Nothing in this seat's scope (owner: the listed-not-edited Riemann-mapping files).
+- Nothing in this seat's scope.
 
 ## Blocked
 - Nothing.

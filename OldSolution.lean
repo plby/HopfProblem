@@ -8,8 +8,8 @@ import Hopf.Proof.Final
 /-!
 # Mathoverflow 1973, the earlier formalization's proof
 
-This root builds the earlier formalization's proof of the statement of `Challenge.lean`,
-`Hopf/Proof/Final.lean` and the modules it imports, kept with its proof terms unchanged.
+This root builds the earlier formalization's proof of the statement of `Challenge.lean`:
+`Hopf/Proof/Final.lean` and the modules it imports, kept with their proof terms unchanged.
 -/
 
 #print axioms Mathoverflow1973.mathoverflow_1973
