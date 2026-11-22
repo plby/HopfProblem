@@ -811,17 +811,15 @@ namespace Center.Native.Homology
 /-! ### The low singular cohomology of the zero member (textbook P007, P030, P032) -/
 
 /-- `H¹(X₀; ℤ) = H²(X₀; ℤ) = H³(X₀; ℤ) = 0` in singular cohomology with integer coefficients:
-`H¹` from simple connectivity, `H²` and `H³` from the constant-sheaf vanishing through the
+each degree from the vanishing of the constant-sheaf cohomology in that degree through the
 comparison of sheaf and singular cohomology of the locally contractible metrizable space `X₀`. -/
 theorem singularLowCohomology_zero :
     Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 1) ∧
     Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 2) ∧
     Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 3) := by
   let Y := closedCenter.Space 0
-  letI : SimplyConnectedSpace Y := nativeTopology_zero.2.2.2.1
   letI : MetrizableSpace Y := nativeTopology_zero.2.2.2.2.2
   have hLC : LocallyContractibleSpace Y := nativeTopology_zero.2.2.2.2.1
-  have h1 := (PoincareDuality.simplyConnected_lowCohomology Y).1
   have transport (n : ℕ)
       (h : Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) (n+1))) :
       Subsingleton (RelativeSingularCohomology.SingularCohomology Y (n+1)) := by
@@ -829,12 +827,12 @@ theorem singularLowCohomology_zero :
         (TopCat.ConstantSheaf.sheaf (TopCat.of Y) (AddCommGrpCat.of (ULift.{0} ℤ))) (n+1)) := h
     let E := _root_.TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular
       (TopCat.of Y) (AddCommGrpCat.of (ULift.{0} ℤ)) hLC n
-    have hinj : Function.Injective E.inv :=
-      ((ConcreteCategory.isIso_iff_bijective E.inv).mp (by infer_instance)).1
     letI : Subsingleton (SingularIntegralCohomology.LiftedCoh (TopCat.of Y) (n+1)) :=
-      hinj.subsingleton
+      ((ConcreteCategory.isIso_iff_bijective E.inv).mp (by infer_instance)).1.subsingleton
     exact (SingularIntegralCohomology.coefficientNormalization (TopCat.of Y) (n+1)).symm.injective.subsingleton
-  exact ⟨h1, transport 1 lowSheafCohomology_zero.1, transport 2 lowSheafCohomology_zero.2⟩
+  haveI := independentLowTotal_zero.1
+  exact ⟨transport 0 (totalCohomologyAddEquiv_zero 1).symm.injective.subsingleton,
+    transport 1 lowSheafCohomology_zero.1, transport 2 lowSheafCohomology_zero.2⟩
 
 end Center.Native.Homology
 
