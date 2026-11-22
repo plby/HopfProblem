@@ -40,4 +40,7 @@ name = "Challenge"
 name = "Solution"
 
 [[lean_lib]]
+name = "NativeSolution"
+
+[[lean_lib]]
 name = "Unused"
