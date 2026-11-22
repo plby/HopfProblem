@@ -9,6 +9,9 @@ import Lib.CategoryTheory.Sites.Leray.MultiplicativeD2
 import Lib.AlgebraicTopology.SingularCochains.TorusCupProduct
 import Center.Native.ForwardTorusMarking
 import Center.Native.ForwardClutching
+import Center.Native.ForwardTargets
+import Lib.Topology.Sheaves.Cohomology.CutPairing
+import Lib.CategoryTheory.Sites.Leray.SingularCupUnit
 
 /-!
 # Products on the second page of the forward Leray spectral sequence
@@ -413,5 +416,375 @@ theorem source_one_cup_two (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (hinj : ∀
       ((sourceCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1) = _
   rw [hid]
   exact hμ
+
+/-! ## The mixed products of source and target classes
+
+The four mixed products `t₀a₂`, `a₁t₁`, `t₁a₃`, `a₂t₂` (textbook P039a) are computed over a fixed
+three-puncture cut: the section formulas of the page product turn each into the map induced on
+`H²` by pairing with a source section; over `B°` that pairing covers a cup product with the
+regular stalk value of the section (regular stalk cup formula, degree-zero unit); the top
+comparison of the cut is natural in such coefficient maps; and the lattice factor of the
+induced map on coinvariants is an exterior computation in the basis `γ, u, w, δ`. -/
+
+/-- Sections of a composite of sheaf morphisms. -/
+private theorem sheafHom_comp_apply {X : TopCat.{0}} {F G H : TopCat.Sheaf AddCommGrpCat.{0} X} (f : F ⟶ G)
+    (g : G ⟶ H) (V : (Opens X)ᵒᵖ) (s : F.obj.obj V) :
+    (f ≫ g).hom.app V s = g.hom.app V (f.hom.app V s) := rfl
+
+/-- Sections of the restriction of a sheaf morphism to an open subspace. -/
+private theorem restriction_map_apply {X : TopCat.{0}} (U : Opens X) {F G : TopCat.Sheaf AddCommGrpCat.{0} X}
+    (f : F ⟶ G) (V : Opens U)
+    (s : ((TopCat.Sheaf.OpenRestriction.restriction U).obj F).obj.obj (op V)) :
+    ((TopCat.Sheaf.OpenRestriction.restriction U).map f).hom.app (op V) s =
+      f.hom.app (op ((TopCat.Sheaf.OpenRestriction.openImage U).obj V)) s := rfl
+
+/-- In positive degrees the marking of `F_{k+1}|_{B°}` is the comparison morphism. -/
+private theorem regularMarkedIso_succ (ℓ : ℤ) (C1 : ProjectionTopology ℓ) (k : ℕ) :
+    (regularMarkedIso ℓ C1 (k + 1)).hom = (regularComparisonData ℓ k).hom := rfl
+
+/-- The value at a lift of the morphism descended from stalk comparison data. -/
+private theorem stalkComparisonData_hom_value {G : Type} {E X M : Type} [Group G] [TopologicalSpace E]
+    [TopologicalSpace X] [MulAction G E] [AddCommGroup M] [DistribMulAction G M] {p : E → X}
+    {hp : IsQuotientCoveringMap p G} {F : TopCat.Sheaf AddCommGrpCat.{0} (TopCat.of X)}
+    (D : PrincipalCoverLocalSystem.StalkComparisonData (M := M) p hp F) (V : Opens X)
+    (y : F.obj.obj (op V)) (e : PrincipalCoverLocalSystem.LiftedOpen p V) :
+    ((D.hom).hom.app (op V) y).val e = D.stalkMap e.1 (F.presheaf.germ V (p e.1) e.2 y) := rfl
+
+/-- The stalk maps of the regular comparison data. -/
+private theorem regularComparisonData_stalkMap (ℓ : ℤ) (k : ℕ) (z : regularLocus) :
+    (regularComparisonData ℓ k).stalkMap z = stalkMap ℓ k z := rfl
+
+/-- The germ of a section of `F|_U` is the restriction-stalk image of its germ in `F`. -/
+private theorem germ_restriction_eq {X : TopCat.{0}} (U : Opens X) (F : TopCat.Sheaf AddCommGrpCat.{0} X)
+    (V : Opens U) (x : U) (hx : x ∈ V)
+    (s : F.obj.obj (Opposite.op ((TopCat.Sheaf.OpenRestriction.openImage U).obj V))) :
+    ((TopCat.Sheaf.OpenRestriction.restriction U).obj F).presheaf.germ V x hx s =
+      (TopCat.Sheaf.OpenRestriction.stalkIso U F x).hom
+        (F.presheaf.germ ((TopCat.Sheaf.OpenRestriction.openImage U).obj V)
+          ((TopCat.Sheaf.OpenRestriction.inclusion U) x)
+          (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage U V x hx) s) := by
+  rw [← TopCat.Sheaf.OpenRestriction.stalkIso_inv_germ, Iso.inv_hom_id_apply]
+
+/-- The germ at a regular point of a section of `F_{k+1}|_{B°}` is the restriction-stalk image of
+its germ in `F_{k+1}`. -/
+private theorem regular_germ_eq (ℓ : ℤ) (k : ℕ) (V : Opens regularOpen) (z : regularLocus) (hz : regularMkOpen z ∈ V)
+    (s : ((TopCat.Sheaf.OpenRestriction.restriction regularOpen).obj (directImage ℓ (k + 1))).obj.obj (op V)) :
+    ((TopCat.Sheaf.OpenRestriction.restriction regularOpen).obj (directImage ℓ (k + 1))).presheaf.germ V
+        (regularMkOpen z) hz s =
+      (TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ k) (regularMkOpen z)).hom
+        ((directImage ℓ (k + 1)).presheaf.germ ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+          ((baseMk z.1 : BaseOrbifold) : CompactBase)
+          (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen z) hz) s) := by
+  have h := TopCat.Sheaf.OpenRestriction.stalkIso_inv_germ regularOpen (directImage ℓ (k + 1)) V
+    (regularMkOpen z) hz s
+  have h2 := congrArg
+    (TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (directImage ℓ (k + 1)) (regularMkOpen z)).hom h
+  rw [Iso.inv_hom_id_apply] at h2
+  exact h2
+
+/-- `regular_germ_eq` for a section typed in `F_{k+1}`. -/
+private theorem regular_germ_eq' (ℓ : ℤ) (k : ℕ) (V : Opens regularOpen) (z : regularLocus) (hz : regularMkOpen z ∈ V)
+    (s : (directImage ℓ (k + 1)).obj.obj (op ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V))) :
+    ((TopCat.Sheaf.OpenRestriction.restriction regularOpen).obj (directImage ℓ (k + 1))).presheaf.germ V
+        (regularMkOpen z) hz s =
+      (TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ k) (regularMkOpen z)).hom
+        ((directImage ℓ (k + 1)).presheaf.germ ((TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V)
+          ((baseMk z.1 : BaseOrbifold) : CompactBase)
+          (TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen z) hz) s) :=
+  regular_germ_eq ℓ k V z hz s
+
+/-- Fixed-cut coefficient naturality in lattice coordinates: a morphism `F_b ⟶ F_c` whose
+restriction to `B°` covers an equivariant coefficient map `φ` multiplies target lattice
+coordinates by `K` if `φ` does so on coefficient classes. -/
+private theorem targetComparison_map_coordinate (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i))
+    (i j : Fin 4) (f : directImage ℓ (targetDegree i) ⟶ directImage ℓ (targetDegree j))
+    (φ : TorusCohomology (targetDegree i) →+ TorusCohomology (targetDegree j))
+    (hφ : ∀ (g : Γ) (a : TorusCohomology (targetDegree i)), φ (g • a) = g • φ a)
+    (hmark : (TopCat.Sheaf.OpenRestriction.restriction regularOpen).map f ≫
+        (regularMarkedIso ℓ C1 (targetDegree j)).hom =
+      (regularMarkedIso ℓ C1 (targetDegree i)).hom ≫
+        TopCat.Sheaf.OrientedSurface.principalCoefficientMap regularMkOpen
+          isQuotientCoveringMap_regularMkOpen φ hφ)
+    (K : ℤ)
+    (hK : ∀ w, targetLatticeCoordinate j (nativeCoefficientClass j (φ w)) =
+      K * targetLatticeCoordinate i (nativeCoefficientClass i w))
+    (z : CategoryTheory.Sheaf.H.{0} (directImage ℓ (targetDegree i)) 2) :
+    targetLatticeCoordinate j (targetComparison ℓ j (nativeTopComparison ℓ C1 C e₀ paths j)
+      (CategoryTheory.Sheaf.H.map f 2 z)) =
+    K * targetLatticeCoordinate i (targetComparison ℓ i (nativeTopComparison ℓ C1 C e₀ paths i) z) := by
+  have h := TopCat.Sheaf.OrientedSurface.cutTopComparison_restriction_natural regularOpen
+    regularMkOpen isQuotientCoveringMap_regularMkOpen e₀ C paths _ _ f
+    (regularMarkedIso ℓ C1 (targetDegree i)) (regularMarkedIso ℓ C1 (targetDegree j)) φ hφ hmark z
+  change targetLatticeCoordinate j (nativeCoinvariantMarking j (TopCat.Sheaf.OrientedSurface.cutTopComparison regularOpen C
+    regularMkOpen isQuotientCoveringMap_regularMkOpen e₀ _
+    (regularMarkedIso ℓ C1 (targetDegree j)) paths
+      (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit regularOpen).app _) 2
+        (CategoryTheory.Sheaf.H.map f 2 z)))) =
+    K * targetLatticeCoordinate i (nativeCoinvariantMarking i (TopCat.Sheaf.OrientedSurface.cutTopComparison regularOpen C
+    regularMkOpen isQuotientCoveringMap_regularMkOpen e₀ _
+    (regularMarkedIso ℓ C1 (targetDegree i)) paths
+      (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit regularOpen).app _) 2 z)))
+  rw [h]
+  generalize TopCat.Sheaf.OrientedSurface.cutTopComparison regularOpen C
+    regularMkOpen isQuotientCoveringMap_regularMkOpen e₀ _
+    (regularMarkedIso ℓ C1 (targetDegree i)) paths
+      (CategoryTheory.Sheaf.H.map ((TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit regularOpen).app _) 2 z) = c
+  induction c using QuotientAddGroup.induction_on with
+  | H w => exact hK w
+
+/-- A page class whose Leray term is the image of a target class under a coefficient morphism
+covering a coefficient map of lattice factor `K` is `K` times the target class. -/
+private theorem pageProduct_coefficient (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i))
+    (i j : Fin 4) (f : directImage ℓ (targetDegree i) ⟶ directImage ℓ (targetDegree j))
+    (φ : TorusCohomology (targetDegree i) →+ TorusCohomology (targetDegree j))
+    (hφ : ∀ (g : Γ) (a : TorusCohomology (targetDegree i)), φ (g • a) = g • φ a)
+    (hmark : (TopCat.Sheaf.OpenRestriction.restriction regularOpen).map f ≫
+        (regularMarkedIso ℓ C1 (targetDegree j)).hom =
+      (regularMarkedIso ℓ C1 (targetDegree i)).hom ≫
+        TopCat.Sheaf.OrientedSurface.principalCoefficientMap regularMkOpen
+          isQuotientCoveringMap_regularMkOpen φ hφ)
+    (K : ℤ)
+    (hK : ∀ w, targetLatticeCoordinate j (nativeCoefficientClass j (φ w)) =
+      K * targetLatticeCoordinate i (nativeCoefficientClass i w))
+    (x : ((toricCuspCap.spectralSequence ℓ).page 2).X (2, targetDegree j))
+    (hx : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 2 (targetDegree j) x =
+      CategoryTheory.Sheaf.H.map f 2
+        (targetClass ℓ i (nativeTopComparison ℓ C1 C e₀ paths i) (nativeH2Family ℓ i))) :
+    x = K • targetPageClass ℓ j (nativeTopComparison ℓ C1 C e₀ paths j) (nativeH2Family ℓ j) := by
+  apply (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+    (toricCuspCap.Resolution ℓ) 2 (targetDegree j)).injective
+  rw [hx, map_zsmul, targetPageClass, AddEquiv.apply_symm_apply]
+  apply (targetCoordinate ℓ j (nativeTopComparison ℓ C1 C e₀ paths j) (nativeH2Family ℓ j)).injective
+  rw [map_zsmul, targetClass_coordinate]
+  change targetLatticeCoordinate j (targetComparison ℓ j (nativeTopComparison ℓ C1 C e₀ paths j)
+    (CategoryTheory.Sheaf.H.map f 2
+      (targetClass ℓ i (nativeTopComparison ℓ C1 C e₀ paths i) (nativeH2Family ℓ i)))) = K • 1
+  rw [targetComparison_map_coordinate ℓ C1 C e₀ paths i j f φ hφ hmark K hK]
+  change K * targetCoordinate ℓ i (nativeTopComparison ℓ C1 C e₀ paths i) (nativeH2Family ℓ i)
+    (targetClass ℓ i (nativeTopComparison ℓ C1 C e₀ paths i) (nativeH2Family ℓ i)) = K • 1
+  rw [targetClass_coordinate, smul_eq_mul]
+
+/-- The source section `s_b = s_b⁻¹(1)` has, at every regular point, the stalk value of one
+invariant class of coordinate `k_b`. -/
+private theorem sourceSection_invariant (ℓ : ℤ) (i : Fin 3)
+    (hinj : Function.Injective (regularRestriction ℓ i))
+    (hrange : (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i)) :
+    ∃ m : TorusInvariants i, torusInvariantsEquivInt i m = (![12, 2, 2] : Fin 3 → ℤ) i ∧
+      ∀ z : regularLocus, stalkMap ℓ i z
+        ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ i) (regularMkOpen z)).hom
+          ((directImage ℓ (i.val + 1)).presheaf.germ ⊤ ((baseMk z.1 : BaseOrbifold) : CompactBase)
+            trivial ((sourceCoordinate ℓ i hinj hrange).symm 1))) = m.1 := by
+  refine ⟨regularSectionsEquivInvariants ℓ i
+    ((TopCat.Sheaf.OpenRestriction.restrictionGlobalEquiv regularOpen (directImage ℓ (i.val + 1))).symm
+      ((directImage ℓ (i.val + 1)).obj.map (homOfLE (show regularOpen ≤ ⊤ from le_top)).op
+        ((sourceCoordinate ℓ i hinj hrange).symm 1))),
+    regularRestriction_sourceSection ℓ i hinj hrange, fun z => ?_⟩
+  rw [regularSectionsEquivInvariants_stalkMap ℓ i _ z, germ_restrictionGlobalEquiv]
+
+/-- The lattice coordinate of a degree-zero coefficient class is its degree-zero coordinate. -/
+private theorem tlc_zero (m : TorusCohomology 0) :
+    targetLatticeCoordinate 0 (nativeCoefficientClass 0 m) = torusZeroCoordinate m := rfl
+
+/-- The lattice coordinate of a degree-two coefficient class is the `(γδ, uw)` coordinate
+`z_(γδ) + 6 z_(uw)` of its marked evaluation. -/
+private theorem tlc_two (u : TorusCohomology 2) :
+    targetLatticeCoordinate 2 (nativeCoefficientClass 2 u) =
+      PeriodTorusHigherHomology.determinantCoordinate 4 2 (markedTorusEvaluation 2 u) ⟨3, by decide⟩ +
+        6 * PeriodTorusHigherHomology.determinantCoordinate 4 2 (markedTorusEvaluation 2 u) ⟨2, by decide⟩ := by
+  rw [markedTorusEvaluation_coordinates_2]
+  rfl
+
+/-! ### `t₀ a₂ = 24 t₂` -/
+
+/-- Sections of the right pairing with a global section. -/
+private theorem rightSectionMorphism_apply {Y : TopCat.{0}} (F G H : TopCat.Sheaf AddCommGrpCat.{0} Y)
+    (μ : CategoryTheory.Sheaf.Leray.SingularComparison.SheafBilinear F G H) (y : G.obj.obj (op ⊤))
+    (V : Opens Y) (x : F.obj.obj (op V)) :
+    (CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism F G H μ y).hom.app (op V) x =
+      μ.val V x (G.obj.map (homOfLE (show V ≤ ⊤ from le_top)).op y) := rfl
+
+/-- Multiplication of a fixed class by the degree-zero coordinate, `m ↦ ⟨m⟩ • a`. -/
+private def zeroCup (b : ℕ) (a : TorusCohomology b) : TorusCohomology 0 →+ TorusCohomology b where
+  toFun m := torusZeroCoordinate m • a
+  map_zero' := by rw [map_zero, zero_smul]
+  map_add' x y := by rw [map_add, add_smul]
+
+/-- The value of `zeroCup`. -/
+private theorem zeroCup_apply (b : ℕ) (a : TorusCohomology b) (m : TorusCohomology 0) :
+    zeroCup b a m = torusZeroCoordinate m • a := rfl
+
+/-- `zeroCup` with an invariant class is `Γ`-equivariant: `Γ` acts trivially on `H⁰`. -/
+private theorem zeroCup_equivariant (b : ℕ) (a : TorusCohomology b) (ha : ∀ g : Γ, g • a = a)
+    (g : Γ) (m : TorusCohomology 0) : zeroCup b a (g • m) = g • zeroCup b a m := by
+  rw [zeroCup_apply, zeroCup_apply, torusZero_smul, smul_comm, ha]
+
+/-- Over `B°`, right pairing of `F₀` with a global section of `F₂` whose regular stalk value is
+the invariant class `a` covers the coefficient map `m ↦ ⟨m⟩ • a`: near every regular point a
+section of `F₀ = ℤ` is a constant `k`, and the degree-zero unit acts by `μ(k, x) = k • x`
+(`sheafCup_constantBaseUnit_two`). -/
+private theorem zeroSection_marking (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (y : (directImage ℓ 2).obj.obj (op ⊤)) (a : TorusCohomology 2)
+    (hy : ∀ z : regularLocus, stalkMap ℓ 1 z
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen (DirectImage ℓ 1) (regularMkOpen z)).hom
+        ((directImage ℓ 2).presheaf.germ ⊤ ((baseMk z.1 : BaseOrbifold) : CompactBase) trivial y)) = a)
+    (ha : ∀ g : Γ, g • a = a) :
+    letI : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+    letI : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+    (TopCat.Sheaf.OpenRestriction.restriction regularOpen).map
+      (CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism (directImage ℓ 0)
+        (directImage ℓ 2) (directImage ℓ (1 + 1))
+        (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+          C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 0 2) y) ≫
+        (regularMarkedIso ℓ C1 (1 + 1)).hom =
+      (regularMarkedIso ℓ C1 0).hom ≫
+        TopCat.Sheaf.OrientedSurface.principalCoefficientMap regularMkOpen
+          isQuotientCoveringMap_regularMkOpen (zeroCup 2 a) (zeroCup_equivariant 2 a ha) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ W : Opens (ToricClosed ℓ), ParacompactSpace W := C1.2.2.2.2.2.1
+  have := degreeZeroUnit_isIso ℓ C1
+  rw [← cancel_epi ((TopCat.Sheaf.OpenRestriction.restriction regularOpen).map (degreeZeroUnit ℓ))]
+  rw [regularMarkedIso_succ ℓ C1 1]
+  rw [show regularMarkedIso ℓ C1 0 = zeroRegularMarkedIso ℓ C1 from rfl]
+  unfold zeroRegularMarkedIso
+  rw [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, asIso_inv, asIso_hom]
+  conv_rhs => rw [← Category.assoc, ← Category.assoc, ← Functor.map_comp, IsIso.hom_inv_id,
+    CategoryTheory.Functor.map_id, Category.id_comp]
+  apply CategoryTheory.Sheaf.hom_ext
+  apply NatTrans.ext
+  funext V
+  obtain ⟨V⟩ := V
+  apply ConcreteCategory.hom_ext
+  intro t
+  apply Subtype.ext
+  apply LocallyConstant.ext
+  intro e
+  rw [sheafHom_comp_apply, sheafHom_comp_apply, sheafHom_comp_apply,
+    TopCat.Sheaf.OrientedSurface.principalCoefficientMap_value,
+    stalkComparisonData_hom_value, stalkComparisonData_hom_value, regularComparisonData_stalkMap,
+    restriction_map_apply, restriction_map_apply, zeroCup_apply]
+  show _ = torusZeroCoordinate (torusZeroCoordinate.symm (AddEquiv.ulift
+    ((TopCat.ConstantSheaf.stalkIso CompactBaseCat (AddCommGrpCat.of (ULift.{0} ℤ))
+      (regularMkOpen e.1).val).hom
+      ((TopCat.Sheaf.OpenRestriction.stalkIso regularOpen baseUnitSheaf (regularMkOpen e.1)).inv
+        (((TopCat.Sheaf.OpenRestriction.restriction regularOpen).obj baseUnitSheaf).presheaf.germ V
+          (regularMkOpen e.1) e.2 t))))) • a
+  rw [AddEquiv.apply_symm_apply]
+  erw [TopCat.Sheaf.OpenRestriction.stalkIso_inv_germ]
+  rw [regular_germ_eq']
+  let oV := (TopCat.Sheaf.OpenRestriction.openImage regularOpen).obj V
+  let P : CompactBase := ((baseMk e.1.1 : BaseOrbifold) : CompactBase)
+  have hP : P ∈ oV :=
+    TopCat.Sheaf.OpenRestriction.inclusion_mem_openImage regularOpen V (regularMkOpen e.1) e.2
+  obtain ⟨W, hWV, ⟨k⟩, hPW, ht⟩ := ConstantCohomologyNaturality.exists_unit_restriction CompactBaseCat
+    (AddCommGrpCat.of (ULift.{0} ℤ)) t P hP
+  have hval : TopCat.ConstantSheaf.sectionValue oV t ⟨P, hP⟩ = ULift.up k := by
+    rw [← TopCat.ConstantSheaf.sectionValue_restrict (homOfLE hWV) t ⟨P, hPW⟩, ← ht,
+      TopCat.ConstantSheaf.sectionValue_unit]
+  have hunit : (directImage ℓ 0).obj.map (homOfLE hWV).op ((degreeZeroUnit ℓ).hom.app (op oV) t) =
+      (CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit (toricCuspCap.projectionHom ℓ)).hom.app
+        (op W) ((CategoryTheory.toSheafify (Opens.grothendieckTopology CompactBaseCat)
+          ((Functor.const (Opens CompactBaseCat)ᵒᵖ).obj
+            (AddCommGrpCat.of (ULift.{0} ℤ)))).app (op W) (ULift.up k)) := by
+    refine (NatTrans.naturality_apply (degreeZeroUnit ℓ).hom (homOfLE hWV).op t).symm.trans ?_
+    erw [← ht]
+    rfl
+  have hgerm : (directImage ℓ (1 + 1)).presheaf.germ oV P hP
+      ((CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 0 2).val oV ((degreeZeroUnit ℓ).hom.app (op oV) t)
+        ((directImage ℓ 2).obj.map (homOfLE (show oV ≤ ⊤ from le_top)).op y)) =
+      k • (directImage ℓ 2).presheaf.germ ⊤ P trivial y := by
+    rw [← TopCat.Presheaf.germ_res_apply _ (homOfLE hWV) P hPW]
+    erw [(CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+      C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 0 2).property]
+    rw [hunit, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
+    erw [CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two]
+    rw [map_zsmul]
+    exact congrArg (k • ·) (TopCat.Presheaf.germ_res_apply _ _ P hPW y)
+  have hR : (TopCat.ConstantSheaf.stalkIso CompactBaseCat (AddCommGrpCat.of (ULift.{0} ℤ))
+      (regularMkOpen e.1).val).hom (baseUnitSheaf.presheaf.germ oV
+        ((TopCat.Sheaf.OpenRestriction.inclusion regularOpen) (regularMkOpen e.1)) hP t) = ULift.up k := by
+    have h1 := TopCat.Presheaf.germ_res_apply baseUnitSheaf.presheaf (homOfLE hWV)
+      ((TopCat.Sheaf.OpenRestriction.inclusion regularOpen) (regularMkOpen e.1)) hPW t
+    have h2 := ConcreteCategory.congr_hom
+      (TopCat.ConstantSheaf.unit_germ_stalkIso_hom CompactBaseCat (AddCommGrpCat.of (ULift.{0} ℤ))
+        ((TopCat.Sheaf.OpenRestriction.inclusion regularOpen) (regularMkOpen e.1)) W hPW)
+      (ULift.up k)
+    rw [← h1]
+    erw [← ht]
+    exact h2
+  rw [rightSectionMorphism_apply, hgerm, hR]
+  erw [map_zsmul, map_zsmul, hy]
+  rfl
+
+/-- The lattice factor of `m ↦ ⟨m⟩ • a` for `τ(a) = 2q`, from `ℤ` to `(∧² V)_G`: the
+`(γδ, uw)` coordinate of `2q = 2uw + 12γδ` is `12 + 6 · 2 = 24`. -/
+private theorem zeroTwo_lattice (a : TorusCohomology 2) (hτ : markedTorusEvaluation 2 a = (2 : ℤ) • exQ)
+    (m : TorusCohomology 0) :
+    targetLatticeCoordinate 2 (nativeCoefficientClass 2 (zeroCup 2 a m)) =
+      24 * targetLatticeCoordinate 0 (nativeCoefficientClass 0 m) := by
+  have h3 : (q ∘ Fin.rev) (⟨3, by decide⟩ : Fin ((4 : ℕ).choose 2)) = 6 := by decide
+  have h2 : (q ∘ Fin.rev) (⟨2, by decide⟩ : Fin ((4 : ℕ).choose 2)) = 1 := by decide
+  rw [zeroCup_apply, tlc_two, tlc_zero, map_zsmul, hτ, smul_smul, map_zsmul, Pi.smul_apply,
+    Pi.smul_apply, detCoord_exQ, detCoord_exQ, h3, h2, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- `m_{2,0;0,2}(t₀, a₂) = 24 t₂` over a fixed cut (textbook P039a): by the right-section formula
+the product is pairing with the source section `s₂`; by the degree-zero unit
+(`sheafCup_constantBaseUnit_two`) this pairing sends the constant section `k` of `F₀ = ℤ` to
+`k s₂`, whose regular stalk value is `2kq`; under the top comparison of the cut it is
+`n ↦ n · 2q` on the coinvariants, and `[q] = 12[γδ]`, so `t₀` goes to `24 [γδ]`, the class of
+`24 t₂`. -/
+theorem target_zero_cup_source_two_geometric (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
+    (C : TopCat.Sheaf.OrientedSurface.ThreePunctureCut CompactBaseCat regularOpen)
+    (e₀ : regularLocus)
+    (paths : ∀ i : Fin 2, Path (regularMkOpen e₀)
+      (TopCat.Sheaf.OrientedSurface.ThreePunctureCut.faceCentre regularOpen C i)) 
+    
+    
+    (hinj : ∀ i : Fin 3, Function.Injective (regularRestriction ℓ i))
+    (hrange : ∀ i : Fin 3, (regularRestriction ℓ i).range = AddSubgroup.zmultiples ((![12, 2, 2] : Fin 3 → ℤ) i))
+     :
+    pageProduct ℓ C1 2 0 0 2 2 2 rfl rfl (targetPageClass ℓ 0 ((nativeTopComparison ℓ C1 C e₀ paths) 0) ((nativeH2Family ℓ) 0)) (sourcePageClass ℓ hinj hrange 1) = (24 : ℤ) • (targetPageClass ℓ 2 ((nativeTopComparison ℓ C1 C e₀ paths) 2) ((nativeH2Family ℓ) 2)) := by
+  let _ : T2Space (ToricClosed ℓ) := C1.2.2.2.2.2.2
+  let _ : ∀ V : Opens (ToricClosed ℓ), ParacompactSpace V := C1.2.2.2.2.2.1
+  obtain ⟨m, hm, hz⟩ := sourceSection_invariant ℓ 1 (hinj 1) (hrange 1)
+  have ha : ∀ g : Γ, g • m.1 = m.1 := m.2
+  have hτ : markedTorusEvaluation 2 m.1 = (2 : ℤ) • exQ := by
+    rw [invariantTwo_marked, hm]
+    rfl
+  refine pageProduct_coefficient ℓ C1 C e₀ paths 0 2
+    (CategoryTheory.Sheaf.Leray.SingularComparison.rightSectionMorphism (directImage ℓ 0)
+      (directImage ℓ 2) (directImage ℓ (1 + 1))
+      (CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
+        C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 0 2)
+      ((sourceCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1))
+    (zeroCup 2 m.1) (zeroCup_equivariant 2 m.1 ha)
+    (zeroSection_marking ℓ C1 _ m.1 hz ha) 24 (fun w => zeroTwo_lattice m.1 hτ w) _ ?_
+  have e1 : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 0 2 (sourcePageClass ℓ hinj hrange 1) =
+      (sourceLerayCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1 :=
+    pageTwoTermEquivLeray_sourcePageClass ℓ hinj hrange 1
+  have q1 : CategoryTheory.Sheaf.H.equiv₀ (directImage ℓ 2) isTerminalTop
+      ((sourceLerayCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1) =
+      (sourceCoordinate ℓ 1 (hinj 1) (hrange 1)).symm 1 :=
+    equiv₀_sourceLerayCoordinate_symm ℓ 1 (hinj 1) (hrange 1)
+  have hR := CategoryTheory.Sheaf.Leray.SingularComparison.literalPageProduct_right_section
+    (toricCuspCap.projectionHom ℓ) C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 2 0 2
+    (targetPageClass ℓ 0 ((nativeTopComparison ℓ C1 C e₀ paths) 0) ((nativeH2Family ℓ) 0))
+    (sourcePageClass ℓ hinj hrange 1)
+  refine hR.trans ?_
+  rw [e1, q1, targetPageClass]
+  exact congrArg (CategoryTheory.Sheaf.H.map _ 2)
+    ((CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom ℓ)
+      (toricCuspCap.Resolution ℓ) 2 (targetDegree 0)).apply_symm_apply _)
 
 end Center.Native.ForwardPage

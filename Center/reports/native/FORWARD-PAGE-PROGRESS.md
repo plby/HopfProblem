@@ -842,3 +842,19 @@ SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verif
 - none (B-N22a-2 is not this seat's)
 ## Blocked
 - none
+
+# N23b–N23e (the four geometric mixed products over a fixed cut) — 2026-11-22T01:47:02+01:00
+Branch `seat/stage6-direct-A-N23bcde`, start HEAD `71c8799c9` (verified; = `8350e2f35` (head of
+`seat/stage6-direct-A-N22a-N23`) with center/native `fa4b2e712` merged in by the coordinator). FP ledger SHA-256
+`e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (differs from the candidate hash in the brief; the
+N23, N23b–N23e blocks re-cut from the live ledger (later `### Nxx` blocks) are byte-identical to the extracts in
+`/home/goblin/seats/p7-census-2/scratch/records/` modulo one trailing newline). Brief:
+`/home/goblin/seats/stage6-direct-A-N23bcde/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/`.
+## Done
+- B-N23b: `target_zero_cup_source_two_geometric` (coefficient 24) with the shared fixed-cut infrastructure: this commit
+## In progress
+- B-N23c, B-N23e, B-N23d (proved in the working tree; committed one by one)
+## Next
+- gate, chain, closure, census, isolation; receipt "N23b–N23e" in FORWARD-PAGE-STAGE6.md
+## Blocked
+- none
