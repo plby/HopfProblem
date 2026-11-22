@@ -9,11 +9,15 @@ Branch `seat/hygiene-e`, base `83f95722114c643c3c5bb9eec82c2ba271311f22`.
 - Step 2: Kudryashov notices in `RiemannMapping/Steps.lean`, `RiemannMapping/Existence.lean`, Kumar notices in
   `SimplyConnectedSphere.lean`, `LoopSubdivision.lean` (header comment and module docstring only); `lake build Lib` green.
 
+- Step 3: `Center/Native/PlaceholdersClosed.lean` holds `Placeholders.closed_eq` verbatim; registered in `Center.lean`,
+  imported by `W4W1/NativeCircuit.lean`; prose in `ClosedCenterData.lean:14`, `NativeCircuit.lean:21`; register entry
+  appended; import-closure checks exit 0/0/0/1.
+
 ## In progress
-- Step 3: `Center/Native/PlaceholdersClosed.lean`.
+- Step 4: receipt and the full checks.
 
 ## Next
-- Step 4: register entry and receipt.
+- Nothing after step 4.
 
 ## Blocked
 - Nothing.

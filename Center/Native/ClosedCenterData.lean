@@ -11,7 +11,7 @@ import Center.Native.ToricClosed
 
 The closed toric family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with the smooth structure of its zero member,
 `closedCenter : ClosedCenter`, and the definitional equation `closedCenter_Space` consumers rewrite
-with (its companion `Placeholders.closed_eq` is in `W4W1/NativeCircuit.lean`). This
+with (its companion `Placeholders.closed_eq` is in `Center/Native/PlaceholdersClosed.lean`). This
 module depends only on the native construction (`Center.Native.ToricClosed` and below, without the
 hypotheses of `Center.Native.Placeholders`): any packet that builds structure on
 `closedCenter.Space 0` natively imports it from here, without the old analytic atlas that
