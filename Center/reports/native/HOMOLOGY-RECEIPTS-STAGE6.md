@@ -905,3 +905,150 @@ None.
 ### Simpler mathematics (addendum)
 None within this scope: P031 is already the shortest route (two integer equations `12r = 24m − 12n`, `0 = −2n + 2r`); the
 `LowerPage.PageInputs` route to bijectivity would need `H⁴(X₀) = 0`, which is downstream of this very record.
+
+## Native endpoint — 2026-11-22T03:12:33+01:00
+Seat `stage6-native-endpoint`, branch `seat/stage6-native-endpoint` from `8548cd7f5` (verified: `git rev-parse HEAD` =
+`8548cd7f591f12f687448bb5ba399603677a5646`, head of `seat/stage6-HR-N23-N26`). Model: Claude Opus 5.5 (`claude-opus-5-5`).
+
+### Commits
+| step | commit | content |
+|---|---|---|
+| 1 | `854211be7` | `W4W1/NativeEndpoint.lean` (registered in `W4W1.lean`): `native_w1_zero_native`, `mathoverflow_1973_native` |
+| 2 | `4527d94de` | root module `NativeSolution.lean`; `[[lean_lib]] name = "NativeSolution"` in `lakefile.toml` |
+| 3 | `f6e25fa6f` | probes in `W4W1/AxiomAudit.lean`; `scripts/native_statement_check.lean` |
+| 4 | `827feb1fb` | `Center/Native/PLACEHOLDERS.md`: P7 inhabited, opening paragraph, dated entry |
+| 5 | this commit | this receipt and the PROGRESS section |
+
+### The new declarations
+```lean
+-- W4W1/NativeEndpoint.lean, namespace Center.Native
+theorem native_w1_zero_native : W1 (closedCenter.Space 0) :=
+  native_w1_zero_of_homology closedCenter_homologyReceipts
+
+theorem mathoverflow_1973_native :
+    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1),
+      letI := atlas
+      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1) :=
+  mathoverflow_1973_of_native_homology closedCenter_homologyReceipts
+    Complex.FixedCarrier.nativeAnalyticRealization
+
+-- NativeSolution.lean (imports only W4W1.NativeEndpoint), namespace Mathoverflow1973
+abbrev unitSphere (n : ℕ) :=
+  Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
+
+theorem mathoverflow_1973 :
+    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3)) (unitSphere 6),
+      letI := atlas
+      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 (unitSphere 6) :=
+  Center.Native.mathoverflow_1973_native
+```
+Module choice: a new module `W4W1/NativeEndpoint.lean` rather than an addition to `W4W1/NativeCircuit.lean`, because
+`NativeCircuit` does not import `Center.Native.HomologyReceipts`; adding the import there would enlarge the import closure
+of every consumer of `NativeCircuit` (including the Placeholders-typed gate roots) by the whole homology development.
+`native_w1_zero_native` is the optional one-liner (included).
+
+### The Challenge statement, compared
+Source text: `open scoped Manifold`, `namespace Mathoverflow1973`, the docstring and definition of `unitSphere`, the
+docstring of the theorem and its statement are byte-identical between `Challenge.lean` lines 31–45 and `NativeSolution.lean`
+lines 24–38, except that `Challenge.lean`'s line 45 ends in ` := by` (its proof is `by sorry`) and `NativeSolution.lean`'s
+line 38 in ` :=` (its proof is the term on line 39):
+`diff <(sed -n 31,45p Challenge.lean | sed 's/ := by$/ :=/') <(sed -n 24,38p NativeSolution.lean)` is empty. Elaborated
+(`lake.sh env lean --run scripts/native_statement_check.lean`, exit 0; `Expr` equality, no reduction):
+```
+statement of mathoverflow_1973, Challenge = NativeSolution: true
+type of unitSphere, Challenge = NativeSolution: true
+value of unitSphere, Challenge = NativeSolution: true
+Challenge statement with unitSphere unfolded = type of Center.Native.mathoverflow_1973_native: true
+```
+The one textual difference, stated openly: `mathoverflow_1973_of_native_homology` (`W4W1/NativeCircuit.lean:125`, landed,
+untouched) writes the sphere as `Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1`, where `Challenge.lean` writes
+`unitSphere 6` (`:= Metric.sphere (0 : EuclideanSpace ℝ (Fin (6 + 1))) 1`):
+```diff
+-    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3)) (unitSphere 6),
++    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
++        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
+       letI := atlas
+-      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 (unitSphere 6) := by
++      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
++        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) := by
+```
+Same binder, same `letI` form, same instances, no universe or implicit argument; `Fin 7` and `Fin (6 + 1)` agree by
+reduction of the numeral sum, which the kernel checks when `mathoverflow_1973_native` (written with `Fin (6 + 1)`, i.e.
+`Expr`-equal to the unfolded Challenge statement) is given the term `mathoverflow_1973_of_native_homology …`. Neither
+`Challenge.lean` nor `Solution.lean` was edited.
+
+### Axioms
+```
+'Center.Native.native_w1_zero_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.mathoverflow_1973_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NativeSolution.lean:43:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Closure (`lake.sh env lean --run scripts/closure_count.lean <module> <constant> <prefix>`)
+```
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 0 from modules with prefix Hopf
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 0 from modules with prefix Unused
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 0 from modules with prefix W4W1.Legacy
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 0 from modules with prefix Hopf.Proof
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 95 from modules with prefix Shared.Proof
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 6808 from modules with prefix Center
+closure of Center.Native.mathoverflow_1973_native: 141089 constants, 26477 from modules with prefix Lib
+closure of Mathoverflow1973.mathoverflow_1973: 141091 constants, 0 from modules with prefix Hopf        (module NativeSolution)
+closure of Mathoverflow1973.mathoverflow_1973: 141091 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Mathoverflow1973.mathoverflow_1973: 141091 constants, 0 from modules with prefix Unused
+closure of Mathoverflow1973.mathoverflow_1973: 141091 constants, 0 from modules with prefix W4W1.Legacy
+closure of Center.Native.native_w1_zero_native: 135110 constants, 0 from modules with prefix Hopf
+closure of Center.Native.native_w1_zero_native: 135110 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.native_w1_zero_native: 135110 constants, 0 from modules with prefix Unused
+closure of Center.Native.native_w1_zero_native: 135110 constants, 0 from modules with prefix W4W1.Legacy
+```
+141089 = the previous seat's three-root scratch count 141088 + the theorem itself; NativeSolution adds `unitSphere` and
+`mathoverflow_1973`. The 95 `Shared.Proof` constants are the six-sphere recognition (as in the N26 receipt).
+
+### Register edits (`Center/Native/PLACEHOLDERS.md`, additions only apart from two extended cells)
+- New opening paragraph "Native endpoint (2026-11-22)": the bare endpoint is the hypothesis-free
+  `mathoverflow_1973_native`; `NativeSolution.lean`; P9 remains only for the `Placeholders`-typed corollaries, not retired.
+  The earlier opening paragraph is kept and marked as the state before this entry.
+- P7 row, estimate cell: "large" kept, followed by **INHABITED (2026-11-22)** with the inhabitant, file, N26, `fc6429964` and
+  the route (direct-A normalisation, unsigned S2, six products 12, 0, 24, 12, −2, 2, three-column theorem R = S = 12, T = 2,
+  Theorem C).
+- Inhabitation table, `ClosedCenter.HomologyReceipts` row: "; **inhabited** (2026-11-22) by …" appended.
+- Dated entry "Stage 6 native endpoint (2026-11-22)" appended at the end.
+
+### Checks
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully (10397 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9885 jobs).`
+- `lake.sh build NativeSolution`: `Build completed successfully (9824 jobs).`
+- `lake.sh build W4W1.AxiomAudit`: `Build completed successfully (10061 jobs).`; 2648 `#print axioms` lines, none outside
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`/`ofReduceBool`/`trustCompiler`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1 0; Shared → Hopf/Center 0; Center → Hopf 0; non-Unused → Unused 0;
+  imports of `NativeSolution.lean` and `W4W1/NativeEndpoint.lean` matching `^import (Hopf|Shared\.Proof\.LCP|Unused|W4W1\.Legacy)`: 0.
+- No `sorry`/`axiom`/`opaque`/`native_decide`/`maxHeartbeats` in the added lines (`git diff 8548cd7f5 HEAD`); the only
+  `sorry` in the `.lean` files is `Challenge.lean:46:2` (the brief's "42:8" is the theorem's line and column as Lean reports
+  the `sorry` warning, `declaration uses 'sorry'`, at the declaration name; this base puts the `sorry` token on line 46). `git diff --check 8548cd7f5 HEAD` clean.
+
+### Ledger items
+This wrapper has no ledger record. The HR ledger's next amendment should record it as a new **H28** (after H27 =
+N26 `closedCenter_homologyReceipts`), fields: `declaration` (the two statements above), `module` `W4W1/NativeEndpoint.lean`,
+`imports` (`W4W1.NativeCircuit`, `Center.Native.HomologyReceipts`, `Center.Native.Complex.NativeRealization`),
+`consumes` (N26/H27 and the P11 inhabitant C6 N19), `body` (the one-line applications), `status` landed `854211be7`, and a
+second item for `NativeSolution.lean` (`lakefile.toml` target, commit `4527d94de`).
+
+### Deviations of form
+- The audit probes are in `W4W1/AxiomAudit.lean`, not `Center/Proof/AxiomAudit.lean`: the latter is in the `Center` library,
+  which imports nothing of `W4W1`, and the new names live in `W4W1`; importing `W4W1.NativeEndpoint` there would invert
+  that layering.
+- `lakefile.toml` (the project's own file, not a shared package) gains one `[[lean_lib]]` entry; `defaultTargets` and
+  `lake-manifest.json` unchanged.
+- `mathoverflow_1973_native` is written with `Fin (6 + 1)` (the unfolded `unitSphere 6`) rather than `Fin 7`, so that its type
+  is `Expr`-equal to the unfolded Challenge statement; `unitSphere` itself cannot be named in `W4W1` without defining
+  `Mathoverflow1973.unitSphere` in a library module (it would collide with `Challenge`'s if both were imported).
+- The new statement probe `scripts/native_statement_check.lean` (not named in the brief) is the machine form of the
+  byte-comparison.
+
+### Simpler mathematics (addendum)
+None within this scope: the wrapper is two one-line applications.

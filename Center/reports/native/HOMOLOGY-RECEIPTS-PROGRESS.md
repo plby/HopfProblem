@@ -335,3 +335,17 @@ consumer N26).
 - nothing (seat closed); the H27 wrapper and P7 in PLACEHOLDERS.md are the coordinator's boundary
 ## Blocked
 - nothing
+# Stage 6 native endpoint — 2026-11-22T03:12:59+01:00
+Seat `stage6-native-endpoint`, branch `seat/stage6-native-endpoint` from `8548cd7f5` (verified at start).
+## Done
+- step 1: `Center.Native.mathoverflow_1973_native`, `Center.Native.native_w1_zero_native` in `W4W1/NativeEndpoint.lean`: 854211be7
+- step 2: root module `NativeSolution.lean` (`Mathoverflow1973.mathoverflow_1973`, Challenge statement), lakefile target: 4527d94de
+- step 3: probes in `W4W1/AxiomAudit.lean`, `scripts/native_statement_check.lean`; closures 141089 / 0 Hopf / 0 LCP / 0 Unused / 0 Legacy: f6e25fa6f
+- step 4: `Center/Native/PLACEHOLDERS.md` P7 inhabited: 827feb1fb
+- step 5: receipt (HOMOLOGY-RECEIPTS-STAGE6.md "Native endpoint") and the final gate (all green): the receipt commit
+## In progress
+- nothing
+## Next
+- nothing (seat closed); the coordinator's gate root becomes `Center.Native.mathoverflow_1973_native`; HR ledger H28
+## Blocked
+- nothing
