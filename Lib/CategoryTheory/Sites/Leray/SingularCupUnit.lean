@@ -70,7 +70,7 @@ private theorem constantCochain_one_cup (Z : Type) [TopologicalSpace Z]
   rfl
 
 /-- The degree-zero cycle of the constant cochain `1`. -/
-def constantCycle (Z : Type) [TopologicalSpace Z] :
+private def constantCycle (Z : Type) [TopologicalSpace Z] :
     (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).cycles 0 :=
   ((AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).sc 0).abCyclesIso.inv
     ⟨TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1,
@@ -86,7 +86,17 @@ private theorem constantCycle_iCycles (Z : Type) [TopologicalSpace Z] :
 /-- The unit class `1 ∈ H⁰(Z; ℤ)`, the class of the constant cochain `1`. -/
 def singularUnit (Z : Type) [TopologicalSpace Z] :
     AlgebraicTopology.SingularCochains.integralCohomology Z 0 :=
-  (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 0 (constantCycle Z)
+  (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 0 (((AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).sc 0).abCyclesIso.inv
+    ⟨TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1,
+      CochainCocycle.sc_g_apply_eq_zero _ 0 (CochainCocycle.mkCocycle _ 0 _
+        (TopCat.SingularCochainSheaf.constantCochain_d_zero Z (AddCommGrpCat.of ℤ) 1))⟩)
+
+/-- The unit class is the class of the constant zero-cycle `1`. -/
+private theorem singularUnit_eq (Z : Type) [TopologicalSpace Z] :
+    singularUnit Z =
+      (AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 0
+        (constantCycle Z) :=
+  rfl
 
 /-- The unit class is a left unit for the cup product with degree-two classes. -/
 private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
@@ -95,14 +105,20 @@ private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
   obtain ⟨v, rfl⟩ := (AddCommGrpCat.epi_iff_surjective
     ((AlgebraicTopology.SingularCochains.complex Z (AddCommGrpCat.of ℤ)).homologyπ 2)).1
       inferInstance y
+  rw [singularUnit_eq]
   refine AlgebraicTopology.SingularCochains.cohomologyCup_cycles Z 0 2 _ v v ?_
   rw [constantCycle_iCycles]
   exact (constantCochain_one_cup Z _).symm
 
 /-- The unit class of `H⁰(f⁻¹W; ℤ)` as a section of the singular cohomology presheaf. -/
-def preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
+private def preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
     (preCohomology f 0).obj (op W) :=
   (singularEvaluation f W 0).symm (singularUnit _)
+
+/-- The presheaf unit is the inverse evaluation of the unit class. -/
+private theorem preUnit_eq {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
+    preUnit f W = (singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W)) :=
+  rfl
 
 /-- The sectionwise cup product with the unit class is the identity in degree two. -/
 private theorem preCohomologyCup_preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y)
@@ -239,7 +255,7 @@ theorem constantBaseUnit_one {X Y : TopCat.{0}} (f : X ⟶ Y)
         ((CategoryTheory.toSheafify (Opens.grothendieckTopology Y)
           ((Functor.const (Opens Y)ᵒᵖ).obj
             (AddCommGrpCat.of (ULift.{0} ℤ)))).app (op W) (ULift.up 1)) =
-      (cohomologyUnit f hLC I 0).app (op W) (preUnit f W) := by
+      (cohomologyUnit f hLC I 0).app (op W) ((singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W))) := by
   have : Mono ((pushedResolution f I).homologyι 0) :=
     inferInstanceAs (Mono ((pushedResolution f I).sc 0).homologyι)
   have : Mono ((pushedResolution f I).homologyι 0).hom :=
@@ -335,7 +351,7 @@ theorem sheafCup_constantBaseUnit_two {X Y : TopCat.{0}} (f : X ⟶ Y)
     have hy' : (cohomologyUnit f hLC I 2).app (op W) y =
         (higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 2).obj.map
           (homOfLE hWV).op x := hy
-    rw [hcW, constantBaseUnit_one f hLC I W, ← hy', sheafCup_cohomologyUnit,
+    rw [hcW, constantBaseUnit_one f hLC I W, ← preUnit_eq, ← hy', sheafCup_cohomologyUnit,
       preCohomologyCup_preUnit]
   choose W i hp hW using hloc
   refine (higherDirectImageSheaf f (TopCat.ConstantSheaf.integralSheaf X) 2).eq_of_locally_eq'

@@ -22413,12 +22413,8 @@ is an evidence command rather than library content.
 /-! `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (forward-page R14B-F1) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
-#check @CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
-#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantCycle
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
-#check @CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
-#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.preUnit
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
 /-! ## `Lib.Topology.Sheaves.Cohomology.ClutchingBoundary`: `sectionsCohomologyEquiv` keeps its value
