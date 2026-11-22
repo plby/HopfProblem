@@ -2355,7 +2355,7 @@ coordinator's merge of center/native `fa4b2e712` (raw N11a slice, F1 `sheafCup_c
 the regular stalk consequences, `source_one_cup_two`). FP ledger SHA-256
 `e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (not the candidate hash of the brief); the N23 and
 N23b–N23e blocks re-cut from the live ledger (the later `### Nxx` blocks, lines 149039–155907) are byte-identical to
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-N23{,b,c,d,e}-record.txt` modulo one trailing newline. Model: Claude
+`/home/goblin/seats/p7-census-2/scratch/records/FPA-N23{,b,c,d,e}-record.txt` byte-identical (trailing newline included; Fable review). Model: Claude
 Opus 5.5 (`claude-opus-5-5`), effort high.
 ### Commits
 | boundary | commit | output | coefficient |
@@ -2414,7 +2414,7 @@ needed by a public statement; nothing was published. The previous seat's private
 None.
 ### Checks
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: `Build completed successfully
-  (10396 jobs).` 13916 axiom prints, all within `[propext, Classical.choice, Quot.sound]` (48 constants depend on no
+  (10396 jobs).` every `#print axioms` line of the gate build within `[propext, Classical.choice, Quot.sound]` (subsets included), 0 `sorryAx` (48 constants depend on no
   axiom); no `sorryAx`. New lines: the four `_geometric` outputs, each `[propext, Classical.choice, Quot.sound]`.
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9885 jobs).`
 - Isolation greps 0/0/0; no `sorry/axiom/opaque/native_decide/maxHeartbeats` added; `python3 scripts/lib_stock_census.py

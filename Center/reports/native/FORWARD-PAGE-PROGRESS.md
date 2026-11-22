@@ -835,7 +835,7 @@ SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verif
 - B-N23: `source_one_cup_two` proved as recorded, coefficient 12 (`12γ ⌣ 2q = 24γuw`, `R₃(a₃) = 2`); `pageProduct`
   unchanged: 7f1b751eb
 - gate (10392 jobs), chain (9884 jobs), closure 118944 / 0, census, isolation: green; receipt "N22a-stalk / N23" in
-  FORWARD-PAGE-STAGE6.md: receipt commit
+  FORWARD-PAGE-STAGE6.md: 8350e2f35
 ## In progress
 - none
 ## Next
@@ -848,7 +848,7 @@ Branch `seat/stage6-direct-A-N23bcde`, start HEAD `71c8799c9` (verified; = `8350
 `seat/stage6-direct-A-N22a-N23`) with center/native `fa4b2e712` merged in by the coordinator). FP ledger SHA-256
 `e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (differs from the candidate hash in the brief; the
 N23, N23b–N23e blocks re-cut from the live ledger (later `### Nxx` blocks) are byte-identical to the extracts in
-`/home/goblin/seats/p7-census-2/scratch/records/` modulo one trailing newline). Brief:
+`/home/goblin/seats/p7-census-2/scratch/records/` byte-identical, trailing newline included). Brief:
 `/home/goblin/seats/stage6-direct-A-N23bcde/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/`.
 ## Done
 - B-N23b: `target_zero_cup_source_two_geometric` (coefficient 24) with the shared fixed-cut infrastructure: ab938f507
@@ -856,7 +856,7 @@ N23, N23b–N23e blocks re-cut from the live ledger (later `### Nxx` blocks) are
 - B-N23e: `source_two_cup_target_two_geometric` (coefficient 2): f9d5f4dfb
 - B-N23d: `target_one_cup_source_three_geometric` (coefficient -2): cc5f7b043
 - gate (10396 jobs), chain (9885 jobs), closure 118944 / 0, census, isolation: green; receipt "N23b–N23e" in
-  FORWARD-PAGE-STAGE6.md: receipt commit
+  FORWARD-PAGE-STAGE6.md: bc21e62b6
 ## In progress
 - none
 ## Next
