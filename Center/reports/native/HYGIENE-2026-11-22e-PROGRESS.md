@@ -13,11 +13,14 @@ Branch `seat/hygiene-e`, base `83f95722114c643c3c5bb9eec82c2ba271311f22`.
   imported by `W4W1/NativeCircuit.lean`; prose in `ClosedCenterData.lean:14`, `NativeCircuit.lean:21`; register entry
   appended; import-closure checks exit 0/0/0/1.
 
+- Step 4: receipt `Center/reports/native/HYGIENE-2026-11-22e.md`; all checks green (commits `4f973d683`, `73c54e986`,
+  `57c80ff02`, receipt commit).
+
 ## In progress
-- Step 4: receipt and the full checks.
+- Nothing.
 
 ## Next
-- Nothing after step 4.
+- Nothing in this seat's scope (owner: the listed-not-edited Riemann-mapping files).
 
 ## Blocked
 - Nothing.
