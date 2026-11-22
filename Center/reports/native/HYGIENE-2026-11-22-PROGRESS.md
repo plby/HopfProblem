@@ -16,10 +16,13 @@ Branch `seat/hygiene-2026-11-22`, base `cf77cde5d65f6f68733950b85c0386499ea1fdaf
 - Step 4: `W4W1/AxiomAudit.lean` header already conforms; no probe needed (no new name); nothing changed.
 - Step 5: receipt `Center/reports/native/HYGIENE-2026-11-22.md`; all checks green.
 
+- Follow-up: `ClosedCenterData` imports `ToricClosed`; `Placeholders.closed_eq` moved to `W4W1/NativeCircuit.lean:49`
+  (`9d2377647`); `Center/Proof/AxiomAudit.lean` header (`9e8204f6e`); register second line and receipt section
+  "ClosedCenterData edge". `Center.Native.Placeholders` is absent from the import closures of `W4W1.NativeEndpoint`,
+  `NativeSolution`, `W4W1.NativeHomologyEndpoint` (exit 0); 141089 constants unchanged.
+
 ## Next
 - Nothing in this seat's scope.
 
 ## Blocked
-- `Center.Native.Placeholders` stays in the import closure of `W4W1.NativeEndpoint` / `NativeSolution` through
-  `Center.Native.ClosedCenterData` (which imports it directly). Removing the edge needs `ClosedCenterData.lean`
-  in scope (recipe in the receipt, "Open item"): a coordinator/owner decision.
+- Nothing.
