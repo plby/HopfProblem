@@ -313,3 +313,19 @@ Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (veri
 - nothing (seat closed); consumer HR N23
 ## Blocked
 - nothing
+# Stage 6 N23 / N24a / N25 / N26 — 2026-11-22T02:32:11+01:00
+Seat `stage6-HR-N23-N26`, branch `seat/stage6-HR-N23-N26` from `df593bdb1` (verified at start). HR ledger SHA-256 at start
+`d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash); during the work the live ledger was
+re-marked (landed-marks amendment, SHA-256 `56c83f8e30e3a1b13ebd7dbd2664227bb77e89a93946c5e8e349091013d7b319`, status fields
+only, no signature change; re-cut extracts under the seat scratch). Records: `HRA-N23-active-record.txt`, `HRA-N24a-active-record.txt`,
+`HRA-N26-active-record.txt`; for N25 the HR-sequence block `### N25` (frozen ledger line 32686, `homologyTwoToFive_zero`,
+consumer N26).
+## Done
+- N23 (H20): `commonUnit_exists_zero`, `commonUnit_zero`, `commonUnit_zero_spec`, `lowerDifferentials_zero_bijective`,
+  `lowSheafCohomology_zero` in `Center/Native/HomologyReceipts.lean` (three-column theorem, R = S = 12, T = 2): this record's commit
+## In progress
+- N24a
+## Next
+- N25, N26, receipts, final gate
+## Blocked
+- nothing

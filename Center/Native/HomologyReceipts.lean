@@ -16,6 +16,8 @@ import Lib.Topology.Sheaves.Cohomology.Parabolic
 import Lib.Topology.Sheaves.Cohomology.ThreePunctureCutLabels
 import Center.Native.ForwardTargets
 import Lib.Topology.Sheaves.Cohomology.CutPairing
+import Center.Native.ForwardDifferentials
+import Lib.Algebra.Homology.SpectralSequence.ThreeColumnProducts
 
 /-!
 # The homology receipts of the native zero member
@@ -534,5 +536,272 @@ theorem sixProductIdentities_zero :
     ForwardPage.degree_five_product_zero 0 (directImage_zero_isZero_above_four 5 (by norm_num))
       projectionTopology_zero _ _,
     mixedProductIdentities_zero⟩
+
+end Center.Native.Homology
+
+namespace Center.Native.Homology
+
+/-! ### The common unit of the lower differentials at framing zero (textbook P031) -/
+
+/-- An integral bilinear map, read as a biadditive map. -/
+private def biadditive {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    (f : A →ₗ[ℤ] B →ₗ[ℤ] C) : A →+ B →+ C :=
+  AddMonoidHom.mk' (fun x => (f x).toAddMonoidHom) fun x y => by
+    ext z
+    simp
+
+/-- The source coordinate `E₂^{0,b+1} ≃ ℤ`, `b = 0, 1, 2`, of the literal page two at framing zero:
+the identification with the Leray term followed by the source coordinate. -/
+private def sourcePageCoordinate (i : Fin 3) : toricCuspCap.PageTwoTerm 0 0 i.succ ≃+ ℤ :=
+  ((toricCuspCap.pageTwoTermEquivLeray 0 0 i.succ).trans (sourceCoordinates_zero i)).toAddEquiv
+
+/-- The source generator is the source class of coordinate `1`. -/
+private theorem sourcePageCoordinate_symm_one (i : Fin 3) :
+    (sourcePageCoordinate i).symm 1 = sourceGenerator_zero i := by
+  rw [AddEquiv.symm_apply_eq]
+  simp [sourcePageCoordinate, sourceGenerator_zero, ForwardPage.sourcePageClass,
+    sourceCoordinates_zero]
+
+/-- The target coordinate `E₂^{2,b} ≃ ℤ`, `b = 0, 1, 2, 4`, of the page-two group at framing zero in
+the common base orientation. -/
+private def targetGeneratorCoordinate (j : Fin 4) :
+    ((toricCuspCap.spectralSequence 0).page 2).X (2, ForwardPage.targetDegree j) ≃+ ℤ :=
+  (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+    (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree j)).trans
+      (targetCoordinates_zero j).toAddEquiv
+
+/-- The target generator is the target class of coordinate `1`. -/
+private theorem targetGeneratorCoordinate_symm_one (j : Fin 4) :
+    (targetGeneratorCoordinate j).symm 1 = targetGenerator_zero j := by
+  refine ((targetGeneratorCoordinate j).symm_apply_eq).2 ?_
+  simp [targetGeneratorCoordinate, targetGenerator_zero, ForwardPage.targetPageClass,
+    ForwardPage.targetClass, targetCoordinates_zero, commonOrientationTargets_zero]
+
+/-- The literal lower target coordinate of `E₂^{2,0}` is the target coordinate. -/
+private theorem literalLowerTargetCoordinate_zero_apply
+    (y : toricCuspCap.PageTwoTerm 0 2 (Fin.castSucc 0)) :
+    ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 0 y =
+      targetGeneratorCoordinate 0 y := by
+  have e₁ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 0 y =
+      ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 0
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (Fin.castSucc (0 : Fin 3)).val y) := rfl
+  have e₂ : targetGeneratorCoordinate 0 y =
+      ForwardPage.targetCoordinate 0 0 (nearbyTargets_zero 0) (restrictionUnit_H2_zero_bijective 0)
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 0) y) := rfl
+  rw [e₁, e₂]
+  have hL : ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 0 =
+      ForwardPage.targetCoordinate 0 0 (nearbyTargets_zero 0) (restrictionUnit_H2_zero_bijective 0) :=
+    rfl
+  have hE : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+      (toricCuspCap.Resolution 0) 2 (Fin.castSucc (0 : Fin 3)).val y =
+      CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+        (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 0) y := rfl
+  exact congr (congrArg DFunLike.coe hL) hE
+
+/-- The literal lower target coordinate of `E₂^{2,1}` is the target coordinate. -/
+private theorem literalLowerTargetCoordinate_one_apply
+    (y : toricCuspCap.PageTwoTerm 0 2 (Fin.castSucc 1)) :
+    ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 1 y =
+      targetGeneratorCoordinate 1 y := by
+  have e₁ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 1 y =
+      ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 1
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (Fin.castSucc (1 : Fin 3)).val y) := rfl
+  have e₂ : targetGeneratorCoordinate 1 y =
+      ForwardPage.targetCoordinate 0 1 (nearbyTargets_zero 1) (restrictionUnit_H2_zero_bijective 1)
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 1) y) := rfl
+  rw [e₁, e₂]
+  have hL : ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 1 =
+      ForwardPage.targetCoordinate 0 1 (nearbyTargets_zero 1) (restrictionUnit_H2_zero_bijective 1) :=
+    rfl
+  have hE : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+      (toricCuspCap.Resolution 0) 2 (Fin.castSucc (1 : Fin 3)).val y =
+      CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+        (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 1) y := rfl
+  exact congr (congrArg DFunLike.coe hL) hE
+
+/-- The literal lower target coordinate of `E₂^{2,2}` is the target coordinate. -/
+private theorem literalLowerTargetCoordinate_two_apply
+    (y : toricCuspCap.PageTwoTerm 0 2 (Fin.castSucc 2)) :
+    ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 2 y =
+      targetGeneratorCoordinate 2 y := by
+  have e₁ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 2 y =
+      ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 2
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (Fin.castSucc (2 : Fin 3)).val y) := rfl
+  have e₂ : targetGeneratorCoordinate 2 y =
+      ForwardPage.targetCoordinate 0 2 (nearbyTargets_zero 2) (restrictionUnit_H2_zero_bijective 2)
+        (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+          (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 2) y) := rfl
+  rw [e₁, e₂]
+  have hL : ForwardPage.lowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective 2 =
+      ForwardPage.targetCoordinate 0 2 (nearbyTargets_zero 2) (restrictionUnit_H2_zero_bijective 2) :=
+    rfl
+  have hE : CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+      (toricCuspCap.Resolution 0) 2 (Fin.castSucc (2 : Fin 3)).val y =
+      CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+        (toricCuspCap.Resolution 0) 2 (ForwardPage.targetDegree 2) y := rfl
+  exact congr (congrArg DFunLike.coe hL) hE
+
+/-- The top target generator `t₄ ∈ E₂^{2,4}` has infinite order. -/
+private theorem targetGenerator_zero_three_injective :
+    Function.Injective (fun z : ℤ => z • targetGenerator_zero 3) := by
+  intro a b hab
+  have h := congrArg (targetGeneratorCoordinate 3) hab
+  simp only [← targetGeneratorCoordinate_symm_one, map_zsmul, AddEquiv.apply_symm_apply,
+    smul_eq_mul, mul_one] at h
+  exact h
+
+/-- The middle groups `E₂^{1,1}`, `E₂^{1,2}` of the page two vanish at framing zero. -/
+private theorem middlePage_zero_isZero (j : Fin 2) :
+    IsZero (((toricCuspCap.spectralSequence 0).page 2).X (1, j.val + 1)) := by
+  have : Subsingleton (CategoryTheory.Sheaf.H.{0} (ForwardPage.directImage 0 (j.val + 1)) 1) :=
+    middleColumn_zero_positive j
+  have : Subsingleton (((toricCuspCap.spectralSequence 0).page 2).X (1, j.val + 1)) :=
+    (CategoryTheory.Sheaf.Leray.resolutionPostnikovE₂AddEquiv (toricCuspCap.projectionHom 0)
+      (toricCuspCap.Resolution 0) 1 (j.val + 1)).injective.subsingleton
+  exact AddCommGrpCat.isZero_of_subsingleton _
+
+/-- The three-column theorem at framing zero, with `R = S = 12` and `T = 2`: the three lower
+differentials send the source generators to one common unit multiple of the target generators,
+they are bijective, and the total groups `A²`, `A³` vanish. -/
+private theorem threeColumn_zero :
+    ∃ m : ℤ, (m = -1 ∨ m = 1) ∧
+      ((toricCuspCap.spectralSequence 0).page 2).d (0, 1) (2, 0) (sourceGenerator_zero 0) =
+        m • targetGenerator_zero 0 ∧
+      ((toricCuspCap.spectralSequence 0).page 2).d (0, 2) (2, 1) (sourceGenerator_zero 1) =
+        m • targetGenerator_zero 1 ∧
+      ((toricCuspCap.spectralSequence 0).page 2).d (0, 3) (2, 2) (sourceGenerator_zero 2) =
+        m • targetGenerator_zero 2 ∧
+      (∀ i : Fin 3, Function.Bijective (toricCuspCap.lowerD₂ 0 i)) ∧
+      Subsingleton (toricCuspCap.Total 0 2) ∧ Subsingleton (toricCuspCap.Total 0 3) := by
+  have : (toricCuspCap.spectralObject 0).IsFirstQuadrant := by
+    unfold CuspCapData.spectralObject CategoryTheory.Sheaf.Leray.resolutionPostnikovSpectralObject
+    infer_instance
+  obtain ⟨h1, h2⟩ := independentLowTotal_zero
+  obtain ⟨p12, p23, p02, p11, p13, p22⟩ := sixProductIdentities_zero
+  have hleib12 := literalEdgeLeibniz_zero_1_2 (sourceGenerator_zero 0) (sourceGenerator_zero 1)
+  have hleib23 := literalEdgeLeibniz_zero_2_3 (sourceGenerator_zero 1) (sourceGenerator_zero 2)
+  rw [pow_one, neg_one_smul, ← sub_eq_add_neg] at hleib12
+  rw [neg_one_sq, one_smul] at hleib23
+  rw [show (24 : ℤ) = 12 + 12 by norm_num] at p02
+  simp only [← sourcePageCoordinate_symm_one, ← targetGeneratorCoordinate_symm_one] at p12 p23 p02 p11 p13 p22 hleib12 hleib23
+  obtain ⟨m, hm, hd₁, hd₂, hd₃, hb₁, hb₂, hb₃, hA₂, hA₃⟩ :=
+    CategoryTheory.Abelian.SpectralObject.lowerDifferentials_bijective_and_lowTotal_subsingleton
+      (toricCuspCap.spectralObject 0)
+      (fun a b ha => toricCuspCap.pageTwo_isZero_of_three_le 0 a b ha)
+      (middlePage_zero_isZero 0) (middlePage_zero_isZero 1)
+      (sourcePageCoordinate 0) (sourcePageCoordinate 1) (sourcePageCoordinate 2)
+      (targetGeneratorCoordinate 0) (targetGeneratorCoordinate 1) (targetGeneratorCoordinate 2)
+      (targetGenerator_zero 3) targetGenerator_zero_three_injective
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 0 2 0 3 rfl rfl))
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 0 3 0 5 rfl rfl))
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 2 0 0 2 2 2 rfl rfl))
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 0 1 2 1 2 2 rfl rfl))
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 2 1 0 3 2 4 rfl rfl))
+      (biadditive (ForwardPage.pageProduct 0 projectionTopology_zero 0 2 2 2 2 4 rfl rfl))
+      12 12 2 (by norm_num) (by norm_num)
+      p12 p23 p02 p11 p13 p22 hleib12 hleib23 h1 h2
+  refine ⟨m, hm, ?_, ?_, ?_, fun i => ?_, hA₂, hA₃⟩
+  · rw [← sourcePageCoordinate_symm_one, ← targetGeneratorCoordinate_symm_one]
+    exact hd₁
+  · rw [← sourcePageCoordinate_symm_one, ← targetGeneratorCoordinate_symm_one]
+    exact hd₂
+  · rw [← sourcePageCoordinate_symm_one, ← targetGeneratorCoordinate_symm_one]
+    exact hd₃
+  · fin_cases i
+    · exact hb₁
+    · exact hb₂
+    · exact hb₃
+
+/-- A lower differential that sends the source generator to `m` times the target generator sends
+the source class of coordinate `n` to the target class of coordinate `m n`. -/
+private theorem lowerD₂_coordinate (i : Fin 3) (m : ℤ)
+    (hgen : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective i (toricCuspCap.lowerD₂ 0 i (sourceGenerator_zero i)) = m)
+    (n : ℤ) :
+    ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective i (toricCuspCap.lowerD₂ 0 i ((toricCuspCap.pageTwoTermEquivLeray 0 0 i.succ).symm
+        ((ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+          (regularRestriction_zero_range i)).symm n))) = m * n := by
+  have hn : (ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+      (regularRestriction_zero_range i)).symm n =
+      n • (ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+        (regularRestriction_zero_range i)).symm 1 := by
+    rw [← map_zsmul, smul_eq_mul, mul_one]
+  rw [hn, map_zsmul, map_zsmul, map_zsmul]
+  have hs : (toricCuspCap.pageTwoTermEquivLeray 0 0 i.succ).symm
+      ((ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+        (regularRestriction_zero_range i)).symm 1) = sourceGenerator_zero i := by
+    simp only [sourceGenerator_zero, ForwardPage.sourcePageClass]
+  rw [hs, hgen, smul_eq_mul, mul_comm]
+
+/-- **The common unit** at framing zero: in the source and target coordinates, the three lower
+differentials `d₂ : E₂^{0,b+1} → E₂^{2,b}` are multiplication by one and the same unit `m = ±1`. -/
+theorem commonUnit_exists_zero :
+    ∃ m : ℤ, (m = -1 ∨ m = 1) ∧
+      ∀ (i : Fin 3) (n : ℤ), ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective i (toricCuspCap.lowerD₂ 0 i ((toricCuspCap.pageTwoTermEquivLeray 0 0 i.succ).symm
+        ((ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+          (regularRestriction_zero_range i)).symm n))) = m * n := by
+  obtain ⟨m, hm, hd₁, hd₂, hd₃, -⟩ := threeColumn_zero
+  have h₀ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 0 (toricCuspCap.lowerD₂ 0 0 (sourceGenerator_zero 0)) = m := by
+    rw [literalLowerTargetCoordinate_zero_apply]
+    change targetGeneratorCoordinate 0
+      (((toricCuspCap.spectralSequence 0).page 2).d (0, 1) (2, 0) (sourceGenerator_zero 0)) = m
+    rw [hd₁, map_zsmul, ← targetGeneratorCoordinate_symm_one, AddEquiv.apply_symm_apply,
+      smul_eq_mul, mul_one]
+  have h₁ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 1 (toricCuspCap.lowerD₂ 0 1 (sourceGenerator_zero 1)) = m := by
+    rw [literalLowerTargetCoordinate_one_apply]
+    change targetGeneratorCoordinate 1
+      (((toricCuspCap.spectralSequence 0).page 2).d (0, 2) (2, 1) (sourceGenerator_zero 1)) = m
+    rw [hd₂, map_zsmul, ← targetGeneratorCoordinate_symm_one, AddEquiv.apply_symm_apply,
+      smul_eq_mul, mul_one]
+  have h₂ : ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective 2 (toricCuspCap.lowerD₂ 0 2 (sourceGenerator_zero 2)) = m := by
+    rw [literalLowerTargetCoordinate_two_apply]
+    change targetGeneratorCoordinate 2
+      (((toricCuspCap.spectralSequence 0).page 2).d (0, 3) (2, 2) (sourceGenerator_zero 2)) = m
+    rw [hd₃, map_zsmul, ← targetGeneratorCoordinate_symm_one, AddEquiv.apply_symm_apply,
+      smul_eq_mul, mul_one]
+  have h : ∀ i : Fin 3, ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero
+      restrictionUnit_H2_zero_bijective i (toricCuspCap.lowerD₂ 0 i (sourceGenerator_zero i)) = m
+    | ⟨0, _⟩ => h₀
+    | ⟨1, _⟩ => h₁
+    | ⟨2, _⟩ => h₂
+  exact ⟨m, hm, fun i => lowerD₂_coordinate i m (h i)⟩
+
+/-- The common unit `m = ±1` of the lower differentials at framing zero. -/
+def commonUnit_zero : ℤ :=
+  Classical.choose commonUnit_exists_zero
+
+/-- The common unit is `±1` and the three lower differentials are multiplication by it. -/
+theorem commonUnit_zero_spec :
+    (commonUnit_zero = -1 ∨ commonUnit_zero = 1) ∧
+      ∀ (i : Fin 3) (n : ℤ), ForwardPage.literalLowerTargetCoordinate 0 nearbyTargets_zero restrictionUnit_H2_zero_bijective i (toricCuspCap.lowerD₂ 0 i ((toricCuspCap.pageTwoTermEquivLeray 0 0 i.succ).symm
+        ((ForwardPage.sourceLerayCoordinate 0 i (regularRestriction_zero_injective i)
+          (regularRestriction_zero_range i)).symm n))) = commonUnit_zero * n := by
+  delta commonUnit_zero
+  with_reducible exact Classical.choose_spec commonUnit_exists_zero
+
+/-- The three lower differentials `d₂ : E₂^{0,b+1} → E₂^{2,b}` are bijective at framing zero. -/
+theorem lowerDifferentials_zero_bijective (i : Fin 3) :
+    Function.Bijective (toricCuspCap.lowerD₂ 0 i) := by
+  obtain ⟨-, -, -, -, -, hb, -⟩ := threeColumn_zero
+  exact hb i
+
+/-- `H²(X₀; ℤ) = H³(X₀; ℤ) = 0` for the constant integral sheaf. -/
+theorem lowSheafCohomology_zero :
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) 2) ∧
+    Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) 3) := by
+  obtain ⟨-, -, -, -, -, -, hA₂, hA₃⟩ := threeColumn_zero
+  exact ⟨(totalCohomologyAddEquiv_zero 2).symm.injective.subsingleton,
+    (totalCohomologyAddEquiv_zero 3).symm.injective.subsingleton⟩
 
 end Center.Native.Homology
