@@ -28,6 +28,10 @@ linear cochains `Cochain X k` of M3 are identified by `toCochain`/`ofCochain`.
   `(u ⌣ v)(σ) = u(σ|[0, …, b]) v(σ|[b, …, b + d])` of additive integral cochains, natural under
   pullback, with `cohomologyCup` the induced bilinear map on `integralCohomology`; both agree with
   the linear-cochain cup product above (`cup_eq_library`, `cohomologyCup_eq_library`).
+* `SingularIntegralCohomology.Coh X n = Hⁿ(X; ℤ)` and its bilinear cup product
+  `SingularIntegralCohomology.cup`, built from `cupProduct` above; the unit class `unitClass`
+  of the `0`-cochain `unitCochain` (value `1` on every `0`-simplex) and the left unit law `unitClass_cup : 1 ⌣ a = a`
+  (from the cochain law `unitCochain_cup`).
 
 ## References
 

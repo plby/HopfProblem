@@ -1,6 +1,3 @@
-import Unused.Lib.Topology.MappingTorus.RelativeCohomology
-import Unused.Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology
-
 import Unused.Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 import Unused.Lib.Geometry.Complex.AffineTorsor
 import Unused.Lib.Geometry.Complex.BaseChange
@@ -83,6 +80,8 @@ import Unused.Lib.Topology.Sheaves.Cohomology.CutIncidence
 import Unused.Lib.Geometry.Toric.A2.LocalSystem
 import Unused.Lib.CategoryTheory.Sites.Leray.SingularCupUnit
 import Unused.Lib.Topology.GermSpace
+import Unused.Lib.Topology.MappingTorus.RelativeCohomology
+import Unused.Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -286,11 +285,22 @@ builds it explicitly with `lake build Unused`.
   `0`-cochain on a singular `0`-simplex (`constantCochain_simplexChain'`), the specialisation
   `A := ℤ` of `TopCat.SingularCochainSheaf.constantCochain_simplexChain`, moved verbatim from
   `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (same receipt).
+  Later moved there verbatim from the same file: `transport_cochain_simplex`,
+  `constantCochain_one_cup`, `preUnit`, `preUnit_eq` and the degree-two case
+  `sheafCup_constantBaseUnit_two`, once the sheaf-level unit law came from
+  `SingularIntegralCohomology.unitClass_cup` (receipt `Center/reports/native/UNIT-STAGE6.md`).
 * `Unused.Lib.Topology.GermSpace`: the étalé space `ComplexGeometry.GermSpace` of the local germs
   satisfying two predicates, archived verbatim from `Lib.Geometry.Complex.Surface.BranchedCover` once
   its consumers used the one-predicate `GermSpace` of `Lib.Topology.GermSpace`; the archived
   `Unused.Lib.Geometry.Complex.Surface.BranchedCover` imports it (receipt
   `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`).
+* `Unused.Lib.Topology.MappingTorus.RelativeCohomology`: the face identities `backFun_zero` and
+  `backFace_zero` of `Lib.Topology.MappingTorus.RelativeCohomology`, unused once the mapping-torus
+  unit laws came from `unitClass_cup` and `cup_unitClass` (receipt
+  `Center/reports/native/UNIT-STAGE6.md`).
+* `Unused.Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology`: the low-degree integral
+  cohomology of a simply connected space (`PoincareDuality.simplyConnected_lowCohomology`), the whole
+  file `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology` moved verbatim (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant

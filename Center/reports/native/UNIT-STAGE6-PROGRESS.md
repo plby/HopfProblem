@@ -10,6 +10,8 @@ Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. Base `886619fab`.
 - Step 5 (`2773e3405`) — `SimplyConnectedCohomology.lean` verbatim to `Unused/`; sheaf import replaced; `Lib.lean`, `Unused.lean`, `Lib/AxiomAudit.lean`.
 - Step 6 — certificates and receipt `UNIT-STAGE6.md` (all checks pass; kernel replay 461; closures 141079 / 141081).
 
+- Fable-review fixes (four low): private helpers archived, archive header, docs, line wrapping.
+
 ## In progress
 - Nothing.
 

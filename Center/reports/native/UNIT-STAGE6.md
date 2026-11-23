@@ -187,3 +187,93 @@ No other deviation; every prototype compiled at `886619fab` unchanged.
   could be one proof only via graded commutativity, which is a much longer theorem. Not worth it.
 
 Emotional state: +80.
+
+## After the Fable review (2026-11-23)
+
+Review `/home/goblin/s6-notes/review/stage6-unit-e-FABLE-REVIEW.md`: MERGEABLE WITH FIXES (0 high,
+0 medium, 4 low). The coordinator and the reviewer confirm the dropped `-- Model:` line. The four
+fixes are applied as form corrections on top of the frozen prototypes; no statement or proof term
+of a surviving declaration changes.
+
+1. **Private helpers archived, not deleted.** The Unused rule has no exemption for private
+   helpers. `transport_cochain_simplex`, `constantCochain_one_cup` (base
+   `SingularCupUnit.lean:67–78`, `:80–93`), `preUnit` and `preUnit_eq` (`:135–138`, `:140–143`)
+   are appended verbatim, still `private`, to `Unused/Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`
+   after `constantCochain_simplexChain'`. Following that file's convention for its private helper,
+   each carries `#check` / `#print axioms`; all four print `[propext, Classical.choice, Quot.sound]`.
+   The archive's module docstring now lists all its declarations, `sheafCup_constantBaseUnit_two`
+   included.
+2. **`Unused/Lib/Topology/MappingTorus/RelativeCohomology.lean`** gets the standard copyright
+   header, a module docstring naming the source file, and `#check` / `#print axioms` for
+   `backFun_zero` and `backFace_zero`, like the other two new archives.
+3. **Documentation.** In `Unused.lean`, the two new imports move from above the list to the end
+   of the import block. The "## Modules" list gets entries for
+   `Unused.Lib.Topology.MappingTorus.RelativeCohomology` and
+   `Unused.Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology`, and the
+   `…Leray.SingularCupUnit` entry names the later moves. The `CapProduct/Cup.lean` module
+   docstring lists the `SingularIntegralCohomology` section (`Coh`, `cup`, `unitClass`,
+   `unitClass_cup`, `unitCochain_cup`).
+4. **Line length.** `SingularCupUnit.lean:105` and `:221` (135 and 141 characters, created by
+   inlining `preUnit`) are wrapped. Only line breaks change: `git diff --word-diff` shows no changed
+   word. Every line of the file is now ≤ 120 characters. The private names
+   `preCohomologyCup_preUnit` and `cohomologyUnit_preUnit_homologyι` are left as they are.
+
+**Deviation from prototype bytes caused by these fixes, file by file** (on top of the dropped
+attribution line):
+- `Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean`: +4 docstring lines.
+- `Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`: two lines wrapped into four.
+- `Unused/Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`: docstring rewritten, plus the four
+  helpers with probes (+56 in all).
+- `Unused/Lib/Topology/MappingTorus/RelativeCohomology.lean`: header, docstring and probes (+20).
+- `Unused.lean`: imports moved and three list entries (+10).
+
+The other nine prototype files are unchanged from their installed bytes.
+
+**Correction to the owner note on left and right.** The earlier sentence said that the left and
+right unit laws could be merged "only via graded commutativity". That is wrong. They can be merged
+by vertex reversal, without graded commutativity: reversing the vertex order of simplices exchanges
+the front and back faces and so turns one cochain unit law into the other. Building that
+reversal machinery costs more lines than it saves, which is why it is not done.
+
+**Updated line table** (raw `wc -l`; base `886619fab`, the reviewed head `fa1e71cbd`, new HEAD):
+
+| File | base | fa1e71cbd | HEAD | Δ base→HEAD |
+|---|---|---|---|---|
+| Center/Native/ForwardProducts.lean | 1366 | 1366 | 1366 | 0 |
+| Center/Native/HomologyReceipts.lean | 843 | 839 | 839 | −4 |
+| Lib/AlgebraicTopology/SingularCochains/CapProduct/Cup.lean | 448 | 638 | 642 | +194 |
+| Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean | 1262 | 1080 | 1080 | −182 |
+| Lib/AxiomAudit.lean | 22464 | 22459 | 22459 | −5 |
+| Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean | 412 | 353 | 355 | −57 |
+| Lib/Topology/Sheaves/SingularCochainSheaf/SimplyConnected.lean | 71 | 72 | 72 | +1 |
+| Lib.lean | 1122 | 1121 | 1121 | −1 |
+| Unused/Lib/AlgebraicTopology/SingularHomology/SimplyConnectedCohomology.lean | 0 | 50 | 50 | +50 |
+| Unused/Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean | 56 | 75 | 131 | +75 |
+| Unused.lean | 376 | 379 | 389 | +13 |
+| Lib/AlgebraicTopology/SingularHomology/SimplyConnectedCohomology.lean | 46 | 0 | 0 | −46 |
+| Lib/Topology/MappingTorus/RelativeCohomology.lean | 1186 | 1173 | 1173 | −13 |
+| Lib/Topology/MappingTorus/UnrollingCohomology.lean | 1148 | 1141 | 1141 | −7 |
+| Unused/Lib/Topology/MappingTorus/RelativeCohomology.lean | 0 | 11 | 31 | +31 |
+| **TOTAL** | **30800** | **30757** | **30849** | **+49** |
+
+Counting all fifteen paths, the total is now positive (+49) because dead proofs are archived,
+not deleted, and the archives are documented. Production files alone (no `Unused/`, audit or
+index) come to −114. The count of independent simplex computations of a unit law is still 5 → 2.
+
+**Re-run at the new HEAD** (log `scratch/fix.log`):
+- `lake.sh build Lib Unused Center W4W1 Solution NativeSolution OldSolution Lib.AxiomAudit`:
+  `Build completed successfully (10405 jobs).`
+- `lake.sh build Shared Center.Proof.AxiomAudit Shared.Proof.AxiomAudit W4W1.AxiomAudit S6
+  S6Shortcuts Challenge Hopf.Proof.Final`: `Build completed successfully (10309 jobs).`
+- Axiom lists: 16725, 0 outside `[propext, Classical.choice, Quot.sound]`.
+- Kernel replay: `KERNEL_REPLAY_PASS 461`.
+- Closures: native 141079, `Solution` 141081. Each has 0 from `Hopf`, `Hopf.Proof`,
+  `Shared.Proof.LCP`, `Unused`, `W4W1.Legacy` and `W4W1.CenterNativeComplexAtlas`.
+- `lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check`: clean.
+
+Ledger item for the next landed-marks amendment: FP R14B-F1 private-helper field. The four
+helpers now live in `Unused/Lib/CategoryTheory/Sites/Leray/SingularCupUnit.lean`:
+`transport_cochain_simplex` :62, `constantCochain_one_cup` :77, `preUnit` :95, `preUnit_eq` :103.
+
+Emotional state after the fixes: +82.

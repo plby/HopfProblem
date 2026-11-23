@@ -7,12 +7,18 @@ SPDX-License-Identifier: Apache-2.0
 import Lib.CategoryTheory.Sites.Leray.SingularCupUnit
 
 /-!
-# An unused lemma from the degree-zero unit of the cup product
+# Unused lemmas from the degree-zero unit of the cup product
 
-The value of a constant integral `0`-cochain on a singular `0`-simplex
-(`constantCochain_simplexChain'`), moved verbatim from
-`Lib.CategoryTheory.Sites.Leray.SingularCupUnit`: it is the specialisation `A := ℤ` of
-`TopCat.SingularCochainSheaf.constantCochain_simplexChain`, which the source file now uses.
+Declarations moved verbatim from `Lib.CategoryTheory.Sites.Leray.SingularCupUnit`:
+
+* the value of a constant integral `0`-cochain on a singular `0`-simplex
+  (`constantCochain_simplexChain'`), the specialisation `A := ℤ` of
+  `TopCat.SingularCochainSheaf.constantCochain_simplexChain`, which the source file now uses;
+* the evaluation of a degree-transported cochain on a simplex (`transport_cochain_simplex`) and
+  the cochain-level left unit law of the constant `0`-cochain `1` (`constantCochain_one_cup`),
+  superseded in the source file by `SingularIntegralCohomology.unitClass_cup`;
+* the presheaf unit `preUnit` and its defining equation `preUnit_eq`, now written out there;
+* the degree-two case `sheafCup_constantBaseUnit_two` of `sheafCup_constantBaseUnit`.
 -/
 
 noncomputable section
@@ -50,6 +56,56 @@ private theorem constantCochain_simplexChain' (Z : Type) [TopologicalSpace Z] (a
 
 #check @constantCochain_simplexChain'
 #print axioms constantCochain_simplexChain'
+
+/-- A cochain transported along an equality of degrees `a = b`, evaluated on a `b`-simplex, is the
+original cochain evaluated on the same simplex read as an `a`-simplex. -/
+private theorem transport_cochain_simplex (Z : Type) [TopologicalSpace Z] {a b : ℕ} (h : a = b)
+    (v : AlgebraicTopology.SingularCochains.Cochains Z (AddCommGrpCat.of ℤ) a)
+    (σ : TopCat.SingularSmallChains.SingularSimplex Z b) :
+    (h ▸ v) (TopCat.SingularSmallChains.simplexChain Z b σ) =
+      v (TopCat.SingularSmallChains.simplexChain Z a (σ.comp (SingularCapProduct.simplexMap
+        (fun i : Fin (a + 1) => (⟨i.val, h ▸ i.isLt⟩ : Fin (b + 1)))))) := by
+  subst h
+  rw [show (fun i : Fin (a + 1) => (⟨i.val, i.isLt⟩ : Fin (a + 1))) = id from rfl,
+    SingularCapProduct.simplexMap_id]
+  rfl
+
+#check @transport_cochain_simplex
+#print axioms transport_cochain_simplex
+
+/-- The constant `0`-cochain `1` is a left unit for the cup product with `n`-cochains. -/
+private theorem constantCochain_one_cup (Z : Type) [TopologicalSpace Z]
+    (n : ℕ) (v : AlgebraicTopology.SingularCochains.Cochains Z (AddCommGrpCat.of ℤ) n) :
+    AlgebraicTopology.SingularCochains.cup 0 n
+      (TopCat.SingularCochainSheaf.constantCochain Z (AddCommGrpCat.of ℤ) 1) v = (Nat.zero_add n).symm ▸ v := by
+  refine AlgebraicTopology.SingularCochains.cochain_ext (AddCommGrpCat.of ℤ) (0 + n) fun σ => ?_
+  refine (AlgebraicTopology.SingularCochains.cup_simplex 0 n _ v σ).trans ?_
+  rw [TopCat.SingularCochainSheaf.constantCochain_simplexChain, one_mul, transport_cochain_simplex]
+  have h : (fun i : Fin (n + 1) => (⟨0 + i.val, by omega⟩ : Fin (0 + n + 1))) =
+      fun i => ⟨i.val, (Nat.zero_add n).symm ▸ i.isLt⟩ :=
+    funext fun i => Fin.ext (Nat.zero_add _)
+  change v (TopCat.SingularSmallChains.simplexChain Z n (σ.comp (SingularCapProduct.simplexMap
+    (fun i : Fin (n + 1) => (⟨0 + i.val, by omega⟩ : Fin (0 + n + 1)))))) = _
+  rw [h]
+
+#check @constantCochain_one_cup
+#print axioms constantCochain_one_cup
+
+/-- The unit class of `H⁰(f⁻¹W; ℤ)` as a section of the singular cohomology presheaf. -/
+private def preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
+    (preCohomology f 0).obj (op W) :=
+  (singularEvaluation f W 0).symm (singularUnit _)
+
+#check @preUnit
+#print axioms preUnit
+
+/-- The presheaf unit is the inverse evaluation of the unit class. -/
+private theorem preUnit_eq {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y) :
+    preUnit f W = (singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W)) :=
+  rfl
+
+#check @preUnit_eq
+#print axioms preUnit_eq
 
 /-- The unit `ℤ_Y → R⁰f_*ℤ_X` acts on `R²f_*ℤ_X` through the cup product pairing of higher
 direct images as multiplication by the coefficient: `μ(k, x) = k • x`. -/

@@ -102,7 +102,8 @@ private theorem singularUnit_cup (Z : Type) [TopologicalSpace Z]
 /-- The sectionwise cup product with the unit class is the identity in every degree. -/
 private theorem preCohomologyCup_preUnit {X Y : TopCat.{0}} (f : X ⟶ Y) (W : Opens Y)
     (n : ℕ) (y : (preCohomology f n).obj (op W)) :
-    preCohomologyCup f 0 n W ((singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W))) y = (Nat.zero_add n).symm ▸ y := by
+    preCohomologyCup f 0 n W ((singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W))) y =
+      (Nat.zero_add n).symm ▸ y := by
   apply (singularEvaluation f W (0 + n)).injective
   rw [preCohomologyCup_evaluation, AddEquiv.apply_symm_apply, singularUnit_cup]
   exact (transport_natural (fun m (z : (preCohomology f m).obj (op W)) =>
@@ -218,7 +219,8 @@ private theorem cohomologyUnit_preUnit_homologyι {X Y : TopCat.{0}} (f : X ⟶ 
       ((higherDirectImageResolutionIso f (TopCat.ConstantSheaf.integralSheaf X) I 0).inv.hom.app (op W)
         ((sheafHomologyIsoSheafification K 0).inv.hom.app (op W)
           ((CategoryTheory.toSheafify (Opens.grothendieckTopology Y) (homologyPresheaf K 0)).app (op W)
-            ((HomologicalComplex.homologyMap pC 0).app (op W) ((singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W)))))))) = _
+            ((HomologicalComplex.homologyMap pC 0).app (op W)
+              ((singularEvaluation f W 0).symm (singularUnit ((Opens.map f).obj W)))))))) = _
   rw [he₀, h1, h3]
   refine (congrArg (fun z => (K.homologyι 0).hom.app (op W) z) h4).trans ?_
   refine h5.trans ?_
