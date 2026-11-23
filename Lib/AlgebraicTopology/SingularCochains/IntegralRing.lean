@@ -70,10 +70,6 @@ theorem affineTorusMap_apply {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (a : F
 
 open AlgebraicTopology.SingularCochains CochainCocycle SingularCapProduct RelativeSingularCohomology
 
-/-- The integral singular cohomology `Hⁿ(X; ℤ)`. -/
-abbrev Coh (X : TopCat.{0}) (n : ℕ) : Type :=
-  (SingularCochains.complex X (AddCommGrpCat.of ℤ)).homology n
-
 /-- The integral singular homology `Hₙ(X; ℤ)`. -/
 abbrev Hom (X : TopCat.{0}) (n : ℕ) : Type :=
   (SingularCochains.chains X).homology n
@@ -189,11 +185,6 @@ theorem evaluation_cocycleClass (X : TopCat.{0}) (n : ℕ)
       (cocycleClass _ (n + 1) φ) _ = _
     rw [cohomologyDescSucc_cocycleClass, cocycleEvaluation_cycleClass]
 
-/-- The cup product `Hᵖ(X) × Hᑫ(X) → Hᵖ⁺ᑫ(X)`. -/
-def cup (X : TopCat.{0}) (p q : ℕ) : Coh X p →ₗ[ℤ] Coh X q →ₗ[ℤ] Coh X (p + q) :=
-  (addMonoidHomLequivInt ℤ).toLinearMap.comp
-    (SingularCapProduct.cupProduct X p q (p + q) rfl).toIntLinearMap
-
 /-- The total cohomology `⨁ₙ Hⁿ(X; ℤ)`. -/
 abbrev Total (X : TopCat.{0}) : Type :=
   ⨁ n : ℕ, Coh X n
@@ -205,23 +196,6 @@ abbrev circle : TopCat.{0} :=
 /-- The character `Tⁿ → S¹` of an integer vector, `x ↦ ∑ vⱼ xⱼ`. -/
 def character {n : ℕ} (v : Fin n → ℤ) : torus n ⟶ circle :=
   TopCat.ofHom ⟨fun x => ∑ j, v j • x j, continuous_finsetSum _ fun j _ => (continuous_apply j).zsmul _⟩
-
-/-- The front face `Δᵖ → Δᵖ⁺ᑫ` on the first `p + 1` vertices. -/
-def frontFace (p q : ℕ) : C(stdSimplex ℝ (Fin (p+1)),stdSimplex ℝ (Fin (p+q+1))) :=
-  ⟨stdSimplex.map (fun j : Fin (p+1) => (⟨j.val,by omega⟩ : Fin (p+q+1))), stdSimplex.continuous_map _⟩
-
-/-- The back face `Δᑫ → Δᵖ⁺ᑫ` on the last `q + 1` vertices. -/
-def backFace (p q : ℕ) : C(stdSimplex ℝ (Fin (q+1)),stdSimplex ℝ (Fin (p+q+1))) :=
-  ⟨stdSimplex.map (fun j : Fin (q+1) => (⟨p+j.val,by omega⟩ : Fin (p+q+1))), stdSimplex.continuous_map _⟩
-
-/-- The cup product of cochains, `(a ∪ b)(σ) = a(σ|front) b(σ|back)`. -/
-def cupCochain (X : TopCat.{0}) (p q : ℕ)
-    (a : SingularCochains.Cochains X (AddCommGrpCat.of ℤ) p)
-    (b : SingularCochains.Cochains X (AddCommGrpCat.of ℤ) q) :
-    SingularCochains.Cochains X (AddCommGrpCat.of ℤ) (p+q) :=
-  SingularCochains.cochainFromValues (AddCommGrpCat.of ℤ) (p+q) (fun σ =>
-    a (TopCat.SingularSmallChains.simplexChain X p (σ.comp (frontFace p q))) *
-    b (TopCat.SingularSmallChains.simplexChain X q (σ.comp (backFace p q))))
 
 /-! ## The cap product `Hʳ(X) × Hₙ(X) → Hₙ₋ᵣ(X)` -/
 
@@ -560,27 +534,6 @@ theorem categoricalCocycle_class (X : TopCat.{0}) (p : ℕ)
     S.homologyπ a
   rw [h]
 
-/-- The cup product of cochains is the cup product of the underlying linear cochains. -/
-theorem cupCochain_toCochain (X : TopCat.{0}) (p q : ℕ)
-    (a : Cochains X (AddCommGrpCat.of ℤ) p)
-    (b : Cochains X (AddCommGrpCat.of ℤ) q) :
-    SingularCapProduct.toCochain (p+q) (cupCochain X p q a b) =
-      SingularCapProduct.cupChain p q (p+q) rfl
-        (SingularCapProduct.toCochain p a) (SingularCapProduct.toCochain q b) := by
-  refine SingularChains.chainMap_ext X (p+q) fun σ => ?_
-  rw [SingularCapProduct.cupChain_simplexChain]
-  exact cochainFromValues_simplex _ _ _ σ
-
-/-- The dual-complex cochain of the linear cup product is the cup product of cochains. -/
-theorem ofCochain_cupChain (X : TopCat.{0}) (p q : ℕ)
-    (a : Cochains X (AddCommGrpCat.of ℤ) p)
-    (b : Cochains X (AddCommGrpCat.of ℤ) q) :
-    SingularCapProduct.ofCochain (p+q) (SingularCapProduct.cupChain p q (p+q) rfl
-        (SingularCapProduct.toCochain p a) (SingularCapProduct.toCochain q b)) =
-      cupCochain X p q a b :=
-  (congrArg (SingularCapProduct.ofCochain (p+q)) (cupCochain_toCochain X p q a b)).symm.trans
-    (SingularCapProduct.ofCochain_toCochain (p+q) (cupCochain X p q a b))
-
 /-- The cup product of two cocycles is a cocycle. -/
 theorem cupCochain_closed (X : TopCat.{0}) (p q : ℕ)
     (a : (complex X (AddCommGrpCat.of ℤ)).cycles p)
@@ -639,71 +592,6 @@ end SingularIntegralCohomology
 namespace SingularIntegralCohomology
 open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
 
-/-- The front face is the affine simplex map of its vertex map. -/
-theorem frontFace_eq_simplexMap (p q : ℕ) :
-    frontFace p q = SingularCapProduct.simplexMap
-      (fun j : Fin (p+1) => (⟨j.val, by omega⟩ : Fin (p+q+1))) := rfl
-
-/-- The back face is the affine simplex map of its vertex map. -/
-theorem backFace_eq_simplexMap (p q : ℕ) :
-    backFace p q = SingularCapProduct.simplexMap
-      (fun j : Fin (q+1) => (⟨p + j.val, by omega⟩ : Fin (p+q+1))) := rfl
-
-/-- The value of a cup product of cochains on a singular simplex. -/
-theorem cupCochain_simplex (X : TopCat.{0}) (p q : ℕ)
-    (a : Cochains X (AddCommGrpCat.of ℤ) p) (b : Cochains X (AddCommGrpCat.of ℤ) q)
-    (σ : TopCat.SingularSmallChains.SingularSimplex X (p+q)) :
-    cupCochain X p q a b (TopCat.SingularSmallChains.simplexChain X (p+q) σ) =
-      a (TopCat.SingularSmallChains.simplexChain X p (σ.comp (frontFace p q))) *
-        b (TopCat.SingularSmallChains.simplexChain X q (σ.comp (backFace p q))) :=
-  cochainFromValues_simplex _ _ _ σ
-
-/-- Transporting a cochain along an equality of degrees evaluates it on the reindexed
-simplex. -/
-theorem cast_cochain_simplex (X : TopCat.{0}) {m m' : ℕ} (h : m = m')
-    (c : Cochains X (AddCommGrpCat.of ℤ) m)
-    (σ : TopCat.SingularSmallChains.SingularSimplex X m') :
-    (h ▸ c) (TopCat.SingularSmallChains.simplexChain X m' σ) =
-      c (TopCat.SingularSmallChains.simplexChain X m
-        (σ.comp (SingularCapProduct.simplexMap (Fin.cast (by omega))))) := by
-  subst h
-  have hf : (Fin.cast (rfl : m + 1 = m + 1)) = id := funext fun _ => rfl
-  rw [hf, SingularCapProduct.simplexMap_id]
-  rfl
-
-/-- Composing with the affine map of a vertex map depends only on that vertex map. -/
-theorem simplexChain_comp_simplexMap_congr (X : TopCat.{0}) {k m : ℕ}
-    (σ : TopCat.SingularSmallChains.SingularSimplex X m) (f g : Fin (k+1) → Fin (m+1))
-    (h : ∀ i, (f i).val = (g i).val) :
-    TopCat.SingularSmallChains.simplexChain X k (σ.comp (SingularCapProduct.simplexMap f)) =
-      TopCat.SingularSmallChains.simplexChain X k (σ.comp (SingularCapProduct.simplexMap g)) := by
-  rw [show f = g from funext fun i => Fin.ext (h i)]
-
-/-- The constant unit `0`-cochain, taking the value `1` on every point. -/
-def unitCochain (X : TopCat.{0}) : Cochains X (AddCommGrpCat.of ℤ) 0 :=
-  cochainFromValues (AddCommGrpCat.of ℤ) 0 (fun _ => 1)
-
-/-- The unit cochain takes the value `1` on every point. -/
-theorem unitCochain_simplex (X : TopCat.{0})
-    (σ : TopCat.SingularSmallChains.SingularSimplex X 0) :
-    unitCochain X (TopCat.SingularSmallChains.simplexChain X 0 σ) = 1 :=
-  cochainFromValues_simplex _ _ _ σ
-
-/-- The unit cochain is closed: on an edge its coboundary is `1 - 1`. -/
-theorem unitCochain_closed (X : TopCat.{0}) :
-    (complex X (AddCommGrpCat.of ℤ)).d 0 1 (unitCochain X) = 0 := by
-  refine SingularCochains.cochain_ext (AddCommGrpCat.of ℤ) 1 fun σ => ?_
-  change unitCochain X (((chains X).d 1 0).hom (TopCat.SingularSmallChains.simplexChain X 1 σ)) = 0
-  have hb := SingularChains.boundary_simplex X 0 σ
-  erw [hb, Fin.sum_univ_two, map_add, map_zsmul, map_zsmul, unitCochain_simplex,
-    unitCochain_simplex]
-  simp
-
-/-- The unit class `1 ∈ H⁰(X)`. -/
-def unitClass (X : TopCat.{0}) : Coh X 0 :=
-  CochainCocycle.cocycleClass _ 0
-    (CochainCocycle.mkCocycle _ 0 (unitCochain X) (unitCochain_closed X))
-
 theorem unitClass_representative (X : TopCat.{0}) :
     unitClass X = CochainCocycle.cocycleClass _ 0
       (CochainCocycle.mkCocycle _ 0 (unitCochain X) (unitCochain_closed X)) := rfl
@@ -729,22 +617,6 @@ theorem cupCochain_assoc (X : TopCat.{0}) (p q r : ℕ)
     simp
     try omega
 
-/-- The unit cochain is a left unit for the cup product of cochains. -/
-theorem unitCochain_cup (X : TopCat.{0}) (p : ℕ)
-    (a : Cochains X (AddCommGrpCat.of ℤ) p) :
-    (Nat.zero_add p ▸ cupCochain X 0 p (unitCochain X) a) = a := by
-  refine SingularCochains.cochain_ext (AddCommGrpCat.of ℤ) p fun σ => ?_
-  rw [cast_cochain_simplex, cupCochain_simplex]
-  simp only [frontFace_eq_simplexMap, backFace_eq_simplexMap,
-    SingularCapProduct.comp_simplexMap_comp_simplexMap]
-  rw [unitCochain_simplex, one_mul]
-  have h := simplexChain_comp_simplexMap_congr X σ
-    ((Fin.cast (by omega) : Fin (0+p+1) → Fin (p+1)) ∘
-      (fun j : Fin (p+1) => (⟨0 + j.val, by omega⟩ : Fin (0+p+1)))) id
-    (fun i => by simp)
-  rw [h, SingularCapProduct.simplexMap_id]
-  rfl
-
 /-- The unit cochain is a right unit for the cup product of cochains. -/
 theorem cup_unitCochain (X : TopCat.{0}) (p : ℕ)
     (a : Cochains X (AddCommGrpCat.of ℤ) p) :
@@ -757,16 +629,6 @@ theorem cup_unitCochain (X : TopCat.{0}) (p : ℕ)
   rw [h, SingularCapProduct.simplexMap_id]
   rfl
 
-/-- The cup product of two cocycles is a cocycle. -/
-theorem cupCochain_cocycle_closed (X : TopCat.{0}) (p q : ℕ)
-    (φ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p)
-    (ψ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) q) :
-    (complex X (AddCommGrpCat.of ℤ)).d (p+q) (p+q+1) (cupCochain X p q φ.1 ψ.1) = 0 := by
-  have h := (SingularCapProduct.cupCocycle p q (p+q) rfl φ ψ).2
-  rw [SingularCapProduct.cupCocycle_val, AddMonoidHom.mem_ker] at h
-  exact (congrArg (fun x => (complex X (AddCommGrpCat.of ℤ)).d (p+q) (p+q+1) x)
-    (ofCochain_cupChain X p q φ.1 ψ.1)).symm.trans h
-
 /-- A transported cup product of cochains is the linear cup product in the target degree. -/
 theorem toCochain_cast_cupCochain (X : TopCat.{0}) {p q n : ℕ} (h : p + q = n)
     (a : Cochains X (AddCommGrpCat.of ℤ) p) (b : Cochains X (AddCommGrpCat.of ℤ) q) :
@@ -775,40 +637,6 @@ theorem toCochain_cast_cupCochain (X : TopCat.{0}) {p q n : ℕ} (h : p + q = n)
         (SingularCapProduct.toCochain q b) := by
   subst h
   exact cupCochain_toCochain X p q a b
-
-/-- The cup product of two cocycles, as a cocycle. -/
-def cupCocycleOf (X : TopCat.{0}) (p q : ℕ)
-    (φ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p)
-    (ψ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) q) :
-    CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) (p+q) :=
-  CochainCocycle.mkCocycle _ (p+q) (cupCochain X p q φ.1 ψ.1) (cupCochain_cocycle_closed X p q φ ψ)
-
-/-- The cup product of two cocycle classes is the class of the cup product of cocycles. -/
-theorem cup_cocycleClass (X : TopCat.{0}) (p q : ℕ)
-    (φ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p)
-    (ψ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) q) :
-    cup X p q (CochainCocycle.cocycleClass _ p φ) (CochainCocycle.cocycleClass _ q ψ) =
-      CochainCocycle.cocycleClass _ (p+q) (cupCocycleOf X p q φ ψ) := by
-  change SingularCapProduct.cupProduct X p q (p+q) rfl _ _ = _
-  rw [SingularCapProduct.cupProduct_cocycleClass]
-  congr 1
-  apply Subtype.ext
-  rw [SingularCapProduct.cupCocycle_val]
-  exact ofCochain_cupChain X p q φ.1 ψ.1
-
-/-- Transport of a cocycle class along an equality of degrees. -/
-theorem cast_cocycleClass (X : TopCat.{0}) {m m' : ℕ} (h : m = m')
-    (z : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) m) :
-    (h ▸ CochainCocycle.cocycleClass _ m z : Coh X m') =
-      CochainCocycle.cocycleClass _ m' (h ▸ z) := by
-  subst h; rfl
-
-/-- The underlying cochain of a transported cocycle. -/
-theorem cast_cocycle_val (X : TopCat.{0}) {m m' : ℕ} (h : m = m')
-    (z : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) m) :
-    ((h ▸ z : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) m').1 :
-      Cochains X (AddCommGrpCat.of ℤ) m') = h ▸ (z.1 : Cochains X (AddCommGrpCat.of ℤ) m) := by
-  subst h; rfl
 
 /-- Associativity of the cup product on cohomology. -/
 theorem cup_assoc (X : TopCat.{0}) (p q r : ℕ)
@@ -823,16 +651,6 @@ theorem cup_assoc (X : TopCat.{0}) (p q r : ℕ)
   apply Subtype.ext
   rw [cast_cocycle_val]
   exact cupCochain_assoc X p q r φ.1 ψ.1 χ.1
-
-/-- The unit class is a left unit. -/
-theorem unitClass_cup (X : TopCat.{0}) (p : ℕ) (a : Coh X p) :
-    (Nat.zero_add p ▸ cup X 0 p (unitClass X) a) = a := by
-  obtain ⟨φ, rfl⟩ := CochainCocycle.cocycleClass_surjective _ p a
-  rw [unitClass, cup_cocycleClass, cast_cocycleClass]
-  congr 1
-  apply Subtype.ext
-  rw [cast_cocycle_val]
-  exact unitCochain_cup X p φ.1
 
 /-- The unit class is a right unit. -/
 theorem cup_unitClass (X : TopCat.{0}) (p : ℕ) (a : Coh X p) :
