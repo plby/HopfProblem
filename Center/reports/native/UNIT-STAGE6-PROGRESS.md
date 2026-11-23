@@ -6,12 +6,13 @@ Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. Base `886619fab`.
 - Step 1 — unit and transport material of `IntegralRing.lean` moved verbatim into `CapProduct/Cup.lean` (23 blocks).
 - Step 2 — `SingularCupUnit.lean`: unit as cocycle class, left unit law from `unitClass_cup`; `sheafCup_constantBaseUnit_two` to `Unused/`.
 - Step 3 — `cupProduct_one`, `cupProduct_one_right` by degree transport from `unitClass_cup` / `cup_unitClass`; `backFun_zero`, `backFace_zero` to `Unused/`.
+- Step 4 — 13-line body of `singularLowCohomology_zero`.
 
 ## In progress
-- Step 4 — N24a body.
+- Step 5 — N03 retirement.
 
 ## Next
-- Step 5 N03 retirement, step 6 receipt `UNIT-STAGE6.md`.
+- Step 6 receipt `UNIT-STAGE6.md`.
 
 ## Blocked
 - Nothing.

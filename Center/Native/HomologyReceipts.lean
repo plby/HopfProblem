@@ -798,19 +798,15 @@ theorem singularLowCohomology_zero :
     Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 2) ∧
     Subsingleton (RelativeSingularCohomology.SingularCohomology (closedCenter.Space 0) 3) := by
   let Y := closedCenter.Space 0
-  letI : MetrizableSpace Y := nativeTopology_zero.2.2.2.2.2
-  have hLC : LocallyContractibleSpace Y := nativeTopology_zero.2.2.2.2.1
+  have : MetrizableSpace Y := nativeTopology_zero.2.2.2.2.2
   have transport (n : ℕ)
       (h : Subsingleton (CategoryTheory.Sheaf.H.{0} (toricCuspCap.Coefficients 0) (n+1))) :
       Subsingleton (RelativeSingularCohomology.SingularCohomology Y (n+1)) := by
-    letI : Subsingleton (CategoryTheory.Sheaf.H.{0}
-        (TopCat.ConstantSheaf.sheaf (TopCat.of Y) (AddCommGrpCat.of (ULift.{0} ℤ))) (n+1)) := h
-    let E := _root_.TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular
-      (TopCat.of Y) (AddCommGrpCat.of (ULift.{0} ℤ)) hLC n
-    letI : Subsingleton (SingularIntegralCohomology.LiftedCoh (TopCat.of Y) (n+1)) :=
-      ((ConcreteCategory.isIso_iff_bijective E.inv).mp (by infer_instance)).1.subsingleton
+    have : Subsingleton (SingularIntegralCohomology.LiftedCoh (TopCat.of Y) (n+1)) :=
+      (_root_.TopCat.SingularCochainSheaf.constantSheafCohomology_subsingleton_iff_singular
+        (TopCat.of Y) (AddCommGrpCat.of (ULift.{0} ℤ)) nativeTopology_zero.2.2.2.2.1 n).mp h
     exact (SingularIntegralCohomology.coefficientNormalization (TopCat.of Y) (n+1)).symm.injective.subsingleton
-  haveI := independentLowTotal_zero.1
+  have := independentLowTotal_zero.1
   exact ⟨transport 0 (totalCohomologyAddEquiv_zero 1).symm.injective.subsingleton,
     transport 1 lowSheafCohomology_zero.1, transport 2 lowSheafCohomology_zero.2⟩
 
