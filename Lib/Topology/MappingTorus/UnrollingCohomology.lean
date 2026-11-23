@@ -1129,20 +1129,13 @@ open CochainCocycle SingularCapProduct in
 theorem cupProduct_one_right {P : Type} [TopologicalSpace P] (q : ℕ) (h : q + 0 = q)
     (v : Coh (TopCat.of P) q) :
     cupProduct P q 0 q h v (GradedMonoid.GOne.one : Coh (TopCat.of P) 0) = v := by
-  obtain ⟨v, rfl⟩ := cocycleClass_surjective _ q v
-  change cupProduct P q 0 q h _ (unitClass (TopCat.of P)) = _
-  rw [unitClass_representative]
-  erw [cupProduct_cocycleClass]
-  congr 1
-  apply Subtype.ext
-  apply toCochain_injective
-  rw [cupCocycle_val, toCochain_ofCochain]
-  apply SingularChains.chainMap_ext
-  intro σ
-  rw [cupChain_simplexChain, SingularCapProduct.frontFace_top, ContinuousMap.comp_id]
-  have h1 : toCochain 0 (mkCocycle _ 0 (unitCochain (TopCat.of P)) (unitCochain_closed _)).1
-      (SingularChains.simplexChain P 0 (σ.comp (SingularCapProduct.backFace q 0 q h))) = 1 :=
-    unitCochain_simplex (TopCat.of P) _
-  rw [h1, mul_one]
+  change SingularCapProduct.cupProduct P q 0 q h v (unitClass (TopCat.of P)) = v
+  have transport (m : ℕ) (hm : q + 0 = m) :
+      SingularCapProduct.cupProduct P q 0 m hm v (unitClass (TopCat.of P)) =
+        (hm ▸ cup (TopCat.of P) q 0 v (unitClass (TopCat.of P))) := by
+    subst m
+    rfl
+  rw [transport q h]
+  exact cup_unitClass (TopCat.of P) q v
 
 end MappingTorusCohomology

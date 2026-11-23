@@ -646,31 +646,18 @@ theorem pullback_cupProduct {P Q : Type} [TopologicalSpace P] [TopologicalSpace 
   erw [toCochain_pullback_f, toCochain_ofCochain, pullback_cupChain]
   rfl
 
-theorem backFun_zero (q : ℕ) (h : 0 + q = q) : backFun 0 q q h = id :=
-  funext fun i => Fin.ext (by rw [val_backFun]; simp)
-
-theorem backFace_zero (q : ℕ) (h : 0 + q = q) : backFace 0 q q h = ContinuousMap.id _ := by
-  rw [SingularCapProduct.backFace, backFun_zero, simplexMap_id]
-
 /-- The unit class is a left unit for the cup product. -/
 theorem cupProduct_one {P : Type} [TopologicalSpace P] (q : ℕ) (h : 0 + q = q)
     (v : Coh (TopCat.of P) q) :
     cupProduct P 0 q q h (GradedMonoid.GOne.one : Coh (TopCat.of P) 0) v = v := by
-  obtain ⟨v, rfl⟩ := cocycleClass_surjective _ q v
-  change cupProduct P 0 q q h (unitClass (TopCat.of P)) _ = _
-  rw [unitClass_representative]
-  erw [cupProduct_cocycleClass]
-  congr 1
-  apply Subtype.ext
-  apply toCochain_injective
-  rw [cupCocycle_val, toCochain_ofCochain]
-  apply SingularChains.chainMap_ext
-  intro σ
-  rw [cupChain_simplexChain, backFace_zero, ContinuousMap.comp_id]
-  have h1 : toCochain 0 (mkCocycle _ 0 (unitCochain (TopCat.of P)) (unitCochain_closed _)).1
-      (SingularChains.simplexChain P 0 (σ.comp (frontFace 0 q q h))) = 1 :=
-    unitCochain_simplex (TopCat.of P) _
-  rw [h1, one_mul]
+  change SingularCapProduct.cupProduct P 0 q q h (unitClass (TopCat.of P)) v = v
+  have transport (m : ℕ) (hm : 0 + q = m) :
+      SingularCapProduct.cupProduct P 0 q m hm (unitClass (TopCat.of P)) v =
+        (hm ▸ cup (TopCat.of P) 0 q (unitClass (TopCat.of P)) v) := by
+    subst m
+    rfl
+  rw [transport q h]
+  exact unitClass_cup (TopCat.of P) q v
 
 end ConnectingCup
 
