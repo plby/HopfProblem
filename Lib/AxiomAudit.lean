@@ -17567,9 +17567,6 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
 #check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
 #print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
-/-! ## `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology` -/
-#check @PoincareDuality.simplyConnected_lowCohomology
-#print axioms PoincareDuality.simplyConnected_lowCohomology
 /-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected` -/
 #check @TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
 #print axioms TopCat.SingularCochainSheaf.constantSheaf_lowCohomology

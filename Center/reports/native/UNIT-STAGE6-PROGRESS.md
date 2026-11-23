@@ -7,12 +7,13 @@ Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. Base `886619fab`.
 - Step 2 — `SingularCupUnit.lean`: unit as cocycle class, left unit law from `unitClass_cup`; `sheafCup_constantBaseUnit_two` to `Unused/`.
 - Step 3 — `cupProduct_one`, `cupProduct_one_right` by degree transport from `unitClass_cup` / `cup_unitClass`; `backFun_zero`, `backFace_zero` to `Unused/`.
 - Step 4 — 13-line body of `singularLowCohomology_zero`.
+- Step 5 — `SimplyConnectedCohomology.lean` verbatim to `Unused/`; sheaf import replaced; `Lib.lean`, `Unused.lean`, `Lib/AxiomAudit.lean`.
 
 ## In progress
-- Step 5 — N03 retirement.
+- Step 6 — certificates and receipt.
 
 ## Next
-- Step 6 receipt `UNIT-STAGE6.md`.
+- Receipt `UNIT-STAGE6.md`.
 
 ## Blocked
 - Nothing.
