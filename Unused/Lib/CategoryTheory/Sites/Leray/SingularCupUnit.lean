@@ -51,6 +51,25 @@ private theorem constantCochain_simplexChain' (Z : Type) [TopologicalSpace Z] (a
 #check @constantCochain_simplexChain'
 #print axioms constantCochain_simplexChain'
 
+/-- The unit `ℤ_Y → R⁰f_*ℤ_X` acts on `R²f_*ℤ_X` through the cup product pairing of higher
+direct images as multiplication by the coefficient: `μ(k, x) = k • x`. -/
+theorem sheafCup_constantBaseUnit_two {X Y : TopCat.{0}} (f : X ⟶ Y)
+    (hLC : LocallyContractibleSpace X)
+    (I : InjectiveResolution (TopCat.ConstantSheaf.integralSheaf X))
+    [T2Space X] [∀ W : Opens X, ParacompactSpace W]
+    (V : Opens Y) (k : ℤ)
+    (x : (higherDirectImageSheaf f
+      (TopCat.ConstantSheaf.integralSheaf X) 2).obj.obj (op V)) :
+    (sheafCup f hLC I 0 2).val V
+      ((CategoryTheory.CochainComplex.MappingFibre.constantBaseUnit f).hom.app (op V)
+        ((CategoryTheory.toSheafify (Opens.grothendieckTopology Y)
+          ((Functor.const (Opens Y)ᵒᵖ).obj
+            (AddCommGrpCat.of (ULift.{0} ℤ)))).app (op V) (ULift.up k))) x = k • x :=
+  sheafCup_constantBaseUnit f hLC I 2 V k x
+
+#check @sheafCup_constantBaseUnit_two
+#print axioms sheafCup_constantBaseUnit_two
+
 end CategoryTheory.Sheaf.Leray.SingularComparison
 
 end

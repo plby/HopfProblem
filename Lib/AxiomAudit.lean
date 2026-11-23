@@ -22413,8 +22413,6 @@ is an evidence command rather than library content.
 /-! `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (forward-page R14B-F1) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit
-#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
-#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one
