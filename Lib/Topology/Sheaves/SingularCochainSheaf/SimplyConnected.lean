@@ -6,7 +6,8 @@ Authors: Fabian Franz
 import Lib.Topology.Sheaves.SingularCochainSheaf.ComparisonPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing
 import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.CoefficientNormalization
-import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology
+import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology
+import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences
 
 /-!
 # Low-degree constant-sheaf cohomology of a simply connected space

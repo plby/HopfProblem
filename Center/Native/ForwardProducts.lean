@@ -638,7 +638,7 @@ private theorem zeroCup_equivariant (b : ℕ) (a : TorusCohomology b) (ha : ∀ 
 /-- Over `B°`, right pairing of `F₀` with a global section of `F₂` whose regular stalk value is
 the invariant class `a` covers the coefficient map `m ↦ ⟨m⟩ • a`: near every regular point a
 section of `F₀ = ℤ` is a constant `k`, and the degree-zero unit acts by `μ(k, x) = k • x`
-(`sheafCup_constantBaseUnit_two`). -/
+(`sheafCup_constantBaseUnit`). -/
 private theorem zeroSection_marking (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     (y : (directImage ℓ 2).obj.obj (op ⊤)) (a : TorusCohomology 2)
     (hy : ∀ z : regularLocus, stalkMap ℓ 1 z
@@ -714,7 +714,7 @@ private theorem zeroSection_marking (ℓ : ℤ) (C1 : ProjectionTopology ℓ)
     erw [(CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup (toricCuspCap.projectionHom ℓ)
       C1.2.2.2.2.1 (toricCuspCap.Resolution ℓ) 0 2).property]
     rw [hunit, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
-    erw [CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two]
+    erw [CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit]
     rw [map_zsmul]
     exact congrArg (k • ·) (TopCat.Presheaf.germ_res_apply _ _ P hPW y)
   have hR : (TopCat.ConstantSheaf.stalkIso CompactBaseCat (AddCommGrpCat.of (ULift.{0} ℤ))
@@ -747,7 +747,7 @@ private theorem zeroTwo_lattice (a : TorusCohomology 2) (hτ : markedTorusEvalua
 
 /-- `m_{2,0;0,2}(t₀, a₂) = 24 t₂` over a fixed cut (textbook P039a): by the right-section formula
 the product is pairing with the source section `s₂`; by the degree-zero unit
-(`sheafCup_constantBaseUnit_two`) this pairing sends the constant section `k` of `F₀ = ℤ` to
+(`sheafCup_constantBaseUnit`) this pairing sends the constant section `k` of `F₀ = ℤ` to
 `k s₂`, whose regular stalk value is `2kq`; under the top comparison of the cut it is
 `n ↦ n · 2q` on the coinvariants, and `[q] = 12[γδ]`, so `t₀` goes to `24 [γδ]`, the class of
 `24 t₂`. -/

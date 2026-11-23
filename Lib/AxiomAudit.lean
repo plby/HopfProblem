@@ -17567,9 +17567,6 @@ is an evidence command rather than library content.
 #print axioms TopCat.SingularCochainSheaf.toInjectiveResolutionHom
 #check @TopCat.SingularCochainSheaf.sectionsComparison_isIso
 #print axioms TopCat.SingularCochainSheaf.sectionsComparison_isIso
-/-! ## `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology` -/
-#check @PoincareDuality.simplyConnected_lowCohomology
-#print axioms PoincareDuality.simplyConnected_lowCohomology
 /-! ## `Lib.Topology.Sheaves.SingularCochainSheaf.SimplyConnected` -/
 #check @TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
 #print axioms TopCat.SingularCochainSheaf.constantSheaf_lowCohomology
@@ -22413,8 +22410,6 @@ is an evidence command rather than library content.
 /-! `Lib.CategoryTheory.Sites.Leray.SingularCupUnit` (forward-page R14B-F1) -/
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit
-#check @CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
-#print axioms CategoryTheory.Sheaf.Leray.SingularComparison.sheafCup_constantBaseUnit_two
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
 #print axioms CategoryTheory.Sheaf.Leray.SingularComparison.singularUnit
 #check @CategoryTheory.Sheaf.Leray.SingularComparison.constantBaseUnit_one

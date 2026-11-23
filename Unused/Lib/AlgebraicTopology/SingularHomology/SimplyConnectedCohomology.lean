@@ -44,3 +44,7 @@ theorem simplyConnected_lowCohomology
   exact ⟨cohomology_succ_subsingleton Y 0 h1, cohomology_succ_isTorsionFree Y 1⟩
 
 end PoincareDuality
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedCohomology` -/
+#check @PoincareDuality.simplyConnected_lowCohomology
+#print axioms PoincareDuality.simplyConnected_lowCohomology
