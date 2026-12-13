@@ -15,7 +15,7 @@ import Center.Native.LatticeData
 
 The fibre of a center of rank `n` is `Tⁿ = Λ ⊗ ℝ / Λ`, realised here as `Fin n → AddCircle 1`.
 An integer matrix `A` acts on it by `x ↦ (i ↦ ∑ j, A i j • x j)` (`intAct`), and the finite caps
-of the paper's §2.5 are the affine maps
+of the paper's §2.6 are the affine maps
 
   `g_i : x ↦ A_i x + v_i / m_i`   (`LatticeData.capMap₁`, `capMap₂`),
 
