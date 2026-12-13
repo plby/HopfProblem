@@ -13,7 +13,7 @@ import Center.Native.LatticeData
 # The open center `X° = (ℍ × ℝ⁴) / DeckGroup`
 
 The regular `T⁴`-bundle over the pair of pants together with the two finite caps of the paper's
-§2.5 is the quotient of `ℍ × ℝ⁴` by the group
+§2.6 is the quotient of `ℍ × ℝ⁴` by the group
 
   `DeckGroup = ⟨Λ, ã₁, ã₂⟩`,   `ã_i : (h, x) ↦ (a_i · h, A_i x + v_i / m_i)`,   `t_λ : (h, x) ↦ (h, x + λ)`,
 
