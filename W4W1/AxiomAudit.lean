@@ -5853,3 +5853,12 @@ FirstHurewicz owner and must not be co-imported with that package.
 #print axioms Center.Native.native_w1_zero_native
 #check @Center.Native.mathoverflow_1973_native
 #print axioms Center.Native.mathoverflow_1973_native
+-- The raw three-step circuit of the native family with no hypothesis
+-- (`W4W1/NativeCircuitEndpoint.lean`): `native_raw_threeStepCircuit` and `native_raw_w2_iff`
+-- applied to `closedCenter_homologyReceipts` and the nontrivial `E₂^{0,3}` of the zero member.
+#check @Center.Native.pageTwo_zeroThree_nontrivial_zero
+#print axioms Center.Native.pageTwo_zeroThree_nontrivial_zero
+#check @Center.Native.native_raw_threeStepCircuit_native
+#print axioms Center.Native.native_raw_threeStepCircuit_native
+#check @Center.Native.native_raw_w2_iff_native
+#print axioms Center.Native.native_raw_w2_iff_native
