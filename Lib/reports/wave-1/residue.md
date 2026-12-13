@@ -1,9 +1,9 @@
 # Wave 1 — `residue`: the fix list of `REVIEW-FIX.md` §3 and the residue of `MERGE.md` "Left"
 
-Branch `wave1/residue`, base `lib/integration` at `e669bc93`, worktree `/home/goblin/hopf-w1-residue`.
+Branch `wave1/residue`, base `lib/integration` at `e669bc93`, worktree `~/hopf-w1-residue`.
 Not a monolith split: receipt-text corrections, one docstring, one universe lift, the manuscript-label
 sweep with the wider patterns, three citation numbers, two duplicate imports.  Scratch (kept):
-`/home/goblin/.claude/jobs/06995e68/tmp/wave1/residue/`; copies of the check artefacts in
+`~/.claude/jobs/06995e68/tmp/wave1/residue/`; copies of the check artefacts in
 `Lib/reports/wave-1/residue/`.
 
 ## 1. Items
@@ -141,7 +141,7 @@ finished first; 38,248 constants; `dump_after.err` ends `done 0`).  A first afte
 `1cddb83b` was killed by its exact pid and discarded.
 
 ```
-python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_head.jsonl dump_after.jsonl --receipt envdiff.json
+python3 ~/lean-agent-ide/tools/envdiff.py dump_head.jsonl dump_after.jsonl --receipt envdiff.json
 constants before 38248 after 38248 (keys 38146 38146 )
 lost 3 added 3 of which source declarations: 0 0 ; names with changed type 3 of which source: 1
   PROOF-NAMING AlgebraicTopology.SingularCochains.dualHomotopyEquiv

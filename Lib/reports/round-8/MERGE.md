@@ -1,6 +1,6 @@
 # Round 8 — integration of the seven judgement-round branches into `lib/integration`
 
-Worktree `/home/goblin/hopf-lib-integration`, branch `lib/integration`, common base `4e15a034`,
+Worktree `~/hopf-lib-integration`, branch `lib/integration`, common base `4e15a034`,
 Lean v4.33.0 / Mathlib v4.33.0.
 
 Merge order (each `git merge --no-ff r8/<name>`):
@@ -92,7 +92,7 @@ every other manual edit in this file is.
 ## Build lines
 
 Per merge, from the worktree root with
-`/home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake`:
+`~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake`:
 
 | after merge | command | result |
 |---|---|---|
@@ -115,7 +115,7 @@ Final, on the integrated head:
 ## Envdiff
 
 Base dump: the dump of `4e15a034`
-(`/home/goblin/.claude/jobs/06995e68/tmp/r8-pins/dump_base.jsonl`, 38593 constants).
+(`~/.claude/jobs/06995e68/tmp/r8-pins/dump_base.jsonl`, 38593 constants).
 After dump: `lake env lean-agent-ide dump Solution Lib --modules Hopf,Lib --rename rename.txt`
 on the integrated head, 38254 constants.
 

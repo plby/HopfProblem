@@ -2,7 +2,7 @@
 
 ## Hygiene packet 2026-10-30 (seat/stage6-algebra-K8-hygiene, base 7effc956)
 
-Brief `/home/goblin/seats/briefs/stage6-algebra-K8-hygiene.md`; ledger SHA-256 215b6988… verified at
+Brief `~/seats/briefs/stage6-algebra-K8-hygiene.md`; ledger SHA-256 215b6988… verified at
 start. Worklist: the receipt `ALGEBRA_K8_HYGIENE_AMENDMENT_RECEIPT.md` §4 (Stage-6 order) and the
 GO section "Re-freeze of the 2026-10-30 hygiene amendment" §3. One commit per item.
 
@@ -20,7 +20,7 @@ GO's §3) is its own commit. Next: review; integration by the coordinator.
 
 ## Amendment packet 2026-10-29 (seat/stage6-algebra-K8-amend, base 75971594)
 
-Brief `/home/goblin/seats/briefs/stage6-algebra-K8-amend.md`; ledger SHA-256 16b3131d… and C3 ledger
+Brief `~/seats/briefs/stage6-algebra-K8-amend.md`; ledger SHA-256 16b3131d… and C3 ledger
 ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 `ALGEBRA_K8_REVIEW_AMENDMENT_RECEIPT.md` §§3, 6, 8 give the exact diffs). One commit per item.
 
@@ -41,8 +41,8 @@ ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 the coordinator.
 
 
-Brief: `/home/goblin/seats/briefs/stage6-algebra-K8.md`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_THETA_RECOGNITION_LEDGER.md`
+Brief: `~/seats/briefs/stage6-algebra-K8.md`. Ledger
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_THETA_RECOGNITION_LEDGER.md`
 (SHA-256 82af5474…, verified at start). Base bfe3ccb8. Receipt: `ALGEBRA-K8-STAGE6.md` next to
 this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve at bfe3ccb8).
 

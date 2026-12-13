@@ -2,12 +2,12 @@
 
 Model: Claude Opus 5.5, effort high. Started 2026-10-27.
 
-Worktree `/home/goblin/hopf-stage6-algebra-K5`, branch `seat/stage6-algebra-K5`, created from
+Worktree `~/hopf-stage6-algebra-K5`, branch `seat/stage6-algebra-K5`, created from
 `center/native` at `7c957af8a7b926a9b36fcb5ffe1cc6b7d1a737b7` (verified with `git rev-parse HEAD` before
-the first edit). Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md`,
+the first edit). Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md`,
 SHA-256 `bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132` (verified, equal to the reviewed
 hash). Textbook SHA-256 `af402e670eed3001e3d5a8db4be784e0393e8fe49d845c3c0953a3eb884d2c8d` (verified).
-Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K5/lake.sh` (cores 8-15).
+Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-algebra-K5/lake.sh` (cores 8-15).
 Progress and resume notes: `PROGRESS.md` next to this file.
 
 Ledger re-freeze (recorded by the fresh agent that resumed the branch at `64cc1aa4`, 2026-10-28): the
@@ -178,7 +178,7 @@ at `64cc1aa4` on 2026-10-28.
 
 ## Resumed 2026-10-28 (second seat, K4 landed)
 
-Fresh Opus agent (brief `/home/goblin/seats/briefs/stage6-algebra-K5-2.md`). Head at resumption
+Fresh Opus agent (brief `~/seats/briefs/stage6-algebra-K5-2.md`). Head at resumption
 `5089f148` (coordinator merge of `center/native` `896ca931`, K4 packet landed incl. its 2026-10-27
 amendment, into `a3ebce3a`), verified with `git rev-parse HEAD`. Ledger SHA-256
 `824c58cd54e9ccec4c355f55bb391b8e11efc3413d7de47fe6eb9400fde4ef85` (verified; differs from the earlier
@@ -423,7 +423,7 @@ Model and effort (third seat): Claude Opus 5.5, implementation.
 
 ## Zero-context review 2026-10-30 of the third-seat partial (item 0 + B08–B10) — notes (coordinator)
 
-`/home/goblin/s6-notes/review/stage6-algebra-K5-3-FABLE-REVIEW.md`: MERGEABLE; two optional lows deferred: dead
+`~/s6-notes/review/stage6-algebra-K5-3-FABLE-REVIEW.md`: MERGEABLE; two optional lows deferred: dead
 private `SmoothOrientation.transitionLR_mem` (`Lib/Geometry/Manifold/Orientation.lean:533–537`); the wrapped
 axiom lists counted (2134 + 9; totals 9524/265/57/5, all permitted). Ledger items confirmed: `realPeriod_field`
 (public, added to the C5-owned `RelativeDeformation.lean` — the C5 ledger must record it) and

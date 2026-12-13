@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Morse.SurgeryHomology",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/r8-dfiles-a/SH_base.lean",
+"source": "~/.claude/jobs/06995e68/tmp/r8-dfiles-a/SH_base.lean",
 "source_sha256": "d529821cd49fcbb83ee0bc04ce92f2f0daca000e0563dd5c2f3a822c1e26d795",
 "units_kept": 78,
 "units_moved": 2,

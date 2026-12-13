@@ -1,6 +1,6 @@
 {
 "module": "Lib.AlgebraicTopology.Hurewicz.CubeChainDecomposition",
-"source": "/home/goblin/hopf-w1-hurewicz2/Lib/AlgebraicTopology/Hurewicz/CubeChainDecomposition.lean",
+"source": "~/hopf-w1-hurewicz2/Lib/AlgebraicTopology/Hurewicz/CubeChainDecomposition.lean",
 "source_sha256": "4044644f32dec83a20b90ae8727ae5f967bc08c2eecbb6f978f80db10ff7fd68",
 "units_kept": 105,
 "units_moved": 28,

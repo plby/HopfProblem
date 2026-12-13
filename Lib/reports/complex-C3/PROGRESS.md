@@ -39,7 +39,7 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
 - Final verification: this commit, `Native period plane axiom and dependency
   closures`, updates only the receipt and this progress file. Completion logs,
   structured results and checksums are in
-  `/home/goblin/seats/stage6-complex-C3-amend/scratch/completion/`.
+  `~/seats/stage6-complex-C3-amend/scratch/completion/`.
 
 ## In progress
 
@@ -63,7 +63,7 @@ Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-7`.
 Resumed base `c6610d34aaa5b4f3feb7aa625d8cc5d00508befa`.
 Frozen amended ledger SHA-256 `77ad0c25c1d4eea009b9d57007c4388a19c48bb26fea43b2fefc59013f71ffaa`.
 Full receipt: `COMPLEX-C3-STAGE6.md` beside this file; historical first-seat sections are retained.
-Scratch: `/home/goblin/seats/stage6-complex-C3-7/scratch/`.
+Scratch: `~/seats/stage6-complex-C3-7/scratch/`.
 
 ## Done
 
@@ -251,7 +251,7 @@ None — complete.
 
 Review fixes 2026-10-28 (C3 packet), fix seat Claude Opus 5.5, on the merge head `7b34c174`
 (center/native `896ca931` merged; review `stage6-complex-C3-7-FABLE-REVIEW.md`, MERGEABLE WITH FIXES).
-Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
+Scratch `~/.claude/jobs/06995e68/tmp/fix-C3-7/`.
 
 - [x] 0. Merged head built: one breakage — the union merge of `Lib/AxiomAudit.lean` re-added six
   probes of the three `HalfStripStraightening` names that this branch's N50 reconciliation had
@@ -347,7 +347,7 @@ Earlier per-boundary checks:
 
 ## Review fixes 2026-10-26
 
-Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md`
+Fix seat: Claude Opus 5.5. Review `~/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES). Base of the fixes: `d92ce679`. Recorded public outputs stay byte-identical.
 
 1. F12 — 13 dead declarations to `Unused/`: done (four Unused modules)
@@ -378,7 +378,7 @@ The earlier N46 return is resolved by this freeze. All 48 completed boundaries
 are preserved. Restored the checked eleven-output prefix with the amended import.
 Next: complete N46, then N47 and N48; focused checks and one commit per boundary,
 then the comprehensive gates. Scratch is confined to
-`/home/goblin/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
+`~/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
 in that scratch directory; other seats' scratch is untouched.
 
 ## Current verification — seventh seat

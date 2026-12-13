@@ -1,9 +1,9 @@
 # Forward-page Stage 6 — batch 1 progress
 
 Branch `seat/stage6-forward-page-1`, base `a3544ccf` (center/native). Ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_FORWARD_PAGE_LEDGER.md`, SHA-256
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_FORWARD_PAGE_LEDGER.md`, SHA-256
 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at start).
-Records: `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+Records: `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 
 Order: N01, N02, N03, N03a, N03b, N03c, N03d, N06, N06a (one commit per node). A node listed
 under Done without a hash is the commit that carries that line.
@@ -46,7 +46,7 @@ under Done without a hash is the commit that carries that line.
 Branch `seat/stage6-forward-page-12`, base `a82f0aae` (center/native; the brief names `a3544ccf`,
 the seat prompt and the green-dependency field name `a82f0aae`, which is the actual HEAD at start).
 Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified at
-start). Records: `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+start). Records: `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 
 Order: N16, N17, N18, N18a, N18b, N18c, N18d (one commit per node). A node listed under Done
 without a hash is the commit that carries that line.
@@ -234,7 +234,7 @@ Branch `seat/stage6-forward-page-10`, base `f68e5459` (center/native; `git rev-p
 before editing). Ledger SHA-256 at start
 `8b71c820fc89c4fab7e221f3e7b1349984d6961313de82b641bbc9ecebb670bf` (the Stage-5 amendment of
 N09–N09d; not the frozen `d3bba007…`); each of the ten record extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` was checked to occur verbatim, once,
+`~/seats/p7-census/scratch/FP-<node>-record.txt` was checked to occur verbatim, once,
 in that ledger. Model Claude Opus 5.5, effort high.
 
 Order: N10, N10a, N10b, N12, N12a, N12b, N13, N13a, N13b, N13c (one commit per node). A node
@@ -347,7 +347,7 @@ N09–N09d read from the live ledger). Order: the reviewer's corrected 7-step wo
 Seat `stage6-forward-page-13` (Claude Opus 5.5, effort high). Branch `seat/stage6-forward-page-13`,
 base `61845e14` (center/native; verified). Ledger SHA-256
 `fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8` (verified at start). Records:
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N19, N20, N20a, N20b, N20c,
+`~/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N19, N20, N20a, N20b, N20c,
 N06b (one commit per node). A node listed under Done without a hash is the commit carrying the line.
 
 ## Done
@@ -411,7 +411,7 @@ Branch `seat/stage6-forward-page-14`, base `c99b8cde` (seat/stage6-forward-page-
 start). Ledger SHA-256 seen at start
 `e9440bb89255115a933d4b9a8f9635350f059d30624aa9fc8bc180015e1d44d3` (the N12/N13c/N08 amendment is
 in progress); the five records were compared with the extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
+`~/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
 differs only in the instantiated consumer contexts (the `N12_one`/`N12_two` binders of the
 consumer example), not in its public signatures. Order: N24, N26, N18b, N22, N22b (one commit per
 node). A node listed under Done without a hash is the commit that carries that line.
@@ -455,7 +455,7 @@ node). A node listed under Done without a hash is the commit that carries that l
 # Forward-page Stage 6 — Batch 12b — 2026-11-09T07:03:26+01:00
 Branch `seat/stage6-forward-page-12b`, base `63643ab2` (center/native; verified at start). Ledger SHA-256 seen at
 start `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`; records taken from the extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N18c, N19a, N19b, N19c (one commit per
+`~/seats/p7-census/scratch/FP-<node>-record.txt`. Order: N18c, N19a, N19b, N19c (one commit per
 boundary). A line under Done without a hash is the commit that carries it.
 ## Done
 - N18c (B-N18c, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended, 8/8 outputs): 32e00628
@@ -481,7 +481,7 @@ boundary). A line under Done without a hash is the commit that carries it.
 # Batch 11 — 2026-11-09T06:29:28+01:00
 Branch `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start).
 Ledger SHA-256 seen at start: `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff`; records verified
-against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+against the extracts `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 Scope: N14, N14a, N15, N15a, N15c (one commit per node). A line under Done without a hash is the commit
 that carries it.
 - N14 (B-N14, 9/9 outputs, `Cech/TwoBoundary.lean` appended): 53ba0583
@@ -517,7 +517,7 @@ B-N12h, B-N12-criterion, B-N13c-restatement (one commit per boundary). A boundar
 Branch `seat/stage6-forward-page-15prep` from `seat/stage6-forward-page-12b` @ `8d873fc12` (verified at start).
 Ledger SHA-256 seen at start: `7379ee29b0e3a2ee590911a44848b75ee70bef5618d7f5ec9e214c7294ab5230` (differs from the
 frozen GO `dbce6872…`: N09–N11a amendment in progress); records verified against the extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Scope: N18d, N21, N21a, N22a, N21b (one commit per
+`~/seats/p7-census/scratch/FP-<node>-record.txt`. Scope: N18d, N21, N21a, N22a, N21b (one commit per
 node). A line under Done without a hash is the commit that carries it.
 - N18d (B-N18d, 6/6 outputs, `Lib/CategoryTheory/Sites/Leray/SingularComparison.lean` appended): 25cefb56
 - N21 B-N21-1 (`Lib/CategoryTheory/Sites/Leray/RefinedRepresentatives.lean`, new, registered in `Lib.lean`, 7/7): 5803bb28
@@ -544,7 +544,7 @@ Branch `seat/stage6-fixed-cut-A` from center/native @ `00010019a` (verified at s
 `f1ba0feda825d766512a97f2db2765e695e7e853a750a1c08252835f80afa156` (both verified at start). Records:
 `grep -n '^### R13-F0'` … `'^### R13-F2b'`, `'^### N06c'`, `'^### N06b'` in the FP ledger. Mathematics: memo R13 §3.5
 with its Stage-2 review §3; textbook P012b/P012c. Order: B-R13-F0, B-R13-F1, B-R13-F2a, B-R13-F2b, N06c, N06b.
-Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/gen_probe.py`.
+Signature probe generator: `~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/gen_probe.py`.
 - B-R13-F0 (13/13 outputs, `Lib/Topology/Sheaves/Cohomology/OpenClosedSequence.lean`, registered in `Lib.lean`): 4f869821
 - B-R13-F1 (8/8 outputs, `Lib/Topology/Sheaves/Cohomology/ShortExactTopCokernel.lean`, registered in `Lib.lean`): dc27c06d
 - B-R13-F2a (28/28 outputs, `Lib/Topology/Sheaves/Cohomology/CutCellModels.lean`, registered in `Lib.lean`): b5e52aaa
@@ -570,7 +570,7 @@ Predecessor: the F3a record imports `Lib.Topology.Sheaves.Cohomology.CutCellMode
 signatures use `CutDisc`, `CutCircle`, `cutRadial`, `cutArc`, …; that module (with its imports F0/F1) is not at
 `e7c3f20a0`, so part A's three commits `4f869821`, `dc27c06d`, `b5e52aaa` were cherry-picked verbatim (authorship kept)
 as `902c1102`, `c6ffd3a2`, `f3b8b6f5`. Integrators: these three are part A's commits, not new work.
-Signature probe generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`
+Signature probe generator: `~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`
 (`python3 mkprobe.py R13-F3a <module>`; run with `lake.sh env lean`).
 - B-R13-F3a (12/12 outputs + 13 structure projections, `Lib/Topology/Sheaves/Cohomology/ThreePunctureCut.lean`, registered in
   `Lib.lean`, audited in `Lib/AxiomAudit.lean`): c4d356a8; direct `SurfaceTop` import dropped: 377dc791
@@ -616,7 +616,7 @@ Branch `seat/stage6-fixed-cut-C` from center/native @ `1b92d60b8` (verified at s
 `grep -n '^### R13-F4'`, `'^### R13-F5'`, `'^### N11 — '` (FP); `'^### N09ab'`, `'^### N17'`, `'^### N18'` (HR).
 Mathematics: memo R13 §3.5 D2–D6 with its Stage-2 review §3.2–§3.6; textbook P012f–P012h. Order: hygiene (part-A/B Fable
 reviews §5), B-R13-F4a, B-R13-F4b, coefficient-map extraction, B-R13-F5a, B-R13-F5b, B-N11, HR N09abb, N09ab+N09ac,
-N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/rec.py`
+N17+N18+N18a, Unused sweep. Record extractor: `~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/rec.py`
 (`python3 rec.py <ledger> <id>` writes `<id>.json`), `show.py <id>` prints signatures.
 ## Done
 - hygiene (part-A Fable review items 1–5, part-B items 6–8; statements unchanged): 420ca102
@@ -645,9 +645,9 @@ N17+N18+N18a, Unused sweep. Record extractor: `/home/goblin/.claude/jobs/06995e6
 Branch `seat/stage6-consumer-sync` from center/native @ `950c204b` (verified at start). FP ledger SHA-256 at start
 `c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (the frozen GO; verified). Records: `grep -n '^### N14'`,
 `'^### N15c'`, `'^### N22d'`, `'^### N22a'`, `'^### N23'`, `'^### R13-F3b'` (the live, post-amendment records). Brief:
-`/home/goblin/seats/stage6-consumer-sync/SEAT.md`. Order: N14 restatement, B-N15c-1, B-N22d (S1, S2), B-N22a-1, B-N22a-stalk,
+`~/seats/stage6-consumer-sync/SEAT.md`. Order: N14 restatement, B-N15c-1, B-N22d (S1, S2), B-N22a-1, B-N22a-stalk,
 B-N22a-2 (+ ζ_b identification, `regularStalk_sheafCup`), N23 `source_one_cup_two`, theta move to Unused. A line under Done
-without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/`.
+without a hash is the commit that carries it. Scratch: `~/.claude/jobs/06995e68/tmp/stage6-consumer-sync/`.
 ## Done
 - N14 restatement (`[CompactSpace X]` → `[ParacompactSpace X]` on `twoLiftSource_surjective`,
   `twoLiftObstruction_eq_refinedLift`; proofs unchanged): 85e95255
@@ -677,10 +677,10 @@ without a hash is the commit that carries it. Scratch: `/home/goblin/.claude/job
 Branch `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified at start). Ledger SHA-256 at start: FP
 `c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2`, HR
 `b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90` (both equal the brief). Records:
-`/home/goblin/seats/p7-census-2/scratch/records/FP-R13-F6-record.txt` (= ledger `^### R13-F6`, line 167960, byte-equal),
+`~/seats/p7-census-2/scratch/records/FP-R13-F6-record.txt` (= ledger `^### R13-F6`, line 167960, byte-equal),
 `FP-N27a-record.txt` (= ledger `^### N27a — Specific single-graded-piece filtration map`, line 152683, byte-equal; the
 earlier heading `^### N27a` at line 16685 is a different, older block). Order: B-R13-F6, HR H14 (N17a, see
-HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-small-ready/`.
+HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `~/.claude/jobs/06995e68/tmp/stage6-small-ready/`.
 ## Done
 - B-R13-F6 (5/5 outputs, `Lib/Topology/Sheaves/Cohomology/IntegralCommonSign.lean`, registered in `Lib.lean`, audited in
   `Lib/AxiomAudit.lean`): 5830d22a6
@@ -699,7 +699,7 @@ HOMOLOGY-RECEIPTS-PROGRESS.md), B-N27a. Scratch: `/home/goblin/.claude/jobs/0699
 Branch `seat/stage6-forward-page-N15b` from center/native @ `9a37c236d` (verified at start). FP ledger SHA-256 at start
 `c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (= the brief's frozen GO). Record `grep -n '^### N15b — '`
 (ledger line 92575; byte-identical to the extract `FP-N15b-record.txt`). Order: B-N15b-1, B-N15b-2, B-N15b-3. Signature probe
-generator: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkprobe.py <names> <module>` (run with `lake.sh env lean`).
+generator: `~/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/mkprobe.py <names> <module>` (run with `lake.sh env lean`).
 ## Done
 - B-N15b-1 (2/2 outputs: `sheafTransgressionBoundary`, `sectionsCohomologyEquiv`; new
   `Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean`, registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`): 55b93ef06
@@ -732,9 +732,9 @@ B-N28a-2, B-N28b. Mathematics: textbook P007, P046, P046a.
 
 # N15c-2/N15d — 2026-11-16T00:32:31+01:00
 Branch `seat/stage6-forward-page-N15cd`, start HEAD `db7da0203` (center/native 9a37c236d + N15b + consumer-sync supplier
-merges; verified). FP ledger SHA-256 `c3f432cb…c03c2` verified. Records: `/home/goblin/seats/p7-census-2/scratch/records/FP-N15c-record.txt`
-(B-N15c-2 only), `FP-N15d-record.txt`. Brief: `/home/goblin/seats/stage6-forward-page-N15cd/SEAT.md`. Scratch:
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15cd/` (probe generator `mkprobe.py`).
+merges; verified). FP ledger SHA-256 `c3f432cb…c03c2` verified. Records: `~/seats/p7-census-2/scratch/records/FP-N15c-record.txt`
+(B-N15c-2 only), `FP-N15d-record.txt`. Brief: `~/seats/stage6-forward-page-N15cd/SEAT.md`. Scratch:
+`~/.claude/jobs/06995e68/tmp/stage6-forward-page-N15cd/` (probe generator `mkprobe.py`).
 Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (B-N15c-2) needs N15d's
 `sheafTransgressionBoundary_sections` (the sheaf δ versus the section δ); then B-N15c-2, then B-N15d-2.
 ## Done
@@ -757,9 +757,9 @@ Order deviation: B-N15d-1 first, because `literalD2_clutching_representatives` (
 
 # R14B-F1 / N11a-raw / N25b-coordinate — 2026-11-21T21:12:38+01:00
 Branch `seat/stage6-direct-A-raw`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256 `41b474b5…2b8e21` verified (candidate
-under joint re-freeze). Records: `/home/goblin/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
+under joint re-freeze). Records: `~/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
 `FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`; all three byte-exact substrings of the ledger.
-Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N25b-coordinate, B-R14B-F1.
+Brief: `~/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N25b-coordinate, B-R14B-F1.
 ## Done
 - B-N11a-raw (5/5 outputs appended to `Center/Native/ForwardTargets.lean`, audited): 66d76de39
 - B-N25b-coordinate (1/1 output, new `Center/Native/ForwardDifferentials.lean`, registered in `Center.lean`, audited):
@@ -779,9 +779,9 @@ Brief: `/home/goblin/seats/stage6-direct-A-raw/SEAT.md`. Order: B-N11a-raw, B-N2
 # R14B-F0 (direct-A normalisation, boundary B-R14B-F0) — 2026-11-21T21:14:11+01:00
 Branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified). FP ledger SHA-256
 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= candidate hash). Record:
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (byte-exact substring of the FP ledger; the
+`~/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (byte-exact substring of the FP ledger; the
 N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plus one trailing newline). Brief:
-`/home/goblin/seats/stage6-direct-A-F0/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-F0/`.
+`~/seats/stage6-direct-A-F0/SEAT.md`. Scratch: `~/.claude/jobs/06995e68/tmp/stage6-direct-A-F0/`.
 ## Done
 - step 1 (new FREE module `Lib/Algebra/Homology/DerivedCategory/Ext/InjectiveResolutionDimensionShift.lean`, 7/7
   signatures syntactically equal to the record; verbatim relocation of `ofInjectiveResolution`): dfd6b5fff
@@ -811,8 +811,8 @@ N15b/N15c/N15d/CF-N32 extracts likewise; the N22d extract is the ledger tail plu
 Branch `seat/stage6-direct-A-S2`, start HEAD `ceb2849e8` (verified; = `seat/stage6-direct-A-F0` head: center/native
 `938a7e6ef` plus the direct-A supplier boundary B-R14B-F0). FP ledger SHA-256
 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified. Record:
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (ledger substring modulo one trailing newline).
-Brief: `/home/goblin/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-S2/`.
+`~/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (ledger substring modulo one trailing newline).
+Brief: `~/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `~/.claude/jobs/06995e68/tmp/stage6-direct-A-S2/`.
 ## Done
 - S2 `singularToSheafClass_fibreRestriction` proved exactly as recorded (unsigned, record signature byte-exact), with 14
   public helpers and one private lemma, all in the destination file; module green: 10cf22208
@@ -826,9 +826,9 @@ Brief: `/home/goblin/seats/stage6-direct-A-S2/SEAT.md`. Scratch: `/home/goblin/.
 # N22a-stalk / N23 (regular stalk consequences of S2; first source product) — 2026-11-22T00:47:01+01:00
 Branch `seat/stage6-direct-A-N22a-N23`, start HEAD `3cae56633` (verified; = `seat/stage6-direct-A-S2` head). FP ledger
 SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified at seat start (live at receipt time `e5cf218b…`, N22d recipe strings only). Records:
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (boundary B-N22a-stalk only), `FPA-N23-record.txt`,
-`FPA-N22d-record.txt`. Brief: `/home/goblin/seats/stage6-direct-A-N22a-N23/SEAT.md`. Scratch:
-`/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/`.
+`~/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (boundary B-N22a-stalk only), `FPA-N23-record.txt`,
+`FPA-N22d-record.txt`. Brief: `~/seats/stage6-direct-A-N22a-N23/SEAT.md`. Scratch:
+`~/seats/stage6-direct-A-N22a-N23/scratch/`.
 ## Done
 - B-N22a-stalk: `localSingularEdge_stalkMap_degree`, `localSingularEdge_stalkMap`, `regularStalk_sheafCup` proved as
   recorded (signatures byte-exact); the two landed `regularSectionsEquiv*_stalkMap` unchanged: 7775aff84
@@ -848,8 +848,8 @@ Branch `seat/stage6-direct-A-N23bcde`, start HEAD `71c8799c9` (verified; = `8350
 `seat/stage6-direct-A-N22a-N23`) with center/native `fa4b2e712` merged in by the coordinator). FP ledger SHA-256
 `e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (differs from the candidate hash in the brief; the
 N23, N23b–N23e blocks re-cut from the live ledger (later `### Nxx` blocks) are byte-identical to the extracts in
-`/home/goblin/seats/p7-census-2/scratch/records/` byte-identical, trailing newline included). Brief:
-`/home/goblin/seats/stage6-direct-A-N23bcde/SEAT.md`. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/`.
+`~/seats/p7-census-2/scratch/records/` byte-identical, trailing newline included). Brief:
+`~/seats/stage6-direct-A-N23bcde/SEAT.md`. Scratch: `~/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/`.
 ## Done
 - B-N23b: `target_zero_cup_source_two_geometric` (coefficient 24) with the shared fixed-cut infrastructure: ab938f507
 - B-N23c: `source_one_cup_target_one_geometric` (coefficient 12): d611664e0

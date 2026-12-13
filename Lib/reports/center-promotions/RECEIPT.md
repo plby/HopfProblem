@@ -1,6 +1,6 @@
 # Promotion of the native-center seats' generic material into `Lib/` (owner's decision (a))
 
-Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree `/home/goblin/hopf-center`,
+Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree `~/hopf-center`,
 base `876972c3`, head of this receipt in `Center/Native/PROGRESS.md`.  Mechanical pass: declarations verbatim
 (`git mv` for wholly generic files, cut-and-paste for blocks), names unchanged except where a `Center.Native`
 prefix would be wrong in `Lib` (listed per row), importers rerouted, probes moved to `Lib/AxiomAudit.lean`.

@@ -1,7 +1,7 @@
 # Item 25 — P4 discharged: `X_0 = X° ∪ N₀` is a smooth six-manifold (round 10)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
-`/home/goblin/hopf-center`, base of the item `11b513c7` (item 24).  Everything under
+`~/hopf-center`, base of the item `11b513c7` (item 24).  Everything under
 `Center/Native/Smooth/` is proved; `Placeholders` loses the field `smooth`.
 
 ## Deliverable

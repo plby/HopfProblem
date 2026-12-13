@@ -1,7 +1,7 @@
 # Integration 7b — `center-solution` `8ea19482..d4db0d1a` (`Lib`, `Lib.lean`) onto `lib/integration`, plus two follow-ups
 
 Run by Claude Opus 5.5 (model ID `claude-opus-5-5`), as a subagent of this seat; start 2026-10-02
-00:37 CEST (22:37 UTC), end 2026-10-02 00:59 CEST (this receipt's commit). Worktree `/home/goblin/hopf-int7b`,
+00:37 CEST (22:37 UTC), end 2026-10-02 00:59 CEST (this receipt's commit). Worktree `~/hopf-int7b`,
 branch `work/int7b`, base `223b655d` (= `lib/integration`). No push.
 
 Source head pinned at the start: `H = d4db0d1ab4d1913e7de9a3be99bf74ffb8f9d209`.
@@ -43,7 +43,7 @@ None in the replay. No `Integration note:` lines.
 
 Precondition (checked before the move):
 
-- `uses` in `/home/goblin/.claude/jobs/06995e68/tmp/head3/dump_head.jsonl` (39,175 constants, the merged head):
+- `uses` in `~/.claude/jobs/06995e68/tmp/head3/dump_head.jsonl` (39,175 constants, the merged head):
   no constant uses `RiemannBoundary.principalRoot_three_reverse_of_wedge`; its own entry is in
   `Lib.Analysis.Complex.RiemannMapping.PrincipalRoot`.
 - `grep -rnw principalRoot_three_reverse_of_wedge --include=*.lean .` (whole worktree, `.lake` excluded): only
@@ -130,9 +130,9 @@ VERDICT FAIL
 ## 7. Left
 
 - `center-solution` `Lib` commits beyond `H` at the end of this run: 0
-  (`git -C /home/goblin/hopf rev-list --count d4db0d1a..center-solution -- Lib Lib.lean`; `center-solution`
+  (`git -C ~/hopf rev-list --count d4db0d1a..center-solution -- Lib Lib.lean`; `center-solution`
   was still at `d4db0d1a`). The source worktree has uncommitted edits to `Lib/AxiomAudit.lean` and
-  `Lib/Geometry/Hyperbolic/Models.lean` (`git -C /home/goblin/hopf status --short`); not part of this range.
+  `Lib/Geometry/Hyperbolic/Models.lean` (`git -C ~/hopf status --short`); not part of this range.
 - `ConformalCoordinates.lean` adds a second `local notation "I"` in namespace `Hyperbolic` beside the one in
   `Models.lean`; harmless (both private) but it makes `envdiff.py` report an ambiguous name
   (`grep -n 'local notation' Lib/Geometry/Hyperbolic/*.lean`).
@@ -142,4 +142,4 @@ VERDICT FAIL
 
 Reproduce: `git log --format='%H %an %ad%n%B' 223b655d..work/int7b`; checks as in §5 from the worktree root with
 `taskset -c 6-11` and the lake path of `replay-7b.log`; envdiff:
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py <head3>/dump_head.jsonl <S>/dump_after.jsonl --receipt envdiff-7b.json`.
+`python3 ~/lean-agent-ide/tools/envdiff.py <head3>/dump_head.jsonl <S>/dump_after.jsonl --receipt envdiff-7b.json`.

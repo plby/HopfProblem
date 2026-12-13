@@ -2,7 +2,7 @@
 
 Model: Claude Opus 5.5 (effort: high). Branch `seat/stage6-cf2-collapse-formula` from
 `center/native` @ `05eeac1d5a0ab8077aa819de467176f308cffcf5`.
-Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md`,
+Frozen ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md`,
 sha256 `5ae7d7149f9ff5293038823edc70e2f1fdea1e1df7e155497c4973822051e03b` (verified).
 The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signatures are the
 `signature` field, copied verbatim without the `sorry` bodies.
@@ -38,10 +38,10 @@ none after the receipt.
 ## Review fixes (2026-10-23, fix seat, Claude Fable 5.1)
 
 Task list from the independent review
-`/home/goblin/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md` (verdict MERGEABLE
+`~/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md` (verdict MERGEABLE
 WITH FIXES). F1 (the three declaration clashes with S3) and §6 are NOT this seat's task: F1 is
 resolved at integration, §6 awaits the owner. The 122 recorded signatures stay byte-identical.
-One commit per finding; scratch under `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/`.
+One commit per finding; scratch under `~/.claude/jobs/06995e68/tmp/fix-CF2/`.
 
 | Finding | Status | Commit | Notes |
 |---|---|---|---|
@@ -61,7 +61,7 @@ stop: `lake.sh build Center.Native.CuspFibre.IntegralSpecialization` green (9235
 Finish checks (`lake.sh build Center`, closure line, `#print axioms` of the 122 outputs) were not
 re-run after the three fix commits; the changes are confined to `MixedCollapse.lean` (plus the two
 report files), whose only importers are `CollapseFormula.lean` and `IntegralSpecialization.lean`,
-both rebuilt green. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/` (`lk.sh`,
+both rebuilt green. Scratch: `~/.claude/jobs/06995e68/tmp/fix-CF2/` (`lk.sh`,
 `probe1.lean`, `probe2.lean`).
 
 ## Integration with center/native (2026-10-23, integration seat, Claude Opus 5.5)
@@ -70,7 +70,7 @@ both rebuilt green. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/` (
 "Review fixes" table above are resolved there. Nothing left for a fresh agent except the
 coordinator's merge and the ledger amendments listed in `CF2-STAGE6.md`.
 
-Brief: `/home/goblin/seats/briefs/integrate-stage6-cf2.md` (steps 1 merge, 2 F1, 3 remaining
+Brief: `~/seats/briefs/integrate-stage6-cf2.md` (steps 1 merge, 2 F1, 3 remaining
 review fixes, 4 Finish checks). Paused on the owner's instruction before any step was committed.
 
 State at the pause: head `1f464476` before this note (unchanged code); ledger sha256 re-verified
@@ -84,7 +84,7 @@ nothing of it is in the tree. Its findings, for the next agent:
 - The three append-only files resolve by "ours, then theirs minus non-blank lines already in ours"
   (this drops the duplicate `import Center.Native.CuspFibre.CollapseFormula` and the duplicate
   `nativeDegreeTwoCollapse_coordinates` audit lines); the scratch script
-  `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/union.py FILE…` does exactly that and was checked:
+  `~/.claude/jobs/06995e68/tmp/fix-CF2/union.py FILE…` does exactly that and was checked:
   no markers left, no duplicate `import` lines. In `Center/Proof/AxiomAudit.lean` S3's side also
   imports `Center.Native.CuspFibre.Collapse`; keep it.
 - In `Center/Proof/AxiomAudit.lean` the S3 side probes `NativeCollapseFormula`,
@@ -116,7 +116,7 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 
 ## Tooling (scratch, not committed)
 
-`/home/goblin/.claude/jobs/06995e68/tmp/cf2/`: `parse.py` (ledger records → `Nxx.json`,
+`~/.claude/jobs/06995e68/tmp/cf2/`: `parse.py` (ledger records → `Nxx.json`,
 `Nxx.sig.lean`), `cmp.py NODE MODULE…` (elaborates the ledger block in namespace
 `CF2InterfaceCheck` and compares every output's `#check` type with the real declaration),
 `ax.sh MODULE NAMES…` (`#print axioms`), `lk.sh` (the seat wrapper with env and taskset).
@@ -127,8 +127,8 @@ none.
 
 ## Integration review fixes (2026-10-23, fix seat, Claude Opus 5.5, effort low)
 
-Brief `/home/goblin/seats/briefs/fix-integrate-stage6-cf2.md`; review
-`/home/goblin/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 are not this
+Brief `~/seats/briefs/fix-integrate-stage6-cf2.md`; review
+`~/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 are not this
 seat's). Start head `1b412a69`. One commit per item.
 
 | Item | Status | Commit | Notes |
@@ -141,13 +141,13 @@ Integration review fixes: complete.
 
 ## Cleanup moves (2026-10-23, Stage-6 seat, Claude Opus 5.5, effort high)
 
-Brief `/home/goblin/seats/briefs/move-inward-push-cf2.md`; spec: amendment receipt
-`/home/goblin/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md` ("RETIRED-candidates and exact
+Brief `~/seats/briefs/move-inward-push-cf2.md`; spec: amendment receipt
+`~/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md` ("RETIRED-candidates and exact
 consumer evidence", "Dropped ledger imports", "CF2 records and Stage-4 destination amendments").
 Branch `seat/move-inward-push-cf2`, start head `2943a052`. Frozen ledger hashes verified at start: S3
 `8b19f4ee…a929`, CF2 `7805b51e…83ea`. All moves verbatim; one commit per step. Receipt:
 `CF2-STAGE6.md` "Cleanup moves (2026-10-23)". Scratch (probes, logs):
-`/home/goblin/.claude/jobs/06995e68/tmp/move-S3CF2/`.
+`~/.claude/jobs/06995e68/tmp/move-S3CF2/`.
 
 | Step | Status | Commit | Notes |
 |---|---|---|---|

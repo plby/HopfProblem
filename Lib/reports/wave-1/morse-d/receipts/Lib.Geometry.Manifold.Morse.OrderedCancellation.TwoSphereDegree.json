@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Morse.OrderedCancellation",
-"source": "/home/goblin/hopf-w1-morse-d/Lib/Geometry/Manifold/Morse/OrderedCancellation.lean",
+"source": "~/hopf-w1-morse-d/Lib/Geometry/Manifold/Morse/OrderedCancellation.lean",
 "source_sha256": "2e751042ca98c4350e56e1688ce6f4a2f729c79a118b23d0a803b368d7c9ce4d",
 "units_kept": 83,
 "units_moved": 3,

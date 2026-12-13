@@ -1,7 +1,7 @@
 #!/bin/bash
 cd <worktree>
 L=$T/int4_build.log
-LAKE=/home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake
+LAKE=~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake
 echo "start $(date)" > $L
 echo "head $(git rev-parse --short HEAD)" >> $L
 $LAKE build Lib >> $L 2>&1; echo "lib-exit $?" >> $L

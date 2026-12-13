@@ -1,7 +1,7 @@
 # K3 Stage 6 — progress (mapping-torus translations)
 
-Resume from this file and the branch alone. Brief: `/home/goblin/seats/stage6-algebra-K3/SEAT.md`.
-Ledger (frozen): `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`
+Resume from this file and the branch alone. Brief: `~/seats/stage6-algebra-K3/SEAT.md`.
+Ledger (frozen): `~/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`
 (SHA-256 `8dff6d74…cae3d17a`, verified; amended for N33 only and re-frozen at `52e52ef0…cc45f138`, verified 2026-10-26). Base `f396d684`. Receipt: `ALGEBRA-K3-STAGE6.md` here.
 
 Workflow per boundary: write the recorded declarations, `lake.sh build <module>`, probe all outputs
@@ -11,11 +11,11 @@ append the receipt entry, commit (one boundary per commit).
 
 ## Amendment packet 2026-10-27 (ledger cff9368f…) — complete
 
-Brief: `/home/goblin/seats/stage6-algebra-K3-amend/SEAT.md`. Base `736d89df` (center/native), branch
+Brief: `~/seats/stage6-algebra-K3-amend/SEAT.md`. Base `736d89df` (center/native), branch
 `seat/stage6-algebra-K3-amend`. Frozen: ledger `cff9368f521162089f96dd10b650692c8417f2bf50ba961a50d1bf140c820bbb`,
 textbook `9011272d…e39`, decomposition `12c00f1e…a155a2e` (all verified); GO = "Final GO 2026-10-27" of
 `LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER_REVIEW.md` (§5 = the work list). Source deltas are exactly the
-reviewed scratch overlays `/home/goblin/seats/amend-algebra-K3-review/scratch/overlay-src/` (diff
+reviewed scratch overlays `~/seats/amend-algebra-K3-review/scratch/overlay-src/` (diff
 against HEAD = the restatements + promotion + corollary only).
 
 Plan, one commit per boundary in ledger order (registrations append a section per boundary at the
@@ -53,13 +53,13 @@ All 23 steps done; commit hashes per boundary and all check lines are in the rec
 Next (not this seat): merge by the coordinator; K4 (`base_geometry` → `preciseSlices_of_proper`) and K5
 recertification against the amended K3 types.
 
-Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
+Scratch: `~/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
 from `EnvDump.lean`; prepared Unused files in `unused/`).
 
 ## Review fixes 2026-10-27 (amendment packet) — complete
 
-Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md`. Brief:
-`/home/goblin/seats/briefs/fix-stage6-algebra-K3-amend.md`. One commit per item.
+Review: `~/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md`. Brief:
+`~/seats/briefs/fix-stage6-algebra-K3-amend.md`. One commit per item.
 
 1. F1 — current commit identifiers in receipt and progress table — done `6d61e6de`
 2. F2 — axiom-line totals 7701 (6599 / 971 / 131; 7387 triples) — done `6d659b3b`
@@ -137,8 +137,8 @@ Commits: list `9c849203`, items 1–8 `e0c7308a`, `7b37aa0f`, `3f2f5b73`, `83444
 `1a24ba28`, `4f0db712`, `ee6d6e32`; item 9 is the commit adding the receipt section
 "Review fixes 2026-10-26" (moves, deletions, helper table, "For the ledger", "For the owner", checks).
 
-Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
-Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item.
+Review: `~/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Brief: `~/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item.
 
 1. Finding 3 — six dead public helpers → `Unused/` verbatim — done
 2. Finding 5 — drop the dead imports `AffineQuotient` / `SquareZeroWinding` — done

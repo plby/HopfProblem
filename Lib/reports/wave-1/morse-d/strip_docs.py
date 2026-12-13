@@ -2,11 +2,11 @@
 """Write docstring-free copies of the Lib pieces to $S/stripped/ and verify every moved unit's
 receipt sha256 against the stripped text (verbatimness check)."""
 import re, sys, os, json, hashlib
-S='/home/goblin/.claude/jobs/06995e68/tmp/wave1/morse-d'; sys.path.insert(0,S)
+S='~/.claude/jobs/06995e68/tmp/wave1/morse-d'; sys.path.insert(0,S)
 from plan import PIECES, path_of
 from docstrings_oc import DOCS as D1
 from docstrings_sc import DOCS as D2
-DOCS={**D1,**D2}; ROOT='/home/goblin/hopf-w1-morse-d'
+DOCS={**D1,**D2}; ROOT='~/hopf-w1-morse-d'
 DECL = re.compile(r'^(?:private |protected |noncomputable )*(?:theorem|lemma|def|abbrev|instance|structure) ([^\s:({\[]+)')
 os.makedirs(f'{S}/stripped', exist_ok=True)
 sha=lambda s: hashlib.sha256(s.encode()).hexdigest()

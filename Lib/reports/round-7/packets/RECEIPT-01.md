@@ -1,6 +1,6 @@
 # Round 7 checklist packet 01 — receipt
 
-Worktree `/home/goblin/hopf-r7-p01`, branch `r7/packet-01`, base `9552305f`, Lean v4.33.0,
+Worktree `~/hopf-r7-p01`, branch `r7/packet-01`, base `9552305f`, Lean v4.33.0,
 Mathlib v4.33.0.  Packet: `Lib/reports/round-7/packets/packet-01.md` (59 files).
 
 **54 of the 59 files changed, 5 needed nothing.  No file is left undone.**
@@ -122,7 +122,7 @@ No `sorry`, `axiom`, or `admit` was introduced; no declaration was deleted.
 
 ## Environment diff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
 
 ```
 constants before 21719 after 21719 (keys 21713 21713)

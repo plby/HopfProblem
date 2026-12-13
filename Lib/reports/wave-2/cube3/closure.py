@@ -1,6 +1,6 @@
 import json,sys
 M='Lib.Topology.Dimension.CubeBoundaryThreeCells'
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+D='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
 mod={};uses={}
 for l in open(D):
     r=json.loads(l); mod[r['name']]=r['module']; uses[r['name']]=r.get('uses',[])
@@ -28,5 +28,5 @@ print('direct Lib users:',sorted({m for s in users.values() for m in s}))
 print('direct seeds',len(users))
 print('Hopf users',sorted({m for s in hop.values() for m in s}))
 ranged=lambda n: True
-open('/home/goblin/.claude/jobs/06995e68/tmp/wave2/cube3/need.txt','w').write('\n'.join(sorted(need)))
-open('/home/goblin/.claude/jobs/06995e68/tmp/wave2/cube3/notneed.txt','w').write('\n'.join(sorted(ours-need)))
+open('~/.claude/jobs/06995e68/tmp/wave2/cube3/need.txt','w').write('\n'.join(sorted(need)))
+open('~/.claude/jobs/06995e68/tmp/wave2/cube3/notneed.txt','w').write('\n'.join(sorted(ours-need)))

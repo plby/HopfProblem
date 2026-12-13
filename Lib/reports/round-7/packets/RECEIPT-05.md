@@ -1,6 +1,6 @@
 # Round 7 packet 05 — receipt
 
-Worktree `/home/goblin/hopf-r7-p05`, branch `r7/packet-05`, base `9552305f`
+Worktree `~/hopf-r7-p05`, branch `r7/packet-05`, base `9552305f`
 (Lean v4.33.0, Mathlib v4.33.0).
 
 The packet's four files are large Morse/Whitney/transversality files. The audit
@@ -130,7 +130,7 @@ Per-file builds (each file committed only after its own module went green):
 
 ## Envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
 
 ```
 constants before 21719 after 21719 (keys 21713 21713 )

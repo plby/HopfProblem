@@ -2,7 +2,7 @@
 
 Agent: Claude Opus 5.5 (`claude-opus-5-5`), second agent on this assignment (the first was stopped
 while reading and left no commits). Start 2026-10-01 18:42 CEST, end 2026-10-01 19:21 CEST.
-Worktree `/home/goblin/hopf-w2-cleanstrips`, branch `wave2/cleanstrips`, base `3760f829`.
+Worktree `~/hopf-w2-cleanstrips`, branch `wave2/cleanstrips`, base `3760f829`.
 Commits `446b1e36..` this receipt (`git log --oneline 3760f829..wave2/cleanstrips`).
 
 Judgement entry: `Lib/reports/round-7/judgement/monoliths.md`, verdict C. At the base the module

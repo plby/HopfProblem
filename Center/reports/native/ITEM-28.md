@@ -1,7 +1,7 @@
 # Item 28 — the stalk formula of `X_ℓ → S²` over the regular locus (P9, step (i), parts 1–2); the homology and orientation items assessed (round 11)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
-`/home/goblin/hopf-center`, base of the item `64da09a2` (the promotions receipt).  The other seat
+`~/hopf-center`, base of the item `64da09a2` (the promotions receipt).  The other seat
 works on `center/uct` (`Ext` half of the universal coefficient theorem, `notTransfer` for `ℓ ≠ 0`);
 nothing here touches its files.  Lines added to `Center.lean` and `Center/Proof/AxiomAudit.lean`
 are appended at the end.

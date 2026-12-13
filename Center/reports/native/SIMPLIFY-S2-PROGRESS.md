@@ -1,9 +1,9 @@
 # Progress: circuit-character packet (S2), Stage 6
 
 Branch `seat/stage6-simplify-S2` from `center/native @ a176d42d`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CIRCUIT_CHARACTER_LEDGER.md`, SHA-256
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_CIRCUIT_CHARACTER_LEDGER.md`, SHA-256
 `e99e8f8363af5ecd278323997362910ed0738e3ae18f7854ac21c7ab04d92e41` (verified). Brief:
-`/home/goblin/seats/stage6-simplify-S2/SEAT.md`. Receipt: `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
+`~/seats/stage6-simplify-S2/SEAT.md`. Receipt: `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
 
 Rules for whoever resumes: one node per commit in ledger order N01 … N25; at every boundary the
 focused check of the node, `#print axioms` of its outputs, and

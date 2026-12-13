@@ -1,6 +1,6 @@
 # Wave 1 — `hurewicz2`: `Lib/AlgebraicTopology/Hurewicz/Subdivision.lean` and `CubeChainDecomposition.lean`
 
-Base `lib/integration` at `e669bc93`; branch `wave1/hurewicz2`; worktree `/home/goblin/hopf-w1-hurewicz2`.
+Base `lib/integration` at `e669bc93`; branch `wave1/hurewicz2`; worktree `~/hopf-w1-hurewicz2`.
 Commits: `e669bc93..HEAD, i.e. d8f9ce06 (Subdivision split), 5d7d3afd (CubeChainDecomposition split), abadab33 (three docstring citations), then the receipt commit`. Tooling: `split_module.py` over `dump_head.jsonl` (the base dump), one run per
 piece on the original source (stay set = every constant not in the piece), receipts in
 `Lib/reports/wave-1/hurewicz2/receipts/`; driver, plans, check scripts and build scripts beside them. Lake 5.0.0 of the v4.33.0 toolchain rejects `-j3`

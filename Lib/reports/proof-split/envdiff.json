@@ -1,6 +1,6 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/dump_base.jsonl",
- "after": "/home/goblin/.claude/jobs/06995e68/tmp/dump_split.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/dump_base.jsonl",
+ "after": "~/.claude/jobs/06995e68/tmp/dump_split.jsonl",
  "prefix": "Hopf",
  "constants": [
   19992,

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.GlobalAssembly",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/GlobalAssembly.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/GlobalAssembly.lean",
 "source_sha256": "648e3022e88a240241985879fc72a658538a12ef46d8a917d98a5fb475302ae8",
 "units_kept": 110,
 "units_moved": 286,

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Hurewicz",
-"source": "/home/goblin/hopf-lib-integration/Hopf/Hurewicz.lean",
+"source": "~/hopf-lib-integration/Hopf/Hurewicz.lean",
 "source_sha256": "24416b362a2f82a7210e9a4a9b9865a1bce5c286255558c55f2296c4dd81133d",
 "units_kept": 16,
 "units_moved": 9,

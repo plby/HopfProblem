@@ -1,7 +1,7 @@
 # CAP-1 — the toric cusp cap `N₀` and `toricCuspData : CuspData` (placeholder P3b discharged)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/cap`, worktree
-`/home/goblin/hopf-cap`, base `center/native@ceab7edb`, merged `center/native@8fd49882` (the three
+`~/hopf-cap`, base `center/native@ceab7edb`, merged `center/native@8fd49882` (the three
 Lemma 2.6 fields of `CuspData`).  Everything under `Center/Native/ToricCap/` is proved; the
 sub-register `Center/Native/ToricCap/PLACEHOLDERS.md` is empty.
 
@@ -106,7 +106,7 @@ All fields of `CuspData` are supplied, including the Lemma 2.6 fields `pathConne
   within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` anywhere.
 * `grep -rn "sorry\|axiom \|opaque \|native_decide" Center/Native/ToricCap/` → empty.
 * Isolation greps (`import Hopf` in `Center`; `import Shared|Hopf|Center|W4W1` in `Lib/*.lean`) → empty.
-* The shared package checkout `/home/goblin/hopf/.lake/packages` unchanged (the wrapper checks).
+* The shared package checkout `~/hopf/.lake/packages` unchanged (the wrapper checks).
 
 ## Not done
 

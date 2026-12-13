@@ -1,6 +1,6 @@
 # Round 7 checklist packet 09 — receipt
 
-Worktree `/home/goblin/hopf-r7-p09`, branch `r7/packet-09`, base `9552305f`, Lean v4.33.0.
+Worktree `~/hopf-r7-p09`, branch `r7/packet-09`, base `9552305f`, Lean v4.33.0.
 All 34 files of `packet-09.md` are done; one commit per file, in the order listed below.
 
 ## Summary per work item
@@ -68,7 +68,7 @@ lake build Lib.AxiomAudit                      → Build completed successfully 
 
 ## envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json`
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json`
 
 ```
 constants before 21719 after 21719 (keys 21713 21713)

@@ -1,6 +1,6 @@
 # K5 Stage 6 — progress
 
-Brief: `/home/goblin/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `824c58cd…4ef85` (re-freeze 2026-10-27 vs amended K4; boundaries up to B02 built against `bc0fed01…7132`, no implemented boundary affected). Base `7c957af8`.
+Brief: `~/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `824c58cd…4ef85` (re-freeze 2026-10-27 vs amended K4; boundaries up to B02 built against `bc0fed01…7132`, no implemented boundary affected). Base `7c957af8`.
 Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Done
@@ -97,5 +97,5 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 ## How to resume
 
 Build: `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
-/home/goblin/seats/stage6-algebra-K5-4/lake.sh build <module>` (fourth seat's wrapper). Register each new module in `Lib.lean`
+~/seats/stage6-algebra-K5-4/lake.sh build <module>` (fourth seat's wrapper). Register each new module in `Lib.lean`
 / `Center.lean` and append its outputs to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`.

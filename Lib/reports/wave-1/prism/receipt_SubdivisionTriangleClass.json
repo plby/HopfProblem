@@ -1,6 +1,6 @@
 {
 "module": "Lib.AlgebraicTopology.Hurewicz.PrismOperator",
-"source": "/home/goblin/hopf-w1-prism/Lib/AlgebraicTopology/Hurewicz/PrismOperator.lean",
+"source": "~/hopf-w1-prism/Lib/AlgebraicTopology/Hurewicz/PrismOperator.lean",
 "source_sha256": "1c900bf8efc225d02039436f3b45d0abcd23062ad63e5316e357b9db64b60a27",
 "units_kept": 418,
 "units_moved": 37,

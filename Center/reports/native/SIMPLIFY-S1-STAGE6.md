@@ -1,14 +1,14 @@
 # S1 — Stage 6 receipt: cone points by the Wang sequence
 
 Model: Claude Opus 5.5 (effort high) for N03 onward; N01–N02 by the previous agent of this seat.
-Worktree `/home/goblin/hopf-stage6-simplify-S1`, branch `seat/stage6-simplify-S1`.
+Worktree `~/hopf-stage6-simplify-S1`, branch `seat/stage6-simplify-S1`.
 
 Verified before editing (fresh agent, 2026-10-22): `git rev-parse HEAD` = `00b537d5`
 (`00b537d56bab96b9e4296dd2797f50a108b97484`, the N02 commit), `git merge-base HEAD center/native`
 = `62194e219deeffad10e0cfeda9fb4e58e48cec73` (the brief's base head); `sha256sum` of the ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md` =
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md` =
 `dda517b6876f5913f017cebe318b71362b81b9b71142c8a0cdcd9a90fbe6efd5` (the reviewed hash).
-Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-simplify-S1/lake.sh` only.
+Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-simplify-S1/lake.sh` only.
 
 Signature conformance: for every boundary a scratch probe states each recorded signature as
 `example : ∀ <recorded binders>, <recorded type> := @<name>` in the recorded namespace and shared
@@ -273,7 +273,7 @@ namespace is present). Hence, per the supplier ruling, these boundaries are not 
 
 ## Final checks (at the N13 commit plus this receipt)
 
-All through `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+All through `~/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
 
 - `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9857 jobs).`
 - `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9594 jobs).`
@@ -292,7 +292,7 @@ All through `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env tri
 
 ## Review fixes (2026-10-22)
 
-Review: `/home/goblin/s6-notes/review/stage6-simplify-S1-FABLE-REVIEW.md` (verdict MERGEABLE WITH
+Review: `~/s6-notes/review/stage6-simplify-S1-FABLE-REVIEW.md` (verdict MERGEABLE WITH
 FIXES). Findings 1, 2, 3, 5, 6 addressed; 4 and 7–10 need no change in Lean. Model: Claude
 Opus 5.5 (fix agent, finishing an interrupted predecessor's uncommitted edits). Commit `dfaaef5d`
 (code) plus the commit carrying this section.
@@ -375,7 +375,7 @@ Owner decision B1 ("just move, for now"): the eleven declarations retired by the
 (SHA-256 `6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b`, verified at start and
 end; GO in the last section of `CENTER_NATIVE_CONE_POINTS_WANG_LEDGER_REVIEW.md`) are moved
 verbatim out of `Lib` into `Unused`, following the Stage-6 instruction table of
-`/home/goblin/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`. Branch
+`~/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`. Branch
 `seat/move-simplify-S1-retire` from `center/native @ 792736b3`. Commits `46629e3f` (LatticeTorus),
 `ffb0fa1a` (CyclicIntegralAlgebra) and the commit of this section.
 
@@ -431,7 +431,7 @@ Printed: `kernelAutomorphism`, `kernelAutomorphism_val` → `[propext, Quot.soun
 
 ### Environment diff
 
-Probe (scratch, `/home/goblin/.claude/jobs/06995e68/tmp/move-S1/envdiff2-{lib,unused}.lean`): for
+Probe (scratch, `~/.claude/jobs/06995e68/tmp/move-S1/envdiff2-{lib,unused}.lean`): for
 each of the eleven names, the defining module, universe parameters, `Expr.hash` of type and (when
 loaded) value, and `collectAxioms`. Before = importing the two Lib modules at `792736b3`; after =
 importing the two Unused modules at the move head; plus importing the two Lib modules at the move
@@ -494,7 +494,7 @@ module the Unused file was written, the Lib text deleted, and then both built.
 
 ## Continuation: seat `stage6-simplify-S1-2` (2026-11-08)
 
-Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-simplify-S1-2`, branch
+Model: Claude Opus 5.5 (effort high). Worktree `~/hopf-stage6-simplify-S1-2`, branch
 `seat/stage6-simplify-S1-2`, from `seat/stage6-cone-sheaf-naturality @ c0242c33` (whose base is
 `center/native @ a3544ccf`).
 
@@ -598,7 +598,7 @@ are proved; the bodies' data are verbatim.
 
 Every signature of the eighteen cone-points mirror records was elaborated, in that record's own
 `open`/namespace header, as `example : ∀ <binders>, <type> := @<name>` against the declarations of
-this file (`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/cpmirror.lean`, generated
+this file (`~/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/cpmirror.lean`, generated
 by `mkcpprobe.py`; 42 checks, exit 0). Each mirror record is therefore realised by the same-named
 declaration with the same statement:
 
@@ -630,7 +630,7 @@ homotopy of slices (`sliceHomotopy`).
 
 ### Final checks (seat `stage6-simplify-S1-2`, at the N19 commit)
 
-All through `/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple exported.
+All through `~/seats/stage6-simplify-S1-2/lake.sh` with the git env triple exported.
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — exit 0,
   `Build completed successfully (10222 jobs).`; 10284 `#print axioms` lists in the build output,

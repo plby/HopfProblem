@@ -8,7 +8,7 @@ reviewed by Fable reviewers (`Lib/reviews/REVIEW-WAVES.md`: nothing unsound) and
 rerouted to the pieces from the dump's `uses`, facade docstrings kept as directory `README.md`s, envdiff 0/0/0; reviewed:
 `Lib/reports/facades/RECEIPT.md` §8 correction — the merge `b25f3507` is the verified unit, 12 of the 24 per-facade
 commits do not build on their own). The Shared/Center split was reviewed
-(`/home/goblin/.claude/jobs/06995e68/tmp/review-center/REVIEW.md`, findings fixed in merge of `fix/center-review`;
+(`~/.claude/jobs/06995e68/tmp/review-center/REVIEW.md`, findings fixed in merge of `fix/center-review`;
 corrections section in the center-proof receipt). Chain green (9,465 jobs), 3,881 probes within the three standard
 axioms (Lib 3,785, Shared 53, Center 9, Unused 34; the Hopf DegreeSix declarations are probed nowhere), census 123.
 Known for the rebase: 21 `W4W1` files and `W4-W1-Solution.lean` import `Hopf.Proof.*` on `center-solution`

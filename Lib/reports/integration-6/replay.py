@@ -2,8 +2,8 @@
 """Replay the Lib/ + Lib.lean history of center-solution onto lib/integration, one commit per commit."""
 import os, subprocess, sys
 
-WT = "/home/goblin/hopf-lib-integration"
-JOB = "/home/goblin/.claude/jobs/06995e68/tmp"
+WT = "~/hopf-lib-integration"
+JOB = "~/.claude/jobs/06995e68/tmp"
 COMMITS = f"{JOB}/int6_commits.txt"
 CLASS = f"{JOB}/int6_class.txt"
 OUT = f"{JOB}/int6-replay"

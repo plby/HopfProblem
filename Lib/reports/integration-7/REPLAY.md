@@ -1,7 +1,7 @@
 # Integration 7 — `center-solution` `bcf711d6..8ea19482` (`Lib`, `Lib.lean`) onto `lib/integration`
 
 Run by Claude Opus 5.5 (model ID `claude-opus-5-5`), as a subagent of this seat; start 2026-10-01
-20:48 UTC, end 2026-10-01 21:22 UTC (this receipt's commit). Worktree `/home/goblin/hopf-int7`,
+20:48 UTC, end 2026-10-01 21:22 UTC (this receipt's commit). Worktree `~/hopf-int7`,
 branch `int7/replay`, base `8ff8d81e` (= `lib/integration`). Source pinned at `8ea19482`.
 
 Range: `git rev-list --reverse bcf711d6..8ea19482 -- Lib Lib.lean` = 51 commits, one author

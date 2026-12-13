@@ -2,10 +2,10 @@
 
 Branch `seat/stage6-cf2-collapse-formula` from `center/native` @
 `05eeac1d5a0ab8077aa819de467176f308cffcf5`. Frozen ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md`, sha256
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md`, sha256
 `5ae7d7149f9ff5293038823edc70e2f1fdea1e1df7e155497c4973822051e03b`. The hash was verified at the
 start and is unchanged at the end. Toolchain: Lean v4.33.0. Every Lake call went through
-`/home/goblin/seats/stage6-cf2-collapse-formula/lake.sh`, under `taskset -c 0-7` and the
+`~/seats/stage6-cf2-collapse-formula/lake.sh`, under `taskset -c 0-7` and the
 `safe.directory` environment.
 
 The ledger's 44 `Geometry.Toric.A2` inputs are consumed as recorded (ruling (f)). Each boundary
@@ -122,7 +122,7 @@ None. No node returned to Stage 5 or Stages 1–3, and no supplier wait.
 
 ## Review fixes (2026-10-23, Claude Fable 5.1, effort high)
 
-Findings of `/home/goblin/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md`
+Findings of `~/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES). No recorded signature changed. F1 (three clashes with S3 in
 `IntegralSpecialization.lean`) is left to integration as the review prescribes; §6 awaits the
 owner.
@@ -172,13 +172,13 @@ owner.
 - **Repository rules:**
   - nothing was pushed or merged;
   - `SEAT.md` is not committed;
-  - scratch files live only under `/home/goblin/.claude/jobs/06995e68/tmp/cf2/`.
+  - scratch files live only under `~/.claude/jobs/06995e68/tmp/cf2/`.
 - **Agent:** Claude Opus 5.5, effort high (N12–N15 and the final checks in this run; N05–N11 in
   the preceding context of the same seat).
 
 ## Integration and review fixes (2026-10-23, integration seat, Claude Opus 5.5, effort high)
 
-Brief `/home/goblin/seats/briefs/integrate-stage6-cf2.md`. Ledger sha256 re-verified
+Brief `~/seats/briefs/integrate-stage6-cf2.md`. Ledger sha256 re-verified
 (`5ae7d714…51e03b`).
 
 ### Step 1 + 2: merge of center/native `991a9365` and F1 (one combined commit)
@@ -443,8 +443,8 @@ ledger §3.
 ### Integration review fixes (2026-10-23)
 
 Fix seat, Claude Opus 5.5 (`claude-opus-5-5`), effort low; brief
-`/home/goblin/seats/briefs/fix-integrate-stage6-cf2.md`; review
-`/home/goblin/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 go to the
+`~/seats/briefs/fix-integrate-stage6-cf2.md`; review
+`~/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 go to the
 owner/ledger, not done here). Commits: progress section `be58616d`, F1 `27cebc56`, F2 `307bf1d3`,
 this receipt the next commit.
 
@@ -527,10 +527,10 @@ Coordinator ruling for F2, verbatim:
 ## Cleanup moves (2026-10-23)
 
 Stage-6 seat, Claude Opus 5.5 (`claude-opus-5-5`), effort high; brief
-`/home/goblin/seats/briefs/move-inward-push-cf2.md`; spec: the frozen 2026-10-23 amendments of the
+`~/seats/briefs/move-inward-push-cf2.md`; spec: the frozen 2026-10-23 amendments of the
 S3 ledger `CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md` (SHA-256 `8b19f4ee…a929`) and the CF2 ledger
 `CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md` (SHA-256 `7805b51e…83ea`), both re-verified at start
-and end, and the amendment receipt `/home/goblin/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md`.
+and end, and the amendment receipt `~/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md`.
 Branch `seat/move-inward-push-cf2` from center/native `2943a052`. Commits: progress `97eb9531`,
 imports `c64f49f1`, N08 `ccc927a6`, N10 `2eec1497`, Unused CollapseFormula `e72b47c3`, Unused
 NativeCollapseFormula `00e2bf7f`, this receipt the next commit. Every moved declaration is

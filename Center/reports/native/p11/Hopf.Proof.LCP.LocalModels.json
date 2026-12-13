@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.LocalModels",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/LocalModels.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/LocalModels.lean",
 "source_sha256": "6eea7ab23a2382fc4f7880fdda38dfa89e1bf5774ac1b81fbc53fc3e3fca7526",
 "units_kept": 206,
 "units_moved": 790,

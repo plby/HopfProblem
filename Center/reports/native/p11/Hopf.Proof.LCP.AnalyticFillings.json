@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.AnalyticFillings",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/AnalyticFillings.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/AnalyticFillings.lean",
 "source_sha256": "f7c8139c6820c96047f493861a732000a8a2e03eb75a2627e0dc8ead7a5c0500",
 "units_kept": 53,
 "units_moved": 1013,

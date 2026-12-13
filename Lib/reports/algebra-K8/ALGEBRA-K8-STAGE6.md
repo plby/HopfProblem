@@ -1,7 +1,7 @@
 # K8 theta recognition — Stage 6 receipt
 
 Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K8`, worktree
-`/home/goblin/hopf-stage6-algebra-K8`.
+`~/hopf-stage6-algebra-K8`.
 
 ## Inputs verified before editing
 
@@ -186,7 +186,7 @@ scratch work on disjoint nodes, with every commit built and made by the seat its
 
 ## Zero-context review 2026-10-29 — notes for the ledger (coordinator)
 
-The review `/home/goblin/s6-notes/review/stage6-algebra-K8-FABLE-REVIEW.md` returned MERGEABLE with two low,
+The review `~/s6-notes/review/stage6-algebra-K8-FABLE-REVIEW.md` returned MERGEABLE with two low,
 optional items deferred to the K8 amendment: a duplicated private `odd 0 T = 0` lemma (`Modular.lean:91`
 vs `Product.lean:420`); an unused binder `_hC` in the private `norm_cauchyCoeff_le` (`Osgood.lean:33`). Ledger
 items it confirms: record `Lib/Analysis/Complex/Osgood.lean` as a FREE supplier (Osgood's lemma — absent from
@@ -202,7 +202,7 @@ identification replaces it); (3) cite Mathlib's cotangent series instead of P008
 ## Amendment packet 2026-10-29
 
 Branch `seat/stage6-algebra-K8-amend` from 75971594. Brief
-`/home/goblin/seats/briefs/stage6-algebra-K8-amend.md`; inputs verified before editing: K8 ledger
+`~/seats/briefs/stage6-algebra-K8-amend.md`; inputs verified before editing: K8 ledger
 SHA-256 16b3131d2b023237310146266cb4cd69fb3e9f28eb39e24a9b2d3f5b277625fd, textbook e5dbaf55…,
 decomposition 7f34c09a…, C3 ledger ae97084d6f366ea8e6fd71e27c2c34bd0e2dead8d4a6d3b843a329c1cede23d5.
 Worklist: the brief's items in the order of the author receipt `ALGEBRA_K8_REVIEW_AMENDMENT_RECEIPT.md`.
@@ -307,7 +307,7 @@ Model: Claude Opus 5.5 (reasoning effort low).
 
 ## Zero-context review 2026-10-29 of the amendment packet — notes (coordinator)
 
-`/home/goblin/s6-notes/review/stage6-algebra-K8-amend-FABLE-REVIEW.md`: MERGEABLE, no blocking finding; five
+`~/s6-notes/review/stage6-algebra-K8-amend-FABLE-REVIEW.md`: MERGEABLE, no blocking finding; five
 optional hygiene items deferred to the next K8 pass: private `inv_im_pos` (`Modular.lean:52`) dead after the
 `hT` drop; dead `have hreg` in `weierstrass_rows` (`WeierstrassDegeneration.lean:256`); dead `have hxL/hxl` in
 the private `unitWeierstrass_periodic` (`ThetaRecognition.lean:1674–1680`, its `hx` then droppable); `have
@@ -320,7 +320,7 @@ amendment, −15 lines; N32 could use `nativeDerivativeRatio` directly.
 ## Hygiene packet 2026-10-30
 
 Seat `seat/stage6-algebra-K8-hygiene`, base `7effc956`. Brief
-`/home/goblin/seats/briefs/stage6-algebra-K8-hygiene.md`. Contract: ledger SHA-256 `215b6988…eccb`
+`~/seats/briefs/stage6-algebra-K8-hygiene.md`. Contract: ledger SHA-256 `215b6988…eccb`
 (verified at start; textbook `a61d3ddc…`, decomposition `6baebb95…`, GO "Re-freeze of the 2026-10-30
 hygiene amendment"), worklist the author receipt `ALGEBRA_K8_HYGIENE_AMENDMENT_RECEIPT.md` §4 and the
 GO's §3. The prepared patch (`299e188d…`) was checked (`git apply --check` passes) and its hunks were

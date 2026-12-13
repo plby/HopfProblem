@@ -7,7 +7,7 @@ auxiliaries realized in X mapped to their parent constant.
 """
 import json, re, sys, collections
 from graph import Graph, modname
-D = '/home/goblin/.claude/jobs/06995e68/tmp/facades'
+D = '~/.claude/jobs/06995e68/tmp/facades'
 g = Graph()
 FAC = [l.strip() for l in open(D + '/real.txt') if l.strip()]
 FACS = set(FAC)
@@ -37,7 +37,7 @@ def used_modules(X):
 def textual_uses(X):
     p = g.files.get(X)
     if not p: return set()
-    s = open('/home/goblin/hopf-facades/' + p, encoding='utf-8').read()
+    s = open('~/hopf-facades/' + p, encoding='utf-8').read()
     out = set()
     names = re.findall(r'^#(?:print axioms|check)\s+(\S+)', s, re.M) + re.findall(r'^example\s*:=\s*@([^\s.{]+(?:\.[^\s.{]+)*)', s, re.M)
     for n in names:
@@ -58,8 +58,8 @@ reason = collections.defaultdict(dict)      # consumer -> {module: 'use'|'reexpo
 import os as _os
 PIECES = {}
 for f in FAC:
-    d = '/home/goblin/hopf-facades/' + f.replace('.', '/')
-    PIECES[f] = sorted(_os.path.relpath(_os.path.join(dp, x), '/home/goblin/hopf-facades')[:-5].replace('/', '.')
+    d = '~/hopf-facades/' + f.replace('.', '/')
+    PIECES[f] = sorted(_os.path.relpath(_os.path.join(dp, x), '~/hopf-facades')[:-5].replace('/', '.')
                        for dp, _, fs in _os.walk(d) for x in fs if x.endswith('.lean'))
 for f in FAC:
     for p in PIECES[f]: new_extra['Lib'][p] = False

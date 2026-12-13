@@ -1,10 +1,10 @@
 # K11 Stage 6 — progress
 
 Seat `stage6-algebra-K11` (Claude Opus 5.5, effort high), branch `seat/stage6-algebra-K11`, base `83efa811`.
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONIFOLD_EDGE_LEDGER.md`,
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONIFOLD_EDGE_LEDGER.md`,
 SHA-256 `5bd80ca636326dde0e40827195d2fb94e6e104fa355afbd0d8ef02621b1e2c68` (verified 2026-11-09).
 Signature transcript (exact Lean of all 242 records):
-`/home/goblin/seats/align-algebra-K11-2/scratch/restoration-n32l/ConifoldEdge_InterfaceCheck_SOURCE.md`
+`~/seats/align-algebra-K11-2/scratch/restoration-n32l/ConifoldEdge_InterfaceCheck_SOURCE.md`
 (plus the two `*_SOURCE.md` component transcripts next to it).
 
 ## Done
@@ -73,8 +73,8 @@ Signature transcript (exact Lean of all 242 records):
 
 ## Completion after the zero-context review (2026-11-15)
 
-Brief `/home/goblin/seats/briefs/stage6-algebra-K11-completion.md`, review
-`/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` (fixes F1–F11). Done:
+Brief `~/seats/briefs/stage6-algebra-K11-completion.md`, review
+`~/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` (fixes F1–F11). Done:
 - F1: the three N03f outputs with `[FiniteDimensional ℂ E]` — commit 8d83bbb8e.
 - F8: named instances `twoChartOverlap_nonempty`, `unitVector_compactSpace` (the only anonymous
   instances in files this branch adds or changes) — commit 151304402.
@@ -95,11 +95,11 @@ in the generated `open` lines (`sed -i 's/ConifoldEdgeInterfaceCheck\.//g'`).
 
 ## Tools (seat scratch, not in the repo)
 
-- `SRCFILES=<prod files> python3 /home/goblin/seats/stage6-algebra-K11/scratch/mkcheck2.py OUT.lean
+- `SRCFILES=<prod files> python3 ~/seats/stage6-algebra-K11/scratch/mkcheck2.py OUT.lean
   IMPORTS OPENS IDS…` generates the signature comparison file for a boundary (examples in the
-  production namespaces); compile it with `/home/goblin/seats/stage6-algebra-K11/lean.sh` (no
+  production namespaces); compile it with `~/seats/stage6-algebra-K11/lean.sh` (no
   errors = pass). `scratch/outputs.py Bnn` prints the promised outputs of a boundary.
-- `/home/goblin/seats/stage6-algebra-K11/scratch/audit.py AUDITFILE MODULE NAMES…` appends the
+- `~/seats/stage6-algebra-K11/scratch/audit.py AUDITFILE MODULE NAMES…` appends the
   axiom probes and writes `scratch/ax.lean` for a quick `#print axioms` run.
 
 ## Blocked / returned

@@ -1,6 +1,6 @@
 {
 "module": "Lib.AlgebraicTopology.Hurewicz.Subdivision",
-"source": "/home/goblin/hopf-w1-hurewicz2/Lib/AlgebraicTopology/Hurewicz/Subdivision.lean",
+"source": "~/hopf-w1-hurewicz2/Lib/AlgebraicTopology/Hurewicz/Subdivision.lean",
 "source_sha256": "51c844bd61a7ae926b51148538ddd87723bde8bb3092e2e735ba36ff122c4db7",
 "units_kept": 176,
 "units_moved": 52,

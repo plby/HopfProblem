@@ -1,11 +1,11 @@
 # Progress — Stage 6, Noether complement assembly (algebra lane K4)
 
-Brief: `/home/goblin/seats/stage6-algebra-K4/SEAT.md`. Ledger SHA-256 `e254a233…` (original), amended
+Brief: `~/seats/stage6-algebra-K4/SEAT.md`. Ledger SHA-256 `e254a233…` (original), amended
 `8f816ce3…` (2026-10-27) verified. Receipt: `ALGEBRA-K4-STAGE6.md` (this directory). Supplier
 certification: `SUPPLIER-SIGNATURES.md` (675/675 match at `736d89df`),
 `SUPPLIER-SIGNATURES-2026-10-27.md` (361/361 at 8cf64083).
 
-Resume recipe for a fresh agent: scratch tooling lives in `/home/goblin/seats/stage6-algebra-K4/scratch/`
+Resume recipe for a fresh agent: scratch tooling lives in `~/seats/stage6-algebra-K4/scratch/`
 (`extract.py` splits the ledger into `nodes/Nxx.md`; `boundary-outputs.json` = section-3 inventories;
 `missing.json` = K4-owned names not present at base; `audit.py Bxx Lib|Center <modules>` appends the
 axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
@@ -78,9 +78,9 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 
 ## Amendment 2026-10-27 (ledger 8f816ce3…) and review fixes — fix seat
 
-Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
+Brief `~/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 `8f816ce3c11c121f3b656a95f2775fdeee82e5ec0323f33b0e0645c54a3b0719` verified; merge head `fc8e6791`
-(center/native `7c957af8` merged). Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-K4/`
+(center/native `7c957af8` merged). Scratch `~/.claude/jobs/06995e68/tmp/fix-K4/`
 (`nodes/` = ledger split per record). One commit per item; the receipt section is written in item 10.
 
 | Item | What | Commit |

@@ -48,7 +48,7 @@ for p in plan['pieces']:
             if q != p['name']: f.write(n + '\n')
     move = f"{S}/tmp/move_{p['name']}.lean"; keep = f"{S}/tmp/keep_{p['name']}.lean"
     rec = f"{S}/receipts/{plan['stem']}_{p['name']}.json"
-    cmd = ['python3', '/home/goblin/lean-agent-ide/tools/split_module.py', '--dump', dump, '--module', module,
+    cmd = ['python3', '~/lean-agent-ide/tools/split_module.py', '--dump', dump, '--module', module,
            '--source', source, '--stay', stayf, '--keep-out', keep, '--move-out', move, '--receipt', rec]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:

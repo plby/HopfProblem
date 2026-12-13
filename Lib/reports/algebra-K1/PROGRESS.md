@@ -1,6 +1,6 @@
 # K1 Stage 6 — progress
 
-Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md`
+Ledger `~/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md`
 (SHA-256 `ee2061ea…4365`, verified), base `center/native` @ `304a1391`.
 Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, supplier signatures).
 
@@ -47,13 +47,13 @@ universe and variable lines per node), supply proofs, register the module in `Li
 (resp. `Center.lean`), append `#check @`/`#print axioms` probes of the §3 output list to
 `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`), `lake.sh build <module>`,
 `#print axioms` of all outputs, commit, update this file and the receipt.
-Scratch tools (not committed) in `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
+Scratch tools (not committed) in `~/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
 (extracted signatures), `out_Bxx.txt` (§3 output lists), `check_sig.py Nxx,… file` (containment
 check), `register.py Bxx module lib|center`, `axcheck.sh Bxx`, `finish.py`, `commit.sh`.
 
 ## Amendment packet 2026-10-26
 
-Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+Ledger `~/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
 `8239aa08e4eeacd0bc3cd773e645d124c86b4f16c7503ae328f24c9417f541e4` (verified; textbook `bea125f8…`,
 decomposition `6e7c65de…` verified), base `center/native` @ `dda1dd64`, branch
 `seat/stage6-algebra-K1-amend`. Packet: amendment receipt §"Stage-6 re-implementation list"
@@ -83,10 +83,10 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 
 ## Review fixes (amendment packet) 2026-10-26 — complete
 
-Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
-`/home/goblin/s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Start
+Brief `~/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
+`~/s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Start
 head `0762cabc`. One commit per item, in order. Scratch:
-`/home/goblin/.claude/jobs/06995e68/tmp/fix-K1-amend/`.
+`~/.claude/jobs/06995e68/tmp/fix-K1-amend/`.
 
 - [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line). — `60c7d506`.
 - [done] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module. — `aa630aea`.
@@ -101,8 +101,8 @@ Next: coordinator's merge; ledger/owner items (M1 ledger half, M2, L6, L7, §6) 
 
 ## Amendment packet 2 2026-10-27
 
-Brief `/home/goblin/seats/briefs/stage6-algebra-K1-amend-2.md`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+Brief `~/seats/briefs/stage6-algebra-K1-amend-2.md`. Ledger
+`~/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
 `f45b007b7035f171dfe502d9390e8bc728c7889b690f9ac56e40dce5ba646e8e` (verified; textbook `6394eb56…`,
 decomposition `076fe83b…` verified; GO = review §"Final GO 2026-10-27"). Base `center/native` @
 `736d89df`, branch `seat/stage6-algebra-K1-amend-2`. Packet: amendment receipt
@@ -110,7 +110,7 @@ decomposition `076fe83b…` verified; GO = review §"Final GO 2026-10-27"). Base
 N04 move to Unused; N29 `CentralQuotient` abbrev + `instGroupCentralQuotient`, four restated
 statements, no normality installation; N33 three block contracts without
 `[Module.Free ℤ K] [Module.Finite ℤ K]`; N30–N32, N34, N47 re-elaborate only.
-Scratch `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1-amend-2/`: `mkdump.py` (environment
+Scratch `~/.claude/jobs/06995e68/tmp/algebra-K1-amend-2/`: `mkdump.py` (environment
 dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X.lean`),
 `dump-base.txt` (pp.all dump at `736d89df`), `axcheck.py <build log>`, `QuotientsTry.lean` (N29 draft).
 

@@ -1,6 +1,6 @@
 # Round 7 checklist packet 04 — receipt
 
-Worktree `/home/goblin/hopf-r7-p04`, branch `r7/packet-04`, base `9552305f`,
+Worktree `~/hopf-r7-p04`, branch `r7/packet-04`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.  All 18 files of the packet were worked; each was built green
 on its own and committed alone.
 
@@ -242,7 +242,7 @@ output is exactly
 ## Environment diff
 
 ```
-python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json
+python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json
 constants before 21719 after 21720 (keys 21713 21714)
 lost 249 added 250 of which source declarations: 0 0
 names with changed type 249 of which source: 129

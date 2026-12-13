@@ -5,8 +5,8 @@ universe annotations, a `universe u` line, an explicit `(C := AbelianSheaf Y)`, 
 word; nothing deleted, no hypothesis added, merge preserved the lifts), but the receipt gets the
 mechanism of chokepoint 8 wrong and several counts in §3 are off.
 
-Reviewer: r8-pins. Sources: `/home/goblin/hopf-lib-audit` (base `4e15a034`, tip `5ad9ec3c^2`,
-merge `5ad9ec3c`, head `39f1d12b`); four scratch elaborations in `/home/goblin/hopf-lib-integration`
+Reviewer: r8-pins. Sources: `~/hopf-lib-audit` (base `4e15a034`, tip `5ad9ec3c^2`,
+merge `5ad9ec3c`, head `39f1d12b`); four scratch elaborations in `~/hopf-lib-integration`
 (files under `review-pass/r8-pins/Scratch{1,2,3,4}.lean`).
 
 ## Findings

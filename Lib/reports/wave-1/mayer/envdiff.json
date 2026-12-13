@@ -1,6 +1,6 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl",
- "after": "/home/goblin/.claude/jobs/06995e68/tmp/wave1/mayer/dump_after.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl",
+ "after": "~/.claude/jobs/06995e68/tmp/wave1/mayer/dump_after.jsonl",
  "prefix": "",
  "constants": [
   38248,

@@ -1,5 +1,5 @@
 import json,collections
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+D='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
 MOD='Lib.Geometry.Manifold.Whitney.RankThreeModel'
 rows=[json.loads(l) for l in open(D)]
 mine={r['name']:r for r in rows if r['module']==MOD}

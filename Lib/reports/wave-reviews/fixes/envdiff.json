@@ -1,6 +1,6 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl",
- "after": "/home/goblin/.claude/jobs/06995e68/tmp/fix-waves/dump_after.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl",
+ "after": "~/.claude/jobs/06995e68/tmp/fix-waves/dump_after.jsonl",
  "prefix": "",
  "constants": [
   38373,

@@ -1,7 +1,7 @@
 # Receipt 2 — the torus exterior-power action promoted out of the frozen tree (2026-10-14)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`), branch `center/native`, worktree
-`/home/goblin/hopf-center`.  Owner's decision (coordinator, 2026-10-14): the exterior-power action
+`~/hopf-center`.  Owner's decision (coordinator, 2026-10-14): the exterior-power action
 formula on the homology of the four-torus is textbook material (the homology of a torus as an exterior
 algebra, functorial in the lattice map) and moves verbatim to `Lib/`, names unchanged, importers in
 `Hopf/` rerouted — the same sanctioned reason to touch the frozen tree as ITEM-1 (material the native

@@ -1,6 +1,6 @@
 # Round 8 — seat `moved` (packet `round-7/judgement/moved-verbatim.md`)
 
-Worktree `/home/goblin/hopf-r8-moved`, branch `r8/moved`, base `4e15a034`.
+Worktree `~/hopf-r8-moved`, branch `r8/moved`, base `4e15a034`.
 Seven files whose docstrings said "moved verbatim" from `Hopf/`, graded C (not D).
 
 ## Per item

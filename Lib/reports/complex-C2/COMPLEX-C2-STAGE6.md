@@ -3,12 +3,12 @@
 Models: Claude Opus 5.5, effort high (this seat for C2-N05 … C2-N30; N01–N04 by the earlier seat
 agent recorded in `PROGRESS.md`). Date: 2026-10-22.
 
-Worktree `/home/goblin/hopf-stage6-complex-C2`, branch `seat/stage6-complex-C2`. Base: merge-base
+Worktree `~/hopf-stage6-complex-C2`, branch `seat/stage6-complex-C2`. Base: merge-base
 with `center/native` = `a176d42d`; head at the start of this seat's run `8a153814` (C2-N04);
 head at the end of the packet `210c9578` (C2-N30). Ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`, SHA-256
+`~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`, SHA-256
 `c3d07f34e188868c2c6021ecfe19f7f2875b6814cdcf5d3b855757d78b4f8604` (frozen). Toolchain Lean
-v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C2/lake.sh` with `taskset -c 0-7`.
+v4.33.0, Lake 5, through `~/seats/stage6-complex-C2/lake.sh` with `taskset -c 0-7`.
 Proof notes per boundary: `PROGRESS.md` (Done section) next to this file.
 
 ## Boundaries
@@ -231,7 +231,7 @@ all within the allowed set. N26: 12 of 13 recorded outputs (see Returns).
 ## Review fixes (2026-10-22)
 
 Model: Claude Opus 5.5 (fresh fix agent). Review:
-`/home/goblin/s6-notes/review/stage6-complex-C2-FABLE-REVIEW.md` (final, 24 findings), verdict
+`~/s6-notes/review/stage6-complex-C2-FABLE-REVIEW.md` (final, 24 findings), verdict
 MERGEABLE WITH FIXES; §5 lists 1, 3, 4, 5, 7, 9, 10 (the three FREE helpers out of the CHARGED
 file), 23 as required before merge. Base for `git diff --check`: `8fff3645`. Ledger unchanged
 (SHA-256 `c3d07f34…b8604` re-verified); no recorded signature, destination, visibility or import
@@ -311,7 +311,7 @@ Standard checks on `53466a45`:
 
 Model: Claude Opus 5.5 (fresh Stage-6 seat `exchange-complex-C2`). Branch `seat/exchange-complex-C2`
 from `center/native @ 991a9365`. Frozen amended ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`, SHA-256
+`~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`, SHA-256
 `bcd4463a40dd24bb434f5d1d88dddf861407d7deded212995793c470d4d6466b` (verified at start and at the
 end; textbook `70eebb2b…`, decomposition `534f1323…` likewise). Plan: ledger §5, boundaries
 A → E. Progress file: `Lib/reports/complex-C2/COMPLEX-C2-EXCHANGE-PROGRESS.md`. No RETURN.
@@ -406,7 +406,7 @@ probes were removed; probes for all new names were added.
 
 ### §4 aggregate elaboration re-run
 
-Generator `/home/goblin/seats/exchange-complex-C2/scratch/iface/gen.py` (SHA-256 `cc0a1c26…`):
+Generator `~/seats/exchange-complex-C2/scratch/iface/gen.py` (SHA-256 `cc0a1c26…`):
 every ledger §2 signature block, imports exactly the §4 union, each declared name `X` renamed
 `X_c2check` (so references inside later blocks resolve to the production constants; structure
 and instance blocks are not redeclared), then a meta command compares the type of each

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.LCP.BoundaryTopology",
-"source": "/home/goblin/hopf-lib-integration/Hopf/LCP/BoundaryTopology.lean",
+"source": "~/hopf-lib-integration/Hopf/LCP/BoundaryTopology.lean",
 "source_sha256": "82f072589b69cfad1644b434f0a3264bb2053b2093d17fdbf191ee7c9ac69400",
 "units_kept": 5,
 "units_moved": 2189,

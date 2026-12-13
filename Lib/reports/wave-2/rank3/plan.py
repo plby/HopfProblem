@@ -1,5 +1,5 @@
 import json,collections,sys
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+D='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
 MOD='Lib.Geometry.Manifold.Whitney.RankThreeModel'
 PIECES={
  'GraphMotion':[(44,465)],

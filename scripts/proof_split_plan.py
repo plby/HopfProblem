@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
 import lib_stock_census as C
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOOL = '/home/goblin/lean-agent-ide/tools/split_module.py'
+TOOL = '~/lean-agent-ide/tools/split_module.py'
 ap = argparse.ArgumentParser(); ap.add_argument('--dump', required=True); ap.add_argument('--apply', action='store_true')
 # Lean reuses an identical abstracted proof (`Y._proof_n`) across declarations of a module, so a use of
 # `Y._proof_n` is not a use of `Y`. The applied split (20f69036) counted such edges; see FREED.md.

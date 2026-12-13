@@ -8,31 +8,31 @@ names your file(s). Read the entry, then the whole file (statements at least; pr
 through them), then cut.
 
 ## Where you work
-- Worktree `/home/goblin/hopf-w1-NAME`, branch `wave1/NAME`, base = `lib/integration` at `e669bc93`
-  (Lean v4.33.0, Mathlib matching). Wait for `/home/goblin/hopf-w1-NAME/.lake/SEEDED` before any lake
+- Worktree `~/hopf-w1-NAME`, branch `wave1/NAME`, base = `lib/integration` at `e669bc93`
+  (Lean v4.33.0, Mathlib matching). Wait for `~/hopf-w1-NAME/.lake/SEEDED` before any lake
   command (the build of the base is being copied in). Work only there. Scratch:
-  `/home/goblin/.claude/jobs/06995e68/tmp/wave1/NAME/` (create it). Never `/tmp`. Never touch
-  `/home/goblin/hopf`, other worktrees, other branches. Never push.
-- Lake: `/home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake` with
+  `~/.claude/jobs/06995e68/tmp/wave1/NAME/` (create it). Never `/tmp`. Never touch
+  `~/hopf`, other worktrees, other branches. Never push.
+- Lake: `~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake` with
   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`, from the worktree root,
   no `-j` flag (Lake 5.0.0 has none; default job count). Long commands under nohup, polled:
   `for i in $(seq 1 58); do grep -q '^done' log && break; sleep 10; done`, one Bash call at a time,
   10-minute timeout per call; scripts end with `echo "done $?"`. Never kill by command-line pattern;
   only the exact pid you started.
-- The declaration table of the base: `/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl`
+- The declaration table of the base: `~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl`
   (read-only; it is complete when `dump_head.err` ends with `done 0`; about ten minutes after you start).
   Same sources as your base, so its line ranges anchor `split_module.py`. It is also your envdiff base.
-- Tooling (`/home/goblin/lean-agent-ide`, read `spec/split_module.md`, `spec/dump.md`,
+- Tooling (`~/lean-agent-ide`, read `spec/split_module.md`, `spec/dump.md`,
   `spec/envdiff.md` first): `tools/split_module.py --dump D --module M --source F --stay NAMES
   --keep-out K --move-out V --receipt R [--keep-imports] [--move-imports] [--move-doc] [--expose]`
   moves a partition of one module's declarations into a second file verbatim (apply it repeatedly for
   several pieces; keep every receipt JSON in your scratch and copy them beside your receipt). Splitting
   by hand is allowed when the tool refuses (a unit on both sides): say so and how you checked verbatimness
   (e.g. `diff` of the concatenated declaration texts). `lake env
-  /home/goblin/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Solution Lib --modules Hopf,Lib` after
+  ~/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Solution Lib --modules Hopf,Lib` after
   your last edit (nohup; ~9 min, several GB) → `$S/dump_after.jsonl` (with `--rename $S/rename.txt` if you
-  renamed; lines are `<new name> <old name>`), then `python3 /home/goblin/lean-agent-ide/tools/envdiff.py
-  /home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl $S/dump_after.jsonl --receipt
+  renamed; lines are `<new name> <old name>`), then `python3 ~/lean-agent-ide/tools/envdiff.py
+  ~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl $S/dump_after.jsonl --receipt
   $S/envdiff.json > $S/envdiff.txt`. Target: 0 lost, 0 added, 0 changed types, moves = your plan. Note
   the tool lists a changed-type constant as lost AND added; do not call those auxiliaries.
 
@@ -87,7 +87,7 @@ One commit per step: the split (tool run, facade), each move to `Hopf/Proof`, do
 rename set, import trims. Subject `Lib/<path>: <what>` or `Hopf/Proof/<path>: <what>`; body: the
 declarations or units concerned, the twin/section cited; trailers
 `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` and
-`Claude-Session: https://claude.ai/code/session_01VZt4JDgce67x5QTThwQ3E2`.
+`Claude-Session: <session link removed>`.
 Receipt `Lib/reports/wave-1/NAME.md` (create the directory; commit it last, together with `rename.txt`,
 `envdiff.json`, `envdiff.txt` and the `split_module` receipts, in `Lib/reports/wave-1/NAME/`): the cut
 (table: piece | lines moved | declarations | textbook topic), the `Hopf/Proof` moves and the closure
@@ -98,7 +98,7 @@ Budget: if it will not fit, stop cleanly at a green commit with the receipt sayi
 Report back: the receipt path, the commit range, the check lines, "Left". Nothing else.
 
 ## Progress file (added 2026-09-28 after a rate-limit cut-off killed all ten agents mid-work)
-Keep `/home/goblin/.claude/jobs/06995e68/tmp/wave1/NAME/PROGRESS.md` current. Write it before your
+Keep `~/.claude/jobs/06995e68/tmp/wave1/NAME/PROGRESS.md` current. Write it before your
 first edit and rewrite it after EVERY step (each commit, each build started/finished, each decision):
 three sections — `Done` (with commit hashes), `In progress` (what exactly is half-done, which files are
 dirty and why, the pid and log of any running build/dump), `Next` (the ordered remaining steps). It is

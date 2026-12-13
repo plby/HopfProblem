@@ -2,7 +2,7 @@
 """Replace the stock 4-line `open scoped` block by the minimised namespace list
 computed per file (see RECEIPT.md, category (b))."""
 import json, pathlib, sys
-ROOT = pathlib.Path('/home/goblin/hopf-r7-preamble')
+ROOT = pathlib.Path('~/hopf-r7-preamble')
 STOCK = [
  "open scoped BigOperators CategoryTheory Complex.UnitDisc ComplexConjugate ContDiff ContinuousMap",
  "  Convolution ENNReal EuclideanSpace Fin.NatCast InnerProductSpace Interval Matrix MatrixGroups",

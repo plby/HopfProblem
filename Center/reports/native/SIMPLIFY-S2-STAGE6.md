@@ -2,12 +2,12 @@
 
 Model: Claude Fable 5.1 (seat `stage6-simplify-S2`, effort high). Date: 2026-10-22.
 
-Worktree `/home/goblin/hopf-stage6-simplify-S2`, branch `seat/stage6-simplify-S2` from
+Worktree `~/hopf-stage6-simplify-S2`, branch `seat/stage6-simplify-S2` from
 `center/native`. Verified before editing: `git rev-parse HEAD` =
 `a176d42dfae114ac1449557619d4c10fcb50d9e6` (the brief's head `a176d42d`); `sha256sum` of the
-ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CIRCUIT_CHARACTER_LEDGER.md` =
+ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CIRCUIT_CHARACTER_LEDGER.md` =
 `e99e8f8363af5ecd278323997362910ed0738e3ae18f7854ac21c7ab04d92e41` (the reviewed hash).
-Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-simplify-S2/lake.sh` only
+Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-simplify-S2/lake.sh` only
 (every call on cores 8–11); the shared package checkout never changed.
 
 One commit per node in the ledger's order N01 … N25; at every boundary the focused check of the
@@ -306,7 +306,7 @@ the chain `lake.sh build W4W1 Solution S6Shortcuts S6 Challenge` were green. `Ch
   (`git diff a176d42d..HEAD --stat -- Hopf/Proof Shared/Proof Challenge.lean` empty). No
   registered hypothesis added. The ledger is unchanged.
 - `git diff --check` clean before every commit. Nothing pushed, nothing merged. Scratch files only
-  under `/home/goblin/.claude/jobs/06995e68/tmp/s2/` (probes, staging scripts and logs); the
+  under `~/.claude/jobs/06995e68/tmp/s2/` (probes, staging scripts and logs); the
   shared package checkout never changed (the wrapper's exit 99 never fired).
 
 ## Final state

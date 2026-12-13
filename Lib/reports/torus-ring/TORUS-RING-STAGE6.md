@@ -4,7 +4,7 @@ Model: Claude Opus 5.5. Seat `stage6-torus-ring`, branch `seat/stage6-torus-ring
 
 ## Verified inputs
 
-- Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_TORUS_COHOMOLOGY_RING_LEDGER.md`:
+- Ledger `~/s6-notes/S6-W1-W4/LIB_TORUS_COHOMOLOGY_RING_LEDGER.md`:
   `sha256sum` = `f033d07a2d6af83d417afef8e6306e3aff135518fc11f7b4c04434e024f7dc2d`
   (equals the reviewed hash).
 - Starting HEAD: `git rev-parse HEAD` = `75930f3bca77786819d804379750543b72308c51` (equals the

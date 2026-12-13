@@ -1,7 +1,7 @@
 # Native six-sphere endpoint import home
 
 Date: 2026-10-22. Model and effort: codex (xhigh).
-Worktree: `/home/goblin/hopf-endpoint-native-home`.
+Worktree: `~/hopf-endpoint-native-home`.
 Branch: `seat/endpoint-native-home`. Base: `8fff36458234608490a312a0a6ec6e8dc46c3f8c`.
 Implementation commit: `7e795ec2db7482ab9d011b5e52265b62e4e956ed`.
 
@@ -38,7 +38,7 @@ wrapper, pinned to cores 16–19, with:
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
 ```
 
-Scratch files and logs are under `/home/goblin/seats/endpoint-native-home/scratch/`,
+Scratch files and logs are under `~/seats/endpoint-native-home/scratch/`,
 as required by the standing seat protocol. Builds ran under `nohup` with logs there.
 The launching shell waited for its exact child PID to retain the sandbox session.
 
@@ -50,8 +50,8 @@ and toolchain dependencies. It checks string prefixes and fails if either has a 
 The command and complete scratch script are:
 
 ```sh
-mkdir -p /home/goblin/seats/endpoint-native-home/scratch
-cat > /home/goblin/seats/endpoint-native-home/scratch/ImportClosure.lean <<'EOF'
+mkdir -p ~/seats/endpoint-native-home/scratch
+cat > ~/seats/endpoint-native-home/scratch/ImportClosure.lean <<'EOF'
 import Lean
 open Lean
 
@@ -68,7 +68,7 @@ unsafe def main (_ : List String) : IO Unit := do
     unless hits.isEmpty do
       throw (IO.userError s!"Forbidden import prefix: {pre}")
 EOF
-taskset -c 16-19 /home/goblin/seats/endpoint-native-home/lake.sh env lean --run /home/goblin/seats/endpoint-native-home/scratch/ImportClosure.lean
+taskset -c 16-19 ~/seats/endpoint-native-home/lake.sh env lean --run ~/seats/endpoint-native-home/scratch/ImportClosure.lean
 ```
 
 Result, exit 0 (`import-closure.log`):
@@ -82,8 +82,8 @@ Hopf.Proof: 0 imported modules
 ## Proof-term closures
 
 ```sh
-taskset -c 16-19 /home/goblin/seats/endpoint-native-home/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP
-taskset -c 16-19 /home/goblin/seats/endpoint-native-home/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf
+taskset -c 16-19 ~/seats/endpoint-native-home/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP
+taskset -c 16-19 ~/seats/endpoint-native-home/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf
 ```
 
 Results, both exit 0 (`closure-LCP.log` and `closure-Hopf.log`):
@@ -100,7 +100,7 @@ the proof-term closure unchanged.
 ## Validation
 
 Each `build` line below is prefixed with
-`taskset -c 16-19 /home/goblin/seats/endpoint-native-home/lake.sh`.
+`taskset -c 16-19 ~/seats/endpoint-native-home/lake.sh`.
 
 | Check | Result |
 |---|---|
@@ -132,7 +132,7 @@ An additional compiled-module probe imports `W4W1.LegacyIdentificationEndpoint` 
 Command:
 
 ```sh
-taskset -c 16-19 /home/goblin/seats/endpoint-native-home/lake.sh env lean /home/goblin/seats/endpoint-native-home/scratch/EndpointAudit.lean
+taskset -c 16-19 ~/seats/endpoint-native-home/lake.sh env lean ~/seats/endpoint-native-home/scratch/EndpointAudit.lean
 ```
 
 Exit 0; the two axiom lines are:

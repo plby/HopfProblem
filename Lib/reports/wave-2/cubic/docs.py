@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comment-only: replace the docstring of each listed declaration in the Cubic pieces."""
 import re, glob, textwrap, sys
-D='/home/goblin/hopf-w2-cubic/Lib/Geometry/Manifold/Morse/Cubic/'
+D='~/hopf-w2-cubic/Lib/Geometry/Manifold/Morse/Cubic/'
 FLOW="Let `f`, `D : X → ℝ` be continuous such that `s ↦ f (F s x)` has derivative `D (F t x)` at `t`, for all `x` and `t`. "
 DOCS={
 # Model

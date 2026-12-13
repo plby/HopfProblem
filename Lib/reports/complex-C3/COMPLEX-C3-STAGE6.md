@@ -1,7 +1,7 @@
 # Native period plane: Stage 6 receipt
 
 Model: GPT-6 (Codex); effort: xhigh. Author: Fabian Franz.
-Worktree: `/home/goblin/hopf-stage6-complex-C3`; branch: `seat/stage6-complex-C3`.
+Worktree: `~/hopf-stage6-complex-C3`; branch: `seat/stage6-complex-C3`.
 
 ## Frozen inputs
 
@@ -12,7 +12,7 @@ Verified before editing:
 - Textbook SHA-256: `dec79b6cafc76bf8cf7028dda07d2cac679c028ce14e81894f00633470bc0472`, matching the handoff.
 - Initial status: only untracked `SEAT.md`; this file will not be committed.
 - Read `~/collaboration-protocol.md`, `lean-protocol.md` exact-handoff, Stage 6 and Stage 7 sections, and `SEAT.md`.
-- The later standing seat rule selects `/home/goblin/seats/stage6-complex-C3/scratch/` for scratch.
+- The later standing seat rule selects `~/seats/stage6-complex-C3/scratch/` for scratch.
 - All Lake commands use the guarded seat wrapper, the required Git environment triple, and `taskset -c 16-19`.
 
 ## Supplier frontier
@@ -217,7 +217,7 @@ these five quotations. The completed four C3 boundaries use Mathlib and existing
 
 All 41 public outputs of N10/N24/N25/N42 match their frozen Stage-5 importing-consumer types after
 whitespace normalization: 34/34 in `N42Axioms.log` and 7/7 in `OtherTypes.log`. Expected types come
-from `/home/goblin/seats/align-complex-C3/scratch/complete-interfaces/final-Center_Native_C3_AllBoundaries_InterfaceConsumerCheck.log`.
+from `~/seats/align-complex-C3/scratch/complete-interfaces/final-Center_Native_C3_AllBoundaries_InterfaceConsumerCheck.log`.
 Each current probe imports the actual destination modules, with no interface provider.
 
 ## Charged closure gate: supplier-blocked
@@ -232,7 +232,7 @@ lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.PeriodPl
 Both exit 1 with the same line:
 
 ```text
-uncaught exception: object file '/home/goblin/hopf-stage6-complex-C3/.lake/build/lib/lean/Center/Native/Complex/PeriodPlane.olean' of module Center.Native.Complex.PeriodPlane does not exist
+uncaught exception: object file '~/hopf-stage6-complex-C3/.lake/build/lib/lean/Center/Native/Complex/PeriodPlane.olean' of module Center.Native.Complex.PeriodPlane does not exist
 ```
 
 No charged C3 output exists: N27 and its prerequisite boundaries wait on C2. No zero native closure
@@ -241,7 +241,7 @@ This is a supplier wait, not an implemented-boundary failure or a return to Stag
 
 ## Final standard checks
 
-All commands used `taskset -c 16-19`, `/home/goblin/seats/stage6-complex-C3/lake.sh`, and
+All commands used `taskset -c 16-19`, `~/seats/stage6-complex-C3/lake.sh`, and
 `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`.
 
 - `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0,
@@ -264,7 +264,7 @@ All commands used `taskset -c 16-19`, `/home/goblin/seats/stage6-complex-C3/lake
 - Native-only closure: both exact required commands exited 1 because the C2-dependent destination
   module is absent; the full error is recorded in the charged-closure section. No zero count claimed.
 
-Logs and status files are in `/home/goblin/seats/stage6-complex-C3/scratch/`:
+Logs and status files are in `~/seats/stage6-complex-C3/scratch/`:
 `standard.{log,status}`, `chain.{log,status}`, `audits.{log,status}`,
 `closure-LCP.{log,status}`, and `closure-Hopf.{log,status}`. Per-boundary probes are
 `N10Axioms`, `N24Axioms`, `N25Axioms`, and `N42Axioms` in the same directory.
@@ -282,7 +282,7 @@ remaining 21 FREE and 23 CHARGED boundaries wait on suppliers. Model: GPT-6 (Cod
 ## Resumed 2026-10-23
 
 Model: GPT-6 (Codex); effort: xhigh. Author: Fabian Franz.
-Worktree `/home/goblin/hopf-stage6-complex-C3-2`, branch `seat/stage6-complex-C3-2`.
+Worktree `~/hopf-stage6-complex-C3-2`, branch `seat/stage6-complex-C3-2`.
 
 Verified before editing:
 
@@ -290,7 +290,7 @@ Verified before editing:
 - Amended ledger SHA-256: `54388c318711a2c0fccf001b5cb37e18fafd0369616fd243699654d639603267`, matching the independent re-freeze.
 - Initial status: only untracked `SEAT.md`, which is excluded from every commit.
 - Read the collaboration protocol, exact handoff, Stage 6, Stage 7, SEAT.md and coordinator rulings (a)/(f).
-- The standing seat rule selects `/home/goblin/seats/stage6-complex-C3-2/scratch/` for scratch.
+- The standing seat rule selects `~/seats/stage6-complex-C3-2/scratch/` for scratch.
 - The four earlier boundary sections and commits above are retained. Their supplier-wait status is historical; C2 is now landed.
 - Every Lake invocation uses the guarded wrapper, required Git environment triple and `taskset -c 16-19`.
 
@@ -1790,7 +1790,7 @@ Public outputs (21, including record projections):
 - `ComplexGeometry.SymplecticBasisData.form`
 - `ComplexGeometry.SymplecticBasisData.form_coordinates`
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` — `Build completed successfully (8745 jobs).`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` — `Build completed successfully (8745 jobs).`
 
 Separate importing probe: `N12Axioms.lean`, exit 0. `N12 type comparison: 21 match; 0 mismatches`. Every public output's axiom list is a subset of `[propext, Classical.choice, Quot.sound]`; no additional axioms. Some recorded finite-dimensional theorem binders are unused; retained to preserve the frozen types. Module registration and all 21 output probes were appended to `Lib.lean` / `Lib/AxiomAudit.lean`.
 
@@ -1943,7 +1943,7 @@ Public outputs (30):
 - `Center.Native.Complex.native_transform_product`
 - `Center.Native.Complex.native_transform_orders`
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Center.Native.Complex.GraphAlgebra` — `Build completed successfully (9041 jobs).`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Center.Native.Complex.GraphAlgebra` — `Build completed successfully (9041 jobs).`
 
 Separate importing probe: `N13Axioms.lean`, exit 0. `N13 type comparison: 30 match; 0 mismatches` (the recertification namespace `C3Recert.Native` is normalized to `Center.Native.Complex`). All 30 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. The module and all probes were appended to `Center.lean` / `Center/Proof/AxiomAudit.lean`.
 
@@ -2027,7 +2027,7 @@ All 21 frozen outputs are implemented:
 
 The polynomial identity, strip translation and integer cocycle quotient are constructed with their frozen representatives. A real-width neighbourhood proves the integer action is a covering. The descended translation is biholomorphic for its induced quotient atlases, and the peripheral affine term cancels exactly. Complex differentiability on the strip gives continuous first derivatives even for an incomplete normed fibre, by embedding it into its completion. No completeness hypothesis was added.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.AffineGauge` — `Build completed successfully (8718 jobs).`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.AffineGauge` — `Build completed successfully (8718 jobs).`
 
 Separate importing probe: `N32Axioms.lean`, exit 0. `N32 type comparison: 21 match; 0 mismatches`. All 21 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
 
@@ -2178,7 +2178,7 @@ All 39 frozen outputs are implemented:
 
 Exponentiation identifies the literal logarithmic equivalence relation with the toric orbit relation; openness and surjectivity give the recorded quotient homeomorphism. Inverse displacement matrices conjugate the toric action in real logarithmic coordinates to integer translations, proving the covering property throughout the recorded punctured disc. The toric quotient atlas and the transported logarithmic atlas have both required local-biholomorphism links. The logarithmic link uses the explicit invertible derivative of the product exponential, with its factor order retained. The exact cocycle, relabelling, displacement, correction smallness and operator-norm lower bound are proved.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.ExponentialQuotient` — `Build completed successfully (8746 jobs).`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.ExponentialQuotient` — `Build completed successfully (8746 jobs).`
 
 Separate importing probe: `N34Axioms.lean`, exit 0. `N34 type comparison: 39 match; 0 mismatches`. All 39 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
 
@@ -2341,7 +2341,7 @@ The affine character spaces are identified with their literal smooth coordinate 
 
 For finite-fan separation, the proof implements the integral separating character used in Fulton's §1.4 closed-diagonal argument (the separation lemma and character-monoid sum from §1.2): exterior rays modulo the common-face span are strictly separated, rational approximation and a common denominator give an integral character, and the common-face character monoid is the sum of the two chart monoids. Character evaluation then proves that the joint restriction has closed image. Finite-subfan openness supplies Hausdorffness in the countable case; the countable chart cover supplies second countability. No extra hypothesis or supplier change is used.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Toric.CountableFan` — `Build completed successfully (8717 jobs).`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Toric.CountableFan` — `Build completed successfully (8717 jobs).`
 
 Separate importing probe: `N36Axioms.lean`, exit 0. `N36 type comparison: 46 match; 0 mismatches`. All 46 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
 
@@ -2656,13 +2656,13 @@ All Lake commands below used the guarded seat wrapper and the required environme
 
 ```text
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
-taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
 Build completed successfully (9913 jobs).
 
-taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Solution S6Shortcuts S6 Challenge
+taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Solution S6Shortcuts S6 Challenge
 Build completed successfully (9635 jobs).
 
-taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
 Build completed successfully (9879 jobs).
 
 python3 scripts/lib_stock_census.py --check
@@ -2681,10 +2681,10 @@ The isolation checks range over `*.lean` source files. The audit logs contain 8,
 The completed CHARGED output is `Center.Native.Complex.native_hermitian_signature` in `Center.Native.Complex.GraphAlgebra`. Its actual dependency closure was checked twice:
 
 ```text
-taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Shared.Proof.LCP
+taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Shared.Proof.LCP
 closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
 
-taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Hopf
+taskset -c 16-19 ~/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Hopf
 closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
 ```
 
@@ -2695,13 +2695,13 @@ The coordinator must repair and re-freeze the returned interfaces/source decompo
 ## Resumed 2026-10-23 (amended ledger 72b99b0e…)
 
 Model: GPT-6 (Codex), effort xhigh. Author: Fabian Franz.
-Worktree `/home/goblin/hopf-stage6-complex-C3-3`, branch `seat/stage6-complex-C3-3`.
+Worktree `~/hopf-stage6-complex-C3-3`, branch `seat/stage6-complex-C3-3`.
 Before editing, verified `git rev-parse HEAD` = `7a1d5d40be3dcb19c80f2b152141664259145f90`
 and ledger SHA-256 = `72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`,
 both exactly matching the second-resumption handoff. Initial status: untracked `SEAT.md` only.
 Read the collaboration protocol, exact handoff, Stage 6, Stage 7, standing seat rules and
 coordinator rulings (a) and (f). The standing rule selects
-`/home/goblin/seats/stage6-complex-C3-3/scratch/` for all scratch files.
+`~/seats/stage6-complex-C3-3/scratch/` for all scratch files.
 The thirteen completed boundaries and all historical receipt sections are preserved.
 The amendment supersedes the earlier N03/N06/N07/N43 returns; implementation resumes at N03.
 
@@ -2864,7 +2864,7 @@ ComplexGeometry.FlatLinearData.linear
 ComplexGeometry.FlatLinearData.base_holomorphic
 ```
 
-- Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Geometry.Complex.FlatSections` — exit 0, `Build completed successfully (8719 jobs).`
+- Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-3/lake.sh build Lib.Geometry.Complex.FlatSections` — exit 0, `Build completed successfully (8719 jobs).`
 - Separate importing consumer `scratch/N03Axioms.lean` — exit 0.
 - Public-type comparison against `C3_Review_Free_Consumer.log`: `N03 type comparison: 38 match; 0 mismatches`. The explicit definition binders were also compared textually with the frozen record.
 - Axiom check: all 38 outputs have axiom sets contained in `[propext, Classical.choice, Quot.sound]`; no additional axiom.
@@ -3167,7 +3167,7 @@ ComplexGeometry.ExactLatticeExtension.translation_linear
 ComplexGeometry.ExactLatticeExtension.translation_shift
 ```
 
-- Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Geometry.Complex.FibreQuotient` — exit 0, `Build completed successfully (8748 jobs).`
+- Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-3/lake.sh build Lib.Geometry.Complex.FibreQuotient` — exit 0, `Build completed successfully (8748 jobs).`
 - Separate importing consumer `scratch/N06Axioms.lean` — exit 0.
 - Public-type comparison against `C3_Review_Free_Consumer.log`: `N06 type comparison: 27 match; 0 mismatches`. Explicit definition binders also compared textually with the frozen record.
 - Axiom check: all 27 outputs have axiom sets contained in `[propext, Classical.choice, Quot.sound]`; no additional axiom.
@@ -3333,7 +3333,7 @@ ComplexGeometry.triangle_chamber_avoids_reflections
 ComplexGeometry.triangle_primitive_sectors
 ```
 
-- Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleGeometry` — exit 0, `Build completed successfully (8718 jobs).`
+- Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleGeometry` — exit 0, `Build completed successfully (8718 jobs).`
 - Separate importing consumer `scratch/N49Axioms.lean` — exit 0.
 - Public-type comparison against the frozen amended consumer:
   `N49 type comparison: 48 match; 0 mismatches`.
@@ -3882,7 +3882,7 @@ Outputs:
 - `ComplexGeometry.CenteredCurveChart.inverse_holomorphic`.
 
 Focused check:
-`taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`
+`taskset -c 16-19 ~/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`
 → `Build completed successfully (8730 jobs).`
 
 Importing signature probe: exit 0; `N07 type comparison: 27 match; 0 mismatches`.
@@ -3913,7 +3913,7 @@ continuous and lies over the base map.
 Source and axiom probe: exit 0; 48 axiom sets, zero outside
 `[propext, Classical.choice, Quot.sound]`. The 33 implemented frozen outputs
 match the unchanged N08 records in
-`/home/goblin/seats/refreeze-complex-C3-C6/scratch/C3_Refreeze_Consumer.log`
+`~/seats/refreeze-complex-C3-C6/scratch/C3_Refreeze_Consumer.log`
 after removal of the probe namespace: `N08Partial type comparison: 33 match;
 0 mismatches`. The amendment-only consumer does not contain N08; that absence
 is not a signature mismatch. Source SHA-256: `6ba0baa04f7724d7aa3bbb18801e3ad71219ffb6942e7946d396be5881b66e55`.
@@ -4088,7 +4088,7 @@ Before editing, verified HEAD
 `2ee6f4e1fc3488bce34e9d9cfd34c29d30e6c11c` and amended ledger SHA-256
 `72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`;
 both match the third-resumption handoff. The 18 completed boundaries are
-preserved. Scratch is `/home/goblin/seats/stage6-complex-C3-4/scratch/`
+preserved. Scratch is `~/seats/stage6-complex-C3-4/scratch/`
 under the overriding standing seat protocol. N09 resumes from the checked
 prefix archived in `N09-PREFIX.md`. No supplier file or frozen ledger is edited.
 
@@ -4283,7 +4283,7 @@ Center.Native.baseAction_injective : Function.Injective ⇑Center.Native.baseAct
 Center.Native.baseDiscreteness : Center.Native.BaseDiscreteness
 Center.Native.closedTile : Set UpperHalfPlane
 Center.Native.closedTile._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:55:8: warning: `Center.Native.closedTile._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:55:8: warning: `Center.Native.closedTile._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.closedTile_subset_closure_pingRegion : Center.Native.closedTile ⊆ closure Center.Native.pingRegion
@@ -4297,7 +4297,7 @@ Center.Native.cuspCoord_ell₀ : ∀ (z : UpperHalfPlane),
   ↑(Center.Native.cuspCoord ((Center.Native.baseAction Center.Native.a₀) z)) = ↑(Center.Native.cuspCoord z) + 1 / 2
 Center.Native.c₁ : ℝ
 Center.Native.c₁._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:65:8: warning: `Center.Native.c₁._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:65:8: warning: `Center.Native.c₁._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.c₁_pos : 0 < Center.Native.c₁
@@ -4355,7 +4355,7 @@ Center.Native.openCenterMk : Center.Native.Total 4 → Center.Native.OpenCenter
 Center.Native.paperData : Center.Native.LatticeData 4
 Center.Native.pingRegion : Set UpperHalfPlane
 Center.Native.pingRegion._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:94:8: warning: `Center.Native.pingRegion._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:94:8: warning: `Center.Native.pingRegion._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.pingRegion_subset_closedTile : Center.Native.pingRegion ⊆ Center.Native.closedTile
@@ -4400,12 +4400,12 @@ Center.Native.stripAngle_re_eq_zero_iff : ∀ (z : UpperHalfPlane),
   (Center.Native.stripAngle z).re = 0 ↔ Complex.normSq (↑z + ↑Center.Native.c₁) = Center.Native.r₁ ^ 2
 Center.Native.stripLeft : ℝ
 Center.Native.stripLeft._proof_1 : (3 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:118:8: warning: `Center.Native.stripLeft._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:118:8: warning: `Center.Native.stripLeft._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.stripRight : ℝ
 Center.Native.stripRight._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:120:8: warning: `Center.Native.stripRight._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:120:8: warning: `Center.Native.stripRight._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.stripScale : ℝ
@@ -4414,11 +4414,11 @@ Center.Native.stripScale_mul_width : Center.Native.stripScale * (Center.Native.s
 Center.Native.stripScale_pos : 0 < Center.Native.stripScale
 @Center.Native.toTorus : {n : ℕ} → (Fin n → ℝ) → Center.Native.Torus n
 Center.Native.traceParameter._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:125:8: warning: `Center.Native.traceParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:125:8: warning: `Center.Native.traceParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.traceParameter._proof_2 : (2 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:126:8: warning: `Center.Native.traceParameter._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:126:8: warning: `Center.Native.traceParameter._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 @Center.Native.translationHomeo : {n : ℕ} → (Fin n → ℤ) → Center.Native.Total n ≃ₜ Center.Native.Total n
@@ -4568,7 +4568,7 @@ triangle compactify the chamber to a disk. The finite-vertex power germs yield
 uniform branch discs with disjoint translated sheets; the complement is a
 covering by proper discontinuity. The primitive cusp is unit translation.
 
-Focused command: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Uniformization.ModularTriangle`.
+Focused command: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Uniformization.ModularTriangle`.
 `Build completed successfully (8732 jobs).`
 Importing signature probe: `N16 type comparison: 24 match; 0 mismatches`.
 All 149 declarations, including all 24 public outputs, have axioms within
@@ -4936,7 +4936,7 @@ ComplexGeometry.triangleCornerRoot_pow : ∀ (k : ℕ), k ≠ 0 → ∀ (q : ℂ
   [inst : Group G] →
     [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane → ℂ
 ComplexGeometry.triangleCuspExponential._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N16ActualSuppliers.lean:53:8: warning: `ComplexGeometry.triangleCuspExponential._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N16ActualSuppliers.lean:53:8: warning: `ComplexGeometry.triangleCuspExponential._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 ComplexGeometry.triangleOrbit : (G : Type u_1) →
@@ -5008,7 +5008,7 @@ its local orders give the prescribed generator characters. The bounded periodic
 exponential descends analytically to the cusp disc, and the primitive translation
 law forces its vanishing order to be one, giving the stated additive expansion.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Center.Native.Complex.ScalarLift`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Center.Native.Complex.ScalarLift`
 — `Build completed successfully (9064 jobs).`
 Frozen importing-type comparison: `N17 type comparison: 8 match; 0 mismatches`.
 Axiom line: all eight public outputs and all 53 declarations have axiom sets
@@ -5029,7 +5029,7 @@ Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
 Center.Native.Complex.cuspExponential : UpperHalfPlane → ℂ
 Center.Native.Complex.cuspParameter : UpperHalfPlane → ℂ
 Center.Native.Complex.cuspParameter._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:6:8: warning: `Center.Native.Complex.cuspParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:6:8: warning: `Center.Native.Complex.cuspParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 Center.Native.Complex.cuspParameter_shift : ∀ (z : UpperHalfPlane),
@@ -5246,11 +5246,11 @@ ComplexGeometry.modularCoordinate_orbit : ∀ (z w : ↥ComplexGeometry.LowerHal
 ComplexGeometry.modularFirstElement : ↥ComplexGeometry.ModularLowerGroup
 ComplexGeometry.modularFirstPoint : ↥ComplexGeometry.LowerHalfPlane
 ComplexGeometry.modularFirstPoint._proof_1 : (2 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:76:8: warning: `ComplexGeometry.modularFirstPoint._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:76:8: warning: `ComplexGeometry.modularFirstPoint._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 ComplexGeometry.modularFirstPoint._proof_2 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:77:8: warning: `ComplexGeometry.modularFirstPoint._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:77:8: warning: `ComplexGeometry.modularFirstPoint._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 ComplexGeometry.modularLower_biholomorphic : ∀ (g : ↥ComplexGeometry.ModularLowerGroup),
@@ -5369,7 +5369,7 @@ Fourteen exact outputs in `Lib/Geometry/Complex/Cusp/NormalForm.lean`:
 the record. The operator exponential truncates at degree one. The analytic
 remainder uses divided differences and a compact-disc norm bound.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.NormalForm`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.NormalForm`
 — `Build completed successfully (8761 jobs).`
 Frozen comparison: `N31 type comparison: 14 match; 0 mismatches`.
 Axiom line: all fourteen public outputs and all 18 declarations have axiom sets
@@ -5426,7 +5426,7 @@ literal inherited open-subset atlas. No additional hypotheses are introduced.
 All definition binders and the four literal character/shear bodies were
 compared textually with the frozen record.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Toric.UnitAction`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Toric.UnitAction`
 — `Build completed successfully (8762 jobs).`
 Frozen comparison: `N37 type comparison: 30 match; 0 mismatches`.
 Axiom line: all 30 public outputs and all 44 named definitions/theorems have
@@ -5552,7 +5552,7 @@ constructors and fields, and stabilizer invariance. The structures are copied
 verbatim from the frozen signatures. Stabilizer equality follows by applying
 covariance to a group element and its inverse.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.PeriodPlane.MarkedCusp`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.PeriodPlane.MarkedCusp`
 — `Build completed successfully (8764 jobs).`
 Frozen comparison: `N39 type comparison: 42 match; 0 mismatches`.
 Axiom line: all 42 public outputs have axiom sets contained in
@@ -5783,7 +5783,7 @@ three explicitly repaired finite-dimensional binders on `realPeriodEquiv`,
 checked against the amended consumer. The literal polynomial and delta
 formulas are preserved. No new hypothesis is registered.
 
-Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.RealGauge`
+Focused check: `taskset -c 16-19 ~/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.RealGauge`
 — `Build completed successfully (8774 jobs).`
 Frozen comparison: `N43 type comparison: 22 match; 0 mismatches`.
 Axiom line: all 22 public outputs and all 19 named definitions/theorems have
@@ -5836,7 +5836,7 @@ ComplexGeometry.RealForm : (V : Type u_1) →
 @ComplexGeometry.affineCuspPolynomial : {E : Type u_1} →
   [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → E → ℂ → E
 ComplexGeometry.affineCuspPolynomial._proof_1 : (1 + 1).AtLeastTwo
-/home/goblin/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:15:8: warning: `ComplexGeometry.affineCuspPolynomial._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:15:8: warning: `ComplexGeometry.affineCuspPolynomial._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 @ComplexGeometry.affineCuspPolynomial_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
@@ -5866,7 +5866,7 @@ Note: This linter can be disabled with `set_option linter.auxLemma false`
   (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
 ComplexGeometry.logStripOpen : ℝ → TopologicalSpace.Opens ℂ
 ComplexGeometry.logStripOpen._proof_1 : ∀ (Y : ℝ), IsOpen {b | Y < b.im}
-/home/goblin/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:20:8: warning: `ComplexGeometry.logStripOpen._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+~/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:20:8: warning: `ComplexGeometry.logStripOpen._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
 
 Note: This linter can be disabled with `set_option linter.auxLemma false`
 @ComplexGeometry.restrictEmbed : {V : Type u_1} →
@@ -6032,7 +6032,7 @@ was edited, and nothing was pushed, merged, or rebased.
 ## Review fixes 2026-10-26
 
 Fix seat: Claude Opus 5.5 (two consecutive agents; the second took over at item 8 after a usage
-cut-off). Review: `/home/goblin/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md` (MERGEABLE WITH
+cut-off). Review: `~/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md` (MERGEABLE WITH
 FIXES). Base of the fixes `d92ce679`; last code commit `ee2e1020`. Contract: the 27 landed records,
 byte-identical — every recorded public output keeps its name, statement, destination file and
 visibility (type transcript below). No `sorry`/`axiom`/`opaque`/`native_decide`, no registered
@@ -6113,7 +6113,7 @@ renamed or deleted.
 - `#print axioms` of the 362 landed outputs of the 14 reviewed nodes: all within
   `[propext, Classical.choice, Quot.sound]`.
 - Type transcript (`#check` of the 362 outputs) against the oracle
-  `/home/goblin/seats/review-freeze-complex-C3-returns/scratch/C3_Review_Consumer.log`, modulo
+  `~/seats/review-freeze-complex-C3-returns/scratch/C3_Review_Consumer.log`, modulo
   whitespace: 362 equal, 0 different, 0 missing.
 - Closure `scalarLift`: 72316 constants (72353 before), 0 `Shared.Proof.LCP`, 0 `Hopf`. The decrease
   by 37 is the deduplication: N14 and N16 now share one compactification pipeline and one axis
@@ -6286,7 +6286,7 @@ Read the collaboration protocol, binding Stage 6/7 and exact handoff, SEAT.md, b
 2026-10-26 amendment receipts including the freeze correction, and the final independent GO.
 The 27 landed boundaries and previous receipt sections are preserved. The historical N11
 return is superseded by the restricted frozen contract. Scratch is
-`/home/goblin/seats/stage6-complex-C3-5/scratch/`, under the overriding standing seat rule.
+`~/seats/stage6-complex-C3-5/scratch/`, under the overriding standing seat rule.
 `SEAT.md` is untracked at the supplied HEAD and will not be committed.
 
 ## C3-N50 — Compactification from a half-strip, 2026-10-26
@@ -6929,7 +6929,7 @@ Model: GPT-6 (Codex), effort xhigh. Completed proof boundaries and reconciliatio
 The N51 root registration correction is `ac6bda5f`; the checked, unfinished N18
 prefix is preserved by `8ec9daeb`.
 
-All Lake commands below used `/home/goblin/seats/stage6-complex-C3-5/lake.sh`,
+All Lake commands below used `~/seats/stage6-complex-C3-5/lake.sh`,
 `taskset -c 16-19`, and the required safe-directory environment. After correcting
 the import placement described above, the complete standard command was rerun.
 
@@ -6978,7 +6978,7 @@ current check results do not assert that the final target exists.
 
 ## Resumed 2026-10-27 (sixth seat)
 
-Model: GPT-6 (Codex), effort xhigh. Worktree `/home/goblin/hopf-stage6-complex-C3-6`,
+Model: GPT-6 (Codex), effort xhigh. Worktree `~/hopf-stage6-complex-C3-6`,
 branch `seat/stage6-complex-C3-6`. The collaboration protocol, Stage 6, Stage 7,
 exact Axis-5/Axis-6 handoff, inherited brief, both amendment receipts and supplier
 rulings (a)/(f) were read before implementation. No other worktree is writable.
@@ -6993,7 +6993,7 @@ decomposition SHA-256 = 93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d
 git status --short = ?? SEAT.md
 ```
 
-The standing seat rule selects `/home/goblin/seats/stage6-complex-C3-6/scratch/`
+The standing seat rule selects `~/seats/stage6-complex-C3-6/scratch/`
 over the inherited job-scratch paths. All Lake calls use this seat's guarded wrapper,
 cores 16–19 and the required safe-directory environment. `SEAT.md` is untracked
 at entry and will not be committed. No rebase, merge or push.
@@ -9236,7 +9236,7 @@ The earlier N46 return is resolved by this freeze. All 48 completed boundaries
 are preserved. Restored the checked eleven-output prefix with the amended import.
 Next: complete N46, then N47 and N48; focused checks and one commit per boundary,
 then the comprehensive gates. Scratch is confined to
-`/home/goblin/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
+`~/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
 in that scratch directory; other seats' scratch is untouched.
 
 ### N46 — the native annular translation and integral class
@@ -9437,7 +9437,7 @@ Emotional state: **+92**, clear and satisfied with the checked completion.
 
 ## Review fixes 2026-10-28 (C3 packet)
 
-Fix seat: Claude Opus 5.5. Review: `/home/goblin/s6-notes/review/stage6-complex-C3-7-FABLE-REVIEW.md`
+Fix seat: Claude Opus 5.5. Review: `~/s6-notes/review/stage6-complex-C3-7-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES). Base: merge head `7b34c174` (center/native `896ca931` is an ancestor).
 Contract: the frozen ledger `77ad0c25…`; no recorded public output changed name, statement,
 destination file or visibility. No `sorry`/`axiom`/`opaque`/`native_decide`; nothing pushed or merged.
@@ -9544,9 +9544,9 @@ remains in Lib. L8, the later N22 F removal and downstream contract changes are
 outside this packet. No new hypothesis is introduced.
 
 All commands below use the guarded wrapper
-`/home/goblin/seats/stage6-complex-C3-amend/lake.sh`, with
+`~/seats/stage6-complex-C3-amend/lake.sh`, with
 `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`
-and `TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch`.
+and `TMPDIR=~/seats/stage6-complex-C3-amend/scratch`.
 Builds/probes are sequential, on cores 16–19; scratch and full logs are under
 that seat scratch directory. Commit attribution is Fabian Franz with
 `Co-Authored-By: codex (xhigh) <noreply@openai.com>` and this session's
@@ -10115,7 +10115,7 @@ Source HEAD: `90a58d4b0fd1fbf781676deed169bf8cdad9168f` (identical Lean sources
 to `3d05d154`). Final verification changes only this receipt and `PROGRESS.md`.
 The guarded wrapper, required Git environment and cores 16–19 were used for
 every command, sequentially within this worktree. For these completion runs,
-`TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch/completion`.
+`TMPDIR=~/seats/stage6-complex-C3-amend/scratch/completion`.
 The driver is `completion/final_gate.py`; `completion/final-gate.json` records
 the exact command, exit status, elapsed seconds and axiom results for every run.
 

@@ -1,6 +1,6 @@
 # Round 7 checklist packet 08 — receipt
 
-Worktree `/home/goblin/hopf-r7-p08`, branch `r7/packet-08`, base `9552305f`,
+Worktree `~/hopf-r7-p08`, branch `r7/packet-08`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.
 
 All 32 files of `Lib/reports/round-7/packets/packet-08.md` were worked; none are left.
@@ -90,7 +90,7 @@ axiom sets printed are `[propext]`, `[propext, Quot.sound]`, `[propext, Classica
 
 ## envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json`
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json`
 
 ```
 constants before 21719 after 21719 (keys 21713 21713)

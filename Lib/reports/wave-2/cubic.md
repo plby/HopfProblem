@@ -2,7 +2,7 @@
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`). Start 2026-09-28 23:55 CEST (cut off by the rate
 limit after the reading phase, no edits); resumed 2026-10-01 18:42 CEST; end 2026-10-01 19:25 CEST.
-Base `lib/integration` at `3760f829`, branch `wave2/cubic`, worktree `/home/goblin/hopf-w2-cubic`.
+Base `lib/integration` at `3760f829`, branch `wave2/cubic`, worktree `~/hopf-w2-cubic`.
 Judgement entry: `Lib/reports/round-7/judgement/monoliths.md` (verdict C, five unrelated topics).
 Commit range: `3760f829..HEAD` — `f2f390c1` (split + facade), `1edaa5d7` (rename), `ab6ac93e`
 (docstrings, comment-only), then this receipt.

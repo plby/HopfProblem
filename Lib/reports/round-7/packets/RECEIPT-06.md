@@ -1,6 +1,6 @@
 # Round 7 packet 06 — receipt
 
-Worktree `/home/goblin/hopf-r7-p06`, branch `r7/packet-06`, base `9552305f`, Lean v4.33.0.
+Worktree `~/hopf-r7-p06`, branch `r7/packet-06`, base `9552305f`, Lean v4.33.0.
 All 15 files of `Lib/reports/round-7/packets/packet-06.md` were worked; nothing is left.
 
 ## Per file
@@ -44,7 +44,7 @@ lake build Lib.AxiomAudit                       -> Build completed successfully 
 
 ## Environment diff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
 
 ```
 constants before 21719 after 21719 (keys 21713 21713)

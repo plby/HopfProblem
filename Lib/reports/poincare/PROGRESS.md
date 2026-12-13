@@ -1,6 +1,6 @@
 # Poincaré duality seat: progress
 
-Seat: Claude Fable 5.1 (`claude-fable-5-1`). Branch `lib/poincare`, worktree `/home/goblin/hopf-poincare`.
+Seat: Claude Fable 5.1 (`claude-fable-5-1`). Branch `lib/poincare`, worktree `~/hopf-poincare`.
 
 ## State (2026-10-20)
 

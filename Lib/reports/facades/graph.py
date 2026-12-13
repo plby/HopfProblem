@@ -1,6 +1,6 @@
 """Import graph of the worktree (project files + Mathlib/other package sources)."""
 import os, re, json, functools
-ROOT = '/home/goblin/hopf-facades'
+ROOT = '~/hopf-facades'
 PKG = os.path.join(ROOT, '.lake/packages')
 IMP = re.compile(r'^(public\s+)?(meta\s+)?import\s+(\S+)', re.M)
 

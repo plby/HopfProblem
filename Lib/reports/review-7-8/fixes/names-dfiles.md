@@ -1,8 +1,8 @@
 # Fix round: `r7-names`, `r8-dfiles-b`, `r8-dfiles-c` (code-side findings)
 
-Agent `names-dfiles`.  Worktree `/home/goblin/hopf-fix-names-dfiles`, branch `fix/names-dfiles`,
+Agent `names-dfiles`.  Worktree `~/hopf-fix-names-dfiles`, branch `fix/names-dfiles`,
 base `62d45257` (`lib/integration`), Lean v4.33.0 / Mathlib v4.33.0.
-Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-names-dfiles/`.
+Scratch `~/.claude/jobs/06995e68/tmp/fix-names-dfiles/`.
 
 Scope: the code-side findings named in the assignment and in `Lib/reviews/REVIEW-7-8.md` §3
 under `names`, `dfiles-b` and `dfiles-c`.  Receipt corrections in `Lib/reports/round-7/…` and
@@ -77,7 +77,7 @@ cites their correct Mathlib file `Mathlib/Algebra/Group/Subgroup/Basic.lean`, wh
 * The sentence "Typeclass resolution does not see through `Sheaf.H` to `Ext` in this
   development" and the sentence "Closing the gap is an upstream change to `Sheaf.H`" are gone.
   In their place the docstring states the mechanism the reviewer reproduced (probes under
-  `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/r8-dfiles-c/`): `Sheaf.H` is stated for
+  `~/.claude/jobs/06995e68/tmp/review-pass/r8-dfiles-c/`): `Sheaf.H` is stated for
   the site-level `CategoryTheory.Sheaf J C`, while Mathlib's `TopCat.Sheaf C X` is a
   non-reducible `def` for `CategoryTheory.Sheaf (Opens.grothendieckTopology X) C`
   (`Mathlib/Topology/Sheaves/Sheaf.lean:108`), so at instance transparency the unifier cannot

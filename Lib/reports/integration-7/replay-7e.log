@@ -1,7 +1,7 @@
 # integration 7e replay log (source pin H=84a62a024019b8cdee9cb3003920aae78057571d, base bf6688c01edbf1b24baaf497fa026fe391857354)
 [1] 84a62a024019b8cdee9cb3003920aae78057571d -> 672affc1f769c8452a935a326cb029d621fbb1e1 | cherry-pick
 b1 (after [1]): lake build Lib.Geometry.Hyperbolic.Models Lib.AxiomAudit -> Build completed successfully (9402 jobs).
-lake: /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7 (base worktree 8-13)
+lake: ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7 (base worktree 8-13)
 ## final.sh output
 2026-10-20T01:02:02+02:00
 672affc1 feat(Lib): provide real polar charts for arbitrary tangent frames
@@ -26,7 +26,7 @@ dump 0
 39503
 2026-10-20T01:38:48+02:00
 done 0
-## base.sh output (worktree /home/goblin/hopf-int7e-base, detached bf6688c0)
+## base.sh output (worktree ~/hopf-int7e-base, detached bf6688c0)
 2026-10-20T01:02:02+02:00
 bf6688c0 docs: NEXT_STEPS after integration 7d and the import trim
 basebuild 0

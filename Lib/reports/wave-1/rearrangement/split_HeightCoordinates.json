@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Morse.Rearrangement",
-"source": "/home/goblin/hopf-w1-rearrangement/Lib/Geometry/Manifold/Morse/Rearrangement.lean",
+"source": "~/hopf-w1-rearrangement/Lib/Geometry/Manifold/Morse/Rearrangement.lean",
 "source_sha256": "da9d819e3c90c75613c0141eb323eb0c5d5724348c4495fb77dc952f85413cd2",
 "units_kept": 14,
 "units_moved": 102,

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/Analysis/Complex/RiemannMapping/TriangleNormalization.lean",
+"source": "~/hopf-p11/Hopf/Proof/Analysis/Complex/RiemannMapping/TriangleNormalization.lean",
 "source_sha256": "37485e878c1845e622d4b6194468bd40d9e737df7f5cb31a5be1d795facb32ba",
 "units_kept": 0,
 "units_moved": 4,

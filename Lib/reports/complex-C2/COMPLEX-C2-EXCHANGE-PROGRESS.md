@@ -1,14 +1,14 @@
 # C2 exchange (amended LIB_HOLOMORPHIC_TORUS_FAMILIES): progress
 
 Seat `exchange-complex-C2`, branch `seat/exchange-complex-C2`, base `center/native @ 991a9365`.
-Frozen amended ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`
+Frozen amended ledger `~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`
 (SHA-256 `bcd4463a40dd24bb434f5d1d88dddf861407d7deded212995793c470d4d6466b`, verified at start).
 Plan: ledger §5, boundaries A → B → C → D → E; retirement list §3; consumer census
 `LIB_HOLOMORPHIC_TORUS_FAMILIES_AMENDMENT_CONSUMERS.md`; decomposition §3–§5 for proof recipes.
 
 How to resume: read this file; build only through
-`/home/goblin/seats/exchange-complex-C2/lake.sh` with the git env triple exported (helper
-`/home/goblin/seats/exchange-complex-C2/scratch/b.sh <log> <modules…>` writes
+`~/seats/exchange-complex-C2/lake.sh` with the git env triple exported (helper
+`~/seats/exchange-complex-C2/scratch/b.sh <log> <modules…>` writes
 `scratch/<log>.log` ending in `EXIT n`; always run it with `< /dev/null`). The C2 closure check is
 `b.sh X Center.Native.Complex.AttachingInput Lib.Geometry.Complex.DiscreteFamily
 Lib.Geometry.Complex.PeriodPlane.Alternating Lib.Geometry.Complex.AffineDifferential

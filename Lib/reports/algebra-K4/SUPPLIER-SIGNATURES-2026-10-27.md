@@ -1,6 +1,6 @@
 # Actual supplier signatures — recertification of 2026-10-27
 
-Scope: recert receipt `/home/goblin/s6-notes/S6-W1-W4/RECERT_K4_K5_VS_K1_2_K3_2026-10-27.md`
+Scope: recert receipt `~/s6-notes/S6-W1-W4/RECERT_K4_K5_VS_K1_2_K3_2026-10-27.md`
 §"K4: exact scope" — the supplier-only boundaries B01, B05, B06, B09, B10, B11, B12, B33, B43, B44,
 B51, the rechecked B41, and the new B29 proof input `EquivariantAffine.preciseSlices_of_proper`.
 Ledger SHA-256 `8f816ce3c11c121f3b656a95f2775fdeee82e5ec0323f33b0e0645c54a3b0719`; head `8cf64083`

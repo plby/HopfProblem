@@ -99,7 +99,7 @@ keep `import Mathlib`). Type hashes unchanged (§6), so no elaboration path chan
 ## 5. Checks
 
 Head = last trim commit. Lake `…/leanprover--lean4---v4.33.0/bin/lake`, `taskset -c 8-15`, no `-j`; logs in
-`/home/goblin/.claude/jobs/06995e68/tmp/trim/final-*.log`. Per commit: `lake build <module>` rc 0 (`step.log`).
+`~/.claude/jobs/06995e68/tmp/trim/final-*.log`. Per commit: `lake build <module>` rc 0 (`step.log`).
 
 ```
 lake build Lib                                   Build completed successfully (9402 jobs).
@@ -133,8 +133,8 @@ auxiliary constants that changed module: 0
 VERDICT PASS
 ```
 
-Reproduce: `python3 /home/goblin/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl
---receipt trim-envdiff.json`, `<S>` = `/home/goblin/.claude/jobs/06995e68/tmp/trim`.
+Reproduce: `python3 ~/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl
+--receipt trim-envdiff.json`, `<S>` = `~/.claude/jobs/06995e68/tmp/trim`.
 
 ## 7. Left
 

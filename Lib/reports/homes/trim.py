@@ -14,8 +14,8 @@ For each scope module X (one at a time, in the order given, cumulative):
 Usage: trim.py plan  -> writes plan.json (per module: before, after, reasons)
 """
 import json, re, sys, os, collections, functools
-ROOT = '/home/goblin/hopf-trim'
-S = '/home/goblin/.claude/jobs/06995e68/tmp/trim'
+ROOT = '~/hopf-trim'
+S = '~/.claude/jobs/06995e68/tmp/trim'
 IMP = re.compile(r'^(public\s+)?(meta\s+)?import\s+(all\s+)?(\S+)', re.M)
 
 def strip_comments(s):

@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Transversality.Basic",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/wave2/transversality/Basic.orig.lean",
+"source": "~/.claude/jobs/06995e68/tmp/wave2/transversality/Basic.orig.lean",
 "source_sha256": "5c0bffc90b61b8729c2fadb9fbe21fa13a4ed45f08ed7473cabafdcbc354e57e",
 "units_kept": 123,
 "units_moved": 13,

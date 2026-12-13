@@ -30,10 +30,10 @@ generator. The existing orientation theory supplies the proof.
 
 ## Verification
 
-All Lake commands use `taskset -c 16-19 /home/goblin/seats/p8-derive/lake.sh`, with the
+All Lake commands use `taskset -c 16-19 ~/seats/p8-derive/lake.sh`, with the
 required `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`, and
 `GIT_CONFIG_VALUE_0='*'` exported. Scratch and build logs are confined to
-`/home/goblin/seats/p8-derive/scratch/`.
+`~/seats/p8-derive/scratch/`.
 
 The final focused build of `Center.Native.ClosedCenter`, `Center.Native.Placeholders`,
 `Center.Native.ClosedCenterData`, and `Center.Proof.AxiomAudit` passed:
@@ -62,7 +62,7 @@ The standard checks on `d3425cd7` passed:
 The standard-build log contains 466 axiom reports, the solution-chain log contains one,
 and the audit log contains 7792; every report is within
 `[propext, Classical.choice, Quot.sound]`. The machine-checked summary is
-`/home/goblin/seats/p8-derive/scratch/axiom-summary.log`.
+`~/seats/p8-derive/scratch/axiom-summary.log`.
 
 The requested closure command was run literally:
 

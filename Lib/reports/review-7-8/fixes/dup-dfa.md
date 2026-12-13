@@ -1,6 +1,6 @@
 # Fix receipt: dup-dfa
 
-Branch `fix/dup-dfa`, base `62d45257` (`lib/integration`), worktree `/home/goblin/hopf-fix-dup-dfa`,
+Branch `fix/dup-dfa`, base `62d45257` (`lib/integration`), worktree `~/hopf-fix-dup-dfa`,
 Lean/Mathlib v4.33.0.  Closes the code-side findings of `Lib/reports/review-7-8/r8-dup-hom.md`,
 `r8-dup-sheaf.md` and `r8-dfiles-a.md` assigned to this seat.  Five commits plus this receipt.
 
@@ -22,7 +22,7 @@ S6Shortcuts.lean Challenge.lean` at base found only their own definitions and ei
 All four are literally the `n = 0` (resp. `n = 1`) instance of a surviving twin.  Checked by an
 `example` per lemma, stating the deleted statement verbatim (binder names, implicitness and all)
 and proving it by the twin applied at the stated argument — no `simp`, no conversion:
-`/home/goblin/.claude/jobs/06995e68/tmp/fix-dup-dfa/Check.lean`, one `lake env lean` run, exit 0.
+`~/.claude/jobs/06995e68/tmp/fix-dup-dfa/Check.lean`, one `lake env lean` run, exit 0.
 
 | deleted (Basic.lean, base) | surviving twin | instance |
 |---|---|---|
@@ -116,7 +116,7 @@ chain is the pre-existing `Challenge.lean:42` challenge statement, unchanged fro
 ## Environment diff
 
 Base dump taken before the first edit, after dump after the last; no renames, so no
-`--rename`.  `python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl
+`--rename`.  `python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl
 dump_after.jsonl`:
 
 ```

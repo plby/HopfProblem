@@ -58,7 +58,7 @@ and the envdiff reconciliation rests on artefacts that no longer exist anywhere.
    `envdiff.json`/`.txt` beside the receipt; the only round-7 envdiff in the repo is the merged
    `Lib/reports/round-7/envdiff-merged-d950428a.json`, in which `changed_type_source` is empty and
    all 1028 changed names sit under `changed_type_proof_naming` (so the 233 cannot be isolated).
-   The receipt cites `dump_base.jsonl`/`dump_after.jsonl` from the worktree `/home/goblin/hopf-r7-p02`,
+   The receipt cites `dump_base.jsonl`/`dump_after.jsonl` from the worktree `~/hopf-r7-p02`,
    which no longer exists; the job dir `…/tmp/r7-p02/` holds only `*.bak` files and the axiom log.
    The receipt's arithmetic is internally consistent (97 direct + 136 downstream = 233; the 11
    direct names I spot-checked are in the merged `changed_type_all`), but "0 lost, 0 added, 233
@@ -174,4 +174,4 @@ degree, sign or invented name found.
   exactly what made it easy to see that the abelian route was not tried.
 * State whether per-file "N of N" counts are occurrences or declarations; the receipt mixes the
   two between its per-file sections and its envdiff table.
-* Scratch files used: `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/r7-packet-02/{CoproductTest,CoproductTest2,CoefficientTest}.lean`, `branch.diff`.
+* Scratch files used: `~/.claude/jobs/06995e68/tmp/review-pass/r7-packet-02/{CoproductTest,CoproductTest2,CoefficientTest}.lean`, `branch.diff`.

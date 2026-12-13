@@ -13,7 +13,7 @@ files (`GlobalSections.lean`, `Sheafification.lean`, `DependentFunctionSheaf.lea
 `ConstantPushforward/GlobalSections.lean`, `GlobalUnitPositive.lean`, `GlobalUnitPredicates.lean`,
 `GlobalKernelSmall.lean`, `LocalExactPositive.lean`) was touched by a later branch
 (`git log 124b7f25..39f1d12b -- <files>` is empty). Scratch elaboration:
-`/home/goblin/.claude/jobs/06995e68/tmp/review-pass/r8-dup-sheaf/Check.lean` (1 `lake env lean`
+`~/.claude/jobs/06995e68/tmp/review-pass/r8-dup-sheaf/Check.lean` (1 `lake env lean`
 run, exit 0, all `example`s and `rfl`s accepted).
 
 ## Findings

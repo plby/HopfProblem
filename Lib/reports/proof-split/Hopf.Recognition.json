@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Recognition",
-"source": "/home/goblin/hopf-lib-integration/Hopf/Recognition.lean",
+"source": "~/hopf-lib-integration/Hopf/Recognition.lean",
 "source_sha256": "c6b1584154425e841ca6d71c440abe80b95d8befcf37cdd6f3f635c1a6a66726",
 "units_kept": 213,
 "units_moved": 58,

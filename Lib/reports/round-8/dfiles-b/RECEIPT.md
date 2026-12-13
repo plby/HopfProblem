@@ -2,7 +2,7 @@
 
 Packet: the D-verdict files of `Lib/reports/round-7/judgement/d-files.md` under `Lib/Algebra`,
 `Lib/AlgebraicTopology`, `Lib/GroupTheory`, `Lib/LinearAlgebra`, `Lib/Analysis`, `Lib/Data`.
-Worktree `/home/goblin/hopf-r8-dfiles-b`, branch `r8/dfiles-b`, base `4e15a034`.
+Worktree `~/hopf-r8-dfiles-b`, branch `r8/dfiles-b`, base `4e15a034`.
 
 Two files named in the packet were already settled by the round-7 names branch and were skipped:
 `Lib/GroupTheory/SplitExtension.lean` (kept: Mathlib's `GroupExtension.Splitting` needs the

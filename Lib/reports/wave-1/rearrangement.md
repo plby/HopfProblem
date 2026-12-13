@@ -1,7 +1,7 @@
 # Wave 1 — `Lib/Geometry/Manifold/Morse/Rearrangement.lean` (NAME = rearrangement)
 
 Base `lib/integration` at `e669bc93`; branch `wave1/rearrangement`; worktree
-`/home/goblin/hopf-w1-rearrangement`. Judgement entry: `Lib/reports/round-7/judgement/monoliths.md`
+`~/hopf-w1-rearrangement`. Judgement entry: `Lib/reports/round-7/judgement/monoliths.md`
 (verdict C, four subjects). Tooling: `split_module.py` run twelve times on the original source, one
 piece per run (stay set = the piece; every unit written exactly once, verified by SHA-256 of each
 unit against the receipts and by substring search in the piece files); ranges from a module-restricted

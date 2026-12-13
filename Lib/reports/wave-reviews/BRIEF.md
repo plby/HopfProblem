@@ -7,20 +7,20 @@ whether the receipts are TRUE and COMPLETE, and whether the prose the agents wro
 You do not redo the work and you are not polite. A receipt sentence is verified by looking.
 
 ## Where things are (all READ-ONLY for you)
-* Source tree and history: `/home/goblin/hopf-lib-audit` (branch `lib/textbook-extraction`, head `8ff8d81e`).
+* Source tree and history: `~/hopf-lib-audit` (branch `lib/textbook-extraction`, head `8ff8d81e`).
   `git log/diff/show` and reading only. NEVER edit, commit, checkout, reset, stash, or branch there.
-* A fully built copy of the same head: `/home/goblin/hopf-lib-integration`. You may elaborate a scratch
-  file there: `cd /home/goblin/hopf-lib-integration && /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path>`.
+* A fully built copy of the same head: `~/hopf-lib-integration`. You may elaborate a scratch
+  file there: `cd ~/hopf-lib-integration && ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path>`.
   Scratch files may `import Lib.…`/`import Hopf.Proof.…` and use `#check`, `#print`, `#print axioms`,
   `set_option pp.universes true`, `example`. Keep them under
-  `/home/goblin/.claude/jobs/06995e68/tmp/review-waves/<slice>/`. NEVER run `lake build`, never edit files
+  `~/.claude/jobs/06995e68/tmp/review-waves/<slice>/`. NEVER run `lake build`, never edit files
   there, never run `lean-agent-ide dump`. One `lean` process at a time, at most ~10 elaborations.
-* Never use `/tmp`. Never push. Touch nothing else. Another agent is working in `/home/goblin/hopf-int7`;
+* Never use `/tmp`. Never push. Touch nothing else. Another agent is working in `~/hopf-int7`;
   leave it alone.
 * Dumps you may read (declaration tables: name, module, kind, range, type hashes, `uses`): wave-1 base
-  `/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl` (head `e669bc93`), wave-2 base
-  `/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl` (head `8eba3d72`), final
-  `/home/goblin/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl` (head `63337fee`, same Lean sources
+  `~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl` (head `e669bc93`), wave-2 base
+  `~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl` (head `8eba3d72`), final
+  `~/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl` (head `63337fee`, same Lean sources
   as `8ff8d81e`). `uses` lists only constants of `Hopf`/`Lib` modules, is raw (a use of `X._proof_1` is not
   a use of `X`), and misses names used only inside `simp only […]` sets that were eliminated.
 
@@ -120,7 +120,7 @@ Check, most important first:
 `CORRESPONDENCE.md`/`Lib.lean`, missing trailers.
 
 ## Output
-Write `/home/goblin/.claude/jobs/06995e68/tmp/review-waves/<slice>.md` (`W1` or `W2`; Markdown, at most
+Write `~/.claude/jobs/06995e68/tmp/review-waves/<slice>.md` (`W1` or `W2`; Markdown, at most
 ~350 lines) with exactly: (1) `# Review of the monolith wave — slice <X>` and one line **Verdict: ACCEPT /
 ACCEPT WITH FINDINGS / REJECT** with one sentence why; (2) `## Findings`, numbered, most serious first, each
 with where (file:line, commit, declaration), the evidence (both texts), what should happen, and a tag:

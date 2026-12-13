@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """manual_commit.py SRC_COMMIT METHOD [NOTE ...]: commit the staged/dirty tracked changes as the replay of SRC_COMMIT."""
 import sys, importlib.util
-spec = importlib.util.spec_from_file_location("replay", "/home/goblin/.claude/jobs/06995e68/tmp/int7/replay.py")
+spec = importlib.util.spec_from_file_location("replay", "~/.claude/jobs/06995e68/tmp/int7/replay.py")
 r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
 c = r.out("rev-parse", sys.argv[1]).strip()
 r.git("add", "-u")

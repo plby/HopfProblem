@@ -4,10 +4,10 @@ Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. One seat, no sub-agents
 
 ## Base
 
-- Worktree `/home/goblin/hopf-stage6-unit-e`, branch `seat/stage6-unit-e`, base
+- Worktree `~/hopf-stage6-unit-e`, branch `seat/stage6-unit-e`, base
   `886619fab49d628f0ed98b03d7c622222e19d1d0`. The seeded base build was up to date
   (`lake.sh build --no-build` of all targets: `All targets up-to-date (10418 jobs)`).
-- Frozen ledgers verified before editing (`/home/goblin/s6-notes/S6-W1-W4/`): FP
+- Frozen ledgers verified before editing (`~/s6-notes/S6-W1-W4/`): FP
   `3a4c4f83…0e78`, HR `027b0dac…ee83`, PD `85c1e3a7…3316` — all three equal the brief.
 - `git diff --stat ff11d53c2 886619fab -- <the fifteen paths>`: empty, exit 0. Every
   prototype was diffed against base and the diff matched the handoff (see each step).
@@ -190,7 +190,7 @@ Emotional state: +80.
 
 ## After the Fable review (2026-11-23)
 
-Review `/home/goblin/s6-notes/review/stage6-unit-e-FABLE-REVIEW.md`: MERGEABLE WITH FIXES (0 high,
+Review `~/s6-notes/review/stage6-unit-e-FABLE-REVIEW.md`: MERGEABLE WITH FIXES (0 high,
 0 medium, 4 low). The coordinator and the reviewer confirm the dropped `-- Model:` line. The four
 fixes are applied as form corrections on top of the frozen prototypes; no statement or proof term
 of a surviving declaration changes.

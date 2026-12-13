@@ -1,6 +1,6 @@
 # Stage 6 receipt — the cone-points packet
 
-Model: Claude Fable 5.1 (high). Seat `stage6-cone-points`, worktree `/home/goblin/hopf-stage6-cone-points`,
+Model: Claude Fable 5.1 (high). Seat `stage6-cone-points`, worktree `~/hopf-stage6-cone-points`,
 branch `seat/stage6-cone-points`.
 
 Verified before editing:
@@ -9,7 +9,7 @@ Verified before editing:
 - `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c` (the reviewed hash).
 - `sha256sum CENTER_NATIVE_CONE_POINTS_TEXTBOOK.md` = `2e009a8276e78df067317bdedfa5ca6a3ef51ce85f055a3396a7fb0a370ba37d`.
 
-Every build ran through `/home/goblin/seats/stage6-cone-points/lake.sh` (cores 16–19, no `-j`) after
+Every build ran through `~/seats/stage6-cone-points/lake.sh` (cores 16–19, no `-j`) after
 `export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`. Axiom lines were
 produced by `lake.sh env lean` on a scratch file printing `#print axioms` of every public output;
 "within bounds" means every line is within `[propext, Classical.choice, Quot.sound]`.
@@ -250,7 +250,7 @@ Implementation notes:
 
 ## Continuation: seat `stage6-cone-points-2`
 
-Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-2`, branch
+Model: Claude Opus 5.5 (effort high). Worktree `~/hopf-stage6-cone-points-2`, branch
 `seat/stage6-cone-points-2`, from `center/native@75930f3b` (the first seat's 117 boundaries merged).
 
 Verified before editing:
@@ -258,9 +258,9 @@ Verified before editing:
 - `git rev-parse HEAD` = `75930f3bca77786819d804379750543b72308c51` (the recorded branch head).
 - `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c` (the reviewed hash).
 
-Builds through `/home/goblin/seats/stage6-cone-points-2/lake.sh` (cores 16–19, no `-j`) with the git
+Builds through `~/seats/stage6-cone-points-2/lake.sh` (cores 16–19, no `-j`) with the git
 environment triple exported; axiom lines from `lake.sh env lean` on a scratch file under
-`/home/goblin/seats/stage6-cone-points-2/scratch/` printing `#print axioms` of every public output.
+`~/seats/stage6-cone-points-2/scratch/` printing `#print axioms` of every public output.
 Scope: the nodes the first seat listed as "not implemented, not returned", in ledger order; the 261
 nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 
@@ -557,7 +557,7 @@ Root registration, commit `33b4fdcb` ("chore(root): register the cone-points pac
 
 ## Continuation: seat `stage6-cone-points-3`
 
-Model: Claude Fable 5.1 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-3`, branch
+Model: Claude Fable 5.1 (effort high). Worktree `~/hopf-stage6-cone-points-3`, branch
 `seat/stage6-cone-points-3`, from `center/native@09bb1345` (the torus-ring packet TR001–TR025 merged).
 
 Verified before editing:
@@ -565,9 +565,9 @@ Verified before editing:
 - `git rev-parse HEAD` = `09bb1345d1dbdc6b631ebf36414073bb8606a2da` (the recorded branch head).
 - `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` (the re-frozen reviewed hash).
 
-Builds through `/home/goblin/seats/stage6-cone-points-3/lake.sh` (cores 8–11, no `-j`) with the git
+Builds through `~/seats/stage6-cone-points-3/lake.sh` (cores 8–11, no `-j`) with the git
 environment triple exported; axiom lines from `lake.sh env lean` on scratch files under
-`/home/goblin/seats/stage6-cone-points-3/scratch/` printing `#print axioms` of every public output.
+`~/seats/stage6-cone-points-3/scratch/` printing `#print axioms` of every public output.
 
 | Boundary | Node | Commit | Public outputs | Focused check | Axioms |
 |---|---|---|---|---|---|
@@ -790,7 +790,7 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
 
 ## Continuation: seat `stage6-cone-sheaf-naturality` (2026-11-08)
 
-Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cone-sheaf-naturality`, branch
+Model: Claude Opus 5.5 (effort high). Worktree `~/hopf-stage6-cone-sheaf-naturality`, branch
 `seat/stage6-cone-sheaf-naturality`, from `center/native@a3544ccf`.
 
 Verified before editing:
@@ -798,10 +798,10 @@ Verified before editing:
 - `git rev-parse HEAD` = `a3544ccf49db65ce1bef3a8e7f45737d5840d259` (the recorded branch head).
 - `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` (the frozen hash).
 
-Builds through `/home/goblin/seats/stage6-cone-sheaf-naturality/lake.sh` with the git environment triple
+Builds through `~/seats/stage6-cone-sheaf-naturality/lake.sh` with the git environment triple
 exported. Per boundary: `lake.sh build Lib.Topology.Sheaves.ConstantCohomologyNaturality` (resp.
 `…EquivariantSliceComparison`), `#print axioms` of every new public output, and a signature probe generated
-from the seventeen verbatim record extracts (`/home/goblin/seats/p7-census/scratch/CP-*-record.txt`): in the
+from the seventeen verbatim record extracts (`~/seats/p7-census/scratch/CP-*-record.txt`): in the
 recorded `open`/namespace context, `example : ∀ <recorded binders>, <recorded type> := @<name>` for every
 output, cumulatively over all boundaries done so far (`lake.sh env lean`, exit 0 at every boundary).
 

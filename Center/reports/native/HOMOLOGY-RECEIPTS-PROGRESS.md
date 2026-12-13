@@ -4,10 +4,10 @@ Branch `seat/stage6-homology-receipts`, base `83efa81164fdc91a848c6bd41be0b10e0b
 verified at start). center/native merged in three times: `1640da61` (Poincaré duality) as `70d734b3`,
 `6b4a4c2e` (cusp-fibre stalk packet CF N32–N52, K9) as `ca7f1f9f`, and `f68e5459` (forward-page batch 8
 `e450bc6c`, batch 9 partial) as `a511967b`. Current supplier base: center/native `f68e5459`.
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md`, SHA-256
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md`, SHA-256
 `8890f1156a24d1ad23da5f63c4a40d7c35ed7f6ae630fe76f0cd3191c320c3e2` (verified at start,
 2026-11-09T00:44+01:00). Signature skeletons (with `sorry`, never committed):
-`/home/goblin/seats/align-homology-receipts-2/scratch/*_InterfaceCheck.lean.txt`.
+`~/seats/align-homology-receipts-2/scratch/*_InterfaceCheck.lean.txt`.
 Worklist: ledger §3, boundaries in the §3 `order`; one commit per boundary.
 
 ## Done (boundary, node, commit, file)
@@ -283,7 +283,7 @@ FREE boundaries F4a–F5b and FP N11 in FORWARD-PAGE-PROGRESS.md "Fixed cut C"),
 Branch `seat/stage6-small-ready` from center/native @ `9a37c236d` (verified at start). Ledger SHA-256 at start: HR
 `b0dc61abc5cd0e9525599fe3b0f8079eade92f689759ae4f7bb0d2539b56fe90`, FP
 `c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (both equal the brief). Record:
-`/home/goblin/seats/p7-census-2/scratch/records/HR-N17a-record.txt` (= ledger `^### N17a`, line 22707, byte-equal).
+`~/seats/p7-census-2/scratch/records/HR-N17a-record.txt` (= ledger `^### N17a`, line 22707, byte-equal).
 The FP boundaries of the same seat (R13-F6, N27a) are tracked in FORWARD-PAGE-PROGRESS.md.
 ## Done
 - H14 (N17a, 1/1 output `Center.Native.Homology.restrictionUnit_H2_zero_bijective`, appended to
@@ -299,7 +299,7 @@ The FP boundaries of the same seat (R13-F6, N27a) are tracked in FORWARD-PAGE-PR
 # Stage 6 N18 / N18a / N21 — 2026-11-22T02:02:10+01:00
 Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (verified at start). HR ledger SHA-256 at start
 `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash). Records:
-`/home/goblin/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (ledger line 24790, the first `### N18`),
+`~/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (ledger line 24790, the first `### N18`),
 `HRA-N18a-record.txt`, `HRA-N21-record.txt`; all three byte-substrings of the frozen ledger.
 ## Done
 - N18 (H15): `commonOrientationTargets_zero`, `targetCoordinates_zero`, `targetGenerator_zero`,

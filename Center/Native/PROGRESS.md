@@ -1,4 +1,4 @@
-# P11 — the analytic realization (seat `p11`, branch `seat/p11`, worktree `/home/goblin/hopf-p11`)
+# P11 — the analytic realization (seat `p11`, branch `seat/p11`, worktree `~/hopf-p11`)
 
 Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`.
 
@@ -86,7 +86,7 @@ Historical `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_
 
 ---
 
-# Center/Native — progress (seat Claude Fable 5.1, branch `center/native`, worktree `/home/goblin/hopf-center`)
+# Center/Native — progress (seat Claude Fable 5.1, branch `center/native`, worktree `~/hopf-center`)
 
 Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf6688c0`.
 

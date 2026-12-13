@@ -1,7 +1,7 @@
 # integration 7d replay log (source pin H=0870a3da8ddccf2d78a8d609b5679e0877ee6b3b, base 41b46d37b3cdb89a9f2468554ace91c60bac28bb)
 [1] 0870a3da8ddccf2d78a8d609b5679e0877ee6b3b -> 32c9a73481edd96c4592c6e3cda86c3490ffe277 | cherry-pick
 b1 (after [1]): lake build Lib.Geometry.Hyperbolic.Models Lib.AxiomAudit -> Build completed successfully (9402 jobs).
-lake: /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7 (base worktree 8-13)
+lake: ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7 (base worktree 8-13)
 ## final.sh output
 2026-10-11T14:13:50+02:00
 32c9a734 feat(Lib): generalize polar reflections to arbitrary angular origins
@@ -26,7 +26,7 @@ dump 0
 39478
 2026-10-11T14:48:27+02:00
 done 0
-## base.sh output (worktree /home/goblin/hopf-int7d-base, detached 41b46d37)
+## base.sh output (worktree ~/hopf-int7d-base, detached 41b46d37)
 2026-10-11T14:13:50+02:00
 41b46d37 docs: NEXT_STEPS after the better homes; rename wave held back for the rebase
 basebuild 0

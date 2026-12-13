@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.Shortcuts",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/Shortcuts.lean",
+"source": "~/hopf-p11/Hopf/Proof/Shortcuts.lean",
 "source_sha256": "ff3774b6faa70ddb57962ed84a5b9af7ae46602a7de81c66bf67d98ebecb6a79",
 "units_kept": 0,
 "units_moved": 5,

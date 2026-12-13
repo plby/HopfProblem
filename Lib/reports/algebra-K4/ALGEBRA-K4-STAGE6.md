@@ -1,11 +1,11 @@
 # Stage 6 receipt — Noether complement / projector–exchange assembly (algebra lane K4)
 
-Model: Claude Opus 5.5, effort high. Worktree `/home/goblin/hopf-stage6-algebra-K4`, branch
+Model: Claude Opus 5.5, effort high. Worktree `~/hopf-stage6-algebra-K4`, branch
 `seat/stage6-algebra-K4`, base `center/native` @ `736d89df` (verified before the first edit:
 `git rev-parse HEAD` = `736d89df66021e9e5dcdb969b663875a822319a6`).
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_NOETHER_COMPLEMENT_LEDGER.md`, verified
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_NOETHER_COMPLEMENT_LEDGER.md`, verified
 SHA-256 `e254a2333f1f85ff67cd18701dc27abe4121434c39a8871c4bf73b68be983e91` (= reviewed hash).
-Toolchain Lean v4.33.0 through `/home/goblin/seats/stage6-algebra-K4/lake.sh`.
+Toolchain Lean v4.33.0 through `~/seats/stage6-algebra-K4/lake.sh`.
 
 ## Actual supplier signatures
 
@@ -184,10 +184,10 @@ checks by the resuming seat (2026-10-27).
 
 ## Amendment 2026-10-27 (ledger 8f816ce3…) and review fixes
 
-Fix seat (Claude Opus 5.5), brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`. Ledger SHA-256
+Fix seat (Claude Opus 5.5), brief `~/seats/briefs/fix-stage6-algebra-K4.md`. Ledger SHA-256
 `8f816ce3c11c121f3b656a95f2775fdeee82e5ec0323f33b0e0645c54a3b0719` verified before editing; binding list
 = §5 "Frozen Stage-6 handoff" items 1–8 of the ledger review "Final GO 2026-10-27"; review
-`/home/goblin/s6-notes/review/stage6-algebra-K4-FABLE-REVIEW.md`. Base: merge `fc8e6791` of center/native
+`~/s6-notes/review/stage6-algebra-K4-FABLE-REVIEW.md`. Base: merge `fc8e6791` of center/native
 `7c957af8` (K1 amendment-2, K3 amendment); `git merge-base --is-ancestor 7c957af8 HEAD` holds. Items 0–2
 by the first fix agent, items 3–10 by a fresh fix agent after a usage cut-off (item 3 was found
 uncommitted in the worktree, checked against the N22 record and §5 item 3, built and committed as is).

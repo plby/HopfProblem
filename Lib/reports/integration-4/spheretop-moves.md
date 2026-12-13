@@ -958,7 +958,7 @@ Source lines refer to `git show b78cfee8:Hopf/SphereTopology.lean` (the worktree
 
 No FREE row is blocked any more: the 55 rows the dependency closure had tied to `DiskOnePointCollapse.collapse` moved with it.
 
-### Build (worktree `/home/goblin/hopf-wt-spheretop2`, full chain, commit `079b628c`)
+### Build (worktree `~/hopf-wt-spheretop2`, full chain, commit `079b628c`)
 
 First attempt failed only on the `Hopf/LibShims.lean` export aliases (`Unknown identifier
 `PeriodTorusHigherHomology.singularHomologyMap_comp`` and friends, plus cascaded `change`/type

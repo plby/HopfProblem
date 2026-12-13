@@ -137,7 +137,7 @@ The old name remains in the historical records `Lib/reports/I.md` and `NEXT_STEP
 No import added: `Hopf/Proof/LCP/IntegralHomology.lean` imports `Hopf.LCP.IntegralHomology`, which
 imports `Lib.Topology.MappingTorus.Wang` (line 151). `Lib.lean` already registers Wang (line 106).
 
-## Build (worktree `/home/goblin/hopf-wt-wang`, toolchain v4.33.0)
+## Build (worktree `~/hopf-wt-wang`, toolchain v4.33.0)
 
 `lake build Lib`:
 ```

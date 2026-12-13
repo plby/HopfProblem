@@ -196,6 +196,6 @@ No source declaration was lost, added or changed type.
 `deadset.py` + `deadset.out` (dead set), `grepcheck.py` + `grepcheck.out`, `blocks.py` +
 `blocks_base.json` (block extraction), `move.py` + `ctx_removed.json` (the move), `verbatim_check.py`
 + `verbatim.out`, `reconcile.py` + `reconcile.out`, `envdiff.json`, `envdiff.txt`, `checks.out`,
-`unused_axioms.out`. Scripts read the scratch dumps under `/home/goblin/.claude/jobs/06995e68/tmp/`
+`unused_axioms.out`. Scripts read the scratch dumps under `~/.claude/jobs/06995e68/tmp/`
 (`head3/dump_head.jsonl`, `unused/dump_after.jsonl`); `move.py` read its header from
 `unused/unused_header.lean` in the scratch directory (the header is the top of the `Unused` file).

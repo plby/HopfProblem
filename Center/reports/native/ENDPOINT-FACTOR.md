@@ -1,6 +1,6 @@
 # Six-sphere recognition from native homology
 
-Model and effort: codex (xhigh). Worktree: `/home/goblin/hopf-endpoint-factor`.
+Model and effort: codex (xhigh). Worktree: `~/hopf-endpoint-factor`.
 Branch: `seat/endpoint-factor`. Base: `ab39a9df` (including the P8 derivation).
 Implementation commit: `2f94d058b3945b5086bcf4670ff365ea65fad538`.
 
@@ -62,8 +62,8 @@ the page hypotheses' types to that closure, although its proof passes only `P.ho
 Reproduction (with the guarded environment described below):
 
 ```text
-taskset -c 16-19 /home/goblin/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Hopf
-taskset -c 16-19 /home/goblin/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Shared.Proof.LCP
+taskset -c 16-19 ~/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Hopf
+taskset -c 16-19 ~/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Shared.Proof.LCP
 ```
 
 The before runs use the same commands with root `Center.Native.mathoverflow_1973_of_native`
@@ -74,10 +74,10 @@ still imports the identification route, as required to keep all public statement
 
 ## Validation
 
-Every Lake invocation uses `taskset -c 16-19 /home/goblin/seats/endpoint-factor/lake.sh`
+Every Lake invocation uses `taskset -c 16-19 ~/seats/endpoint-factor/lake.sh`
 with `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`, and
 `GIT_CONFIG_VALUE_0='*'` exported. Scratch and logs are under
-`/home/goblin/seats/endpoint-factor/scratch/`.
+`~/seats/endpoint-factor/scratch/`.
 
 - Baseline: `build W4W1.NativeCircuit` — `Build completed successfully (9376 jobs).`
 - Direct source check and exact Challenge-shaped examples: exit 0. The five new/changed

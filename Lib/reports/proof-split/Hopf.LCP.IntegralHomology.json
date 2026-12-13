@@ -1,6 +1,6 @@
 {
 "module": "Hopf.LCP.IntegralHomology",
-"source": "/home/goblin/hopf-lib-integration/Hopf/LCP/IntegralHomology.lean",
+"source": "~/hopf-lib-integration/Hopf/LCP/IntegralHomology.lean",
 "source_sha256": "dfd294cabe4b6e8bacafd1abd05954779c202e8965f9ffb4562f369dc5ed381a",
 "units_kept": 11,
 "units_moved": 2152,

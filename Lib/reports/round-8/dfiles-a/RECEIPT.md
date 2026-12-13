@@ -3,7 +3,7 @@
 Packet: `Lib/reports/round-7/judgement/d-files.md`, the five
 `Lib/Geometry/Manifold/Morse/` entries (`BeltCancellation`, `CutTransport`,
 `MiddleBlocks`, `MinimalSystem`, `SurgeryHomology`).  Branch `r8/dfiles-a`,
-worktree `/home/goblin/hopf-r8-dfiles-a`, base `4e15a034`.
+worktree `~/hopf-r8-dfiles-a`, base `4e15a034`.
 
 ## The constraint that shaped the result
 

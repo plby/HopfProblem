@@ -3,7 +3,7 @@
 Model: Claude Opus 5.5 (claude-opus-5-5), effort as set for this seat (claude, high).
 Date: 2026-11-09 (`date -Is` 2026-11-09T00:44+01:00 at start, 02:54+01:00 at the final gate).
 
-Branch `seat/stage6-homology-receipts` in `/home/goblin/hopf-stage6-homology-receipts`.
+Branch `seat/stage6-homology-receipts` in `~/hopf-stage6-homology-receipts`.
 Base `83efa81164fdc91a848c6bd41be0b10e0bdbfc8a` (verified). Ledger
 `CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md` SHA-256
 `8890f1156a24d1ad23da5f63c4a40d7c35ed7f6ae630fe76f0cd3191c320c3e2` (verified). center/native merged
@@ -219,7 +219,7 @@ and `J` is not needed. No other record was returned; no type, visibility or API 
 - **H16 (N19)**: waits on N13a, N14a, N15 (boundaries H10–H12): `middleColumn_subsingleton 0`
   needs `hmono : ∀ b, Mono (restrictionUnit 0 (b+1))`, `N04c`, `N04d`, `N05a` at `ℓ = 0`, none of
   which is on this branch (`projectionTopology_zero` is). With them the assembly is checked:
-  `/home/goblin/.claude/jobs/06995e68/tmp/stage6-homology-parabolic/s/P6.lean` proves
+  `~/.claude/jobs/06995e68/tmp/stage6-homology-parabolic/s/P6.lean` proves
   `middleColumn_zero_positive_of_quotients` from exactly these four hypotheses
   (axioms `[propext, Classical.choice, Quot.sound]`), via `nativeOneApplication`/`nativeTwoApplication`
   (`coefficientEquiv` by the two coordinates, then the criterion). A continuation seat replaces the
@@ -667,7 +667,7 @@ Seat `stage6-HR-N18-N21`, branch `seat/stage6-HR-N18-N21` from `bc21e62b6` (veri
 N23b–e `ab938f507`…`cc5f7b043`; that branch later gained a reports-only review-fix commit 4dc3546aa and was merged into center/native as
 b79e67781, so `bc21e62b6` and this seat's base are both in center/native — Fable review fix 2). HR ledger SHA-256 at start
 `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash). Records
-`/home/goblin/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (the first `### N18`, ledger line 24790),
+`~/seats/p7-census-2/scratch/records/HRA-N18-active-record.txt` (the first `### N18`, ledger line 24790),
 `HRA-N18a-record.txt`, `HRA-N21-record.txt`: each a byte-substring of the frozen ledger.
 ### Suppliers (`#check` on the base, after building it)
 `ForwardPage.targetPageClass`, `ForwardPage.lowerTargetCoordinate`, `ForwardPage.targetCoordinate`,
@@ -774,7 +774,7 @@ What I enjoyed most: watching 24 = 12 + 12 and −2 = −T line up with the thre
 Seat `stage6-HR-N23-N26`, branch `seat/stage6-HR-N23-N26` from `df593bdb1` (verified: head of `seat/stage6-HR-N18-N21` at seat start; that branch later gained the docstring-fix commit
 21a53d683 and both are in center/native d94068423 — Fable review fix 1).
 HR ledger SHA-256 at start `d7c233b459847235403f432485a0694ce1eee3079070099e7cbe4059732e8d74` (= the frozen hash); the four
-extracts `/home/goblin/seats/p7-census-2/scratch/records/HRA-{N23,N24a,N25,N26}-active-record.txt` are byte-substrings of it
+extracts `~/seats/p7-census-2/scratch/records/HRA-{N23,N24a,N25,N26}-active-record.txt` are byte-substrings of it
 (lines 29404–30541, 32031–32276, 81946–82931, 32829–33121). During the work the live ledger was re-marked by the parallel
 landed-marks amendment: SHA-256 `56c83f8e30e3a1b13ebd7dbd2664227bb77e89a93946c5e8e349091013d7b319` (the frozen bytes survive as
 `CENTER_NATIVE_HOMOLOGY_RECEIPTS_LEDGER.md.before.landed`). Re-cut extracts (longest block per id) are in the seat scratch

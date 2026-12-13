@@ -4,9 +4,9 @@ Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
 
 - Branch `seat/stage6-complex-C6`, start head `75971594d0c71d9e7ab147e9003997bebbdb5311`
   (verified with `git rev-parse HEAD` before editing).
-- Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_ANALYTIC_CENTER_LEDGER.md`,
+- Frozen ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_ANALYTIC_CENTER_LEDGER.md`,
   `sha256sum` = `713d1d2653f99e91360f8b3d6d231334182a24e821cfab81953b5ecc7f37bef0` (equals the reviewed hash).
-- Toolchain Lean v4.33.0 through `/home/goblin/seats/stage6-complex-C6/lake.sh` only.
+- Toolchain Lean v4.33.0 through `~/seats/stage6-complex-C6/lake.sh` only.
 
 ## Actual supplier signatures
 
@@ -285,7 +285,7 @@ obstructions, sphere application) wait only for the C5 filled-comparison package
 
 ## Review fixes 2026-10-29 (partial packet)
 
-Review `/home/goblin/s6-notes/review/stage6-complex-C6-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Fix seat:
+Review `~/s6-notes/review/stage6-complex-C6-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Fix seat:
 Claude Opus 5.5, effort high (low reasoning budget per call). No public statement of a recorded output
 changed.
 
@@ -317,10 +317,10 @@ Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
 
 - Branch `seat/stage6-complex-C6-2`, start head `ebaca7bc` (center/native with the C6 partial packet
   and the C5 tail landed), verified with `git rev-parse HEAD` before editing.
-- Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_ANALYTIC_CENTER_LEDGER.md`, `sha256sum` =
+- Frozen ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_ANALYTIC_CENTER_LEDGER.md`, `sha256sum` =
   `6695e763042372ff07948f2ca148fbcd5f3f3693d5fc79c811f7e7179d04b0d0` (equals the hash of the brief);
   textbook `482464df…` (verified).
-- Toolchain Lean v4.33.0 through `/home/goblin/seats/stage6-complex-C6-2/lake.sh` only.
+- Toolchain Lean v4.33.0 through `~/seats/stage6-complex-C6-2/lake.sh` only.
 
 ### Supplier census at `ebaca7bc`
 
@@ -480,7 +480,7 @@ At the final head (each line: total constants, constants from `Hopf`, from `Shar
 
 ### Review fixes 2026-10-28
 
-Fixes from the zero-context review `/home/goblin/s6-notes/review/stage6-complex-C6-2-FABLE-REVIEW.md`
+Fixes from the zero-context review `~/s6-notes/review/stage6-complex-C6-2-FABLE-REVIEW.md`
 (verdict MERGEABLE WITH FIXES; review dated 2026-10-28, fixes executed 2026-11-01 by the system clock).
 Fix seat: Claude Opus 5.5.
 

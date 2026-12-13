@@ -13,7 +13,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 2. The next boundary to implement is listed under "Next" below; implement it in the destination file
    named by its ledger record (files created so far are listed under "Files").
 3. Nodes listed under "Blocked" depend (through "Accepted predecessors" or "Exact earlier typed inputs")
-   on a returned node; `scratch/deps2.py <ids>` in the seat directory `/home/goblin/seats/stage6-cone-points`
+   on a returned node; `scratch/deps2.py <ids>` in the seat directory `~/seats/stage6-cone-points`
    computes the closure (`python3 deps2.py N03f N04h`).
 
 ## Done (boundary, node, commit)

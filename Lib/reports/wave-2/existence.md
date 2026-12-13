@@ -3,7 +3,7 @@
 - Agent: Claude Opus 5.5 (`claude-opus-5-5`). Second agent on this assignment: the first was
   stopped while still reading and left no commits.
 - Wall clock: start 2026-10-01 17:00 CEST, end 2026-10-01 18:45 CEST.
-- Worktree `/home/goblin/hopf-w2-existence`, branch `wave2/existence`, base `3760f829`.
+- Worktree `~/hopf-w2-existence`, branch `wave2/existence`, base `3760f829`.
 - Commits: `13444eb4` (split), `069798c8` (field docstrings), `e07cc702` (import trims),
   `86fde3fb` (docstring corrections, comment only), followed by this receipt.
 - Judgement entry: verdict C, "three subjects" (`Lib/reports/round-7/judgement/monoliths.md`).

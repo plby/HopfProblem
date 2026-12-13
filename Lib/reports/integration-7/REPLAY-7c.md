@@ -1,7 +1,7 @@
 # Integration 7c — `center-solution` `d4db0d1a..91485e80` (`Lib`, `Lib.lean`) onto `lib/integration`
 
 Run by Claude Opus 5.5 (model ID `claude-opus-5-5`), as a subagent of this seat; start 2026-10-03
-20:05 CEST, end 2026-10-03 20:40 CEST (this receipt's commit). Worktree `/home/goblin/hopf-int7c`,
+20:05 CEST, end 2026-10-03 20:40 CEST (this receipt's commit). Worktree `~/hopf-int7c`,
 branch `work/int7c`, base `41dde599` (= `lib/integration`). No push, no merge.
 
 Source head pinned at the start: `H = 91485e800aeadfa43cbf1f009516197a4a1da533`.
@@ -13,7 +13,7 @@ Range: `git rev-list --reverse d4db0d1a..H -- Lib Lib.lean` = 3 commits, one aut
 
 As in integration 7 / 7b (`REPLAY.md` §1, `REPLAY-7b.md` §1): `replay.py` (the integration-7 script with
 worktree, scratch path and an empty `MANUAL` set changed; kept in the job scratch
-`/home/goblin/.claude/jobs/06995e68/tmp/int7c/`) runs `git cherry-pick --no-commit`, would resolve
+`~/.claude/jobs/06995e68/tmp/int7c/`) runs `git cherry-pick --no-commit`, would resolve
 `Lib.lean` / `Lib/AxiomAudit.lean` conflicts by the append rule, stops on anything else, and commits with
 the original author name, email, author date and message verbatim (for `91485e80` this keeps its
 `Generated with [Devin]` line and `Co-Authored-By: Devin` trailer), then `(cherry picked from commit <sha>)`
@@ -83,7 +83,7 @@ units give +19; the earlier "Lib 3,762" in `NEXT_STEPS.md` is the undercounting 
 ## 6. Environment diff (`envdiff-7c.txt`, `envdiff-7c.json`)
 
 The `head3/dump_head.jsonl` base predates `Shared`/`Center`, so a fresh base was dumped from the untouched
-head: detached worktree `/home/goblin/hopf-int7c-base` at `41dde599` (build copied from
+head: detached worktree `~/hopf-int7c-base` at `41dde599` (build copied from
 `hopf-lib-integration`, `lake build Solution Lib Shared Center` green, 9491 jobs), then in both trees
 `lake env …/lean-agent-ide dump Solution Lib Shared Center --modules Hopf,Lib,Shared,Center`
 (base 39,159 constants, after 39,180).
@@ -112,15 +112,15 @@ VERDICT FAIL
 ## 7. Left
 
 - `center-solution` `Lib` commits beyond `H` at the end of this run: 0
-  (`git -C /home/goblin/hopf log --oneline d4db0d1a..center-solution -- Lib Lib.lean` lists exactly the three
+  (`git -C ~/hopf log --oneline d4db0d1a..center-solution -- Lib Lib.lean` lists exactly the three
   replayed commits; `center-solution` still at `91485e80`). The source worktree has two untracked files
-  `Lib/Geometry/Hyperbolic/G07AngularOrigin_Interface{,Consumer}Check.lean` (`git -C /home/goblin/hopf status
+  `Lib/Geometry/Hyperbolic/G07AngularOrigin_Interface{,Consumer}Check.lean` (`git -C ~/hopf status
   --short`); not committed, not part of this range.
 - `Models.lean` grows by 558 lines with this range (now 8,428 lines); the INTEGRATION-7 Left item on splitting it is unchanged
   (`wc -l Lib/Geometry/Hyperbolic/Models.lean`).
-- The base worktree `/home/goblin/hopf-int7c-base` (detached, no branch) is removed after this commit
-  (`git -C /home/goblin/hopf-lib-integration worktree list`).
+- The base worktree `~/hopf-int7c-base` (detached, no branch) is removed after this commit
+  (`git -C ~/hopf-lib-integration worktree list`).
 
 Reproduce: `git log --format='%H %an %ad%n%B' 41dde599..work/int7c`; checks as in §5 from the worktree root
 with `taskset -c 0-7` and the lake path of `replay-7c.log`; envdiff:
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_after.jsonl --receipt envdiff-7c.json`.
+`python3 ~/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_after.jsonl --receipt envdiff-7c.json`.

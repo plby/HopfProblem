@@ -8,20 +8,20 @@ the twins, not by trusting the sentence.
 
 ## Where things are (all read-only for you)
 
-* Source tree, all branches, git history: `/home/goblin/hopf-lib-audit` (branch
+* Source tree, all branches, git history: `~/hopf-lib-audit` (branch
   `lib/textbook-extraction`, head `39f1d12b`, the state after both rounds). Use it for `git log`,
   `git diff`, `git show`, reading files. NEVER edit, commit, checkout, reset, stash or create
   branches there.
-* A fully built copy of the same head: `/home/goblin/hopf-lib-integration` (same commit).
+* A fully built copy of the same head: `~/hopf-lib-integration` (same commit).
   You may elaborate a single file or a scratch file there with
-  `cd /home/goblin/hopf-lib-integration && /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path to .lean file>`.
+  `cd ~/hopf-lib-integration && ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path to .lean file>`.
   A scratch file may `import Lib.Foo.Bar` and use `#check`, `#print`, `#print axioms`, `example`.
-  Keep scratch files under `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/<your-id>/`.
+  Keep scratch files under `~/.claude/jobs/06995e68/tmp/review-pass/<your-id>/`.
   NEVER run `lake build` there, never edit files there, never run `lean-agent-ide dump` (it takes
   ten minutes and gigabytes; the dumps and envdiff outputs you need are already in the repo).
   Run at most one `lean` process at a time and at most ~6 elaborations in total; twenty
   reviewers share this machine.
-* Do not use `/tmp`. Do not push anything anywhere. Do not touch `/home/goblin/hopf`.
+* Do not use `/tmp`. Do not push anything anywhere. Do not touch `~/hopf`.
 * The Lean toolchain is v4.33.0 with the matching Mathlib; `autoImplicit` is off repo-wide.
 
 ## The library and the rounds
@@ -91,7 +91,7 @@ touched the same files; say so when it matters).
 
 ## Output
 
-Write your review to `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/<your-id>.md`
+Write your review to `~/.claude/jobs/06995e68/tmp/review-pass/<your-id>.md`
 (Markdown, no more than ~300 lines) with exactly these sections:
 
 1. `# Review of <receipt path>` then one line: **Verdict: ACCEPT / ACCEPT WITH FINDINGS / REJECT**

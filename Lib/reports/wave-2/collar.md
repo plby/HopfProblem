@@ -1,6 +1,6 @@
 # Wave 2 — `Lib/Geometry/Manifold/Collar.lean` (NAME = collar)
 
-Base `lib/integration` at `3760f829`; branch `wave2/collar`; worktree `/home/goblin/hopf-w2-collar`.
+Base `lib/integration` at `3760f829`; branch `wave2/collar`; worktree `~/hopf-w2-collar`.
 Judgement entry: `Lib/reports/round-7/judgement/monoliths.md` (verdict C, six topics).
 Model: Claude Fable 5.1 (`claude-fable-5-1`). Wall clock: started 2026-09-28 ≈23:55 CEST (reading,
 closure, tool runs; cut off twice with nothing committed), resumed 2026-10-01 15:39 CEST, ended

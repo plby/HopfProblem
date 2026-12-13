@@ -1,6 +1,6 @@
 # Wave 1 receipt — `Lib/Geometry/Manifold/Morse/Connection.lean`
 
-Branch `wave1/connection` (worktree `/home/goblin/hopf-w1-connection`), base `lib/integration` at
+Branch `wave1/connection` (worktree `~/hopf-w1-connection`), base `lib/integration` at
 `e669bc93`. Judgement: `Lib/reports/round-7/judgement/monoliths.md`, entry "Connection.lean
 (231 declarations, 8180 lines)", verdict C. Twin: Milnor, *Lectures on the h-cobordism theorem*,
 Theorem 5.4 (first cancellation theorem) and its proof in §5; the flow-box pieces cf. Lee,

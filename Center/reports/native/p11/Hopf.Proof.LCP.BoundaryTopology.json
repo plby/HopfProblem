@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.BoundaryTopology",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/BoundaryTopology.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/BoundaryTopology.lean",
 "source_sha256": "fea0a4d460cc6894550f872be406f2e3da943cb9ff3810e1a3dcc915e98a55d7",
 "units_kept": 2180,
 "units_moved": 7,

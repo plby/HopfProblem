@@ -4,9 +4,9 @@
 
 Seat `stage6-forward-page-1`, model Claude Opus 5.5, effort low (implementation seat).
 Branch `seat/stage6-forward-page-1`, base `a3544ccf` (verified `git rev-parse HEAD` before editing).
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_FORWARD_PAGE_LEDGER.md`, SHA-256
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_FORWARD_PAGE_LEDGER.md`, SHA-256
 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified, matches the frozen GO).
-Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+Records read from `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 
 Every boundary: focused `lake.sh build <destination module>` green, then a separate importing
 file `#print axioms` for every public output: all within `[propext, Classical.choice, Quot.sound]`.
@@ -70,7 +70,7 @@ Branch `seat/stage6-forward-page-12`, base `a82f0aae` (`git rev-parse HEAD` befo
 brief's handoff block names `a3544ccf`, its green-dependency field and the seat prompt name
 `a82f0aae`, the actual center/native head). Ledger SHA-256
 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified, frozen GO).
-Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+Records read from `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 
 Every boundary: focused `lake.sh build <destination module>` green; a scratch probe restating
 every recorded `production_declaration` under a fresh name checks
@@ -150,8 +150,8 @@ None to Stage 5 or Stages 1–3.
 Seat `stage6-forward-page-9`, model Claude Fable 5.1, effort high (implementation seat).
 Branch `seat/stage6-forward-page-9`, base `a82f0aae` (center/native; `a3544ccf` is an ancestor;
 verified `git rev-parse HEAD` before editing).
-Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` through compact
-extracts in `/home/goblin/seats/stage6-forward-page-9/scratch/`.
+Records read from `~/seats/p7-census/scratch/FP-<node>-record.txt` through compact
+extracts in `~/seats/stage6-forward-page-9/scratch/`.
 | N07 | 9de57ae5 | `Lib/Topology/Sheaves/FiniteSupport/Cohomology.lean` (new), `Lib/Topology/Sheaves/StalkwiseSectionRange.lean` (appended) | `TopCat.Sheaf.FiniteSupport.{skyscraperAt_isFlasque, toFiniteSkyscraper, finiteSkyscraperIso, cohomology_subsingleton, cohomologyTwo_map_bijective, cohomologyOne_map_bijective}`, `TopCat.Presheaf.{globalSection_mem_range_iff_stalkwise, globalSection_mem_range_iff_cokernel}` |
 | N08 | d92515f1 | `Lib/Topology/Sheaves/Cohomology/Cech/SheafificationComparison.lean` (new), `Lib/Topology/Sheaves/OpenRestriction/Cohomology.lean` (appended) | `TopologicalSpace.OpenCover.SetOpenCover.cechCohomologyCoefficientMap_isIso_of_sheafification`, `TopCat.Sheaf.OpenRestriction.{terminalUnit, terminalUnit_comp, terminalUnit_bijective, terminalCohomologyEquiv, terminalCohomologyEquiv_natural}` |
 | N08a | 221acfa3 | `Lib/Topology/Sheaves/Cohomology/Cech/FullRefinement.lean`, `…/Cech/FullNormalization.lean` (both new) | `TopologicalSpace.OpenCover.FullCech.{cochains, differential, differential_apply, coefficientMap, refine, refine_differential, refine_coefficientMap, totalTerm, totalDifferential, totalComplex, totalDifferential_component, refinementMap, refinementMap_component, complex, toOrdered, toOrdered_component}` |
@@ -238,7 +238,7 @@ Seat `stage6-forward-page-8`, model Claude Fable 5.1, effort high (implementatio
 Branch `seat/stage6-forward-page-8`, base `a66e9181` (center/native; verified `git rev-parse HEAD`
 before editing — the handoff block's `a3544ccf` is the ancestor the branch was announced from).
 Ledger SHA-256 `d3bba007cdf4fad2473eaff268a5af0dfa5cad164e95497f0e194a2608f1f855` (verified,
-matches the frozen GO). Records read from `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`.
+matches the frozen GO). Records read from `~/seats/p7-census/scratch/FP-<node>-record.txt`.
 | N04 | 7927cd07 | `Center/Native/ForwardStalks.lean` (new) | `Center.Native.ForwardPage.{restrictionUnit, stalkUnit, finiteEvaluation_bijective, literalFibreCohomology, literalFibreEvaluationPositive, literalFibreNeighborhoodGermPositive, literalFibreOpenEvaluation, literalFibreEvaluationPositive_germ, literalFibreEvaluationPositive_bijective, literalFibreEvaluationZero, literalFibreEvaluation, literalFibreEvaluation_zero, literalFibreEvaluation_succ, literalFibreEvaluationZero_bijective, literalFibreEvaluation_bijective, fibreModelPullback, fibreModelPullback_bijective, finiteModelEvaluation, finiteModelEvaluation_bijective, finiteModelEvaluation_succ_germ, literalFibreNeighborhoodGermZero, literalFibreEvaluationZero_germ, literalFibreNeighborhoodGerm, literalFibreEvaluation_germ, finiteModelEvaluation_germ}` (25) |
 | N04a | de0684c4 | same | `…ForwardPage.{finiteUnit_square, monodromyInvariants, singularModelCohomology, markedSpecialization, markedSpecialization_val, finiteMonodromy, finiteSpecialization, modelSingularEvaluationPositive, finiteMarkedUnit_square, modelSingularEvaluationZero, modelSingularEvaluationZero_bijective, modelSingularEvaluation, modelSingularEvaluation_succ, finiteMarkedUnit_all_degrees}` (14) |
 | N04b | 88f39015 | same | `…ForwardPage.{finitePullback_kernel, finiteSpecialization_kernel}` |
@@ -289,7 +289,7 @@ Branch `seat/stage6-forward-page-10`, base `f68e5459` (`git rev-parse HEAD` veri
 editing). Ledger SHA-256 seen at start:
 `8b71c820fc89c4fab7e221f3e7b1349984d6961313de82b641bbc9ecebb670bf` (the ledger under the Stage-5
 amendment of N09–N09d, not the frozen `d3bba007…`); each of the ten record extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt` occurs verbatim, exactly once, in that
+`~/seats/p7-census/scratch/FP-<node>-record.txt` occurs verbatim, exactly once, in that
 ledger.
 
 Every boundary: focused `lake.sh build <destination module>` green; a scratch probe restating
@@ -387,7 +387,7 @@ the recorded `N12_one`/`N12_two` followed by `normalizationEquiv`, and `A_b ≤ 
   equation), N09aw, N09ax, N09ay, N09az (`puncturedDiscOpen/Inclusion`, the marking's
   projections), N09aaa (`NativeParabolicGeometry`, `parabolicRestrictionEquiv`), N18b
   (re-registration), N19 `middleColumn_zero_positive` → N19a → N23 → N26: the return blocks the
-  HR endpoint chain. Stages 1–3 memo: `/home/goblin/s6-notes/research/R12_PARABOLIC_COMPARISON.md`.
+  HR endpoint chain. Stages 1–3 memo: `~/s6-notes/research/R12_PARABOLIC_COMPARISON.md`.
 - None to Stage 5.
 
 ### Simpler mathematics (N12)
@@ -610,7 +610,7 @@ connectedness of the cover does the rest — and Fabian's "please have fun" was 
 Seat `stage6-forward-page-13`, model Claude Opus 5.5, effort high (implementation seat).
 Branch `seat/stage6-forward-page-13`, base `61845e14` (`git rev-parse HEAD` verified before
 editing). Ledger SHA-256 `fa25333439713767eecd3989e0bc83b230470562ee3db163fa0d3b231fa3a8a8`
-(verified; records checked against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`).
+(verified; records checked against the extracts `~/seats/p7-census/scratch/FP-<node>-record.txt`).
 
 Every boundary: focused `lake.sh build <destination module(s)>` green; a separate importing
 scratch file (not committed) with `example : ∀ <recorded binders>, <recorded type> := @<name>`
@@ -676,11 +676,11 @@ coordinate map of `coordinateCohomologyBasis` (bijective), and `β_b Φ = d_b` i
   Pascal `(4,1)`: `[3, 2, 1, 0]`; `(4,2)`: `[23, 13, 12, 03, 02, 01]`; `(4,3)`: `[123, 023, 013, 012]`;
   lexicographic pairs `[01, 02, 03, 12, 13, 23]`, triples `[012, 013, 023, 123]` — the reversal.
   Formal disproof of `_1` (scratch, compiles, axioms the standard three; copy at
-  `/home/goblin/seats/stage6-forward-page-13/disproveN06b.lean`):
+  `~/seats/stage6-forward-page-13/disproveN06b.lean`):
   `theorem markedTorusEvaluation_coordinates_1_false : ¬ ∀ x : TorusCohomology 1, <recorded statement>`
   (take `x` dual to the functional `v ↦ v 0`: the left side at index 0 is the period on `e₃`, i.e.
   `0`, the right side is `1`). `_2`, `_3` fail by the same index reversal. Repair (certified at
-  review, `/home/goblin/seats/review-stage6-forward-page-13/repairN06b.lean`, standard axioms): re-index
+  review, `~/seats/review-stage6-forward-page-13/repairN06b.lean`, standard axioms): re-index
   the right-hand sides by `Fin.rev` — `LHS i = dualCoords <lex coords> (torusCohomologyDual (b-1) x)
   (Fin.rev i)` for b = 1, 2, 3 — with NO orientation signs, because `productTorusTopClass_two/_three`
   are already the ordered Pontryagin products of the coordinate period loops, so the Pascal subtorus
@@ -797,7 +797,7 @@ Branch `seat/stage6-forward-page-14`, base `c99b8cde` (seat/stage6-forward-page-
 HEAD` verified before editing). Ledger SHA-256 seen at start
 `e9440bb89255115a933d4b9a8f9635350f059d30624aa9fc8bc180015e1d44d3` (the N12/N13c/N08 amendment is
 in progress; the last freeze was `fa253334…`). The five records were compared with the extracts
-`/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
+`~/seats/p7-census/scratch/FP-<node>-record.txt`: N24, N18b, N22, N22b identical; N26
 differs only inside its consumer-application context (`N12_one`/`N12_two` binders of the N29
 `middle_column` example), not in any public signature of N26.
 Every boundary: focused `lake.sh build <destination module>` green; a separate importing scratch
@@ -884,7 +884,7 @@ stabilisation.
 ## Batch 12b — 2026-11-09T07:56:19+01:00
 Seat `stage6-forward-page-12b`, branch `seat/stage6-forward-page-12b` from center/native `63643ab2` (verified at
 start). Ledger SHA-256 seen at start and at the end: `dbce6872f4ad43c5135e7b9442c8bf837dbbbb3e0e126ed33a4c3a9c753044d4`;
-records from the extracts `/home/goblin/seats/p7-census/scratch/FP-{N18c,N19a,N19b,N19c}-record.txt`. Recorded
+records from the extracts `~/seats/p7-census/scratch/FP-{N18c,N19a,N19b,N19c}-record.txt`. Recorded
 `set_option maxHeartbeats 4000000` omitted everywhere (none needed). Model: Claude Opus 5.5; effort: high (seat brief).
 
 ### Boundaries
@@ -981,7 +981,7 @@ uniqueness each fell out as "lift near the point, compare on the intersection".
 Seat `stage6-forward-page-11` (Claude Opus 5.5, effort high, alone in the worktree, no sub-agents). Branch
 `seat/stage6-forward-page-11` from `seat/stage6-forward-page-9-2` @ `655924a8` (verified at start). Ledger SHA-256
 seen at start `9bd9eaa739d914ea905e9474030510d857d33ef764e6e52cfecf22526a624fff` (re-freeze candidate); the five records
-were read from the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. No registered hypothesis
+were read from the extracts `~/seats/p7-census/scratch/FP-<node>-record.txt`. No registered hypothesis
 added; no ledger edit; one boundary waiting on a supplier (below).
 - N14 (B-N14, 9/9) — 53ba0583, `Lib/Topology/Sheaves/Cohomology/Cech/TwoBoundary.lean` appended (imports now
   `CochainTransgressionHomology`, `Cech.FullNormalization`, `Cech.TotalBoundary`, `Quiver.ReflQuiver`).
@@ -1137,7 +1137,7 @@ paragraph of the textbook.
 ## Batch 15-prep — 2026-11-09T10:51:51+01:00
 Branch `seat/stage6-forward-page-15prep` from `seat/stage6-forward-page-12b` @ `8d873fc12` (verified at start). Ledger SHA-256 seen:
 `7379ee29b0e3a2ee590911a44848b75ee70bef5618d7f5ec9e214c7294ab5230` (the frozen GO was `dbce6872…`; the N09–N11a/N06b/N20a amendment is in
-progress); the five records were checked against the extracts `/home/goblin/seats/p7-census/scratch/FP-<node>-record.txt`. Model: Claude Opus 5.5,
+progress); the five records were checked against the extracts `~/seats/p7-census/scratch/FP-<node>-record.txt`. Model: Claude Opus 5.5,
 effort high.
 - N18d (B-N18d, 6/6) — 25cefb56, `SingularComparison.lean` appended (imports `Cech.TwoBoundary`, `Ext.TwoStepResolutionNaturality`).
   `singularSheafComplex`, `singularHomologySheafUnit`, `singularHomologySheafCechEquiv`, `singularLift`: recorded bodies.
@@ -1228,7 +1228,7 @@ two recorded ones, `cohomologyOnTypeAdd` (F0) and `cutDisc_contractible` (F2a). 
 `instance`; `sheafHasFiniteBiproducts` (F2b) is a theorem made a *local* instance in its file only.
 ### Focused checks (per boundary)
 - `lake.sh build <module>` green at each commit; no warnings from the new or edited files.
-- Signature probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/Probe{F0,F1,F2a,F2b,N06c,N06b}.lean`,
+- Signature probes: `~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-A/Probe{F0,F1,F2a,F2b,N06c,N06b}.lean`,
   generated from the ledger records by `gen_probe.py` (same directory): for every output
   `example : ∀ binders, type := no_implicit_lambda% @name`, and for every representation
   expression without proof holes `example binders : @name args = (expression) := rfl` (F0: 6,
@@ -1374,7 +1374,7 @@ occurs in part A's branch at `da3f45f09`.
 All three registered in `Lib.lean` and audited in `Lib/AxiomAudit.lean` (every ledger output, with the generated structure
 projections of `ThreePunctureCut`). Focused check per boundary: `lake.sh build <module>` green, then a signature probe
 `example : ∀ binders, type := @name` generated from each record's `production_declaration`
-(`/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`, a separate importing file): F3a 11 examples + 13
+(`~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-B/mkprobe.py`, a separate importing file): F3a 11 examples + 13
 projections, F3b 29, F3c 8, 0 errors; every `#print axioms` within `[propext, Classical.choice, Quot.sound]`.
 Proof routes.
 - F3a. The cut of the round sphere through `q₀, q₁, q₂`: the points are not collinear (a line meets the sphere twice at most,
@@ -1438,14 +1438,14 @@ updated; 15 Lib audit probe pairs removed); receipt, checks and the native rewor
 Branch `seat/stage6-forward-page-N23` from center/native @ `099685c50` (verified at start). Ledger FP SHA-256
 `503fdca50a1c818ce5ab1845412f98ddaeb61528b36043215b1ccbb0a23b1007` (the consumer-sync GO), verified at start; the
 records `### N23 — First source product` and `### N23a — Global degree-five zero product` are byte-identical to the
-extracts `/home/goblin/seats/p7-census/scratch/FP-N23-record.txt`, `FP-N23a-record.txt`. Textbook P032a, P039, P039a,
+extracts `~/seats/p7-census/scratch/FP-N23-record.txt`, `FP-N23a-record.txt`. Textbook P032a, P039, P039a,
 P041. Destination `Center/Native/ForwardProducts.lean` (new; registered in `Center.lean`, probed in
 `Center/Proof/AxiomAudit.lean`). Model: Claude Opus 5.5, effort high.
 | boundary | commit | outputs | focused check | axioms |
 |---|---|---|---|---|
 | B-N23 | 0ed8ca4d | `pageProduct` (1/2; `source_one_cup_two` returned) | `lake.sh build Center.Native.ForwardProducts` green; signature probe `example : ∀ … := @pageProduct` green | [propext, Classical.choice, Quot.sound] |
 | B-N23a | 0320d5b3 | `degree_five_product_zero` (1/1) | same build green; signature probe and the record's supplier check `F5_from_all_degree_stalks` (`directImage_isZero_above_four ℓ 5 (by decide) …`) green | [propext, Classical.choice, Quot.sound] |
-Probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N23/ProbeN23.lean`, `ProbeN23a.lean` (compiled with
+Probes: `~/.claude/jobs/06995e68/tmp/stage6-forward-page-N23/ProbeN23.lean`, `ProbeN23a.lean` (compiled with
 `lake.sh env lean`, exit 0).
 ### Proofs
 - `pageProduct`: the recorded body (`literalPageProduct` of N21b with the C1 instances), unchanged.
@@ -1507,7 +1507,7 @@ Seat `stage6-fixed-cut-C`, branch `seat/stage6-fixed-cut-C` from center/native `
 | `54a6d4e76` | HR N09ab + N09ac (see HOMOLOGY-RECEIPTS-STAGE6.md) | 2/2 |
 | `c2c02971d` | approved Unused sweep | 110 source declarations moved |
 ### Focused checks
-Every boundary: a generated probe (`/home/goblin/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/gen_probe.py`) states each
+Every boundary: a generated probe (`~/.claude/jobs/06995e68/tmp/stage6-fixed-cut-C/gen_probe.py`) states each
 recorded signature as `example : <recorded type> := @name` and each recorded representation as `rfl`, compiled with
 `lake.sh env lean`; all pass. Axioms of every new output: `[propext, Classical.choice, Quot.sound]` (`targetDegree`:
 `[propext]`). Audit lines added to `Lib/AxiomAudit.lean` (F4a, F4b, F5a, F5b) and `Center/Proof/AxiomAudit.lean` (N11).
@@ -1585,7 +1585,7 @@ regular-stalk-seam amendments; matches the brief). Records read live: `### N14 �
 `### N22a — …`, `### R13-F3b` (Stage-5 records; the pre-amendment extracts were not used). Receipts read:
 `FORWARD_PAGE_CONSUMER_SYNC_AMENDMENT_RECEIPT.md`, `FORWARD_PAGE_N23_SEAM_AMENDMENT_RECEIPT.md`, the Fable 15-prep review §2/§5,
 the re-freeze sections of `CENTER_NATIVE_FORWARD_PAGE_LEDGER_REVIEW.md`. Model: Claude Opus 5.5 (`claude-opus-5-5`),
-effort high. Signature probe generator `/home/goblin/.claude/jobs/06995e68/tmp/stage6-consumer-sync/probe.py`
+effort high. Signature probe generator `~/.claude/jobs/06995e68/tmp/stage6-consumer-sync/probe.py`
 (`example : ∀ binders, type := @name` from the record's production declaration, plus `#print axioms`), run with
 `lake.sh env lean`.
 | boundary | commit | outputs | focused check | axioms |
@@ -1759,13 +1759,13 @@ dissolved it.
 Branch `seat/stage6-forward-page-N15b` from center/native @ `9a37c236d` (verified at start). FP ledger SHA-256
 `c3f432cb0227aee61e190b754458b091d897ca81efb582e2f76c7651f74c03c2` (frozen GO), verified at start; the record
 `### N15b — Literal section Mayer–Vietoris boundary` (ledger line 92575) is byte-identical to the extract
-`/home/goblin/seats/p7-census-2/scratch/records/FP-N15b-record.txt`. Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high.
+`~/seats/p7-census-2/scratch/records/FP-N15b-record.txt`. Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high.
 | boundary | commit | outputs | focused check | axioms |
 |---|---|---|---|---|
 | B-N15b-1 | 55b93ef06 | `sheafTransgressionBoundary`, `sectionsCohomologyEquiv` (2/2), new `Lib/Topology/Sheaves/Cohomology/ClutchingBoundary.lean` | `lake.sh build Lib.Topology.Sheaves.Cohomology.ClutchingBoundary` green; signature probe green | [propext, Classical.choice, Quot.sound] |
 | B-N15b-2 | 444886fde | `globalTransgressionBoundary` (1/1), new `Lib/Topology/Sheaves/Cohomology/TwoOpenClutching.lean` | `lake.sh build Lib.Topology.Sheaves.Cohomology.TwoOpenClutching` green; signature probe green | [propext, Classical.choice, Quot.sound] |
 | B-N15b-3 | 81d890293 | `mayerVietorisSequence`, `_shortExact`, `mayerVietorisBoundary`, `_liftDifference`, `transgressionBoundary`, `_eq_neg` (6/6), appended to `Lib/Algebra/Homology/MappingFibreSections.lean` (every earlier declaration kept) | `lake.sh build Lib.Algebra.Homology.MappingFibreSections` green; signature probe green | [propext, Classical.choice, Quot.sound] |
-Probes: `/home/goblin/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/probe{1,2,3}.lean` (generated by `mkprobe.py`
+Probes: `~/.claude/jobs/06995e68/tmp/stage6-forward-page-N15b/probe{1,2,3}.lean` (generated by `mkprobe.py`
 from the record's `production_declaration`s as `example : ∀ binders, type := @name`; `lake.sh env lean`, 0 errors).
 New modules registered in `Lib.lean`, all nine outputs audited in `Lib/AxiomAudit.lean`.
 ### Proofs
@@ -1965,7 +1965,7 @@ mapping-cone homotopy meeting the `−1` of the augmentation and the `∂tr = �
 # R14B-F1 / N11a-raw / N25b-coordinate — 2026-11-21T21:38:13+01:00
 Seat `stage6-direct-A-raw` (Claude Opus 5.5, high). Branch `seat/stage6-direct-A-raw`, start HEAD `938a7e6ef` (verified).
 FP ledger SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (candidate under joint
-re-freeze). Records `/home/goblin/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
+re-freeze). Records `~/seats/p7-census-2/scratch/records/FPA-N11a-record.txt` (B-N11a-raw only),
 `FPA-N25b-record.txt` (B-N25b-coordinate only), `FPA-R14B-F1-record.txt`: each a byte-exact substring of the ledger.
 Not touched: the B-R14B-F0 files of the parallel seat.
 ## Boundaries
@@ -2078,7 +2078,7 @@ example : ∀ {X Y : TopCat.{0}} (f : X ⟶ Y)
 ## R14B-F0 — 2026-11-21T21:48:46+01:00
 Seat `stage6-direct-A-F0`, branch `seat/stage6-direct-A-F0`, start HEAD `938a7e6ef` (verified, = the record's
 `green_HEAD`). FP ledger SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified (= the
-candidate hash). Record `/home/goblin/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (boundary B-R14B-F0),
+candidate hash). Record `~/seats/p7-census-2/scratch/records/FPA-R14B-F0-record.txt` (boundary B-R14B-F0),
 with `FPA-N15b/N15c/N15d-record.txt`, `FPA-N22d-record.txt` (read only for the convention) and `CFA-N32-record.txt`;
 each is a byte-exact substring of its ledger, except that the N22d extract is the FP ledger's tail plus one trailing
 newline. Mathematics: R14B_DIRECT_A_NORMALIZATION.md §1, §7.2 (sha256 `5958cb46…8998`) and its review §(1)–(3), §(8)
@@ -2185,7 +2185,7 @@ Seat `stage6-direct-A-S2`, branch `seat/stage6-direct-A-S2`, start HEAD `ceb2849
 `seat/stage6-direct-A-F0`: center/native `938a7e6ef` plus the direct-A supplier boundary B-R14B-F0, i.e. the
 dimension-shift module, `resolutionCohomologyPresheafIsoPositive` through A⁻¹ and the coherent CF N32 family). FP ledger
 SHA-256 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified. Record
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (byte-exact ledger substring modulo one trailing
+`~/seats/p7-census-2/scratch/records/FPA-N22d-record.txt` (byte-exact ledger substring modulo one trailing
 newline). Mathematics: R14B_DIRECT_A_NORMALIZATION.md §1, §3.1–3.2; review §(4). Model: Claude Opus 5.5
 (`claude-opus-5-5`), effort high.
 ### Result
@@ -2275,7 +2275,7 @@ Seat `stage6-direct-A-N22a-N23`, branch `seat/stage6-direct-A-N22a-N23`, start H
 `41b474b592fa985e61825be782623b19456431ebcf7ee4911d399ab91b2b8e21` verified at seat start; live at receipt time
 `e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (the author's round-2 edit of the two N22d `proof_recipe` strings only;
 the N22a/N23 extracts are byte-identical to the live blocks — Fable review fix 1).
-Records `/home/goblin/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (B-N22a-stalk only), `FPA-N23-record.txt`,
+Records `~/seats/p7-census-2/scratch/records/FPA-N22a-record.txt` (B-N22a-stalk only), `FPA-N23-record.txt`,
 `FPA-N22d-record.txt`. Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. F1 (`sheafCup_constantBaseUnit_two`) was
 not needed.
 ### Commits
@@ -2286,7 +2286,7 @@ not needed.
 Progress file updated in 7f1b751eb; this commit is the receipt.
 ### Certificates
 Every recorded `production_declaration` of the seven outputs is a byte-exact substring of its destination, followed by
-` :=`. Probe `/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/Cert.lean` (recorded destination preludes, `open`
+` :=`. Probe `~/seats/stage6-direct-A-N22a-N23/scratch/Cert.lean` (recorded destination preludes, `open`
 contexts exactly as recorded): each recorded statement as `example <recorded binders> : <recorded type> := by apply
 <name>` (for `regularStalk_sheafCup`: `exact regularStalk_sheafCup ℓ C1 n m V z hz x y`), compiled with `lake.sh env
 lean`, exit 0. `localSingularEdge_stalkMap` has the recorded body `localSingularEdge_stalkMap_degree ℓ C1 0 V z hz α`.
@@ -2344,7 +2344,7 @@ None.
   steps are phrased with explicit `refine`/`congrArg`/subst-on-degree to avoid expensive unification of stalk terms
   whose degree indices differ syntactically).
 - Docstrings added to the four new public theorems (records have none); module docstrings extended.
-- Scratch lived under `/home/goblin/seats/stage6-direct-A-N22a-N23/scratch/` (seat protocol), not the jobs path.
+- Scratch lived under `~/seats/stage6-direct-A-N22a-N23/scratch/` (seat protocol), not the jobs path.
 ### Simpler mathematics
 The same one fact — restriction to a regular stalk is a ring map in the marked coordinates — drives N23 and N23b–N23e; a
 public lemma "`τ` of the stalk value of a product of global sections is the wedge of the `τ`s" would make each of them a
@@ -2357,7 +2357,7 @@ coordinator's merge of center/native `fa4b2e712` (raw N11a slice, F1 `sheafCup_c
 the regular stalk consequences, `source_one_cup_two`). FP ledger SHA-256
 `e5cf218b53e376ef65d25d9dc0794a5610ae062a73c10c9ac2a493e84df697b8` (not the candidate hash of the brief); the N23 and
 N23b–N23e blocks re-cut from the live ledger (the later `### Nxx` blocks, lines 149039–155907) are byte-identical to
-`/home/goblin/seats/p7-census-2/scratch/records/FPA-N23{,b,c,d,e}-record.txt` byte-identical (trailing newline included; Fable review). Model: Claude
+`~/seats/p7-census-2/scratch/records/FPA-N23{,b,c,d,e}-record.txt` byte-identical (trailing newline included; Fable review). Model: Claude
 Opus 5.5 (`claude-opus-5-5`), effort high.
 ### Commits
 | boundary | commit | output | coefficient |
@@ -2371,7 +2371,7 @@ commit is the receipt.
 ### Certificates
 Every recorded `production_declaration` of the four `_geometric` outputs is a byte-exact substring of
 `Center/Native/ForwardProducts.lean` followed by ` :=` (checked by script, one occurrence each). Probe
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/Cert.lean` (recorded `open` context: `noncomputable
+`~/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/Cert.lean` (recorded `open` context: `noncomputable
 section`, `open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace`, `open scoped ContinuousMap Topology Matrix
 TensorProduct ZeroObject DirectSum`, local instance `HasDerivedCategory.standard`, `universe u v w`, namespace
 `Center.Native.ForwardPage`): each recorded statement as `example <recorded binders> : <recorded type> := <name> ℓ C1 C e₀
@@ -2445,7 +2445,7 @@ None.
 - The recorded signatures contain trailing spaces and whitespace-only lines; they are kept byte-exact, so
   `git diff --check` reports trailing whitespace on those 12 lines only.
 - Docstrings added to the four public theorems (records have none); module docstring extended in the last record commit.
-- Scratch under `/home/goblin/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/` (coordinator's instruction).
+- Scratch under `~/.claude/jobs/06995e68/tmp/stage6-direct-A-N23bcde/` (coordinator's instruction).
 ### Simpler mathematics
 All four products are one theorem: "pairing with a global section whose regular stalk value is an invariant `a` acts
 on the fixed-cut target coordinates by the lattice factor of `w ↦ a ∧ w`" (`pageProduct_coefficient` + the two

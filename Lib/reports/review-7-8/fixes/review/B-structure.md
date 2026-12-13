@@ -11,8 +11,8 @@ imported by nothing, so nothing enforces it; two commit-hygiene and counting nit
 
 Branches reviewed: `fix/names-dfiles` (`0ae6c1b1..97a28ff0`, 6 commits), `fix/moved`
 (`9725a329..18514411`, 6), `fix/dup-dfa` (`6efd75bf..efbd141e`, 6). Head compared: `8da46f0d`.
-Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/review-fix/B/{B1,B2}.lean` with outputs
-`B1.out`, `B2.out` (two elaborations in `/home/goblin/hopf-lib-integration`).
+Scratch: `~/.claude/jobs/06995e68/tmp/review-fix/B/{B1,B2}.lean` with outputs
+`B1.out`, `B2.out` (two elaborations in `~/hopf-lib-integration`).
 
 ## Findings
 
@@ -84,7 +84,7 @@ universe arguments concrete (`Type`, `.{0}`), same as the deleted statement. Str
 
 The branch diff of `Basic.lean` removes exactly the four docstring+theorem blocks and adds nothing
 (`grep -c '^+'` → 1, the `+++` header); `cochainMap_d` survives and is used by `CochainHomotopy.lean`.
-The fixer's `Check.lean` (`/home/goblin/.claude/jobs/06995e68/tmp/fix-dup-dfa/Check.lean`) contains
+The fixer's `Check.lean` (`~/.claude/jobs/06995e68/tmp/fix-dup-dfa/Check.lean`) contains
 the same four examples; I re-elaborated them independently in `B1.lean`.
 
 **(e) `Fin.tailHeadAddEquiv`** (base `IntegerPresentation.lean`):
@@ -150,7 +150,7 @@ moved before the colon; proof identical modulo `_root_.`. Placement sensible (on
   round envdiff lists exactly 5 lost / 3 added source names, none of them a renamed name, 0 moves,
   0 ambiguous — so the map fired for all three renames; there are no other renames on the three
   branches (branch diffs read in full). The three per-branch `envdiff.txt` files still exist under
-  `/home/goblin/.claude/jobs/06995e68/tmp/fix-{names-dfiles,moved,dup-dfa}/` and their first lines
+  `~/.claude/jobs/06995e68/tmp/fix-{names-dfiles,moved,dup-dfa}/` and their first lines
   match the receipts (38254 → 38256 / 38250 / 38250).
 * `import Hopf` under `Lib/`: none in any `.lean` (only in `Lib/docs/*.md` and `.lean.txt` logs).
   `Lib.lean`: 440 → 442 (`names-dfiles`) → 439 at head (−3 duplicate lines from `moved`; no other
@@ -201,7 +201,7 @@ No `sorry`, `axiom`, `admit`, `maxHeartbeats`, `unsafe`, `native_decide`; no `@[
 removed; no `noncomputable` added; no `private` removed. Files touched under `Lib/reports/`: only
 each branch's own receipt (`fixes/names-dfiles.md`, `fixes/moved.md`, `fixes/dup-dfa.md`); nothing
 under `Lib/reviews/`, `TEXTBOOK.md`, `DECOMPOSITION.md`, `CORRESPONDENCE.md`. All 18 commits carry
-both trailers (`Co-Authored-By: Claude Opus 5`, `Claude-Session: …session_01VZt4JDgce67x5QTThwQ3E2`),
+both trailers (`Co-Authored-By: Claude Opus 5`, `Claude-Session: …session_<removed>`),
 one commit per fix item, bodies name the finding closed. No later branch touched any file these
 three edited (`git log 62d45257..9a6e125a -- <file>` lists only these branches' commits), so the
 branch tips equal the head for every file above.

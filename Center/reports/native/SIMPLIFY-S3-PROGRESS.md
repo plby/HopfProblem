@@ -1,14 +1,14 @@
 # S3 — Stage 6 progress: the cusp inward-push Challenge
 
 Seat `stage6-simplify-S3`, branch `seat/stage6-simplify-S3` from `center/native` @ `05eeac1d`.
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md`, SHA-256
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md`, SHA-256
 `2f85396484c1c0549420e6b41b40c9bddc9f91852718472a56bdc9674b32a70d` (verified).
-Model: Claude Opus 5.5. Lake only through `/home/goblin/seats/stage6-simplify-S3/lake.sh`
+Model: Claude Opus 5.5. Lake only through `~/seats/stage6-simplify-S3/lake.sh`
 (`taskset -c 8-11`, git safe-directory env triple).
 
 Resume aid: the per-node signatures (Lean text with `sorry` placeholders) are the `signature` and
 `representation.additional_aggregate_block` fields of the ledger's §2 JSON records; the reviewer's
-`recreate.py` in `/home/goblin/seats/freeze-simplify-S3/scratch/rereview-frozen-only-20261022/`
+`recreate.py` in `~/seats/freeze-simplify-S3/scratch/rereview-frozen-only-20261022/`
 extracts them into `nodes.json`. Header used for module FREE files: the ledger header minus
 `open CategoryTheory` where no category theory is imported (the namespace does not exist there).
 Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs (all within
@@ -60,8 +60,8 @@ None.
 ## Review fixes (2026-10-23)
 
 Fix agent: Claude Fable 5.1 (effort: high), fresh seat on the same branch, brief
-`/home/goblin/seats/briefs/fix-stage6-simplify-S3.md`; findings from
-`/home/goblin/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md` §3c, §3d, §4 (verdict MERGEABLE WITH
+`~/seats/briefs/fix-stage6-simplify-S3.md`; findings from
+`~/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md` §3c, §3d, §4 (verdict MERGEABLE WITH
 FIXES). Binding: no recorded signature changes (public names and statements of all 153 recorded outputs
 byte-identical); no `sorry`/`axiom`/`opaque`/`native_decide`; nothing under `Shared/Proof`, `Hopf/Proof`;
 S3's content in `CollapseFormula.lean` and `IntegralSpecialization.lean` stays in delimited `/-! ## … -/`

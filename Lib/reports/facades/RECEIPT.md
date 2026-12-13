@@ -401,7 +401,7 @@ built. Each commit only drops one facade, and the imports added in it are the on
 facade, so the other facades still present keep every other route open; I expect each commit to build but
 have not checked it.
 
-**Correction (review 2026-10-04, `/home/goblin/.claude/jobs/06995e68/tmp/review-facades/REVIEW.md` F0):** the
+**Correction (review 2026-10-04, `~/.claude/jobs/06995e68/tmp/review-facades/REVIEW.md` F0):** the
 sentence "I expect each commit to build but have not checked it" was wrong. The reviewer built three of the 24
 commits (`f2914157` ok, `39c57929` ok, `9ff188e4` FAILS: `Unknown identifier
 exists_normed_tubularNeighborhood_in_open_of_embedded_starConvex_with_global_zero` in
@@ -414,7 +414,7 @@ is possible if wanted (the merge is already in history).
 **Correction (same review, F1):** §4's "via `Flow.HeightTranslating` / `Morse.Cancellation`, whose facades
 imported those modules directly" is wrong about the route: the 14 non-piece import lines came through the
 `Morse.Existence` pieces (4 × `Flow.Compact`) and the `Morse.Rearrangement` pieces (10), in commits `47887fc6`
-and `9ff188e4`. **F2:** the scripts hard-code `/home/goblin/hopf-facades` and the job scratch; one occurrence is a
+and `9ff188e4`. **F2:** the scripts hard-code `~/hopf-facades` and the job scratch; one occurrence is a
 `relpath` base, so a partial path substitution yields a different plan silently. The reviewer reproduced
 `plan.json` and `envdiff.json` byte-identically with full substitution.
 
@@ -437,7 +437,7 @@ The one auxiliary move: `SingularMayerVietoris.stdVertices.eq_1` is now realized
 `Lib.AlgebraicTopology.SingularHomology.CrossProduct.Affine` (an equation lemma is realized in the first
 module that needs it; the import order changed). Same type, not a source declaration.
 
-Reproduce: `python3 /home/goblin/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl --receipt envdiff.json`
+Reproduce: `python3 ~/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl --receipt envdiff.json`
 with both dumps made by the dump command of §2 at `bc0e235e` and at the head.
 
 ## 10. Left

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.Specialization",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/Specialization.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/Specialization.lean",
 "source_sha256": "bdd48b274302b15fb650c7ea083da0f2d0243102e1372bf8e5dfdfab22273bea",
 "units_kept": 924,
 "units_moved": 151,

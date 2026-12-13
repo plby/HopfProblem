@@ -2,11 +2,11 @@
 
 Seat `stage6-algebra-K11`. Model: Claude Opus 5.5, effort high.
 Branch `seat/stage6-algebra-K11`, base `83efa811` (= `center/native`), verified before editing.
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONIFOLD_EDGE_LEDGER.md`, SHA-256
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONIFOLD_EDGE_LEDGER.md`, SHA-256
 `5bd80ca636326dde0e40827195d2fb94e6e104fa355afbd0d8ef02621b1e2c68` (verified 2026-11-09T00:4x+01:00).
 
 Signature contract: the exact transcript
-`/home/goblin/seats/align-algebra-K11-2/scratch/restoration-n32l/ConifoldEdge_InterfaceCheck_SOURCE.md`
+`~/seats/align-algebra-K11-2/scratch/restoration-n32l/ConifoldEdge_InterfaceCheck_SOURCE.md`
 (and its two component transcripts). Every boundary is checked by a generated comparison file that
 re-elaborates the transcript declarations of that boundary in an isolated namespace and ascribes each
 production constant to the transcript type (`#check (@prod : type_of% @transcript)`); all
@@ -829,7 +829,7 @@ is referenced after all. Two `omit [T2Space M] in` lines that preceded `puncture
 
 ## Zero-context review 2026-11-15
 
-Review `/home/goblin/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` of the branch at
+Review `~/s6-notes/review/stage6-algebra-K11-FABLE-REVIEW.md` of the branch at
 `69fbd16d7` (verdict: mergeable with fixes). Dispositions (dated 2026-11-15T23:40:43+01:00):
 
 | Fix | Disposition |
@@ -853,7 +853,7 @@ First run 2026-11-09 at `69fbd16d7` (recorded then in PROGRESS): gate and chain 
 Hopf, certificate 96296 / 0 Hopf / 0 Shared.Proof.LCP / 0 Unused.
 
 Run after the completion, 2026-11-15T23:44:58+01:00, on the code of `66a75a702` (the receipt commit changes no Lean
-file); all commands through `/home/goblin/seats/stage6-algebra-K11/lake.sh`:
+file); all commands through `~/seats/stage6-algebra-K11/lake.sh`:
 - Gate `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
   `Build completed successfully (10240 jobs)`. Axiom probes: no `sorryAx`, every
   `#print axioms` line within `[propext, Classical.choice, Quot.sound]`.

@@ -1,7 +1,7 @@
 # Holomorphic cusp filling (C5): Stage 6 receipt
 
 Model: Claude Opus 5.5; effort: high. Author: Fabian Franz.
-Worktree: `/home/goblin/hopf-stage6-complex-C5`; branch: `seat/stage6-complex-C5`.
+Worktree: `~/hopf-stage6-complex-C5`; branch: `seat/stage6-complex-C5`.
 
 ## Frozen inputs
 
@@ -12,8 +12,8 @@ Verified before editing:
 - Textbook SHA-256: `ff32fc1c438cbd60353079fd0c02ed1e52b805ee91de5471df22b068927d8b91`.
 - Decomposition SHA-256: `6045d25ebe24586943a44cdc75ff566533d8fe6e8fde1f3b01393147ceb197c0`.
 - Initial status: only untracked `SEAT.md` (never committed).
-- Lake only through `/home/goblin/seats/stage6-complex-C5/lake.sh` with the Git environment triple.
-- Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/complex-C5/`.
+- Lake only through `~/seats/stage6-complex-C5/lake.sh` with the Git environment triple.
+- Scratch: `~/.claude/jobs/06995e68/tmp/complex-C5/`.
 
 ## Actual supplier signatures
 
@@ -629,8 +629,8 @@ quotient charts).
 5. Record the stronger forms of N10/N15/N25/N26 (unused hypotheses) to shorten N16/N22/N28.
 ## Resumed 2026-10-28 (second seat: N20/N21)
 Model: codex (xhigh). Author: Fabian Franz.
-Worktree: `/home/goblin/hopf-stage6-complex-C5-2`; branch: `seat/stage6-complex-C5-2`.
-Scratch: `/home/goblin/seats/stage6-complex-C5-2/scratch/` (the standing seat rule overrides
+Worktree: `~/hopf-stage6-complex-C5-2`; branch: `seat/stage6-complex-C5-2`.
+Scratch: `~/seats/stage6-complex-C5-2/scratch/` (the standing seat rule overrides
 both earlier scratch paths). No merge or rebase.
 Verified before proof construction:
 - Starting HEAD: `47912cd646836e54a604dcb7a704991d2f7ca8d6`.
@@ -645,7 +645,7 @@ Verified before proof construction:
 - N21: byte-identical in the two files, 10829 bytes, record SHA-256
   `dfa757505b12b53beb23fb55436084f5022f321dadeb695483e66d0fc45fd54a`.
 - Initial status: only untracked `SEAT.md`; it will not be committed.
-- All Lean invocations use `/home/goblin/seats/stage6-complex-C5-2/lake.sh` with
+- All Lean invocations use `~/seats/stage6-complex-C5-2/lake.sh` with
   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`.
 ### Actual supplier signatures (second seat)
 Before proof construction, `SupplierCheck.lean` imported the supplier modules and checked
@@ -653,7 +653,7 @@ Before proof construction, `SupplierCheck.lean` imported the supplier modules an
 K5's normal-crossing family/relative-field/endpoint-transport API, the local-flow/continuation
 API, and seven C3 native annular comparison outputs. Exit 0, no missing supplier.
 The C3 native declarations are certified for comparison only; FREE proofs do not import them.
-Command: `lake.sh env lean /home/goblin/seats/stage6-complex-C5-2/scratch/SupplierCheck.lean`.
+Command: `lake.sh env lean ~/seats/stage6-complex-C5-2/scratch/SupplierCheck.lean`.
 The following is the verbatim output (`pp.universes true`, `pp.proofs false`).
 ```text
 ComplexGeometry.Atlas.{u_1,
@@ -1809,7 +1809,7 @@ modelWithCornersSelf.{u_1,
 ### Checked proof material (second seat)
 Neither N21 nor N20 has a completed production boundary. No production Lean file was changed.
 The work below is checked scratch material, not inhabitants of the two frozen records.
-All scratch is in `/home/goblin/seats/stage6-complex-C5-2/scratch/`.
+All scratch is in `~/seats/stage6-complex-C5-2/scratch/`.
 - `GlobalRadial.lean` (exit 0, no warnings): constructs a smooth radial field on a punctured
   sublevel, with `dh(V) = h/|h|` and `|V| ≤ C |h|^(1/d-1)` in any supplied smooth positive
   tangent metric. The proof uses normal-coordinate fields, a finite cover of the compact zero
@@ -1904,7 +1904,7 @@ boundary gate. All wrapper calls used the required GIT_CONFIG environment; no pa
 merge, rebase, push, or parallel build was performed.
 Model and effort: codex (xhigh). Emotional state: +40 — careful, with substantial proof work remaining.
 ## Resumed 2026-10-29 (third seat: N20; N21 retired by C08)
-Model and effort: codex (xhigh). Worktree `/home/goblin/hopf-stage6-complex-C5-3`,
+Model and effort: codex (xhigh). Worktree `~/hopf-stage6-complex-C5-3`,
 branch `seat/stage6-complex-C5-3`. Starting HEAD
 `08ebbd57c28d2b066133972572b6c00aaa2ee8b3` is the direct child of
 `47912cd646836e54a604dcb7a704991d2f7ca8d6`; its entire diff is the second seat's
@@ -1927,7 +1927,7 @@ are unchanged. This is a provenance correction, not a mathematical/API return.
 | N20 `.before` record (9715 bytes) | `dcf92cae97467b9f1dc0d56090bf7a178327f06c7a36af81fcdac3f6d6376554` |
 | N20 current record (9715 bytes) | `dcb9ca5404e7cc201c244178d9b1c689bcf3ab8d517d19b4cc36c419fbef97fe` |
 Snapshots and the generated supplier probe are under
-`/home/goblin/seats/stage6-complex-C5-3/scratch/`. The initial Lean invocation found
+`~/seats/stage6-complex-C5-3/scratch/`. The initial Lean invocation found
 no local `Uniformization.olean`; the imported supplier modules were built
 through this seat's guarded wrapper before any proof writing.
 ### Actual supplier signatures (third seat)
@@ -2673,7 +2673,7 @@ against `08ebbd57`, the two scratch modules, their hashes, and their final stdou
 It can be reconstructed from this branch alone. Applying the archived patch to
 fresh copies of the two baseline source files reproduced both checked files
 byte-for-byte. Exact copies and additional logs
-remain in `/home/goblin/seats/stage6-complex-C5-3/scratch/checked/`; the manifest is
+remain in `~/seats/stage6-complex-C5-3/scratch/checked/`; the manifest is
 `SHA256SUMS`. Other files outside `checked/` are experiments or intermediate
 versions, and should not replace these authoritative copies.
 The mathematical sources in the final tree equal `08ebbd57`. Before restoring
@@ -2809,7 +2809,7 @@ closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from m
 count was run on an absent name. Its exact boundary remains open, with no new
 return or supplier wait. The next mathematical work is smooth annular descent
 and the prescribed endpoint equality, as detailed above. N21 remains retired.
-Logs: `/home/goblin/seats/stage6-complex-C5-3/scratch/gate-comprehensive.log`,
+Logs: `~/seats/stage6-complex-C5-3/scratch/gate-comprehensive.log`,
 `gate-chain.log`, `closure-hopf.log`, `closure-lcp.log`.
 Model and effort: codex (xhigh). Emotional state: +60 — steady, with the unfinished
 proof obligations explicitly separated from the checked constructions.
@@ -2819,9 +2819,9 @@ Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-4` from `f62
 47912cd6 f627782d` touches only `Lib/reports/complex-C5/*`). Scope: C5-N20 only; N21 stays
 retired (C08 §3), N16 and the blocked nodes untouched.
 ### Contract check
-- `.before` ledger (`/home/goblin/seats/recert-downstream-C3-K6-amend/…LEDGER.md.before`):
+- `.before` ledger (`~/seats/recert-downstream-C3-K6-amend/…LEDGER.md.before`):
   SHA-256 `e2d5b6667cdbdf61d8b8316a2291efccb79538160c89c4370951879becb9aede` (the reviewed hash).
-- Current ledger (`/home/goblin/s6-notes/S6-W1-W4/…LEDGER.md`): SHA-256
+- Current ledger (`~/s6-notes/S6-W1-W4/…LEDGER.md`): SHA-256
   `d13bf2910d9c722a316334baf2e0b637044a4c32faac66f4ab2643d0ff7c49ce`.
 - N20 record (`### N20` to `### N21`): `.before` `dcf92cae97467b9f1dc0d56090bf7a178327f06c7a36af81fcdac3f6d6376554`,
   current `dcb9ca5404e7cc201c244178d9b1c689bcf3ab8d517d19b4cc36c419fbef97fe`. **Not byte-identical**:
@@ -2874,7 +2874,7 @@ N20)". No supplier/API mismatch.
 ### Returns and supplier waits (fourth seat)
 None.
 ### Final check (fourth seat)
-At `e4d5133b`, wrapper `/home/goblin/seats/stage6-complex-C5-4/lake.sh`, one build at a time, no
+At `e4d5133b`, wrapper `~/seats/stage6-complex-C5-4/lake.sh`, one build at a time, no
 package change:
   `Build completed successfully (10136 jobs).` (baseline 10135 + the new module). 8942
   dependency-on-axioms lines, all within `[propext, Classical.choice, Quot.sound]` (baseline 8933 +
@@ -2926,7 +2926,7 @@ N38 → N39.
 
 The branch `seat/stage6-complex-C5-2` (head `08ebbd57`) carries no Lean source: its two commits
 over `47912cd6` change only `COMPLEX-C5-STAGE6.md` and `PROGRESS.md`. Its proved material lives in
-the second seat's checked scratch `/home/goblin/seats/stage6-complex-C5-2/scratch/` (hashes in its
+the second seat's checked scratch `~/seats/stage6-complex-C5-2/scratch/` (hashes in its
 `SHA256SUMS`, axiom outputs in the `.out` files). Moved verbatim (declarations, proofs, docstrings,
 options unchanged; a license header, a module docstring and, where the scratch file had none,
 in-file `#print axioms` probes added):
@@ -3315,7 +3315,7 @@ zero-correction identification, the completed comparison) and integrated and che
 ## Review fixes 2026-10-30 (C5 tail) and the endpoint application
 
 Fix seat on `seat/stage6-complex-C5-5` from `74fdc51f`, after the zero-context review
-`/home/goblin/s6-notes/review/stage6-complex-C5-5-FABLE-REVIEW.md` (MERGEABLE WITH FIXES: F1 medium,
+`~/s6-notes/review/stage6-complex-C5-5-FABLE-REVIEW.md` (MERGEABLE WITH FIXES: F1 medium,
 F2–F5 low). Contract: the recertified ledger `8e430113…`; no recorded statement changed.
 
 ### For the ledger (review fixes; no decision taken)

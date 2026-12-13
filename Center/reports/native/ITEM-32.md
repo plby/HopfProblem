@@ -21,7 +21,7 @@ F1 commit: `7943868a`. Dated integration status: `3f40ffca`.
 - `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
 - Lib/Shared/Center import isolation searches: empty. `git diff --check`: clean.
 - All text outside block comments in the four changed Lean files is identical to base `e6df3e18`.
-- Logs: `/home/goblin/seats/docs-page-fix/scratch/{f1-build,center-build,full-build}.log`.
+- Logs: `~/seats/docs-page-fix/scratch/{f1-build,center-build,full-build}.log`.
 
 ## F2 — mathematical docstrings throughout Center/Native
 
@@ -87,7 +87,7 @@ The earlier F1/status commits additionally touched `Center/reports/native/ITEM-2
 - Docstring-only comparison against `3f40ffca`: PASS for all 43 Lean files. All text outside docstrings is byte-for-byte identical.
 - Full-tree vocabulary scan: no progress-register wording in docstrings; remaining matches are declaration/path references and the mathematical word "around".
 - Import isolation searches: empty. Stock census: `ratchet PASS: 38 <= baseline 1648`. `git diff --check`: clean.
-- Logs: `/home/goblin/seats/docs-page-fix/scratch/f2-center-build.log` and `/home/goblin/seats/docs-page-fix/scratch/f2-full-build.log`.
+- Logs: `~/seats/docs-page-fix/scratch/f2-center-build.log` and `~/seats/docs-page-fix/scratch/f2-full-build.log`.
 
 Open items: none for this documentation task.
 

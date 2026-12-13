@@ -64,7 +64,7 @@ original lattice, computes the integral relation plane, and identifies its
 coinvariant quotient with the first two integer coordinates. It is not a
 completed N46 boundary and has no production registration.
 
-Diagnostic evidence in `/home/goblin/seats/stage6-complex-C3-6/scratch/`:
+Diagnostic evidence in `~/seats/stage6-complex-C3-6/scratch/`:
 
 - `N46Visibility.lean` / `.log`: exact frozen import, eight unknown names.
 - `N46VisibilityWithSupplier.lean` / `.log`: one supplier import added, exit 0.

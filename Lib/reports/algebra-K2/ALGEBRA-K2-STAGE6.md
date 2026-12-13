@@ -4,7 +4,7 @@ Model: Claude Opus 5.5 (claude-opus-5-5), reasoning effort as configured by the 
 
 ## Contract
 
-- Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md`, SHA-256 verified
+- Ledger `~/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md`, SHA-256 verified
   before editing: `16f34c35d58f0f896d0c82b554a4273187fd9c2277403e01646967993dfad931` (equals the
   reviewed hash).
 - Branch `seat/stage6-algebra-K2`, starting HEAD verified before editing:
@@ -696,7 +696,7 @@ continuing from `PROGRESS.md` (reasoning effort as configured by the seat).
 ## Review fixes (2026-10-23)
 
 Fixes of the findings F1–F8 of the zero-context review
-`/home/goblin/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (verdict MERGEABLE WITH FIXES),
+`~/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (verdict MERGEABLE WITH FIXES),
 by a fresh fix seat (Claude Opus 5.5).  No recorded signature changed; review §6 is not acted on.
 
 ### F2 — unused hypotheses of `intertwiner_eq_zsmul` (N24)

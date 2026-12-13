@@ -1,6 +1,6 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/homes/dump_base.jsonl",
- "after": "/home/goblin/.claude/jobs/06995e68/tmp/homes/dump_final.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/homes/dump_base.jsonl",
+ "after": "~/.claude/jobs/06995e68/tmp/homes/dump_final.jsonl",
  "prefix": "",
  "constants": [
   39476,

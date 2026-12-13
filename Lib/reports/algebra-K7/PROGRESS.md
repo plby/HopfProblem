@@ -1,7 +1,7 @@
 # K7 Stage 6 progress (seat/stage6-algebra-K7)
 
-Brief: `/home/goblin/seats/briefs/stage6-algebra-K7.md`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_PERIOD_CONVENTION_DICTIONARY_LEDGER.md`
+Brief: `~/seats/briefs/stage6-algebra-K7.md`. Ledger
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_PERIOD_CONVENTION_DICTIONARY_LEDGER.md`
 (SHA-256 e8504eb1…, verified). Base 146a7854. Receipt: `ALGEBRA-K7-STAGE6.md` next to this file.
 Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are K6 N35, unused by K7).
 
@@ -71,7 +71,7 @@ Merge head 993b16b1 (center/native eb058ecd: C3 and K6 amendment packets).
 
 ## Next
 
-Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked); a fresh seat can start from the draft `/home/goblin/seats/stage6-algebra-K7/scratch/N47_draft.lean`.
+Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked); a fresh seat can start from the draft `~/seats/stage6-algebra-K7/scratch/N47_draft.lean`.
 
 ## Blocked / waiting
 
@@ -128,8 +128,8 @@ None. No Stage 1–3 or Stage 5 return, supplier wait, or new hypothesis.
 
 ## Review fixes 2026-10-29 (N47 packet)
 
-Fix seat (Claude Opus 5.5). Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K7-N47.md`; review
-`/home/goblin/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`. Base head 37fcdebc.
+Fix seat (Claude Opus 5.5). Brief `~/seats/briefs/fix-stage6-algebra-K7-N47.md`; review
+`~/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`. Base head 37fcdebc.
 
 ### Done
 

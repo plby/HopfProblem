@@ -1,7 +1,7 @@
 # ITEM-31 — cusp fibre: integral calculations and geometric reductions
 
 Seat: codex (high); model GPT-6 Astra, high reasoning effort. Branch `seat/cusp-fibre`,
-worktree `/home/goblin/hopf-cusp-fibre`. One agent, no delegation.
+worktree `~/hopf-cusp-fibre`. One agent, no delegation.
 
 ## Status
 
@@ -35,7 +35,7 @@ on CF1; CF1 has not been constructed at zero framing.
 
 ## Paper comparison
 
-Read `/home/goblin/S6-three-steps-V8.tex` directly: Lemma 4.4 at 1133, the exported cusp
+Read `~/S6-three-steps-V8.tex` directly: Lemma 4.4 at 1133, the exported cusp
 theorem at 1827, and its proof from 1979 through its final local-sheaf identification.
 
 | Paper step | Lean status |
@@ -97,7 +97,7 @@ issue are in the local register.
 
 ## Full validation of the degree-two reduction
 
-All Lake commands used `/home/goblin/seats/cusp-fibre/lake.sh` with the required git
+All Lake commands used `~/seats/cusp-fibre/lake.sh` with the required git
 environment triple. The package-checkout guard did not report any change.
 
 - `build Lib Shared Center Center.Proof.AxiomAudit W4W1`:

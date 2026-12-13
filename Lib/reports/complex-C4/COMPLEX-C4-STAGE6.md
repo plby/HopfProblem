@@ -4,7 +4,7 @@ Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
 
 - Branch `seat/stage6-complex-C4`, start head `729e943e2b6df91c4a8a717a8259185ee04adf42` (verified with
   `git rev-parse HEAD` before editing).
-- Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_FINITE_FILLINGS_HOLOMORPHIC_LEDGER.md`,
+- Frozen ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_FINITE_FILLINGS_HOLOMORPHIC_LEDGER.md`,
   `sha256sum` = `4b7202d6ea373a8af7a26ace2e28589f48741d1c370b864da729d7433abdb20a` (equals the reviewed hash).
 - Textbook SHA-256 `0a311d256a918896d16df3c34c9a57ba7ca95dbccf6e35be4b0a1a1f6c8d9e94`, decomposition SHA-256
   `fb003201af1cab4fdf0c240e42a895908468d4e2a9140bd1af7037b4968771fd` (both verified).

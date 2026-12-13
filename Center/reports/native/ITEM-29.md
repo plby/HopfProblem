@@ -3,7 +3,7 @@
 Status (2026-10-20): `center/uct` is merged; `toric_notTransfer_field` is consumed by `Placeholders.notTransfer`. The integration remarks below describe the historical state.
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
-`/home/goblin/hopf-center`, base of the item `d03d87c7` (ITEM-28), with the `Lib` promotion
+`~/hopf-center`, base of the item `d03d87c7` (ITEM-28), with the `Lib` promotion
 `8e17cfeb` (`Lib/reports/center-promotions/RECEIPT-2.md`) in between.  Coordinator's instruction:
 promote the torus exterior-power action to `Lib`, then (i) part 3 in full, then (ii), (iii).
 

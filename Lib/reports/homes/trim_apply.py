@@ -3,8 +3,8 @@ Non-project import lines (Mathlib, `import all Mathlib.*`) stay verbatim and in 
 imports keep their position and text; new project imports go after the last retained/removed project line,
 sorted. Usage: apply.py MOD [MOD ...]"""
 import json, re, os, sys
-ROOT = '/home/goblin/hopf-trim'
-S = '/home/goblin/.claude/jobs/06995e68/tmp/trim'
+ROOT = '~/hopf-trim'
+S = '~/.claude/jobs/06995e68/tmp/trim'
 plan = json.load(open(os.environ.get('PLAN', S + '/plan.json')))
 IMP = re.compile(r'^(public\s+)?import\s+(\S+)\s*$')
 for X in sys.argv[1:]:

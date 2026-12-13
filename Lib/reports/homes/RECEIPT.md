@@ -169,8 +169,8 @@ abstracted proofs are numbered and shared differently; the five source declarati
 199 auxiliary module changes are equation lemmas, `_proof_n`, `match_n` and private `_simp` auxiliaries
 travelling with their parents (private mangling normalized by the tool).
 
-Reproduce: `python3 /home/goblin/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl
---receipt envdiff.json` with `<S>` = `/home/goblin/.claude/jobs/06995e68/tmp/homes`.
+Reproduce: `python3 ~/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_final.jsonl
+--receipt envdiff.json` with `<S>` = `~/.claude/jobs/06995e68/tmp/homes`.
 
 ## 5. Import map for `center-solution`
 

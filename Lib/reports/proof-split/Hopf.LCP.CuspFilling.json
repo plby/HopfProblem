@@ -1,6 +1,6 @@
 {
 "module": "Hopf.LCP.CuspFilling",
-"source": "/home/goblin/hopf-lib-integration/Hopf/LCP/CuspFilling.lean",
+"source": "~/hopf-lib-integration/Hopf/LCP/CuspFilling.lean",
 "source_sha256": "ce1a484af308790d5888340ac26449ed40cd4a1bb0ad67856f98499946ace7e6",
 "units_kept": 49,
 "units_moved": 1741,

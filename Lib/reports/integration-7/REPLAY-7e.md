@@ -1,7 +1,7 @@
 # Integration 7e: `center-solution` `0870a3da..84a62a02` (`Lib`, `Lib.lean`) onto `lib/integration`
 
 Run by Claude Opus 5.5 (model ID `claude-opus-5-5`) as a subagent of this seat. Started 2026-10-20
-01:00 CEST and ended 2026-10-20 01:41 CEST with this receipt's commit. Worktree `/home/goblin/hopf-int7e`,
+01:00 CEST and ended 2026-10-20 01:41 CEST with this receipt's commit. Worktree `~/hopf-int7e`,
 branch `work/int7e`, base `bf6688c0` (= `lib/integration`). No push, no merge.
 
 Source head pinned at the start: `H = 84a62a024019b8cdee9cb3003920aae78057571d`.
@@ -12,7 +12,7 @@ Range: `git rev-list --reverse 0870a3da..H -- Lib Lib.lean` = 1 commit by Fabian
 ## 1. Method
 
 The method is the same as in 7c and 7d (`REPLAY-7c.md` §1, `REPLAY-7d.md` §1). `replay.py` is the 7d script with the
-worktree and scratch path changed (`/home/goblin/.claude/jobs/06995e68/tmp/int7e/`) and an empty `MANUAL` set. It runs
+worktree and scratch path changed (`~/.claude/jobs/06995e68/tmp/int7e/`) and an empty `MANUAL` set. It runs
 `git cherry-pick --no-commit`. It would resolve `Lib.lean` / `Lib/AxiomAudit.lean` conflicts by the append rule and
 stops on any other conflict. It commits with the original author name, email, author date and message verbatim,
 keeping the `Generated with [Devin]` line and the `Co-Authored-By: Devin` trailer. After the message come
@@ -70,11 +70,11 @@ lake build Solution Lib Shared Center Unused S6 S6Shortcuts   Build completed su
 ```
 
 All lake commands ran with the full `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`
-triple; Lake did not touch `/home/goblin/hopf/.lake/packages` (directory mtime unchanged, 2026-10-12).
+triple; Lake did not touch `~/hopf/.lake/packages` (directory mtime unchanged, 2026-10-12).
 
 ## 6. Environment diff (`envdiff-7e.txt`, `envdiff-7e.json`)
 
-The base was dumped fresh from the untouched head. Detached worktree `/home/goblin/hopf-int7e-base` at `bf6688c0`
+The base was dumped fresh from the untouched head. Detached worktree `~/hopf-int7e-base` at `bf6688c0`
 (build copied from `hopf-lib-integration`, `lake build Solution Lib Shared Center Unused S6 S6Shortcuts` green, 9474 jobs).
 Both trees then ran `lake env …/lean-agent-ide dump Solution Lib Shared Center Unused S6 S6Shortcuts --modules
 Hopf,Lib,Shared,Center,Unused,S6,S6Shortcuts,Solution`. The base has 39,478 constants (equal to the 7d result, so
@@ -103,13 +103,13 @@ VERDICT FAIL
 ## 7. Left
 
 - `center-solution` `Lib` commits beyond `H` at the end of this run: 0. `center-solution` is still at `84a62a02`, and
-  `git -C /home/goblin/hopf log --oneline 0870a3da..center-solution -- Lib Lib.lean` lists only the replayed commit.
+  `git -C ~/hopf log --oneline 0870a3da..center-solution -- Lib Lib.lean` lists only the replayed commit.
   The source worktree has uncommitted edits to `Lib/AxiomAudit.lean` and `Lib/Geometry/Hyperbolic/Models.lean` and an
-  untracked `Lib/Geometry/Hyperbolic/G07TwoAxisProduct_ActualConsumerCheck.lean` (`git -C /home/goblin/hopf status --short`).
+  untracked `Lib/Geometry/Hyperbolic/G07TwoAxisProduct_ActualConsumerCheck.lean` (`git -C ~/hopf status --short`).
   They are not part of this range and were not looked at.
 - With this range `Models.lean` is 8,852 lines. The INTEGRATION-7 Left item on splitting it is unchanged.
-- The base worktree `/home/goblin/hopf-int7e-base` (detached, no branch) is removed after this commit.
+- The base worktree `~/hopf-int7e-base` (detached, no branch) is removed after this commit.
 
 Reproduce: `git log --format='%H %an %ad%n%B' bf6688c0..work/int7e`. Run the checks as in §5 from the worktree root
 with `taskset -c 0-7` and the lake path of `replay-7e.log`. Envdiff:
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_after.jsonl --receipt envdiff-7e.json`.
+`python3 ~/lean-agent-ide/tools/envdiff.py <S>/dump_base.jsonl <S>/dump_after.jsonl --receipt envdiff-7e.json`.

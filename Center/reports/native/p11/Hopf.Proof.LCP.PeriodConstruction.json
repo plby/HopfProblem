@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.LCP.PeriodConstruction",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/PeriodConstruction.lean",
+"source": "~/hopf-p11/Hopf/Proof/LCP/PeriodConstruction.lean",
 "source_sha256": "2e145c642b621b6173169d3fc13bec0635e12c0bf875a2bc7ab9bee9f8226399",
 "units_kept": 9,
 "units_moved": 1761,

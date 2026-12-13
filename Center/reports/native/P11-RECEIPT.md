@@ -182,7 +182,7 @@ no `sorry`, `axiom`, `opaque`, `native_decide` in any file touched.
   `Hopf.Proof.LCP.CuspFilling` is untouched (0 of it in the closure).
 - The tooling of the moves (the dependency table over `getUsedConstantsAsSet`, the driver around
   lean-agent-ide's `split_module.py`, the iteration forcing `rfl` simp lemmas and instances) lives
-  in the seat directory `/home/goblin/seats/p11/scratch/` and is not in the repository.
+  in the seat directory `~/seats/p11/scratch/` and is not in the repository.
 
 ## Seat notes
 

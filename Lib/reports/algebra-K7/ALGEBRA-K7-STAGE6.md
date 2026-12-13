@@ -1,7 +1,7 @@
 # K7 period convention dictionary — Stage 6 receipt
 
 Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K7`, worktree
-`/home/goblin/hopf-stage6-algebra-K7`.
+`~/hopf-stage6-algebra-K7`.
 
 ## Inputs verified before editing
 
@@ -101,7 +101,7 @@ so no K7 boundary waits on them.
   against the B46 head except `marked_regular_meridians` (and with one `sorry` for the
   `¬ SimplyConnectedSpace regularLocus` conjunct of `three_covers`, provable from `endpoint_exact` +
   the torsion of `a₁` + the free traversal group of `ℂ ∖ {0, 1}`) is kept *outside the tree* at
-  `/home/goblin/seats/stage6-algebra-K7/scratch/N47_draft.lean` for the next seat.
+  `~/seats/stage6-algebra-K7/scratch/N47_draft.lean` for the next seat.
 - No supplier waits: all 1378 resolvable supplier names were present; the four absent K6 N35 names
   are consumed by no K7 record.
 
@@ -312,7 +312,7 @@ Fix seat model: Claude Opus 5.5, effort high.
 ## N47 amendment packet 2026-10-28 (ledger 8681fea9…)
 
 Model: codex (xhigh), one seat, no delegation. Worktree
-`/home/goblin/hopf-stage6-algebra-K7-N47`; branch `seat/stage6-algebra-K7-N47`.
+`~/hopf-stage6-algebra-K7-N47`; branch `seat/stage6-algebra-K7-N47`.
 Initial HEAD verified: `bfe3ccb824f54356f4b87fec5fd4a064a7de2ea7`.
 B01–B46 and the C3/K6 amendments are landed. The original N47 draft is read-only;
 a copy is retained in this seat's scratch directory.
@@ -467,7 +467,7 @@ worktree, and no package checkout changed.
   or `admit`. No unreferenced new private helper was found.
 - `git diff --check bfe3ccb8 HEAD` and `git diff --check`: no output.
 
-Logs are under `/home/goblin/seats/stage6-algebra-K7-N47/scratch/`:
+Logs are under `~/seats/stage6-algebra-K7-N47/scratch/`:
 `comprehensive.log`, `chain.log`, `census.log`, `hygiene.log`, and `closures.log`.
 The initial root-import error is retained in `comprehensive-first.log`; the
 successful comprehensive log is the corrected run.
@@ -511,7 +511,7 @@ Model and effort: codex (xhigh). Emotional state: +90.
 
 ## Review fixes 2026-10-29 (N47 packet)
 
-Fix seat: Claude Opus 5.5. Review: `/home/goblin/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`
+Fix seat: Claude Opus 5.5. Review: `~/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES; F1 medium, F2–F5 low; decisions D1–D4). Base head `37fcdebc`.
 No recorded public statement changed: the type of every public declaration of
 `Lib.Geometry.Complex.Surface.Covering`, `Lib.Geometry.Complex.Surface.MeridianEndpoint` and
@@ -575,7 +575,7 @@ The review's §6 ranking, one line each, no decision requested:
 
 All Lake and Lean calls used the guarded seat wrapper with the Git environment triple, cores 16–19,
 one at a time; no package checkout change was reported. Logs:
-`/home/goblin/.claude/jobs/06995e68/tmp/fix-K7-N47/`.
+`~/.claude/jobs/06995e68/tmp/fix-K7-N47/`.
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
   `Build completed successfully (10126 jobs).` (one new module). 9232 axiom lists (9209 + the 23 new

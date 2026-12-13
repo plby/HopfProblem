@@ -230,7 +230,7 @@ The dump was therefore taken as two runs, `dump Lib --modules Lib` and
 `dump Solution --modules Hopf`, concatenated into one table.
 
 ```
-$ python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json
+$ python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl --receipt envdiff.json
 constants before 39159 after 38749 (keys 38535 38536 )
 lost 20 added 15 of which source declarations: 0 0 ; names with changed type 14 of which source: 0
 auxiliary lost/added/changed (not judged): 20 15 14

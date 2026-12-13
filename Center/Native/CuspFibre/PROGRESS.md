@@ -1,7 +1,7 @@
 # Cusp fibre — Stage 6 progress (resume file)
 
 Stage 6 of the frozen cusp-fibre Challenge: ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_FIBRE_LEDGER.md`
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_FIBRE_LEDGER.md`
 (SHA-256 `74151c7237587528aa633966adfba9e13713596082b989e8f5e07aa6d833b118`), 52 boundaries
 B01–B52 = nodes N01–N52; receipt `Center/reports/native/CUSP-FIBRE-STAGE6.md` (per boundary:
 file, outputs, focused check, axioms, commit). Branch `seat/stage6-cusp-fibre` from
@@ -21,7 +21,7 @@ Branch `seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff`; ledg
 `e09db2a4…` on start; during the seat the N50 placement amendment was frozen GO (ledger now
 `a342ef0d4f3191ee3755bebb8157b001fc3e9032b17dfab234f44ba0fa80e2ba`, review section "Final GO
 2026-11-09 - N50 placement after C1-C5").  Probe generator reused; probes and logs in
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/`.
+`~/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/`.
 
 ### Done
 - B52 (N52 complete, 12/12) in `Center/Native/CuspFibre/NearbyUnit.lean`, with the helper modules
@@ -47,7 +47,7 @@ Branch `seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff`; ledg
 Branch `seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`; ledger
 `e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` (verified). Scope: N32 (rest),
 N47, N48, N49, N50, N52, in this order. Signature probe generator:
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/gen.py <node> <module>` (builds
+`~/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/gen.py <node> <module>` (builds
 `example : ∀ binders, type := @name` and `rfl` checks of verbatim definition bodies from the
 census record extracts).
 

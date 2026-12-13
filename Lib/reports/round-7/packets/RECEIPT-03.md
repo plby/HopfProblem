@@ -1,6 +1,6 @@
 # Round 7 packet 03 — receipt
 
-Worktree `/home/goblin/hopf-r7-p03`, branch `r7/packet-03`, base `9552305f`,
+Worktree `~/hopf-r7-p03`, branch `r7/packet-03`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.
 
 32 files in the packet, 32 done, 0 left.  **(corrected)** 30 files were touched by a commit;
@@ -145,13 +145,13 @@ still empty and `envdiff.json` could not be produced inside this session. The co
 once the machine is free, is
 
 ```
-lake env /home/goblin/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Lib --modules Lib \
+lake env ~/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Lib --modules Lib \
   > $S/dump_after.jsonl 2> $S/dump_after.err
-python3 /home/goblin/lean-agent-ide/tools/envdiff.py $S/dump_base.jsonl $S/dump_after.jsonl \
+python3 ~/lean-agent-ide/tools/envdiff.py $S/dump_base.jsonl $S/dump_after.jsonl \
   --receipt $S/envdiff.json
 ```
 
-with `$S=/home/goblin/.claude/jobs/06995e68/tmp/r7-p03/`.
+with `$S=~/.claude/jobs/06995e68/tmp/r7-p03/`.
 
 The property the envdiff checks was instead established directly from the source diff, which is
 the stronger statement (it inspects every changed byte rather than a hash of the result):

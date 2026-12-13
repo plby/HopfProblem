@@ -2,7 +2,7 @@
 
 **Verdict: ACCEPT WITH FINDINGS** — the work is sound (no statement weakened, no hypothesis added, every universe lift is the literal old statement at level 0, hygiene clean), but the receipt's arithmetic on universe pins is wrong in three places, one envdiff explanation names the wrong declaration, no per-packet `envdiff.json` exists in the repo, and two added textbook references contain literal `x` placeholders for the exercise number.
 
-Reviewed: branch `r7/packet-01`, `git log 9552305f..c214c907^2` (56 commits incl. the receipt commit), `git diff 9552305f c214c907^2` (54 `.lean` files + receipt), compared with head `39f1d12b`. One scratch elaboration in `/home/goblin/hopf-lib-integration` (`review-pass/r7-packet-01/Check.lean`).
+Reviewed: branch `r7/packet-01`, `git log 9552305f..c214c907^2` (56 commits incl. the receipt commit), `git diff 9552305f c214c907^2` (54 `.lean` files + receipt), compared with head `39f1d12b`. One scratch elaboration in `~/hopf-lib-integration` (`review-pass/r7-packet-01/Check.lean`).
 
 ## Findings
 

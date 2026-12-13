@@ -4,7 +4,7 @@ Model: Claude Opus 5.5 (`claude-opus-5-5`), effort high. One seat, no sub-agents
 
 ## Base
 
-- Worktree `/home/goblin/hopf-stage6-simplify-c`, branch `seat/stage6-simplify-c`, base
+- Worktree `~/hopf-stage6-simplify-c`, branch `seat/stage6-simplify-c`, base
   `86b5ee0911a56ad215eaa0c62d1bdb225f5907b1` (cf77cde5d plus the `Solution.lean` native switch).
 - Ledgers verified before editing: FP `CENTER_NATIVE_FORWARD_PAGE_LEDGER.md` sha256
   `944071dba78501212f497e5bfc1a30018c244e3ddb61b9ee01214b5bdd0373c6`; HR

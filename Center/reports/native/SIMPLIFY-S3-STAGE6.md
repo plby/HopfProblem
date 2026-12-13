@@ -1,17 +1,17 @@
 # S3 — Stage 6 receipt: the cusp inward-push Challenge
 
 Model: Claude Opus 5.5 (effort: high). Seat `stage6-simplify-S3`, branch `seat/stage6-simplify-S3`,
-worktree `/home/goblin/hopf-stage6-simplify-S3`, base `center/native` @
+worktree `~/hopf-stage6-simplify-S3`, base `center/native` @
 `05eeac1d5a0ab8077aa819de467176f308cffcf5`.
 
-Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md`, SHA-256
+Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md`, SHA-256
 `2f85396484c1c0549420e6b41b40c9bddc9f91852718472a56bdc9674b32a70d` (verified at the start of each
 session). N01–N05 were done by the previous agent (head `94d40b6a` when this session started);
 N06–N25 by this session. The review fixes of 2026-10-23 (section "Review fixes" of
 `SIMPLIFY-S3-PROGRESS.md`, after the independent review
-`/home/goblin/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md`) are by Claude Fable 5.1 (effort: high).
+`~/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md`) are by Claude Fable 5.1 (effort: high).
 
-Lake only through `/home/goblin/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`, git
+Lake only through `~/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`, git
 safe-directory triple); the shared package checkout was never changed (the wrapper never exited 99).
 No `sorry`, `axiom`, `opaque` or `native_decide` in any file of this packet. CF2
 (`Geometry.Toric.A2.CollapseFormula`) is only *defined* as a proposition (N17) and appears
@@ -194,7 +194,7 @@ them.
 
 ## Final checks (run at head `3206c8fd` plus this receipt)
 
-All through `/home/goblin/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`).
+All through `~/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`).
 
 - `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9904 jobs).`
   Every `#print axioms` line printed by the rebuilt `Center/Proof/AxiomAudit.lean` (756 lines) is

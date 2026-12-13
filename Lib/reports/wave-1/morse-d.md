@@ -1,7 +1,7 @@
 # Wave 1 receipt — morse-d: `Morse/OrderedCancellation.lean` and `Morse/SurgeryCollapse.lean`
 
 Seat: Claude Fable 5.1, 2026-09-27/28. Base `lib/integration` at `e669bc93`, branch `wave1/morse-d`,
-worktree `/home/goblin/hopf-w1-morse-d`. Judgement entries: `Lib/reports/round-7/judgement/monoliths.md`
+worktree `~/hopf-w1-morse-d`. Judgement entries: `Lib/reports/round-7/judgement/monoliths.md`
 (both verdict D, "moved verbatim from `Hopf/SphereTopology.lean`"). Tooling: `lean-agent-ide`
 `split_module.py` (one run per piece from the original source, stay = everything else; receipts in
 `Lib/reports/wave-1/morse-d/receipts/`), `dump`, `envdiff.py`.

@@ -1,13 +1,13 @@
 # Stage 6, holomorphic gluing and quotients (C1): progress
 
 Seat `stage6-complex-C1`, branch `seat/stage6-complex-C1`, base `center/native @ e001c3bc`.
-Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GLUING_AND_QUOTIENTS_LEDGER.md`
+Ledger `~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GLUING_AND_QUOTIENTS_LEDGER.md`
 (SHA-256 `29a4ef999a2f4152e4d1e5486a120680e9ef30ae989135f4d5b7199cdc5f61ce`, frozen; read one
 `### Nxx` record at a time with `grep -n '^### N'`). Boundaries C1-N01 … C1-N26 in order, one
 commit each; receipt in `COMPLEX-C1-STAGE6.md` next to this file.
 
 How to resume: read this file, the receipt, and the ledger record of the next boundary; build only
-through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple exported.
+through `~/seats/stage6-complex-C1/lake.sh` with the git env triple exported.
 
 ## Done
 
@@ -113,7 +113,7 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   S26 stay hypotheses exactly as recorded (they belong to lanes C2–C6). The standard checks
   are recorded in the receipt (§Standard checks).
   Axiom probes of CHARGED outputs are run through a scratch file
-  `/home/goblin/.claude/jobs/06995e68/tmp/c1_axioms_Nxx.lean` with `lake.sh env lean` (the
+  `~/.claude/jobs/06995e68/tmp/c1_axioms_Nxx.lean` with `lake.sh env lean` (the
   full `Center/Proof/AxiomAudit.lean` build is the coordinator's gate).
   Note for whoever continues: `Glue.chartL`/`chartR`/`chartedSpace` need `[Nonempty A] [Nonempty X]
   [Nonempty Y]`; a `let`-bound or binder structure of class type is a local instance, the most

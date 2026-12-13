@@ -1,7 +1,7 @@
 # Center/Proof and Shared/Proof: receipt
 
 Seat: Claude Opus 5.5 (model ID `claude-opus-5-5`), work seat. Branch `fix/center-proof` in
-`/home/goblin/hopf-fix-center`, base `b210042f`. Not merged into `lib/integration`.
+`~/hopf-fix-center`, base `b210042f`. Not merged into `lib/integration`.
 
 Commits: `a460339b` (Center/Proof, first five moves), `6bcd3825` (first receipt), `4ae8b0ef`
 (Shared/Proof, owner decision of 2026-10-02, plus the two Center moves it unblocked), `a212d624`
@@ -258,7 +258,7 @@ After the LatticeImageCollapse move to Shared, at `457b3861` (Lake pinned with `
 
 ## Corrections (review 2026-10-04)
 
-Review: `/home/goblin/.claude/jobs/06995e68/tmp/review-center/REVIEW.md` (Fable seat, findings F1–F7,
+Review: `~/.claude/jobs/06995e68/tmp/review-center/REVIEW.md` (Fable seat, findings F1–F7,
 R1). Fixes on branch `fix/center-review` (Claude Opus 5.5, model ID `claude-opus-5-5`), base
 `b25f3507`. The text above is left as written; these paragraphs supersede it where they disagree.
 
@@ -300,7 +300,7 @@ end in `_lib`); the instances are the same terms. The rebase is not affected.
 
 Correction (review 2026-10-04): F5. The importer paragraph ("W4W1 importers on CS that change: …") is
 incomplete. Explicit import lines in `W4W1` on `center-solution` that name a mapped module (verified with
-`git -C /home/goblin/hopf grep -nE '^(public )?import Lib…' center-solution -- W4W1`):
+`git -C ~/hopf grep -nE '^(public )?import Lib…' center-solution -- W4W1`):
 `CenterNativeFundamentalGroup.lean` l. 9 (`…VanKampen.FiniteStarCharacter`), 11
 (`…LatticeImageCollapse`), 13 (`…ResidualRelations`); `CenterBaseCohomologicalDimension.lean` l. 1
 (`…SphereTwo`); `NativeCornerThree.lean` l. 1 (`Lib.Analysis.Complex.RiemannMapping`); and
@@ -326,7 +326,7 @@ rejoins the broken appended sentence of `Center/Proof/AlgebraicTopology/Hurewicz
 Note (review 2026-10-04, R1, outside this receipt's scope): on `center-solution`, 21 files under `W4W1/`
 plus `W4-W1-Solution.lean` (22 in all) import `Hopf.Proof.*` / `Hopf.*`, so `W4W1` as `Center/Proof` cannot
 meet "`Center` never imports `Hopf`" by import-line edits alone; that is the owner's call. The files
-(`git -C /home/goblin/hopf grep -lE '^(public )?import Hopf' center-solution -- W4W1 W4-W1-Solution.lean`):
+(`git -C ~/hopf grep -lE '^(public )?import Hopf' center-solution -- W4W1 W4-W1-Solution.lean`):
 `W4-W1-Solution.lean`, `W4W1/{CenterChargedAssembly, CenterCuspBase, CenterCuspGamma,
 CenterCuspRadiusPreimage, CenterFamily, CenterFinitePatchBridge, CenterFiniteRadiusRetraction,
 CenterH1CuspSpecialization, CenterHigherFiniteCoordinates, CenterPeriodicLoop, CenterR0H2Coordinate,

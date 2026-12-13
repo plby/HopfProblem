@@ -6,7 +6,7 @@ Started 2026-11-09T00:10:37+01:00 (`date -Is`).
 ## Inputs verified before editing
 
 - Branch `seat/stage6-algebra-K10`, start HEAD `a66e91818e774e0afe6a5d7efaf982806a403020` (= `center/native`).
-- Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_REALIZATION_FUNCTOR_LEDGER.md`, SHA-256
+- Ledger `~/s6-notes/S6-W1-W4/CENTER_NATIVE_REALIZATION_FUNCTOR_LEDGER.md`, SHA-256
   `67ad7772d79630e090765b4eea8cf7713b4dcfd2ffac1f60cf72f5502e45bacf` (matches the frozen GO).
 - Textbook `CENTER_NATIVE_REALIZATION_FUNCTOR_TEXTBOOK.md` (SHA-256 recorded in the ledger).
 

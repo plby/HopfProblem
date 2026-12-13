@@ -1,11 +1,11 @@
 # K2 Stage 6 progress (projector–exchange core, N01–N37)
 
 Resume from this file and `ALGEBRA-K2-STAGE6.md`.  Contract: ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md` (SHA-256 16f34c35…), §2
+`~/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md` (SHA-256 16f34c35…), §2
 records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) of every node are in
-`/home/goblin/seats/align-algebra-K2/scratch/revision-probes/ProjectorExchange_<File>_InterfaceCheck.lean`
+`~/seats/align-algebra-K2/scratch/revision-probes/ProjectorExchange_<File>_InterfaceCheck.lean`
 (production profile, identical signatures); the per-boundary helpers used by this seat are in
-`/home/goblin/.claude/jobs/06995e68/tmp/algebra-K2/` (`sigcheck.py N..`, `axcheck.sh Module names..`,
+`~/.claude/jobs/06995e68/tmp/algebra-K2/` (`sigcheck.py N..`, `axcheck.sh Module names..`,
 `audit_append.sh [-h Module] names..`).
 
 ## Done
@@ -63,9 +63,9 @@ None.
 ## Review fixes (2026-10-23)
 
 Fix seat (Claude Opus 5.5) for the zero-context review
-`/home/goblin/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES), brief
-`/home/goblin/seats/briefs/fix-stage6-algebra-K2.md`.  One commit per finding; review §6 is not in
-scope (owner decision pending).  Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-K2/`.
+`~/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES), brief
+`~/seats/briefs/fix-stage6-algebra-K2.md`.  One commit per finding; review §6 is not in
+scope (owner decision pending).  Scratch `~/.claude/jobs/06995e68/tmp/fix-K2/`.
 
 | Item | Finding | Status | Commit |
 |---|---|---|---|

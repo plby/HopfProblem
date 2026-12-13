@@ -1,6 +1,6 @@
 {
 "module": "Lib.AlgebraicTopology.SingularHomology.CrossProduct",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/wave1/cross/CrossProduct.norm.lean",
+"source": "~/.claude/jobs/06995e68/tmp/wave1/cross/CrossProduct.norm.lean",
 "source_sha256": "1da1fb598558fa039330e951e6881bbbfe2de35b0ff182137719cb50086af31d",
 "units_kept": 192,
 "units_moved": 26,

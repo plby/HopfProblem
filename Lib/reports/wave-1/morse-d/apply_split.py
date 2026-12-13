@@ -3,12 +3,12 @@
 except the piece), rewrite the piece header (imports from `uses`, module docstring), write the
 facades.  Receipts under $S/receipts/."""
 import json, os, re, subprocess, sys, hashlib
-S = '/home/goblin/.claude/jobs/06995e68/tmp/wave1/morse-d'
+S = '~/.claude/jobs/06995e68/tmp/wave1/morse-d'
 sys.path.insert(0, S)
 from plan import PIECES, OC, SC, FACADE_DOC, path_of
-ROOT = '/home/goblin/hopf-w1-morse-d'
-DUMP = sys.argv[1] if len(sys.argv) > 1 else '/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
-TOOL = '/home/goblin/lean-agent-ide/tools/split_module.py'
+ROOT = '~/hopf-w1-morse-d'
+DUMP = sys.argv[1] if len(sys.argv) > 1 else '~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
+TOOL = '~/lean-agent-ide/tools/split_module.py'
 res = json.load(open(f'{S}/plan_resolved.json'))
 piece_of = res['piece_of']
 os.makedirs(f'{S}/receipts', exist_ok=True)

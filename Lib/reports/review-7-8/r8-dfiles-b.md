@@ -18,7 +18,7 @@ the ~60 declarations touched were checked exhaustively (not sampled).
    ```
    The receipt's "twin" is `Mathlib's { g // f.ker ≤ g.ker } subtype packaging` — a type, not a
    declaration, and it does not state this implication. I searched
-   `/home/goblin/hopf-lib-integration/.lake/packages/mathlib` (`ker_le_ker`, `ker_le`, `eq_of_ker_le`,
+   `~/hopf-lib-integration/.lake/packages/mathlib` (`ker_le_ker`, `ker_le`, `eq_of_ker_le`,
    `le_ker_iff` in `Algebra/Group/Subgroup/*`, `GroupTheory/*`): Mathlib has no lemma of this
    shape. `MonoidHom.liftOfRightInverse_comp_apply` is not a twin either (it needs a right inverse
    of `f`; the deleted lemma has no surjectivity hypothesis). The content is a four-line

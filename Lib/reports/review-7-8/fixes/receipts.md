@@ -1,6 +1,6 @@
 # Fix round after the reviewer pass — `receipts` (2026-09-21)
 
-Worktree `/home/goblin/hopf-fix-receipts`, branch `fix/receipts`, base `62d45257`
+Worktree `~/hopf-fix-receipts`, branch `fix/receipts`, base `62d45257`
 (`lib/integration`, the commit that added the twenty-one reviews).  Seat: the one agent allowed to
 edit `Lib/reports/round-7/**`, `Lib/reports/round-8/**` and `Lib/reviews/INTEGRATION-{7,8}.md`.
 

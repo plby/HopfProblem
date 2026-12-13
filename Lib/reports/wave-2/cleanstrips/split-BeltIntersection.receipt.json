@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Whitney.CleanStrips",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/wave2/cleanstrips/CleanStrips.orig.lean",
+"source": "~/.claude/jobs/06995e68/tmp/wave2/cleanstrips/CleanStrips.orig.lean",
 "source_sha256": "099cb284c92491a9dd4626dac10db56180a64b8bea848ca39a3ccd88adee0f22",
 "units_kept": 131,
 "units_moved": 9,

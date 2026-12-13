@@ -45,7 +45,7 @@
 
 ## Not checked
 
-* The three `lake build` lines and the AxiomAudit count: no build permitted; I relied on the head being built in `/home/goblin/hopf-lib-integration` and on `#print axioms` for two changed declarations.
+* The three `lake build` lines and the AxiomAudit count: no build permitted; I relied on the head being built in `~/hopf-lib-integration` and on `#print axioms` for two changed declarations.
 * Exact count of 116 citation coordinates (see table).
 * The remaining ~145 docstrings beyond the ~40 read; the remaining ~100 replaced citation sites beyond the sampled 12 sites / 14 files (I read every `-`/`+` docstring line in the Abelian, Leray, SquareRoot, SuspensionCover, SphereHomology and CochainHomotopy diffs, but only checked the textbook content of the ones listed).
 * Textbook numbering where I say "unsure" above — I have no copies of Weibel, Cartan–Eilenberg, Bredon, Spanier, Iversen here.
@@ -56,4 +56,4 @@
 * The receipt's replacement for the missing envdiff (source-level "nothing outside a docstring changed") was easy to reproduce and is in fact the stronger statement for *this* branch; but the merged-head envdiff attributes 76 changed-type names to this packet's modules, 63 of which this packet did not cause. A per-packet envdiff would have shown 13; the merged one cannot separate own changes from induced ones. The envdiff tool's "PROOF-NAMING" class (uses-set unchanged) is what makes universe lifts pass, and it also makes *any* type change that keeps the same constant set pass — it would not catch a hypothesis being strengthened from `[T1Space Y]` to `[T2Space Y]`, for example. A hash of the type with universe levels erased would be a more honest "universe-only" detector.
 * `dump_base.jsonl` / `dump_after.jsonl` with `typeHash` vs `typeHashPublic` per name were more useful than `envdiff.json`; a receipt template that lists, per changed name, "old header → new header" (as this receipt does for its 13) is the right format.
 * The binder counter should be defined in the receipt (occurrences vs declarations); as written the totals cannot be checked.
-* Scratch file used: `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/r7-packet-03/Check.lean` (one elaboration, ~5 min); helper script `/home/goblin/.claude/jobs/06995e68/tmp/review-pass/r7-packet-03-strip.py`.
+* Scratch file used: `~/.claude/jobs/06995e68/tmp/review-pass/r7-packet-03/Check.lean` (one elaboration, ~5 min); helper script `~/.claude/jobs/06995e68/tmp/review-pass/r7-packet-03-strip.py`.

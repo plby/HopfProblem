@@ -1,7 +1,7 @@
 # Wave 2 — `Lib/Geometry/Manifold/Morse/SurgeryWindows.lean` (agent `windows`)
 
 Agent: Claude Opus 5.5 (model ID `claude-opus-5-5`). Start 2026-10-01 17:00 CEST, end 2026-10-01
-17:58 CEST. Worktree `/home/goblin/hopf-w2-windows`, branch `wave2/windows`, base `3760f829`.
+17:58 CEST. Worktree `~/hopf-w2-windows`, branch `wave2/windows`, base `3760f829`.
 Commits `315a31d4..` this receipt commit (base exclusive). Judgement entry:
 `Lib/reports/round-7/judgement/monoliths.md`, verdict C.
 

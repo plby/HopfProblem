@@ -1,9 +1,9 @@
 # Fix round for the monolith-wave reviews (`fix/waves`)
 
 Fixes of `Lib/reviews/REVIEW-WAVES.md` §3, from the findings of `wave-reviews/W1.md` and `W2.md`.
-Branch `fix/waves`, base `08aa22ea` (= `lib/integration`), worktree `/home/goblin/hopf-fix-waves`.
+Branch `fix/waves`, base `08aa22ea` (= `lib/integration`), worktree `~/hopf-fix-waves`.
 Model: Claude Opus 5.5 (`claude-opus-5-5`). Start 2026-10-01 23:03 CEST, end 2026-10-01 23:51 CEST.
-Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-waves/` (logs, dumps, `hashcheck.py`, `conly.py`).
+Scratch: `~/.claude/jobs/06995e68/tmp/fix-waves/` (logs, dumps, `hashcheck.py`, `conly.py`).
 
 ## Per finding
 
@@ -140,7 +140,7 @@ c1bafcf0 Lib/reports: note that the residue lift example is the A : AddCommGrpCa
    nine names declared into Mathlib's `Real`/`expNegInvGlue` namespaces.
    `grep -rnE 'SingularHomology\.(formalMap_|integerTrilinear|chainTrilinearLift|formalChains_trilinear_ext)|Hurewicz\.Prism\.straightenedTwoCycle|^(theorem|lemma|def) (Real|expNegInvGlue)\.' Lib --include=*.lean`
 3. **Collar auxiliary renumbering** (not fixable by context, see hash check): `trans._proof_8/_9`,
-   `ofLinearIsometry._proof_3 … _11`. `python3 /home/goblin/.claude/jobs/06995e68/tmp/fix-waves/hashcheck.py | grep -A12 COLLAR`
+   `ofLinearIsometry._proof_3 … _11`. `python3 ~/.claude/jobs/06995e68/tmp/fix-waves/hashcheck.py | grep -A12 COLLAR`
 4. **Other old docstrings in the two `Hopf/Proof/…/RiemannMapping` modules** (W2-7 names them as vague; only
    `discCoordinate` was in the fix list), e.g. `punctureMap` ("obtained by removing the basepoint
    direction"). `grep -n '^/--' Hopf/Proof/Analysis/Complex/RiemannMapping/*.lean`

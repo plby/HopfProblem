@@ -1,5 +1,5 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/wave2/final/dump_head3.jsonl",
  "after": "dump_head.jsonl",
  "prefix": "",
  "constants": [

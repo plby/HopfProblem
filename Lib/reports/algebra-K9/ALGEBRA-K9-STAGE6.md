@@ -1,7 +1,7 @@
 # K9 selected native round trip — Stage 6 receipt
 
 Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K9`, worktree
-`/home/goblin/hopf-stage6-algebra-K9`. Dated 2026-11-09 (`date -Is`: 2026-11-09T00:23:01+01:00).
+`~/hopf-stage6-algebra-K9`. Dated 2026-11-09 (`date -Is`: 2026-11-09T00:23:01+01:00).
 
 ## Inputs verified before editing (2026-11-08T23:28:10+01:00)
 

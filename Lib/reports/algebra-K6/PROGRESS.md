@@ -1,7 +1,7 @@
 # K6 Stage 6 progress
 
-Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md`
+Brief: `~/seats/briefs/stage6-algebra-K6.md`. Ledger
+`~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md`
 (SHA-256 6128171e…, verified). Base 896ca931. Receipt: `ALGEBRA-K6-STAGE6.md` next to this file.
 
 ## Done
@@ -74,7 +74,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 Each boundary: copy the ledger block of node Nkk verbatim into `section Nkk … end Nkk` of the
 destination file, prove it, build the module with
-`/home/goblin/seats/stage6-algebra-K6/lake.sh build <module>` (git env triple exported), append the
+`~/seats/stage6-algebra-K6/lake.sh build <module>` (git env triple exported), append the
 `#check @`/`#print axioms` block to `Lib/AxiomAudit.lean` (CHARGED: `Center/Proof/AxiomAudit.lean`),
 update this file and the receipt, commit.
 
@@ -124,7 +124,7 @@ The earlier Done/Next/Blocked sections above are the historical packet state.
 ## Amendment 2026-10-29 (N46 retired) — seat/stage6-algebra-K6-N46-retire
 
 Base `281aeca4`; ledger `c79b2a1c6bec9d86f60e2713a8f930c234a298bdaddaafaf4be891a77f59d9f8`
-(verified). Brief `/home/goblin/seats/briefs/stage6-algebra-K6-N46-retire.md`.
+(verified). Brief `~/seats/briefs/stage6-algebra-K6-N46-retire.md`.
 The sections above are the historical packet states. Status: **complete**.
 
 ### Done

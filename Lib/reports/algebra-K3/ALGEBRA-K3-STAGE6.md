@@ -2,11 +2,11 @@
 
 Model: Claude Opus 5.5, effort high. Date: 2026-10-24.
 
-Worktree `/home/goblin/hopf-stage6-algebra-K3`, branch `seat/stage6-algebra-K3`, created from
+Worktree `~/hopf-stage6-algebra-K3`, branch `seat/stage6-algebra-K3`, created from
 `center/native` at `f396d6848f16b1d86a7badcaeb8b579389caef2d` (verified `git rev-parse HEAD` before the
-first edit). Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`,
+first edit). Ledger `~/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`,
 SHA-256 `8dff6d7496333db3c343e6e8d0e48ab3597bdb9dd533da7642867710cae3d17a` (verified, equal to the
-reviewed hash). Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K3/lake.sh`
+reviewed hash). Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-algebra-K3/lake.sh`
 (`taskset -c 0-7`). Progress and resume notes: `PROGRESS.md` next to this file.
 
 Amended ledger (2026-10-26, N33 only: `∀ t g x` → `∀ (t : ℝ) g x` in `interpolate`), independently
@@ -753,7 +753,7 @@ left in the worktree was inspected, found sound (signatures byte-exact to the re
 
 ## Review fixes 2026-10-26
 
-Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Review: `~/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
 Ledger re-verified unchanged (SHA-256 `52e52ef0…cc45f138`); the 270 recorded outputs keep name,
 statement, destination file and visibility (checks below). One commit per item.
 
@@ -1281,7 +1281,7 @@ Frozen inputs verified before editing: ledger SHA-256
 review-drifts amendment after corrections" of `LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER_REVIEW.md`, whose §5
 is the work list; amendment receipt `ALGEBRA_K3_REVIEW_AMENDMENT_RECEIPT.md` §"Stage-6 re-implementation
 list". The source deltas equal the reviewed scratch overlays
-(`/home/goblin/seats/amend-algebra-K3-review/scratch/overlay-src/`, hashes as in that receipt): a diff of
+(`~/seats/amend-algebra-K3-review/scratch/overlay-src/`, hashes as in that receipt): a diff of
 every production file against its overlay (minus the overlay's attribution line) shows only the
 verbatim moves, the removal of `hT2` (below) and the docstring adjustments listed below.
 
@@ -1394,7 +1394,7 @@ None. Every record elaborated as stated; no Stage-5 return.
 
 ## Review fixes 2026-10-27 (amendment packet)
 
-Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Review: `~/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
 Fix seat: Claude Opus 5.5, medium effort. One commit per item.
 
 1. F1 — done (`6d61e6de`): the commit table and the final-check head of the amendment section, and the

@@ -1,6 +1,6 @@
 {
 "module": "Hopf.DifferentialTopology",
-"source": "/home/goblin/hopf-lib-integration/Hopf/DifferentialTopology.lean",
+"source": "~/hopf-lib-integration/Hopf/DifferentialTopology.lean",
 "source_sha256": "7582cf1d7b3d58662dfe6adece198d204954587cb3f52c939414f60d5c18dcd6",
 "units_kept": 2,
 "units_moved": 2,

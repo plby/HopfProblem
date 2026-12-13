@@ -1,6 +1,6 @@
 # Round 7 packet 02 — receipt
 
-Worktree `/home/goblin/hopf-r7-p02`, branch `r7/packet-02`, base `9552305f`,
+Worktree `~/hopf-r7-p02`, branch `r7/packet-02`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.  All 11 files of `packet-02.md` are done; nothing
 is left.
 
@@ -247,7 +247,7 @@ lake build Lib.AxiomAudit
 
 ## envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`
 
 ```
 constants before 21719 after 21719 (keys 21713 21713)
@@ -351,7 +351,7 @@ because the originals were reported to the coordinator.
    the work done.
 
 7. **The envdiff section cannot be checked against anything (finding 4).**  No `envdiff.json`/`.txt`
-   sits beside this receipt, the worktree `/home/goblin/hopf-r7-p02` the dumps came from is gone, and
+   sits beside this receipt, the worktree `~/hopf-r7-p02` the dumps came from is gone, and
    the job directory holds only `*.bak` files and the axiom log.  The only round-7 artefact in the
    tree is the merged `Lib/reports/round-7/envdiff-merged-d950428a.json`, in which
    `changed_type_source` is empty and all 1,028 changed names sit under `changed_type_proof_naming`,

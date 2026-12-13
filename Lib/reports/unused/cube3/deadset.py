@@ -3,7 +3,7 @@ A ranged declaration is dead if no constant outside the pieces reaches it backwa
 (auxiliaries X._proof_n, X.eq_n, X._simp_..., X.match_n etc. count as part of their
 ranged parent X).  Usage: deadset.py DUMP"""
 import json, sys
-D = sys.argv[1] if len(sys.argv) > 1 else '/home/goblin/.claude/jobs/06995e68/tmp/head3/dump_head.jsonl'
+D = sys.argv[1] if len(sys.argv) > 1 else '~/.claude/jobs/06995e68/tmp/head3/dump_head.jsonl'
 P = 'Lib.Topology.Dimension.CubeBoundaryThreeCells.'
 PIECES = ['Lattice','Cells','Faces','Coverage','RelInterior','SquareBoundary','Separation']
 rows = {}

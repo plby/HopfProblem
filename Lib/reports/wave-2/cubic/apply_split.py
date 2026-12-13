@@ -3,10 +3,10 @@
 then rewrite the piece header and drop foreign section headers (context lines only); write the facade.
 Verifies each moved unit's text is a verbatim substring of the piece."""
 import json, os, re, subprocess, sys, hashlib
-S='/home/goblin/.claude/jobs/06995e68/tmp/wave2/cubic'; sys.path.insert(0,S)
+S='~/.claude/jobs/06995e68/tmp/wave2/cubic'; sys.path.insert(0,S)
 from plan import PIECES, MOD, ORIG, FACADE_DOC
-ROOT='/home/goblin/hopf-w2-cubic'; DUMP='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
-TOOL='/home/goblin/lean-agent-ide/tools/split_module.py'
+ROOT='~/hopf-w2-cubic'; DUMP='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+TOOL='~/lean-agent-ide/tools/split_module.py'
 SRC=f'{S}/Cubic.orig.lean'
 open(SRC,'w').write(subprocess.run(['git','-C',ROOT,'show','3760f829:Lib/Geometry/Manifold/Morse/Cubic.lean'],capture_output=True,text=True,check=True).stdout)
 src_lines=open(SRC).read().split('\n')

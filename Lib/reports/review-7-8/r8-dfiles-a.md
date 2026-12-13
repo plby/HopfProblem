@@ -115,7 +115,7 @@ No `[unsound]` finding. Receipt's packet path says `d-files.md`; the assignment 
   made the "every declaration accounted for" check mechanical. Two improvements: list structure
   projections separately (or mark them) so the envdiff move counts (52, 19) reconcile with the
   receipt's declaration counts (42, 2) without the reader having to discover why; and record the
-  base blob id instead of a path under `/home/goblin/.claude/jobs/...` for `SurgeryHomology`.
+  base blob id instead of a path under `~/.claude/jobs/...` for `SurgeryHomology`.
 * The receipt's closure table would be more trustworthy with the seed list (which `Lib` modules
   consume which constants) attached; `stay_*.txt` and `why.py` exist in the job directory and
   reproduce it in seconds, but they are outside the repo.

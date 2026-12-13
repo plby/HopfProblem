@@ -1,7 +1,7 @@
 # Progress — seat `center/uct` (round 11, item 27: P10 `notTransfer` for `ℓ ≠ 0`)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/uct` from `center/native`
-at `64da09a2`, worktree `/home/goblin/hopf-uct`.  Owned files: `Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean`,
+at `64da09a2`, worktree `~/hopf-uct`.  Owned files: `Lib/Algebra/Homology/SpectralObject/FirstQuadrantTotal.lean`,
 `Lib/Algebra/Homology/SpectralSequence/NatLowerEdgeConverse.lean`,
 `Lib/AlgebraicTopology/SingularCochains/DualEvaluation/ExtTerm.lean`,
 `Lib/AlgebraicTopology/SingularHomology/FirstHomologyTorsion.lean`, `Center/Native/NoTransfer/*`,

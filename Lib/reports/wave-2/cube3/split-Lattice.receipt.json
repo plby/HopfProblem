@@ -1,6 +1,6 @@
 {
 "module": "Lib.Topology.Dimension.CubeBoundaryThreeCells",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/wave2/cube3/split/source_vis.lean",
+"source": "~/.claude/jobs/06995e68/tmp/wave2/cube3/split/source_vis.lean",
 "source_sha256": "da4a97a5607d0982babb04e6f96ccc4b95e80fe7fd8f3bdf66ca37a8c6ebe742",
 "units_kept": 183,
 "units_moved": 30,

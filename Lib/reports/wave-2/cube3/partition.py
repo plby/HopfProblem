@@ -1,5 +1,5 @@
 import json,sys
-S='/home/goblin/.claude/jobs/06995e68/tmp/wave2/cube3/'
+S='~/.claude/jobs/06995e68/tmp/wave2/cube3/'
 M='Lib.Topology.Dimension.CubeBoundaryThreeCells'
 P='_private.'+M+'.0.'
 PIECES=[('Lattice',[(31,129),(1076,1224)]),
@@ -10,7 +10,7 @@ PIECES=[('Lattice',[(31,129),(1076,1224)]),
  ('SquareBoundary',[(1500,1827)]),
  ('Separation',[(1829,2337)])]
 rows={}
-for l in open('/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'):
+for l in open('~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'):
     r=json.loads(l)
     if r['module']==M: rows[r['name']]=r
 def piece_of_line(L):

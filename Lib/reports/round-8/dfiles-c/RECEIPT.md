@@ -1,6 +1,6 @@
 # Round-8 receipt: `dfiles-c` (three sheaf files graded D)
 
-Branch `r8/dfiles-c`, base `4e15a034`, worktree `/home/goblin/hopf-r8-dfiles-c`.
+Branch `r8/dfiles-c`, base `4e15a034`, worktree `~/hopf-r8-dfiles-c`.
 Packet: the last three entries of `Lib/reports/round-7/judgement/d-files.md`.
 
 ## Per item

@@ -1,6 +1,6 @@
 {
 "module": "Lib.Geometry.Manifold.Morse.Connection",
-"source": "/home/goblin/.claude/jobs/06995e68/tmp/wave1/connection/Connection.orig.lean",
+"source": "~/.claude/jobs/06995e68/tmp/wave1/connection/Connection.orig.lean",
 "source_sha256": "0a73bb0c89a9a135b0a39da8f7e701c0d497b4771cccb47ad94ba53e47eede5d",
 "units_kept": 215,
 "units_moved": 16,

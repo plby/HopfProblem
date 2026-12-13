@@ -1,8 +1,8 @@
 import json,subprocess,sys,os
-S='/home/goblin/.claude/jobs/06995e68/tmp/wave2/transversality'
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+S='~/.claude/jobs/06995e68/tmp/wave2/transversality'
+D='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
 MOD='Lib.Geometry.Manifold.Transversality.Basic'
-W='/home/goblin/hopf-w2-transversality'
+W='~/hopf-w2-transversality'
 SRC=S+'/Basic.orig.lean'
 rows=[json.loads(l) for l in open(D)]
 mine={r['name']:r for r in rows if r['module']==MOD and r.get('range')}
@@ -31,5 +31,5 @@ if __name__=='__main__':
             stay=S+f'/stay_{k}.txt'
             open(stay,'w').write('\n'.join(sorted(set(mine)-v))+'\n')
             out=f'{W}/Lib/Geometry/Manifold/Transversality/{k}.lean'
-            r=subprocess.run(['python3','/home/goblin/lean-agent-ide/tools/split_module.py','--dump',D,'--module',MOD,'--source',SRC,'--stay',stay,'--keep-out',S+f'/keep_{k}.lean','--move-out',out,'--receipt',S+f'/split_{k}.json'],capture_output=True,text=True)
+            r=subprocess.run(['python3','~/lean-agent-ide/tools/split_module.py','--dump',D,'--module',MOD,'--source',SRC,'--stay',stay,'--keep-out',S+f'/keep_{k}.lean','--move-out',out,'--receipt',S+f'/split_{k}.json'],capture_output=True,text=True)
             print(k,r.returncode,r.stdout[-300:],r.stderr[-500:])

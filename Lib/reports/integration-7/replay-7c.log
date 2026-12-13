@@ -5,7 +5,7 @@
 b1 (after [1]): lake build Lib.Geometry.Hyperbolic.Models Lib.AxiomAudit -> Build completed successfully (9429 jobs).
 b2 (after [2]): same -> Build completed successfully (9429 jobs).
 b3 (after [3]): same -> Build completed successfully (9429 jobs).
-lake: /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7
+lake: ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake, taskset -c 0-7
 ## final.sh output
 2026-10-03T20:15:13+02:00
 fae88d31 feat(Lib): realize hyperbolic reflections in polar coordinates
@@ -26,7 +26,7 @@ dump 0
 39180
 2026-10-03T20:31:05+02:00
 done 0
-## base.sh output (worktree /home/goblin/hopf-int7c-base, detached 41dde599)
+## base.sh output (worktree ~/hopf-int7c-base, detached 41dde599)
 2026-10-03T20:15:13+02:00
 41dde599 docs: NEXT_STEPS for the four-tree layout (Lib / Shared/Proof / Hopf/Proof / Center/Proof)
 basebuild 0

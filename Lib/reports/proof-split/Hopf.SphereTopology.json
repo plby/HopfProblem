@@ -1,6 +1,6 @@
 {
 "module": "Hopf.SphereTopology",
-"source": "/home/goblin/hopf-lib-integration/Hopf/SphereTopology.lean",
+"source": "~/hopf-lib-integration/Hopf/SphereTopology.lean",
 "source_sha256": "530814c68b41f202695250d0bbaa2645b938a5bdb8eb56c5d279085a346c4ae6",
 "units_kept": 585,
 "units_moved": 2,

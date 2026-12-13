@@ -2,12 +2,12 @@
 
 Model: Claude Opus 5.5 (seat `stage6-algebra-K1`, effort high). Date: 2026-10-23.
 
-Worktree `/home/goblin/hopf-stage6-algebra-K1`, branch `seat/stage6-algebra-K1`.
+Worktree `~/hopf-stage6-algebra-K1`, branch `seat/stage6-algebra-K1`.
 Verified before editing: `git rev-parse HEAD` = `304a1391c1f813eb9ed630699f5f8b620fae007e`
 (the brief's head, `center/native`); `sha256sum` of the ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` =
+`~/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` =
 `ee2061ea270f4ea27a9715a8c905ca605a1b98417acbd133b26d8562ebc74365` (the reviewed hash).
-Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K1/lake.sh` only.
+Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-algebra-K1/lake.sh` only.
 
 Signature check: every recorded declaration of a boundary's node records (`signature` blocks of
 ledger §2) is found verbatim, modulo whitespace, in the destination file (docstrings ignored);
@@ -371,9 +371,9 @@ Nothing in the packet required a change of convention; the native values (`η(a�
 ## Review fixes (2026-10-24)
 
 Fix seat: Claude Opus 5.5 (effort high), worktree and branch as above, from head `26b3fa85`.
-Task list: the zero-context review `/home/goblin/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
+Task list: the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES), findings H1–H4, M1–M9 as scoped by the coordinator brief
-`/home/goblin/seats/briefs/fix-stage6-algebra-K1.md`. Ledger SHA-256 re-verified
+`~/seats/briefs/fix-stage6-algebra-K1.md`. Ledger SHA-256 re-verified
 (`ee2061ea…4365`). No recorded output changed name, statement, destination file or visibility:
 after every commit an environment dump (`pp.all` types, module and privacy of every declaration of
 the 14 packet modules) was diffed against the previous one, and the review's `conform.py` re-run
@@ -788,7 +788,7 @@ no recorded statement changed (statements of the 337 outputs identical modulo wh
 
 ## Amendment packet 2 2026-10-27 (ledger f45b007b…)
 
-Seat: Claude Opus 5.5 (effort high), worktree `/home/goblin/hopf-stage6-algebra-K1-amend-2`, branch
+Seat: Claude Opus 5.5 (effort high), worktree `~/hopf-stage6-algebra-K1-amend-2`, branch
 `seat/stage6-algebra-K1-amend-2`, base `center/native` @ `736d89df`. Ledger SHA-256
 `f45b007b7035f171dfe502d9390e8bc728c7889b690f9ac56e40dce5ba646e8e`, textbook `6394eb56…13c5`,
 decomposition `076fe83b…9f23` verified before editing (GO: ledger review §"Final GO 2026-10-27");

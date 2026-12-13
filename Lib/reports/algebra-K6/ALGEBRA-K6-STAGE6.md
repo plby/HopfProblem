@@ -1,7 +1,7 @@
 # K6 holomorphic graph normalization — Stage 6 receipt
 
 Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
-`/home/goblin/hopf-stage6-algebra-K6`.
+`~/hopf-stage6-algebra-K6`.
 
 ## Inputs verified before editing
 
@@ -578,7 +578,7 @@ Model and effort: Claude Opus 5.5, effort high.
 
 ## Zero-context review 2026-10-28 — notes for the ledger (coordinator)
 
-The review `/home/goblin/s6-notes/review/stage6-algebra-K6-FABLE-REVIEW.md` returned MERGEABLE with six low,
+The review `~/s6-notes/review/stage6-algebra-K6-FABLE-REVIEW.md` returned MERGEABLE with six low,
 optional items, deferred to the K6 amendment seat: two missing audit lines for the N55 reuse names; the
 `Lib.lean` import placement; a possible Mathlib one-liner for `covering_hausdorff`; a local-instance
 docstring note for the two class-valued defs; duplicated private lemmas in the GraphNormalization file; its
@@ -593,7 +593,7 @@ conclusion is natively tautological — export `cone_order` + N39 surjectivity i
 ## Amendment packet 2026-10-28 (ledger aed020d4…)
 
 Model: codex (GPT-6), effort xhigh. Seat `seat/stage6-algebra-K6-amend`, worktree
-`/home/goblin/hopf-stage6-algebra-K6-amend`. Working alone. Attribution: Fabian Franz;
+`~/hopf-stage6-algebra-K6-amend`. Working alone. Attribution: Fabian Franz;
 `Co-Authored-By: codex (xhigh) <noreply@openai.com>`;
 `Codex-Session: 01a1813e-092f-7d40-b5fa-adc10259041f` (the referenced C3 brief specifies no
 session trailer; this uses the established Codex trailer and this session's actual ID).
@@ -606,7 +606,7 @@ Before editing, verified HEAD `146a7854216a580a771c878ec6fd98807dade72c` and all
 
 Read the collaboration protocol, C3 ground rules, algebra conventions and synthesis, local
 Lean protocol (handoff and Stages 6–7), frozen amendment/review and landed receipt. The later
-standing rule selects scratch `/home/goblin/seats/stage6-algebra-K6-amend/scratch/`.
+standing rule selects scratch `~/seats/stage6-algebra-K6-amend/scratch/`.
 All Lean commands use this seat's guarded `lake.sh`, with the required git environment triple,
 one build at a time. No shared package change, push or merge is authorized.
 
@@ -1006,7 +1006,7 @@ Active Lib loses 1125 lines; the repository gains 1214 − 1125 = +89 lines net 
 ### Comprehensive gate and closure lines
 
 All through the guarded wrapper with the git triple exported, sequentially (runner
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-K6-N46/gates.sh`).
+`~/.claude/jobs/06995e68/tmp/stage6-K6-N46/gates.sh`).
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
   `Build completed successfully (10178 jobs).`

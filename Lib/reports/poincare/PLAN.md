@@ -1,7 +1,7 @@
 # Poincaré duality in `Lib`: plan
 
 Seat: Claude Fable 5.1 (`claude-fable-5-1`), work seat, started 2026-10-20. Branch `lib/poincare` from
-`lib/integration` at `bf6688c0`, worktree `/home/goblin/hopf-poincare`. Written before the first line of
+`lib/integration` at `bf6688c0`, worktree `~/hopf-poincare`. Written before the first line of
 Lean, as the task asks; revised only in the sections marked "revised".
 
 ## 0. Target
@@ -222,11 +222,11 @@ for closed oriented manifolds is the single placeholder P-1; M4d done conditiona
 `lake build Lib Lib.AxiomAudit` green, probes ⊆ `propext, Classical.choice, Quot.sound`; before
 finishing `lake build Solution S6Shortcuts S6 Challenge`, `lake build Shared Center`,
 `python3 scripts/lib_stock_census.py --check` (123), the isolation greps of `NEXT_STEPS.md`.
-Guarded wrapper `/home/goblin/.claude/jobs/06995e68/tmp/poincare/lake.sh` (`taskset -c 0-7`).
+Guarded wrapper `~/.claude/jobs/06995e68/tmp/poincare/lake.sh` (`taskset -c 0-7`).
 
 ## 6. Comparison with the independent plan (revised 2026-10-20 against the accepted textbook)
 
-Read: `/home/goblin/s6-notes/S6-W1-W4/LIB_POINCARE_DUALITY_TEXTBOOK.md` (accepted canonical proof,
+Read: `~/s6-notes/S6-W1-W4/LIB_POINCARE_DUALITY_TEXTBOOK.md` (accepted canonical proof,
 P01–P50 with the sublabels P05a, P07a, P30a, P33a, P42a, P43a–c, P49a added by the eight review
 corrections), `LIB_POINCARE_DUALITY_DECOMPOSITION.md` (38 nodes: N01–N33 FREE, N34–N38 CHARGED)
 and `LIB_POINCARE_DUALITY_TEXTBOOK_REVIEW.md`. The first version of this section was written against

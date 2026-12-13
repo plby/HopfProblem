@@ -6,13 +6,13 @@ resolve by the append rule (HEAD version + lines the patch adds, patch order, du
 any other conflict stops.  Commits listed in MANUAL are refused (handled by hand)."""
 import os, subprocess, sys
 
-WT = "/home/goblin/hopf-int7"
-S = "/home/goblin/.claude/jobs/06995e68/tmp/int7"
+WT = "~/hopf-int7"
+S = "~/.claude/jobs/06995e68/tmp/int7"
 LOG = f"{S}/replay-methods.log"
 APPEND_FILES = {"Lib.lean", "Lib/AxiomAudit.lean"}
 MANUAL = {"b3f08b95", "e238166c"}
 TRAILERS = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
-            "Claude-Session: https://claude.ai/code/session_01VZt4JDgce67x5QTThwQ3E2\n")
+            "Claude-Session: <session link removed>\n")
 ENV = dict(os.environ, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="safe.directory", GIT_CONFIG_VALUE_0="*")
 
 def git(*args, check=True):

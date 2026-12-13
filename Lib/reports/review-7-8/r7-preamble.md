@@ -18,7 +18,7 @@ implicit, not an instance path, and the 410-constant envdiff churn is not all no
    category-(c) files. In such a file, dropping a namespace whose scoped notation is an
    identifier-like token (`ω`, `ℍ`, `𝔻`, `𝓤`, `𝒟`, `Ι`, `𝟙`, `𝟭`, `conj`, `SL(`, `GL(`)
    does not break the build: the token becomes an auto-bound implicit in the signature.
-   Demonstrated in `/home/goblin/hopf-lib-integration` (probe file
+   Demonstrated in `~/hopf-lib-integration` (probe file
    `review-pass/r7-preamble/probe.lean`):
    ```
    theorem autoBoundDemo (f : ℝ → ℝ) (h : ContDiff ℝ ω f) : True := trivial   -- no open scoped ContDiff

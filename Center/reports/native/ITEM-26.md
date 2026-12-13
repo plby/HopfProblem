@@ -1,7 +1,7 @@
 # Item 26 — the left-edge coordinates at `ℓ = 0` and the cusp specialisation: statements, the central fibre, estimates (round 10)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
-`/home/goblin/hopf-center`, base of the item `05bc0f94` (item 25).  This item is the "if time
+`~/hopf-center`, base of the item `05bc0f94` (item 25).  This item is the "if time
 remains" part of the brief: the pieces are large (the register says seat-weeks), so this receipt
 fixes the statements precisely against the now concrete cap, builds the one thing that is cheap
 and consumed by the statements (the central fibre, `Center/Native/ToricCap/CentralFibre.lean`),

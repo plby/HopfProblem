@@ -1,6 +1,6 @@
 {
- "before": "/home/goblin/.claude/jobs/06995e68/tmp/r7-names/dump_base_renamed.jsonl",
- "after": "/home/goblin/.claude/jobs/06995e68/tmp/r7-names/dump_after.jsonl",
+ "before": "~/.claude/jobs/06995e68/tmp/r7-names/dump_base_renamed.jsonl",
+ "after": "~/.claude/jobs/06995e68/tmp/r7-names/dump_after.jsonl",
  "prefix": "",
  "constants": [
   39160,

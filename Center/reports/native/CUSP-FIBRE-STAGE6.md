@@ -1,6 +1,6 @@
 # Cusp fibre — Stage 6 receipt
 
-Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
+Seat `stage6-cusp-fibre`, worktree `~/hopf-stage6-cusp-fibre`, branch
 `seat/stage6-cusp-fibre` from `center/native`.
 
 ## Preconditions
@@ -11,7 +11,7 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
   `74151c7237587528aa633966adfba9e13713596082b989e8f5e07aa6d833b118` (equals the reviewed hash).
 - `sha256sum CENTER_NATIVE_CUSP_FIBRE_TEXTBOOK.md`:
   `c773ab0a748adb29fae4aafab3dfe4ed982fadd89db2130e976626509cbac7fb` (equals the handoff hash).
-- Toolchain: Lean v4.33.0 through `/home/goblin/seats/stage6-cusp-fibre/lake.sh`.
+- Toolchain: Lean v4.33.0 through `~/seats/stage6-cusp-fibre/lake.sh`.
 
 ## Boundaries
 
@@ -267,7 +267,7 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 
 ## Standard checks (head after B37, audits extended with the new outputs)
 
-All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+All Lake commands through `~/seats/stage6-cusp-fibre/lake.sh` with the git
 environment triple; the package-checkout guard reported no change.
 
 - `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9773 jobs)`.
@@ -392,7 +392,7 @@ environment triple; the package-checkout guard reported no change.
 
 ## Standard checks (head b3af228b, the final state of this seat)
 
-All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+All Lake commands through `~/seats/stage6-cusp-fibre/lake.sh` with the git
 environment triple; the package-checkout guard reported no change.
 
 - `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9777 jobs)`
@@ -413,7 +413,7 @@ environment triple; the package-checkout guard reported no change.
 ## Second seat (`stage6-cusp-fibre-2`)
 
 Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
-`/home/goblin/hopf-stage6-cusp-fibre-2`, branch `seat/stage6-cusp-fibre-2` from `center/native`.
+`~/hopf-stage6-cusp-fibre-2`, branch `seat/stage6-cusp-fibre-2` from `center/native`.
 
 ### Preconditions
 
@@ -429,7 +429,7 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   of N32 are therefore unfenced and taken in ledger order.
 - `sha256sum CENTER_NATIVE_CUSP_FIBRE_TEXTBOOK.md`:
   `c773ab0a748adb29fae4aafab3dfe4ed982fadd89db2130e976626509cbac7fb` (equals the handoff hash).
-- Toolchain: Lean v4.33.0 through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh`.
+- Toolchain: Lean v4.33.0 through `~/seats/stage6-cusp-fibre-2/lake.sh`.
 
 ### B07 — N07, six-ray surface and blowup atlas (COMPLETE)
 
@@ -1069,7 +1069,7 @@ were finished to the state recorded here and committed with their boundaries. Tr
 
 ## Standard checks (continuation of the second seat, head 908c7b0b plus this docs commit)
 
-All Lake commands through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh` with the git
+All Lake commands through `~/seats/stage6-cusp-fibre-2/lake.sh` with the git
 environment triple; the package-checkout guard reported no change.
 
 - `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9806 jobs)`
@@ -1105,7 +1105,7 @@ environment triple; the package-checkout guard reported no change.
 
 ## Continuation: seat `stage6-cusp-stalk` (2026-11-08)
 
-Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cusp-stalk`, branch
+Model: Claude Opus 5.5 (effort high). Worktree `~/hopf-stage6-cusp-stalk`, branch
 `seat/stage6-cusp-stalk` from `seat/stage6-cone-sheaf-naturality @ c0242c33`.
 
 Verified before editing:
@@ -1114,11 +1114,11 @@ Verified before editing:
 - `sha256sum CENTER_NATIVE_CUSP_FIBRE_LEDGER.md` =
   `e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` (the re-frozen GO hash).
 
-Builds through `/home/goblin/seats/stage6-cusp-stalk/lake.sh` with the git environment triple.
+Builds through `~/seats/stage6-cusp-stalk/lake.sh` with the git environment triple.
 Per boundary: `lake.sh build <destination module>`, a signature probe generated from the census
 record extracts (`example : ∀ <binders>, <type> := @name` for every output and `rfl` checks of
 every verbatim definition body, in the recorded `open`/namespace context; generator and logs in
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/`), and `#print axioms` of every
+`~/.claude/jobs/06995e68/tmp/stage6-cusp-stalk/probe/`), and `#print axioms` of every
 new public declaration (also appended to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`).
 
 | Boundary | Commit | Outputs | Focused check | Axioms |
@@ -1234,16 +1234,16 @@ Model: Claude Opus 5.5, effort high.
 
 ## Continuation: seat `stage6-cusp-stalk-2` (2026-11-09)
 
-Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cusp-stalk-2`, branch
+Model: Claude Opus 5.5 (effort high). Worktree `~/hopf-stage6-cusp-stalk-2`, branch
 `seat/stage6-cusp-stalk-2` from `seat/stage6-cusp-stalk @ 15ae98ff` (verified).  Ledger verified at
 `e09db2a4ca5ff523de782137cc1469cd1e04534922cbafa27a229231f126a385` on start; during the seat the
 Stage-5 placement amendment of N50 was frozen GO: ledger
 `a342ef0d4f3191ee3755bebb8157b001fc3e9032b17dfab234f44ba0fa80e2ba` (review section "Final GO
 2026-11-09 - N50 placement after C1-C5"), which places `nearbyUnit_eq_specialization` in the new
 centre file `Center/Native/CuspFibre/ModelNearbyUnit.lean`.  Builds through
-`/home/goblin/seats/stage6-cusp-stalk-2/lake.sh`; signature probe generated with the previous
+`~/seats/stage6-cusp-stalk-2/lake.sh`; signature probe generated with the previous
 seat's generator from the N52 record extract, probes and logs in
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/` (`P52.lean`: 16 examples
+`~/.claude/jobs/06995e68/tmp/stage6-cusp-stalk-2/probe/` (`P52.lean`: 16 examples
 — 12 signatures and the verbatim bodies of `nativePuncturedBase`, `nativeNearbyPoint`,
 `nativeNearbyFibreEvaluation`, `nativePuncturedSectionGerm` by `rfl` — green; the only `sorry`s are
 the record's placeholder membership proofs inside the probed types; `P50m.lean` for the N50

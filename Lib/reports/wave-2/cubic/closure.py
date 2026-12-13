@@ -1,5 +1,5 @@
 import json, re, sys, collections
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
+D='~/.claude/jobs/06995e68/tmp/wave2/dump_head.jsonl'
 MOD='Lib.Geometry.Manifold.Morse.Cubic'
 rows=[json.loads(l) for l in open(D)]
 byname={}

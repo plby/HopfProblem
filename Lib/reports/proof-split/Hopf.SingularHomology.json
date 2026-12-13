@@ -1,6 +1,6 @@
 {
 "module": "Hopf.SingularHomology",
-"source": "/home/goblin/hopf-lib-integration/Hopf/SingularHomology.lean",
+"source": "~/hopf-lib-integration/Hopf/SingularHomology.lean",
 "source_sha256": "603278495b1b8883cb5fd1d76fad36f912be7fab17abb213b834b0aa4efb50f5",
 "units_kept": 702,
 "units_moved": 2,

@@ -1,5 +1,5 @@
 import json,collections,sys
-D='/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
+D='~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
 MOD='Lib.Geometry.Manifold.Morse.Rearrangement'
 moved=['MorseCancellation.exists_sheet_arc_tube','MorseCancellation.exists_clean_two_sheet_arc_avoiding',
        'AdaptedWindows.pathConnectedSpace_middle_level','AdaptedWindows.pathConnectedSpace_index_three_upper_level']

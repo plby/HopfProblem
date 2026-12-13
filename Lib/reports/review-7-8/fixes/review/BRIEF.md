@@ -9,18 +9,18 @@ redo the work or to be polite. A receipt sentence is verified by looking, not by
 
 ## Where things are (all READ-ONLY for you)
 
-* Source tree, all branches, history: `/home/goblin/hopf-lib-audit` (branch `lib/textbook-extraction`,
+* Source tree, all branches, history: `~/hopf-lib-audit` (branch `lib/textbook-extraction`,
   head `8da46f0d`). Use it for `git log/diff/show` and reading files. NEVER edit, commit, checkout,
   reset, stash, or create branches there.
-* A fully built copy of the same head: `/home/goblin/hopf-lib-integration` (`8da46f0d`; the oleans
+* A fully built copy of the same head: `~/hopf-lib-integration` (`8da46f0d`; the oleans
   are of `9a6e125a`, the same Lean sources). You may elaborate a scratch file there with
-  `cd /home/goblin/hopf-lib-integration && /home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path to .lean>`.
+  `cd ~/hopf-lib-integration && ~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake env lean <absolute path to .lean>`.
   A scratch file may `import Lib.Foo.Bar` / `import Hopf.Proof.Foo` and use `#check`, `#print`,
   `#print axioms`, `set_option pp.universes true`, `example`. Keep scratch files under
-  `/home/goblin/.claude/jobs/06995e68/tmp/review-fix/<your-slice>/` (create it). NEVER run
+  `~/.claude/jobs/06995e68/tmp/review-fix/<your-slice>/` (create it). NEVER run
   `lake build` there, never edit files there, never run `lean-agent-ide dump`. At most one `lean`
   process at a time and at most ~10 elaborations in total (three reviewers share the machine).
-* Do not use `/tmp`. Do not push anything. Do not touch `/home/goblin/hopf` or any other directory.
+* Do not use `/tmp`. Do not push anything. Do not touch `~/hopf` or any other directory.
 * Toolchain Lean v4.33.0 with matching Mathlib. `autoImplicit` is ON in 221 of the 446 `Lib` files
   (no `leanOptions` in `lakefile.toml`); keep that in mind when a binder looks "free".
 
@@ -46,7 +46,7 @@ must keep the `u = 0` statement literally the old one and add no hypothesis; a d
 exactly the hypotheses and conclusion of its declaration; a citation must be a textbook item the
 fixer was sure of, otherwise a section reference; `Lib` never imports `Hopf`; no `sorry`/`axiom`;
 one commit per fix item with trailers `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>` and
-`Claude-Session: https://claude.ai/code/session_01VZt4JDgce67x5QTThwQ3E2`; no edits under
+`Claude-Session: <session link removed>`; no edits under
 `Lib/reports/` or `Lib/reviews/` except by `fix/receipts` and each fixer's own receipt file.
 
 The round-level environment diff is `Lib/reports/review-7-8/fixes/envdiff.{json,txt}` (base dump of
@@ -148,7 +148,7 @@ edits to `TEXTBOOK.md`/`DECOMPOSITION.md`/`CORRESPONDENCE.md`, missing trailers.
 
 ## Output
 
-Write your review to `/home/goblin/.claude/jobs/06995e68/tmp/review-fix/<slice>.md` where `<slice>` is
+Write your review to `~/.claude/jobs/06995e68/tmp/review-fix/<slice>.md` where `<slice>` is
 `A-code`, `B-structure` or `C-prose` (Markdown, at most ~350 lines) with exactly these sections:
 
 1. `# Review of fix round — slice <X>` then one line **Verdict: ACCEPT / ACCEPT WITH FINDINGS /
@@ -174,10 +174,10 @@ file(s) named in your assignment under `Lib/reports/review-7-8/<id>.md` (read th
 fix list in `Lib/reviews/REVIEW-7-8.md` §3. The receipt the review checked is under
 `Lib/reports/round-7/…` or `Lib/reports/round-8/…`. Do the fixes; do not re-review, do not widen scope.
 
-- Worktree `/home/goblin/hopf-fix-NAME` (branch `fix/NAME`, base `62d45257` = `lib/integration`, Lean
+- Worktree `~/hopf-fix-NAME` (branch `fix/NAME`, base `62d45257` = `lib/integration`, Lean
   v4.33.0, Mathlib v4.33.0); `.lake` seeded with a full build of the base (wait for `.lake/SEEDED` to
-  exist before any lake command). Work only there. Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-NAME/`
-  (create it; never `/tmp`). Never touch `/home/goblin/hopf`, other worktrees, or other branches.
+  exist before any lake command). Work only there. Scratch `~/.claude/jobs/06995e68/tmp/fix-NAME/`
+  (create it; never `/tmp`). Never touch `~/hopf`, other worktrees, or other branches.
 - Never `sorry`, `axiom`, `admit`; never weaken a statement; never add a hypothesis to an existing
   statement. Universe generalisations must keep the `u = 0` instance literally the old statement. A
   deletion needs a surviving twin with the same or stronger statement named in the commit body; a
@@ -196,20 +196,20 @@ fix list in `Lib/reviews/REVIEW-7-8.md` §3. The receipt the review checked is u
   and `python3 scripts/lib_stock_census.py --check`, under nohup and polled: `for i in $(seq 1 58); do
   grep -q '^done' log && break; sleep 10; done`, one Bash call at a time, 10-minute timeout per call;
   scripts echo `done <exit>`. Then the environment diff: `lake env
-  /home/goblin/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Solution Lib --modules Hopf,Lib`
+  ~/lean-agent-ide/.lake/build/bin/lean-agent-ide dump Solution Lib --modules Hopf,Lib`
   before your first edit to `$S/dump_base.jsonl` (several minutes; nohup and poll) and after the last
   (with `--rename $S/rename.txt` if you renamed) to `$S/dump_after.jsonl`, then `python3
-  /home/goblin/lean-agent-ide/tools/envdiff.py $S/dump_base.jsonl $S/dump_after.jsonl --receipt
+  ~/lean-agent-ide/tools/envdiff.py $S/dump_base.jsonl $S/dump_after.jsonl --receipt
   $S/envdiff.json > $S/envdiff.txt`; every lost source name and every changed type must be explained in
   your receipt. Docstring-only agents skip the dump.
-- Lake `/home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake` with `GIT_CONFIG_COUNT=1
+- Lake `~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake` with `GIT_CONFIG_COUNT=1
   GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`, from the worktree root. Never kill by
   command-line pattern; use the exact pid you started. Never push.
 - Commits: one per fix item (one file's docstrings, one citation set, one lift, one deletion), subject
   `Lib/<path>: <what>` (or `Hopf/Proof/<path>: …`), body naming the review finding number it closes
   (e.g. "closes r7-packet-09 finding 1") and any declaration touched, trailers
   `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>` and
-  `Claude-Session: https://claude.ai/code/session_01VZt4JDgce67x5QTThwQ3E2`.
+  `Claude-Session: <session link removed>`.
 - Do NOT edit any file under `Lib/reports/` or `Lib/reviews/` unless your assignment says so (one agent
   owns all receipt corrections). Your own receipt goes to `Lib/reports/review-7-8/fixes/NAME.md`
   (create the directory): per finding, what was done or why not, the build lines, the envdiff summary if

@@ -129,7 +129,7 @@ $ grep -rn '^import Hopf' Lib/ --include=*.lean | wc -l
 
 ## envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_head.jsonl dump_after.jsonl --receipt envdiff.json > envdiff.txt`
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_head.jsonl dump_after.jsonl --receipt envdiff.json > envdiff.txt`
 (`dump_after.jsonl`: `lake env lean-agent-ide dump Solution Lib --modules Hopf,Lib` at the tip, 38260 constants; no rename map).
 
 ```

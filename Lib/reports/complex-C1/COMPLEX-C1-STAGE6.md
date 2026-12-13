@@ -2,12 +2,12 @@
 
 Model: Claude Fable 5.1 (seat `stage6-complex-C1`, effort high). Date: 2026-10-21.
 
-Worktree `/home/goblin/hopf-stage6-complex-C1`, branch `seat/stage6-complex-C1`.
+Worktree `~/hopf-stage6-complex-C1`, branch `seat/stage6-complex-C1`.
 Verified before editing: `git rev-parse HEAD` = `e001c3bc3c0f79efe420eb34105b1d1ea4754775`
 (the brief's head); `sha256sum` of the ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GLUING_AND_QUOTIENTS_LEDGER.md` =
+`~/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GLUING_AND_QUOTIENTS_LEDGER.md` =
 `29a4ef999a2f4152e4d1e5486a120680e9ef30ae989135f4d5b7199cdc5f61ce` (the reviewed hash).
-Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/lake.sh` only.
+Toolchain Lean v4.33.0, Lake 5, through `~/seats/stage6-complex-C1/lake.sh` only.
 
 ## Boundaries
 
@@ -463,7 +463,7 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `Hopf/Proof` and `Shared/Proof` untouched (`git diff e001c3bc..HEAD -- Hopf/Proof Shared/Proof`
   empty). No registered hypothesis added. The ledger is unchanged.
 - `git diff --check` clean before every commit. Nothing pushed. Scratch files only under
-  `/home/goblin/.claude/jobs/06995e68/tmp/` (axiom probes `c1_axioms_N19…N26.lean`, the
+  `~/.claude/jobs/06995e68/tmp/` (axiom probes `c1_axioms_N19…N26.lean`, the
   check script and its logs).
 
 ## Final state

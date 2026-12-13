@@ -1,7 +1,7 @@
 # Round 8, seat `dup-hom` — internal duplicates (AUDIT.md finding 5)
 
 Packet: `Lib/reports/round-7/judgement/duplicates.md`, items 1, 2, 3, 4, 5, 6, 10, 11.
-Worktree `/home/goblin/hopf-r8-dup-hom`, branch `r8/dup-hom`, base `4e15a034`.
+Worktree `~/hopf-r8-dup-hom`, branch `r8/dup-hom`, base `4e15a034`.
 Items 7, 8, 9 and every file under `Lib/Topology/Sheaves` belong to another seat and were not
 touched.
 
@@ -570,7 +570,7 @@ trans_subpath_second_half
 ## 5. Build lines
 
 All run from the worktree root with
-`/home/goblin/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake`.
+`~/.elan/toolchains/leanprover--lean4---v4.33.0/bin/lake`.
 
 | command | result |
 |---|---|

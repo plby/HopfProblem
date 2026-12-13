@@ -1,6 +1,6 @@
 # Round 8 — `dup-sheaf` receipt
 
-Worktree `/home/goblin/hopf-r8-dup-sheaf`, branch `r8/dup-sheaf`, base `4e15a034`,
+Worktree `~/hopf-r8-dup-sheaf`, branch `r8/dup-sheaf`, base `4e15a034`,
 Lean v4.33.0 / Mathlib v4.33.0.  Packet: `Lib/reports/round-7/judgement/duplicates.md`,
 items 7, 8, 9 (the sheaf items).
 

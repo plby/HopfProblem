@@ -1,8 +1,8 @@
 """Apply plan.json: reroute consumers, rewrite Lib.lean, delete facades, write READMEs.
 Usage: apply.py [facade ...]  (default: all). Only the given facades are dissolved."""
 import json, re, os, sys
-R = '/home/goblin/hopf-facades'
-D = '/home/goblin/.claude/jobs/06995e68/tmp/facades'
+R = '~/hopf-facades'
+D = '~/.claude/jobs/06995e68/tmp/facades'
 plan = json.load(open(D + '/plan.json'))
 FAC = [l.strip() for l in open(D + '/real.txt') if l.strip()]
 todo = sys.argv[1:] or FAC

@@ -1,4 +1,4 @@
-# Center/Native/ToricCap — progress (seat Claude Fable 5.1, branch `center/cap`, worktree `/home/goblin/hopf-cap`)
+# Center/Native/ToricCap — progress (seat Claude Fable 5.1, branch `center/cap`, worktree `~/hopf-cap`)
 
 Base: `center/native@ceab7edb`, merged `center/native@8fd49882` (the Lemma 2.6 fields).  Goal: the
 toric cusp cap `N₀` and `toricCuspData : CuspData R` (placeholder P3b of

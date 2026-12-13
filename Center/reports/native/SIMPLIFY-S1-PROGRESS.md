@@ -1,10 +1,10 @@
 # S1 — Stage 6 progress (cone points by the Wang sequence)
 
 Branch `seat/stage6-simplify-S1` from `center/native @ 62194e21`. Ledger
-`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md`, SHA-256
+`~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md`, SHA-256
 `dda517b6876f5913f017cebe318b71362b81b9b71142c8a0cdcd9a90fbe6efd5` (verified). Brief
-`/home/goblin/seats/stage6-simplify-S1/SEAT.md`. Lake only through
-`/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+`~/seats/stage6-simplify-S1/SEAT.md`. Lake only through
+`~/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
 Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 
 ## Done
@@ -65,7 +65,7 @@ N14, N15, N16, N18, N19 once the cone-point supplier implementations (N42a–j, 
 `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` and the three
 `EquivariantSliceComparison` declarations) are present at HEAD; nothing else remains.
 
-Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
+Signature probe tooling (scratch, not committed): `~/.claude/jobs/06995e68/tmp/mkprobe.py
 <node> <imports>` turns the ledger's signature blocks into `example : ∀ binders, type := @name`
 checks (and `rfl` checks of recorded bodies); `mkax.py <node>` lists the outputs with their
 files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
@@ -80,10 +80,10 @@ files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
 ## B1 move (2026-10-23)
 
 Branch `seat/move-simplify-S1-retire` from `center/native @ 792736b3`; brief
-`/home/goblin/seats/briefs/move-simplify-S1-retire.md`; spec: the Stage-6 instruction table of
-`/home/goblin/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`; amended ledger SHA-256
+`~/seats/briefs/move-simplify-S1-retire.md`; spec: the Stage-6 instruction table of
+`~/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`; amended ledger SHA-256
 `6080464c…823a0b` (verified at start). Lake only through
-`/home/goblin/seats/move-simplify-S1-retire/lake.sh`; scratch `/home/goblin/.claude/jobs/06995e68/tmp/move-S1/`
+`~/seats/move-simplify-S1-retire/lake.sh`; scratch `~/.claude/jobs/06995e68/tmp/move-S1/`
 (environment-diff probes `envdiff-*.lean` and their outputs there). Receipt: section
 "B1 move (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`.
 
@@ -103,10 +103,10 @@ Steps (status, commit):
 Branch `seat/stage6-simplify-S1-2` from `seat/stage6-cone-sheaf-naturality @ c0242c33` (verified
 `git rev-parse HEAD` = `c0242c330e83b349d3fa6f9fb2059726329dfea4`). Wang ledger SHA-256
 `6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b` (verified). Brief
-`/home/goblin/seats/stage6-simplify-S1-2/SEAT.md`; Lake only through
-`/home/goblin/seats/stage6-simplify-S1-2/lake.sh` with the git env triple. Scratch (probes,
+`~/seats/stage6-simplify-S1-2/SEAT.md`; Lake only through
+`~/seats/stage6-simplify-S1-2/lake.sh` with the git env triple. Scratch (probes,
 logs, `lean.sh`/`lake.sh` env wrappers, `mkprobe.py`, `mkax.py`, `addaudit.py`):
-`/home/goblin/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/`. All five nodes go to the new file
+`~/.claude/jobs/06995e68/tmp/stage6-simplify-S1-2/`. All five nodes go to the new file
 `Center/Native/FinitePointSpecialization.lean` (registered in `Center.lean`, probes in
 `Center/Proof/AxiomAudit.lean`).
 

@@ -1,6 +1,6 @@
 # Round 7 checklist packet 07 — receipt
 
-Worktree `/home/goblin/hopf-r7-p07`, branch `r7/packet-07`, base `9552305f`,
+Worktree `~/hopf-r7-p07`, branch `r7/packet-07`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.
 
 All 32 files of `packet-07.md` are done; nothing is left.

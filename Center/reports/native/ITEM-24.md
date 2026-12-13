@@ -1,7 +1,7 @@
 # Item 24 — P3 retired: the toric cap is the cusp data of the native center (round 10)
 
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
-`/home/goblin/hopf-center`, base of the item `c7088098` (the toric cap `toricCuspData`, `CAP-1.md`).
+`~/hopf-center`, base of the item `c7088098` (the toric cap `toricCuspData`, `CAP-1.md`).
 
 ## What changed
 

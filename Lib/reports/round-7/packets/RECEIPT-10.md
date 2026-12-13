@@ -1,6 +1,6 @@
 # Round 7 packet 10 — receipt
 
-Worktree `/home/goblin/hopf-r7-p10`, branch `r7/packet-10`, base `9552305f`,
+Worktree `~/hopf-r7-p10`, branch `r7/packet-10`, base `9552305f`,
 Lean v4.33.0 / Mathlib v4.33.0.  All 24 files of the packet were worked; none left.
 
 ## Universe pins: the packet-wide finding
@@ -92,7 +92,7 @@ lake build Lib.AxiomAudit                      Build completed successfully (915
 
 ## envdiff
 
-`python3 /home/goblin/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
+`python3 ~/lean-agent-ide/tools/envdiff.py dump_base.jsonl dump_after.jsonl`:
 
 ```
 constants before 21719 after 21720 (keys 21713 21714 )

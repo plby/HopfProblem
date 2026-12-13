@@ -1,7 +1,7 @@
 # Stage 0 — `W4W1` on `lib/integration` (branch `center/native`)
 
-Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`), work seat, worktree `/home/goblin/hopf-center`,
-base `lib/integration` = `bf6688c0`.  Nothing in `/home/goblin/hopf` was touched.
+Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`), work seat, worktree `~/hopf-center`,
+base `lib/integration` = `bf6688c0`.  Nothing in `~/hopf` was touched.
 
 ## What was done
 

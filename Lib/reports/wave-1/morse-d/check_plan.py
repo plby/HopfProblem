@@ -2,10 +2,10 @@
 """Check the cut plan against the dump: coverage, backwards closure from other Lib modules,
 no Lib piece depending on a Hopf piece, per-piece imports from `uses`, Hopf consumers."""
 import json, re, sys, collections
-sys.path.insert(0, '/home/goblin/.claude/jobs/06995e68/tmp/wave1/morse-d')
+sys.path.insert(0, '~/.claude/jobs/06995e68/tmp/wave1/morse-d')
 from plan import PIECES, OC, SC, path_of
 
-DUMP = sys.argv[1] if len(sys.argv) > 1 else '/home/goblin/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
+DUMP = sys.argv[1] if len(sys.argv) > 1 else '~/.claude/jobs/06995e68/tmp/wave1/dump_head.jsonl'
 MODS = {OC, SC}
 UNMANGLE = re.compile(r'^_private\.(?:[^.]+\.)+?\d+\.')
 AUX = re.compile(r'\._proof_\d+(?:_\d+)*$|\._simp_\d+(?:_\d+)*$|\.match_\d+(?:_\d+)*$|\.eq_\d+$|\.eq_def$|\._aux_.*$|\.proof_\d+(?:_\d+)*$')
@@ -143,5 +143,5 @@ print('\nnon-Lib modules using any of my declarations:')
 for m in sorted(allcons): print(' ', m, len(allcons[m]))
 json.dump({'order': order, 'pieces': result, 'piece_of': piece_of,
            'needed': sorted(needed_decls), 'consumers': {k: sorted(v) for k, v in consumers.items()}},
-          open('/home/goblin/.claude/jobs/06995e68/tmp/wave1/morse-d/plan_resolved.json', 'w'), indent=1)
+          open('~/.claude/jobs/06995e68/tmp/wave1/morse-d/plan_resolved.json', 'w'), indent=1)
 print('\nwrote plan_resolved.json')

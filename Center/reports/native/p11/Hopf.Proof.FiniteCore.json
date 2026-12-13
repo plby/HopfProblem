@@ -1,6 +1,6 @@
 {
 "module": "Hopf.Proof.FiniteCore",
-"source": "/home/goblin/hopf-p11/Hopf/Proof/FiniteCore.lean",
+"source": "~/hopf-p11/Hopf/Proof/FiniteCore.lean",
 "source_sha256": "6c99acb68d96bd22f591bb2d14341c5b4a66f4553e83315ba2ee480aa3cc3447",
 "units_kept": 60,
 "units_moved": 17,
